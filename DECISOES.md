@@ -30,10 +30,11 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 ## Confirmado em sessão de 05/10/2026
 - **Estados do primeiro pacote de regras: Pará e São Paulo.** Fechado, não é mais decisão aberta.
 - **Licença do código: GPL-3.0.** Motivo dela: medo real de alguém pegar o código, fechar e cobrar sem avisar. GPL-3.0 obriga quem distribuir versão modificada a manter aberto também. Licença dos dados de regras fica separada, ainda não decidida.
-- **Nome oficial: Acervo.** Percurso: nomes ligados aos traços dela (descartado, foco só no app), cuidado/proteção ("Zelo", já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques"), verbo em 1ª pessoa estilo Nubank/Creditas/QuintoAndar ("Avisei", "Reuni", "Compilei") até ela apontar que o foco real é centralizar, não avisar. "Acervo" (coleção organizada de documentos importantes) foi o nome que bateu. Concorrente achado na pesquisa, "Guarda Digital", tem foco em sucessão e cofre de senha, eixo diferente do Acervo (vida em curso, não pós-morte). Renomear o repositório no GitHub e a pasta no Br[AI]n ainda é decisão em aberto, ver abaixo.
+- **Nome oficial: Acervo.** Percurso: nomes ligados aos traços dela (descartado, foco só no app), cuidado/proteção ("Zelo", já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques"), verbo em 1ª pessoa estilo Nubank/Creditas/QuintoAndar ("Avisei", "Reuni", "Compilei") até ela apontar que o foco real é centralizar, não avisar. "Acervo" (coleção organizada de documentos importantes) foi o nome que bateu. Concorrente achado na pesquisa, "Guarda Digital", tem foco em sucessão e cofre de senha, eixo diferente do Acervo (vida em curso, não pós-morte). Pasta no Br[AI]n já renomeada e movida pra raiz do Drive por ela; falta só o repositório no GitHub.
+- **Recorte da v0.1 aprovado**, com a família como herói e os três guias iniciais.
+- **Princípio "Guardar não basta" virou preferência, não regra fixa.** Guardar simples, só pra não perder, também é válido quando é só isso que a pessoa precisa; não precisa virar feature mais complexa. Transformar em saída útil continua sendo o padrão, sempre que der.
 
 ## Decisões abertas
-1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-2. Licença dos dados de regras (separada da licença do código).
-3. Confirmar se "notas" no radar distante é gerenciador de notas.
-4. Renomear o repositório GitHub (`app-vida-adulta` → `acervo`?) e a pasta no Br[AI]n.
+1. Licença dos dados de regras (separada da licença do código).
+2. Confirmar se "notas" no radar distante é gerenciador de notas.
+3. Renomear o repositório GitHub (`app-vida-adulta` → `acervo`?); sem ferramenta aqui pra fazer sozinho, ela faz em Settings do repositório.
