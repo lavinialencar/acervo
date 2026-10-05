@@ -35,6 +35,6 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **Princípio "Guardar não basta" virou preferência, não regra fixa.** Guardar simples, só pra não perder, também é válido quando é só isso que a pessoa precisa; não precisa virar feature mais complexa. Transformar em saída útil continua sendo o padrão, sempre que der.
 
 ## Decisões abertas
-1. Licença dos dados de regras (separada da licença do código).
-2. Confirmar se "notas" no radar distante é gerenciador de notas.
+1. Licença dos dados de regras (separada da licença do código). **Pendência pro futuro**, ela não quis decidir em 05/10 sem entender direito; retomar com calma, talvez com exemplo mais concreto.
+2. Confirmar se "notas" no radar distante é gerenciador de notas. Baixa prioridade, fica no radar de qualquer jeito.
 3. Renomear o repositório GitHub (`app-vida-adulta` → `acervo`?); sem ferramenta aqui pra fazer sozinho, ela faz em Settings do repositório.
