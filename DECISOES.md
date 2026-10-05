@@ -25,11 +25,21 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **Radar de futuro distante:** só gerenciador de senha, notas e controle financeiro.
 - **Pesquisa antes de opinar.** Opinião de mercado ou regra legal sem pesquisa a fundo é palpite e não entra.
 - **O GitHub é a fonte da verdade do projeto.** O Br[AI]n guarda pesquisa e decisões como arquivo. Repositório privado até haver revisão de dado pessoal.
-- **Nome provisório:** "App Vida Adulta", pendente. O nome da pasta no Br[AI]n e o do repositório mudam quando a autora escolher o nome definitivo, a partir dos traços e valores dela, não de variação do nome.
+- **Nome provisório, na época:** "App Vida Adulta". Fechado em 05/10, ver "Confirmado em sessão de 05/10/2026" abaixo: o nome oficial é **Acervo**.
+
+## Confirmado em sessão de 05/10/2026
+- **Estados do primeiro pacote de regras: Pará e São Paulo.** Fechado, não é mais decisão aberta.
+- **Licença do código: GPL-3.0.** Motivo dela: medo real de alguém pegar o código, fechar e cobrar sem avisar. GPL-3.0 obriga quem distribuir versão modificada a manter aberto também. Licença dos dados de regras fica separada, ainda não decidida.
+- **Nome oficial: Acervo.** Percurso: nomes ligados aos traços dela (descartado, foco só no app), cuidado/proteção ("Zelo", já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques"), verbo em 1ª pessoa estilo Nubank/Creditas/QuintoAndar ("Avisei", "Reuni", "Compilei") até ela apontar que o foco real é centralizar, não avisar. "Acervo" (coleção organizada de documentos importantes) foi o nome que bateu. Concorrente achado na pesquisa, "Guarda Digital", tem foco em sucessão e cofre de senha, eixo diferente do Acervo (vida em curso, não pós-morte). Pasta no Br[AI]n já renomeada e movida pra raiz do Drive por ela; falta só o repositório no GitHub.
+- **Recorte da v0.1 aprovado**, com a família como herói e os três guias iniciais.
+- **Princípio "Guardar não basta" virou preferência, não regra fixa.** Guardar simples, só pra não perder, também é válido quando é só isso que a pessoa precisa; não precisa virar feature mais complexa. Transformar em saída útil continua sendo o padrão, sempre que der.
+
+## Confirmado em sessão de 05/10/2026, parte 2
+- **9 guias de evento de vida pesquisados em rascunho**, pedido dela: perda de documento/golpe, mudança de endereço, aposentadoria, renda de autônomo, cancelamento de serviço, marca e sociedade, diploma digital/e-MEC, pré-natal, pensão por morte/inventário. Todos em `docs/pesquisa/guia-*.md`.
+- **Bloqueio de rede achado nesta sessão: gov.br inteiro (e boa parte de outros domínios) ficou inacessível** pro proxy do ambiente, em todos os 9 agentes de pesquisa. Nenhum fato dos 9 guias é `[li na fonte]`, tudo ficou `[terceiro]` (via busca) ou `[não verifiquei]`. **Nenhum dos 9 está pronto pra virar regra do app**, pela própria regra do `AGENTS.md` (guia sem fonte lida não entra). Precisa de sessão sem esse bloqueio pra reabrir cada fonte oficial e confirmar.
 
 ## Decisões abertas
-1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-2. Nome do app.
-3. Licença do código (Apache-2.0 ou GPL com CLA) e dos dados de regras.
-4. Estados do primeiro pacote (Pará e São Paulo?).
-5. Confirmar se "notas" no radar distante é gerenciador de notas.
+1. Licença dos dados de regras (separada da licença do código). **Pendência pro futuro**, ela não quis decidir em 05/10 sem entender direito; retomar com calma, talvez com exemplo mais concreto.
+2. Confirmar se "notas" no radar distante é gerenciador de notas. Baixa prioridade, fica no radar de qualquer jeito.
+3. Renomear o repositório GitHub (`app-vida-adulta` → `acervo`?); sem ferramenta aqui pra fazer sozinho, ela faz em Settings do repositório.
+4. **Confirmar os 9 guias em fonte oficial**, numa sessão sem o bloqueio de rede a gov.br.
