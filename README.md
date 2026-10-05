@@ -10,10 +10,11 @@ Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada
 
 | Caminho | O que é |
 |---|---|
-| [`docs/pesquisa/hub-vida-adulta-v1.md`](docs/pesquisa/hub-vida-adulta-v1.md) | **comece por aqui**: visão da v1, princípios, modelo de dados em grafo, telas, recorte, arquitetura conceitual |
+| [`docs/pesquisa/hub-vida-adulta-v1.md`](docs/pesquisa/hub-vida-adulta-v1.md) | **comece por aqui**: visão da v1, princípios, modelo de dados em grafo, telas, recorte aprovado, arquitetura conceitual |
+| [`docs/pesquisa/boas-praticas-dev.md`](docs/pesquisa/boas-praticas-dev.md) | pesquisa de workflow e arquitetura pra quando o código começar |
 | [`DECISOES.md`](DECISOES.md) | decisões tomadas, com data |
 | [`AGENTS.md`](AGENTS.md) | regras para quem trabalha neste repositório (pessoas e agentes de IA) |
-| `docs/pesquisa/` | pesquisa e decisões brutas, vindas do Br[AI]n, em ordem: v1, mapa, desenho, guias, pesquisa de futuro, radar |
+| `docs/pesquisa/` | pesquisa e decisões brutas, vindas do Br[AI]n, em ordem: v1, mapa, desenho, guias, pesquisa de futuro, radar, boas práticas |
 
 ## Princípios
 
@@ -23,7 +24,7 @@ Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada
 4. Não vira controle financeiro (só overview de onde estão bancos e investimentos).
 5. Informa, não aconselha. Toda regra mostra norma, fonte e data. Guia sem fonte não entra.
 6. Sem afiliado e sem ganho com indicação. Nunca empurra compra.
-7. Toda função nova transforma o que já está guardado numa saída útil.
+7. Guardar não basta, como preferência: sempre que der, função nova vira saída útil (pacote, aviso, guia). Guardar simples também é válido quando é só isso que a pessoa precisa.
 
 ## Aviso de privacidade deste repositório
 
