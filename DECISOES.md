@@ -33,6 +33,6 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 
 ## Decisões abertas
 1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-2. Nome do app. Candidata favorita até agora: "Zelo".
+2. Nome do app. Rodada de 05/10 testou nomes ligados aos traços dela (descartado, ela pediu foco só no app), nomes de cuidado/proteção ("Zelo" foi favorito, mas já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques", não curtiu) e nome inventado estilo Nubank/Creditas/QuintoAndar (verbo em 1ª pessoa: "Avisei" foi o melhor até agora, mas ainda não convenceu). Ela quer parar e trazer mais ideias.
 3. Licença dos dados de regras (separada da licença do código).
 4. Confirmar se "notas" no radar distante é gerenciador de notas.
