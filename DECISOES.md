@@ -34,7 +34,12 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **Recorte da v0.1 aprovado**, com a família como herói e os três guias iniciais.
 - **Princípio "Guardar não basta" virou preferência, não regra fixa.** Guardar simples, só pra não perder, também é válido quando é só isso que a pessoa precisa; não precisa virar feature mais complexa. Transformar em saída útil continua sendo o padrão, sempre que der.
 
+## Confirmado em sessão de 05/10/2026, parte 2
+- **9 guias de evento de vida pesquisados em rascunho**, pedido dela: perda de documento/golpe, mudança de endereço, aposentadoria, renda de autônomo, cancelamento de serviço, marca e sociedade, diploma digital/e-MEC, pré-natal, pensão por morte/inventário. Todos em `docs/pesquisa/guia-*.md`.
+- **Bloqueio de rede achado nesta sessão: gov.br inteiro (e boa parte de outros domínios) ficou inacessível** pro proxy do ambiente, em todos os 9 agentes de pesquisa. Nenhum fato dos 9 guias é `[li na fonte]`, tudo ficou `[terceiro]` (via busca) ou `[não verifiquei]`. **Nenhum dos 9 está pronto pra virar regra do app**, pela própria regra do `AGENTS.md` (guia sem fonte lida não entra). Precisa de sessão sem esse bloqueio pra reabrir cada fonte oficial e confirmar.
+
 ## Decisões abertas
 1. Licença dos dados de regras (separada da licença do código). **Pendência pro futuro**, ela não quis decidir em 05/10 sem entender direito; retomar com calma, talvez com exemplo mais concreto.
 2. Confirmar se "notas" no radar distante é gerenciador de notas. Baixa prioridade, fica no radar de qualquer jeito.
 3. Renomear o repositório GitHub (`app-vida-adulta` → `acervo`?); sem ferramenta aqui pra fazer sozinho, ela faz em Settings do repositório.
+4. **Confirmar os 9 guias em fonte oficial**, numa sessão sem o bloqueio de rede a gov.br.
