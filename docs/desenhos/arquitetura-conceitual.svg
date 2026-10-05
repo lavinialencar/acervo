@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 460" role="img">
-<title>Arquitetura conceitual do app da vida adulta (nome provisório)</title>
+<title>Arquitetura conceitual do Acervo</title>
 <desc>Entradas leem documentos e códigos, o grafo da vida e o motor de regras ficam no aparelho, o feed público traz só regras, e as saídas são pendências, guias, dossiê e ficha de emergência, com atalho para o app oficial.</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#2C2C2A}
