@@ -29,9 +29,10 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 
 ## Confirmado em sessão de 05/10/2026
 - **Estados do primeiro pacote de regras: Pará e São Paulo.** Fechado, não é mais decisão aberta.
+- **Licença do código: GPL-3.0.** Motivo dela: medo real de alguém pegar o código, fechar e cobrar sem avisar. GPL-3.0 obriga quem distribuir versão modificada a manter aberto também. Licença dos dados de regras fica separada, ainda não decidida.
 
 ## Decisões abertas
 1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-2. Nome do app.
-3. Licença do código (Apache-2.0 ou GPL com CLA) e dos dados de regras.
+2. Nome do app. Candidata favorita até agora: "Zelo".
+3. Licença dos dados de regras (separada da licença do código).
 4. Confirmar se "notas" no radar distante é gerenciador de notas.
