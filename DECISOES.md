@@ -25,14 +25,15 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **Radar de futuro distante:** só gerenciador de senha, notas e controle financeiro.
 - **Pesquisa antes de opinar.** Opinião de mercado ou regra legal sem pesquisa a fundo é palpite e não entra.
 - **O GitHub é a fonte da verdade do projeto.** O Br[AI]n guarda pesquisa e decisões como arquivo. Repositório privado até haver revisão de dado pessoal.
-- **Nome provisório:** "App Vida Adulta", pendente. O nome da pasta no Br[AI]n e o do repositório mudam quando a autora escolher o nome definitivo, a partir dos traços e valores dela, não de variação do nome.
+- **Nome provisório, na época:** "App Vida Adulta". Fechado em 05/10, ver "Confirmado em sessão de 05/10/2026" abaixo: o nome oficial é **Acervo**.
 
 ## Confirmado em sessão de 05/10/2026
 - **Estados do primeiro pacote de regras: Pará e São Paulo.** Fechado, não é mais decisão aberta.
 - **Licença do código: GPL-3.0.** Motivo dela: medo real de alguém pegar o código, fechar e cobrar sem avisar. GPL-3.0 obriga quem distribuir versão modificada a manter aberto também. Licença dos dados de regras fica separada, ainda não decidida.
+- **Nome oficial: Acervo.** Percurso: nomes ligados aos traços dela (descartado, foco só no app), cuidado/proteção ("Zelo", já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques"), verbo em 1ª pessoa estilo Nubank/Creditas/QuintoAndar ("Avisei", "Reuni", "Compilei") até ela apontar que o foco real é centralizar, não avisar. "Acervo" (coleção organizada de documentos importantes) foi o nome que bateu. Concorrente achado na pesquisa, "Guarda Digital", tem foco em sucessão e cofre de senha, eixo diferente do Acervo (vida em curso, não pós-morte). Renomear o repositório no GitHub e a pasta no Br[AI]n ainda é decisão em aberto, ver abaixo.
 
 ## Decisões abertas
 1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-2. Nome do app. Rodada de 05/10 testou nomes ligados aos traços dela (descartado, ela pediu foco só no app), nomes de cuidado/proteção ("Zelo" foi favorito, mas já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques", não curtiu) e nome inventado estilo Nubank/Creditas/QuintoAndar (verbo em 1ª pessoa: "Avisei" foi o melhor até agora, mas ainda não convenceu). Ela quer parar e trazer mais ideias.
-3. Licença dos dados de regras (separada da licença do código).
-4. Confirmar se "notas" no radar distante é gerenciador de notas.
+2. Licença dos dados de regras (separada da licença do código).
+3. Confirmar se "notas" no radar distante é gerenciador de notas.
+4. Renomear o repositório GitHub (`app-vida-adulta` → `acervo`?) e a pasta no Br[AI]n.

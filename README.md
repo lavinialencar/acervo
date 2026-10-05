@@ -1,6 +1,6 @@
-# App Vida Adulta (nome provisório)
+# Acervo
 
-> **O nome deste repositório e do projeto é provisório e vai mudar.** "App Vida Adulta" é só um nome genérico até a autora escolher o definitivo. Ao renomear, atualizar também a pasta de origem no Br[AI]n.
+> **Nome oficial escolhido em 05/10/2026.** O repositório ainda se chama `app-vida-adulta` por ora; renomear no GitHub é decisão em aberto com a autora, pelo efeito na URL atual.
 
 Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada da vida adulta, avisa o que vence e, a cada evento da vida (filho, sinistro, multa, divórcio, mudança...), diz o que fazer, em que prazo e com quais documentos, apontando sempre o app ou órgão oficial.
 
