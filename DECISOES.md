@@ -27,9 +27,11 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **O GitHub é a fonte da verdade do projeto.** O Br[AI]n guarda pesquisa e decisões como arquivo. Repositório privado até haver revisão de dado pessoal.
 - **Nome provisório:** "App Vida Adulta", pendente. O nome da pasta no Br[AI]n e o do repositório mudam quando a autora escolher o nome definitivo, a partir dos traços e valores dela, não de variação do nome.
 
+## Confirmado em sessão de 05/10/2026
+- **Estados do primeiro pacote de regras: Pará e São Paulo.** Fechado, não é mais decisão aberta.
+
 ## Decisões abertas
 1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
 2. Nome do app.
 3. Licença do código (Apache-2.0 ou GPL com CLA) e dos dados de regras.
-4. Estados do primeiro pacote (Pará e São Paulo?).
-5. Confirmar se "notas" no radar distante é gerenciador de notas.
+4. Confirmar se "notas" no radar distante é gerenciador de notas.
