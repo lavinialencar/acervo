@@ -82,6 +82,11 @@ export interface PassoGuia {
   consultadoEm: string;
   validaAte?: string;
   naoVerificado?: boolean;
+  // Quando o passo tem prazo relativo claro ("N dias a partir do evento"),
+  // isto permite ao app gerar uma pendência com data real ao marcar o evento.
+  // Ausente quando o prazo é um período de direito (ex.: licença) ou depende
+  // de outra data que não a do evento (ex.: data da notificação do órgão).
+  prazoDiasAPartirDoEvento?: number;
 }
 
 export interface Guia {

@@ -28,6 +28,7 @@ export const guiaFilho: Guia = {
       documentos: ['Declaração de Nascido Vivo (via amarela)'],
       fonte: 'Lei 6.015/1973, arts. 30 e 50',
       consultadoEm: '2026-10-05',
+      prazoDiasAPartirDoEvento: 15,
     },
     {
       titulo: 'Incluir no plano de saúde',
@@ -36,6 +37,7 @@ export const guiaFilho: Guia = {
         'Até 30 dias do nascimento, sem cumprir carência de novo e sem alegação de doença preexistente (Lei 9.656/1998, art. 12, III, b). Exige que o plano já tenha cobertura obstétrica.',
       fonte: 'Lei 9.656/1998, art. 12, III, b',
       consultadoEm: '2026-10-05',
+      prazoDiasAPartirDoEvento: 30,
     },
     {
       titulo: 'Licença e salário-maternidade',
@@ -53,6 +55,7 @@ export const guiaFilho: Guia = {
         'Da 48ª hora até o 5º dia de vida; depois disso, "quanto mais cedo melhor". Gratuito no SUS.',
       fonte: 'Ministério da Saúde',
       consultadoEm: '2026-10-05',
+      prazoDiasAPartirDoEvento: 5,
     },
     {
       titulo: 'Vacinas do calendário nacional (primeiro ano)',

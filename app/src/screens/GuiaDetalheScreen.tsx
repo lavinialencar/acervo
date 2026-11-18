@@ -1,14 +1,20 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet, Linking, Pressable } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, Linking, Pressable, TextInput, Alert } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
+import { marcarEvento } from '../logic/marcarEvento';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 
 export function GuiaDetalheScreen({ route }: Props) {
   const guia = getGuia(route.params.guiaId);
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const [marcando, setMarcando] = useState(false);
+  const [dataEvento, setDataEvento] = useState('');
 
   if (!guia) {
     return (
@@ -18,10 +24,56 @@ export function GuiaDetalheScreen({ route }: Props) {
     );
   }
 
+  const temPassoComPrazo = guia.passos.some((p) => p.prazoDiasAPartirDoEvento != null);
+
+  async function confirmarMarcacao() {
+    try {
+      const quantidade = await marcarEvento(guia!, dataEvento.trim());
+      setMarcando(false);
+      setDataEvento('');
+      Alert.alert(
+        'Pendências criadas',
+        `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${formatarDataBR(dataEvento.trim())}.`,
+        [{ text: 'Ver central', onPress: () => navigation.navigate('Central') }]
+      );
+    } catch (e) {
+      Alert.alert('Data inválida', 'Use o formato AAAA-MM-DD, por exemplo 2026-11-18.');
+    }
+  }
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
       <Text style={styles.titulo}>{guia.titulo}</Text>
       <Text style={styles.resumo}>{guia.resumo}</Text>
+
+      {temPassoComPrazo ? (
+        <View style={styles.marcarBloco}>
+          {!marcando ? (
+            <Pressable style={styles.botaoMarcar} onPress={() => setMarcando(true)}>
+              <Text style={styles.botaoMarcarTexto}>Marcar que isso aconteceu</Text>
+            </Pressable>
+          ) : (
+            <View>
+              <Text style={styles.marcarRotulo}>Data do evento (AAAA-MM-DD)</Text>
+              <TextInput
+                style={styles.marcarInput}
+                value={dataEvento}
+                onChangeText={setDataEvento}
+                placeholder="2026-11-18"
+                autoFocus
+              />
+              <View style={styles.marcarBotoes}>
+                <Pressable style={styles.botaoMarcarSecundario} onPress={() => setMarcando(false)}>
+                  <Text style={styles.botaoMarcarSecundarioTexto}>Cancelar</Text>
+                </Pressable>
+                <Pressable style={[styles.botaoMarcar, { flex: 1 }]} onPress={confirmarMarcacao}>
+                  <Text style={styles.botaoMarcarTexto}>Confirmar</Text>
+                </Pressable>
+              </View>
+            </View>
+          )}
+        </View>
+      ) : null}
 
       {guia.passos.map((passo, i) => (
         <View key={i} style={styles.passo}>
@@ -79,6 +131,12 @@ function formatarData(iso: string): string {
   return d.toLocaleDateString('pt-BR');
 }
 
+function formatarDataBR(isoCurto: string): string {
+  const d = new Date(isoCurto + 'T00:00:00');
+  if (Number.isNaN(d.getTime())) return isoCurto;
+  return d.toLocaleDateString('pt-BR');
+}
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
   conteudo: { padding: 20, paddingBottom: 48 },
@@ -106,4 +164,36 @@ const styles = StyleSheet.create({
   secaoTitulo: { fontSize: 15, fontWeight: '700', marginBottom: 8 },
   item: { fontSize: 13, color: '#444', marginBottom: 4 },
   itemAviso: { fontSize: 13, color: '#8A5300', marginBottom: 4 },
+  marcarBloco: {
+    backgroundColor: '#F5F5F5',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 20,
+  },
+  botaoMarcar: {
+    backgroundColor: '#1B5E20',
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  botaoMarcarTexto: { color: '#FFF', fontWeight: '600', fontSize: 14 },
+  botaoMarcarSecundario: {
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+    flex: 1,
+  },
+  botaoMarcarSecundarioTexto: { color: '#555', fontWeight: '600', fontSize: 14 },
+  marcarRotulo: { fontSize: 12, color: '#666', marginBottom: 6 },
+  marcarInput: {
+    borderWidth: 1,
+    borderColor: '#DDD',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 14,
+    backgroundColor: '#FFF',
+    marginBottom: 10,
+  },
+  marcarBotoes: { flexDirection: 'row', gap: 10 },
 });
