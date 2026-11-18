@@ -1,0 +1,95 @@
+// Modelo de dados do Acervo: grafo (pessoa, item, documento, evento, regra, orgao).
+// Fonte da verdade do desenho: docs/pesquisa/hub-vida-adulta-v1.md, seção "Modelo de dados".
+
+export type TipoNo = 'pessoa' | 'item' | 'documento' | 'evento' | 'regra' | 'orgao';
+
+export type TipoPrazo = 'legal' | 'regulamento' | 'pratica' | 'sem_prazo';
+
+export interface No {
+  id: string;
+  tipo: TipoNo;
+  criadoEm: string;
+  atualizadoEm: string;
+}
+
+export interface Pessoa extends No {
+  tipo: 'pessoa';
+  nome: string;
+  nascimento?: string;
+  perfil: 'titular' | 'conjuge' | 'filho' | 'pai_mae' | 'pet' | 'outro';
+  uf?: string;
+}
+
+export interface Item extends No {
+  tipo: 'item';
+  nome: string;
+  categoria: string;
+  donoId?: string;
+  vigenciaInicio?: string;
+  vigenciaFim?: string;
+  valor?: number;
+}
+
+export interface Documento extends No {
+  tipo: 'documento';
+  nomeArquivo: string;
+  caminhoArquivoCifrado?: string;
+  tipoDocumento: string;
+  validade?: string;
+  tipoPrazoGuarda: TipoPrazo;
+}
+
+export interface EventoDeVida extends No {
+  tipo: 'evento';
+  nomeEvento: string;
+  guiaId: string;
+  dataInicio: string;
+}
+
+// Regra: carrega sempre a fonte e a data, como decidido em 05/10/2026.
+// "O app nunca trata recomendação como obrigação."
+export interface Regra extends No {
+  tipo: 'regra';
+  titulo: string;
+  tipoPrazo: TipoPrazo;
+  descricao: string;
+  fonte: string;
+  url?: string;
+  dataNorma?: string;
+  consultadoEm: string;
+  validaAte?: string;
+  abrangencia: 'nacional' | 'PA' | 'SP' | string;
+  confianca: 'oficial_lido' | 'resumo_de_busca' | 'terceiro';
+}
+
+export interface OrgaoOficial extends No {
+  tipo: 'orgao';
+  nome: string;
+  link: string;
+  conferidoEm: string;
+}
+
+// Passo de um guia por evento. Cada passo é uma Regra em espírito,
+// por isso carrega os mesmos campos de proveniência.
+export interface PassoGuia {
+  titulo: string;
+  tipoPrazo: TipoPrazo;
+  descricao: string;
+  documentos?: string[];
+  fonte: string;
+  url?: string;
+  dataNorma?: string;
+  consultadoEm: string;
+  validaAte?: string;
+  naoVerificado?: boolean;
+}
+
+export interface Guia {
+  id: string;
+  evento: string;
+  titulo: string;
+  resumo: string;
+  passos: PassoGuia[];
+  documentosProcurados: string[];
+  naoVerificado: string[];
+}

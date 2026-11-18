@@ -1,0 +1,108 @@
+import { Guia } from '../../types/modelo';
+
+// Fonte: docs/pesquisa/hub-vida-adulta-dossie-e-filho.md, seção "Guia 'filho'" (pesquisa de 05/10/2026).
+// PL = legal, PR = pratica/recomendado, SP = sem_prazo, no original.
+export const guiaFilho: Guia = {
+  id: 'filho',
+  evento: 'filho',
+  titulo: 'Filho: do parto ao primeiro ano',
+  resumo:
+    'Documentos e prazos do nascimento ao primeiro ano: registro, plano de saude, licenca, vacinas e beneficios.',
+  passos: [
+    {
+      titulo: 'Licenca paternidade',
+      tipoPrazo: 'legal',
+      descricao:
+        'Hoje (até 31/12/2026): 5 dias corridos (ADCT art. 10, parágrafo 1º). A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028, 20 em 2029 (os 20 dependem de meta fiscal). Empresa Cidadã pode somar 15 dias, por adesão da empresa.',
+      fonte: 'ADCT art. 10 §1º; Lei 15.371, de 31/03/2026',
+      dataNorma: '2026-03-31',
+      consultadoEm: '2026-10-05',
+      validaAte: '2026-12-31',
+      naoVerificado: true,
+    },
+    {
+      titulo: 'Registro de nascimento (DNV e certidão)',
+      tipoPrazo: 'legal',
+      descricao:
+        '15 dias para registrar, até 3 meses se residir a mais de 30 km do cartório (Lei 6.015/1973, art. 50). Certidão e a primeira via são gratuitas (art. 30). Quem declara é o pai ou a mãe; se um faltar, o outro tem mais 45 dias.',
+      documentos: ['Declaração de Nascido Vivo (via amarela)'],
+      fonte: 'Lei 6.015/1973, arts. 30 e 50',
+      consultadoEm: '2026-10-05',
+    },
+    {
+      titulo: 'Incluir no plano de saúde',
+      tipoPrazo: 'legal',
+      descricao:
+        'Até 30 dias do nascimento, sem cumprir carência de novo e sem alegação de doença preexistente (Lei 9.656/1998, art. 12, III, b). Exige que o plano já tenha cobertura obstétrica.',
+      fonte: 'Lei 9.656/1998, art. 12, III, b',
+      consultadoEm: '2026-10-05',
+    },
+    {
+      titulo: 'Licença e salário-maternidade',
+      tipoPrazo: 'legal',
+      descricao:
+        '120 dias (CLT art. 392). Empresa Cidadã soma 60 dias, se pedido até o fim do primeiro mês. Carência: o INSS vem dizendo que é isenta para todas as seguradas (IN 188/2025), mas o site de serviço do gov.br ainda cita 10 meses para individual, facultativa e segurada especial. Confirme no Meu INSS antes de decidir.',
+      fonte: 'CLT art. 392; IN INSS 188/2025',
+      consultadoEm: '2026-10-05',
+      naoVerificado: true,
+    },
+    {
+      titulo: 'Teste do pezinho',
+      tipoPrazo: 'pratica',
+      descricao:
+        'Da 48ª hora até o 5º dia de vida; depois disso, "quanto mais cedo melhor". Gratuito no SUS.',
+      fonte: 'Ministério da Saúde',
+      consultadoEm: '2026-10-05',
+    },
+    {
+      titulo: 'Vacinas do calendário nacional (primeiro ano)',
+      tipoPrazo: 'pratica',
+      descricao:
+        '2 meses: penta, VIP, rotavírus, pneumocócica. 3 meses: meningocócica C. Rotavírus tem limite fixo de idade: 1ª dose até 11 meses e 29 dias, 2ª dose até 23 meses e 29 dias. 6 meses: influenza e covid. 9 meses: febre amarela. 12 meses: tríplice viral. Vacinar é obrigatório nos casos recomendados pelo calendário (ECA art. 14 §1º); os meses exatos são recomendação, não lei.',
+      fonte: 'Ministério da Saúde, calendário nacional de vacinação; ECA art. 14 §1º',
+      consultadoEm: '2026-10-05',
+      naoVerificado: true,
+    },
+    {
+      titulo: 'Salário-família',
+      tipoPrazo: 'sem_prazo',
+      descricao:
+        'R$ 67,54 por filho até 14 anos, para quem recebe até R$ 1.980,38 por mês (Portaria MPS/MF 13/2026, valores de 2026).',
+      fonte: 'Portaria MPS/MF 13/2026',
+      consultadoEm: '2026-10-05',
+    },
+    {
+      titulo: 'Dependente no Imposto de Renda',
+      tipoPrazo: 'sem_prazo',
+      descricao:
+        'O filho precisa de CPF para entrar como dependente. Dedução anual de R$ 2.275,08 por dependente (tabela de 2026). Vale até 21 anos, ou 24 se estiver cursando faculdade.',
+      fonte: 'Tabela do IRPF 2026',
+      consultadoEm: '2026-10-05',
+    },
+  ],
+  documentosProcurados: [
+    'Declaração de Nascido Vivo (via amarela)',
+    'Certidão de nascimento com CPF',
+    'Comprovante de situação cadastral do CPF da criança',
+    'Documento e CPF dos pais, e comprovante de residência',
+    'Certidão de casamento ou escritura de união estável',
+    'Cartão de vacinação ou Caderneta da Criança',
+    'Resultados dos testes neonatais',
+    'Cartão do plano, contrato e carta de inclusão do dependente',
+    'CTPS, carnês ou GPS, e comprovante de qualidade de segurado',
+    'Atestado médico com a data provável do parto',
+    'Termo de guarda ou sentença de adoção, se for o caso',
+    'Comprovante de adesão à Empresa Cidadã',
+    'Comprovante de renda e CadÚnico',
+    'Declaração de IR do ano anterior',
+    'Comprovante de matrícula ou frequência escolar',
+    'Passaporte dos pais e termos de autorização de viagem',
+  ],
+  naoVerificado: [
+    'Pré-natal e Caderneta da Gestante (fora desta pesquisa)',
+    'Regra de cada cartório e estado para o registro de nascimento',
+    'Procedimento de paternidade tardia',
+    'Valores atuais do Bolsa Família Primeira Infância',
+    'Pensão alimentícia e guarda (fora da v1)',
+  ],
+};

@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Acervo",
+    "slug": "acervo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "acervo",
+    "platforms": ["android", "ios"],
+    "android": {
+      "package": "br.com.lavinialencar.acervo"
+    },
+    "ios": {
+      "bundleIdentifier": "br.com.lavinialencar.acervo",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": ["expo-sqlite"]
+  }
+}

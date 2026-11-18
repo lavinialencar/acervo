@@ -1,0 +1,52 @@
+-- Esquema do banco local do Acervo.
+-- Modelo de grafo (ver docs/pesquisa/hub-vida-adulta-v1.md, "Modelo de dados"):
+-- cada tipo de no (pessoa, item, documento, evento, regra, orgao) vira uma linha
+-- em `nos`, com os campos especificos em `dados` (JSON). `arestas` liga os nos.
+--
+-- v0.1: sem sync, sem conta. Tudo neste banco fica so no aparelho.
+
+CREATE TABLE IF NOT EXISTS nos (
+  id TEXT PRIMARY KEY,
+  tipo TEXT NOT NULL CHECK (tipo IN ('pessoa', 'item', 'documento', 'evento', 'regra', 'orgao')),
+  dados TEXT NOT NULL, -- JSON com os campos especificos do tipo
+  criado_em TEXT NOT NULL,
+  atualizado_em TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_nos_tipo ON nos (tipo);
+
+CREATE TABLE IF NOT EXISTS arestas (
+  id TEXT PRIMARY KEY,
+  de_id TEXT NOT NULL REFERENCES nos (id) ON DELETE CASCADE,
+  para_id TEXT NOT NULL REFERENCES nos (id) ON DELETE CASCADE,
+  relacao TEXT NOT NULL, -- ex.: 'dono_de', 'documento_de', 'gerado_por_evento'
+  criado_em TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_arestas_de ON arestas (de_id);
+CREATE INDEX IF NOT EXISTS idx_arestas_para ON arestas (para_id);
+
+-- Central de pendencias: cada pendencia aponta pro no que a gerou (regra, evento, documento)
+-- e carrega sua propria data, pra funcionar sem depender so de notificacao
+-- (decisao de 05/10/2026: iOS limita a 64 notificacoes locais pendentes).
+CREATE TABLE IF NOT EXISTS pendencias (
+  id TEXT PRIMARY KEY,
+  titulo TEXT NOT NULL,
+  descricao TEXT,
+  data_vencimento TEXT NOT NULL,
+  tipo_prazo TEXT NOT NULL CHECK (tipo_prazo IN ('legal', 'regulamento', 'pratica', 'sem_prazo')),
+  origem_no_id TEXT REFERENCES nos (id) ON DELETE SET NULL,
+  concluida_em TEXT,
+  criado_em TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_pendencias_vencimento ON pendencias (data_vencimento);
+
+-- Ficha de emergencia: opt-in, nunca sincroniza (ver README, principio 2).
+-- Guardada separada do grafo para poder zerar ou exportar sozinha.
+CREATE TABLE IF NOT EXISTS ficha_emergencia (
+  id INTEGER PRIMARY KEY CHECK (id = 1), -- uma so ficha por aparelho na v0.1
+  ativa INTEGER NOT NULL DEFAULT 0,
+  dados TEXT NOT NULL DEFAULT '{}', -- JSON: nome, tipo sanguineo, alergias, contato, etc.
+  atualizado_em TEXT NOT NULL
+);
