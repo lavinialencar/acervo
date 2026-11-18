@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acervo — sua papelada, em dia</title>
+<meta name="description" content="O Acervo guarda a papelada da vida adulta e avisa o que vence, sempre dizendo de onde tirou a informação. Grátis, local e de código aberto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #15171C;
+    --papel: #FFFFFF;
+    --papel-fosco: #FAFAFB;
+    --papel-fosco-forte: #F4F4F6;
+    --linha: #ECECEF;
+    --texto-fraco: #5B5F68;
+    --texto-fraco-mais: #8A8D94;
+    --no: #3A4DE8;
+    --no-confirmado: #1F9D6C;
+    --no-atencao: #E2A33B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--papel);
+    color: var(--tinta);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 24px 0;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .marca { display: flex; align-items: center; gap: 10px; }
+  .marca span { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 56px 24px 48px;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    margin: 0;
+    max-width: 720px;
+  }
+  .hero p.sub {
+    font-size: clamp(16px, 2.4vw, 19px);
+    color: var(--texto-fraco);
+    max-width: 560px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .em-breve {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--papel-fosco-forte);
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-fraco);
+    margin-top: 4px;
+  }
+  .em-breve .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--no-atencao); }
+
+  section.principios {
+    background: var(--papel-fosco);
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+    padding: 56px 24px;
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .cartao-principio {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cartao-principio .pt { width: 10px; height: 10px; border-radius: 50%; }
+  .cartao-principio h3 { font-size: 15px; font-weight: 700; margin: 0; }
+  .cartao-principio p { font-size: 13.5px; color: var(--texto-fraco); margin: 0; line-height: 1.5; }
+
+  section.guias { padding: 64px 24px; max-width: 1040px; margin: 0 auto; }
+  section.guias h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+  section.guias > p { color: var(--texto-fraco); margin: 0 0 28px; font-size: 15px; }
+  .lista-guias { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cartao-guia {
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cartao-guia h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .cartao-guia p { margin: 0; font-size: 13px; color: var(--texto-fraco); line-height: 1.5; }
+  .selo-mini {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--no);
+    background: #E8EAFB;
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-top: 4px;
+  }
+
+  section.tela {
+    background: var(--tinta);
+    padding: 72px 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .mock-frame {
+    width: 300px;
+    background: var(--papel);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+  }
+  .mock-topo { padding: 34px 18px 6px; }
+  .mock-topo h4 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .mock-topo p { margin: 2px 0 0; font-size: 11.5px; color: var(--texto-fraco); }
+  .mock-item {
+    margin: 10px 14px;
+    padding: 12px 13px;
+    background: var(--papel-fosco);
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .mock-item .pt { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .mock-item .t { font-size: 12.5px; font-weight: 600; }
+  .mock-item .d { font-size: 10.5px; color: var(--texto-fraco-mais); margin-top: 2px; }
+
+  footer {
+    padding: 40px 24px 56px;
+    text-align: center;
+    color: var(--texto-fraco-mais);
+    font-size: 13px;
+  }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="marca">
+    <svg width="26" height="26" viewBox="0 0 104 104" aria-hidden="true">
+      <line x1="30" y1="34" x2="58" y2="22" stroke="#15171C" stroke-width="5"/>
+      <line x1="30" y1="34" x2="34" y2="68" stroke="#15171C" stroke-width="5"/>
+      <line x1="34" y1="68" x2="70" y2="76" stroke="#15171C" stroke-width="5"/>
+      <line x1="58" y1="22" x2="78" y2="48" stroke="#15171C" stroke-width="5"/>
+      <line x1="78" y1="48" x2="70" y2="76" stroke="#15171C" stroke-width="5"/>
+      <circle cx="30" cy="34" r="11" fill="#3A4DE8"/>
+      <circle cx="58" cy="22" r="8" fill="#1F9D6C"/>
+      <circle cx="78" cy="48" r="9" fill="#E2A33B"/>
+      <circle cx="34" cy="68" r="7" fill="#15171C"/>
+      <circle cx="70" cy="76" r="13" fill="#3A4DE8"/>
+    </svg>
+    <span>Acervo</span>
+  </div>
+</header>
+
+<section class="hero wrap" style="padding-left:0;padding-right:0;">
+  <h1>Sua papelada, em dia.</h1>
+  <p class="sub">O Acervo marca o evento que aconteceu com você, filho, multa, sinistro de seguro, e mostra os passos, os documentos e os prazos. Cada um com a lei ou a norma por trás, e a data em que foi conferido.</p>
+  <span class="em-breve"><span class="ponto"></span> Em breve nas lojas</span>
+</section>
+
+<section class="principios">
+  <div class="grade">
+    <div class="cartao-principio">
+      <span class="pt" style="background:var(--no);"></span>
+      <h3>Grátis e de código aberto</h3>
+      <p>Sem anúncio, sem comissão de indicação, nunca empurra a compra de nada.</p>
+    </div>
+    <div class="cartao-principio">
+      <span class="pt" style="background:var(--no-confirmado);"></span>
+      <h3>Seus dados ficam com você</h3>
+      <p>Tudo salvo só no seu aparelho. Sem conta, sem e-mail pra confirmar. Nunca guarda senha.</p>
+    </div>
+    <div class="cartao-principio">
+      <span class="pt" style="background:var(--no-atencao);"></span>
+      <h3>Informa, não aconselha</h3>
+      <p>Não calcula multa, benefício nem imposto. Não recomenda comprar seguro ou plano.</p>
+    </div>
+    <div class="cartao-principio">
+      <span class="pt" style="background:var(--tinta);"></span>
+      <h3>Toda regra, com fonte</h3>
+      <p>Lei, norma ou recomendação, nunca misturadas, sempre com a data em que foi conferida.</p>
+    </div>
+  </div>
+</section>
+
+<section class="guias wrap">
+  <h2>Os primeiros guias</h2>
+  <p>Cada guia só entra depois de alguém abrir a lei ou a norma oficial e conferir, palavra por palavra.</p>
+  <div class="lista-guias">
+    <div class="cartao-guia">
+      <h3>Filho: do parto ao primeiro ano</h3>
+      <p>Registro, plano de saúde, licença, vacinas e benefícios, passo a passo.</p>
+      <span class="selo-mini">8 PASSOS</span>
+    </div>
+    <div class="cartao-guia">
+      <h3>Aconteceu um sinistro</h3>
+      <p>O prazo da seguradora, o que guardar e o que fazer se ela recusar.</p>
+      <span class="selo-mini">6 PASSOS</span>
+    </div>
+    <div class="cartao-guia">
+      <h3>Recebi uma multa</h3>
+      <p>Da notificação ao recurso, com o prazo de cada etapa do processo.</p>
+      <span class="selo-mini">8 PASSOS</span>
+    </div>
+  </div>
+</section>
+
+<section class="tela">
+  <div class="mock-frame">
+    <div class="mock-topo">
+      <h4>Sua papelada, em dia.</h4>
+      <p>3 coisas pra resolver essa semana</p>
+    </div>
+    <div class="mock-item">
+      <span class="pt" style="background:var(--no-atencao);"></span>
+      <div>
+        <div class="t">Registro de nascimento</div>
+        <div class="d">vence em 3 dias · Lei 6.015/1973</div>
+      </div>
+    </div>
+    <div class="mock-item">
+      <span class="pt" style="background:var(--no);"></span>
+      <div>
+        <div class="t">Incluir no plano de saúde</div>
+        <div class="d">vence em 12 dias · Lei 9.656/1998</div>
+      </div>
+    </div>
+    <div class="mock-item" style="margin-bottom:24px;">
+      <span class="pt" style="background:var(--no-confirmado);"></span>
+      <div>
+        <div class="t">Teste do pezinho</div>
+        <div class="d">vence em 2 dias · recomendação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Acervo. Feito no Brasil, pra ser usado em português.</p>
+  <p>Sem anúncio, sem afiliado, sem indicação paga.</p>
+</footer>
+
+</body>
+</html>

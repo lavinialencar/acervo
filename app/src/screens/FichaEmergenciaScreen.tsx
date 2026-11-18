@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Alert } from 'react-native';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
+import { cor, raio } from '../theme/tokens';
 
 // Decisão de 05/10/2026: ficha de emergência é opt-in, campo a campo, com
 // aviso de que fica legível fora do app, e nunca vai pra nuvem (nem no sync
@@ -86,10 +87,10 @@ export function FichaEmergenciaScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { padding: 20, paddingBottom: 48 },
-  titulo: { fontSize: 24, fontWeight: '700' },
-  aviso: { fontSize: 13, color: '#8A5300', marginTop: 8, marginBottom: 16, lineHeight: 18 },
+  titulo: { fontSize: 24, fontWeight: '800', letterSpacing: -0.2, color: cor.tinta },
+  aviso: { fontSize: 13, color: '#B9801E', marginTop: 8, marginBottom: 16, lineHeight: 18 },
   linhaAtiva: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -97,35 +98,37 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#EEE',
+    borderColor: cor.linha,
     marginBottom: 16,
   },
-  linhaAtivaTexto: { fontSize: 15, fontWeight: '600' },
+  linhaAtivaTexto: { fontSize: 15, fontWeight: '600', color: cor.tinta },
   campo: { marginBottom: 14 },
-  rotulo: { fontSize: 12, color: '#666', marginBottom: 4 },
+  rotulo: { fontSize: 12, color: cor.textoFraco, marginBottom: 4 },
   input: {
     borderWidth: 1,
-    borderColor: '#DDD',
-    borderRadius: 8,
+    borderColor: cor.linha,
+    borderRadius: raio.pequeno,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
+    color: cor.tinta,
+    backgroundColor: cor.papelFosco,
   },
   inputMultilinha: { minHeight: 60, textAlignVertical: 'top' },
   previa: {
-    backgroundColor: '#1C1C1E',
-    borderRadius: 12,
+    backgroundColor: cor.tinta,
+    borderRadius: raio.card,
     padding: 16,
     marginTop: 8,
     marginBottom: 20,
   },
-  previaTitulo: { color: '#AAA', fontSize: 11, marginBottom: 8 },
-  previaTexto: { color: '#FFF', fontSize: 14, marginBottom: 2 },
+  previaTitulo: { color: '#9DA0A8', fontSize: 11, marginBottom: 8 },
+  previaTexto: { color: cor.papel, fontSize: 14, marginBottom: 2 },
   botaoSalvar: {
-    backgroundColor: '#1B5E20',
-    borderRadius: 10,
+    backgroundColor: cor.tinta,
+    borderRadius: raio.pequeno,
     paddingVertical: 14,
     alignItems: 'center',
   },
-  botaoSalvarTexto: { color: '#FFF', fontWeight: '600', fontSize: 15 },
+  botaoSalvarTexto: { color: cor.papel, fontWeight: '600', fontSize: 15 },
 });

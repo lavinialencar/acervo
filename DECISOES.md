@@ -67,13 +67,16 @@ Correções de fato que vieram dessa rodada, porque mudam o que o app pode afirm
 - **Diploma digital só é obrigatório pras instituições do Sistema Federal de Ensino**, e pedir a versão digital anula o diploma de papel — nenhum dos dois pontos estava no rascunho.
 - **O MED do Pix mudou de regra em 2026: o prazo de 80 dias ficou unificado** pra transação original e pra contestar devolução (antes eram 80 ou 30 dias, dependendo do caso).
 
-Nenhum dos 9 guias ainda tem o ok dela pra virar guia publicado no app — essa decisão de aprovar fica pendente, item 3 abaixo.
+## 18/11/2026, parte 3
+**Os 9 guias reconfirmados foram aprovados por ela pra entrar no app.** Decisão simples e direta ("aprova os 9 guias pra entrar no app"), sem recorte menor. Ficam pra integrar como dado estruturado (`app/src/data/guias/*.ts`), no mesmo formato dos 3 guias da v0.1 (filho, sinistro, multa): perda de documento/golpe, mudança de endereço, aposentadoria, renda de autônomo, cancelamento de serviço, marca e sociedade, diploma digital/e-MEC, pré-natal, pensão por morte/inventário. Isso amplia o motor de guias de 3 pra 12 guias.
+
+## 19/11/2026
+**Identidade visual aprovada: Direção D, "Nós" (grafo).** Três direções com metáfora de papel (carimbo de cartório, fichário, régua) foram feitas e recusadas por ela ("odiei tudo, não parece identidade de aplicativo"). A direção aprovada nasceu de duas referências que ela apontou na hora: Evernote (já tinha sido capturado antes, `docs/pesquisa/referencias-design.md`) e Arc Browser / Linear. Sistema completo em `DESIGN.md`, na raiz do repositório. Paleta aplicada nos 5 componentes de tela que já existiam no código. LP em `site/index.html`. Texto de loja em `docs/loja/descricao-lojas.md`. Briefing de arte final (ícone, prints de loja, feature graphic) em `docs/design/briefing-antigravity.md`, pronto pra produção, ainda não enviado.
 
 ## Decisões abertas
 1. **Licença dos dados de regras** (guias de evento, prazos, fontes oficiais), separada da licença do código (GPL-3.0/AGPL-3.0). Aberta desde 05/10/2026, levantada de novo em 10/11.
 2. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
-3. **Aprovar os 9 guias reconfirmados pra virarem guia publicado no app.** Pesquisa feita e confirmada em fonte oficial (18/11/2026, ver acima); falta só a decisão dela de incluir cada um na v1 (ou v0.1, se achar que algum merece entrar já).
-4. Pontas que ficaram sem fonte mesmo na reconferência de hoje (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
+3. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).

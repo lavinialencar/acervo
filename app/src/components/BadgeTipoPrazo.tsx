@@ -1,41 +1,37 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TipoPrazo } from '../types/modelo';
+import { corSeloPrazo } from '../theme/tokens';
 
 // Decisão de 05/10/2026: "o app nunca trata recomendação como obrigação".
 // Esse selo é o que torna essa regra visível na tela, não só no dado.
+// Paleta própria (DESIGN.md secção 2): semântica de conteúdo, não cor de marca.
 const ROTULO: Record<TipoPrazo, string> = {
-  legal: 'Prazo legal',
+  legal: 'Legal',
   regulamento: 'Norma',
-  pratica: 'Recomendação',
+  pratica: 'Recomend.',
   sem_prazo: 'Sem prazo',
 };
 
-const COR: Record<TipoPrazo, string> = {
-  legal: '#B3261E',
-  regulamento: '#8A5300',
-  pratica: '#1B5E20',
-  sem_prazo: '#555555',
-};
-
 export function BadgeTipoPrazo({ tipo }: { tipo: TipoPrazo }) {
+  const paleta = corSeloPrazo[tipo];
   return (
-    <View style={[styles.badge, { borderColor: COR[tipo] }]}>
-      <Text style={[styles.texto, { color: COR[tipo] }]}>{ROTULO[tipo]}</Text>
+    <View style={[styles.badge, { backgroundColor: paleta.fundo }]}>
+      <Text style={[styles.texto, { color: paleta.texto }]}>{ROTULO[tipo]}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   badge: {
-    borderWidth: 1,
-    borderRadius: 999,
+    borderRadius: 6,
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 3,
     alignSelf: 'flex-start',
   },
   texto: {
-    fontSize: 11,
-    fontWeight: '600',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.04,
   },
 });

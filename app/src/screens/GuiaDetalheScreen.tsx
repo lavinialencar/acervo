@@ -7,6 +7,7 @@ import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
 import { marcarEvento } from '../logic/marcarEvento';
+import { cor, raio } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 
@@ -138,13 +139,13 @@ function formatarDataBR(isoCurto: string): string {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { padding: 20, paddingBottom: 48 },
-  titulo: { fontSize: 24, fontWeight: '700' },
-  resumo: { fontSize: 14, color: '#555', marginTop: 6, marginBottom: 20 },
+  titulo: { fontSize: 24, fontWeight: '800', letterSpacing: -0.2, color: cor.tinta },
+  resumo: { fontSize: 14, color: cor.textoFraco, marginTop: 6, marginBottom: 20 },
   passo: {
     borderTopWidth: 1,
-    borderTopColor: '#EEE',
+    borderTopColor: cor.linha,
     paddingVertical: 14,
   },
   passoCabecalho: {
@@ -153,47 +154,50 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 8,
   },
-  passoTitulo: { fontSize: 15, fontWeight: '600', flex: 1 },
-  passoDescricao: { fontSize: 13, color: '#333', marginTop: 6, lineHeight: 19 },
-  passoDocumentos: { fontSize: 12, color: '#666', marginTop: 6 },
+  passoTitulo: { fontSize: 15, fontWeight: '600', flex: 1, color: cor.tinta },
+  passoDescricao: { fontSize: 13, color: '#3A3D42', marginTop: 6, lineHeight: 19 },
+  passoDocumentos: { fontSize: 12, color: cor.textoFraco, marginTop: 6 },
   fonteLinha: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
-  fonteTexto: { fontSize: 11, color: '#888', flex: 1 },
-  fonteLink: { fontSize: 11, color: '#1B5E20', fontWeight: '600' },
-  aviso: { fontSize: 11, color: '#8A5300', marginTop: 6, fontStyle: 'italic' },
+  fonteTexto: { fontSize: 11, color: cor.textoFracoMais, flex: 1 },
+  fonteLink: { fontSize: 11, color: cor.no, fontWeight: '600' },
+  aviso: { fontSize: 11, color: '#B9801E', marginTop: 6, fontStyle: 'italic' },
   secao: { marginTop: 24 },
-  secaoTitulo: { fontSize: 15, fontWeight: '700', marginBottom: 8 },
-  item: { fontSize: 13, color: '#444', marginBottom: 4 },
-  itemAviso: { fontSize: 13, color: '#8A5300', marginBottom: 4 },
+  secaoTitulo: { fontSize: 15, fontWeight: '700', marginBottom: 8, color: cor.tinta },
+  item: { fontSize: 13, color: '#3A3D42', marginBottom: 4 },
+  itemAviso: { fontSize: 13, color: '#B9801E', marginBottom: 4 },
   marcarBloco: {
-    backgroundColor: '#F5F5F5',
-    borderRadius: 12,
+    backgroundColor: cor.papelFosco,
+    borderRadius: raio.card,
     padding: 16,
     marginBottom: 20,
+    borderWidth: 1,
+    borderColor: cor.linha,
   },
   botaoMarcar: {
-    backgroundColor: '#1B5E20',
-    borderRadius: 10,
+    backgroundColor: cor.tinta,
+    borderRadius: raio.pequeno,
     paddingVertical: 12,
     alignItems: 'center',
   },
-  botaoMarcarTexto: { color: '#FFF', fontWeight: '600', fontSize: 14 },
+  botaoMarcarTexto: { color: cor.papel, fontWeight: '600', fontSize: 14 },
   botaoMarcarSecundario: {
-    borderRadius: 10,
+    borderRadius: raio.pequeno,
     paddingVertical: 12,
     alignItems: 'center',
     flex: 1,
   },
-  botaoMarcarSecundarioTexto: { color: '#555', fontWeight: '600', fontSize: 14 },
-  marcarRotulo: { fontSize: 12, color: '#666', marginBottom: 6 },
+  botaoMarcarSecundarioTexto: { color: cor.textoFraco, fontWeight: '600', fontSize: 14 },
+  marcarRotulo: { fontSize: 12, color: cor.textoFraco, marginBottom: 6 },
   marcarInput: {
     borderWidth: 1,
-    borderColor: '#DDD',
-    borderRadius: 8,
+    borderColor: cor.linha,
+    borderRadius: raio.pequeno,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
-    backgroundColor: '#FFF',
+    backgroundColor: cor.papel,
     marginBottom: 10,
+    color: cor.tinta,
   },
   marcarBotoes: { flexDirection: 'row', gap: 10 },
 });

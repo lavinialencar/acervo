@@ -5,6 +5,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { listarPendencias, concluirPendencia, PendenciaRow } from '../db';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
+import { cor, raio } from '../theme/tokens';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
@@ -31,15 +32,34 @@ export function CentralScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.cabecalho}>
-        <Text style={styles.titulo}>Acervo</Text>
-        <Text style={styles.subtitulo}>O que vence, ordenado por data</Text>
+        <Text style={styles.titulo}>Sua papelada, em dia.</Text>
+        <Text style={styles.subtitulo}>
+          {pendencias.length > 0
+            ? `${pendencias.length} coisa${pendencias.length > 1 ? 's' : ''} pra resolver`
+            : 'O que vence, ordenado por data'}
+        </Text>
+      </View>
+
+      <View style={styles.atalhos}>
+        <Pressable
+          style={[styles.atalho, styles.atalhoPrimario]}
+          onPress={() => navigation.navigate('Guias')}
+        >
+          <Text style={styles.atalhoTextoPrimario}>Guias por evento</Text>
+        </Pressable>
+        <Pressable
+          style={[styles.atalho, styles.atalhoSecundario]}
+          onPress={() => navigation.navigate('FichaEmergencia')}
+        >
+          <Text style={styles.atalhoTextoSecundario}>Ficha de emergência</Text>
+        </Pressable>
       </View>
 
       <FlatList
         data={pendencias}
         keyExtractor={(item) => item.id}
         refreshControl={<RefreshControl refreshing={carregando} onRefresh={carregar} />}
-        contentContainerStyle={pendencias.length === 0 ? styles.listaVazia : undefined}
+        contentContainerStyle={pendencias.length === 0 ? styles.listaVazia : styles.lista}
         ListEmptyComponent={
           <View style={styles.vazio}>
             <Text style={styles.vazioTexto}>Nada pendente ainda.</Text>
@@ -50,6 +70,7 @@ export function CentralScreen() {
         }
         renderItem={({ item }) => (
           <Pressable style={styles.cartao} onPress={() => concluirPendencia(item.id).then(carregar)}>
+            <View style={styles.cartaoPonto} />
             <View style={styles.cartaoTexto}>
               <Text style={styles.cartaoTitulo}>{item.titulo}</Text>
               {item.descricao ? <Text style={styles.cartaoDescricao}>{item.descricao}</Text> : null}
@@ -59,18 +80,6 @@ export function CentralScreen() {
           </Pressable>
         )}
       />
-
-      <View style={styles.rodape}>
-        <Pressable style={styles.botao} onPress={() => navigation.navigate('Guias')}>
-          <Text style={styles.botaoTexto}>Guias por evento</Text>
-        </Pressable>
-        <Pressable
-          style={[styles.botao, styles.botaoSecundario]}
-          onPress={() => navigation.navigate('FichaEmergencia')}
-        >
-          <Text style={[styles.botaoTexto, styles.botaoTextoSecundario]}>Ficha de emergência</Text>
-        </Pressable>
-      </View>
     </View>
   );
 }
@@ -81,36 +90,37 @@ function formatarData(iso: string): string {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
-  cabecalho: { padding: 20, paddingTop: 56 },
-  titulo: { fontSize: 28, fontWeight: '700' },
-  subtitulo: { fontSize: 14, color: '#666', marginTop: 4 },
+  container: { flex: 1, backgroundColor: cor.papel },
+  cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 4 },
+  titulo: { fontSize: 28, fontWeight: '800', letterSpacing: -0.3, color: cor.tinta },
+  subtitulo: { fontSize: 14, color: cor.textoFraco, marginTop: 4 },
+  atalhos: { flexDirection: 'row', gap: 10, paddingHorizontal: 24, paddingTop: 18, paddingBottom: 6 },
+  atalho: { flex: 1, borderRadius: raio.card, padding: 16, minHeight: 72, justifyContent: 'flex-end' },
+  atalhoPrimario: { backgroundColor: cor.no },
+  atalhoSecundario: { backgroundColor: cor.papelFoscoForte },
+  atalhoTextoPrimario: { color: cor.papel, fontWeight: '600', fontSize: 14 },
+  atalhoTextoSecundario: { color: cor.tinta, fontWeight: '600', fontSize: 14 },
+  lista: { paddingTop: 8, paddingBottom: 24 },
   listaVazia: { flexGrow: 1, justifyContent: 'center' },
   vazio: { alignItems: 'center', padding: 32 },
-  vazioTexto: { fontSize: 16, fontWeight: '600' },
-  vazioSubtexto: { fontSize: 13, color: '#777', marginTop: 6, textAlign: 'center' },
+  vazioTexto: { fontSize: 16, fontWeight: '600', color: cor.tinta },
+  vazioSubtexto: { fontSize: 13, color: cor.textoFraco, marginTop: 6, textAlign: 'center' },
   cartao: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'flex-start',
-    padding: 16,
+    gap: 12,
+    padding: 14,
+    paddingHorizontal: 16,
     marginHorizontal: 16,
     marginVertical: 6,
-    borderRadius: 12,
-    backgroundColor: '#F5F5F5',
+    borderRadius: raio.card,
+    backgroundColor: cor.papelFosco,
+    borderWidth: 1,
+    borderColor: cor.linha,
   },
-  cartaoTexto: { flex: 1, paddingRight: 12 },
-  cartaoTitulo: { fontSize: 16, fontWeight: '600' },
-  cartaoDescricao: { fontSize: 13, color: '#555', marginTop: 2 },
-  cartaoData: { fontSize: 12, color: '#888', marginTop: 6 },
-  rodape: { padding: 16, gap: 10 },
-  botao: {
-    backgroundColor: '#1B5E20',
-    borderRadius: 10,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  botaoSecundario: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#B3261E' },
-  botaoTexto: { color: '#FFFFFF', fontWeight: '600', fontSize: 15 },
-  botaoTextoSecundario: { color: '#B3261E' },
+  cartaoPonto: { width: 10, height: 10, borderRadius: 5, backgroundColor: cor.no, marginTop: 5 },
+  cartaoTexto: { flex: 1 },
+  cartaoTitulo: { fontSize: 15, fontWeight: '600', color: cor.tinta },
+  cartaoDescricao: { fontSize: 12.5, color: cor.textoFracoMais, marginTop: 2 },
+  cartaoData: { fontSize: 12.5, color: cor.textoFracoMais, marginTop: 4 },
 });

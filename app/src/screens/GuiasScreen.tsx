@@ -4,6 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { guias } from '../data/guias';
 import { RootStackParamList } from '../navigation/types';
+import { cor, raio } from '../theme/tokens';
 
 // Decisão de 05/10/2026: motor de guias com os 3 que já têm pesquisa com
 // fonte na v0.1: filho, sinistro e multa. "Guia sem fonte é pior que guia nenhum."
@@ -35,18 +36,20 @@ export function GuiasScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: cor.papel },
   cabecalho: { padding: 20, paddingTop: 24 },
-  titulo: { fontSize: 24, fontWeight: '700' },
-  subtitulo: { fontSize: 13, color: '#666', marginTop: 4 },
+  titulo: { fontSize: 24, fontWeight: '800', letterSpacing: -0.2, color: cor.tinta },
+  subtitulo: { fontSize: 13, color: cor.textoFraco, marginTop: 4 },
   cartao: {
     padding: 16,
     marginHorizontal: 16,
     marginVertical: 6,
-    borderRadius: 12,
-    backgroundColor: '#F5F5F5',
+    borderRadius: raio.card,
+    backgroundColor: cor.papelFosco,
+    borderWidth: 1,
+    borderColor: cor.linha,
   },
-  cartaoTitulo: { fontSize: 17, fontWeight: '600' },
-  cartaoResumo: { fontSize: 13, color: '#555', marginTop: 4 },
-  cartaoPassos: { fontSize: 12, color: '#888', marginTop: 8 },
+  cartaoTitulo: { fontSize: 17, fontWeight: '600', color: cor.tinta },
+  cartaoResumo: { fontSize: 13, color: cor.textoFraco, marginTop: 4 },
+  cartaoPassos: { fontSize: 12, color: cor.textoFracoMais, marginTop: 8 },
 });
