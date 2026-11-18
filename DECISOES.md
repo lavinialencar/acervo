@@ -25,19 +25,42 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **Radar de futuro distante:** só gerenciador de senha, notas e controle financeiro.
 - **Pesquisa antes de opinar.** Opinião de mercado ou regra legal sem pesquisa a fundo é palpite e não entra.
 - **O GitHub é a fonte da verdade do projeto.** O Br[AI]n guarda pesquisa e decisões como arquivo. Repositório privado até haver revisão de dado pessoal.
-- **Nome provisório:** "App Vida Adulta", pendente. O nome da pasta no Br[AI]n e o do repositório mudam quando a autora escolher o nome definitivo, a partir dos traços e valores dela, não de variação do nome.
+- **Nome provisório, na época:** "App Vida Adulta". Fechado ainda hoje, ver "Confirmado em sessão de 05/10/2026" abaixo: o nome oficial é **Acervo**.
+
+## Confirmado em sessão de 05/10/2026
+- **Estados do primeiro pacote de regras: Pará e São Paulo.** Fechado, não é mais decisão aberta.
+- **Licença do código: GPL-3.0.** Motivo dela: medo real de alguém pegar o código, fechar e cobrar sem avisar. GPL-3.0 obriga quem distribuir versão modificada a manter aberto também. Licença dos dados de regras fica separada, ainda não decidida.
+- **Nome oficial: Acervo.** Percurso: nomes ligados aos traços dela (descartado, foco só no app), cuidado/proteção ("Zelo", já é nome de 4 apps BR), expressão do dia a dia ("Pingos", "Trinques"), verbo em 1ª pessoa estilo Nubank/Creditas/QuintoAndar ("Avisei", "Reuni", "Compilei") até ela apontar que o foco real é centralizar, não avisar. "Acervo" (coleção organizada de documentos importantes) foi o nome que bateu. Concorrente achado na pesquisa, "Guarda Digital", tem foco em sucessão e cofre de senha, eixo diferente do Acervo (vida em curso, não pós-morte). Pasta no Br[AI]n já renomeada e movida pra raiz do Drive por ela; repositório no GitHub também já renomeado pra `acervo`.
+- **Recorte da v0.1 aprovado**, com a família como herói e os três guias iniciais.
+- **Princípio "Guardar não basta" virou preferência, não regra fixa.** Guardar simples, só pra não perder, também é válido quando é só isso que a pessoa precisa; não precisa virar feature mais complexa. Transformar em saída útil continua sendo o padrão, sempre que der.
+
+## Confirmado em sessão de 05/10/2026, parte 2
+- **9 guias de evento de vida pesquisados em rascunho**, pedido dela: perda de documento/golpe, mudança de endereço, aposentadoria, renda de autônomo, cancelamento de serviço, marca e sociedade, diploma digital/e-MEC, pré-natal, pensão por morte/inventário. Todos em `docs/pesquisa/guia-*.md`.
+- **Bloqueio de rede achado nesta sessão: gov.br inteiro (e boa parte de outros domínios) ficou inacessível** pro proxy do ambiente, em todos os 9 agentes de pesquisa. Nenhum fato dos 9 guias é `[li na fonte]`, tudo ficou `[terceiro]` (via busca) ou `[não verifiquei]`. **Nenhum dos 9 está pronto pra virar regra do app**, pela própria regra do `AGENTS.md` (guia sem fonte lida não entra). Precisa de sessão sem esse bloqueio pra reabrir cada fonte oficial e confirmar.
 
 ## 10/11/2026
-- **Recorte da v0.1 aprovado como estava** (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-- **Nome definitivo: Acervo.** Deixa de ser "App Vida Adulta". README atualizado; a pasta de origem no Br[AI]n já se chamava `acervo.md`, sem precisar renomear.
-- **Estados do primeiro pacote de avisos: Pará e São Paulo**, confirmado.
-- **Item "notas" removido do radar de futuro distante.** O radar de futuro distante fica só com gerenciador de senha (parceria) e controle financeiro; ver `docs/pesquisa/hub-vida-adulta-radar.md`.
+Sessão em que a autora reconfirmou nome, licença do código, estados e recorte (já fechados em 05/10, ver acima, sem mudança) e resolveu duas pendências novas:
+- **Item "notas" removido do radar de futuro distante.** Era dúvida em aberto desde 05/10 ("é gerenciador de notas?"); decisão: tira do radar em vez de confirmar. O radar de futuro distante fica só com gerenciador de senha (parceria) e controle financeiro; ver `docs/pesquisa/hub-vida-adulta-radar.md`.
+- **Licença dos dados de regras colocada como pendência explícita pro futuro**, separada da licença do código.
 
 ## 12/11/2026
-- **Licença do código revista: GPL-3.0 pro app local (sem CLA) e AGPL-3.0 pro servidor de sync.** A CLA de 10/11 foi descartada: ela só valeria se a autora quisesse vender uma versão fechada, e o modelo real é cobrar pelo serviço de sync hospedado, não pelo código. AGPL no servidor trava quem quisesse rodar uma cópia do servidor de sync sem devolver as melhorias à comunidade (mesmo motivo de Nextcloud e Mastodon).
+- **Licença do código revista: GPL-3.0 pro app local (sem CLA) e AGPL-3.0 pro servidor de sync.** Uma CLA chegou a ser cogitada nesta sessão, mas foi descartada: ela só valeria se a autora quisesse vender uma versão fechada, e o modelo real é cobrar pelo serviço de sync hospedado, não pelo código. AGPL no servidor trava quem quisesse rodar uma cópia do servidor de sync sem devolver as melhorias à comunidade (mesmo motivo de Nextcloud e Mastodon).
 - **Modelo de monetização muda: entra assinatura paga de sincronização entre aparelhos**, além da doação. Revisa a decisão de 03/10 ("sem venda"); o app em si continua grátis e aberto, só o serviço de sync hospedado é pago. Autohospedar o servidor de sync continua possível e grátis, por ser AGPL.
 - **Ficha de emergência e dado de saúde nunca entram no sync.** Ficam sempre só locais, confirmando o princípio 2 do README e a decisão de 05/10 sobre a ficha de emergência. Só o resto do acervo sincroniza.
 
+## 18/11/2026
+- **Código do app autorizado** ("me ajuda a fazer ele nascer, de fato"). Primeiro esqueleto em `app/`: Expo, React Native, TypeScript, SQLite local. Detalhe técnico no histórico do git, não aqui.
+- **Motor de guias com data real:** marcar quando um evento aconteceu gera pendências na central com vencimento calculado, pros passos que têm prazo relativo claro. Aplicado ao guia "filho" (registro em 15 dias, plano de saúde em 30, teste do pezinho em 5).
+
 ## Decisões abertas
-1. Licença dos dados de regras (guias de evento, prazos, fontes oficiais): GPL-3.0 do código, CC-BY-SA, ou outra. Pendente por decisão da autora em 10/11/2026.
-2. Se o sync (fora da ficha de emergência e saúde) vai ser cifrado de ponta a ponta ou não. Levantado em 12/11/2026, ainda sem decisão.
+1. **Licença dos dados de regras** (guias de evento, prazos, fontes oficiais), separada da licença do código (GPL-3.0/AGPL-3.0). Aberta desde 05/10/2026, levantada de novo em 10/11.
+2. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
+3. **Confirmar os 9 guias pesquisados em bruto em fonte oficial** (perda de documento/golpe, mudança de endereço, aposentadoria, renda de autônomo, cancelamento de serviço, marca e sociedade, diploma digital/e-MEC, pré-natal, pensão por morte/inventário), numa sessão sem o bloqueio de rede a gov.br que travou a pesquisa de 05/10.
+
+## Resolvidas, fora de dúvida
+- **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
+- **Recorte da v0.1:** família como herói, guias filho/sinistro/multa (05/10/2026, reconfirmado 10/11).
+- **Licença do código:** GPL-3.0 no app, AGPL-3.0 no servidor de sync, sem CLA (05/10 e revisado em 12/11/2026).
+- **Estados do primeiro pacote:** Pará e São Paulo (05/10/2026, reconfirmado 10/11).
+- **"Notas" no radar distante:** removido, não é mais dúvida (10/11/2026).
+- **Repositório GitHub:** já se chama `acervo`, renomeação feita.
