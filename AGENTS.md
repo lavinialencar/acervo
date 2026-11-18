@@ -4,7 +4,7 @@ Regras para quem trabalha neste repositório, pessoas e agentes de IA.
 
 ## Estado do projeto
 
-Só conceito e pesquisa. **Não escrever código de app, não criar projeto de app e não instalar dependências** até a autora pedir claramente. Docs e arquivos de dados (regras, guias) são bem-vindos.
+**Código autorizado a partir de 18/11/2026** (pedido claro dela: "me ajuda a fazer ele nascer, de fato"). O app vive em `app/` (Expo, React Native, TypeScript). Antes dessa data era só conceito e pesquisa; essa regra fica registrada como histórico, não mais como bloqueio.
 
 ## Idioma e estilo
 

@@ -1,10 +1,8 @@
-# App Vida Adulta (nome provisório)
-
-> **O nome deste repositório e do projeto é provisório e vai mudar.** "App Vida Adulta" é só um nome genérico até a autora escolher o definitivo. Ao renomear, atualizar também a pasta de origem no Br[AI]n.
+# Acervo
 
 Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada da vida adulta, avisa o que vence e, a cada evento da vida (filho, sinistro, multa, divórcio, mudança...), diz o que fazer, em que prazo e com quais documentos, apontando sempre o app ou órgão oficial.
 
-**Status:** conceito e pesquisa. **Não há código ainda e não vai haver até a autora pedir claramente.**
+**Status:** conceito e pesquisa, recorte da v0.1 aprovado em 10/11/2026. **Não há código ainda e não vai haver até a autora pedir claramente.**
 
 ## O que há aqui
 
@@ -18,7 +16,7 @@ Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada
 ## Princípios
 
 1. Facilitar o máximo: centralizar o que der e apontar pro oficial quando ele é melhor.
-2. Dados locais; nada pessoal sobe pra nuvem.
+2. Dados locais por padrão; nada pessoal sobe pra nuvem sem a pessoa optar. Exceção: sync pago entre aparelhos (decisão de 12/11/2026), opcional, autohospedável, e que nunca leva ficha de emergência nem dado de saúde.
 3. O app nunca guarda senha.
 4. Não vira controle financeiro (só overview de onde estão bancos e investimentos).
 5. Informa, não aconselha. Toda regra mostra norma, fonte e data. Guia sem fonte não entra.

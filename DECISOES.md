@@ -27,9 +27,17 @@ Ordem cronológica. Cada decisão é da autora, salvo indicação. Detalhe e con
 - **O GitHub é a fonte da verdade do projeto.** O Br[AI]n guarda pesquisa e decisões como arquivo. Repositório privado até haver revisão de dado pessoal.
 - **Nome provisório:** "App Vida Adulta", pendente. O nome da pasta no Br[AI]n e o do repositório mudam quando a autora escolher o nome definitivo, a partir dos traços e valores dela, não de variação do nome.
 
+## 10/11/2026
+- **Recorte da v0.1 aprovado como estava** (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
+- **Nome definitivo: Acervo.** Deixa de ser "App Vida Adulta". README atualizado; a pasta de origem no Br[AI]n já se chamava `acervo.md`, sem precisar renomear.
+- **Estados do primeiro pacote de avisos: Pará e São Paulo**, confirmado.
+- **Item "notas" removido do radar de futuro distante.** O radar de futuro distante fica só com gerenciador de senha (parceria) e controle financeiro; ver `docs/pesquisa/hub-vida-adulta-radar.md`.
+
+## 12/11/2026
+- **Licença do código revista: GPL-3.0 pro app local (sem CLA) e AGPL-3.0 pro servidor de sync.** A CLA de 10/11 foi descartada: ela só valeria se a autora quisesse vender uma versão fechada, e o modelo real é cobrar pelo serviço de sync hospedado, não pelo código. AGPL no servidor trava quem quisesse rodar uma cópia do servidor de sync sem devolver as melhorias à comunidade (mesmo motivo de Nextcloud e Mastodon).
+- **Modelo de monetização muda: entra assinatura paga de sincronização entre aparelhos**, além da doação. Revisa a decisão de 03/10 ("sem venda"); o app em si continua grátis e aberto, só o serviço de sync hospedado é pago. Autohospedar o servidor de sync continua possível e grátis, por ser AGPL.
+- **Ficha de emergência e dado de saúde nunca entram no sync.** Ficam sempre só locais, confirmando o princípio 2 do README e a decisão de 05/10 sobre a ficha de emergência. Só o resto do acervo sincroniza.
+
 ## Decisões abertas
-1. Aprovar o recorte da v0.1 (família como herói; guias filho, sinistro e multa; leitores de QR, boleto e Pix; avisos pra Pará e São Paulo; ficha de emergência).
-2. Nome do app.
-3. Licença do código (Apache-2.0 ou GPL com CLA) e dos dados de regras.
-4. Estados do primeiro pacote (Pará e São Paulo?).
-5. Confirmar se "notas" no radar distante é gerenciador de notas.
+1. Licença dos dados de regras (guias de evento, prazos, fontes oficiais): GPL-3.0 do código, CC-BY-SA, ou outra. Pendente por decisão da autora em 10/11/2026.
+2. Se o sync (fora da ficha de emergência e saúde) vai ser cifrado de ponta a ponta ou não. Levantado em 12/11/2026, ainda sem decisão.
