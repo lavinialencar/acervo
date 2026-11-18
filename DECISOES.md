@@ -52,10 +52,28 @@ Sessão em que a autora reconfirmou nome, licença do código, estados e recorte
 - **Código do app autorizado** ("me ajuda a fazer ele nascer, de fato"). Primeiro esqueleto em `app/`: Expo, React Native, TypeScript, SQLite local. Detalhe técnico no histórico do git, não aqui.
 - **Motor de guias com data real:** marcar quando um evento aconteceu gera pendências na central com vencimento calculado, pros passos que têm prazo relativo claro. Aplicado ao guia "filho" (registro em 15 dias, plano de saúde em 30, teste do pezinho em 5).
 
+## 18/11/2026, parte 2
+**Os 9 guias pesquisados em 05/10 foram reconferidos em fonte oficial**, por 9 agentes em paralelo, cada um abrindo e lendo de verdade a lei, decreto, resolução ou página oficial (Planalto, gov.br, BCB, Anatel, INPI, TSE), sem o bloqueio de rede que travou a pesquisa original. Cada arquivo `docs/pesquisa/guia-*.md` tem a nota "Reconferido em 18/11/2026" e, seção por seção, diz o que virou `[li na fonte]` e o que continua `[terceiro]`/`[não verifiquei]` (algumas páginas bloquearam por CAPTCHA ou exigiram login; ninguém tentou contornar).
+
+Correções de fato que vieram dessa rodada, porque mudam o que o app pode afirmar:
+- **CNH e CRLV não têm o mesmo prazo.** O CTB art. 123 §2º fixa 30 dias só pro CRLV (veículo); não existe prazo numérico pra CNH no próprio CTB. Guia "mudança de endereço" corrigido.
+- **Prazo de registro de óbito é o art. 78 da Lei 6.015/1973, não o art. 77** (o 77 só exige certidão pra sepultamento). Correção encontrada por mim antes de despachar os agentes, confirmada na fonte pelo agente do guia de pensão/inventário.
+- **O art. 195 da Lei 9.279/96 não tipifica o uso indevido do símbolo "®"** (nem o inciso III nem o XIII, que fala de patente e desenho industrial, não marca). Guia "marca e sociedade" corrigido; o enquadramento mais defensável vira CDC art. 37 §1º, só em tese.
+- **Não existe isenção de taxa de 2ª via de RG por B.O. de furto/roubo no Poupatempo** (SP) — só idade, desemprego, hipossuficiência e desastre natural. O rascunho de 05/10 tinha essa isenção errada. Guia "perda de documento/golpe" corrigido.
+- **A Lei estadual SP 15.293/2014 isenta taxa de 2ª via por desastre natural pra RG e CNH**, não só CNH como o rascunho dizia.
+- **Teto do MEI já tem lei nova**: LC 238/2026, sancionada, eleva pra R$ 110 mil em 2027 e R$ 140 mil em 2028. Não existia em 05/10.
+- **O nome certo do sistema da Receita Federal na Redesim é "Coletor Nacional"**, não "MAT" como o rascunho supunha.
+- **Existe prazo legal pra Junta Comercial decidir um registro de LTDA: 2 dias úteis** (Lei 8.934/1994 art. 42 §2º, com a redação da Lei 13.874/2019), não só estimativa de prática como o rascunho dizia.
+- **Diploma digital só é obrigatório pras instituições do Sistema Federal de Ensino**, e pedir a versão digital anula o diploma de papel — nenhum dos dois pontos estava no rascunho.
+- **O MED do Pix mudou de regra em 2026: o prazo de 80 dias ficou unificado** pra transação original e pra contestar devolução (antes eram 80 ou 30 dias, dependendo do caso).
+
+Nenhum dos 9 guias ainda tem o ok dela pra virar guia publicado no app — essa decisão de aprovar fica pendente, item 3 abaixo.
+
 ## Decisões abertas
 1. **Licença dos dados de regras** (guias de evento, prazos, fontes oficiais), separada da licença do código (GPL-3.0/AGPL-3.0). Aberta desde 05/10/2026, levantada de novo em 10/11.
 2. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
-3. **Confirmar os 9 guias pesquisados em bruto em fonte oficial** (perda de documento/golpe, mudança de endereço, aposentadoria, renda de autônomo, cancelamento de serviço, marca e sociedade, diploma digital/e-MEC, pré-natal, pensão por morte/inventário), numa sessão sem o bloqueio de rede a gov.br que travou a pesquisa de 05/10.
+3. **Aprovar os 9 guias reconfirmados pra virarem guia publicado no app.** Pesquisa feita e confirmada em fonte oficial (18/11/2026, ver acima); falta só a decisão dela de incluir cada um na v1 (ou v0.1, se achar que algum merece entrar já).
+4. Pontas que ficaram sem fonte mesmo na reconferência de hoje (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).

@@ -1,109 +1,117 @@
 # Guia "Virei autônomo / comecei a ter renda de autônomo", pesquisa de 05/10/2026
 
+**Reconferido em 18/11/2026, com acesso normal à rede.**
+
 Pesquisa pro guia de evento de vida "virei autônomo". Cobre carnê-leão, diferença autônomo x MEI, INSS contribuinte individual, recibo/nota de autônomo e obrigatoriedade de declarar o IRPF. **Nenhum valor de imposto ou contribuição foi calculado**, só a obrigação formal, conforme pedido.
 
-## Aviso importante sobre o método desta rodada
+## Nota sobre esta reconferência (18/11/2026)
 
-Nesta sessão o acesso direto a qualquer página (ferramenta de leitura de URL) voltou bloqueado pelo proxy de rede do ambiente — **inclusive para domínios `gov.br`** (`www.gov.br`, `receita.economia.gov.br`, `www.planalto.gov.br`), e também para domínios fora do governo usados como teste (`jusbrasil.com.br`, `pt.wikipedia.org`, `example.com`). Ou seja, não é bloqueio específico da Receita ou do INSS: a ferramenta de leitura de página não funcionou pra nenhum site nesta rodada. Tentei a Receita Federal (Carnê-Leão), o INSS (quem deve contribuir) e o gov.br/MEI; todas as tentativas de abrir essas páginas retornaram erro de bloqueio de rede (`EGRESS_BLOCKED`), nunca cheguei a ler o conteúdo.
-
-Por isso, **nenhum fato deste arquivo tem o rótulo `[li na fonte]`** nesta rodada. O que consegui fazer foi busca (ferramenta de busca, que não abre a página, só traz resumo/trecho) — isso conta como `[terceiro]` pela regra do repositório ("resumo de página feito por ferramenta conta como terceiro, não como leitura"). Dei a URL de cada fonte usada e a data da consulta (05/10/2026) pra facilitar conferência manual depois, quando o acesso a gov.br estiver liberado. Até lá, **nada aqui deve ser tratado como confirmado** — é material de apoio pra conferir, não pra publicar no app.
+A rodada de 05/10/2026 rodou com a rede bloqueada pra qualquer domínio (inclusive `gov.br` e domínios de teste), então todo fato daquela versão ficou `[terceiro]`. Nesta rodada o acesso à rede funcionou normalmente. Abri de verdade (WebFetch) o Planalto (leis), páginas oficiais do `gov.br` e uma Instrução Normativa. Onde consegui abrir e ler, troquei `[terceiro]` por `[li na fonte]`, com URL e data de hoje. Onde a página travou em verificação anti-robô (CAPTCHA) ou a conexão falhou mesmo após repetidas tentativas, mantive o rótulo de bloqueio e digo isso explicitamente, sem contornar.
 
 ## 1. Carnê-Leão (recolhimento mensal do IRPF)
 
-| Ponto | O que a busca indica | Rótulo |
+| Ponto | Fato confirmado | Rótulo |
 |---|---|---|
-| O que é | Recolhimento mensal obrigatório de IRPF sobre rendimento recebido de pessoa física (ou do exterior) sem retenção na fonte — é antecipação do IR devido na declaração anual | `[terceiro]` |
-| Quem se enquadra | Autônomos e profissionais liberais (médico, advogado, dentista, psicólogo etc.) que recebem de pessoa física; quem recebe aluguel de pessoa física; quem recebe pensão alimentícia por decisão judicial; quem recebe rendimento do exterior | `[terceiro]` |
-| Limite de isenção mensal | Fontes de 05/10/2026 citam que a Lei 15.270/2025 (sancionada em 26/11/2025) elevou a isenção mensal pra R$ 5.000,00, com faixa de redução parcial entre R$ 5.000,01 e R$ 7.350,00 | `[terceiro]`, **não verifiquei** o texto da lei |
-| Prazo de recolhimento | Até o último dia útil do mês seguinte ao do recebimento (ex.: renda de março, DARF até o fim de abril) | `[terceiro]` |
-| Penalidade por atraso | Multa isolada de 50% do valor não recolhido, mencionada por mais de uma fonte, sem citar o artigo de lei | `[terceiro]`, **não verifiquei** |
+| O que é | Recolhimento mensal obrigatório de IRPF sobre rendimento recebido de pessoa física (ou do exterior) sem retenção na fonte, antecipação do IR devido na declaração anual | `[li na fonte]`, [gov.br/receitafederal, página "Pagamento do carnê-leão"](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao), consulta 18/11/2026 |
+| Base legal da obrigação | Lei 7.713/1988, art. 8º: pessoa física que recebe rendimento de outra pessoa física ou de fonte no exterior, sem tributação na fonte no país, apura e paga o imposto na forma do art. 25 da mesma lei | `[li na fonte]`, [planalto.gov.br/ccivil_03/leis/l7713.htm](https://www.planalto.gov.br/ccivil_03/leis/l7713.htm), consulta 18/11/2026 |
+| Prazo de recolhimento | Até o último dia útil do mês subsequente ao do recebimento do rendimento. Confirmado em duas fontes primárias: a página oficial do carnê-leão e a lei que fixou essa redação | `[li na fonte]`, [gov.br/receitafederal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao) ("O imposto deve ser pago até o último dia útil do mês subsequente ao do recebimento do rendimento") e Lei 8.383/1991, art. 6º, II, que alterou a redação original do art. 8º da Lei 7.713/1988 (que previa "primeira quinzena do mês subsequente") para "último dia útil do mês subsequente ao da percepção dos rendimentos" — [planalto.gov.br/ccivil_03/leis/l8383.htm](https://www.planalto.gov.br/ccivil_03/leis/l8383.htm), consulta 18/11/2026 |
+| Limite de isenção mensal | Lei 15.270/2025 (sancionada 26/11/2025), art. 2º, insere o art. 3º-A na Lei 9.250/1995: redução total do imposto (ou seja, imposto zero) para rendimento tributável mensal até R$ 5.000,00; redução parcial, pela fórmula "R$ 978,62 − (0,133145 × rendimento tributável mensal)", entre R$ 5.000,01 e R$ 7.350,00; acima de R$ 7.350,00 não há redução. Vigência a partir de janeiro/2026 (art. 8º da lei) | `[li na fonte]`, [planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm), consulta 18/11/2026 |
+| Penalidade por atraso | Multa isolada de 50% sobre o valor do pagamento mensal (carnê-leão) que deixou de ser feito, mesmo que não haja imposto a pagar na declaração de ajuste anual, exigida separadamente do imposto. Base: art. 44, II, "a", da Lei 9.430/1996, na redação dada pela Lei 11.488/2007, que remete ao art. 8º da Lei 7.713/1988 | `[li na fonte]`, [planalto.gov.br/ccivil_03/leis/l9430.htm](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), consulta 18/11/2026 |
 
-**Tipo de prazo:** provavelmente **legal** (antecipação mensal do IR é prevista em lei, não é costume), mas eu não li o artigo de lei nem o Regulamento do Imposto de Renda que fixa essa obrigação — por isso a classificação é um indício, não uma confirmação. Fontes usadas (todas `[terceiro]`, consulta 05/10/2026): [Carnê-Leão em 2026 — Omie](https://www.omie.com.br/blog/o-que-e-carne-leao-e-como-funciona/), [Carnê-Leão 2026 — Asaas](https://blog.asaas.com/carne-leao/), [Carnê-leão 2026 quem precisa pagar — Fast Company Brasil](https://fastcompanybrasil.com/money/carne-leao-2026-quem-precisa-pagar-como-preencher-e-qual-o-valor/), [Calculadora IR 2026 (cita a Lei 15.270/2025)](https://www.calculadoracerta.com.br/ir).
+**Tipo de prazo:** **legal**. A obrigação de recolhimento mensal está no art. 8º da Lei 7.713/1988, o prazo exato (último dia útil do mês subsequente) foi fixado pelo art. 6º, II, da Lei 8.383/1991, e a multa por atraso está no art. 44 da Lei 9.430/1996. As três leis foram lidas de verdade nesta rodada.
 
-Página oficial que eu pretendia ler e não consegui abrir: `https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/carne-leao` — tentativa em 05/10/2026, retornou bloqueio de rede, não li.
+Tentativa que não abriu: `https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/carne-leao` (a URL do rascunho de 05/10) retornou **HTTP 404** em 18/11/2026 — o caminho certo hoje é o acima (`.../pagamento/carne-leao`), que abriu normalmente.
 
 ## 2. Autônomo "pessoa física comum" x abrir MEI
 
-Sem recomendar qual caminho a pessoa deve escolher — só a diferença formal que a busca trouxe.
+Sem recomendar qual caminho a pessoa deve escolher, só a diferença formal.
 
 | | Autônomo pessoa física (sem CNPJ) | MEI |
 |---|---|---|
-| Natureza jurídica | Continua pessoa física | Pessoa jurídica (CNPJ), mesmo sendo "um empreendedor individual" | 
-| Formalização | Nenhum registro de empresa; recolhe IR pelo carnê-leão e INSS como contribuinte individual | Abre CNPJ no Portal do Empreendedor; paga DAS mensal (Simples Nacional + INSS reduzido) |
-| Quando costuma caber (segundo os textos, sem eu validar o critério) | Atividade eventual/esporádica, sem CNAE de MEI disponível, ou que não quer ter CNPJ | Atividade constante, dentro da lista de CNAE permitida pro MEI, faturamento dentro do limite |
-| Limite de faturamento do MEI | R$ 81.000/ano (≈ R$ 6.750/mês), valor citado como em vigor desde 2018, sem reajuste até 05/10/2026 | — |
-| Requisitos do MEI | Não ser sócio/titular de outra empresa; atividade entre as permitidas (CNAE); no máximo 1 empregado | — |
+| Natureza jurídica | Continua pessoa física | Pessoa jurídica (CNPJ), optante do Simples Nacional |
+| Formalização | Nenhum registro de empresa; recolhe IR pelo carnê-leão e INSS como contribuinte individual | Abre CNPJ no Portal do Empreendedor; paga DAS mensal |
+| Limite de faturamento do MEI | R$ 81.000,00 por ano-calendário (ou R$ 6.750,00 por mês de atividade, no ano de início, contando fração de mês como mês inteiro) | `[li na fonte]`, Lei Complementar 123/2006, art. 18-A, §§ 1º e 2º |
+| Requisito: não ser sócio de outra empresa | O MEI não pode "participar de outra empresa como titular, sócio ou administrador" (art. 18-A, § 4º, III) | `[li na fonte]`, mesma lei |
+| Requisito: CNAE permitido | O artigo não lista os códigos CNAE em si; quem define a lista de atividades autorizadas pro MEI é o Comitê Gestor do Simples Nacional (CGSN), por resolução (art. 18-A, § 4º-B). O artigo só veda, por regra própria, atividade tributada pelos Anexos V ou VI do Simples, salvo autorização para atividade isolada (§ 4º, I) | `[li na fonte]` quanto à existência da regra; `[não verifiquei]` a lista de CNAEs em si, que está em resolução do CGSN, não na lei |
+| Requisito: máximo de empregados | No máximo 1 empregado, que receba só um salário mínimo ou o piso da categoria (art. 18-C). A vedação antiga a qualquer empregado (um inciso do § 4º) foi revogada pela LC 155/2016 | `[li na fonte]`, mesma lei |
 
-Rótulo: tudo `[terceiro]`, consulta 05/10/2026. Fontes: [Quem pode ser MEI em 2026 — PagBank](https://blog.pagbank.com.br/quem-pode-ser-mei), [Limite MEI 2026 — Omie](https://www.omie.com.br/blog/mei-faturamento-anual-voce-sabe-qual-e/), [MEI x autônomo — Serasa Experian](https://www.serasaexperian.com.br/conteudos/profissional-autonomo-mei-qual-e-a-diferenca/).
+Rótulo geral da tabela: `[li na fonte]`, [planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), consulta 18/11/2026.
 
-Página oficial que eu pretendia ler e não consegui abrir: `https://www.gov.br/mei/pt-br` — tentativa em 05/10/2026, bloqueio de rede, não li. O documento oficial "Perguntas e Respostas MEI" da Receita (`www8.receita.fazenda.gov.br/simplesnacional/.../perguntaomei.pdf`) também não abriu pelo mesmo motivo.
+**Nota sobre a página oficial do MEI:** tentei abrir `https://www.gov.br/mei/pt-br`, `https://www.gov.br/mei/pt-br/o-que-e-mei` e `https://www.gov.br/empreendedor/pt-br` nesta rodada. As três vezes a página retornou um desafio anti-robô (pergunta "What code is in the image?", verificação tipo CAPTCHA) em vez do conteúdo. Não tentei contornar esse bloqueio, conforme a regra do repositório. Por isso o "gov.br/mei" continua **bloqueado, não li** — mas os mesmos fatos (limite de faturamento, requisitos) foram confirmados direto na lei que os criou (LC 123/2006), que é a fonte primária mesmo, e abriu normalmente.
 
-**Nota explícita de produto:** o app não deve dizer qual caminho é "melhor" — isso é orientação de escolha, que o app não dá. Só descreve as duas situações e remete pro Portal do Empreendedor / Receita Federal pra decisão.
+**Nota explícita de produto:** o app não deve dizer qual caminho é "melhor". Só descreve as duas situações e remete pro Portal do Empreendedor / Receita Federal pra decisão.
 
 ## 3. Contribuição ao INSS como contribuinte individual
 
-| Ponto | O que a busca indica | Rótulo |
+| Ponto | Fato confirmado | Rótulo |
 |---|---|---|
-| O que é | Quem exerce atividade remunerada por conta própria (autônomo, profissional liberal) entra na categoria "contribuinte individual" do Regime Geral de Previdência Social | `[terceiro]` |
-| Base legal citada | Lei 8.213/1991, art. 11, inciso V (Lei de Benefícios) define quem é segurado contribuinte individual; Lei 8.212/1991 trata do custeio | `[terceiro]`, **não li o texto da lei** |
-| É obrigatório? | As fontes dizem que sim: quem exerce a atividade remunerada é segurado obrigatório do INSS enquanto a exerce; a contribuição não é opcional nesse caso (diferente do contribuinte facultativo, que não exerce atividade remunerada) | `[terceiro]` |
-| Por que importa | Sem contribuir, a busca indica que a pessoa não conta tempo de contribuição nem tem direito aos benefícios (aposentadoria, auxílio-doença, salário-maternidade, benefício por morte aos dependentes) | `[terceiro]` |
-| Responsável pelo recolhimento | O próprio contribuinte individual (diferente do empregado CLT, que tem desconto automático em folha) | `[terceiro]` |
-| Prazo de recolhimento (GPS) | Dia 15 do mês seguinte ao de referência, prorrogado pro próximo dia útil se não houver expediente bancário | `[terceiro]` |
+| Quem é contribuinte individual | Lei 8.213/1991, art. 11, V, alíneas "g" e "h": é segurado obrigatório, na categoria contribuinte individual, "quem presta serviço de natureza urbana ou rural, em caráter eventual, a uma ou mais empresas, sem relação de emprego" (alínea g) e "a pessoa física que exerce, por conta própria, atividade econômica de natureza urbana, com fins lucrativos ou não" (alínea h). Essas duas alíneas cobrem o autônomo | `[li na fonte]`, [planalto.gov.br/ccivil_03/leis/l8213cons.htm](http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm), consulta 18/11/2026 |
+| Prazo de recolhimento (GPS) | Art. 30, II, da Lei 8.212/1991 (redação dada pela Lei 9.876/1999): o contribuinte individual e o facultativo recolhem a própria contribuição, por iniciativa própria, "até o dia quinze do mês seguinte ao da competência" | `[li na fonte]`, [planalto.gov.br/ccivil_03/leis/l8212cons.htm](https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm), consulta 18/11/2026 |
+| É obrigatório contribuir? | Decorre do próprio art. 11 da Lei 8.213/1991: quem se enquadra numa das alíneas do inciso V é segurado **obrigatório** do RGPS enquanto exerce a atividade remunerada (diferente do segurado facultativo, que não exerce atividade remunerada e escolhe contribuir) | `[li na fonte]`, mesma lei, mesma consulta |
+| Por que importa / quem recolhe | Sem contribuir, a pessoa não conta tempo de contribuição nem tem direito a benefício (aposentadoria, auxílio-doença etc.); o próprio contribuinte individual é quem recolhe, sem desconto automático em folha (diferente do empregado CLT) | `[terceiro]`, não é texto literal da lei, é a consequência prática mais citada por fontes especializadas; `[não verifiquei]` se há um artigo específico que enuncie essa consequência nesses termos exatos |
 
-**Tipo de prazo:** a obrigação de ser segurado (se contribuir) é apontada como **legal** pelas fontes (decorre da lei que define quem é segurado obrigatório); o prazo específico do dia 15 parece de **regulamento** (norma da Receita/INSS sobre GPS), mas não confirmei em nenhuma das duas pelo texto oficial.
+**Tipo de prazo:** **legal**, tanto a obrigação de ser segurado (art. 11, V, Lei 8.213/1991) quanto o prazo do dia 15 (art. 30, II, Lei 8.212/1991) — as duas leis foram lidas de verdade, não é regulamento infralegal como o rascunho anterior supunha.
 
-Fontes usadas (`[terceiro]`, consulta 05/10/2026): [Contribuinte individual — Lemos de Miranda Advogados](https://lemosdemiranda.adv.br/contribuinte-individual/), [Contribuinte individual: guia completo — Meu Tudo](https://meutudo.com.br/blog/contribuinte-individual), [Número de vias e prazo de recolhimento — página da Receita achada via busca, não aberta](https://receita.economia.gov.br/orientacao/tributaria/pagamentos-e-parcelamentos/emissao-e-pagamento-de-darf-das-gps-e-dae/gps-guia-da-previdencia-social-orientacoes-1/numero-de-vias-e-prazo-de-recolhimento), [Vencimento INSS — Koetz Advocacia](https://koetzadvocacia.com.br/contribuicao-inss/).
-
-Página oficial que eu pretendia ler e não consegui abrir: `https://www.gov.br/inss/pt-br/direitos-e-deveres/contribuicoes/quem-deve-contribuir` — tentativa em 05/10/2026, bloqueio de rede, não li.
-
-**Lembrete da regra do app:** nenhum valor (11%, 20%, alíquota, salário mínimo) deve aparecer calculado no guia — só que a contribuição existe, é obrigatória enquanto a pessoa tem renda de autônomo, e o link oficial (Meu INSS / gov.br) pra ela conferir o valor dela mesma.
+**Lembrete da regra do app:** nenhum valor (11%, 20%, alíquota, salário mínimo) deve aparecer calculado no guia, só que a contribuição existe, é obrigatória enquanto a pessoa tem renda de autônomo, e o link oficial (Meu INSS / gov.br) pra ela conferir o valor dela mesma.
 
 ## 4. Recibo/nota de autônomo (RPA, NFS-e)
 
-Aqui a pesquisa mostrou duas obrigações bem diferentes, que não devem ser misturadas no guia:
+Duas obrigações bem diferentes, que não devem ser misturadas no guia.
 
-- **RPA (Recibo de Pagamento Autônomo):** segundo a busca, não é um "documento fiscal do autônomo" no sentido de nota fiscal — é o recibo que **a empresa contratante** emite/preenche pra formalizar o pagamento a um autônomo sem CNPJ e documentar a retenção de IR e INSS na fonte, quando há retenção. A obrigação de gerar esse recibo seria de quem contrata, não do autônomo. As fontes não citam um artigo de lei federal específico chamado "RPA" — parece mais uma prática documental/contábil consolidada do que uma exigência com nome legal único. `[terceiro]`, **não verifiquei a base legal**.
-- **Nota fiscal de serviço (NFS-e) do autônomo pessoa física:** segundo uma fonte que cita posição da Receita Federal, prestar serviço como pessoa física **não cria** obrigação federal automática de CNPJ nem de nota fiscal — a exigência de emitir NFS-e é competência de cada **município** (ISS é imposto municipal). A busca aponta que cidades como Curitiba e Florianópolis já exigem, e que São Paulo passaria a exigir NFS-e de autônomo com habitualidade a partir de 01/08/2026. `[terceiro]`, **não verifiquei** nenhuma lei municipal nem a posição exata da Receita.
+### RPA (Recibo de Pagamento Autônomo)
 
-**Tipo de prazo/obrigação:** NFS-e pra autônomo é **regulamento municipal**, varia de cidade pra cidade — não existe regra nacional única, pelo que a busca trouxe. Isso é importante pro app: o guia não pode afirmar "você precisa emitir nota fiscal" de forma genérica, porque depende do município. RPA, pelo que apareceu, é mais **prática** contábil do que obrigação legal com nome próprio — precisa verificar melhor antes de entrar no app.
+Tentei de novo achar um artigo de lei federal que defina o RPA como documento nomeado. Não achei. O que a pesquisa (busca, não leitura de lei) mostra é um conjunto de normas que **se aplicam** ao RPA, mas nenhuma cria o "RPA" como instituto com esse nome:
 
-Fontes usadas (`[terceiro]`, consulta 05/10/2026): [RPA — Contabilizei](https://www.contabilizei.com.br/contabilidade-online/rpa-recibo-de-pagamento-autonomo/), [Reforma não obriga autônomos emitir nota fiscal, diz Receita — NetCPA](https://netcpa.com.br/colunas/reforma-nao-obriga-autonomos-emitir-nota-fiscal-diz-receita/27140), [Nota fiscal é obrigatória para autônomos em 2026? — GBrasil](https://www.gbrasilcontabilidade.com.br/noticia/nota-fiscal-e-obrigatoria-para-autonomos-e-prestadores-de-servico-em-2026/).
+- Lei 10.666/2003 (contribuição previdenciária do contribuinte individual) e Decreto 3.048/1999, art. 216 (regulamento da Previdência), citados como base da retenção de INSS quando há RPA.
+- Lei Complementar 116/2003 (ISS, imposto municipal), citada quanto à retenção de ISS.
+- Instrução Normativa RFB 971/2009 é citada por material de consultoria como norma que trata do RPA, mas não abri essa IN nesta rodada pra confirmar se ela de fato nomeia o "RPA".
 
-Não achei página oficial única (Receita Federal ou Confederação Nacional de Municípios) que resuma essa regra por município; cada prefeitura teria a própria norma, o que torna essa parte do guia a mais difícil de manter com fonte única.
+O RPA é o recibo que **a empresa contratante** emite pra formalizar o pagamento a um autônomo sem CNPJ e documentar a retenção, quando há retenção. A obrigação de gerar esse recibo seria de quem contrata, não do autônomo. Rótulo: `[terceiro]` pra tudo isso, `[não verifiquei]` a existência de um artigo de lei federal que nomeie "RPA" especificamente. Continua sendo a parte mais fraca em fonte deste guia.
+
+### Nota fiscal de serviço (NFS-e) do autônomo pessoa física
+
+Confirmado em fonte oficial nesta rodada: a FAQ oficial do Sistema Nacional NFS-e (Receita Federal, em conjunto com a Reforma Tributária do Consumo), versão 1.3, de 06/11/2026, item 2.2 ("Meu município é obrigado a usar o CNC, ou posso usar só a base da Receita Federal?"), diz:
+
+> "O CNC se torna obrigatório (independente da escolha acima) em 3 situações: Emissão por Pessoa Física (CPF) — profissionais autônomos precisam estar cadastrados no CNC **pelo município** para emitir [...]"
+
+Ou seja: mesmo dentro do Ambiente Nacional da NFS-e (criado pela reforma tributária do consumo), quem autoriza e cadastra o profissional autônomo pessoa física pra emitir nota é **a prefeitura**, não existe uma regra federal única que obrigue ou libere a emissão sozinha. Isso confirma, com fonte oficial, o que o rascunho de 05/10 já apontava por busca: a exigência de NFS-e pro autônomo pessoa física é competência municipal (o ISS é imposto municipal), varia de cidade pra cidade.
+
+Rótulo: `[li na fonte]`, [gov.br/nfse, FAQ v1.3, 06/11/2026, p. 20](https://www.gov.br/nfse/pt-br/perguntas-frequentes/perguntas-frequentes-nfs-e-v1-3-20261106.pdf), consulta 18/11/2026.
+
+Não achei, nem nesta rodada, uma posição isolada e citável da Receita Federal do tipo "autônomo não é obrigado a emitir nota fiscal" fora dessa FAQ técnica do sistema NFS-e. Matérias de terceiros (ex. amdjus.com.br) atribuem essa frase à Receita, mas não abri a declaração original da Receita com essas palavras — isso continua `[terceiro]`, `[não verifiquei]`.
+
+**Tipo de prazo/obrigação:** NFS-e pra autônomo pessoa física é **regulamento municipal** dentro de um sistema nacional (não existe regra federal única que obrigue; a prefeitura decide cadastro e autorização). RPA é, pelo que apareceu até agora, mais **prática** contábil do que obrigação legal com nome próprio — ainda precisa de uma IN ou lei específica pra virar `[li na fonte]`.
 
 ## 5. Declaração anual do IRPF: quando o autônomo é obrigado
 
-| Critério (ano-calendário 2025, declaração em 2026) | Valor citado pela busca | Rótulo |
+| Critério (ano-calendário 2025, declaração em 2026) | Valor confirmado | Rótulo |
 |---|---|---|
-| Rendimento tributável recebido | Acima de R$ 35.584,00 no ano | `[terceiro]` |
-| Rendimento isento/não tributável ou tributado exclusivamente na fonte | Acima de R$ 200.000,00 no ano | `[terceiro]` |
-| Bens e direitos em 31/12/2025 | Acima de R$ 800.000,00 | `[terceiro]` |
-| Ganho de capital tributável (ex.: venda de imóvel/veículo) | Qualquer valor que gere imposto | `[terceiro]` |
-| Operações em bolsa | Acima de R$ 40.000,00 no ano, ou qualquer ganho tributável nesse mercado | `[terceiro]` |
-| Receita bruta de atividade rural | Acima de R$ 177.920,00 | `[terceiro]` |
-| Norma citada | Instrução Normativa RFB nº 2.312/2026 (Declaração de Ajuste Anual do ano-calendário 2025) | `[terceiro]`, **não li o texto da IN** |
-| Prazo de entrega | 23/03/2026 a 29/05/2026 | `[terceiro]` |
+| Rendimento tributável recebido | Acima de R$ 35.584,00 no ano (limite do ano anterior era R$ 33.888,00) | `[li na fonte]` |
+| "Outros rendimentos" (isentos, não tributáveis, ou tributados exclusivamente na fonte) | Acima de R$ 200.000,00 no ano | `[li na fonte]` quanto ao valor; a página oficial usa a expressão "outros rendimentos acima de R$ 200 mil", não o texto completo "isentos, não tributáveis ou tributados exclusivamente na fonte" que a IN usa — a redação exata do critério fica `[não verifiquei]`, porque não consegui abrir a IN 2312/2026 em si (ver nota abaixo) |
+| Bens e direitos em 31/12/2025 | Posse ou propriedade de bens acima de R$ 800.000,00 | `[li na fonte]` |
+| Ganho de capital tributável | Qualquer contribuinte com ganho de capital sujeito à incidência do imposto | `[li na fonte]` |
+| Operações em bolsa | Quem alienou mais de R$ 40.000,00 em bolsas de valores, ou com ganho sujeito ao imposto | `[li na fonte]` |
+| Receita/renda de atividade rural | Renda acima de R$ 177.920,00 com atividade rural (ano anterior: R$ 169.440,00), ou intenção de compensar prejuízo. A página oficial usa a palavra **"renda"**, não "receita bruta" — corrijo o termo do rascunho anterior | `[li na fonte]` |
+| Norma | Instrução Normativa RFB nº 2.312, de 13/03/2026 (DOU 16/03/2026), que trata da Declaração de Ajuste Anual do exercício 2026, ano-calendário 2025 | `[li na fonte]` quanto ao número, data e assunto, confirmados pela página oficial abaixo; `[não verifiquei]` o texto literal artigo por artigo da própria IN (ver nota) |
+| Prazo de entrega | De 23/03/2026 (8h) a 29/05/2026 (23h59) | `[li na fonte]` |
 
-**Tipo de prazo:** a obrigatoriedade de declarar é fixada por **lei** (critérios de renda/patrimônio) e **regulamento** (a IN da Receita detalha os valores e o prazo a cada ano) — mas eu não confirmei isso lendo a IN 2.312/2026 nem a lei de base, só vi o número e os valores citados por fontes de terceiros.
+Fonte: [gov.br/fazenda, notícia "Receita Federal anuncia regras para declaração do Imposto de Renda da Pessoa Física 2026"](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/marco/receita-federal-anuncia-regras-para-declaracao-do-imposto-de-renda-da-pessoa-fisica-2026), consulta 18/11/2026. Essa página é do próprio Ministério da Fazenda, divulgando oficialmente o conteúdo da IN 2312/2026 com os doze critérios de obrigatoriedade.
 
-**Importante pro autônomo especificamente:** como o rendimento de autônomo (carnê-leão) é tributável, ele entra na conta do limite de R$ 35.584,00/ano pra obrigatoriedade — ou seja, quem tem renda de autônomo tende a cair na obrigação de declarar mesmo com valores relativamente baixos, bem antes de pensar em bens ou bolsa. Isso é dedução lógica minha a partir dos dois fatos acima, não é um fato que li direto numa fonte — rotulo como `[não verifiquei]`.
+**Nota sobre a Instrução Normativa em si:** tentei abrir o texto da IN 2312/2026 diretamente, em duas fontes: `https://normas.receita.fazenda.gov.br/sijut2consulta/...` (abriu, mas é uma página dinâmica que só mostrou a palavra "Normas", sem o texto, porque depende de JavaScript que o WebFetch não executa) e `https://in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.312-de-13-de-marco-de-2026-692748727` (falhou 3 vezes seguidas com erro de conexão, "socket hang up" / "ECONNRESET" — não é bloqueio de conteúdo, parece instabilidade do servidor do Diário Oficial no momento da consulta). Por isso a tabela acima está `[li na fonte]` pela notícia oficial do gov.br/fazenda, que resume a IN com números e prazo, mas não pelo texto artigo-por-artigo da IN, que continua **bloqueado/não li** nesta rodada. Vale tentar de novo depois.
 
-Fontes usadas (`[terceiro]`, consulta 05/10/2026): [Instrução Normativa RFB Nº 2312 DE 13/03/2026 — LegisWeb](https://www.legisweb.com.br/legislacao/?id=492395), [IRPF 2026: Receita Federal publica regras — Migalhas](https://www.migalhas.com.br/depeso/452276/irpf-2026-receita-federal-publica-regras-para-a-declaracao-de-ajuste), [Receita Federal anuncia regras — Ministério da Fazenda (achado via busca, página não aberta)](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/marco/receita-federal-anuncia-regras-para-declaracao-do-imposto-de-renda-da-pessoa-fisica-2026).
-
-Página oficial que eu pretendia ler e não consegui abrir: `https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/imposto-de-renda/dirpf` — tentativa em 05/10/2026, bloqueio de rede, não li.
+**Importante pro autônomo especificamente:** como o rendimento de autônomo (carnê-leão) é tributável, ele entra na conta do limite de R$ 35.584,00/ano pra obrigatoriedade de declarar. Isso é dedução lógica a partir dos dois fatos confirmados acima (o que é rendimento tributável do carnê-leão, e o limite da declaração), não é uma frase que eu li literalmente numa fonte só — mantenho `[não verifiquei]` pra essa conexão específica, embora os dois fatos que a sustentam sejam `[li na fonte]`.
 
 ## Não verificado
 
-- **Nada neste arquivo tem o rótulo `[li na fonte]`.** Todas as páginas oficiais (Receita Federal, INSS, gov.br/MEI, Ministério da Fazenda) foram só localizadas pela busca, nunca abertas de fato nesta rodada — o acesso direto a URL ficou bloqueado pro domínio `gov.br` e também pra qualquer outro domínio testado. Antes de qualquer fato deste arquivo entrar no app, alguém (pessoa ou uma sessão com acesso liberado) precisa abrir cada link e confirmar o texto.
-- Base legal exata (número de lei/artigo/decreto) do Carnê-Leão: não verifiquei. Só vi menção de terceiros à Lei 15.270/2025 pra isenção de 2026.
-- Multa de 50% por atraso no Carnê-Leão: citada por fontes de terceiros, sem artigo de lei. Não verifiquei.
-- Base legal do RPA como documento com esse nome: não achei um artigo de lei federal específico que o defina assim; pode ser mais prática contábil que obrigação legal nomeada. Precisa de pesquisa dedicada antes de entrar no app.
-- Regra de nota fiscal de autônomo por município: só os exemplos de Curitiba, Florianópolis e São Paulo (NFS-e a partir de 01/08/2026) apareceram na busca; não existe fonte única nacional, e cada cidade da pessoa usuária teria regra própria — risco de o app generalizar demais.
-- Alíquota, valor da GPS e valor mínimo de contribuição do contribuinte individual: propositalmente não pesquisado nem calculado, por regra do app.
-- Se o autônomo com renda baixa e nenhum bem relevante ainda assim pode ficar de fora da obrigação de declarar o IR (por não bater nenhum dos critérios de valor): não verifiquei caso a caso, só listei os critérios gerais encontrados.
-- Diferença entre MEI e "profissional liberal" enquanto categoria própria (ex.: alguns liberais têm regra previdenciária específica por categoria, como advogados com a OAB): não pesquisei nesta rodada.
+- **RPA como documento com nome legal próprio:** continua sem um artigo de lei federal que o nomeie assim. `[não verifiquei]`, `[terceiro]` pras normas que se aplicam a ele por tabela (Lei 10.666/2003, LC 116/2003, IN RFB 971/2009 citada por terceiros, não aberta).
+- **Texto literal da Instrução Normativa RFB 2.312/2026:** não abri o ato em si (normas.receita.fazenda.gov.br não carregou sem JavaScript; in.gov.br deu erro de conexão repetido). Os valores e o prazo vêm de uma notícia oficial do gov.br/fazenda que resume a IN, não do ato publicado.
+- **Rótulo exato do critério "rendimentos isentos, não tributáveis ou tributados exclusivamente na fonte":** confirmei o valor (R$ 200.000,00) mas não o nome completo do critério como a IN escreve, pelo motivo acima.
+- **Página oficial do MEI (gov.br/mei):** bloqueada por verificação anti-robô nas três tentativas desta rodada. Os fatos foram confirmados direto na lei (LC 123/2006), não nessa página.
+- **Lista de CNAEs permitidos pro MEI:** não está na lei, é definida por resolução do Comitê Gestor do Simples Nacional (CGSN); não abri essa resolução nesta rodada.
+- **"Por que importa" / "quem recolhe" no INSS contribuinte individual:** a obrigação em si e o prazo do dia 15 foram lidos na lei; a consequência prática (perda de direito a benefício, recolhimento sem desconto em folha) continua apoiada em fontes de terceiros, não em um dispositivo legal citado literalmente.
+- **Se autônomo de renda baixa e sem bens relevantes ainda assim fica fora da obrigação de declarar:** não verificado caso a caso, só os critérios gerais, que agora estão confirmados em fonte oficial.
+- **Diferença entre MEI e "profissional liberal" com regra previdenciária própria por categoria (ex. OAB):** não pesquisado nesta rodada.
 
 ## Próximo passo
 
-Repetir esta pesquisa numa sessão com acesso liberado a `gov.br`, abrindo de fato: Carnê-Leão (Receita Federal), "quem deve contribuir" (INSS/Meu INSS), gov.br/MEI e a página de perguntas frequentes do IRPF — só então promover os fatos de `[terceiro]` para `[li na fonte]` e decidir o que entra no guia publicado no app.
+Reabrir a Instrução Normativa RFB 2.312/2026 diretamente (in.gov.br ou normas.receita.fazenda.gov.br com uma ferramenta que execute JavaScript, já que o acesso simples não carregou o texto) pra confirmar artigo por artigo os critérios de obrigatoriedade e promover essa parte de "resumo oficial" pra "texto da norma lido". Tentar de novo a página gov.br/mei em outro horário, caso o desafio anti-robô não apareça sempre. Buscar uma IN ou lei federal que nomeie o RPA, se existir, antes de decidir como o app vai descrever esse recibo.
