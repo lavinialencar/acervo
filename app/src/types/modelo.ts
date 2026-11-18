@@ -87,6 +87,10 @@ export interface PassoGuia {
   // Ausente quando o prazo é um período de direito (ex.: licença) ou depende
   // de outra data que não a do evento (ex.: data da notificação do órgão).
   prazoDiasAPartirDoEvento?: number;
+  // Mesma ideia, mas pra prazo que a norma escreve em meses (ex. CPC art. 611,
+  // "2 meses" pra abrir inventário) — não converter pra dias de cabeça, meses
+  // têm tamanho variável. Nunca usar os dois campos no mesmo passo.
+  prazoMesesAPartirDoEvento?: number;
 }
 
 export interface Guia {

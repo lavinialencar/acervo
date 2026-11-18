@@ -25,7 +25,9 @@ export function GuiaDetalheScreen({ route }: Props) {
     );
   }
 
-  const temPassoComPrazo = guia.passos.some((p) => p.prazoDiasAPartirDoEvento != null);
+  const temPassoComPrazo = guia.passos.some(
+    (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
+  );
 
   async function confirmarMarcacao() {
     try {
