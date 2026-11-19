@@ -89,10 +89,10 @@ Direta, sem gíria forçada, frases curtas. Nunca travessão (regra de toda peç
 ## 11. Pendências e descartado
 
 **Pendências:**
-- [ ] Aplicar a paleta nos componentes já existentes do app (`BadgeTipoPrazo`, `CentralScreen`, `GuiasScreen`, `GuiaDetalheScreen`, `FichaEmergenciaScreen`).
-- [ ] Desenhar o símbolo final em SVG limpo (o da peça de aprovação é rascunho de posicionamento, não arquivo de produção) — produção visual vai pro Antigravity.
-- [ ] Ícone do app em todos os tamanhos exigidos por App Store e Google Play.
-- [ ] Screenshots de loja (ver pendência de loja em `DECISOES.md`).
+- [x] Aplicar a paleta nos componentes já existentes do app (`BadgeTipoPrazo`, `CentralScreen`, `GuiasScreen`, `GuiaDetalheScreen`, `FichaEmergenciaScreen`).
+- [x] Desenhar o símbolo final em SVG limpo (o da peça de aprovação é rascunho de posicionamento, não arquivo de produção) — concluído em `docs/design/producao/simbolo-acervo.svg` e `marca-acervo.svg`.
+- [x] Ícone do app em todos os tamanhos exigidos por App Store e Google Play — concluído em `docs/design/producao/` (`icone-app-1024.png`, `icone-play-512.png`, adaptive foreground/background em PNG e SVG).
+- [x] Screenshots de loja e feature graphic — concluído em `docs/design/producao/` (5 prints de loja em 1284×2778 e `feature-graphic-play.png` em 1024×500).
 
 **Descartado:**
 - **Carimbo e protocolo** (fundo grafite, selo vermelho tipo carimbo de cartório). Recusado 19/11/2026: "não parece identidade de aplicativo".
