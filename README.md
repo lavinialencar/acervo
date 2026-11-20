@@ -25,6 +25,11 @@ Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada
 6. Sem afiliado e sem ganho com indicação. Nunca empurra compra.
 7. Guardar não basta, como preferência: sempre que der, função nova vira saída útil (pacote, aviso, guia). Guardar simples também é válido quando é só isso que a pessoa precisa.
 
+## Licenças
+
+- **Código:** GPL-3.0 no app, AGPL-3.0 no servidor de sync, sem CLA (decisão de 05/10/2026, revisada em 12/11/2026).
+- **Dados dos guias** (passos, prazos, resumos e a curadoria das fontes oficiais em `docs/pesquisa/guia-*.md` e `app/src/data/`): **CC BY-SA 4.0** (decisão de 20/11/2026, ver `DECISOES.md`). A lei, decreto ou norma citada não tem dono (ato oficial não é objeto de direito de autor, LDA art. 8º, IV); a licença protege só o trabalho de seleção, resumo e organização feito pelo Acervo. Texto completo: [creativecommons.org/licenses/by-sa/4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR).
+
 ## Aviso de privacidade deste repositório
 
 O conteúdo de `docs/pesquisa/` nasceu de conversas de trabalho e menciona o contexto e as ferramentas da autora. **Este repositório é privado. Antes de torná-lo público, revisar dado pessoal e contexto pessoal em todos os arquivos.**

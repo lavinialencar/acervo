@@ -80,15 +80,18 @@ Só os guias com uma única data de evento limpa geram pendência automática: "
 ## 19/11/2026
 **Identidade visual aprovada: Direção D, "Nós" (grafo).** Três direções com metáfora de papel (carimbo de cartório, fichário, régua) foram feitas e recusadas por ela ("odiei tudo, não parece identidade de aplicativo"). A direção aprovada nasceu de duas referências que ela apontou na hora: Evernote (já tinha sido capturado antes, `docs/pesquisa/referencias-design.md`) e Arc Browser / Linear. Sistema completo em `DESIGN.md`, na raiz do repositório. Paleta aplicada nos 5 componentes de tela que já existiam no código. LP em `site/index.html`. Texto de loja em `docs/loja/descricao-lojas.md`. Briefing de arte final (ícone, prints de loja, feature graphic) em `docs/design/briefing-antigravity.md`, pronto pra produção, ainda não enviado.
 
+## 20/11/2026
+- **Licença dos dados de regras fechada: CC BY-SA 4.0.** Cobre os guias de evento (passos, prazos, resumos e a curadoria das fontes oficiais), em `docs/pesquisa/guia-*.md` e `app/src/data/`. Mesmo motivo do copyleft no código (05/10, revisado 12/11): quem reusar ou modificar os guias precisa manter aberto e dar crédito ao Acervo. CC BY-SA é o padrão pra conteúdo e compilação de dados, não pra código-fonte (é a mesma licença da Wikipédia), por isso ficou separada da GPL-3.0/AGPL-3.0 do código. A lei, decreto ou norma citada continua sem dono nenhum (LDA art. 8º, IV, ato oficial não tem direito de autor); a licença protege só o trabalho de seleção, resumo e organização feito pelo Acervo, nunca o texto oficial em si. Registrado também em `README.md`, seção "Licenças".
+
 ## Decisões abertas
-1. **Licença dos dados de regras** (guias de evento, prazos, fontes oficiais), separada da licença do código (GPL-3.0/AGPL-3.0). Aberta desde 05/10/2026, levantada de novo em 10/11.
-2. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
-3. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
+1. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
+2. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
 - **Recorte da v0.1:** família como herói, guias filho/sinistro/multa (05/10/2026, reconfirmado 10/11).
 - **Licença do código:** GPL-3.0 no app, AGPL-3.0 no servidor de sync, sem CLA (05/10 e revisado em 12/11/2026).
+- **Licença dos dados de regras:** CC BY-SA 4.0 (20/11/2026).
 - **Estados do primeiro pacote:** Pará e São Paulo (05/10/2026, reconfirmado 10/11).
 - **"Notas" no radar distante:** removido, não é mais dúvida (10/11/2026).
 - **Repositório GitHub:** já se chama `acervo`, renomeação feita.
