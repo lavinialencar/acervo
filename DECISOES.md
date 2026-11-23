@@ -87,6 +87,21 @@ Só os guias com uma única data de evento limpa geram pendência automática: "
 **Lançamento aprovado: crescimento 100% orgânico, sem anúncio pago, sem rede social obrigatória, sem parceria paga.** Motivo: guerra de lance de anúncio deixa a divulgação cara, e pagar criador pra falar do app está fora. A pesquisa (interna, fora do repositório público) trouxe 3 casos reais, fonte primária, de app solo que saiu de zero sem anúncio nem parceria: Lucas Montano ("Finanças Pessoais", BR, ASO de intenção literal + resposta rápida a avaliação da loja, 1 milhão+ de download orgânico), Kris Chase (PeptIQ, calculadora grátis no site que funilava busca do Google pra loja), Rasty Turek (Vaultaire, artigo técnico de SEO em vez de anúncio). Com isso, ela decidiu seguir com o Acervo e lançar de verdade. Estratégia aprovada: ficha da loja com palavra exata de busca (não nome criativo), pequenas calculadoras de prazo no site do Acervo funilando busca do Google, sync vendido como "backup com restauração em 1 clique" e "sincronização da família". Conta real: conversão de grátis pra pagante costuma ficar entre 1% e 3% nesse tipo de app (dado RevenueCat).
 **Único bloqueio pro lançamento de verdade: contas de desenvolvedor Apple e Google**, ainda não abertas. Isso é ação dela (cadastro e pagamento são dela), não tarefa que se resolve sozinha pesquisando.
 
+## 22 a 23/11/2026
+**Monetização reaberta e fechada: pagamento único vira a peça central, não assinatura.** Rodada 2 do discoveryzão (mesma pesquisa, aprofundada) trouxe a conta que decidiu: com crescimento orgânico devagar (50 a 200 download/mês no primeiro ano), assinatura a R$9,90/mês precisa de ~50 mil usuário ativo pra virar receita relevante, anos pra chegar lá sem verba de tráfego. Pagamento único chega lá com uma fração do volume. Decidido:
+- **Assinatura de sincronização: R$10/mês** (quem preferir mensal).
+- **Acesso vitalício: R$149** (pagamento único, puxa a maioria, ~15 meses de assinatura equivalente, justificado pelo escopo do Acervo cobrir a vida adulta inteira, não só uma categoria).
+- Risco de custo de servidor descartado: Acervo sincroniza só texto (SQLite/JSON), banco de um usuário fica abaixo de 100 KB, custo de infraestrutura pra milhares de usuário é fração de centavo por usuário/ano.
+
+**Ficha de loja fechada** (nome do app "Acervo" nunca mudou, isso é só o campo de título/subtítulo da loja):
+- Título: "Acervo: Prazos e Documentos"
+- Subtítulo: "Multas, leis e certidões"
+- Palavra-chave (Apple, 100 caracteres): ver `docs/loja/descricao-lojas.md`
+
+**Primeiro usuário sem anúncio, plano concreto:** comunidade onde a dor já existe (BabyCenter Brasil, grupo de pai de primeira viagem, TabNews pro público técnico), avaliação pedida só depois de uso real (nunca popup na abertura), pedir pra amigo e família de verdade testar e avaliar é prática normal e aceita pelas lojas, não é fraude, desde que a pessoa use de fato antes de avaliar e não seja tudo no mesmo dia.
+
+**Achado novo que entra no cronograma:** Google Play exige, desde novembro de 2023, teste fechado com 12 a 20 testador por 14 dias seguidos antes de liberar conta de pessoa física pra produção. Isso empurra o cronograma de lançamento, precisa de gente de verdade testando por 2 semanas antes de ir pro ar.
+
 ## Decisões abertas
 1. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
 2. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

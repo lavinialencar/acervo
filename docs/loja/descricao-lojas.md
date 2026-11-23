@@ -1,12 +1,19 @@
 # Texto pra loja (App Store e Google Play)
 
-**V1, 19/11/2026.** Rascunho pra revisão dela antes de qualquer envio. Nenhuma conta de desenvolvedor existe ainda (ver `DECISOES.md`); isto é texto, pronto quando a conta existir.
+**V2, 22 a 23/11/2026.** Reescrito depois do discoveryzão de crescimento orgânico e monetização (pesquisa interna, pesquisado pelo Antigravity). Nome do app continua "Acervo", fechado e reconfirmado três vezes (05/10, 10/11, 22/11); o que mudou é o **título da ficha de loja** (campo que aceita texto além do nome) e o subtítulo, escolhidos com base em palavra-chave de busca real, não em texto bonito. Nenhuma conta de desenvolvedor existe ainda (ver `DECISOES.md`); isto é texto, pronto quando a conta existir.
 
-## Nome e subtítulo
+## Nome, título da ficha e subtítulo
 
 - **Nome do app:** Acervo
-- **Subtítulo (App Store, até 30 caracteres):** Papelada em dia, com fonte
+- **Título da ficha de loja (App Store e Google Play, até 30 caracteres):** Acervo: Prazos e Documentos (28/30)
+- **Subtítulo (App Store, até 30 caracteres):** Multas, leis e certidões (25/30). Escolhido pra não repetir palavra que já está no título ("prazos", "documentos"), maximizando termo novo indexado pela busca.
 - **Categoria sugerida:** Produtividade (App Store) / Produtividade (Google Play)
+
+## Preço (decisão de 22/11/2026)
+
+- **Assinatura de sincronização:** R$10/mês.
+- **Acesso vitalício (pagamento único, sincronização pra sempre):** R$149.
+- O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga, nos dois modelos. Vitalício pensado pra ser a opção mais vantajosa de cara (equivale a ~15 meses de assinatura), puxando a maioria pra lá, sem tirar quem preferir mensal.
 
 ## Descrição curta (Google Play, até 80 caracteres)
 
@@ -32,11 +39,13 @@
 >
 > Guias de hoje: filho, aconteceu um sinistro, recebi uma multa. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
 
-## Palavras-chave (App Store, até 100 caracteres, separadas por vírgula)
+## Palavras-chave (App Store, até 100 caracteres, separadas por vírgula, sem repetir palavra do título/subtítulo)
 
 ```
-documentos,prazo,multa,cnh,rg,filho,inss,aposentadoria,seguro,sinistro,licença maternidade,papelada
+recem-nascido,registro,inventario,recurso,cnh,ficha,medica,emergencia,cartorio,clt,sus,obito,pezinho
 ```
+
+(100/100 caracteres. Vieram de pesquisa real do que o brasileiro digita no Google e nas lojas, não de suposição.)
 
 ## O que aparece nos prints de loja (briefing pra quem for montar a arte)
 
@@ -55,8 +64,15 @@ Frase curta em cada print (uma por tela, não recomendação de produto):
 4. "A pendência nasce com a data certa."
 5. "Opt-in. Nunca vai pra nuvem."
 
+## Plano de primeiro usuário, sem anúncio (decisão de 22/11/2026)
+
+- **Google Play mudou em novembro de 2023:** conta de pessoa física exige teste fechado com 12 a 20 testadores por 14 dias seguidos antes de liberar pra produção. Isso entra no cronograma antes de qualquer lançamento público, não é opcional.
+- **Comunidade, não anúncio:** BabyCenter Brasil e grupo de pais de primeira viagem pro guia de filho; TabNews pro público técnico (gosta de código aberto e privacidade), um post bom ali rende 150 a 400 download em 48h.
+- **Avaliação:** nunca popup na abertura do app. Card discreto só depois de uma ação real (marcar evento, salvar ficha). Pedir pra gente de verdade (amigo, família) testar e avaliar com sinceridade é prática normal, não é fraude, mas só vale depois de uso real de alguns dias, nunca review em segundos após o download, e espalhado no tempo, não todo mundo no mesmo dia.
+
 ## Pendências
 
-- [ ] Conta de desenvolvedor Apple e Google Play ainda não existem (ver `DECISOES.md`).
+- [ ] Conta de desenvolvedor Apple e Google Play ainda não existem (ver `DECISOES.md`). Ação dela, cadastro e pagamento não são feitos por mim.
+- [ ] Teste fechado do Google Play (12 a 20 testadores, 14 dias) ainda não começou, precisa da conta primeiro.
 - [ ] Prints de loja finais (produção de imagem) vão pro Antigravity, a partir das telas reais do app já restilizadas com a Direção D.
 - [ ] Ícone do app em produção, mesmo lugar.
