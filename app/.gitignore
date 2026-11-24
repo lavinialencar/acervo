@@ -2,6 +2,11 @@ node_modules/
 .expo/
 dist/
 web-build/
+# Gerado por `npx expo prebuild`, nunca editar à mão nem commitar. A fonte de
+# verdade é app.json + targets/ (esses sim vão pro git). Prebuild de novo
+# sempre que algum dos dois mudar.
+/ios/
+/android/
 *.jks
 *.p8
 *.p12

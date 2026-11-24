@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Alert } from 'react-native';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
 import { cor, raio } from '../theme/tokens';
+import { mostrarNotificacaoFichaEmergencia, removerNotificacaoFichaEmergencia } from '../notificacoes/fichaEmergencia';
+import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaIOS';
 
 // Decisão de 05/10/2026: ficha de emergência é opt-in, campo a campo, com
 // aviso de que fica legível fora do app, e nunca vai pra nuvem (nem no sync
@@ -33,6 +35,24 @@ export function FichaEmergenciaScreen() {
 
   async function salvar() {
     await salvarFichaEmergencia(ativa, dados);
+    if (ativa) {
+      await mostrarNotificacaoFichaEmergencia({
+        nome: dados.nome,
+        tipoSanguineo: dados.tipoSanguineo,
+        alergias: dados.alergias,
+        contatoNome: dados.contatoNome,
+        contatoTelefone: dados.contatoTelefone,
+      });
+    } else {
+      await removerNotificacaoFichaEmergencia();
+    }
+    atualizarWidgetFichaEmergencia({
+      ativa,
+      nome: dados.nome,
+      tipoSanguineo: dados.tipoSanguineo,
+      contatoNome: dados.contatoNome,
+      contatoTelefone: dados.contatoTelefone,
+    });
     Alert.alert('Salvo', 'Ficha de emergência atualizada. Fica só neste aparelho.');
   }
 
