@@ -1,0 +1,140 @@
+jest.mock('expo-crypto', () => ({
+  getRandomBytesAsync: async (n: number) => new Uint8Array(require('crypto').randomBytes(n)),
+}));
+
+const mockArmazenamento = new Map<string, string>();
+jest.mock('expo-secure-store', () => ({
+  getItemAsync: async (chave: string) => mockArmazenamento.get(chave) ?? null,
+  setItemAsync: async (chave: string, valor: string) => {
+    mockArmazenamento.set(chave, valor);
+  },
+  deleteItemAsync: async (chave: string) => {
+    mockArmazenamento.delete(chave);
+  },
+}));
+
+const mockBanco = {
+  pendencias: [] as any[],
+  aplicadas: [] as any[],
+};
+jest.mock('../db', () => ({
+  listarPendenciasParaSync: async () => mockBanco.pendencias,
+  aplicarPendenciaDoSync: async (p: any) => {
+    mockBanco.aplicadas.push(p);
+  },
+}));
+
+import {
+  parearComoPrimeiroAparelho,
+  parearComCodigo,
+  sincronizar,
+  estaPareado,
+  desparear,
+} from './clienteSync';
+import { cifrar } from './criptografia';
+import { deBase32 } from './base32';
+
+const BASE_URL = 'https://teste.local';
+
+function respostaJson(corpo: unknown, status = 200) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => corpo,
+  } as Response;
+}
+
+beforeEach(() => {
+  mockArmazenamento.clear();
+  mockBanco.pendencias = [];
+  mockBanco.aplicadas = [];
+  (globalThis as any).fetch = jest.fn();
+});
+
+describe('pareamento', () => {
+  it('primeiro aparelho: chama /pareamento/iniciar e salva o estado', async () => {
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ deviceToken: 'token-1' }));
+
+    const { codigoParaCompartilhar } = await parearComoPrimeiroAparelho(BASE_URL);
+
+    expect(codigoParaCompartilhar.startsWith('ACV-')).toBe(true);
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      `${BASE_URL}/pareamento/iniciar`,
+      expect.objectContaining({ method: 'POST' })
+    );
+    expect(await estaPareado()).toBe(true);
+  });
+
+  it('segundo aparelho: interpreta o código e chama /pareamento/entrar', async () => {
+    (globalThis.fetch as jest.Mock)
+      .mockResolvedValueOnce(respostaJson({ deviceToken: 'token-primeiro' })) // primeiro aparelho gera
+      .mockResolvedValueOnce(respostaJson({ deviceToken: 'token-segundo' })); // segundo aparelho entra
+
+    const { codigoParaCompartilhar } = await parearComoPrimeiroAparelho(BASE_URL);
+    await desparear(); // simula ser outro aparelho, sem o estado do primeiro
+
+    await parearComCodigo(codigoParaCompartilhar, BASE_URL);
+
+    expect(await estaPareado()).toBe(true);
+  });
+
+  it('erro do servidor vira erro claro, não silencioso', async () => {
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ erro: 'conflito' }, 409));
+
+    await expect(parearComoPrimeiroAparelho(BASE_URL)).rejects.toThrow();
+  });
+});
+
+describe('sincronizar', () => {
+  it('recusa sincronizar sem ter pareado antes', async () => {
+    await expect(sincronizar(BASE_URL)).rejects.toThrow('ainda não foi pareado');
+  });
+
+  it('envia o estado local e aplica o que vier do outro aparelho', async () => {
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ deviceToken: 'token-1' }));
+    await parearComoPrimeiroAparelho(BASE_URL);
+
+    mockBanco.pendencias = [
+      { id: 'a', titulo: 'Registro', atualizado_em: '2026-01-01T00:00:00.000Z' },
+    ];
+
+    // Resposta do PUT (envio) e do GET (download) de verdade: usa a MESMA
+    // chave que acabou de ser gerada, cifrando o payload que o outro
+    // aparelho teria mandado.
+    const estadoSalvo = JSON.parse(mockArmazenamento.get('acervo_sync_estado')!);
+    const chave = deBase32(estadoSalvo.chaveBase32);
+    const blobDoOutroAparelho = await cifrar(
+      JSON.stringify({ pendencias: [{ id: 'b', titulo: 'Multa', atualizado_em: '2026-02-02T00:00:00.000Z' }] }),
+      chave
+    );
+
+    (globalThis.fetch as jest.Mock)
+      .mockResolvedValueOnce({ ok: true, status: 204 } as Response) // PUT de envio
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        arrayBuffer: async () => blobDoOutroAparelho.buffer,
+      } as unknown as Response); // GET de download
+
+    const resultado = await sincronizar(BASE_URL);
+
+    expect(resultado.enviadas).toBe(1);
+    expect(resultado.recebidas).toBe(1);
+    expect(mockBanco.aplicadas).toHaveLength(1);
+    expect(mockBanco.aplicadas[0].id).toBe('b');
+  });
+
+  it('não quebra quando o outro aparelho ainda não sincronizou nada (204)', async () => {
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ deviceToken: 'token-1' }));
+    await parearComoPrimeiroAparelho(BASE_URL);
+
+    (globalThis.fetch as jest.Mock)
+      .mockResolvedValueOnce({ ok: true, status: 204 } as Response) // PUT
+      .mockResolvedValueOnce({ ok: true, status: 204 } as Response); // GET, nada ainda
+
+    const resultado = await sincronizar(BASE_URL);
+
+    expect(resultado.recebidas).toBe(0);
+    expect(mockBanco.aplicadas).toHaveLength(0);
+  });
+});

@@ -5,6 +5,7 @@ import { CentralScreen } from '../screens/CentralScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
 import { GuiaDetalheScreen } from '../screens/GuiaDetalheScreen';
 import { FichaEmergenciaScreen } from '../screens/FichaEmergenciaScreen';
+import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
 import { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -24,6 +25,11 @@ export function Navegacao() {
           name="FichaEmergencia"
           component={FichaEmergenciaScreen}
           options={{ title: 'Ficha de emergência' }}
+        />
+        <Stack.Screen
+          name="Sincronizacao"
+          component={SincronizacaoScreen}
+          options={{ title: 'Sincronização' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

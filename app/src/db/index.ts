@@ -50,7 +50,8 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       tipo_prazo TEXT NOT NULL CHECK (tipo_prazo IN ('legal', 'regulamento', 'pratica', 'sem_prazo')),
       origem_no_id TEXT REFERENCES nos (id) ON DELETE SET NULL,
       concluida_em TEXT,
-      criado_em TEXT NOT NULL
+      criado_em TEXT NOT NULL,
+      atualizado_em TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_pendencias_vencimento ON pendencias (data_vencimento);
 
@@ -72,6 +73,7 @@ export interface PendenciaRow {
   origem_no_id: string | null;
   concluida_em: string | null;
   criado_em: string;
+  atualizado_em: string;
 }
 
 export async function listarPendencias(opts: { incluirConcluidas?: boolean } = {}): Promise<PendenciaRow[]> {
@@ -82,21 +84,61 @@ export async function listarPendencias(opts: { incluirConcluidas?: boolean } = {
   );
 }
 
-export async function criarPendencia(p: Omit<PendenciaRow, 'criado_em' | 'concluida_em'>): Promise<void> {
+// Pro sync (ver app/src/sync/clienteSync.ts): todas, inclusive concluída,
+// porque o outro aparelho precisa saber que foi concluída também.
+export async function listarPendenciasParaSync(): Promise<PendenciaRow[]> {
   const db = await getDb();
+  return db.getAllAsync<PendenciaRow>('SELECT * FROM pendencias');
+}
+
+export async function criarPendencia(
+  p: Omit<PendenciaRow, 'criado_em' | 'concluida_em' | 'atualizado_em'>
+): Promise<void> {
+  const db = await getDb();
+  const agora = new Date().toISOString();
   await db.runAsync(
-    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, concluida_em, criado_em)
-     VALUES (?, ?, ?, ?, ?, ?, NULL, ?)`,
-    [p.id, p.titulo, p.descricao, p.data_vencimento, p.tipo_prazo, p.origem_no_id, new Date().toISOString()]
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+    [p.id, p.titulo, p.descricao, p.data_vencimento, p.tipo_prazo, p.origem_no_id, agora, agora]
   );
 }
 
 export async function concluirPendencia(id: string): Promise<void> {
   const db = await getDb();
-  await db.runAsync(`UPDATE pendencias SET concluida_em = ? WHERE id = ?`, [
-    new Date().toISOString(),
+  const agora = new Date().toISOString();
+  await db.runAsync(`UPDATE pendencias SET concluida_em = ?, atualizado_em = ? WHERE id = ?`, [
+    agora,
+    agora,
     id,
   ]);
+}
+
+// Grava uma pendência vinda de outro aparelho pelo sync. Só sobrescreve se a
+// versão recebida for mais nova (last-write-wins por atualizado_em); nunca
+// mexe se a nossa já é mais recente ou igual.
+export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
+  const db = await getDb();
+  const local = await db.getFirstAsync<{ atualizado_em: string }>(
+    'SELECT atualizado_em FROM pendencias WHERE id = ?',
+    [p.id]
+  );
+  if (local && local.atualizado_em >= p.atualizado_em) return;
+
+  await db.runAsync(
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      p.id,
+      p.titulo,
+      p.descricao,
+      p.data_vencimento,
+      p.tipo_prazo,
+      p.origem_no_id,
+      p.concluida_em,
+      p.criado_em,
+      p.atualizado_em,
+    ]
+  );
 }
 
 export interface FichaEmergenciaRow {

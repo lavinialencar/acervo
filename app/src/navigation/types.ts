@@ -3,4 +3,5 @@ export type RootStackParamList = {
   Guias: undefined;
   GuiaDetalhe: { guiaId: string };
   FichaEmergencia: undefined;
+  Sincronizacao: undefined;
 };

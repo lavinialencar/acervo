@@ -102,9 +102,11 @@ Só os guias com uma única data de evento limpa geram pendência automática: "
 
 **Achado novo que entra no cronograma:** Google Play exige, desde novembro de 2023, teste fechado com 12 a 20 testador por 14 dias seguidos antes de liberar conta de pessoa física pra produção. Isso empurra o cronograma de lançamento, precisa de gente de verdade testando por 2 semanas antes de ir pro ar.
 
+## 24/11/2026
+**Sync cifrado de ponta a ponta: implementado, não é mais só decisão no papel.** Cliente (`app/src/sync/`: criptografia AES-256-GCM, pareamento sem conta por código único, cliente que envia/baixa/mescla) e servidor (`sync-server/`, Cloudflare Worker + D1) escritos e testados. Testado de ponta a ponta de verdade com `wrangler dev --local` + curl, não só typecheck: pareamento entre dois tokens, envio e download do blob, autenticação recusando token ausente/inválido, texto e binário aleatório íntegros na volta. Um bug real apareceu só nesse teste manual (D1 local devolve BLOB como array comum em vez de ArrayBuffer, `new Response()` saía vazio sem erro nenhum) e foi corrigido (`paraBytes()` em `sync-server/src/index.ts`). Falta só o deploy de verdade (ação dela, ver `sync-server/README.md`) e a tela de pareamento já existe no app (`SincronizacaoScreen`).
+
 ## Decisões abertas
-1. **Sync cifrado de ponta a ponta ou não** (fora a ficha de emergência e saúde, que não sincronizam). Levantada em 12/11/2026; pesquisa de apoio em `docs/pesquisa/acervo-sync-e2e.md`.
-2. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
+1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
@@ -114,3 +116,4 @@ Só os guias com uma única data de evento limpa geram pendência automática: "
 - **Estados do primeiro pacote:** Pará e São Paulo (05/10/2026, reconfirmado 10/11).
 - **"Notas" no radar distante:** removido, não é mais dúvida (10/11/2026).
 - **Repositório GitHub:** já se chama `acervo`, renomeação feita.
+- **Sync cifrado de ponta a ponta:** sim, implementado e testado (12/11 decisão, 22-23/11 pagamento único + arquitetura, 24/11 código e teste de ponta a ponta).

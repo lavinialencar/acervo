@@ -55,6 +55,10 @@ export function CentralScreen() {
         </Pressable>
       </View>
 
+      <Pressable style={styles.linkSincronizacao} onPress={() => navigation.navigate('Sincronizacao')}>
+        <Text style={styles.linkSincronizacaoTexto}>Sincronização entre aparelhos</Text>
+      </Pressable>
+
       <FlatList
         data={pendencias}
         keyExtractor={(item) => item.id}
@@ -100,6 +104,8 @@ const styles = StyleSheet.create({
   atalhoSecundario: { backgroundColor: cor.papelFoscoForte },
   atalhoTextoPrimario: { color: cor.papel, fontWeight: '600', fontSize: 14 },
   atalhoTextoSecundario: { color: cor.tinta, fontWeight: '600', fontSize: 14 },
+  linkSincronizacao: { paddingHorizontal: 24, paddingTop: 12, paddingBottom: 4 },
+  linkSincronizacaoTexto: { fontSize: 12.5, color: cor.textoFraco, fontWeight: '600' },
   lista: { paddingTop: 8, paddingBottom: 24 },
   listaVazia: { flexGrow: 1, justifyContent: 'center' },
   vazio: { alignItems: 'center', padding: 32 },

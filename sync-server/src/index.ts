@@ -120,11 +120,20 @@ async function syncBaixar(request: Request, env: Env): Promise<Response> {
 
   const linha = await env.DB.prepare('SELECT conteudo_cifrado, atualizado_em FROM blobs WHERE household_id = ?')
     .bind(householdId)
-    .first<{ conteudo_cifrado: ArrayBuffer; atualizado_em: string }>();
+    .first<{ conteudo_cifrado: ArrayBuffer | number[]; atualizado_em: string }>();
 
   if (!linha) return new Response(null, { status: 204 });
 
-  return new Response(linha.conteudo_cifrado, {
+  return new Response(paraBytes(linha.conteudo_cifrado), {
     headers: { 'Content-Type': 'application/octet-stream', 'X-Atualizado-Em': linha.atualizado_em },
   });
+}
+
+// D1 devolve BLOB como ArrayBuffer rodando de verdade, mas localmente
+// (wrangler dev / Miniflare) às vezes devolve um array comum de números.
+// `new Response(array)` sai vazio sem isso, sem erro nenhum, por isso o
+// teste manual (nao so o typecheck) pegou o bug: wrangler dev --local +
+// curl de ponta a ponta, ver docs/pesquisa/ do app.
+function paraBytes(valor: ArrayBuffer | number[]): Uint8Array {
+  return valor instanceof ArrayBuffer ? new Uint8Array(valor) : Uint8Array.from(valor);
 }

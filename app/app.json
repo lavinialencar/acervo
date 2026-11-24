@@ -25,14 +25,17 @@
         "ITSAppUsesNonExemptEncryption": false
       },
       "entitlements": {
-        "com.apple.security.application-groups": ["group.br.com.lavinialencar.acervo"]
+        "com.apple.security.application-groups": [
+          "group.br.com.lavinialencar.acervo"
+        ]
       }
     },
     "plugins": [
       "expo-sqlite",
       "@react-native-community/datetimepicker",
       "expo-notifications",
-      "@bacons/apple-targets"
+      "@bacons/apple-targets",
+      "expo-secure-store"
     ]
   }
 }
