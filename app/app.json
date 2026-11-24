@@ -6,9 +6,18 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "scheme": "acervo",
-    "platforms": ["android", "ios"],
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#FAFAFB",
     "android": {
-      "package": "br.com.lavinialencar.acervo"
+      "package": "br.com.lavinialencar.acervo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon-foreground.png",
+        "backgroundImage": "./assets/adaptive-icon-background.png"
+      }
     },
     "ios": {
       "bundleIdentifier": "br.com.lavinialencar.acervo",
@@ -16,6 +25,9 @@
         "ITSAppUsesNonExemptEncryption": false
       }
     },
-    "plugins": ["expo-sqlite"]
+    "plugins": [
+      "expo-sqlite",
+      "@react-native-community/datetimepicker"
+    ]
   }
 }

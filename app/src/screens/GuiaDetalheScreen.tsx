@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Linking, Pressable, TextInput, Alert } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Linking, Pressable, Alert, Platform } from 'react-native';
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -15,7 +16,8 @@ export function GuiaDetalheScreen({ route }: Props) {
   const guia = getGuia(route.params.guiaId);
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [marcando, setMarcando] = useState(false);
-  const [dataEvento, setDataEvento] = useState('');
+  const [dataEvento, setDataEvento] = useState<Date>(new Date());
+  const [mostrarPicker, setMostrarPicker] = useState(Platform.OS === 'ios');
 
   if (!guia) {
     return (
@@ -29,18 +31,23 @@ export function GuiaDetalheScreen({ route }: Props) {
     (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
   );
 
+  function aoMudarData(_evento: DateTimePickerEvent, novaData?: Date) {
+    setMostrarPicker(Platform.OS === 'ios');
+    if (novaData) setDataEvento(novaData);
+  }
+
   async function confirmarMarcacao() {
+    const dataIso = paraDataIso(dataEvento);
     try {
-      const quantidade = await marcarEvento(guia!, dataEvento.trim());
+      const quantidade = await marcarEvento(guia!, dataIso);
       setMarcando(false);
-      setDataEvento('');
       Alert.alert(
         'Pendências criadas',
-        `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${formatarDataBR(dataEvento.trim())}.`,
+        `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${dataEvento.toLocaleDateString('pt-BR')}.`,
         [{ text: 'Ver central', onPress: () => navigation.navigate('Central') }]
       );
     } catch (e) {
-      Alert.alert('Data inválida', 'Use o formato AAAA-MM-DD, por exemplo 2026-11-18.');
+      Alert.alert('Data inválida', 'Escolha uma data pelo calendário.');
     }
   }
 
@@ -57,14 +64,22 @@ export function GuiaDetalheScreen({ route }: Props) {
             </Pressable>
           ) : (
             <View>
-              <Text style={styles.marcarRotulo}>Data do evento (AAAA-MM-DD)</Text>
-              <TextInput
-                style={styles.marcarInput}
-                value={dataEvento}
-                onChangeText={setDataEvento}
-                placeholder="2026-11-18"
-                autoFocus
-              />
+              <Text style={styles.marcarRotulo}>Data do evento</Text>
+              {Platform.OS === 'android' ? (
+                <Pressable style={styles.marcarInput} onPress={() => setMostrarPicker(true)}>
+                  <Text style={styles.marcarInputTexto}>{dataEvento.toLocaleDateString('pt-BR')}</Text>
+                </Pressable>
+              ) : null}
+              {mostrarPicker ? (
+                <DateTimePicker
+                  value={dataEvento}
+                  mode="date"
+                  display={Platform.OS === 'ios' ? 'inline' : 'default'}
+                  maximumDate={new Date()}
+                  locale="pt-BR"
+                  onChange={aoMudarData}
+                />
+              ) : null}
               <View style={styles.marcarBotoes}>
                 <Pressable style={styles.botaoMarcarSecundario} onPress={() => setMarcando(false)}>
                   <Text style={styles.botaoMarcarSecundarioTexto}>Cancelar</Text>
@@ -134,10 +149,11 @@ function formatarData(iso: string): string {
   return d.toLocaleDateString('pt-BR');
 }
 
-function formatarDataBR(isoCurto: string): string {
-  const d = new Date(isoCurto + 'T00:00:00');
-  if (Number.isNaN(d.getTime())) return isoCurto;
-  return d.toLocaleDateString('pt-BR');
+function paraDataIso(data: Date): string {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const dia = String(data.getDate()).padStart(2, '0');
+  return `${ano}-${mes}-${dia}`;
 }
 
 const styles = StyleSheet.create({
@@ -201,5 +217,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     color: cor.tinta,
   },
+  marcarInputTexto: { fontSize: 14, color: cor.tinta },
   marcarBotoes: { flexDirection: 'row', gap: 10 },
 });

@@ -1,0 +1,20 @@
+{
+  "name": "acervo-sync-server",
+  "version": "0.1.0",
+  "description": "Servidor de sync pago do Acervo. Guarda so blob cifrado, nunca ve o conteudo. Autohospedar e gratis (AGPL).",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:criar": "wrangler d1 create acervo-sync",
+    "db:migrar:local": "wrangler d1 migrations apply acervo-sync --local",
+    "db:migrar:prod": "wrangler d1 migrations apply acervo-sync --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.0.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.167.0"
+  }
+}
