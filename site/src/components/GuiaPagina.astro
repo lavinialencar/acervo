@@ -5,7 +5,7 @@
 import Base from "../layouts/Base.astro";
 import Filtros from "./Filtros.astro";
 import Desenho from "./Desenho.astro";
-import ListaEspera from "./ListaEspera.astro";
+import BotaoApp from "./BotaoApp.astro";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
 import { guiaPorSlug, guias } from "../guias";
@@ -238,7 +238,7 @@ const dados = [
         <div class="app-texto">
           <h2 id="app-t">Organize isso no Acervo</h2>
           <p>{g.appTexto}</p>
-          <ListaEspera origem={g.slug} />
+          <BotaoApp texto="Ver o que o app faz" />
         </div>
         <div class="celular" aria-hidden="true">
           <div class="tela">

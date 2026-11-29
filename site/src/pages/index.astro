@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Filtros from "../components/Filtros.astro";
 import Desenho from "../components/Desenho.astro";
-import ListaEspera from "../components/ListaEspera.astro";
+import BotaoApp from "../components/BotaoApp.astro";
 import { categorias } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
 import { coisaBoa } from "../data/momento";
@@ -172,9 +172,13 @@ const dados = [
       <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
       <h2 id="appb-t">E depois do guia, o Acervo</h2>
       <p>O app guarda seus documentos no celular, sem conta e sem nuvem, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
-      <a class="botao" href="/app">Conhecer o app<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      <BotaoApp />
     </div>
-    <ListaEspera origem="inicio" />
+    <ul class="appb-lista" role="list">
+      <li><strong>Marque o que aconteceu</strong><span>Filho, multa, mudança, uma perda. O app mostra os passos e os prazos daquele momento.</span></li>
+      <li><strong>Cada prazo com a data certa</strong><span>Os guias viram pendências no seu calendário, com a lei de cada uma.</span></li>
+      <li><strong>Seus documentos no celular</strong><span>Sem conta e sem nuvem. Grátis e de código aberto.</span></li>
+    </ul>
   </section>
 </Base>
 
@@ -342,6 +346,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .appb-q{width:88px;height:88px;border-radius:18px;background:var(--papel);margin-bottom:22px}
 .appb-q :global(svg){width:84%}
 .appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px;max-width:44ch}
+.appb-lista{list-style:none;margin:0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:18px}
+.appb-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:16px 0}
+.appb-lista li + li{border-top:1px solid var(--linha)}
+.appb-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:8px}
+.appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 
 @media (min-width:1100px){
   .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}

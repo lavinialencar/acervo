@@ -13,7 +13,6 @@ Astro estático + GSAP, servido pelo Cloudflare Pages no domínio `acervodocs.co
 | `/og/<slug>.png` | `src/pages/og/[slug].png.ts` + `src/lib/og.ts`: imagem de compartilhamento de cada guia, texto em vetor com a Inter |
 | `/novidades`, `/novidades.xml` | `src/pages/novidades.astro`, dados em `src/data/novidades.ts` |
 | `/prazos` | `src/pages/prazos.astro`, gerada dos guias |
-| `/api/espera` | `functions/api/espera.js` (lista de espera, Brevo) |
 
 ## Guia novo
 1. Um arquivo `src/guias/<slug>.ts` exportando `guia` (modelo em `src/data/tipos.ts`). Entra sozinho no site, no sitemap e no `llms.txt`.
@@ -27,16 +26,5 @@ Toda correção de guia ganha uma entrada no topo de `src/data/novidades.ts` (ap
 ## Rodar e publicar
 - `npm install`, `npm run dev` (porta 4321) ou `npm run build`.
 - Publicar: `npx wrangler pages deploy dist --project-name acervo`.
-- Lista de espera: ver a seção abaixo.
 
-## Lista de espera (`/api/espera`)
-Protegida contra robô e contra inscrever o e-mail de outra pessoa: só aceita envio do próprio site, tem campo-isca, confere a verificação de humano do Turnstile (Cloudflare) no servidor e usa a confirmação por e-mail do Brevo (ninguém entra na lista sem clicar no link). Fecha por padrão: sem as quatro variáveis, responde 503 e o site diz "a lista ainda não abriu". Testes em `tests/espera.test.mjs` (`npm test`, também na checagem do GitHub).
-
-Pra ligar (uma vez, com o login dela):
-1. **Cloudflare** > Turnstile > Add widget: nome "Acervo lista de espera", hostnames `acervodocs.com` e `acervo-1ys.pages.dev` (este pras prévias de cada deploy), modo Managed. A tela mostra a chave pública (site key) e a secreta (secret key).
-2. **Brevo**: a lista de contatos (anotar o número) e um modelo de e-mail de confirmação com o link `{{ doubleoptin }}` (anotar o número do modelo).
-3. No Terminal, dentro de `site/`: `bash scripts/ligar-lista-de-espera.sh`. O script pede os cinco valores, confere cada um no Brevo e no Cloudflare e só grava se tudo passar (segredos no projeto do Pages, chave pública em `src/data/config.ts`).
-4. Publicar de novo (os segredos só valem em deploy novo).
-
-Domínio próprio: `acervodocs.com` já está no código da função (`functions/api/espera.js`), junto com o endereço antigo pras prévias. Falta o domínio no widget do Turnstile (Cloudflare > Turnstile > o widget > Hostnames: `acervodocs.com`). Outro domínio, se um dia houver: variável `HOSTS_EXTRA`.
 - Bing: depois de publicar, mandar as URLs pro IndexNow com a chave de `public/<chave>.txt`.

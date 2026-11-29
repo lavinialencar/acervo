@@ -5,7 +5,7 @@
 import { guias } from "../guias";
 const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 ---
-<a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog" aria-label="Buscar nos guias">
+<a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
   <span class="busca-rot">Buscar</span>
   <kbd class="busca-kbd" aria-hidden="true">Ctrl K</kbd>
@@ -24,8 +24,8 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
   <p class="busca-vazio" data-busca-vazio hidden>Ainda não temos guia pra isso. <a href="/guias">Ver todos os guias</a></p>
 </dialog>
 <script>
+  import { preparar, buscar } from "../lib/busca.js";
   type Item = { s: string; t: string; c: string; r: string; k: string };
-  const tira = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const abre = document.querySelector<HTMLAnchorElement>("[data-busca-abre]");
   const painel = document.querySelector<HTMLDialogElement>("[data-busca-painel]");
   if (abre && painel && typeof painel.showModal === "function") {
@@ -34,7 +34,7 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
     const titulo = painel.querySelector<HTMLElement>("[data-busca-titulo]")!;
     const vazio = painel.querySelector<HTMLElement>("[data-busca-vazio]")!;
     const inicial = lista.innerHTML;
-    let itens: (Item & { x: string })[] | null = null;
+    let itens: ReturnType<typeof preparar> | null = null;
     let ativo = -1;
     const mac = /Mac|iPhone|iPad/.test(navigator.platform);
     const kbd = abre.querySelector(".busca-kbd");
@@ -45,7 +45,7 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
       try {
         const r = await fetch("/busca.json");
         const dados: Item[] = await r.json();
-        itens = dados.map((d) => ({ ...d, x: tira(`${d.t} ${d.c} ${d.r} ${d.k}`) }));
+        itens = preparar(dados);
       } catch { itens = []; }
     };
     const marcar = (i: number) => {
@@ -55,18 +55,13 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
       opcoes[ativo]?.scrollIntoView({ block: "nearest" });
     };
     const mostrar = () => {
-      const q = tira(campo.value.trim());
+      const q = campo.value.trim();
       if (!q) { lista.innerHTML = inicial; titulo.hidden = false; vazio.hidden = true; ativo = -1; return; }
-      const termos = q.split(/\s+/).filter(Boolean);
-      const achados = (itens ?? [])
-        .map((it) => ({ it, pontos: termos.reduce((n, t) => n + (it.x.includes(t) ? 1 : 0) + (tira(it.t).includes(t) ? 2 : 0), 0) }))
-        .filter((a) => termos.every((t) => a.it.x.includes(t)))
-        .sort((a, b) => b.pontos - a.pontos)
-        .slice(0, 8);
+      const achados = buscar(itens ?? [], q);
       titulo.hidden = true;
       vazio.hidden = achados.length > 0;
       lista.innerHTML = "";
-      achados.forEach(({ it }) => {
+      achados.forEach((it) => {
         const li = document.createElement("li");
         li.setAttribute("role", "option");
         const a = document.createElement("a");
@@ -130,5 +125,5 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 .busca-vazio a{color:var(--no-escuro);font-weight:600}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:760px){.busca-kbd{display:none}}
-@media (max-width:560px){.busca-rot{display:none}.busca-abre{padding:0 10px}.busca-painel{margin-top:12px}}
+@media (max-width:560px){.busca-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.busca-abre{padding:0 10px}.busca-painel{margin-top:12px}}
 </style>
