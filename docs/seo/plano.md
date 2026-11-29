@@ -4,7 +4,7 @@
 
 **Status: proposta, esperando o ok dela.** O que já foi feito está marcado [feito]. Decisões dela na seção 7.
 
-**29/11, 13h:** Search Console ligado e verificado no `pages.dev` (decisão dela: "Liga no pages.dev já", domínio próprio depois). Sitemap enviado. Pedido de indexação barrado pela cota diária da conta Google, volta amanhã. Bing esperando o login dela.
+**29/11, 13h:** Search Console ligado e verificado no `pages.dev` (decisão dela: "Liga no pages.dev já", domínio próprio depois). Sitemap enviado. Pedido de indexação barrado pela cota diária da conta Google, volta amanhã. Bing ligado no mesmo dia (importado do Search Console, sitemap lido com 57 URLs).
 
 Dados brutos desta pesquisa em `docs/seo/dados/` (autocompletar, perguntas do Google, intenções).
 
@@ -209,7 +209,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 | D7 | **Contagem agregada no servidor** (visitas vindas de IA, sem cookie nem IP) | não agora | Search Console e Bing já respondem o essencial; reabrir se faltar número |
 
 ## 8. Ordem de execução
-1. [feito] Search Console no `pages.dev` e sitemap enviado. Falta: pedir indexação dos 10 guias com mais brecha (a cota do dia estourou em 29/11) e o login dela no Bing.
+1. [feito] Search Console no `pages.dev` e sitemap enviado. Bing ligado. Falta: pedir indexação dos 10 guias com mais brecha (a cota do dia estourou em 29/11) e ver o sitemap do Google sair de "Não foi possível buscar".
 2. Migrar pro domínio próprio quando ela decidir: comprar, ligar no Cloudflare, redirecionar o `pages.dev` com 301, nova propriedade no Search Console pelo DNS e "Mudança de endereço".
 3. D2 e D3 → post no TabNews.
 4. Leva de perguntas (D4) e os 5 títulos longos (a leva 4 já está no `main`).
