@@ -41,7 +41,7 @@
 
 /* linha do tempo: o momento principal da página */
 .linha{background:var(--fosco);border:1px solid var(--linha);border-radius:28px;padding:44px 40px 32px}
-.linha-cab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:44px}
+.linha-cab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:44px}
 .linha-cab h2{font-size:clamp(26px,3vw,36px);max-width:18ch}
 .calc label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1.5px solid #CFD1D8;border-radius:12px;padding:11px 14px;width:100%;max-width:240px;font-variant-numeric:tabular-nums}

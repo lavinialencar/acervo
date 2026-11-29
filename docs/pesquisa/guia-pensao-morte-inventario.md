@@ -50,6 +50,8 @@ Isto não é cálculo de valor — é sobre **por quanto tempo** o benefício du
   - 30 a 40 anos: 15 anos;
   - 41 a 43 anos: 20 anos;
   - 44 anos ou mais: vitalícia.
+
+> **Corrigido em 29/11/2026:** a tabela acima é a escrita na lei e vale pra óbitos até 31/12/2020. Pra óbitos desde 01/01/2021 vale a da Portaria ME 424/2020: menos de 22 anos, 3 anos; 22 a 27, 6 anos; 28 a 30, 10 anos; 31 a 41, 15 anos; 42 a 44, 20 anos; 45 ou mais, vitalícia. `[li na fonte]` na IN PRES/INSS 128/2022, art. 375, § 8º, e na página Pensão por morte do INSS, em 29/11/2026 (detalhe em `guia-pensao-por-morte.md`).
 - Se o óbito ocorrer **sem** que o segurado tenha vertido 18 contribuições mensais, **ou** se o casamento/união estável tiver menos de 2 anos antes do óbito, a pensão do cônjuge/companheiro dura só **4 meses**.
 - Se o óbito decorrer de acidente de qualquer natureza ou de doença profissional/do trabalho, a regra da tabela por idade vale mesmo sem cumprir as 18 contribuições ou os 2 anos (§ 2º-A).
 

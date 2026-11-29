@@ -95,7 +95,7 @@ export const guia: GuiaSite = {
           de: "Licença e salário-maternidade",
           titulo: "Licença-maternidade de 120 dias",
           onde: MEU_INSS,
-          texto: "São 120 dias. Na empresa que aderiu ao programa Empresa Cidadã, somam-se mais 60, se pedidos até o fim do primeiro mês. Sobre a carência do salário-maternidade, as páginas oficiais não batem: o INSS diz que é isenta pra todas as seguradas, e a página de serviço do gov.br ainda cita 10 meses pra algumas. Confirme no Meu INSS.",
+          texto: "São 120 dias. Na empresa que aderiu ao programa Empresa Cidadã, somam-se mais 60, se pedidos até o fim do primeiro mês. O salário-maternidade não exige carência de nenhuma segurada desde 5/4/2024, depois de o STF derrubar a exigência; continua exigida a qualidade de segurada. A página de serviço do gov.br ainda fala em 10 meses e está desatualizada.",
         },
         {
           de: "Licenca paternidade",
@@ -130,7 +130,7 @@ export const guia: GuiaSite = {
   cuidados: [
     { titulo: "O plano só aceita sem carência se tiver obstetrícia", texto: "A regra dos 30 dias vale pra plano que já tem cobertura de parto. Confira o contrato antes de contar com ela." },
     { titulo: "Licença-paternidade muda em 2027", texto: "Até 31/12/2026 são 5 dias. A lei nova começa em 01/01/2027 e já traz os dias de cada ano. O que ainda depende de regulamento é o pagamento do salário-paternidade e o reembolso à empresa: confirme com a empresa ou o INSS perto da data." },
-    { titulo: "Carência do salário-maternidade: páginas desencontradas", texto: "O INSS e o gov.br dizem coisas diferentes pra quem contribui como individual, facultativa ou segurada especial. Confirme no Meu INSS antes de decidir." },
+    { titulo: "Carência do salário-maternidade: a página do gov.br está atrasada", texto: "Desde 5/4/2024 o INSS não exige carência de nenhuma segurada, depois da decisão do STF. A página de serviço do gov.br ainda cita 10 meses pra algumas." },
     { titulo: "Registro e primeira via não se pagam", texto: "A lei garante a gratuidade do registro de nascimento e da primeira via da certidão." },
   ],
   faq: [
@@ -156,5 +156,5 @@ export const guia: GuiaSite = {
     "Desde quando os cartórios põem o CPF na certidão: terceiros falam em 2018, e a lei lida é de 2023.",
     "Procedimento de reconhecimento tardio de paternidade.",
   ],
-  relacionados: ["licenca-paternidade-quantos-dias", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
+  relacionados: ["salario-maternidade-quem-tem-direito", "licenca-paternidade-quantos-dias", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
 };

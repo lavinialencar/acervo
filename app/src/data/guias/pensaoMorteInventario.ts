@@ -55,10 +55,10 @@ export const guiaPensaoMorteInventario: Guia = {
       titulo: 'Duração da pensão do cônjuge ou companheiro',
       tipoPrazo: 'legal',
       descricao:
-        'Com 18 contribuições e 2 anos de casamento ou união, a duração varia pela idade na data do óbito: de 3 anos (até 20 anos) até vitalícia (44 anos ou mais). Sem cumprir isso, dura só 4 meses.',
-      fonte: 'Lei 8.213/1991, art. 77, §2º, V (redação da Lei 13.135/2015)',
-      url: 'https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2015/Lei/L13135.htm',
-      consultadoEm: '2026-11-18',
+        'Com 18 contribuições e 2 anos de casamento ou união, a duração varia pela idade na data do óbito. Pra óbitos desde 01/01/2021, vale a tabela da Portaria ME 424/2020: de 3 anos (menos de 22 anos) até vitalícia (45 anos ou mais). Sem cumprir as duas condições, dura só 4 meses. A tabela escrita na lei (vitalícia a partir de 44) vale pra óbitos até 31/12/2020.',
+      fonte: 'Lei 8.213/1991, art. 77, §2º, V; Portaria ME 424/2020 (IN PRES/INSS 128/2022, art. 375, §8º)',
+      url: 'https://www.gov.br/inss/pt-br/direitos-e-deveres/pensoes/pensao-por-morte',
+      consultadoEm: '2026-11-29',
     },
     {
       titulo: 'Abrir o inventário',

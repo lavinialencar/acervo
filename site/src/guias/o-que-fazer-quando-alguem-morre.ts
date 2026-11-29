@@ -97,7 +97,7 @@ export const guia: GuiaSite = {
         { de: "Pensão por morte não tem carência", titulo: "Não precisa de tempo mínimo de contribuição", texto: "Não existe um número mínimo de contribuições. Basta que a pessoa ainda fosse segurada do INSS no dia da morte." },
         { de: "Pedir a pensão: demais dependentes", titulo: "Pedir em até 90 dias: cônjuge e maiores de 16", prazo: "até 90 dias", onde: MEU_INSS, texto: "Pedindo em até 90 dias do óbito, a pensão é paga desde o dia da morte. Depois disso, ela é paga a partir do dia do pedido: o direito continua, só se perdem as parcelas do meio." },
         { de: "Pedir a pensão: filho menor de 16 anos", titulo: "Pedir em até 180 dias: filho menor de 16", prazo: "até 180 dias", onde: MEU_INSS, texto: "Pro filho com menos de 16 anos o prazo é maior: pedindo em até 180 dias, a pensão é paga desde o dia da morte." },
-        { de: "Duração da pensão do cônjuge ou companheiro", titulo: "Quanto tempo dura a pensão do cônjuge", texto: "Se a pessoa tinha 18 contribuições e o casamento ou a união durava 2 anos ou mais, a duração depende da idade do cônjuge no dia do óbito: de 3 anos, pra quem tinha até 20, até a vida toda, pra quem tinha 44 ou mais. Sem essas duas condições, dura 4 meses." },
+        { de: "Duração da pensão do cônjuge ou companheiro", titulo: "Quanto tempo dura a pensão do cônjuge", texto: "Se a pessoa tinha 18 contribuições e o casamento ou a união durava 2 anos ou mais, a duração depende da idade do cônjuge no dia do óbito. Pra óbitos desde 2021, vai de 3 anos, pra quem tinha menos de 22, até a vida toda, pra quem tinha 45 ou mais. Sem essas duas condições, dura 4 meses." },
       ],
     },
     {
@@ -135,7 +135,7 @@ export const guia: GuiaSite = {
     { titulo: "Imposto de herança não é igual em todo lugar", texto: "Alíquota e prazo do ITCMD mudam de estado pra estado. Desconfie de quem fala um valor sem saber onde estão os bens." },
   ],
   faq: [
-    { p: "Pensão por morte é vitalícia?", r: "Só em alguns casos. Pro cônjuge ou companheiro, é vitalícia quando ele tinha 44 anos ou mais no dia do óbito, a pessoa tinha 18 contribuições e a união durava 2 anos ou mais. Abaixo dessa idade dura um tempo fixo, e sem as duas condições dura 4 meses." },
+    { p: "Pensão por morte é vitalícia?", r: "Só em alguns casos. Pro cônjuge ou companheiro, é vitalícia quando ele tinha 45 anos ou mais no dia do óbito (óbitos desde 2021), a pessoa tinha 18 contribuições e a união durava 2 anos ou mais. Abaixo dessa idade dura um tempo fixo, e sem as duas condições dura 4 meses." },
     { p: "Até que idade o filho tem direito à pensão?", r: "O filho entra como dependente até os 21 anos, se não for emancipado. Filho inválido ou com deficiência também tem direito, sem esse limite de idade." },
     { p: "Precisa ter contribuído muitos anos pra deixar pensão?", r: "Não. A pensão por morte não tem carência. Basta que a pessoa fosse segurada do INSS no dia da morte." },
     { p: "Perdi o prazo de 90 dias. E agora?", r: "Ainda dá pra pedir. A pensão passa a ser paga a partir do dia do pedido, e as parcelas entre a morte e o pedido ficam de fora." },
@@ -155,5 +155,5 @@ export const guia: GuiaSite = {
     "A lista de documentos do INSS e do cartório: é a lista de costume, não conferimos uma norma que a fixe.",
     "Prazo e multa do ITCMD em cada estado.",
   ],
-  relacionados: ["inventario-extrajudicial", "perdi-meus-documentos"],
+  relacionados: ["pensao-por-morte-quem-tem-direito", "inventario-extrajudicial", "perdi-meus-documentos"],
 };
