@@ -4,7 +4,7 @@
 
 **A papelada da vida adulta no Brasil, em ordem.** O Acervo é um app grátis e local que guarda seus documentos e avisa o que vence. A cada coisa que acontece na vida (filho, mudança, multa, morte na família), ele mostra o que fazer, em que prazo e com quais documentos. Junto vem um site de guias abertos, com a lei ou a norma oficial de cada prazo e a data em que ela foi conferida.
 
-**Site:** [acervo-1ys.pages.dev](https://acervo-1ys.pages.dev), grátis, sem cadastro e sem rastreador.
+**Site:** [acervodocs.com](https://acervodocs.com), grátis, sem cadastro e sem rastreador.
 
 <p>
   <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app: os prazos do nascimento de um filho e a validade de uma CNH, cada um com a data e o tipo de prazo">
@@ -28,10 +28,10 @@
 | [`AGENTS.md`](AGENTS.md) | as regras de quem trabalha aqui, pessoas e agentes de IA |
 
 **Dados abertos do site:**
-- [`/fontes.json`](https://acervo-1ys.pages.dev/fontes.json): todas as fontes de cada guia.
-- [`/prazos`](https://acervo-1ys.pages.dev/prazos): os prazos numa tabela só.
+- [`/fontes.json`](https://acervodocs.com/fontes.json): todas as fontes de cada guia.
+- [`/prazos`](https://acervodocs.com/prazos): os prazos numa tabela só.
 - Versão `.md`: cada guia em texto puro, no mesmo endereço terminado em `.md`.
-- [`/llms.txt`](https://acervo-1ys.pages.dev/llms.txt): o resumo do site pra IAs.
+- [`/llms.txt`](https://acervodocs.com/llms.txt): o resumo do site pra IAs.
 
 ## Princípios
 
