@@ -7,6 +7,16 @@
 // aparelhos (app/src/sync/criptografia.ts), nunca chega aqui.
 export interface Env {
   DB: D1Database;
+  // "ligada" só no servidor oficial. Quem hospeda o próprio servidor (AGPL,
+  // grátis) deixa como está: sem cobrança, todo pareamento sincroniza.
+  COBRANCA?: string;
+  // RevenueCat (decisão dela em 29/11/2026: "Sim, RevenueCat"). A chave é
+  // secreta (wrangler secret put REVENUECAT_SECRET), da API v2, só com a
+  // permissão customer_information:customers:read. Projeto e entitlement
+  // ficam em [vars] no wrangler.toml.
+  REVENUECAT_SECRET?: string;
+  REVENUECAT_PROJETO?: string;
+  REVENUECAT_ENTITLEMENT?: string;
 }
 
 const TAMANHO_MAXIMO_BLOB = 2 * 1024 * 1024; // 2 MB. Sync é texto (pendência, guia marcado), não mídia.
@@ -26,6 +36,9 @@ export default {
     }
     if (request.method === 'GET' && url.pathname === '/sync') {
       return syncBaixar(request, env);
+    }
+    if (request.method === 'GET' && url.pathname === '/acesso') {
+      return acessoDaCasa(request, env);
     }
     return new Response('Não encontrado', { status: 404 });
   },
@@ -127,6 +140,8 @@ async function householdDoToken(request: Request, env: Env): Promise<string | nu
 async function syncEnviar(request: Request, env: Env): Promise<Response> {
   const householdId = await householdDoToken(request, env);
   if (!householdId) return Response.json({ erro: 'Não autenticado' }, { status: 401 });
+  const bloqueio = await bloqueioPorPagamento(env, householdId);
+  if (bloqueio) return bloqueio;
 
   const corpo = await request.arrayBuffer();
   if (corpo.byteLength === 0 || corpo.byteLength > TAMANHO_MAXIMO_BLOB) {
@@ -152,6 +167,8 @@ async function syncEnviar(request: Request, env: Env): Promise<Response> {
 async function syncBaixar(request: Request, env: Env): Promise<Response> {
   const householdId = await householdDoToken(request, env);
   if (!householdId) return Response.json({ erro: 'Não autenticado' }, { status: 401 });
+  const bloqueio = await bloqueioPorPagamento(env, householdId);
+  if (bloqueio) return bloqueio;
 
   const linha = await env.DB.prepare('SELECT conteudo_cifrado, atualizado_em FROM blobs WHERE household_id = ?')
     .bind(householdId)
@@ -161,6 +178,152 @@ async function syncBaixar(request: Request, env: Env): Promise<Response> {
 
   return new Response(paraBytes(linha.conteudo_cifrado), {
     headers: { 'Content-Type': 'application/octet-stream', 'X-Atualizado-Em': linha.atualizado_em },
+  });
+}
+
+// Cobrança (29/11/2026, decisão dela: "Quero na estreia"). O pareamento
+// continua livre; o que é pago é a sincronização em si (PUT e GET /sync).
+// A casa paga uma vez (vitalício) ou por mês, e vale pra todos os aparelhos
+// dela. O servidor guarda só o resultado da conferência na tabela `acessos`.
+
+export interface AcessoConsultado {
+  plano: 'mensal' | 'vitalicio';
+  valido_ate: string | null;
+}
+
+// Fonte de pagamento: quem diz se a casa pagou (loja ou checkout do web app).
+// Entra quando ela escolher como cobrar; até lá, não existe e só vale o que
+// está na tabela (ex.: cortesia dada à mão).
+export interface FonteDePagamento {
+  nome: string;
+  consultar(householdId: string): Promise<AcessoConsultado | null>;
+}
+
+export function fonteDePagamento(env: Env): FonteDePagamento | null {
+  if (env.REVENUECAT_SECRET && env.REVENUECAT_PROJETO && env.REVENUECAT_ENTITLEMENT) {
+    return fonteRevenueCat(env.REVENUECAT_SECRET, env.REVENUECAT_PROJETO, env.REVENUECAT_ENTITLEMENT);
+  }
+  return null;
+}
+
+// RevenueCat, API v2: "acessos ativos" do cliente. O cliente é a casa: o app
+// compra com o householdId como app user id, um código aleatório, sem nome
+// nem e-mail. GET nesse endpoint não cria cliente (a v1 criava). O acesso
+// vitalício vem sem data de fim (expires_at nulo).
+// Documentação lida em 29/11/2026: revenuecat.com/docs/api-v2/customer/resources.
+export function fonteRevenueCat(
+  segredo: string,
+  projeto: string,
+  entitlement: string,
+  buscar: typeof fetch = fetch
+): FonteDePagamento {
+  return {
+    nome: 'revenuecat',
+    async consultar(householdId: string): Promise<AcessoConsultado | null> {
+      const url =
+        `https://api.revenuecat.com/v2/projects/${encodeURIComponent(projeto)}` +
+        `/customers/${encodeURIComponent(householdId)}/active_entitlements?limit=20`;
+      const r = await buscar(url, { headers: { Authorization: `Bearer ${segredo}` } });
+      if (r.status === 404) return null; // casa que nunca comprou
+      if (!r.ok) throw new Error(`RevenueCat respondeu ${r.status}`);
+      const corpo = (await r.json()) as { items?: { entitlement_id: string; expires_at: number | null }[] };
+      const ativo = corpo.items?.find((i) => i.entitlement_id === entitlement);
+      if (!ativo) return null;
+      return ativo.expires_at == null
+        ? { plano: 'vitalicio', valido_ate: null }
+        : { plano: 'mensal', valido_ate: new Date(ativo.expires_at).toISOString() };
+    },
+  };
+}
+
+// Quanto tempo uma conferência positiva vale antes de perguntar de novo.
+const RECONFERIR_DEPOIS_MS = 6 * 60 * 60 * 1000;
+
+interface AcessoRow {
+  plano: 'mensal' | 'vitalicio' | 'cortesia';
+  valido_ate: string | null;
+  origem: string;
+  conferido_em: string;
+}
+
+function vigente(a: { valido_ate: string | null } | null, agora: Date): boolean {
+  return !!a && (a.valido_ate == null || new Date(a.valido_ate).getTime() > agora.getTime());
+}
+
+export async function temAcesso(
+  env: Env,
+  householdId: string,
+  agora: Date = new Date(),
+  fonte: FonteDePagamento | null = fonteDePagamento(env)
+): Promise<'sim' | 'nao' | 'indisponivel'> {
+  if (env.COBRANCA !== 'ligada') return 'sim';
+
+  const guardado = await env.DB.prepare(
+    'SELECT plano, valido_ate, origem, conferido_em FROM acessos WHERE household_id = ?'
+  )
+    .bind(householdId)
+    .first<AcessoRow>();
+
+  // Cortesia e vitalício não mudam sozinhos: valem sem perguntar de novo.
+  if (guardado && (guardado.plano === 'cortesia' || guardado.plano === 'vitalicio') && vigente(guardado, agora)) {
+    return 'sim';
+  }
+  const recente = guardado && agora.getTime() - new Date(guardado.conferido_em).getTime() < RECONFERIR_DEPOIS_MS;
+  if (recente && vigente(guardado, agora)) return 'sim';
+  if (!fonte) return vigente(guardado, agora) ? 'sim' : 'nao';
+
+  let consultado: AcessoConsultado | null;
+  try {
+    consultado = await fonte.consultar(householdId);
+  } catch {
+    // Fonte fora do ar: vale o que já estava guardado; sem nada guardado, a
+    // resposta é "tente depois", nunca "você não pagou".
+    if (vigente(guardado, agora)) return 'sim';
+    return guardado ? 'nao' : 'indisponivel';
+  }
+  if (!consultado) {
+    if (guardado) await env.DB.prepare('DELETE FROM acessos WHERE household_id = ?').bind(householdId).run();
+    return 'nao';
+  }
+  await env.DB.prepare(
+    `INSERT INTO acessos (household_id, plano, valido_ate, origem, conferido_em) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT (household_id) DO UPDATE SET plano = excluded.plano, valido_ate = excluded.valido_ate,
+       origem = excluded.origem, conferido_em = excluded.conferido_em`
+  )
+    .bind(householdId, consultado.plano, consultado.valido_ate, fonte.nome, agora.toISOString())
+    .run();
+  return vigente(consultado, agora) ? 'sim' : 'nao';
+}
+
+async function bloqueioPorPagamento(env: Env, householdId: string): Promise<Response | null> {
+  const r = await temAcesso(env, householdId);
+  if (r === 'sim') return null;
+  if (r === 'indisponivel') {
+    return Response.json(
+      { erro: 'Não deu pra conferir o pagamento agora. Seus dados continuam no aparelho; tente de novo daqui a pouco.' },
+      { status: 503 }
+    );
+  }
+  return Response.json(
+    { erro: 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos da casa.', codigo: 'sem_acesso' },
+    { status: 402 }
+  );
+}
+
+// O app pergunta se a casa tem acesso, pra mostrar a oferta ou o "sincronizado".
+async function acessoDaCasa(request: Request, env: Env): Promise<Response> {
+  const householdId = await householdDoToken(request, env);
+  if (!householdId) return Response.json({ erro: 'Não autenticado' }, { status: 401 });
+  if (env.COBRANCA !== 'ligada') return Response.json({ cobranca: false, temAcesso: true });
+  const r = await temAcesso(env, householdId);
+  const guardado = await env.DB.prepare('SELECT plano, valido_ate FROM acessos WHERE household_id = ?')
+    .bind(householdId)
+    .first<{ plano: string; valido_ate: string | null }>();
+  return Response.json({
+    cobranca: true,
+    temAcesso: r === 'sim',
+    plano: r === 'sim' ? guardado?.plano ?? null : null,
+    validoAte: r === 'sim' ? guardado?.valido_ate ?? null : null,
   });
 }
 
