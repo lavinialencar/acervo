@@ -5,7 +5,7 @@
 import { guias } from "../guias";
 const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 ---
-<a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog">
+<a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog" aria-label="Buscar nos guias">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
   <span class="busca-rot">Buscar</span>
   <kbd class="busca-kbd" aria-hidden="true">Ctrl K</kbd>
