@@ -280,6 +280,11 @@ PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, p
 - **Formulários das lojas:** respostas prontas em `docs/loja/formularios-lojas.md`, com o que precisa ser conferido na hora marcado.
 - **Passo dela, pode ser hoje:** RevenueCat em modo de teste (Test Store), passo a passo em `docs/loja/lancamento.md`. Com ele dá pra testar a compra inteira no web app antes de qualquer conta de loja.
 
+## 29/11/2026, parte 11: preço da sincronização com plano anual
+- **Decisão dela:** plano anual de **R$ 129** ("pode ser 129") e o vitalício na casa dos R$ 300 ("tem que ir para a casa dos 300"), pra ele não esvaziar a assinatura. Com o mensal a R$ 10, 12 meses davam R$ 120, menos que o anual; ela fechou **mensal R$ 12,97, anual R$ 129, vitalício R$ 297** ("Sim, esses três"). Base: a pesquisa de preço de 29/11 (pesquisa interna): todo concorrente da App Store do Brasil tem anual; mensal de R$ 7,90 a R$ 15,99; vitalício até R$ 149,90. Substitui os R$ 10/mês e R$ 149 de 22/11/2026.
+- **No código:** a oferta do app mostra mensal, anual e vitalício (o preço vem da loja, nunca escrito no código); o servidor chama mensal e anual de "assinatura" (a API do RevenueCat só diz se o acesso tem data de fim). RevenueCat de teste: produto `acervo_sync_anual` ligado ao `sync` e pacote anual na oferta `default`, conferido na API.
+- **Atualizados com os preços novos:** política de privacidade, `docs/loja/descricao-lojas.md` e `docs/loja/lancamento.md` (com o que fica com Apple, Google e Hotmart em cada plano).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

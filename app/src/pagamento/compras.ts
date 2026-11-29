@@ -18,7 +18,7 @@ export type TipoPlano = 'mensal' | 'anual' | 'vitalicio';
 
 export interface OpcaoDeCompra {
   tipo: TipoPlano;
-  preco: string; // já no formato da loja, ex.: "R$ 10,00"
+  preco: string; // já no formato da loja, ex.: "R$ 12,97"
   pacote: PurchasesPackage;
 }
 
