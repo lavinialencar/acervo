@@ -16,17 +16,17 @@ Ela pediu foco no web app ("será focado em web app"). O Acervo estreia no naveg
 
 **O que se ganha:** lança sem esperar o D-U-N-S (até 5 dias úteis na Apple, o Google fala em até 30) nem a revisão das lojas; sem os US$ 99 por ano da Apple; sem comissão de loja; cada correção vai pro ar na hora.
 
-**Como cobra na web:** pela Hotmart, com o código de ativação que ela aprovou em 29/11/2026 ("sim", `DECISOES.md` parte 19). A pessoa compra, recebe o código e liga a sincronização no app. Anual a R$ 99,90 (a Hotmart fica com R$ 12,38) e vitalício a R$ 197 (R$ 21,99), com o afiliado de 40%. O RevenueCat fica pras lojas.
+**Como cobra na web:** pela Hotmart, com o código de acesso (`DECISOES.md` partes 19 e 25; desenho técnico em `docs/loja/codigo-de-acesso.md`). A pessoa compra, recebe o código e abre o seu Acervo em qualquer aparelho. **Mensal a R$ 12,97 e anual a R$ 99,90 como assinatura que renova sozinha**; vitalício a R$ 197, pagamento único. A Hotmart fica com R$ 3,77, R$ 12,38 e R$ 21,99. Afiliado de 40% no anual e no vitalício. O RevenueCat fica pras lojas.
 
-**Aberto, decisão dela: o mensal.** Pela Hotmart a taxa come 29% (R$ 3,77 de R$ 12,97). Caminhos: (a) estrear só com anual e vitalício; (b) mensal pela Hotmart assim mesmo; (c) mensal pela Stripe, que pede conta da Lavs na Stripe e tem taxa ainda não conferida.
+**Mensal, decidido em 29/11/2026, noite:** entra já na estreia, pela assinatura da Hotmart, junto com o anual.
 
 **O que é dela agora:**
-1. Decidir o mensal (acima).
-2. Criar os produtos na Hotmart (anual e vitalício; mais o mensal, se for o caminho b). Eu passo o texto e a configuração.
+1. Criar os 3 produtos na Hotmart (mensal e anual como assinatura, vitalício como pagamento único). Eu passo o texto e a configuração.
+2. Cadastrar o aviso da Hotmart (webhook) com a URL do servidor.
 3. No dia de publicar: colar o token da Hotmart no terminal, num comando que eu deixo pronto, e dizer "publica".
 
 **O que é comigo agora, nesta ordem:**
-1. Código de ativação da Hotmart: o servidor recebe o aviso de compra, reembolso e chargeback, cria o código e derruba o acesso no reembolso; no app, "Tenho um código" em Sincronização.
+1. Código de acesso da Hotmart, como em `docs/loja/codigo-de-acesso.md`: servidor (aviso, código, renovação, reembolso, 6 aparelhos, 90 dias) e app ("Tenho um código", próxima cobrança, cancelar, sincronizar ao abrir).
 2. Tela da oferta: planos, preço, link do checkout da Hotmart e "Tenho um código".
 3. Proteções do navegador: tela de início (manifesto e o passo a passo do iPhone), armazenamento persistente e lembrete de cópia.
 4. Publicar o web app e o servidor de sync no Cloudflare, com o "publica" dela.

@@ -404,6 +404,15 @@ Respostas dela à lista do que é dela, pelo coordenador do Acervo.
 - **Código de ativação da Hotmart aprovado** ("sim", desenho da parte 19). Vira o jeito de cobrar na web: anual e vitalício pela Hotmart, com o afiliado de 40%.
 - **Aberto:** o mensal na web (só anual e vitalício, mensal pela Hotmart com 29% de taxa, ou mensal pela Stripe).
 
+## 29/11/2026, parte 25: código de acesso, assinatura que renova e mensal na estreia
+Respostas dela à proposta de manter e derrubar o acesso, pelo coordenador do Acervo. Desenho técnico em `docs/loja/codigo-de-acesso.md`.
+- **Um código só, sem conta e sem senha** ("pode ser por código de acesso, não?"; depois "concordo"). O código da Hotmart abre o seu Acervo em qualquer aparelho. O código também abre a chave da cifra, e o servidor guarda só uma impressão dele: segue sem ler os dados.
+- **Mensal e anual renovam sozinhos** pela assinatura da Hotmart ("deixa só a renovação automática, sim, viu?"; e, perguntada sobre o anual, "Mensal e anual"). Vitalício segue pagamento único. Cancelar vale até o fim do período pago. Contra a queixa de renovação não esperada: a página de compra e o app dizem que renova, o app mostra a data da próxima cobrança e o caminho de cancelar.
+- **Mensal entra já na estreia** ("mensal já entra"), pela Hotmart: ela fica com R$ 3,77 de R$ 12,97 (29%). A Stripe fica como troca futura; a taxa de cartão dela no Brasil não está na página oficial.
+- **6 aparelhos por código** ("s"); no 7º, a lista de aparelhos pra tirar um antigo.
+- **90 dias de guarda** do pacote cifrado depois que o acesso acaba ("s").
+- **"Seu Acervo"** no lugar de "casa" em todo texto do usuário ("casa? e se a pessoa usar em outro endereço?"), PR #11 e `DESIGN.md` seção 10.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
