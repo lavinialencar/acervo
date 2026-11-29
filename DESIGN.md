@@ -171,6 +171,8 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 
 **O Acervo nunca usa:** botão ou pílula preta; gradiente, brilho ou vidro; personagem ou mascote; foto de banco; cara de governo (brasão, verde e amarelo, azul do gov.br: golpe imita o gov.br, e a confiança vem da fonte citada); papel, carimbo ou pasta como tema; pressão pra baixar o app; humor.
 
+
+**Palavra pro conjunto de dados e aparelhos da pessoa: "seu Acervo"** (29/11/2026). Nunca "casa" em texto que o usuário lê: ela leu "casa" como endereço ("e se a pessoa usar em outro endereço?"). Ex.: "todos os aparelhos do seu Acervo", "abrir o seu Acervo neste aparelho". No código e na documentação interna, "casa" (household) continua como nome técnico.
 ## 11. Pendências e descartado
 
 **Pendências (aplicar a V2 no código):**

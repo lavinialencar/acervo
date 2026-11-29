@@ -138,7 +138,7 @@ async function erroDoServidor(r: Response, acao: string): Promise<Error> {
     // corpo sem JSON: fica a mensagem genérica
   }
   if (r.status === 402) {
-    return new ErroSemAcesso(mensagem ?? 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos da casa.');
+    return new ErroSemAcesso(mensagem ?? 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos do seu Acervo.');
   }
   if (r.status === 503 && mensagem) return new Error(mensagem);
   return new Error(`Não consegui ${acao} a sincronização (código ${r.status}).`);
