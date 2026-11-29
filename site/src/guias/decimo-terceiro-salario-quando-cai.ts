@@ -134,11 +134,11 @@ export const guia: GuiaSite = {
   cuidados: [
     { titulo: "Em 2026, o dia 20 de dezembro é domingo", texto: "A lei diz só \"até o dia 20 de dezembro\". A gente não achou norma que diga o que muda quando esse dia cai em fim de semana." },
     { titulo: "A lei fala em duas parcelas", texto: "A lei descreve o adiantamento entre fevereiro e novembro e o restante até 20 de dezembro. A gente não achou norma nem página oficial que fale em parcela única." },
-    { titulo: "Justa causa fica de fora", texto: "O decreto do 13º manda pagar o proporcional em todo fim de contrato, menos na demissão por justa causa." },
+    { titulo: "Justa causa fica de fora", texto: "O decreto do 13º manda pagar o proporcional em todo fim de contrato, menos na demissão por [justa causa](/guias/demissao-por-justa-causa)." },
     { titulo: "O abono do INSS de 2026 já foi pago", texto: "Em 2026, o abono anual saiu com os benefícios de abril e maio. Pra 2027, a gente não achou decreto de antecipação até 29/11/2026." },
   ],
   faq: [
-    { p: "13º salário: quando cai?", r: "A 1ª parcela cai entre fevereiro e novembro, no mês que a empresa escolher. A 2ª, até 20 de dezembro. Quem pede em janeiro recebe a 1ª junto com as férias." },
+    { p: "13º salário: quando cai?", r: "A 1ª parcela cai entre fevereiro e novembro, no mês que a empresa escolher. A 2ª, até 20 de dezembro. Quem pede em janeiro recebe a 1ª junto com as [férias](/guias/ferias-clt-regras-e-prazos)." },
     { p: "13º salário: até quando a empresa pode pagar?", r: "A 1ª parcela, até novembro. O restante, até o dia 20 de dezembro. Em 2026, o dia 20 é um domingo, e a gente não achou norma sobre o que muda nesse caso." },
     { p: "13º salário: a segunda parcela tem desconto?", r: "Tem. A 1ª parcela sai sem imposto de renda, e o INSS é devido na última parcela, sobre o valor total. Por isso os dois descontos aparecem na 2ª. Desde 2026, a redução do imposto da Lei 15.270 também vale no 13º." },
     { p: "13º salário: quem tem direito?", r: "Todo empregado com carteira, urbano ou rural, inclusive o doméstico. Quem trabalhou parte do ano recebe 1/12 por mês, contando como mês inteiro o de 15 dias ou mais." },

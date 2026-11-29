@@ -169,5 +169,5 @@ export const guia: GuiaSite = {
     "Desconto de INSS e de imposto de renda sobre o aviso indenizado.",
     "Aviso no contrato de experiência sem a cláusula de saída antecipada.",
   ],
-  relacionados: ["rescisao-o-que-receber-e-prazo", "seguro-desemprego-quem-tem-direito", "fgts-quando-posso-sacar", "direitos-da-gestante-e-pre-natal", "carteira-de-trabalho-digital-primeiro-emprego", "falta-justificada-licencas-clt"],
+  relacionados: ["rescisao-o-que-receber-e-prazo", "demissao-por-justa-causa", "ferias-clt-regras-e-prazos", "seguro-desemprego-quem-tem-direito", "fgts-quando-posso-sacar", "direitos-da-gestante-e-pre-natal", "carteira-de-trabalho-digital-primeiro-emprego", "falta-justificada-licencas-clt"],
 };

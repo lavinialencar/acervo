@@ -146,5 +146,5 @@ export const guia: GuiaSite = {
     "Se a biometria facial do Meu INSS pede CNH ou biometria do TSE, como pede a prova de vida no aplicativo gov.br.",
     "Como cadastrar procurador pra prova de vida.",
   ],
-  relacionados: ["como-dar-entrada-na-aposentadoria", "bpc-loas-quem-tem-direito", "auxilio-por-incapacidade-pericia-inss", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
+  relacionados: ["como-dar-entrada-na-aposentadoria", "revisao-da-aposentadoria-prazo", "bpc-loas-quem-tem-direito", "auxilio-por-incapacidade-pericia-inss", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
 };

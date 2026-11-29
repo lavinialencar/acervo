@@ -171,5 +171,5 @@ export const guia: GuiaSite = {
     "O que diz o art. 31, V do RGC, uma das hipóteses em que a multa de fidelidade não pode ser cobrada.",
     "O teor do Acórdão Anatel 389/2024 sobre renovação da fidelidade.",
   ],
-  relacionados: ["compra-arrependimento-e-produto-com-defeito", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
+  relacionados: ["compra-arrependimento-e-produto-com-defeito", "juizado-especial-pequenas-causas", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
 };

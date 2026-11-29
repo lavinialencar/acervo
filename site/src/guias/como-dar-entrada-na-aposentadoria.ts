@@ -145,5 +145,5 @@ export const guia: GuiaSite = {
     "O prazo pro INSS corrigir vínculo no CNIS. Existe um prazo de 180 dias pro INSS informar os vínculos, mas não está confirmado que seja o mesmo procedimento.",
     "Telefone 135 e atendimento presencial: horários e agendamento não reconferidos.",
   ],
-  relacionados: ["virei-autonomo-mei-e-carne-leao"],
+  relacionados: ["virei-autonomo-mei-e-carne-leao", "revisao-da-aposentadoria-prazo"],
 };
