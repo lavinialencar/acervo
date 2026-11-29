@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Conteúdo curado pelo Acervo. Passos com `de` vêm de app/src/data/guias/filho.ts
-// (pesquisa de 05/10/2026). O único passo inline (CPF na certidão) segue
-// docs/pesquisa/hub-vida-adulta-dossie-e-filho.md, seção "Guia filho", rotulado (terceiro).
+// (pesquisa de 05/10/2026). O único passo inline (CPF na certidão) segue a Lei 14.534/2023, lida no
+// Planalto em 29/11/2026 (docs/pesquisa/guia-cartao-sus.md); antes vinha de terceiros.
 import type { GuiaSite } from "../data/tipos";
 import { guiaFilho as app } from "../../../app/src/data/guias/filho";
 
@@ -53,10 +53,10 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "O CPF já sai junto com a certidão",
-          texto: "Desde 2018, a certidão de nascimento já vem com o número do CPF do bebê. Esse número é o que se usa depois no plano de saúde e no Imposto de Renda.",
+          texto: "A lei manda o número do CPF constar da certidão de nascimento. Esse número é o que se usa depois no plano de saúde, no Cartão do SUS e no Imposto de Renda.",
           tipoPrazo: "sem_prazo",
           onde: CARTORIO,
-          fonte: { nome: "Informação de terceiros, não conferida na norma", consultadoEm: "2026-10-05", status: "orientacao" },
+          fonte: { nome: "Lei 14.534/2023, art. 1º, § 1º, I", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm", consultadoEm: "2026-11-29", status: "lido" },
         },
       ],
     },
@@ -136,7 +136,7 @@ export const guia: GuiaSite = {
   faq: [
     { p: "Registro de nascimento tem prazo?", r: "Tem. São 15 dias depois do nascimento, ou até 3 meses se a família mora a mais de 30 km do cartório. Se o pai ou a mãe não puder declarar, o outro tem mais 45 dias." },
     { p: "Registro de nascimento é gratuito?", r: "Sim. O registro e a primeira via da certidão são gratuitos por lei." },
-    { p: "Como tirar CPF de recém-nascido?", r: "Desde 2018 o CPF já vem impresso na certidão de nascimento, feita no cartório. Essa informação vem de terceiros: se não vier na sua, pergunte no cartório." },
+    { p: "Como tirar CPF de recém-nascido?", r: "Pela Lei 14.534/2023, o CPF tem de constar da certidão de nascimento, feita no cartório. Se não vier na sua, pergunte no cartório." },
     { p: "Registro de nascimento após o prazo legal: e agora?", r: "Os prazos da lei são 15 dias ou 3 meses. Como fica o registro feito depois disso e o que o cartório pede a gente não conferiu. Pergunte no Cartório de Registro Civil." },
     { p: "Dá pra fazer o registro de nascimento online?", r: "Não conferimos essa possibilidade na fonte. O que a lei fixa é o prazo e a gratuidade. Pergunte no cartório da sua cidade." },
     { p: "Quanto tempo tenho pra colocar o bebê no plano de saúde?", r: "Até 30 dias do nascimento, sem carência e sem alegação de doença preexistente, desde que o plano tenha cobertura obstétrica." },
@@ -148,9 +148,8 @@ export const guia: GuiaSite = {
     "Registro de nascimento depois do prazo legal: como funciona e o que o cartório pede.",
     "Registro de nascimento pela internet.",
     "Lista de documentos de cada cartório e estado (não lemos o Provimento CNJ 149/2023).",
-    "O CPF na certidão desde 2018: veio de terceiros, não da norma.",
+    "Desde quando os cartórios põem o CPF na certidão: terceiros falam em 2018, e a lei lida é de 2023.",
     "Procedimento de reconhecimento tardio de paternidade.",
-    "Valores atuais do Bolsa Família Primeira Infância.",
   ],
-  relacionados: ["licenca-paternidade-quantos-dias", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
+  relacionados: ["licenca-paternidade-quantos-dias", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
 };

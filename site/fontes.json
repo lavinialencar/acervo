@@ -197,17 +197,6 @@
       ]
     },
     {
-      "link": "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288",
-      "fonte": "Poupatempo, página oficial de 2ª via",
-      "conferidoEm": "2026-11-18",
-      "usadaEm": [
-        {
-          "guia": "perdi-meus-documentos",
-          "passo": "2ª via do RG em São Paulo"
-        }
-      ]
-    },
-    {
       "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2014/lei-15293-08.01.2014.html",
       "fonte": "Lei estadual SP 15.293/2014, arts. 1º a 3º",
       "conferidoEm": "2026-11-18",
@@ -283,13 +272,9 @@
     },
     {
       "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
-      "fonte": "CTB (Lei 9.503/1997), art. 123, §2º",
+      "fonte": "CTB (Lei 9.503/1997), art. 123, §1º",
       "conferidoEm": "2026-11-18",
       "usadaEm": [
-        {
-          "guia": "mudei-de-endereco",
-          "passo": "Mudou dentro da mesma cidade: 30 dias pro carro"
-        },
         {
           "guia": "mudei-de-endereco",
           "passo": "Mudou de cidade: novo CRLV logo"
@@ -480,6 +465,10 @@
         {
           "guia": "imposto-de-renda-quem-precisa-declarar",
           "passo": "Renda acima de R$ 600 mil no ano: imposto mínimo"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Desde 2026, a redução do imposto vale no 13º"
         }
       ]
     },
@@ -952,6 +941,25 @@
       ]
     },
     {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm",
+      "fonte": "Lei 14.534/2023, art. 1º, § 1º, I",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bebe-nasceu-registro-e-documentos",
+          "passo": "O CPF já sai junto com a certidão"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "A lei põe o CPF no cartão do SUS"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "O CPF do bebê vai na certidão"
+        }
+      ]
+    },
+    {
       "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
       "fonte": "CLT art. 473, III; ADCT art. 10 §1º; Lei 15.371/2026, art. 11; Lei 11.770/2008, art. 1º",
       "conferidoEm": "2026-11-29",
@@ -1019,6 +1027,88 @@
         {
           "guia": "licenca-paternidade-quantos-dias",
           "passo": "Pago com a certidão e com o afastamento"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "No nascimento, vale o período da licença"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "A licença não conta como falta nas férias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288",
+      "fonte": "Poupatempo, página oficial de 2ª via",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "perdi-meus-documentos",
+          "passo": "2ª via da identidade em São Paulo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "fonte": "CTB (Lei 9.503/1997), art. 123, §2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "Mudou dentro da mesma cidade: 30 dias pro carro"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "10, 5 ou 3 anos, conforme a idade"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "O Detran avisa 30 dias antes"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Até 30 dias do vencimento, não há a infração"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Passou de 30 dias: infração gravíssima"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Multa em aberto trava a renovação"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Renovação automática ainda pede exame médico"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "30 dias pra pedir o documento novo"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "É infração média, com multa e remoção"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Multa média: R$ 130,16 e 4 pontos"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Comprador não transferiu: 60 dias pra comunicar"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Sem comunicar, quem vendeu responde junto"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "A lei já permite a transferência toda eletrônica"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Débitos e multas quitados antes"
         }
       ]
     },
@@ -1066,6 +1156,10 @@
         {
           "guia": "carteira-de-trabalho-digital-primeiro-emprego",
           "passo": "No primeiro pedido, 12 meses nos últimos 18"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Até 1 salário mínimo, pelos meses trabalhados"
         }
       ]
     },
@@ -1165,6 +1259,14 @@
         {
           "guia": "carteira-de-trabalho-digital-primeiro-emprego",
           "passo": "Empresa que se recusa a registrar"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Falta justificada não tira dias de férias"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "As faltas sem justificativa podem diminuir as férias"
         }
       ]
     },
@@ -1215,37 +1317,10 @@
         {
           "guia": "seguro-desemprego-quem-tem-direito",
           "passo": "Pedir de 7 a 90 dias depois da dispensa"
-        }
-      ]
-    },
-    {
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
-      "fonte": "Código de Trânsito Brasileiro, art. 147, §§ 2º e 4º, e art. 159, § 10",
-      "conferidoEm": "2026-11-29",
-      "usadaEm": [
-        {
-          "guia": "cnh-vencida-o-que-fazer",
-          "passo": "10, 5 ou 3 anos, conforme a idade"
         },
         {
-          "guia": "cnh-vencida-o-que-fazer",
-          "passo": "O Detran avisa 30 dias antes"
-        },
-        {
-          "guia": "cnh-vencida-o-que-fazer",
-          "passo": "Até 30 dias do vencimento, não há a infração"
-        },
-        {
-          "guia": "cnh-vencida-o-que-fazer",
-          "passo": "Passou de 30 dias: infração gravíssima"
-        },
-        {
-          "guia": "cnh-vencida-o-que-fazer",
-          "passo": "Multa em aberto trava a renovação"
-        },
-        {
-          "guia": "cnh-vencida-o-que-fazer",
-          "passo": "Renovação automática ainda pede exame médico"
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Empregado doméstico também"
         }
       ]
     },
@@ -1783,6 +1858,10 @@
         {
           "guia": "financiamento-e-consorcio-de-imovel",
           "passo": "FGTS nas parcelas ou pra quitar"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "O FGTS também é depositado sobre o 13º"
         }
       ]
     },
@@ -2112,6 +2191,14 @@
         {
           "guia": "auxilio-por-incapacidade-pericia-inss",
           "passo": "Benefício cortado depois de reavaliação"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Quem recebe benefício do INSS tem o abono anual"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Os primeiros 15 dias de doença: a empresa paga"
         }
       ]
     },
@@ -2127,6 +2214,10 @@
         {
           "guia": "auxilio-por-incapacidade-pericia-inss",
           "passo": "Sem recuperação pra atividade de sempre"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "A regra: com os benefícios de agosto e de novembro"
         }
       ]
     },
@@ -2291,6 +2382,10 @@
         {
           "guia": "bpc-loas-quem-tem-direito",
           "passo": "Não deixa pensão por morte"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "BPC não tem 13º"
         }
       ]
     },
@@ -2685,6 +2780,29 @@
         {
           "guia": "licenca-paternidade-quantos-dias",
           "passo": "Na CLT, 5 dias consecutivos"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Nascimento, adoção ou guarda: 5 dias seguidos"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Consultas da gravidez: até 6 consultas"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15156.htm",
+      "fonte": "CLT, art. 473, § 2º (Lei 15.156/2025)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Criança com deficiência ligada ao vírus Zika: 20 dias"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Criança com deficiência ligada ao vírus Zika: 20 dias"
         }
       ]
     },
@@ -3136,6 +3254,1164 @@
           "passo": "Acompanhar a reclamação"
         }
       ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "fonte": "Constituição, art. 7º, VIII, e Lei 4.090/1962, art. 1º, caput",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Todo empregado com carteira"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm",
+      "fonte": "Lei 4.090/1962, art. 2º, e Decreto 10.854/2021, art. 81",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Falta justificada não diminui o 13º"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "1/12 por mês trabalhado no ano"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Dispensa sem justa causa: 13º proporcional"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm",
+      "fonte": "Lei 4.749/1965, art. 2º, caput e § 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "1ª parcela: entre fevereiro e novembro"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Quer a 1ª parcela nas férias? Peça em janeiro"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "2ª parcela: até 20 de dezembro"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "O adiantamento já pago é descontado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm",
+      "fonte": "Decreto 10.854/2021, art. 77",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Quem ganha comissão ou salário variável"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Entrou no meio do ano"
+        },
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Pedido de demissão e fim de contrato também"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8134.htm",
+      "fonte": "Lei 8.134/1990, art. 16, I a III",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Imposto de renda: nada na 1ª parcela"
+        }
+      ]
+    },
+    {
+      "link": "https://www2.camara.leg.br/legin/fed/decret/1999/decreto-3048-6-maio-1999-368532-normaatualizada-pe.html",
+      "fonte": "Decreto 3.048/1999, art. 214, §§ 6º e 7º (texto atualizado da Câmara dos Deputados)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "INSS: cobrado na última parcela, sobre o total"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12884.htm",
+      "fonte": "Decreto 12.884/2026, arts. 1º e 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Em 2026, foi antecipado pra abril e maio"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/emitir-extrato-de-pagamento-de-beneficio",
+      "fonte": "INSS, \"Emitir Extrato de Pagamento de Benefício do INSS\" (gov.br)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Onde ver o valor: extrato do Meu INSS"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l7855.htm",
+      "fonte": "Lei 7.855/1989, art. 3º, I",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "A lei prevê multa por trabalhador"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/realizar-denuncia-trabalhista",
+      "fonte": "Ministério do Trabalho e Emprego, \"Realizar Denúncia Trabalhista\" (gov.br)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "decimo-terceiro-salario-quando-cai",
+          "passo": "Denúncia no Ministério do Trabalho"
+        }
+      ]
+    },
+    {
+      "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+      "fonte": "Resolução Codefat/MTE 1.032/2025, art. 3º, caput e § 8º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Quatro condições no ano-base"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Os 5 anos contam do primeiro emprego em empresa contribuinte"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "A empresa precisa ter informado no eSocial"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "A média não conta o 13º nem o terço de férias"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Pelo mês de nascimento, a partir do dia 15"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "O saque vai até o último dia útil bancário do ano"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Quem paga: Caixa (PIS) ou Banco do Brasil (Pasep)"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Carteira de Trabalho Digital ou gov.br, a partir de 5 de fevereiro"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Recurso em até 120 dias depois do fim do calendário"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "O recurso só olha as bases do governo"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Pediram documento? 30 dias pra responder"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "A empresa informou atrasado"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Prazo de 5 anos, e herdeiros"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial/manual-de-orientacao-para-o-empregador-atualizado-22-05.pdf",
+      "fonte": "Ministério do Trabalho e Emprego, Abono Salarial, Manual de Orientação para o Empregador (maio de 2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "O trabalho de um ano é pago dois anos depois"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Doméstico e empregador pessoa física não contribuem"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Em 2027, vale a mesma regra"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm",
+      "fonte": "Constituição, art. 239, § 3º (redação da EC 135/2024)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "No pagamento de 2025: 2 salários mínimos"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Desde 2026: corrigido pela inflação, não pelo salário mínimo"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Nunca abaixo de 1,5 salário mínimo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial",
+      "fonte": "Ministério do Trabalho e Emprego, página \"Abono Salarial\"",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "No calendário de 2026: até R$ 2.766,00"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Telefone 158"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/medidas-de-fortalecimento-da-regra-fiscal/faqs-para-download/29-11-2024-faq-abono-salarial-1.pdf",
+      "fonte": "Ministério da Fazenda, perguntas e respostas \"Abono salarial\" sobre a proposta (29/11/2024)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "A estimativa do governo: 1,5 salário mínimo por volta de 2035"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/receber-o-abono-salarial",
+      "fonte": "gov.br, \"Receber o Abono Salarial\" (Ministério do Trabalho e Emprego)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Como o dinheiro chega"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0229.htm",
+      "fonte": "CLT, art. 473, I (Decreto-Lei 229/1967 e Decreto-Lei 926/1969)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Morte na família: até 2 dias seguidos"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Casamento: até 3 dias seguidos"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Doação de sangue: 1 dia a cada 12 meses"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Tirar o título de eleitor: até 2 dias"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Sem desconto no salário"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13257.htm",
+      "fonte": "CLT, art. 473, XI (Lei 13.257/2016)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Consulta do filho de até 6 anos: 1 dia por ano"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13767.htm",
+      "fonte": "CLT, art. 473, XII (Lei 13.767/2018)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Exames preventivos de câncer: até 3 dias a cada 12 meses"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15377.htm",
+      "fonte": "CLT, art. 473, § 3º (Lei 15.377/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "A empresa tem de te informar desse direito"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l0605.htm",
+      "fonte": "Lei 605/1949, art. 6º, § 1º, f, e § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Atestado médico: a doença comprovada é motivo justificado"
+        },
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "O descanso semanal também fica"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/Del0757.htm",
+      "fonte": "CLT, art. 473, VI (Decreto-Lei 757/1969), e Lei 4.375/1964, art. 65, c",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Reservista: o dia da apresentação"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9471.htm",
+      "fonte": "CLT, art. 473, VII (Lei 9.471/1997)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Vestibular: nos dias de prova"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9853.htm",
+      "fonte": "CLT, art. 473, VIII (Lei 9.853/1999)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Ir à Justiça: pelo tempo necessário"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11304.htm",
+      "fonte": "CLT, art. 473, IX (Lei 11.304/2006)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "Representante sindical em reunião internacional"
+        }
+      ]
+    },
+    {
+      "link": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html",
+      "fonte": "CLT, art. 320, § 3º (texto atualizado da Câmara dos Deputados)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "falta-justificada-licencas-clt",
+          "passo": "9 dias sem desconto"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+      "fonte": "Lei 8.212/1991, art. 69, § 8º (redação da Lei 14.199/2021)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "A lei manda comprovar todo ano"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Procurador ou representante pode fazer"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "80 anos ou mais, ou dificuldade de locomoção"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "A lei permite bloquear o pagamento"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+      "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "O INSS faz sozinho, cruzando dados"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "O aviso vem pelo WhatsApp do Governo do Brasil e pelo banco"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "No banco, com documento com foto"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Pelo celular, no Meu INSS, com biometria facial"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "No Meu INSS aparece a data da última"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "A mensagem verdadeira não pede dado nem manda link"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "O INSS não liga nem vai à sua casa pra isso"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-nao-foi-suspensa-e-obrigatoria-e-por-cruzamento-de-dados",
+      "fonte": "INSS, Prova de vida não foi suspensa (atualizada em 28/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Ir ao banco deixou de ser obrigação"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "O que conta como prova de vida"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Conta da última prova de vida, por 10 meses"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/assuntos/noticias/voto-no-segundo-turno-tambem-vale-como-prova-de-vida-no-inss",
+      "fonte": "INSS, Voto no segundo turno também vale como Prova de Vida (19/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Votar nas eleições de 2026 contou"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/noticias/inss-regulamenta-nova-prova-de-vida",
+      "fonte": "INSS, Confira como é a nova prova de vida (atualizada em 26/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Benefícios de longa duração"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Quem não precisa"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados",
+      "fonte": "INSS, Prova de vida do INSS é feita por cruzamento de dados (atualizada em 26/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Servidor federal aposentado: outro sistema"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Não precisa comprar nada do banco"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/assuntos/noticias/comparecimento-as-urnas-vale-como-prova-de-vida-automatica-no-inss",
+      "fonte": "INSS, Comparecimento às urnas vale como Prova de Vida (18/09/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Só é chamado quem não aparece nos dados"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/inss-suspende-bloqueio-do-beneficio-por-falta-de-prova-de-vida-por-seis-meses",
+      "fonte": "Secom, INSS suspende bloqueio do benefício por falta de prova de vida por seis meses (17/01/2025)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Em 2025, o bloqueio foi suspenso por 6 meses"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior",
+      "fonte": "INSS, Comprovação de Vida de quem mora no exterior (atualizada em 29/01/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Atestado de vida no consulado"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Formulário do INSS, com notário e apostila"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "O documento vale 90 dias"
+        },
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Envio pelo Meu INSS ou pelos Correios"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/noticias/beneficiarios-e-servidores-do-inss-estao-recebendo-sms-de-prova-de-vida-e-golpe",
+      "fonte": "INSS, INSS não envia SMS com número de telefone para prova de vida (atualizada em 28/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "SMS com número de telefone é golpe"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/noticias/alerta-de-golpe-inss-nao-esta-fazendo-prova-de-vida-em-casa",
+      "fonte": "INSS, Alerta de golpe: INSS não está fazendo prova de vida em casa (atualizada em 28/10/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "prova-de-vida-inss",
+          "passo": "Visita de falso servidor: onde denunciar"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+      "fonte": "Decreto 10.977/2022, art. 2º, e Governo Digital, Dúvidas Frequentes sobre a CIN",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Uma carteira só, pro Brasil inteiro"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Padrão novo obrigatório desde 11/01/2024"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Levar a certidão de nascimento ou de casamento"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "A carteira sai com a conferência da sua biometria"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "5 anos, 10 anos ou sem prazo, pela idade"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Quando a carteira pode ser recusada"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Papel até 2032, ou cartão"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "O RG antigo vale até 2032"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Quem já tinha 60 anos em 1º/03/2022"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "A digital vem depois da física"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Outros números e dados de saúde, se você pedir"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7116.htm",
+      "fonte": "Lei 7.116/1983, art. 3º, §§ 1º e 3º (redação da Lei 14.534/2023), e Decreto 10.977/2022, art. 3º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "O número é o seu CPF"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "A primeira via é gratuita"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/perguntas-frequentes-sobre-a-cin",
+      "fonte": "Governo Digital, Dúvidas Frequentes sobre a CIN, e Decreto 10.977/2022, art. 19",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Quem emite é o órgão de identificação do estado"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Só a última carteira vale no QR Code"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Menor de 18 anos pode ter CIN"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/duvidas-frequentes-sobre-a-cin-campanha",
+      "fonte": "Governo Digital, Onde emitir a sua nova Carteira de Identidade? (gov.br)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Agendar pelo site do seu estado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.pc.pa.gov.br/servico/agendamento-para-emissao-da-carteira-de-identidade",
+      "fonte": "Polícia Civil do Pará, Agendamento para emissão da Carteira de Identidade",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "No Pará, o agendamento é na Polícia Civil"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/gestao/pt-br/identidade-nacional",
+      "fonte": "Decreto 10.977/2022, art. 9º, e Ministério da Gestão, Perguntas e Respostas sobre a CIN",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Renovar por vencimento também é gratuito"
+        },
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Segunda via e cartão de plástico: taxa do estado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/perguntas-frequentes-sobre-a-cin/onde-posso-requerer-a-segunda-via",
+      "fonte": "Governo Digital, Onde posso requerer a segunda via da CIN?, e Lei 7.116/1983, art. 7º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "A segunda via pode ser pedida em qualquer estado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/janeiro/cin-facilita-vida-de-pais-que-desejam-abrir-conta-bancaria-para-filhos-menores-de-idade",
+      "fonte": "Ministério da Gestão, notícia de 16/01/2026 sobre a CIN, e Governo Digital, Carteira de documentos digitais",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Baixar no app gov.br"
+        }
+      ]
+    },
+    {
+      "link": "https://www.poupatempo.sp.gov.br/carta/D97C3844-A2D9-4C9E-B364-CB4FEB26A1FB",
+      "fonte": "Poupatempo (São Paulo), Obter Carteira de Identidade Nacional",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nova-carteira-de-identidade-cin",
+          "passo": "Exemplo de um estado: São Paulo"
+        }
+      ]
+    },
+    {
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+      "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 257, e Anexo XLII (redação da Portaria GM/MS nº 12.263/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Nas regras do SUS, o CPF vem primeiro"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Quem cadastra é o município"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "O endereço é o de casa"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Sem o cartão, com outro documento"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Na urgência, nem o outro documento"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Quando não dá pra identificar a pessoa"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Quem não usa CPF fica com o número do cartão"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Quem não mora no Brasil: o país de residência"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/saude/pt-br/assuntos/noticias/2025/setembro/ministerio-da-saude-comeca-a-emitir-cartao-sus-com-base-no-cpf",
+      "fonte": "Ministério da Saúde, notícias de 16/09/2025 e 19/09/2025 sobre o Cartão SUS com CPF",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "O cartão novo mostra nome e CPF"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm",
+      "fonte": "Lei 13.460/2017, art. 10-A, § 1º (redação da Lei 14.534/2023)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "No serviço público, o CPF basta"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+      "fonte": "Ministério da Saúde, Meu SUS Digital, respostas 1 e 12, e WEB Atendimento SUS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "O cartão digital fica no Meu SUS Digital"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Onde ver o número no app"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "O app não faz cartão novo"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Cartão de familiar no mesmo app"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Corrigir dados: documento com foto e comprovante"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Cartão impresso: também na unidade"
+        }
+      ]
+    },
+    {
+      "link": "https://webatendimento.saude.gov.br/faq/cadsus",
+      "fonte": "Ministério da Saúde, WEB Atendimento SUS, e gov.br, serviço Atualizar informações cadastrais do cidadão no SUS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Endereço e nome social se atualizam no app"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Nome e data de nascimento se corrigem na Receita"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Cartão novo: na unidade de saúde"
+        }
+      ]
+    },
+    {
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2026/prt12263_05_10_2026.html",
+      "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 257, §§ 1º e 5º (redação da Portaria GM/MS nº 12.263/2026), e notícia do Ministério da Saúde de 16/09/2025",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Sem certidão nem CPF: número provisório"
+        },
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Antes do registro: número provisório"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
+      "fonte": "Lei 13.445/2017 (Lei de Migração), art. 4º, VIII",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "Migrante tem acesso à saúde pública"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta-digital-da-crianca/perguntas-frequentes/como-faco-para-cadastrar-uma",
+      "fonte": "Ministério da Saúde, Caderneta Digital da Criança, Perguntas Frequentes",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cartao-do-sus-como-tirar",
+          "passo": "A caderneta da criança no app"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+      "fonte": "Lei 14.601/2023, art. 5º, e Decreto 12.064/2024, art. 19",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Cadastro Único e renda de até R$ 218 por pessoa"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Renda por pessoa: a da casa dividida por quem mora nela"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "O que fica fora da renda, e o BPC que entra"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Estar no cadastro não é entrada na hora"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Cada cidade tem um limite de famílias de uma pessoa"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Correção a cada no máximo 24 meses, sem baixar"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "O limite da lei: meio salário mínimo e 24 meses"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Frequência escolar de 60% ou 75%"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Vacinas, peso e altura, e pré-natal"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Quem recebe e como"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12064.htm",
+      "fonte": "Decreto 12.064/2024, art. 18, § 3º (Decreto 12.417/2025), e Portaria MDS 897/2023, art. 10, § 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Entrevista em casa antes de entrar"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Descumpriu: os efeitos vêm aos poucos"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Dá pra recorrer na prefeitura"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "O aviso de que entrou"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/portaria-mds-no-897-de-07-de-julho-de-2023/PortariaMDSn897de07dejulhode2023BeneficiosPBF.pdf",
+      "fonte": "Portaria MDS 897/2023, art. 10, § 2º (redação da Portaria MDS 1.191/2026) (versão consolidada pelo MDS)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Quem não precisa da entrevista em casa"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Cadastro velho: convocação e risco de bloqueio"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Até R$ 706 por pessoa: 50% por até 18 meses"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Aposentadoria, pensão ou BPC idoso: 2 meses"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Quem entrou até junho de 2025: até 24 meses"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal",
+      "fonte": "gov.br, serviço Inscrever-se no Cadastro Único, e Decreto 11.016/2022, arts. 5º, II, e 7º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Ir ao posto do Cadastro Único da sua cidade"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Os documentos"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11016.htm",
+      "fonte": "Decreto 11.016/2022, art. 5º, IV, a, e art. 7º, § 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Vai o responsável pela família"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Atualizar a cada 2 anos, ou quando algo mudar"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm",
+      "fonte": "Decreto 13.120/2026, arts. 2º e 3º (nova redação do art. 21 do Decreto 12.064/2024)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "R$ 164 por pessoa"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Complemento até R$ 691 por família"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Mais R$ 173 por criança de até 6 anos"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Mais R$ 58 por gestante, nutriz, criança ou adolescente"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/paginas/regra-de-protecao",
+      "fonte": "Decreto 12.064/2024, art. 33, § 4º (Decreto 12.417/2025), e página Regra de Proteção do MDS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "A renda caiu de novo: retorno garantido em até 3 anos"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/paginas/conheca-as-regras",
+      "fonte": "Páginas Conheça as Regras e Pagamentos e Benefícios do MDS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "O app Bolsa Família e o CAIXA Tem"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Fora disso: últimos 10 dias úteis do mês"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/informes/2026/informe_bolsa_familia_n_133.pdf",
+      "fonte": "MDS, Informe Bolsa Família nº 133 (19/10/2026), sobre a Portaria MDS 1.221/2026",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Telefones: 121 do MDS e 111 da Caixa"
+        },
+        {
+          "guia": "bolsa-familia-quem-tem-direito",
+          "passo": "Dezembro de 2026: dias 10, 11 e 14"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+      "fonte": "Resolução Contran 1.027/2026, art. 26, § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Com o CRV de papel, os 30 dias também estão na regra do Contran"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "As três etapas da transferência"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Quem começa escolhe o caminho"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "CRV de papel: a cópia autenticada fica com quem vendeu"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "ATPV-e assinada pelos dois: comunicação automática"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "No cartório, a comunicação pode sair no mesmo dia"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Qual papel comprova a venda"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "CRV de papel: firma dos dois reconhecida em cartório"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "ATPV-e: só assinatura eletrônica"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Dá pra cancelar a ATPV-e antes da comunicação"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Taxa e documentos extras: Detran do estado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/vender-veiculos-digitalmente-pela-carteira-digital-de-transito-atpv-e",
+      "fonte": "gov.br, serviço Vender veículos digitalmente pela Carteira Digital de Trânsito (atualizado em 15/12/2025)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Venda pelo celular, nos estados que aderiram"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10322026.pdf",
+      "fonte": "Resolução Contran 1.032/2026, arts. 2º, § 1º, I, 36, caput, e 37",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "Vistoria de identificação é obrigatória"
+        },
+        {
+          "guia": "transferencia-de-veiculo-prazo",
+          "passo": "O laudo da vistoria vale 30 dias"
+        }
+      ]
     }
   ],
   "guias": [
@@ -3447,13 +4723,13 @@
         },
         {
           "passo": "O CPF já sai junto com a certidão",
-          "sustenta": "Desde 2018, a certidão de nascimento já vem com o número do CPF do bebê. Esse número é o que se usa depois no plano de saúde e no Imposto de Renda.",
+          "sustenta": "A lei manda o número do CPF constar da certidão de nascimento. Esse número é o que se usa depois no plano de saúde, no Cartão do SUS e no Imposto de Renda.",
           "prazo": null,
           "tipoPrazo": "sem_prazo",
-          "fonte": "Informação de terceiros, não conferida na norma",
-          "link": null,
-          "status": "orientacao",
-          "conferidoEm": "2026-10-05"
+          "fonte": "Lei 14.534/2023, art. 1º, § 1º, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Teste do pezinho: entre 48 horas e o 5º dia",
@@ -3530,16 +4806,15 @@
         "Registro de nascimento depois do prazo legal: como funciona e o que o cartório pede.",
         "Registro de nascimento pela internet.",
         "Lista de documentos de cada cartório e estado (não lemos o Provimento CNJ 149/2023).",
-        "O CPF na certidão desde 2018: veio de terceiros, não da norma.",
-        "Procedimento de reconhecimento tardio de paternidade.",
-        "Valores atuais do Bolsa Família Primeira Infância."
+        "Desde quando os cartórios põem o CPF na certidão: terceiros falam em 2018, e a lei lida é de 2023.",
+        "Procedimento de reconhecimento tardio de paternidade."
       ]
     },
     {
       "guia": "perdi-meus-documentos",
       "titulo": "Perdi meus documentos: o que fazer",
       "url": "https://acervo-1ys.pages.dev/guias/perdi-meus-documentos",
-      "conferidoEm": "2026-11-18",
+      "conferidoEm": "2026-11-29",
       "fontes": [
         {
           "passo": "Bloquear o que dá pra bloquear",
@@ -3562,14 +4837,14 @@
           "conferidoEm": "2026-11-18"
         },
         {
-          "passo": "2ª via do RG em São Paulo",
-          "sustenta": "A taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
+          "passo": "2ª via da identidade em São Paulo",
+          "sustenta": "Em São Paulo, a 2ª via já sai como Carteira de Identidade Nacional (CIN). A taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar, erro na emissão ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
           "prazo": "até 26 dias úteis",
           "tipoPrazo": "regulamento",
           "fonte": "Poupatempo, página oficial de 2ª via",
           "link": "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288",
           "status": "lido",
-          "conferidoEm": "2026-11-18"
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Perdeu os documentos em enchente ou desastre",
@@ -3605,7 +4880,6 @@
       "naoVerificado": [
         "Taxa e prazo da 2ª via da CNH no Detran-SP e no Detran-PA (páginas bloqueadas por login ou erro de conexão).",
         "Isenção da taxa do RG com B.O. no Pará (site oficial com erro de DNS).",
-        "Validade da Carteira de Identidade Nacional (CIN) por idade.",
         "Documentos aceitos pra votar e pra embarcar em voo sem o RG.",
         "Prazo pra registrar o B.O.: não reconferido em 18/11/2026."
       ]
@@ -3847,13 +5121,13 @@
       "fontes": [
         {
           "passo": "Mudou dentro da mesma cidade: 30 dias pro carro",
-          "sustenta": "Se a mudança foi dentro do mesmo município, você tem 30 dias pra informar o endereço novo ao Detran, no registro do veículo.",
+          "sustenta": "Se a mudança foi dentro do mesmo município, você tem 30 dias pra informar o endereço novo ao Detran. O documento do carro (CRLV) só muda no próximo licenciamento.",
           "prazo": "30 dias",
           "tipoPrazo": "legal",
           "fonte": "CTB (Lei 9.503/1997), art. 123, §2º",
-          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
           "status": "lido",
-          "conferidoEm": "2026-11-18"
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Mudou de cidade: novo CRLV logo",
@@ -8594,6 +9868,16 @@
           "conferidoEm": "2026-11-29"
         },
         {
+          "passo": "Criança com deficiência ligada ao vírus Zika: 20 dias",
+          "sustenta": "No nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita ligada ao vírus Zika, a CLT amplia esses dias pra 20. A regra está em vigor desde julho de 2025.",
+          "prazo": "20 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, § 2º (Lei 15.156/2025)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15156.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
           "passo": "Mais 15 dias, além dos 5",
           "sustenta": "Na empresa que aderiu ao programa, a licença-paternidade ganha mais 15 dias, além dos 5 da Constituição. Vale também pra quem adota ou obtém guarda judicial pra adoção de criança.",
           "prazo": "+15 dias",
@@ -8805,6 +10089,7 @@
         }
       ],
       "naoVerificado": [
+        "Como a regra dos 20 dias pela síndrome do vírus Zika (CLT, art. 473, § 2º) convive com a lei nova a partir de 2027.",
         "Como fica a licença de quem tem filho no fim de 2026 e continua de licença em 2027: a lei não diz.",
         "Decreto que regulamente a Lei 15.371/2026: não achamos até 29/11/2026, o que não prova que não exista.",
         "Página do INSS sobre o salário-paternidade e a carência exigida: não achamos nem lemos.",
@@ -9619,6 +10904,2114 @@
         "A RN 465/2021 e as Diretrizes de Utilização, que trazem critérios de cobertura pra alguns itens do rol.",
         "O horário do Disque ANS: a página da ANS diz das 8h às 20h, e a cartilha de setembro de 2026 diz das 9h às 17h.",
         "Se alguma norma da ANS publicada depois de 21/10/2026 mudou os prazos deste guia."
+      ]
+    },
+    {
+      "guia": "decimo-terceiro-salario-quando-cai",
+      "titulo": "13º salário: quando cai, até quando a empresa paga e quem tem direito",
+      "url": "https://acervo-1ys.pages.dev/guias/decimo-terceiro-salario-quando-cai",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Todo empregado com carteira",
+          "sustenta": "A Constituição garante o 13º salário aos trabalhadores urbanos e rurais, com base na remuneração integral ou no valor da aposentadoria. A lei do 13º diz que ele é pago a todo empregado, pelo empregador, além do salário.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 7º, VIII, e Lei 4.090/1962, art. 1º, caput",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empregado doméstico também",
+          "sustenta": "A Constituição garante o 13º ao trabalhador doméstico. A lei do trabalho doméstico manda aplicar a ele as duas leis do 13º, que trazem as parcelas e os prazos deste guia.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei Complementar 150/2015, art. 19, e Constituição, art. 7º, § 1º (redação da EC 141/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Falta justificada não diminui o 13º",
+          "sustenta": "As faltas previstas em lei e as faltas justificadas não são descontadas na conta dos meses do 13º.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 4.090/1962, art. 2º, e Decreto 10.854/2021, art. 81",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "1ª parcela: entre fevereiro e novembro",
+          "sustenta": "Entre fevereiro e novembro de cada ano, a empresa paga, de uma vez, metade do salário que você recebeu no mês anterior, como adiantamento do 13º. A empresa escolhe o mês e não precisa pagar todo mundo no mesmo mês.",
+          "prazo": "até novembro",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 4.749/1965, art. 2º, caput e § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quer a 1ª parcela nas férias? Peça em janeiro",
+          "sustenta": "O adiantamento é pago junto com as suas férias sempre que você pedir isso no mês de janeiro do mesmo ano.",
+          "prazo": "pedido em janeiro",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 4.749/1965, art. 2º, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "2ª parcela: até 20 de dezembro",
+          "sustenta": "O 13º é pago até o dia 20 de dezembro de cada ano. Desse valor, a empresa desconta o adiantamento que já pagou.",
+          "prazo": "até 20 de dezembro",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 4.749/1965, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem ganha comissão ou salário variável",
+          "sustenta": "Pra quem recebe parte variável, a empresa calcula o 13º com o que foi pago até novembro e revê a conta até 10 de janeiro do ano seguinte, já com dezembro. Se sobrar diferença, ela paga; se pagou a mais, compensa.",
+          "prazo": "até 10 de janeiro",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 10.854/2021, art. 77",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "1/12 por mês trabalhado no ano",
+          "sustenta": "O 13º corresponde a 1/12 da remuneração de dezembro por mês trabalhado no ano. Se você trabalhou 15 dias ou mais num mês, esse mês conta inteiro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 4.090/1962, art. 1º, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Entrou no meio do ano",
+          "sustenta": "Quem foi contratado durante o ano, ou não ficou à disposição da empresa todos os meses, recebe de adiantamento metade de 1/12 da remuneração por mês trabalhado, contando o mês com mais de 15 dias.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.854/2021, art. 78, § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Imposto de renda: nada na 1ª parcela",
+          "sustenta": "Não há retenção de imposto de renda no adiantamento. O imposto é cobrado sobre o valor inteiro do 13º, no mês em que ele é quitado, só na fonte e separado dos outros rendimentos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.134/1990, art. 16, I a III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8134.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "INSS: cobrado na última parcela, sobre o total",
+          "sustenta": "O 13º entra na contribuição ao INSS. Ela é devida quando a última parcela é paga, ou na rescisão, e incide sobre o valor bruto do 13º, sem abater o adiantamento, numa conta separada do salário. Por isso o INSS e o imposto aparecem na 2ª parcela.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 3.048/1999, art. 214, §§ 6º e 7º (texto atualizado da Câmara dos Deputados)",
+          "link": "https://www2.camara.leg.br/legin/fed/decret/1999/decreto-3048-6-maio-1999-368532-normaatualizada-pe.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desde 2026, a redução do imposto vale no 13º",
+          "sustenta": "A Lei 15.270 criou, a partir de janeiro de 2026, uma redução do imposto de renda mensal e mandou aplicá-la também no imposto do 13º. Na tabela da lei, pra rendimento tributável de até R$ 5.000,00, a redução faz o imposto devido ser zero.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.270/2025, art. 2º (Lei 9.250/1995, art. 3º-A, § 3º) e art. 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O FGTS também é depositado sobre o 13º",
+          "sustenta": "Até o dia 20 de cada mês, a empresa deposita no FGTS 8% do que pagou ou devia no mês anterior, e a lei inclui o 13º nessa conta.",
+          "prazo": "até o dia 20 do mês seguinte",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 15 (redação da Lei 14.438/2022)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dispensa sem justa causa: 13º proporcional",
+          "sustenta": "Na dispensa sem justa causa, você recebe o 13º proporcional aos meses trabalhados no ano, calculado sobre a remuneração do mês da rescisão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 4.090/1962, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedido de demissão e fim de contrato também",
+          "sustenta": "O decreto que regulamenta o 13º manda pagar o proporcional em qualquer fim de contrato, menos na demissão por justa causa. A lei cita também o fim do contrato com prazo, inclusive o de safra, e a saída por aposentadoria, mesmo antes de dezembro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.854/2021, art. 82, e Lei 4.090/1962, art. 1º, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O adiantamento já pago é descontado",
+          "sustenta": "Se o contrato acaba antes de dezembro, a empresa pode descontar o adiantamento do 13º que você vai receber e, se não bastar, de outro valor trabalhista que ela te deve.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 4.749/1965, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem recebe benefício do INSS tem o abono anual",
+          "sustenta": "Tem abono anual quem recebeu no ano aposentadoria, pensão por morte, auxílio por incapacidade temporária (que a lei chama de auxílio-doença), auxílio-acidente ou auxílio-reclusão. Ele segue a regra do 13º dos trabalhadores e tem como base o benefício de dezembro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, art. 40, e Constituição, art. 201, § 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A regra: com os benefícios de agosto e de novembro",
+          "sustenta": "O regulamento da Previdência manda pagar o abono em duas parcelas: a primeira, de até metade do benefício, junto com o benefício de agosto; a segunda, com a diferença, junto com o de novembro.",
+          "prazo": "agosto e novembro",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 3.048/1999, art. 120 (redação do Decreto 10.410/2020)",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Em 2026, foi antecipado pra abril e maio",
+          "sustenta": "Um decreto de março de 2026 antecipou o abono deste ano: a primeira parcela, de 50% do benefício de abril, saiu junto com ele, e a segunda, com a diferença, junto com o benefício de maio. Quem tem o benefício com data pra acabar antes de 31/12/2026 recebe o valor proporcional.",
+          "prazo": "abril e maio de 2026",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 12.884/2026, arts. 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12884.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde ver o valor: extrato do Meu INSS",
+          "sustenta": "O extrato de pagamento mostra os valores, a data e o banco de cada depósito. No app ou no site Meu INSS, procure \"Extrato de pagamento\" em \"Do que você precisa?\". Precisa de conta gov.br. Se o sistema estiver fora, o telefone é o 135, de segunda a sábado, das 7h às 22h.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, \"Emitir Extrato de Pagamento de Benefício do INSS\" (gov.br)",
+          "link": "https://www.gov.br/pt-br/servicos/emitir-extrato-de-pagamento-de-beneficio",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "BPC não tem 13º",
+          "sustenta": "O Benefício de Prestação Continuada (BPC/Loas) não dá direito ao abono anual.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 6.214/2007, Regulamento do BPC, art. 22",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6214.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A lei prevê multa por trabalhador",
+          "sustenta": "Descumprir a lei do 13º gera multa pra empresa, contada por trabalhador prejudicado e dobrada se ela repetir. A gente não dá o valor em reais.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.855/1989, art. 3º, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7855.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Denúncia no Ministério do Trabalho",
+          "sustenta": "A denúncia trabalhista é feita pelo gov.br, com login e CPF. Ela é sigilosa: seus dados não são divulgados. Mas não pode ser anônima. Não precisa ir a uma agência, e é gratuita.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, \"Realizar Denúncia Trabalhista\" (gov.br)",
+          "link": "https://www.gov.br/pt-br/servicos/realizar-denuncia-trabalhista",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O que muda quando o dia 20 de dezembro cai em fim de semana: não achamos norma nem página oficial.",
+        "Se o 13º pode ser pago em parcela única: não achamos norma nem página oficial sobre isso.",
+        "Antecipação do abono anual do INSS em 2027: depende de decreto, que não achamos até 29/11/2026.",
+        "Regra do servidor público, do trabalhador avulso e do temporário.",
+        "Valor da multa em reais: a lei fala em BTN, índice que não existe mais, e não lemos a conversão.",
+        "Outros descontos no 13º, como pensão alimentícia e empréstimo consignado."
+      ]
+    },
+    {
+      "guia": "abono-salarial-pis-quem-tem-direito",
+      "titulo": "Abono salarial (PIS/Pasep): quem tem direito em 2026 e 2027",
+      "url": "https://acervo-1ys.pages.dev/guias/abono-salarial-pis-quem-tem-direito",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Quatro condições no ano-base",
+          "sustenta": "Tem direito quem, no ano-base: trabalhou pra um empregador que contribui pro PIS ou pro Pasep; trabalhou pelo menos 30 dias, seguidos ou não; está cadastrado no PIS/Pasep há pelo menos 5 anos; e recebeu, em média, até o limite de renda daquele ano.",
+          "prazo": "30 dias no ano",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 3º, caput e § 8º",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O trabalho de um ano é pago dois anos depois",
+          "sustenta": "O Ministério do Trabalho dá o exemplo: as informações do ano-base 2025 entram até 31 de agosto de 2026, são processadas até janeiro de 2027 e pagas no calendário que começa em fevereiro de 2027.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, Abono Salarial, Manual de Orientação para o Empregador (maio de 2026)",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial/manual-de-orientacao-para-o-empregador-atualizado-22-05.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os 5 anos contam do primeiro emprego em empresa contribuinte",
+          "sustenta": "Os 5 anos de cadastro contam dia a dia, a partir da data da primeira admissão num empregador que contribui pro PIS ou pro Pasep. Emprego anterior em quem não contribui não entra na conta.",
+          "prazo": "5 anos de cadastro",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 3º, § 9º, e Manual do Empregador do MTE",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Doméstico e empregador pessoa física não contribuem",
+          "sustenta": "O Ministério do Trabalho cita, como empregadores que não contribuem pro PIS/Pasep, o empregador doméstico, a pessoa física urbana ou rural e o empregador avulso. O abono exige trabalho pra empregador que contribui.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, Abono Salarial, Manual de Orientação para o Empregador (maio de 2026)",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial/manual-de-orientacao-para-o-empregador-atualizado-22-05.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A empresa precisa ter informado no eSocial",
+          "sustenta": "O direito é conferido com os dados que a empresa manda pro eSocial. O ano-base é processado com o que a empresa informou até o último dia de agosto do ano seguinte.",
+          "prazo": "até 31 de agosto do ano seguinte",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 5º, caput e § 1º",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No pagamento de 2025: 2 salários mínimos",
+          "sustenta": "A Constituição usa como ponto de partida 2 vezes o salário mínimo do ano-base pago em 2025.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, art. 239, § 3º (redação da EC 135/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desde 2026: corrigido pela inflação, não pelo salário mínimo",
+          "sustenta": "A partir de 2026, esse valor é corrigido pelo INPC, o índice de inflação do IBGE, acumulado no segundo ano antes do pagamento. O limite deixa de seguir o salário mínimo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, art. 239, § 3º (redação da EC 135/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nunca abaixo de 1,5 salário mínimo",
+          "sustenta": "O limite não pode ficar abaixo de 1,5 salário mínimo do período trabalhado.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, art. 239, § 3º-A (redação da EC 135/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No calendário de 2026: até R$ 2.766,00",
+          "sustenta": "O Ministério do Trabalho diz que, no calendário de 2026, tem direito quem recebeu remuneração média de até R$ 2.766,00 no ano-base 2024. O limite do calendário de 2027 (ano-base 2025) a gente não achou publicado até 29/11/2026.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, página \"Abono Salarial\"",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A estimativa do governo: 1,5 salário mínimo por volta de 2035",
+          "sustenta": "Quando a proposta foi apresentada, em novembro de 2024, o Ministério da Fazenda explicou que o limite cairia aos poucos, a depender do salário mínimo, até chegar a 1,5 salário mínimo por volta de 2035. É uma estimativa do ministério, não uma data escrita na Constituição.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Fazenda, perguntas e respostas \"Abono salarial\" sobre a proposta (29/11/2024)",
+          "link": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/medidas-de-fortalecimento-da-regra-fiscal/faqs-para-download/29-11-2024-faq-abono-salarial-1.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A média não conta o 13º nem o terço de férias",
+          "sustenta": "O limite é conferido pela média das remunerações dos meses trabalhados no ano-base. O 13º e o terço de férias ficam fora dessa média.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 3º, §§ 5º e 6º",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Até 1 salário mínimo, pelos meses trabalhados",
+          "sustenta": "O abono é de até 1 salário mínimo, o que estiver valendo no dia do pagamento. Ele é proporcional: 1/12 do salário mínimo por mês trabalhado no ano-base, contando como mês inteiro o de 15 dias ou mais. A página do Ministério do Trabalho mostra a tabela de cada calendário. A gente não calcula.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.998/1990, art. 9º, caput e §§ 2º e 3º, e Resolução Codefat/MTE 1.032/2025, art. 9º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pelo mês de nascimento, a partir do dia 15",
+          "sustenta": "Nascidos em janeiro recebem a partir de 15 de fevereiro; fevereiro, a partir de 15 de março; março e abril, 15 de abril; maio e junho, 15 de maio; julho e agosto, 15 de junho; setembro e outubro, 15 de julho; novembro e dezembro, 15 de agosto. Se o dia 15 não for útil, vale o primeiro dia útil depois.",
+          "prazo": "15 de fevereiro a 15 de agosto",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 15",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O saque vai até o último dia útil bancário do ano",
+          "sustenta": "O calendário fecha no último dia útil bancário do ano. No calendário de 2026, o Ministério do Trabalho diz que os valores ficam disponíveis até 30/12/2026.",
+          "prazo": "até 30/12/2026",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 15, parágrafo único, e página do Ministério do Trabalho",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Em 2027, vale a mesma regra",
+          "sustenta": "O ano-base 2025 é pago no calendário que começa em fevereiro de 2027, com as datas fixas da resolução. A gente não achou, até 29/11/2026, página oficial com o calendário de 2027.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, Abono Salarial, Manual de Orientação para o Empregador (maio de 2026)",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial/manual-de-orientacao-para-o-empregador-atualizado-22-05.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem paga: Caixa (PIS) ou Banco do Brasil (Pasep)",
+          "sustenta": "A Caixa paga quem trabalhou pra empresa privada, entidade sem fins lucrativos ou condomínio. O Banco do Brasil paga quem trabalhou pra União, estado, município, autarquia, empresa pública ou sociedade de economia mista, e também quem teve, no mesmo ano, emprego nos dois tipos de empregador.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, arts. 11 e 12",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Como o dinheiro chega",
+          "sustenta": "Na Caixa: crédito em conta da Caixa, crédito no Caixa Tem, em conta poupança social digital, ou saque em caixa eletrônico, lotérica e Caixa Aqui com o Cartão Social e a senha, ou na agência. No Banco do Brasil: TED pra quem tem conta em outro banco, Pix ou saque no caixa. O serviço é gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, \"Receber o Abono Salarial\" (Ministério do Trabalho e Emprego)",
+          "link": "https://www.gov.br/pt-br/servicos/receber-o-abono-salarial",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Carteira de Trabalho Digital ou gov.br, a partir de 5 de fevereiro",
+          "sustenta": "Todo ano, no dia 5 de fevereiro, o resultado e a data de pagamento saem no app Carteira de Trabalho Digital, no gov.br e nas Superintendências Regionais do Trabalho.",
+          "prazo": "a partir de 5 de fevereiro",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 6º",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Telefone 158",
+          "sustenta": "A central Alô Trabalho atende no 158, de graça, das 7h às 22h, de segunda a sábado, menos feriados nacionais. Também dá pra ir a uma unidade da Superintendência Regional do Trabalho.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, página \"Abono Salarial\"",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Recurso em até 120 dias depois do fim do calendário",
+          "sustenta": "Dá pra pedir revisão quando o abono não sai, quando sai menor que o devido ou quando é suspenso. O recurso vai da publicação do resultado até 120 dias depois do fim do calendário, em dias corridos, e é feito na Carteira de Trabalho Digital, no gov.br ou na Superintendência Regional do Trabalho.",
+          "prazo": "até 120 dias após o fim do calendário",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, arts. 21 a 24",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O recurso só olha as bases do governo",
+          "sustenta": "O recurso confere só os requisitos do abono, nas bases de dados do governo. Ele não analisa cláusula de contrato nem situação que não está registrada nessas bases. Se for preciso corrigir os dados, a correção é feita por quem informou, como a empresa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, arts. 25 e 27",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pediram documento? 30 dias pra responder",
+          "sustenta": "Se o recurso ficar em exigência, você tem 30 dias pra cumprir. Sem resposta no prazo, ele é negado automaticamente.",
+          "prazo": "30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 30",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A empresa informou atrasado",
+          "sustenta": "Se a empresa mandou os dados depois de agosto, mas até 20 de junho do ano seguinte, o pagamento sai em 15 de outubro. Depois de 20 de junho, fica pro próximo calendário, e aí não cabe recurso.",
+          "prazo": "pago em 15 de outubro",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, art. 5º, §§ 2º e 3º",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Prazo de 5 anos, e herdeiros",
+          "sustenta": "O direito ao abono prescreve em 5 anos, contados do primeiro dia em que ele ficou disponível. Dentro desse prazo, o abono que a pessoa não recebeu em vida fica garantido aos dependentes ou herdeiros.",
+          "prazo": "5 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat/MTE 1.032/2025, arts. 34 e 36",
+          "link": "https://portalfat.trabalho.gov.br/wp-content/uploads/2026/01/Resolucao-no-1032-de-16.12.2025-AS.docx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Limite de renda do calendário de 2027 (ano-base 2025): não achamos valor oficial até 29/11/2026.",
+        "Página oficial com as datas do calendário de 2027: a resolução diz que o resultado sai em 5 de fevereiro.",
+        "Passo a passo pra pedir um abono de ano anterior que não foi sacado.",
+        "Páginas da Caixa sobre o abono: não abriram na leitura automatizada.",
+        "Valor do salário mínimo de 2027 e o valor do abono de cada pessoa: o guia não calcula."
+      ]
+    },
+    {
+      "guia": "falta-justificada-licencas-clt",
+      "titulo": "Falta justificada na CLT: quantos dias por falecimento, casamento e nascimento",
+      "url": "https://acervo-1ys.pages.dev/guias/falta-justificada-licencas-clt",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Morte na família: até 2 dias seguidos",
+          "sustenta": "Na morte do cônjuge, de ascendente (como pai, mãe e avós), de descendente (como filho e neto), de irmão ou de pessoa que vive sob sua dependência econômica e está declarada na sua carteira de trabalho, você pode faltar até 2 dias consecutivos, ou seja, seguidos.",
+          "prazo": "até 2 dias seguidos",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, I (Decreto-Lei 229/1967 e Decreto-Lei 926/1969)",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0229.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Casamento: até 3 dias seguidos",
+          "sustenta": "Em virtude de casamento, você pode faltar até 3 dias consecutivos.",
+          "prazo": "até 3 dias seguidos",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, II (Decreto-Lei 229/1967)",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0229.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nascimento, adoção ou guarda: 5 dias seguidos",
+          "sustenta": "No nascimento de filho, na adoção ou na guarda compartilhada, são 5 dias consecutivos, contados da data do nascimento. Essa regra vale até 31/12/2026. O que muda em 2027 está mais abaixo e no guia da licença-paternidade.",
+          "prazo": "5 dias seguidos",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, III e § 1º (Lei 14.457/2022)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Criança com deficiência ligada ao vírus Zika: 20 dias",
+          "sustenta": "No nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita associada à infecção pelo vírus Zika, os 5 dias passam a 20. A regra é de julho de 2025.",
+          "prazo": "20 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, § 2º (Lei 15.156/2025)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15156.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Consultas da gravidez: até 6 consultas",
+          "sustenta": "Pra acompanhar a esposa ou companheira grávida, você pode faltar pelo tempo necessário em até 6 consultas médicas, ou em exames complementares, durante a gravidez.",
+          "prazo": "até 6 consultas",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, X (Lei 14.457/2022)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Consulta do filho de até 6 anos: 1 dia por ano",
+          "sustenta": "Pra acompanhar filho de até 6 anos em consulta médica, você pode faltar 1 dia por ano.",
+          "prazo": "1 dia por ano",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, XI (Lei 13.257/2016)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13257.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Doação de sangue: 1 dia a cada 12 meses",
+          "sustenta": "Na doação voluntária de sangue, devidamente comprovada, você pode faltar 1 dia em cada 12 meses de trabalho.",
+          "prazo": "1 dia a cada 12 meses",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, IV (Decreto-Lei 229/1967)",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0229.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Exames preventivos de câncer: até 3 dias a cada 12 meses",
+          "sustenta": "Pra fazer exames preventivos de câncer, devidamente comprovados, você pode faltar até 3 dias em cada 12 meses de trabalho. A lei não diz se esses dias precisam ser seguidos.",
+          "prazo": "até 3 dias a cada 12 meses",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, XII (Lei 13.767/2018)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13767.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A empresa tem de te informar desse direito",
+          "sustenta": "Uma lei de abril de 2026 obriga o empregador a informar o empregado de que ele pode faltar pra fazer os exames preventivos do HPV e de câncer, nos termos da regra dos 3 dias.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 473, § 3º (Lei 15.377/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15377.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Atestado médico: a doença comprovada é motivo justificado",
+          "sustenta": "A lei do descanso semanal remunerado diz que a doença do empregado, devidamente comprovada, é motivo justificado de falta. Ela fixa a ordem do atestado: primeiro, médico da instituição da previdência social; na falta dele, e nesta sequência, médico do Serviço Social do Comércio ou da Indústria (Sesc ou Sesi), médico da empresa ou indicado por ela, médico de órgão público federal, estadual ou municipal de saúde pública; e, se nenhum desses existir onde você trabalha, médico da sua escolha.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 605/1949, art. 6º, § 1º, f, e § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0605.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os primeiros 15 dias de doença: a empresa paga",
+          "sustenta": "Se a doença te afasta do trabalho, nos primeiros 15 dias consecutivos a empresa paga o salário integral. A empresa que tem serviço médico próprio ou conveniado faz o exame e abona essas faltas, e só manda pra perícia do INSS quando a incapacidade passa de 15 dias. O que vem depois está no guia do auxílio por incapacidade.",
+          "prazo": "15 primeiros dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, §§ 3º e 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Tirar o título de eleitor: até 2 dias",
+          "sustenta": "Pra se alistar eleitor, ou seja, tirar o título, você pode faltar até 2 dias, consecutivos ou não, nos termos da lei eleitoral.",
+          "prazo": "até 2 dias, seguidos ou não",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, V (Decreto-Lei 229/1967)",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0229.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Reservista: o dia da apresentação",
+          "sustenta": "Você pode faltar no período em que tiver de cumprir a exigência do serviço militar que a CLT aponta: a apresentação anual do reservista, no local e na data fixados, pro exercício de apresentação das reservas ou pra cerimônia do Dia do Reservista.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 473, VI (Decreto-Lei 757/1969), e Lei 4.375/1964, art. 65, c",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/Del0757.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vestibular: nos dias de prova",
+          "sustenta": "Nos dias em que estiver, comprovadamente, fazendo provas de vestibular pra entrar no ensino superior.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 473, VII (Lei 9.471/1997)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9471.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ir à Justiça: pelo tempo necessário",
+          "sustenta": "Quando você tiver de comparecer a juízo, pelo tempo que for necessário.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 473, VIII (Lei 9.853/1999)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9853.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Representante sindical em reunião internacional",
+          "sustenta": "Pelo tempo necessário, quando, como representante de entidade sindical, você participar de reunião oficial de organismo internacional do qual o Brasil faz parte.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 473, IX (Lei 11.304/2006)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11304.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem desconto no salário",
+          "sustenta": "Nos casos do art. 473, a CLT diz que você deixa de ir ao trabalho sem prejuízo do salário.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 473, caput (Decreto-Lei 229/1967)",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0229.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O descanso semanal também fica",
+          "sustenta": "Pela lei do descanso semanal remunerado, quem, sem motivo justificado, não trabalhou a semana anterior inteira, cumprindo o horário, não recebe o descanso. Contam como motivo justificado as faltas do art. 473, o casamento até 3 dias seguidos, a doença comprovada, a falta por acidente do trabalho, a ausência que a empresa aceitar como justificada e os dias em que a empresa parou o serviço.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 605/1949, art. 6º, caput e § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0605.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Falta justificada não tira dias de férias",
+          "sustenta": "Pra contar os dias de férias, a CLT não considera falta a ausência nos casos do art. 473, a que a empresa aceitou sem descontar o salário, a do acidente do trabalho e a da doença atestada pelo INSS, com uma exceção que a CLT prevê no art. 133.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 131",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "As faltas sem justificativa podem diminuir as férias",
+          "sustenta": "A CLT tem uma tabela pra cada 12 meses de contrato: até 5 faltas, 30 dias corridos de férias; de 6 a 14 faltas, 24 dias; de 15 a 23, 18 dias; de 24 a 32, 12 dias. A empresa não pode descontar as faltas do período de férias.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 130",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No nascimento, vale o período da licença",
+          "sustenta": "No lugar dos 5 dias, a CLT passa a dizer que você pode faltar pelo período da licença-paternidade ou da licença-maternidade, pagas pela Previdência Social. O período conta da data do nascimento, da adoção ou da guarda pra adoção, com as ressalvas que a própria CLT prevê. Quantos dias são em cada ano está no guia da licença-paternidade.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, III e § 1º, na redação da Lei 15.371/2026 (a partir de 1º/01/2027)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A licença não conta como falta nas férias",
+          "sustenta": "A partir de 2027, a CLT diz que não é falta, pra contar as férias, o afastamento obrigatório por paternidade, maternidade ou perda gestacional pago pela Previdência Social.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 131, II, na redação da Lei 15.371/2026 (a partir de 1º/01/2027)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "9 dias sem desconto",
+          "sustenta": "As faltas do professor por gala (casamento) ou por luto, na morte do cônjuge, do pai, da mãe ou de filho, não são descontadas durante 9 dias. O mesmo artigo manda descontar, no fim de cada mês, as aulas que o professor faltou.",
+          "prazo": "9 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 320, § 3º (texto atualizado da Câmara dos Deputados)",
+          "link": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Outras dispensas que não estão no art. 473 da CLT, como a do mesário, do jurado e da testemunha: não conferimos neste guia.",
+        "Se a convenção coletiva da sua categoria dá mais dias.",
+        "Se a união estável conta como cônjuge na morte e no casamento: a CLT diz cônjuge.",
+        "Se as faltas do art. 473 valem igual pro empregado doméstico, e a regra do servidor público, que tem estatuto próprio.",
+        "Que documento a empresa pode pedir pra provar a morte ou o casamento.",
+        "Se os dias consecutivos excluem fim de semana ou feriado.",
+        "Como a ordem dos atestados da Lei 605/1949 é aplicada hoje.",
+        "Como ficam, a partir de 2027, os 20 dias do caso do vírus Zika: a lei nova não reescreve essa regra."
+      ]
+    },
+    {
+      "guia": "prova-de-vida-inss",
+      "titulo": "Prova de vida do INSS: como fazer e quem precisa fazer em 2026",
+      "url": "https://acervo-1ys.pages.dev/guias/prova-de-vida-inss",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "A lei manda comprovar todo ano",
+          "sustenta": "A lei diz que quem recebe benefício faz a comprovação de vida uma vez por ano, no mês do aniversário do titular, de preferência por biometria ou por outro meio que o INSS definir.",
+          "prazo": "1 vez por ano",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.212/1991, art. 69, § 8º (redação da Lei 14.199/2021)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O INSS faz sozinho, cruzando dados",
+          "sustenta": "O INSS diz que a prova de vida é feita automaticamente, cruzando bases do governo. Quem não é encontrado nessas bases recebe aviso pra fazer a comprovação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ir ao banco deixou de ser obrigação",
+          "sustenta": "Desde janeiro de 2023, o INSS diz que é ele quem cruza os dados, e que ir ao banco ou ao INSS pra comprovar que está vivo não é mais obrigatório. Quem quiser ainda pode fazer no banco ou pelo Meu INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de vida não foi suspensa (atualizada em 28/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-nao-foi-suspensa-e-obrigatoria-e-por-cruzamento-de-dados",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que conta como prova de vida",
+          "sustenta": "Entre os registros que o INSS usa: entrar no Meu INSS com o selo ouro, fazer empréstimo consignado com biometria, receber o benefício com biometria, atualizar o CadÚnico quando você é o responsável pela família, ir a uma agência do INSS por vontade própria e fazer perícia médica, presencial ou por telemedicina.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de vida não foi suspensa (atualizada em 28/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-nao-foi-suspensa-e-obrigatoria-e-por-cruzamento-de-dados",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Votar nas eleições de 2026 contou",
+          "sustenta": "O TSE manda ao INSS quem votou. Aposentados, pensionistas e quem recebe o BPC que votaram no primeiro ou no segundo turno de 2026 podem ter tido a prova de vida atualizada sozinha. Isso não tem relação com liberação de empréstimo consignado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Voto no segundo turno também vale como Prova de Vida (19/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/noticias/voto-no-segundo-turno-tambem-vale-como-prova-de-vida-no-inss",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Conta da última prova de vida, por 10 meses",
+          "sustenta": "O INSS diz que, desde uma portaria de março de 2024, o marco não é mais o mês do aniversário: a contagem parte da última prova de vida processada, e o INSS tem 10 meses a partir dela pra achar um novo registro seu. A lei ainda fala no mês do aniversário.",
+          "prazo": "10 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Prova de vida não foi suspensa (atualizada em 28/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-nao-foi-suspensa-e-obrigatoria-e-por-cruzamento-de-dados",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Benefícios de longa duração",
+          "sustenta": "Precisa de prova de vida todo benefício ativo de longa duração do INSS, como aposentadoria, pensão e auxílio por incapacidade temporária com mais de um ano.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Confira como é a nova prova de vida (atualizada em 26/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/inss-regulamenta-nova-prova-de-vida",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem não precisa",
+          "sustenta": "Não precisa o benefício curto, de menos de um ano, nem o concedido há menos de um ano. Exemplos do INSS: salário-maternidade, auxílio por incapacidade temporária de menos de um ano e seguro-defeso.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Confira como é a nova prova de vida (atualizada em 26/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/inss-regulamenta-nova-prova-de-vida",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Servidor federal aposentado: outro sistema",
+          "sustenta": "Servidor público federal aposentado e pensionista da União fazem a prova de vida no SouGov.br, no aplicativo gov.br ou no banco, no mês do aniversário. Esse caso não é do INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de vida do INSS é feita por cruzamento de dados (atualizada em 26/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Só é chamado quem não aparece nos dados",
+          "sustenta": "Quem não votou continua no cruzamento de dados. O INSS diz que só convoca o beneficiário quando não acha nenhuma fonte que confirme que ele está vivo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Comparecimento às urnas vale como Prova de Vida (18/09/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/noticias/comparecimento-as-urnas-vale-como-prova-de-vida-automatica-no-inss",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O aviso vem pelo WhatsApp do Governo do Brasil e pelo banco",
+          "sustenta": "Quem não foi encontrado recebe mensagem de WhatsApp do Governo do Brasil, com o selo azul de conta verificada, e a mesma mensagem na Caixa Postal do aplicativo gov.br. O banco que paga o benefício também avisa, pelo aplicativo do banco ou no extrato.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No banco, com documento com foto",
+          "sustenta": "Dá pra fazer na agência do banco onde você recebe o benefício, com um documento oficial com foto. Não precisa ir a uma agência do INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pelo celular, no Meu INSS, com biometria facial",
+          "sustenta": "Dá pra fazer também pelo site ou pelo aplicativo Meu INSS, por biometria facial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Procurador ou representante pode fazer",
+          "sustenta": "A lei permite que a prova de vida seja feita por representante legal ou por procurador, desde que cadastrado no INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.212/1991, art. 69, § 8º, II (redação da Lei 14.199/2021)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "80 anos ou mais, ou dificuldade de locomoção",
+          "sustenta": "Pra quem tem 80 anos ou mais ou dificuldade de locomoção, a lei manda oferecer meios alternativos, inclusive atendimento em casa quando necessário. O banco tem de ajudar a evitar a ida à agência e, se a pessoa for, dar a ela preferência máxima no atendimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.212/1991, art. 69, § 8º, IV e IV-A (redação da Lei 14.199/2021)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No Meu INSS aparece a data da última",
+          "sustenta": "No Meu INSS, no serviço Prova de Vida, aparece a data da última prova de vida, se a situação estiver regularizada. Também dá pra perguntar no 135, de segunda a sábado, das 7h às 22h.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A lei permite bloquear o pagamento",
+          "sustenta": "A lei diz que o INSS pode bloquear o pagamento do benefício até a prova de vida ser feita, e que o banco pode liberar o pagamento automaticamente depois.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.212/1991, art. 69, § 8º, V (redação da Lei 14.199/2021)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Em 2025, o bloqueio foi suspenso por 6 meses",
+          "sustenta": "Uma portaria do Ministério da Previdência de janeiro de 2025 suspendeu o bloqueio por falta de prova de vida por 6 meses, a partir de 1º/01/2025, com possibilidade de prorrogar por mais 6. A gente não achou o que vale em novembro de 2026.",
+          "prazo": "6 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "Secom, INSS suspende bloqueio do benefício por falta de prova de vida por seis meses (17/01/2025)",
+          "link": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/inss-suspende-bloqueio-do-beneficio-por-falta-de-prova-de-vida-por-seis-meses",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Atestado de vida no consulado",
+          "sustenta": "Uma das formas é pedir o Atestado de Vida no posto consular brasileiro mais próximo.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Comprovação de Vida de quem mora no exterior (atualizada em 29/01/2026)",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Formulário do INSS, com notário e apostila",
+          "sustenta": "Em país da Convenção da Haia, dá pra usar o formulário do INSS, assinado na frente de um notário público local e apostilado no país. Também valem o atestado de notário ou de órgão municipal, como as Juntas de Freguesia, se apostilado, e o atestado do Organismo de Ligação do país que tem acordo com o Brasil.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Comprovação de Vida de quem mora no exterior (atualizada em 29/01/2026)",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O documento vale 90 dias",
+          "sustenta": "O atestado ou o formulário vale 90 dias, contados da assinatura do documento do Organismo de Ligação, da legalização no consulado ou da apostila. A apostila tem de sair em até 30 dias depois do reconhecimento da firma pelo notário ou da data do documento do órgão municipal.",
+          "prazo": "90 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Comprovação de Vida de quem mora no exterior (atualizada em 29/01/2026)",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Envio pelo Meu INSS ou pelos Correios",
+          "sustenta": "O documento vai uma vez por ano pelo Meu INSS, no serviço \"Acordo Internacional - Solicitar Atualização de Atestado de Vida\", ou pelos Correios, pra Agência de Previdência Social de Acordos Internacionais da sua região. O INSS avisa: não envie por e-mail. Em país sem acordo de Previdência com o Brasil, o envio é pra Coordenação-Geral de Pagamento de Benefícios, em Brasília, no endereço da página do INSS.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Comprovação de Vida de quem mora no exterior (atualizada em 29/01/2026)",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A mensagem verdadeira não pede dado nem manda link",
+          "sustenta": "A mensagem do Governo do Brasil só avisa que falta a prova de vida. O INSS diz que ela nunca pede CPF, endereço ou outro dado, nem manda link pra regularizar. Ela só pergunta se você quer continuar recebendo informações do programa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O INSS não liga nem vai à sua casa pra isso",
+          "sustenta": "O INSS diz que não liga nem vai à casa de ninguém pra tratar da prova de vida e pedir dados pessoais ou qualquer pagamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "SMS com número de telefone é golpe",
+          "sustenta": "O INSS avisa que é golpe o SMS \"PREVIDÊNCIA SOCIAL: Seu teste de vida se encontra pendente\", com um número pra ligar, e também o falso servidor com crachá que vai à casa fazer prova de vida. Na dúvida, o INSS orienta anotar o nome completo e a matrícula da pessoa e ligar de graça no 135.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, INSS não envia SMS com número de telefone para prova de vida (atualizada em 28/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/beneficiarios-e-servidores-do-inss-estao-recebendo-sms-de-prova-de-vida-e-golpe",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não precisa comprar nada do banco",
+          "sustenta": "O INSS diz que ninguém precisa comprar produto ou serviço do banco pra provar que está vivo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Prova de vida do INSS é feita por cruzamento de dados (atualizada em 26/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Visita de falso servidor: onde denunciar",
+          "sustenta": "Os falsos servidores costumam pedir fotos, dados e documentos. O INSS orienta não atender nem entregar nada, e denunciar no Fala.BR ou no 135. A polícia também pode ser chamada.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, Alerta de golpe: INSS não está fazendo prova de vida em casa (atualizada em 28/10/2026)",
+          "link": "https://www.gov.br/inss/pt-br/noticias/alerta-de-golpe-inss-nao-esta-fazendo-prova-de-vida-em-casa",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Se em novembro de 2026 o bloqueio por falta de prova de vida está suspenso: a última suspensão que lemos é a de janeiro de 2025.",
+        "O texto das portarias do INSS e do Ministério da Previdência sobre a prova de vida: o Diário Oficial bloqueou a leitura.",
+        "Quantos dias há depois do aviso e quando o benefício é suspenso ou cessado: as regras que achamos são de 2023 e não confirmamos que valem hoje.",
+        "Como pedir hoje o atendimento em casa que a lei prevê pra quem tem 80 anos ou mais ou dificuldade de locomoção.",
+        "Se a biometria facial do Meu INSS pede CNH ou biometria do TSE, como pede a prova de vida no aplicativo gov.br.",
+        "Como cadastrar procurador pra prova de vida."
+      ]
+    },
+    {
+      "guia": "nova-carteira-de-identidade-cin",
+      "titulo": "Nova carteira de identidade (CIN): como tirar, agendar e ter a digital",
+      "url": "https://acervo-1ys.pages.dev/guias/nova-carteira-de-identidade-cin",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Uma carteira só, pro Brasil inteiro",
+          "sustenta": "A carteira de identidade tem fé pública e vale em todo o país, pra todos os fins legais. Ela é única: se você tirar outra em um estado diferente do da primeira, ela conta como segunda via. Antes, dava pra ter uma carteira em cada estado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.977/2022, art. 2º, e Governo Digital, Dúvidas Frequentes sobre a CIN",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O número é o seu CPF",
+          "sustenta": "A lei manda usar o número do CPF como número da carteira de identidade nos documentos novos. Se você ainda não tem CPF, o próprio órgão de identificação faz a inscrição.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.116/1983, art. 3º, §§ 1º e 3º (redação da Lei 14.534/2023), e Decreto 10.977/2022, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7116.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Padrão novo obrigatório desde 11/01/2024",
+          "sustenta": "A partir de 11 de janeiro de 2024, os órgãos que emitem a carteira ficaram obrigados a seguir o padrão do decreto. Essa data foi adiada três vezes antes de ficar nela.",
+          "prazo": "desde 11/01/2024",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 10.977/2022, art. 24 (redação do Decreto 11.797/2023)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem emite é o órgão de identificação do estado",
+          "sustenta": "A CIN é emitida pelos órgãos de identificação civil dos estados e do Distrito Federal, como os institutos de identificação. Cada estado cuida de como fazer a emissão no seu território.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Governo Digital, Dúvidas Frequentes sobre a CIN, e Decreto 10.977/2022, art. 19",
+          "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/perguntas-frequentes-sobre-a-cin",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Agendar pelo site do seu estado",
+          "sustenta": "O agendamento é feito no instituto de identificação do seu estado. A página do governo federal tem uma lista com o link de agendamento de cada estado e do Distrito Federal. Os institutos também fazem mutirões de emissão de tempos em tempos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Governo Digital, Onde emitir a sua nova Carteira de Identidade? (gov.br)",
+          "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/duvidas-frequentes-sobre-a-cin-campanha",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Levar a certidão de nascimento ou de casamento",
+          "sustenta": "É o único documento que podem exigir, em papel ou digital. O decreto proíbe pedir o que ele não prevê. Se houver dúvida fundamentada sobre a certidão, o órgão pode pedir uma certidão dos últimos seis meses ou outro documento de identificação. Quem mudou de nome leva a certidão que mostra a mudança. O naturalizado leva o certificado de naturalização.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.116/1983, art. 2º, e Decreto 10.977/2022, art. 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A carteira sai com a conferência da sua biometria",
+          "sustenta": "A carteira é expedida com o seu pedido e com a atualização e a conferência dos seus dados biométricos. Na expedição, o órgão consulta a biometria no sistema nacional de identificação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.977/2022, art. 4º, § 5º, e art. 12",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No Pará, o agendamento é na Polícia Civil",
+          "sustenta": "No Pará, o agendamento on-line é pela Polícia Civil do Pará. A página lista os postos de identificação que atendem por agendamento, em Belém, Ananindeua, Marituba, Castanhal, Marabá, Santarém, Parauapebas e Altamira. A página não informa taxa nem prazo de entrega.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Civil do Pará, Agendamento para emissão da Carteira de Identidade",
+          "link": "https://www.pc.pa.gov.br/servico/agendamento-para-emissao-da-carteira-de-identidade",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A primeira via é gratuita",
+          "sustenta": "A lei diz que a primeira emissão da carteira de identidade é gratuita. O decreto diz que a CIN tirada por quem já tem o RG antigo conta como primeira emissão. O governo federal diz que a gratuidade é da primeira via em papel.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.116/1983, art. 2º, § 3º, Decreto 10.977/2022, art. 26, § 4º, e Governo Digital, Dúvidas Frequentes sobre a CIN",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7116.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Renovar por vencimento também é gratuito",
+          "sustenta": "A renovação porque a carteira venceu conta como continuação da primeira expedição. O Ministério da Gestão diz que a troca pela CIN e as renovações são gratuitas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.977/2022, art. 9º, e Ministério da Gestão, Perguntas e Respostas sobre a CIN",
+          "link": "https://www.gov.br/gestao/pt-br/identidade-nacional",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Segunda via e cartão de plástico: taxa do estado",
+          "sustenta": "A segunda via é cobrada pelo estado, que tem a sua própria tabela. Conta como segunda via a carteira pedida pra mudar ou incluir dados, e a tirada em outro estado. O cartão de policarbonato, de plástico, é opcional e também tem custo, cobrado pelo estado que emite.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Gestão, Perguntas e Respostas sobre a CIN, e Decreto 10.977/2022, arts. 2º e 9º",
+          "link": "https://www.gov.br/gestao/pt-br/identidade-nacional",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A segunda via pode ser pedida em qualquer estado",
+          "sustenta": "A segunda via pode ser emitida pelo órgão de identificação de qualquer estado. Não precisa ser no estado onde você nasceu ou mora. Pra pedir, a lei proíbe exigir outro documento além da certidão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Governo Digital, Onde posso requerer a segunda via da CIN?, e Lei 7.116/1983, art. 7º",
+          "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/perguntas-frequentes-sobre-a-cin/onde-posso-requerer-a-segunda-via",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "5 anos, 10 anos ou sem prazo, pela idade",
+          "sustenta": "A validade depende da idade no dia em que a carteira é expedida: 5 anos de zero a onze anos, 10 anos de doze a cinquenta e nove anos, e indeterminada a partir de sessenta anos.",
+          "prazo": "5 ou 10 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 10.977/2022, art. 15",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando a carteira pode ser recusada",
+          "sustenta": "A carteira pode ter a validade negada se um dado mudou, só quanto àquele ponto, se estiver danificada a ponto de não dar pra conferir, se a aparência da pessoa mudou a ponto de gerar dúvida fundada, ou se a assinatura mudou muito. Esses dois últimos motivos não valem pra pessoa doente nem pra quem tem sessenta anos ou mais.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.977/2022, art. 16",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Papel até 2032, ou cartão",
+          "sustenta": "A carteira em papel de segurança pode ser emitida até 1º de março de 2032. Até lá, você escolhe papel ou cartão de policarbonato, conforme o que o seu estado oferece. O estado pode parar de emitir em papel antes dessa data.",
+          "prazo": "até 1º/03/2032",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 10.977/2022, arts. 5º e 26",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O RG antigo vale até 2032",
+          "sustenta": "O decreto diz que a carteira no modelo antigo vale por dez anos, contados de 1º de março de 2022, quando ele entrou em vigor. O Ministério da Gestão escreve que os modelos antigos valem até 28 de fevereiro de 2032. Você pode pedir a CIN antes, quando quiser.",
+          "prazo": "até 2032",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 10.977/2022, arts. 25 e 28, Ministério da Gestão e Governo Digital (gov.br)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem já tinha 60 anos em 1º/03/2022",
+          "sustenta": "Se você já tinha sessenta anos ou mais em 1º de março de 2022, o seu RG antigo tem validade indeterminada.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 10.977/2022, art. 25, parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A digital vem depois da física",
+          "sustenta": "A carteira digital é gerada depois da entrega da carteira física, no mesmo processo de identificação. O estado também pode oferecer uma versão digital própria, em paralelo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.977/2022, art. 5º, parágrafo único, e art. 10",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Baixar no app gov.br",
+          "sustenta": "Com a carteira impressa em mãos, entre no app gov.br. Na tela inicial, toque em \"Carteira de documentos\", no botão \"+\", escolha \"Carteira de Identidade\" e toque em \"Adicionar Documento\". A carteira de documentos pede conta gov.br nível prata ou ouro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Gestão, notícia de 16/01/2026 sobre a CIN, e Governo Digital, Carteira de documentos digitais",
+          "link": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/janeiro/cin-facilita-vida-de-pais-que-desejam-abrir-conta-bancaria-para-filhos-menores-de-idade",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Só a última carteira vale no QR Code",
+          "sustenta": "Papel e cartão têm versão digital no app gov.br. Não dá pra ter os dois modelos ao mesmo tempo: só a última CIN emitida fica com o QR Code válido.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Governo Digital, Dúvidas Frequentes sobre a CIN (gov.br)",
+          "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/perguntas-frequentes-sobre-a-cin",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Outros números e dados de saúde, se você pedir",
+          "sustenta": "A pedido, a versão digital pode trazer números de outros documentos, como título de eleitor, CNH, carteira de trabalho, PIS/Pasep e certificado militar. Pra isso, leve esses documentos no dia do pedido. Também dá pra pedir tipo sanguíneo e fator RH, a disposição de doar órgãos e condições de saúde que possam salvar a sua vida.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 10.977/2022, art. 14, e Governo Digital, Dúvidas Frequentes sobre a CIN",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d10977.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Menor de 18 anos pode ter CIN",
+          "sustenta": "Quem tem menos de 18 anos pode ter a CIN. Basta ter CPF. Se a certidão de nascimento não tiver o CPF, a criança, junto com o responsável, pode tirar o CPF no próprio órgão de identificação. Até onze anos, a validade é de 5 anos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Governo Digital, Dúvidas Frequentes sobre a CIN, e Decreto 10.977/2022, art. 15",
+          "link": "https://www.gov.br/governodigital/pt-br/identidade/cin/perguntas-frequentes-sobre-a-cin",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Exemplo de um estado: São Paulo",
+          "sustenta": "Em São Paulo, o Poupatempo pede que o menor de 16 anos vá com o responsável legal, com documento de identificação e CPF. Se o responsável não puder ir, vale uma autorização assinada por ele. Em outros estados a regra pode ser outra: confira no órgão de identificação do seu.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Poupatempo (São Paulo), Obter Carteira de Identidade Nacional",
+          "link": "https://www.poupatempo.sp.gov.br/carta/D97C3844-A2D9-4C9E-B364-CB4FEB26A1FB",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Taxa da segunda via e do cartão de policarbonato em cada estado: cada estado tem a sua tabela.",
+        "Prazo de entrega da carteira em cada estado. A página do Pará não informa.",
+        "Regras de cada estado pra criança e adolescente, fora o exemplo de São Paulo.",
+        "Se todos os estados já emitem a CIN: a página federal tem link de agendamento pra todos, mas não conferimos estado por estado.",
+        "O que cada estado pede pra incluir tipo sanguíneo, doação de órgãos e condição de saúde.",
+        "Se existe multa por usar a CIN vencida: não achamos norma sobre isso."
+      ]
+    },
+    {
+      "guia": "cartao-do-sus-como-tirar",
+      "titulo": "Cartão do SUS: como tirar, ver no celular e imprimir",
+      "url": "https://acervo-1ys.pages.dev/guias/cartao-do-sus-como-tirar",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "A lei põe o CPF no cartão do SUS",
+          "sustenta": "A lei fez do CPF o número único e suficiente pra identificar o cidadão nos serviços públicos. O CPF tem que constar do Cartão Nacional de Saúde, e documentos novos usam o CPF como número.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.534/2023, art. 1º, caput, § 1º, VII, e § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nas regras do SUS, o CPF vem primeiro",
+          "sustenta": "No SUS, a pessoa é identificada por um número nacional, que é de preferência o CPF. O número antigo do cartão, o CNS, fica como identificador secundário e histórico, e deve ser ligado ao CPF, sem perder o seu histórico de atendimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 257, e Anexo XLII (redação da Portaria GM/MS nº 12.263/2026)",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O cartão novo mostra nome e CPF",
+          "sustenta": "Desde setembro de 2025, o Ministério da Saúde emite o cartão do SUS com o nome e o CPF, que passa a ser o número principal. O Ministério diz que não é preciso imprimir, porque o cartão fica no formato digital.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, notícias de 16/09/2025 e 19/09/2025 sobre o Cartão SUS com CPF",
+          "link": "https://www.gov.br/saude/pt-br/assuntos/noticias/2025/setembro/ministerio-da-saude-comeca-a-emitir-cartao-sus-com-base-no-cpf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No serviço público, o CPF basta",
+          "sustenta": "A lei manda os cadastros e formulários de serviço público terem um campo obrigatório pro CPF, que é suficiente pra identificar a pessoa. A lei proíbe exigir outro número pra esse fim.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 13.460/2017, art. 10-A, § 1º (redação da Lei 14.534/2023)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O cartão digital fica no Meu SUS Digital",
+          "sustenta": "O Meu SUS Digital serve pra apresentar o cartão do SUS no formato digital. O Ministério diz que essa versão vale o mesmo que a impressa, em todos os estabelecimentos de saúde do Brasil. O acesso é com a conta gov.br, pelo app ou pelo site.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Meu SUS Digital, respostas 1 e 12, e WEB Atendimento SUS",
+          "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde ver o número no app",
+          "sustenta": "No Meu SUS Digital, entre em Perfil e toque no ícone do cartão. Virando o cartão na tela, aparecem a sua foto, o número do cartão e o QR Code de identificação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Meu SUS Digital, Perguntas e Respostas, resposta 10",
+          "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O app não faz cartão novo",
+          "sustenta": "Não dá pra emitir um cartão do SUS novo pelo Meu SUS Digital. O app também não cria número novo: ele mostra o que já está no cadastro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Meu SUS Digital, Perguntas e Respostas, respostas 9 e 11",
+          "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Endereço e nome social se atualizam no app",
+          "sustenta": "Pelo app dá pra atualizar alguns dados, como endereço, nome social e raça ou cor, em Perfil, Editar perfil. O Ministério da Saúde diz que essa edição é pra quem tem conta gov.br nível ouro. O serviço é gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, WEB Atendimento SUS, e gov.br, serviço Atualizar informações cadastrais do cidadão no SUS",
+          "link": "https://webatendimento.saude.gov.br/faq/cadsus",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nome e data de nascimento se corrigem na Receita",
+          "sustenta": "Os dados que vêm do CPF, como nome, nome da mãe, data de nascimento, sexo e local de nascimento, são corrigidos numa unidade da Receita Federal. Os outros dados do cadastro são corrigidos num estabelecimento de saúde.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, WEB Atendimento SUS, perguntas frequentes do CADSUS",
+          "link": "https://webatendimento.saude.gov.br/faq/cadsus",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cartão de familiar no mesmo app",
+          "sustenta": "Dá pra ver informações de um familiar em Perfil, Gerenciar Contas, Adicionar uma nova conta. O familiar precisa ter conta gov.br, estar cadastrado no Meu SUS Digital e ter número do cartão do SUS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Meu SUS Digital, Perguntas e Respostas, resposta 7",
+          "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cartão novo: na unidade de saúde",
+          "sustenta": "O cartão novo e as mudanças no cadastro são feitos presencialmente. O Ministério orienta procurar a Secretaria de Saúde do seu município ou o estabelecimento de saúde mais perto de casa, com documentos pessoais e comprovante de endereço.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, WEB Atendimento SUS, e Meu SUS Digital, resposta 9",
+          "link": "https://webatendimento.saude.gov.br/faq/cadsus",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Corrigir dados: documento com foto e comprovante",
+          "sustenta": "Pra pedir correção ou exclusão de dados, o Ministério pede um documento de identificação com foto, comprovante de residência e o número do cartão do SUS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Meu SUS Digital, Perguntas e Respostas, resposta 4",
+          "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cartão impresso: também na unidade",
+          "sustenta": "Se você quer o cartão impresso, a impressão é feita presencialmente, num estabelecimento de saúde.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Meu SUS Digital, Perguntas e Respostas, resposta 12",
+          "link": "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital/perguntas-e-respostas/cidadao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem cadastra é o município",
+          "sustenta": "O cadastro e a atualização são responsabilidade do município e do Distrito Federal. Podem ser feitos em estabelecimento de saúde público ou privado, em casa ou em outro local que a Secretaria de Saúde definir, de preferência pela atenção primária, como a UBS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, arts. 268 e 269",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O endereço é o de casa",
+          "sustenta": "No cadastro vai o endereço onde você mora de forma permanente, mesmo que esteja em outra cidade no dia. Isso não vale pra quem, por vulnerabilidade, mudança constante ou falta de documento, não tem endereço fixo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 272 (§ 1º na redação da Portaria GM/MS nº 12.263/2026)",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem o cartão, com outro documento",
+          "sustenta": "Não ter CPF ou cartão do SUS, não levar o documento com esses números, não saber o número, ou o sistema não conseguir cadastrar ou consultar: nada disso impede o atendimento em qualquer estabelecimento de saúde, desde que a pessoa se identifique com outro documento válido. O cadastro pode ser feito depois do atendimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 265 (inciso I na redação da Portaria GM/MS nº 12.263/2026)",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Na urgência, nem o outro documento",
+          "sustenta": "A própria regra faz uma ressalva pras situações de urgência nessa exigência de outro documento. O Ministério diz que, na emergência, pacientes sem documento continuam sendo atendidos, com registro no sistema.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 265, I, e notícia do Ministério da Saúde de 19/09/2025",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem certidão nem CPF: número provisório",
+          "sustenta": "Se a pessoa não tem registro de nascimento nem CPF na hora do atendimento, o acesso tem que ser garantido com um identificador provisório no cadastro do SUS. Não ter documento nem endereço fixo não pode ser barreira pra ser atendido. O Ministério diz que esse cadastro temporário vale por até 1 ano e que depois é preciso incluir o CPF.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 257, §§ 1º e 5º (redação da Portaria GM/MS nº 12.263/2026), e notícia do Ministério da Saúde de 16/09/2025",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2026/prt12263_05_10_2026.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando não dá pra identificar a pessoa",
+          "sustenta": "Se não for possível identificar a pessoa, a identificação é dispensada. A regra cita acidentado grave, pessoa com transtorno mental, em condição clínica ou neurológica grave, ou em situação de vulnerabilidade social. O registro leva o ano estimado de nascimento, o sexo e o endereço do estabelecimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 258 (inciso IV na redação da Portaria GM/MS nº 12.263/2026)",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Migrante tem acesso à saúde pública",
+          "sustenta": "A Lei de Migração garante ao migrante acesso a serviços públicos de saúde, nos termos da lei, sem discriminação pela nacionalidade nem pela situação migratória.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 13.445/2017 (Lei de Migração), art. 4º, VIII",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem não usa CPF fica com o número do cartão",
+          "sustenta": "Sem CPF, a pessoa é identificada pelo número do cartão do SUS, o CNS. O Ministério diz que estrangeiros, indígenas e ribeirinhos que não usam CPF continuam identificados pelo CNS, e que estrangeiros em trânsito podem ter cadastro sem CPF, justificado no sistema.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 257, § 2º, e notícias do Ministério da Saúde de 16 e 19/09/2025",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem não mora no Brasil: o país de residência",
+          "sustenta": "Pro estrangeiro que não mora no Brasil, e pro brasileiro que mora fora, o cadastro registra o país de residência e, se possível, o endereço e o contato de onde a pessoa está hospedada.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, art. 272, § 2º",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0001_03_10_2017.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O CPF do bebê vai na certidão",
+          "sustenta": "A lei manda o número do CPF constar da certidão de nascimento. O Ministério da Saúde diz que, com o CPF no cadastro, a mãe pode levar só o CPF do filho pra vacinar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.534/2023, art. 1º, § 1º, I, e notícia do Ministério da Saúde de 16/09/2025",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Antes do registro: número provisório",
+          "sustenta": "Enquanto não há registro de nascimento nem CPF, o cadastro do SUS gera um identificador provisório ou o número do cartão do SUS. O cadastro também guarda o número da Declaração de Nascido Vivo, quando houver.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria de Consolidação GM/MS nº 1/2017, arts. 257, § 1º, e 259, II, e Anexo XLII, art. 3º (redação da Portaria GM/MS nº 12.263/2026)",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2026/prt12263_05_10_2026.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A caderneta da criança no app",
+          "sustenta": "Pra ver a Caderneta da Criança no Meu SUS Digital, a criança precisa de conta gov.br, criada pelo responsável legal. Depois, o responsável entra no app, vai em Miniapps, Caderneta da Criança, Adicionar nova criança, aceita o termo e informa o CPF e a senha gov.br da criança. Mais de um responsável pode vincular a mesma criança.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Saúde, Caderneta Digital da Criança, Perguntas Frequentes",
+          "link": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta-digital-da-crianca/perguntas-frequentes/como-faco-para-cadastrar-uma",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Lista nacional fechada de documentos pro cartão novo: não achamos. O Ministério fala em documentos pessoais e comprovante de endereço.",
+        "Se dá pra imprimir o cartão sozinho a partir do app: as páginas lidas não dizem.",
+        "O prazo de 1 ano do cadastro temporário está numa notícia do Ministério de 2025, não nas portarias lidas.",
+        "Nível da conta gov.br pra editar dados no app: uma página do Ministério fala em ouro; a do serviço no gov.br aceita bronze, prata ou ouro.",
+        "Horário, agendamento e documentos que cada município pede pro cadastro.",
+        "Se o turista tem a mesma garantia da Lei de Migração: a lei fala em migrante, e não lemos norma do SUS específica pra turista."
+      ]
+    },
+    {
+      "guia": "bolsa-familia-quem-tem-direito",
+      "titulo": "Bolsa Família: quem tem direito e como se cadastrar",
+      "url": "https://acervo-1ys.pages.dev/guias/bolsa-familia-quem-tem-direito",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Cadastro Único e renda de até R$ 218 por pessoa",
+          "sustenta": "A lei diz que tem direito a família inscrita no Cadastro Único com renda por pessoa de até R$ 218 por mês. Esse limite é de 2023 e não mudou com a correção dos valores em 2026.",
+          "prazo": "até R$ 218 por pessoa",
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 5º, e Decreto 12.064/2024, art. 19",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Renda por pessoa: a da casa dividida por quem mora nela",
+          "sustenta": "Família, pra lei, é uma ou mais pessoas que moram na mesma casa e dividem a renda ou as despesas. A renda por pessoa é a soma do que todos ganham dividida pelo número de pessoas. A gente não faz essa conta: quem faz é o cadastro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 4º, I a III",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que fica fora da renda, e o BPC que entra",
+          "sustenta": "Não entram na conta benefícios eventuais, temporários ou sazonais do governo, indenizações por dano material ou moral e outros programas de transferência de renda. O BPC de qualquer pessoa da família entra na conta.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 4º, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Estar no cadastro não é entrada na hora",
+          "sustenta": "A lei manda o governo ajustar o número de famílias ao orçamento. Pela portaria do MDS, a entrada depende também da estimativa de famílias pobres da cidade e, no caso de quem mora sozinho, de um limite municipal. Cadastro com dado inconsistente não entra enquanto o erro não for corrigido.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 11, § 1º; Decreto 12.064/2024, art. 18, § 1º; Portaria MDS 897/2023, art. 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Entrevista em casa antes de entrar",
+          "sustenta": "Quem mora sozinho só entra no Bolsa Família depois de fazer a inscrição ou a atualização do cadastro por entrevista no próprio domicílio.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 12.064/2024, art. 18, § 3º (Decreto 12.417/2025), e Portaria MDS 897/2023, art. 10, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12064.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem não precisa da entrevista em casa",
+          "sustenta": "A exigência não vale pra quem mora em área de violência, em lugar de difícil acesso, em cidade em calamidade ou emergência, em domicílio coletivo, pra quem está em programa de proteção ou medida protetiva, nem pros grupos prioritários da portaria.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MDS 897/2023, art. 10, § 2º (redação da Portaria MDS 1.191/2026) (versão consolidada pelo MDS)",
+          "link": "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/portaria-mds-no-897-de-07-de-julho-de-2023/PortariaMDSn897de07dejulhode2023BeneficiosPBF.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cada cidade tem um limite de famílias de uma pessoa",
+          "sustenta": "A lei manda cada cidade respeitar um teto de famílias de uma pessoa só. A portaria fixa esse teto em 16% das famílias atendidas no município. Batido o teto, novas famílias de uma pessoa não entram ali, salvo exceções como pessoa em situação de rua, indígena, quilombola, catador de reciclável e quem fez o cadastro por entrevista em casa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 12-A (Lei 15.077/2024), e Portaria MDS 897/2023, art. 6º, §§ 2º e 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ir ao posto do Cadastro Único da sua cidade",
+          "sustenta": "O cadastro é de graça e feito pessoalmente, num posto de atendimento da cidade onde a família mora. Se você não sabe onde fica, procure o CRAS ou o setor do Bolsa Família. A entrevista leva cerca de uma hora. Pode se cadastrar a família com renda de até meio salário mínimo por pessoa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, serviço Inscrever-se no Cadastro Único, e Decreto 11.016/2022, arts. 5º, II, e 7º",
+          "link": "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vai o responsável pela família",
+          "sustenta": "Não precisa ir todo mundo. Vai uma pessoa da família que mora na casa, com pelo menos 16 anos, de preferência mulher. Ela responde pela família toda e precisa ter os dados de todos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 11.016/2022, art. 5º, IV, a, e art. 7º, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11016.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os documentos",
+          "sustenta": "Do responsável: CPF ou título de eleitor, documento com foto e comprovante de endereço. Sem comprovante, vale uma declaração de onde mora. De cada pessoa da família, um documento. Faltando documento, a prefeitura cadastra, mas o cadastro fica incompleto e a família não consegue entrar nos programas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, serviço Inscrever-se no Cadastro Único (atualizado em 15/12/2025)",
+          "link": "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Atualizar a cada 2 anos, ou quando algo mudar",
+          "sustenta": "O cadastro tem de ser atualizado ou confirmado a cada 2 anos, contados da inclusão ou da última atualização. A página do serviço pede atualizar também quando muda algo: nascimento, morte, mudança de casa ou de cidade, escola das crianças, renda.",
+          "prazo": "a cada 2 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 11.016/2022, art. 12, e Decreto 12.064/2024, art. 32, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11016.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cadastro velho: convocação e risco de bloqueio",
+          "sustenta": "Todo mês o MDS convoca quem recebe o Bolsa Família e está com o cadastro há mais de 24 meses sem atualizar. A convocação aparece no extrato de pagamento. Quem é convocado e não se apresenta à prefeitura no prazo pode ter o benefício bloqueado ou cancelado.",
+          "prazo": "mais de 24 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MDS 897/2023, art. 38, §§ 1º, 3º e 4º (redação da Portaria MDS 1.152/2026) (versão consolidada pelo MDS)",
+          "link": "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/portaria-mds-no-897-de-07-de-julho-de-2023/PortariaMDSn897de07dejulhode2023BeneficiosPBF.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "R$ 164 por pessoa",
+          "sustenta": "É o Benefício de Renda de Cidadania, pago por pessoa da família. Era R$ 142 na lei de 2023.",
+          "prazo": "por pessoa",
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 13.120/2026, arts. 2º e 3º (nova redação do art. 21 do Decreto 12.064/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Complemento até R$ 691 por família",
+          "sustenta": "É o Benefício Complementar. Se a soma dos R$ 164 por pessoa fica abaixo de R$ 691, a família recebe a diferença. Era R$ 600 na lei de 2023. Uma página do MDS ainda fala em R$ 600 nesse trecho; o decreto diz R$ 691.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 13.120/2026, arts. 2º e 3º (nova redação do art. 21 do Decreto 12.064/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais R$ 173 por criança de até 6 anos",
+          "sustenta": "É o Benefício Primeira Infância, pago por criança de 0 a 7 anos incompletos. Era R$ 150 na lei de 2023.",
+          "prazo": "por criança",
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 13.120/2026, arts. 2º e 3º (nova redação do art. 21 do Decreto 12.064/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais R$ 58 por gestante, nutriz, criança ou adolescente",
+          "sustenta": "É o Benefício Variável Familiar, pago por gestante, por nutriz e por criança ou adolescente de 7 a 18 anos incompletos. Era R$ 50 na lei de 2023. O da gestante acaba depois da nona parcela. O da nutriz vale pra família com bebê que ainda não fez 7 meses e acaba depois da sexta parcela.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 13.120/2026, art. 2º, e Decreto 12.064/2024, art. 21, §§ 4º a 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Correção a cada no máximo 24 meses, sem baixar",
+          "sustenta": "A lei deixa o governo mudar os valores e a linha de pobreza por decreto. A correção pode ser feita a cada intervalo de no máximo 24 meses, e os valores não podem ser reduzidos.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 14.601/2023, art. 7º, §§ 3º e 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Até R$ 706 por pessoa: 50% por até 18 meses",
+          "sustenta": "A família cuja renda passa de R$ 218, mas fica em até R$ 706 por pessoa, continua no programa por até 18 meses, contados da atualização do cadastro, recebendo 50% do valor. Se a renda voltar a até R$ 218 por pessoa, o valor volta a ser integral.",
+          "prazo": "até 18 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MDS 897/2023, arts. 20 e 21 (art. 20 na redação da Portaria MDS 1.191/2026), e página Regra de Proteção do MDS",
+          "link": "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/portaria-mds-no-897-de-07-de-julho-de-2023/PortariaMDSn897de07dejulhode2023BeneficiosPBF.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Aposentadoria, pensão ou BPC idoso: 2 meses",
+          "sustenta": "Se a renda da família tem pensão por morte, aposentadoria, benefício previdenciário pago pelo setor público ou BPC de idoso, o prazo é de 2 meses, contados da atualização do cadastro. Família com pessoa com deficiência que recebe BPC fica na regra dos 18 meses.",
+          "prazo": "2 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MDS 897/2023, art. 20, parágrafo único (Portaria MDS 1.084/2025), e página Regra de Proteção do MDS",
+          "link": "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/portaria-mds-no-897-de-07-de-julho-de-2023/PortariaMDSn897de07dejulhode2023BeneficiosPBF.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem entrou até junho de 2025: até 24 meses",
+          "sustenta": "A família que já estava na regra de proteção até junho de 2025 fica até 24 meses, contados da atualização do cadastro, com renda de até R$ 759 por pessoa, recebendo 50%.",
+          "prazo": "até 24 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MDS 897/2023, art. 54-A (Portaria MDS 1.084/2025) (versão consolidada pelo MDS)",
+          "link": "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/portaria-mds-no-897-de-07-de-julho-de-2023/PortariaMDSn897de07dejulhode2023BeneficiosPBF.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O limite da lei: meio salário mínimo e 24 meses",
+          "sustenta": "A lei fixa o máximo: renda de meio salário mínimo por pessoa, sem contar o Bolsa Família, e 24 meses. O governo pode baixar o teto de renda e o prazo, mas não passar desse máximo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 14.601/2023, art. 6º, caput e §§ 1º, 2º e 5º (§ 5º incluído pela Lei 15.077/2024)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A renda caiu de novo: retorno garantido em até 3 anos",
+          "sustenta": "Quem saiu pelo fim da regra de proteção, ou pediu pra sair, e volta a ter renda de até R$ 218 por pessoa tem prioridade pra voltar por até 3 anos depois do cancelamento. A família atualiza o cadastro na prefeitura, e a prefeitura pede a reversão. Quem saiu por outro motivo pode ter o cancelamento revertido em até 6 meses.",
+          "prazo": "até 3 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 12.064/2024, art. 33, § 4º (Decreto 12.417/2025), e página Regra de Proteção do MDS",
+          "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/paginas/regra-de-protecao",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Frequência escolar de 60% ou 75%",
+          "sustenta": "Criança de 4 e 5 anos: frequência escolar de pelo menos 60%. De 6 a 17 anos, enquanto não terminou a educação básica: pelo menos 75%. O decreto fala em frequência mensal.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 10, IV, e Decreto 12.064/2024, art. 39",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vacinas, peso e altura, e pré-natal",
+          "sustenta": "Vacinas em dia pelo calendário nacional, acompanhamento do estado nutricional de quem tem até 7 anos incompletos e pré-natal da gestante. No atendimento de saúde, o MDS orienta avisar que é do Bolsa Família e informar o NIS ou o CPF.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 10, I a III, e página Conheça as Regras do MDS",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Descumpriu: os efeitos vêm aos poucos",
+          "sustenta": "O decreto diz que os efeitos são graduais, pelo histórico da família. O MDS descreve a ordem: alerta no extrato, sem mudar o valor; bloqueio por um mês, com saque no mês seguinte; suspensão por dois meses; e, se continuar, cancelamento. Força maior, falta do serviço e motivo de saúde registrados não contam.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 12.064/2024, art. 41, e página Conheça as Regras do MDS",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12064.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dá pra recorrer na prefeitura",
+          "sustenta": "O efeito pode ser revisto por recurso. O responsável familiar apresenta a justificativa e os documentos no setor do Bolsa Família da cidade, dentro do prazo do calendário de condicionalidades. Aceito o recurso, as parcelas devidas podem ser pagas depois.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 12.064/2024, art. 41, § 2º, e página Conheça as Regras do MDS",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12064.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O aviso de que entrou",
+          "sustenta": "Quando a família entra, o governo emite uma notificação da concessão, enviada ao endereço do Cadastro Único ou por outro meio do MDS. Também é aberta uma conta na Caixa em nome do responsável familiar e emitido o cartão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 12.064/2024, art. 24",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12064.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O app Bolsa Família e o CAIXA Tem",
+          "sustenta": "No app Bolsa Família você vê a situação do benefício, o valor das parcelas e o calendário. O app CAIXA Tem movimenta a conta e mostra o extrato, onde vêm as mensagens do programa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Páginas Conheça as Regras e Pagamentos e Benefícios do MDS",
+          "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/paginas/conheca-as-regras",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem recebe e como",
+          "sustenta": "O pagamento é mensal, ao responsável familiar do cadastro, de preferência a mulher. Sem conta, a Caixa abre uma poupança social digital, sem custo. O MDS diz que é seu direito receber o valor integral, sem pagar taxa extra.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.601/2023, art. 8º, § 1º, e página Pagamentos e Benefícios do MDS",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Telefones: 121 do MDS e 111 da Caixa",
+          "sustenta": "Dúvida sobre o programa: Disque Social 121, do MDS. Dúvida sobre pagamento e serviços da Caixa: Central 111.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "MDS, Informe Bolsa Família nº 133 (19/10/2026), sobre a Portaria MDS 1.221/2026",
+          "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/informes/2026/informe_bolsa_familia_n_133.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dezembro de 2026: dias 10, 11 e 14",
+          "sustenta": "Por um calendário extraordinário do MDS pra outubro, novembro e dezembro de 2026, por causa do risco do El Niño, em dezembro recebe quem tem NIS final 1 no dia 10, final 2 no dia 11 e finais 3 a 0 no dia 14. Em cidade com emergência ou calamidade reconhecida, as famílias abrangidas recebem no primeiro dia.",
+          "prazo": "10, 11 ou 14/12",
+          "tipoPrazo": "regulamento",
+          "fonte": "MDS, Informe Bolsa Família nº 133 (19/10/2026), sobre a Portaria MDS 1.221/2026",
+          "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/informes/2026/informe_bolsa_familia_n_133.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fora disso: últimos 10 dias úteis do mês",
+          "sustenta": "Na regra geral, o pagamento sai nos últimos 10 dias úteis de cada mês, pelo último número do NIS do responsável familiar. O dia pode mudar de um mês pro outro. O calendário está no app Bolsa Família, no CAIXA Tem, no CRAS e nas agências da Caixa.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "MDS, página Conheça as Regras (perguntas frequentes)",
+          "link": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/paginas/conheca-as-regras",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Texto da Portaria MDS 1.221/2026, do calendário extraordinário: lemos só o informe do MDS que a descreve.",
+        "Calendário de pagamento de 2027: não achamos página oficial até 29/11/2026.",
+        "Se os 18 meses valem também pra quem entrou na regra de proteção entre julho de 2025 e junho de 2026, quando o prazo era de 12 meses.",
+        "Prazo exato pra atender a convocação do cadastro e prazo do recurso por condicionalidade: ficam em normas e calendários do MDS que não lemos.",
+        "Página do Bolsa Família no site da Caixa: não abriu."
+      ]
+    },
+    {
+      "guia": "transferencia-de-veiculo-prazo",
+      "titulo": "Transferência de veículo: prazo de 30 dias e o que acontece se passar",
+      "url": "https://acervo-1ys.pages.dev/guias/transferencia-de-veiculo-prazo",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "30 dias pra pedir o documento novo",
+          "sustenta": "Quando o veículo muda de dono, a lei obriga a expedir um novo Certificado de Registro de Veículo. O prazo pro novo dono tomar as providências é de 30 dias.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), art. 123, I e § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com o CRV de papel, os 30 dias também estão na regra do Contran",
+          "sustenta": "Se a venda foi feita no verso do CRV de papel, o novo dono apresenta esse documento, preenchido e assinado, ao Detran em até 30 dias, pro registro da comunicação de venda.",
+          "prazo": "até 30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, art. 26, § 2º",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "As três etapas da transferência",
+          "sustenta": "A transferência passa por três etapas: o registro da intenção de venda, a comunicação de venda e a transferência, com o CRLV-e novo no nome de quem comprou. Só com o CRLV-e novo a transferência está feita. A intenção de venda, sozinha, não muda o dono nem as responsabilidades.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, arts. 16, 19, § 1º, e 31",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem começa escolhe o caminho",
+          "sustenta": "Há três modalidades: convencional, eletrônica e eletrônica custodiada. A escolha é de quem é dono e começa a transferência, e o Detran não pode impedir a transferência eletrônica. Doação e herança passam pelas mesmas etapas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Contran 1.027/2026, arts. 14, 16, § 2º, e 36",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "É infração média, com multa e remoção",
+          "sustenta": "Quando o veículo muda de dono, deixar de fazer o registro no prazo de 30 dias é infração média. A penalidade é multa, e a medida administrativa é a remoção do veículo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), art. 233 (redação da Lei 14.071/2020)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Multa média: R$ 130,16 e 4 pontos",
+          "sustenta": "O CTB fixa a multa da infração média em R$ 130,16, valor vigente em 2026, e conta 4 pontos na habilitação. Pra recorrer, os prazos vêm na notificação.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), arts. 258, III (redação da Lei 13.281/2016), e 259, III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Comprador não transferiu: 60 dias pra comunicar",
+          "sustenta": "Se acabam os 30 dias e o comprador não fez a transferência, quem vendeu envia ao Detran, no prazo de 60 dias, a cópia autenticada do comprovante de transferência, assinado e datado. Antes da Lei 14.071/2020, esse prazo era de 30 dias.",
+          "prazo": "60 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), art. 134, caput (redação da Lei 14.071/2020)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem comunicar, quem vendeu responde junto",
+          "sustenta": "Sem a comunicação, quem vendeu responde junto com o comprador pelas penalidades e reincidências até a data da comunicação. A comunicação, sozinha, não muda quem responde por imposto e outras obrigações que têm lei própria, como o IPVA, que é do estado.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB, art. 134, e Resolução Contran 1.027/2026, art. 30",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "CRV de papel: a cópia autenticada fica com quem vendeu",
+          "sustenta": "Na venda pelo verso do CRV de papel, quem vendeu providencia uma cópia autenticada da ATPV preenchida e assinada. É ela que vai ao Detran se o comprador não transferir.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, art. 26, §§ 3º e 4º",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "ATPV-e assinada pelos dois: comunicação automática",
+          "sustenta": "Na ATPV-e, depois que vendedor e comprador assinam eletronicamente e as assinaturas entram no sistema nacional (Renavam), a comunicação de venda é gerada e registrada sozinha.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, art. 28, § 4º",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No cartório, a comunicação pode sair no mesmo dia",
+          "sustenta": "O cartório de notas pode registrar a comunicação de venda direto no sistema, por plataforma homologada, na mesma data do reconhecimento de firma. Feito esse registro, vendedor e comprador ficam dispensados de levar a ATPV ao Detran e de mandar a cópia autenticada.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, art. 26, §§ 5º, 6º e 10",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Qual papel comprova a venda",
+          "sustenta": "Comprova a venda a autorização pra transferência (ATPV) no verso do CRV de papel ou a ATPV-e, a versão digital. Nela vendedor e comprador declaram que concordam com a transferência e respondem pelas informações.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Contran 1.027/2026, art. 25",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "CRV de papel: firma dos dois reconhecida em cartório",
+          "sustenta": "No verso do CRV de papel, vendedor e comprador assinam à mão, com firma reconhecida por autenticidade em cartório de notas. O CRV de papel continua valendo, mas a ATPV não vale se o CRV já tiver sido desmaterializado, ou seja, trocado pelo digital.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, arts. 8º, § 5º, 26, caput e § 1º, e 59, § 2º",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "ATPV-e: só assinatura eletrônica",
+          "sustenta": "A ATPV-e é gerada só pela Senatran. Vendedor e comprador assinam com assinatura eletrônica avançada ou qualificada, em momentos diferentes se quiserem. Assinatura à mão na ATPV-e não vale. A assinatura eletrônica do governo federal está entre as autorizadas.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, arts. 27, § 1º, 28, caput, §§ 1º e 2º, e 47, I",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dá pra cancelar a ATPV-e antes da comunicação",
+          "sustenta": "Quem é dono pode cancelar a ATPV-e enquanto a comunicação de venda não foi registrada. Depois disso, só por decisão judicial, fraude ou erro comprovado, ou desfazimento assinado eletronicamente pelos dois antes da transferência.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.027/2026, art. 29",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Venda pelo celular, nos estados que aderiram",
+          "sustenta": "A página do serviço no gov.br, atualizada em 15/12/2025, descreve a venda pelo app Carteira Digital de Trânsito, sem reconhecer firma: o vendedor preenche os dados, os dois assinam com biometria facial e o comprador ainda vai ao Detran pra vistoria e transferência. Vale nos estados que aderiram e pra documento emitido a partir de 4 de janeiro de 2021.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, serviço Vender veículos digitalmente pela Carteira Digital de Trânsito (atualizado em 15/12/2025)",
+          "link": "https://www.gov.br/pt-br/servicos/vender-veiculos-digitalmente-pela-carteira-digital-de-transito-atpv-e",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A lei já permite a transferência toda eletrônica",
+          "sustenta": "Desde 2025, o CTB permite fazer a transferência inteira por meio eletrônico, pela Senatran ou pelo Detran, com assinaturas eletrônicas avançadas ou qualificadas. A vistoria pode ser eletrônica, se o Detran do estado quiser.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), art. 123, § 4º, I e V (incluídos pela Lei 15.153/2025)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vistoria de identificação é obrigatória",
+          "sustenta": "Toda transferência exige a vistoria de identificação do veículo, que confere chassi e outros sinais com o registro. Qualquer das partes pode providenciar, em qualquer etapa, em local fixo ou móvel, conforme a oferta.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.032/2026, arts. 2º, § 1º, I, 36, caput, e 37",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10322026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O laudo da vistoria vale 30 dias",
+          "sustenta": "O laudo aprovado vale 30 dias, contados da expedição. Passou desse prazo sem a transferência, é preciso nova vistoria.",
+          "prazo": "30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.032/2026, art. 36, §§ 1º e 4º",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10322026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Débitos e multas quitados antes",
+          "sustenta": "O documento novo só sai com impostos, encargos e multas do veículo pagos, não importa quem cometeu a infração. Também não pode haver restrição administrativa, judicial ou de cadastro que impeça.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB, arts. 124, VIII, e 128, e Resolução Contran 1.027/2026, art. 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Taxa e documentos extras: Detran do estado",
+          "sustenta": "A taxa de transferência é de cada Detran e continua devida mesmo na transferência eletrônica. Valor, agendamento e documentos extras mudam de estado pra estado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Contran 1.027/2026, art. 38",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10272026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "De que data contam os 30 dias de quem compra e os 60 dias de quem vende: o CTB e a resolução do Contran não dizem.",
+        "Efeito da ADI 2998 sobre a exigência de quitar débitos (CTB, arts. 124, VIII, e 128): o Planalto marca o artigo, mas não lemos a decisão.",
+        "Se a Senatran prorrogou o prazo de 90 dias de adaptação da Resolução Contran 1.027/2026.",
+        "Se a transferência toda pelo celular já funciona e em qual app: notícia oficial de agosto de 2026 fala no app CNH do Brasil, sem data.",
+        "Taxa, agendamento e documentos extras de cada Detran, e o que o cartório pede pra reconhecer firma.",
+        "IPVA do ano da venda: é lei de cada estado."
       ]
     }
   ]

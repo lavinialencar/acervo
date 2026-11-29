@@ -66,6 +66,13 @@ export const guia: GuiaSite = {
           tipoPrazo: "legal",
           fonte: CLT473,
         },
+        {
+          titulo: "Criança com deficiência ligada ao vírus Zika: 20 dias",
+          texto: "No nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita ligada ao vírus Zika, a CLT amplia esses dias pra 20. A regra está em vigor desde julho de 2025.",
+          prazo: "20 dias",
+          tipoPrazo: "legal",
+          fonte: { nome: "CLT, art. 473, § 2º (Lei 15.156/2025)", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15156.htm", consultadoEm: D, status: "lido" as const },
+        },
       ],
     },
     {
@@ -279,6 +286,7 @@ export const guia: GuiaSite = {
   ajuda: "Pergunte no RH se a empresa aderiu ao Empresa Cidadã. Servidor fala com a área de gestão de pessoas do seu órgão. Se a licença for negada ou houver dispensa no período de proteção, procure o sindicato, a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
   appTexto: "No app Acervo, a licença-paternidade aparece no guia do nascimento, pra consulta. O app guarda no celular, sem conta, a certidão de nascimento e os outros documentos, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
+    "Como a regra dos 20 dias pela síndrome do vírus Zika (CLT, art. 473, § 2º) convive com a lei nova a partir de 2027.",
     "Como fica a licença de quem tem filho no fim de 2026 e continua de licença em 2027: a lei não diz.",
     "Decreto que regulamente a Lei 15.371/2026: não achamos até 29/11/2026, o que não prova que não exista.",
     "Página do INSS sobre o salário-paternidade e a carência exigida: não achamos nem lemos.",

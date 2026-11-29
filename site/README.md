@@ -19,6 +19,7 @@ Astro estático + GSAP, servido pelo Cloudflare Pages (`acervo-1ys.pages.dev`). 
 1. Um arquivo `src/guias/<slug>.ts` exportando `guia` (modelo em `src/data/tipos.ts`). Entra sozinho no site, no sitemap e no `llms.txt`.
 2. Passo que existe no app usa `de: "<título do passo no app>"`: fonte, tipo de prazo e data vêm de `../app/src/data/guias/`. Passo sem `de` precisa de fonte completa.
 3. `npm run build` quebra se um `de` não existir.
+4. Depois do build roda a trava (`scripts/conferir.mjs`, ou `npm run conferir` sozinha), que lê o Markdown gerado de cada guia e quebra o build com: travessão (traço longo ou meio traço) em qualquer texto, frase de conselho ("você deve", "vale a pena", "recomendamos"...), passo marcado como prazo da lei com fonte só de tribunal (súmula não é lei), desenho que não existe, relacionado ou novidade apontando pra guia que não existe, data de conferência no futuro. Avisa (sem quebrar) rótulo longo na linha do tempo, título e descrição compridos, ordem repetida e passo lido sem link.
 
 ## Correção ou prazo que mudou
 Toda correção de guia ganha uma entrada no topo de `src/data/novidades.ts` (aparece em `/novidades` e no RSS `/novidades.xml`) e a data `conferidoEm` do guia muda.

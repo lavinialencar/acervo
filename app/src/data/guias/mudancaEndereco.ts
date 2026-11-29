@@ -16,10 +16,10 @@ export const guiaMudancaEndereco: Guia = {
       titulo: 'Atualizar o CRLV, mesmo município',
       tipoPrazo: 'legal',
       descricao:
-        'Se a mudança é dentro do mesmo município, você tem 30 dias para comunicar o novo endereço ao Detran, pro Certificado de Registro de Veículo.',
+        'Se a mudança é dentro do mesmo município, você tem 30 dias para comunicar o novo endereço ao Detran. O Certificado de Licenciamento Anual (CRLV) só muda no próximo licenciamento.',
       fonte: 'CTB (Lei 9.503/1997), art. 123, §2º',
-      url: 'http://www.planalto.gov.br/ccivil_03/leis/l9503.htm',
-      consultadoEm: '2026-11-18',
+      url: 'https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm',
+      consultadoEm: '2026-11-29',
       prazoDiasAPartirDoEvento: 30,
     },
     {
