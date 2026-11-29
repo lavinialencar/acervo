@@ -118,7 +118,7 @@ export const guia: GuiaSite = {
     { titulo: "Parcela parada não fica pra sempre", texto: "Cada parcela fica disponível por 67 dias. Depois volta pro fundo e só sai de novo a pedido, em até 2 anos." },
   ],
   faq: [
-    { p: "Seguro-desemprego: quem tem direito?", r: "Quem foi dispensado sem justa causa, ou por rescisão indireta, recebeu salário pelo tempo exigido e não tem outra renda suficiente nem benefício contínuo do INSS. No primeiro pedido, o tempo é de 12 dos últimos 18 meses." },
+    { p: "Seguro-desemprego: quem tem direito?", r: "Quem foi dispensado sem justa causa, ou por [rescisão](/guias/rescisao-o-que-receber-e-prazo) indireta, recebeu salário pelo tempo exigido e não tem outra renda suficiente nem benefício contínuo do INSS. No primeiro pedido, o tempo é de 12 dos últimos 18 meses." },
     { p: "Seguro-desemprego: quantas parcelas?", r: "De 3 a 5. No primeiro pedido, são 4 parcelas com 12 a 23 meses de trabalho e 5 com 24 meses ou mais. Pro empregado doméstico, são até 3 parcelas de um salário mínimo." },
     { p: "Qual o prazo pra dar entrada no seguro-desemprego?", r: "Do 7º ao 120º dia depois da dispensa, pro trabalhador com carteira. Pro empregado doméstico, de 7 a 90 dias." },
     { p: "Como pedir o seguro-desemprego pela internet?", r: "No portal gov.br, no serviço \"Solicitar o Seguro-Desemprego\", ou no app Carteira de Trabalho Digital. Você precisa do requerimento que a empresa entrega na dispensa e do CPF." },
@@ -137,5 +137,5 @@ export const guia: GuiaSite = {
     "As regras do seguro-defeso do pescador artesanal e do seguro do trabalhador resgatado, que têm normas próprias.",
     "A bolsa de qualificação, paga quando o contrato fica suspenso pra curso.",
   ],
-  relacionados: ["fgts-quando-posso-sacar", "rescisao-o-que-receber-e-prazo", "virei-autonomo-mei-e-carne-leao", "como-dar-entrada-na-aposentadoria", "perdi-meus-documentos"],
+  relacionados: ["fgts-quando-posso-sacar", "rescisao-o-que-receber-e-prazo", "aviso-previo-e-pedido-de-demissao", "virei-autonomo-mei-e-carne-leao", "como-dar-entrada-na-aposentadoria"],
 };

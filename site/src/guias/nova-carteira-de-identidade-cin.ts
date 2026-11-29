@@ -135,7 +135,7 @@ export const guia: GuiaSite = {
     { titulo: "O RG antigo não perdeu a validade", texto: "Pelo decreto, o modelo antigo vale até 2032. Ninguém é obrigado a trocar agora, mas pode trocar quando quiser." },
     { titulo: "Só a última CIN vale no QR Code", texto: "Se você tirar uma carteira nova, a anterior deixa de ter o QR Code válido. Não dá pra ter papel e cartão ao mesmo tempo." },
     { titulo: "Cartão de plástico é pago", texto: "A gratuidade é da primeira via em papel. O cartão de policarbonato e a segunda via têm taxa, que é de cada estado." },
-    { titulo: "Os outros documentos continuam valendo", texto: "O governo federal diz que, enquanto os dados não estiverem todos integrados, você precisa manter os demais documentos. Fora dos países com acordo de viagem, como os do Mercosul, a CIN não substitui o passaporte." },
+    { titulo: "Os outros documentos continuam valendo", texto: "O governo federal diz que, enquanto os dados não estiverem todos integrados, você precisa manter os demais documentos. Fora dos países com acordo de viagem, como os do Mercosul, a CIN não substitui o [passaporte](/guias/como-tirar-passaporte)." },
   ],
   faq: [
     { p: "Nova carteira de identidade: como tirar?", r: "Agende no órgão de identificação do seu estado e leve a certidão de nascimento ou de casamento. A carteira sai com a conferência da sua biometria. A primeira via em papel é gratuita." },

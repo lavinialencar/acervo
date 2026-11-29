@@ -14,6 +14,21 @@ Analogia: o site é uma loja pronta numa rua que ainda não está no mapa. O Sea
 2. Falta o passo 7 (pedir indexação): a cota diária da conta estourou em 29/11. Tentar de novo no dia seguinte.
 3. [feito] Parte 2, 29/11: Bing Webmaster com o site importado do Search Console (só o Acervo; a conta tinha outro site, que ficou de fora), sitemap com status Success e 57 URLs encontradas no mesmo dia.
 
+## Amanhã, 30/11: o que falta (uns 10 minutos)
+Em 29/11, às 17h50: Google e Bing ainda com **0** páginas no índice, o que é normal no primeiro dia. No Search Console, o sitemap estava em "Não foi possível buscar" e o relatório de páginas em "processando". O IndexNow foi avisado das **65** páginas (resposta 200).
+
+**Parte dela (2 coisas):**
+1. No Helium, entrar de novo no Bing Webmaster (https://www.bing.com/webmasters), com a mesma conta Microsoft da importação. Em 29/11 ele estava deslogado. Só o login: o resto eu faço.
+2. Dizer no chat "pede a indexação". O pedido sai pela conta Google dela, que já está logada no Search Console.
+
+**Parte minha, depois do ok dela:**
+1. Search Console, "Inspecionar URL" e "Solicitar indexação" pra **10** endereços, nesta ordem: a página inicial; o 13º (a 1ª parcela vence em 30/11 e a 2ª em 20/12, é a busca da época); quando alguém morre; golpe do Pix; seguro-desemprego; rescisão; FGTS; nome sujo; pensão por morte; perdi meus documentos.
+2. Sitemap: se ainda estiver em "Não foi possível buscar", remover e enviar de novo com o endereço completo `https://acervo-1ys.pages.dev/sitemap.xml`.
+3. Bing: conferir o sitemap (tem que mostrar **65** URLs), a inspeção da página inicial e se o relatório **AI Performance** já tem alguma linha.
+4. Anotar os números no plano (`docs/seo/plano.md`, seção 6, marcos).
+
+Se o Search Console continuar com 0 página depois de 2 semanas com o sitemap lido, inspecionar uma URL e ler o motivo que o Google dá.
+
 ## Parte 1: Google Search Console
 1. Abrir https://search.google.com/search-console/welcome
 2. Na caixa da **direita**, "Prefixo do URL", colar `https://acervo-1ys.pages.dev/` e clicar **Continuar**. (A caixa da esquerda, "Domínio", não serve aqui: ela pede mexer no DNS, e o `pages.dev` não é nosso.)
