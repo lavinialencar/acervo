@@ -1,0 +1,53 @@
+# Checagem de todo PR e de todo push no main: testes e tipos do app, e build do site
+# com a trava (site/scripts/conferir.mjs), que quebra com travessão, frase de conselho,
+# prazo da lei com fonte só de tribunal e link quebrado entre guias. Vale pra qualquer
+# sessão ou pessoa que mexa no repositório, não só pra quem lembrar de rodar o build.
+name: Checagem
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checagem-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App (testes e tipos)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npx jest --ci
+
+  site:
+    name: Site (build e trava)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
