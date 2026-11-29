@@ -14,6 +14,8 @@ import "../styles/guia.css";
 interface Props { g: GuiaSite }
 const { g } = Astro.props;
 const cat = categoriaPorSlug(g.categoria);
+// O campo de data só aparece quando algum marco da linha do tempo dá pra calcular (dias ou meses).
+const calcula = !!g.linha?.marcos.some((m) => m.dias || m.meses);
 const caminho = `/guias/${g.slug}`;
 const url = new URL(caminho, Astro.site).toString();
 const secoes = g.secoes.map((s) => ({ ...s, resolvidos: s.passos.map((p) => resolverPasso(g, p)) }));
@@ -122,8 +124,8 @@ const dados = [
           <div class="linha-cab">
             <h2 id="linha-t">{g.linha.titulo}</h2>
             <div class="calc nao-imprime">
-              <label for="data-evento">{g.linha.rotuloData ?? "Quando aconteceu?"}</label>
-              <input id="data-evento" type="date" />
+              {calcula && <label for="data-evento">{g.linha.rotuloData ?? "Quando aconteceu?"}</label>}
+              {calcula && <input id="data-evento" type="date" />}
               {g.linha.nota && <p>{g.linha.nota}</p>}
             </div>
           </div>

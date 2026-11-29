@@ -34,7 +34,7 @@ export const guia: GuiaSite = {
       { quando: "logo", titulo: "Mudou de cidade: pedir novo CRLV", tipoPrazo: "legal", ancora: "carro" },
       { quando: "30 dias", dias: 30, titulo: "Mesma cidade: avisar o endereço novo do carro", tipoPrazo: "legal", ancora: "carro" },
       { quando: "3 meses", meses: 3, titulo: "Já pode pedir a transferência do título", tipoPrazo: "legal", ancora: "titulo" },
-      { quando: "150 dias antes da eleição", titulo: "Fecha o pedido de transferência do título", tipoPrazo: "legal", ancora: "titulo" },
+      { quando: "150 dias antes", titulo: "Fecha o pedido de transferência do título antes da eleição", tipoPrazo: "legal", ancora: "titulo" },
     ],
   },
   secoes: [
@@ -49,7 +49,7 @@ export const guia: GuiaSite = {
           titulo: "Mudou dentro da mesma cidade: 30 dias pro carro",
           prazo: "30 dias",
           onde: { nome: "Detran do seu estado" },
-          texto: "Se a mudança foi dentro do mesmo município, você tem 30 dias pra informar o endereço novo ao Detran, no registro do veículo.",
+          texto: "Se a mudança foi dentro do mesmo município, você tem 30 dias pra informar o endereço novo ao Detran. O documento do carro (CRLV) só muda no próximo licenciamento.",
         },
         {
           de: "Atualizar o CRLV, mudança de município",

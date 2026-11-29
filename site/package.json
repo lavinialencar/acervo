@@ -5,7 +5,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && cp dist/fontes.json fontes.json",
+    "build": "astro build && node scripts/conferir.mjs && cp dist/fontes.json fontes.json",
+    "conferir": "node scripts/conferir.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -25,10 +25,10 @@ export const guiaPerdaDocumentosGolpe: Guia = {
     {
       titulo: '2ª via de RG em São Paulo',
       tipoPrazo: 'regulamento',
-      descricao: 'Taxa de R$ 66,72 (ou R$ 57,63 só a emissão), pronta em até 26 dias úteis. A isenção da taxa é só por idade, desemprego, hipossuficiência ou catástrofe natural — não existe isenção por B.O. de furto ou roubo no Poupatempo.',
+      descricao: 'Em São Paulo, a 2ª via já sai como Carteira de Identidade Nacional (CIN). Taxa de R$ 66,72 (ou R$ 57,63 só a emissão), pronta em até 26 dias úteis. A isenção da taxa é só por idade, desemprego, hipossuficiência, erro de emissão ou catástrofe natural; não existe isenção por B.O. de furto ou roubo no Poupatempo.',
       fonte: 'Poupatempo, página oficial de 2ª via',
       url: 'https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-11-29',
     },
     {
       titulo: 'Isenção de taxa por desastre natural (RG e CNH)',

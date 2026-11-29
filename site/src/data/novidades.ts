@@ -5,6 +5,60 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 export const novidades: Novidade[] = [
   {
     data: "2026-11-29", tipo: "novo",
+    titulo: "8 guias novos: 13º, abono, Bolsa Família, identidade e mais",
+    texto: "13º salário (quando cai cada parcela), abono salarial do PIS, faltas justificadas pela CLT, prova de vida do INSS, nova carteira de identidade (CIN), cartão do SUS, Bolsa Família e transferência de veículo. Temas escolhidos pelo que as pessoas mais digitam no Google, todos com a norma lida na fonte oficial.",
+    guias: ["decimo-terceiro-salario-quando-cai", "abono-salarial-pis-quem-tem-direito", "falta-justificada-licencas-clt", "prova-de-vida-inss", "nova-carteira-de-identidade-cin", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "transferencia-de-veiculo-prazo"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Bolsa Família: valores novos desde outubro e pagamento antecipado em dezembro",
+    texto: "O Decreto 13.120/2026 subiu o benefício pra R$ 164 por pessoa, o complemento até R$ 691 por família, o adicional da primeira infância pra R$ 173 e o variável pra R$ 58, a partir de outubro de 2026. A linha de renda segue em R$ 218 por pessoa. A regra de proteção passou a ser de 18 meses. Segundo o MDS, o pagamento de dezembro de 2026 vai de 10 a 14 de dezembro, pelo final do NIS.",
+    guias: ["bolsa-familia-quem-tem-direito"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Abono salarial de 2026: saque até 30 de dezembro",
+    texto: "Segundo o Ministério do Trabalho, o abono do calendário de 2026 fica disponível até 30/12/2026. Depois, há 120 dias pra recorrer. E desde 2026 o limite de renda do abono não acompanha mais o salário mínimo: é corrigido pelo INPC, com piso de 1,5 salário mínimo (Emenda Constitucional 135/2024).",
+    guias: ["abono-salarial-pis-quem-tem-direito"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "13º salário: a 2ª parcela vence em 20 de dezembro, que em 2026 é domingo",
+    texto: "A lei diz só \"até o dia 20 de dezembro\", e não achamos norma sobre o que muda quando o dia cai em fim de semana. Desde 2026, a redução do imposto de renda de quem ganha até R$ 5 mil também vale no 13º (Lei 15.270/2025).",
+    guias: ["decimo-terceiro-salario-quando-cai"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Transferência de veículo: o Contran trocou a regra em agosto de 2026",
+    texto: "A Resolução Contran 1.027/2026, publicada em agosto, substituiu a 809/2020. A ATPV-e não aceita mais assinatura à mão, e quando comprador e vendedor assinam eletronicamente a comunicação de venda sai sozinha. Pela Resolução 1.032/2026, a vistoria é obrigatória na transferência e o laudo vale 30 dias.",
+    guias: ["transferencia-de-veiculo-prazo"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Cartão do SUS: o CPF é o número principal, e falta de documento não barra o atendimento",
+    texto: "Portaria do Ministério da Saúde de outubro de 2026: o CPF é o identificador preferencial no SUS, quem não tem CPF nem certidão recebe um número provisório, e a falta de documento ou de endereço fixo não pode impedir o atendimento.",
+    guias: ["cartao-do-sus-como-tirar"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Prova de vida do INSS conta da última prova, não do aniversário",
+    texto: "Segundo o INSS, desde a Portaria MPS 723/2024 o prazo de 10 meses conta da última prova de vida processada. A lei ainda fala no mês do aniversário; o guia mostra as duas. O aviso, quando precisa, vem pelo WhatsApp do Governo do Brasil e pelo banco.",
+    guias: ["prova-de-vida-inss"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Licença do pai: 20 dias quando a criança tem deficiência ligada ao Zika",
+    texto: "A Lei 15.156/2025 ampliou pra 20 dias a falta do pai no nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita do vírus Zika. O guia da licença-paternidade não trazia isso e foi completado. E uma lei de abril de 2026 obriga a empresa a avisar o empregado do direito de faltar pra exames preventivos de câncer.",
+    guias: ["licenca-paternidade-quantos-dias", "falta-justificada-licencas-clt"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Documentos: a 2ª via em São Paulo já sai como CIN, e o CPF na certidão tem lei",
+    texto: "O Poupatempo lista 5 isenções da taxa da 2ª via da identidade (o guia listava 4: faltava erro na emissão), e a 2ª via já sai como Carteira de Identidade Nacional. O CPF na certidão de nascimento, que o guia do bebê dava como informação de terceiros, está na Lei 14.534/2023. O app Acervo também foi corrigido.",
+    guias: ["perdi-meus-documentos", "bebe-nasceu-registro-e-documentos", "nova-carteira-de-identidade-cin"],
+  },
+  {
+    data: "2026-11-29", tipo: "novo",
     titulo: "7 guias novos: imposto de renda, passaporte, título de eleitor e mais",
     texto: "Quem precisa declarar imposto de renda, financiamento e consórcio de imóvel (documentos e prazos), Carteira de Trabalho Digital e primeiro emprego, licença-paternidade (5 dias hoje e o que muda em 2027), passaporte, título de eleitor (tirar e regularizar) e plano de saúde que negou cobertura. Os temas saíram do que as pessoas mais digitam no Google. Todos com a norma lida na fonte oficial.",
     guias: ["imposto-de-renda-quem-precisa-declarar", "financiamento-e-consorcio-de-imovel", "carteira-de-trabalho-digital-primeiro-emprego", "licenca-paternidade-quantos-dias", "como-tirar-passaporte", "titulo-de-eleitor-tirar-e-regularizar", "plano-de-saude-negou-cobertura"],

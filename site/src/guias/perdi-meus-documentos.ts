@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   descricao: "B.O. sem prazo na lei e com validade igual pela internet, 2ª via de RG em SP por R$ 66,72 em até 26 dias úteis, CNH e CPF. Com a fonte de cada regra.",
   resumo: "Perder a carteira não tem prazo de lei pra correr atrás. O que existe é uma ordem que ajuda: bloquear o que dá, registrar o B.O. e pedir cada segunda via no órgão certo.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-11-29",
   desenho: "documento",
   pressa: [
     { ancora: "primeiro", titulo: "Acabei de perder", sub: "a ordem e o B.O." },
@@ -57,10 +57,10 @@ export const guia: GuiaSite = {
       passos: [
         {
           de: "2ª via de RG em São Paulo",
-          titulo: "2ª via do RG em São Paulo",
+          titulo: "2ª via da identidade em São Paulo",
           prazo: "até 26 dias úteis",
           onde: { nome: "Poupatempo", url: "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288" },
-          texto: "A taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
+          texto: "Em São Paulo, a 2ª via já sai como Carteira de Identidade Nacional (CIN). A taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar, erro na emissão ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
         },
         {
           de: "Isenção de taxa por desastre natural (RG e CNH)",
@@ -109,7 +109,7 @@ export const guia: GuiaSite = {
     { p: "Perdi meus documentos: o que fazer primeiro?", r: "Bloqueie o que dá pra bloquear, como cartão e celular. Depois registre o B.O. e peça a 2ª via de cada documento no órgão que emite. Essa ordem é orientação, não lei." },
     { p: "Como fazer boletim de ocorrência pela internet?", r: "Pela Delegacia Eletrônica do seu estado. O B.O. online tem a mesma validade do presencial. Não existe lei federal com prazo pra registrar." },
     { p: "Quanto custa a segunda via do RG?", r: "Em São Paulo, R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios, pronta em até 26 dias úteis. Em outros estados o valor é outro: confira no órgão de identificação do seu estado." },
-    { p: "Com B.O. a 2ª via do RG sai de graça?", r: "Em São Paulo, não. As isenções do Poupatempo são por idade, desemprego, falta de condição de pagar ou catástrofe natural." },
+    { p: "Com B.O. a 2ª via do RG sai de graça?", r: "Em São Paulo, não. As isenções do Poupatempo são por idade, desemprego, falta de condição de pagar, erro na emissão ou catástrofe natural." },
     { p: "Perdi meus documentos: posso votar?", r: "Não conferimos a regra da Justiça Eleitoral sobre isso. Confira no site do TSE ou do Tribunal Regional Eleitoral do seu estado." },
     { p: "Perdi meus documentos e preciso viajar de avião: e agora?", r: "Não conferimos quais documentos as companhias aéreas e a ANAC aceitam no embarque. Confira com a companhia antes de ir ao aeroporto." },
   ],
@@ -118,9 +118,8 @@ export const guia: GuiaSite = {
   naoVerificado: [
     "Taxa e prazo da 2ª via da CNH no Detran-SP e no Detran-PA (páginas bloqueadas por login ou erro de conexão).",
     "Isenção da taxa do RG com B.O. no Pará (site oficial com erro de DNS).",
-    "Validade da Carteira de Identidade Nacional (CIN) por idade.",
     "Documentos aceitos pra votar e pra embarcar em voo sem o RG.",
     "Prazo pra registrar o B.O.: não reconferido em 18/11/2026.",
   ],
-  relacionados: ["golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
+  relacionados: ["nova-carteira-de-identidade-cin", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
 };

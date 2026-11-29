@@ -22,6 +22,9 @@ export const desenhos: Record<string, [string, string]> = {
   urna: ["cédula entrando na urna", G(`<path d="M92 204h216l-14 136c-1 10-9 16-19 16H125c-10 0-18-6-19-16z"/><path d="M164 204l6-118h80l-6 118"/>`) + G(`<path d="M186 124h46M184 156h40"/><path d="M146 240h108"/>`, 5, "seco-fino") + no(200, 296, 16)],
   estetoscopio: ["estetoscópio", G(`<path d="M130 72v74c0 48 30 84 70 84s70-36 70-84V72"/><path d="M200 230v42c0 30 22 50 50 50s48-20 48-46v-18"/><circle cx="298" cy="228" r="26"/>`) + G(`<path d="M114 64l30 12M286 64l-30 12"/>`, 5, "seco-fino") + no(298, 228, 11, "#1F9D6C")],
   recibo: ["recibo com total", G(`<path d="M112 62h176v272l-22-14-22 14-22-14-22 14-22-14-22 14-22-14-22 14z"/>`) + G(`<path d="M140 116h120M140 150h88M140 184h108M140 218h66"/><path d="M140 266h120"/>`, 5, "seco-fino") + no(248, 220, 14, "#E2A33B")],
+  moedas: ["pilha de moedas", G(`<ellipse cx="170" cy="220" rx="80" ry="26"/><path d="M90 220v30c0 14 36 26 80 26s80-12 80-26v-30"/><path d="M90 250v30c0 14 36 26 80 26s80-12 80-26v-30"/><circle cx="292" cy="150" r="54"/>`) + G(`<circle cx="292" cy="150" r="32"/>`, 5, "seco-fino") + no(170, 220, 13, "#E2A33B")],
+  coracao: ["coração com cruz de saúde", G(`<path d="M200 330c-70-48-130-96-130-160 0-40 30-70 66-70 28 0 50 16 64 40 14-24 36-40 64-40 36 0 66 30 66 70 0 64-60 112-130 160z"/>`) + G(`<path d="M200 168v74M163 205h74"/>`, 5, "seco-fino") + no(300, 104, 13, "#1F9D6C")],
+  sacola: ["sacola de compras", G(`<path d="M104 150h192l-14 186c-1 10-9 16-19 16H137c-10 0-18-6-19-16z"/><path d="M160 150v-24c0-24 18-42 40-42s40 18 40 42v24"/>`) + G(`<path d="M140 206c40 8 80 8 120 0"/>`, 5, "seco-fino") + no(200, 276, 15)],
 };
 
 export const desenhoSvg = (nome: string): [string, string] => desenhos[nome] ?? desenhos.documento;
