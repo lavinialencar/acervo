@@ -25,7 +25,7 @@ Informa, não aconselha. Não recomenda comprar seguro, plano ou ferramenta. Nã
 
 ## Dado pessoal
 
-Nunca colocar dado pessoal, financeiro ou de saúde de ninguém neste repositório, nem em exemplo. Usar dado fictício. Antes de tornar o repositório público, revisar tudo.
+Nunca colocar dado pessoal, financeiro ou de saúde de ninguém neste repositório, nem em exemplo. Usar dado fictício. O repositório é público desde 29/11/2026: revisar cada arquivo antes do commit.
 
 ## Como adicionar pesquisa
 
