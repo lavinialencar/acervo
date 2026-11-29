@@ -345,9 +345,16 @@ Auditoria pedida por ela ("segurança do site está boa?", "contra bot como se c
 - **A trava agora confere todas as páginas do build** (links internos, âncoras, idioma, título, descrição, um `<h1>`, `alt`), em todo build e todo PR.
 - **Design, auditado e não mexido:** as páginas de guia têm cara própria; a página inicial é a que mais parece modelo pronto (metade direita do topo vazia, quase só neutro, mosaico de categorias cinza, "por que confiar" em 3 colunas, parede de 51 cartões). Refazer a inicial espera ela escolher uma direção.
 
+## 29/11/2026, parte 18: repositório aberto ("abre o repositório no GitHub", "Limpa e abre", "Sim, faz assim")
+- **https://github.com/lavinialencar/acervo é público.** Antes de abrir, o histórico inteiro foi varrido: 0 segredo (gitleaks e busca pelas chaves dos serviços do projeto), 0 CPF, 0 e-mail pessoal.
+- **Histórico limpo antes de abrir:** os commits passaram pro nome dela, sem linha de co-autoria; 9 pesquisas internas (monetização e as `hub-vida-adulta*.md`) e as frases pessoais deste arquivo saíram de todas as versões (guardadas no Br[AI]n). O site e o app não mudaram: testes, tipos e build passaram na versão limpa.
+- **Repositório novo, o antigo virou `lavinialencar/acervo-privado`** (privado, com o histórico completo e os PRs antigos). Motivo: num repositório reescrito, as páginas de PR antigas continuam mostrando os commits velhos (documentação do GitHub). **Os números de PR citados acima deste registro se referem ao `acervo-privado`;** no repositório público a contagem recomeça (o PR 35 antigo virou o #1).
+- **Regra daqui pra frente:** nenhum checkout feito antes de 29/11 empurra nada pro repositório público; toda sessão clona de novo. Empurrar ramo do histórico velho faria o conteúdo apagado voltar em público.
+- **Incidente no mesmo dia:** uma sessão empurrou por engano o ramo `app-lancamento`, do histórico velho, pro repositório público, antes de receber o aviso da troca. O ramo foi apagado com o ok dela ("Sim, apaga"); não tinha PR apontando pra ele e o repositório tinha 0 forks. Os commits soltos ainda abrem por quem tiver o hash, até o GitHub limpar; o pedido de remoção ao suporte do GitHub é dela. O push dos checkouts antigos foi desligado (`git remote set-url --push origin NAO-EMPURRE-historico-velho-use-um-clone-novo`).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
-2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
+2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).

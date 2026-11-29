@@ -201,7 +201,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 | | Decisão | Recomendação | Por quê |
 |---|---|---|---|
 | D1 | **Domínio próprio** | decidido por ela em 29/11: depois; as contas foram ligadas no `pages.dev` | **R$ 40 por ano** no registro.br [li na fonte](https://registro.br/dominio/valores/); com o domínio no Cloudflare (grátis), a verificação do Google é pelo DNS, vale pra sempre e nenhum deploy apaga; todo link e menção que vier já aponta pro endereço final; o `pages.dev` redireciona. Livres hoje: `acervodavida.com.br`, `acervoguias.com.br`, `appacervo.com.br`, `guiasacervo.com.br`, `usaacervo.com.br`. Já têm dono: `acervo.com.br`, `acervo.app.br`, `meuacervo.com.br`, `acervoapp.com.br`. O registro pede o CNPJ (Lavs) ou o CPF dela. |
-| D2 | **Abrir o repositório no GitHub?** | sim | é o primeiro link de fora e destrava TabNews e listas; o código já é GPL. Antes de abrir: varredura do histórico atrás de chave ou segredo. |
+| D2 | **Abrir o repositório no GitHub** | [feito] em 29/11, https://github.com/lavinialencar/acervo, com histórico limpo | é o primeiro link de fora e destrava TabNews e listas; o código já é GPL. Antes de abrir: varredura do histórico atrás de chave ou segredo. |
 | D3 | **Quem aparece como responsável?** | página "Quem faz o Acervo" com a empresa (Lavs Criação e Tecnologia) e um e-mail de contato; o nome dela, só se ela quiser | tema de direito e dinheiro: o Google e as IAs pesam quem responde pelo conteúdo |
 | D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | sim; a leva 4 já está no `main` | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
 | D5 | **Próximos guias pela procura** (3.2) | sim, numa leva 5 | |
