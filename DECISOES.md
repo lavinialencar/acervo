@@ -193,6 +193,17 @@ Feito num worktree separado (`site-seo`), pra não atropelar a sessão da leva 4
 - **Sitemap com a imagem de cada guia**; **robots.txt** com os robôs de IA nomeados e liberados.
 - **Depende dela:** Google Search Console (verificar o site e mandar o sitemap) e Bing Webmaster Tools (dá pra importar do Search Console). O Google não aceita mais aviso de sitemap sem a conta.
 
+## 29/11/2026, parte 5: chat do app, lançamento, avisos e Documentos
+Chat dedicado do app aberto a pedido dela ("abre o chat do app também"), trabalhando no ramo `app-lancamento`, sem mexer em `site/`.
+- **Contas das lojas no nome da empresa** (Lavs Criação e Tecnologia Ltda), decisão dela ("Sim, empresa"). Motivo: o teste fechado de 12 testadores por 14 dias do Google vale só pra conta pessoal criada depois de 13/11/2023 (ajuda oficial lida); com empresa, o nome e o endereço dela ficam fora da loja. Pede D-U-N-S (grátis, o mesmo serve pras duas lojas). Passo a passo em `docs/loja/lancamento.md`.
+- **Web app primeiro, lojas em paralelo**, decisão dela ("loja? mas não será web app?"). O mesmo código sai pelo navegador, aberto do site de guias. Limites informados uma vez, com o conserto de cada um, em `docs/loja/lancamento.md`.
+- **Achado grave, corrigido com o ok dela ("Sim, os dois"):** a ficha de loja e 15 dos 28 fechos de guia do site prometiam aviso de prazo, e 4 prometiam documento guardado no celular; o app não fazia nenhum dos dois.
+  - **Avisos de prazo** (`app/src/avisos/`): no app de loja, notificação local agendada, sem servidor, às 9h, 7 dias antes, na véspera e no dia (validade de documento: 30 dias, 7 dias e no dia). Reagenda tudo a cada mudança e ao abrir o app, no máximo 60 avisos (limite de 64 do iOS), os mais próximos primeiro. Permissão pedida só depois de marcar um evento, nunca na abertura. Tocar no aviso abre a pendência. No web app, "Pôr os prazos no meu calendário" (Ajustes) gera um `.ics` com os mesmos alarmes.
+  - **Documentos** (`app/src/db/documentos.ts`): o documento é nó `documento` do grafo; a foto ou o PDF fica dentro do banco (tabela `arquivos`), igual no app e no web app, e nunca sincroniza. Validade anotada vira pendência `doc:<id>:validade` com tipo "regra do órgão" (a validade é a que o órgão emissor imprime), provisório até a tela existir. "Apagar todos os dados" leva documentos e arquivos. Falta a tela, que sai com a identidade nova.
+  - "Exportar meus dados" passa a funcionar no web app (baixa pelo navegador).
+- Suíte: **126 testes** (eram 80), `tsc` limpo.
+- **Achados pro web app, ainda abertos:** no navegador o `Alert` do React Native não aparece (confirmação de apagar, "pendências criadas" e erros somem) e o seletor de data não aparece (marcar evento usa sempre a data de hoje); o banco do navegador precisa dos cabeçalhos COOP/COEP no Cloudflare; falta "Importar cópia" pra fechar o ciclo do backup. Pro app de loja: falta `ios.appleTeamId` (sai da conta Apple) e o SQLCipher (cifra do banco, decisão de 05/10/2026, antes de dado real).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 

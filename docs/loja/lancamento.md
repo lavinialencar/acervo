@@ -30,18 +30,20 @@ A ficha de loja promete "guarda sua papelada, avisa o prazo certo". No site, o f
 1. **Não avisa sozinho.** A única notificação agendada no app é a da ficha de emergência (`app/src/notificacoes/fichaEmergencia.ts`). As pendências com data aparecem na Central, mas nada toca no celular perto do vencimento.
 2. **Não guarda documento.** As telas são Central, Guias, Ficha, Ajustes, detalhe de guia, detalhe de pendência e Sincronização. O tipo `Documento` existe no modelo (`app/src/types/modelo.ts`), mas nenhuma tela usa. A área Documentos estava no recorte aprovado da v0.1 (`docs/pesquisa/hub-vida-adulta-v1.md`).
 
+**Estado em 29/11/2026, à tarde (ela aprovou os dois: "Sim, os dois"):** avisos prontos (notificação agendada no app de loja, arquivo de calendário no web app, `app/src/avisos/`); Documentos prontos no banco (`app/src/db/documentos.ts`: foto ou PDF dentro do banco, validade vira pendência com aviso 30 dias antes, 7 dias antes e no dia). Falta a tela de Documentos, que sai junto com a identidade nova.
+
 Sem essas duas coisas, o app é um guia offline, e o site já entrega o guia de graça. São elas que justificam baixar o app. Também protegem a revisão: a Apple recusa ficha que promete o que o app não faz (diretriz 2.3, metadado preciso).
 
-## Descartado: web app como primeira porta (29/11/2026)
+## Web app primeiro, lojas em paralelo (decisão dela, 29/11/2026)
 
-Proposta vinda de um vídeo sobre app com IA: lançar pelo navegador pra fugir da loja e da comissão. Não serve ao Acervo:
+Ela pediu web app além das lojas, pra não travar nada (ideia vinda de um vídeo sobre app com IA). O mesmo código (Expo) sai como web app, aberto direto do site de guias, enquanto as contas de empresa das lojas andam. Os limites do navegador, informados uma vez, e o conserto de cada um:
 
-1. **O aviso de prazo não funciona no navegador sem servidor.** A API pra agendar notificação local foi abandonada pelo Chrome, e no iPhone o web app só recebe push vindo de servidor. Teria que mandar as datas da pessoa pra um servidor, o que quebra "dado pessoal fica no aparelho".
-2. **O navegador pode apagar os dados.** O WebKit guarda dado de site em modo "melhor esforço" e pode removê-lo sozinho; a persistência depende de heurística. Pra um acervo de documento, perder dado é fatal.
-3. **A ficha na tela de bloqueio é nativa:** widget no iPhone (`app/targets/widget`) e notificação fixa no Android.
-4. **A comissão quase não pesa.** No Brasil, desde junho de 2026, a Apple cobra 10% na maioria das compras (mais 5% se usar o pagamento dela) e 15% em venda por site linkado no app. No começo, com poucos pagantes, isso dá centavos por mês. E a loja é o canal de busca escolhido (ASO, decisão de 22/11/2026).
+1. **Aviso de prazo:** no navegador não existe aviso agendado sem servidor (a API de Notification Triggers foi abandonada; no iPhone o web app só recebe push vindo de servidor). Conserto: "Pôr os prazos no meu calendário" gera um arquivo de calendário com os alarmes, e quem avisa é o calendário do celular. Nada sai do aparelho.
+2. **O navegador pode apagar os dados:** o WebKit guarda dado de site em modo "melhor esforço"; a persistência depende de heurística (melhora com o app na tela de início). Conserto: pedir armazenamento persistente e lembrar a pessoa de exportar uma cópia; falta o "Importar cópia" pra fechar o ciclo.
+3. **Ficha na tela de bloqueio** (widget no iPhone, notificação fixa no Android) só existe no app de loja.
+4. **Sem cifra própria no banco do navegador:** o SQLCipher só existe no app de loja. No web app, o que protege o documento é o bloqueio do próprio aparelho.
 
-A parte web do Acervo já existe: o site de guias, que leva a busca pro app.
+A comissão das lojas pesa pouco no começo: no Brasil, desde junho de 2026, a Apple cobra 10% na maioria das compras (mais 5% se usar o pagamento dela) e 15% em venda por site linkado no app.
 
 ## Passo 0: separar antes de começar
 
