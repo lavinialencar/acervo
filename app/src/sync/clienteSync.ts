@@ -3,9 +3,10 @@
 
 // Orquestra o pareamento e a sincronização de verdade: chama o servidor
 // (sync-server/), cifra/decifra (criptografia.ts) e grava no banco local
-// (../db). A chave de cifra e o token do aparelho ficam no SecureStore do
-// sistema (Keychain/Keystore), nunca em texto puro.
-import * as SecureStore from 'expo-secure-store';
+// (../db). A chave de cifra e o token do aparelho ficam no cofre do sistema
+// (Keychain/Keystore) no app de loja, e no armazenamento do site no web app
+// (guardaSegura.ts).
+import { apagarGuardado, guardar, lerGuardado } from './guardaSegura';
 import { cifrar, decifrar } from './criptografia';
 import { gerarCodigoPareamento, interpretarCodigoPareamento, calcularVerificador, CodigoPareamento } from './pareamento';
 import { paraBase32, deBase32 } from './base32';
@@ -25,12 +26,34 @@ interface EstadoPareamento {
 }
 
 async function lerEstado(): Promise<EstadoPareamento | null> {
-  const bruto = await SecureStore.getItemAsync(CHAVE_SECURE_STORE);
+  const bruto = await lerGuardado(CHAVE_SECURE_STORE);
   return bruto ? (JSON.parse(bruto) as EstadoPareamento) : null;
 }
 
 async function salvarEstado(estado: EstadoPareamento): Promise<void> {
-  await SecureStore.setItemAsync(CHAVE_SECURE_STORE, JSON.stringify(estado));
+  await guardar(CHAVE_SECURE_STORE, JSON.stringify(estado));
+}
+
+// A casa deste aparelho (o código aleatório do pareamento), ou null se não
+// pareou. É o "cliente" da compra no RevenueCat (app/src/pagamento).
+export async function casaAtual(): Promise<string | null> {
+  return (await lerEstado())?.householdId ?? null;
+}
+
+// Pergunta ao servidor se a casa tem acesso ao sync pago (29/11/2026).
+export interface EstadoAcesso {
+  cobranca: boolean;
+  temAcesso: boolean;
+  plano?: 'mensal' | 'vitalicio' | 'cortesia' | null;
+  validoAte?: string | null;
+}
+
+export async function consultarAcesso(baseUrl: string = SYNC_API_BASE_URL): Promise<EstadoAcesso | null> {
+  const estado = await lerEstado();
+  if (!estado) return null;
+  const r = await fetch(`${baseUrl}/acesso`, { headers: { Authorization: `Bearer ${estado.deviceToken}` } });
+  if (!r.ok) throw await erroDoServidor(r, 'conferir');
+  return (await r.json()) as EstadoAcesso;
 }
 
 export async function estaPareado(): Promise<boolean> {
@@ -38,7 +61,7 @@ export async function estaPareado(): Promise<boolean> {
 }
 
 export async function desparear(): Promise<void> {
-  await SecureStore.deleteItemAsync(CHAVE_SECURE_STORE);
+  await apagarGuardado(CHAVE_SECURE_STORE);
 }
 
 // Primeiro aparelho de uma "casa": cria o pareamento e devolve o código pra
