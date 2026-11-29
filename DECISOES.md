@@ -387,6 +387,13 @@ Pedido dela: aplicar a V2 do `DESIGN.md` no código. O app ficou com a sessão d
 - **Conferido:** build do site com 0 erro e a trava de linha reta, telas vistas em 1280 e 390.
 - **Pendente:** os 5 prints de loja. Os ícones à mão da barra do app entraram no #2 (parte 20).
 
+## 29/11/2026, parte 23: links entre guias e resposta direta no topo ("e o que mais? bora evoluir")
+Sessão de SEO, depois da conferência do site no ar (51 guias, 65 páginas, tudo com dado estruturado, `llms.txt` e versão `.md`; Google e Bing ainda com 0 página no índice, IndexNow avisado das 65).
+1. **Link dentro do texto:** nenhum guia linkava outro no texto, só no "Veja também". Agora o texto das perguntas frequentes e dos cuidados (campos só do site) aceita `[trecho](/guias/slug)`; **52** links aplicados em 32 guias, na primeira menção do assunto de outro guia. A página mostra o link, o `.md` e o `llms-full.txt` levam o endereço completo e o dado estruturado leva o texto limpo. A trava do build quebra se o slug não existir.
+2. **"Veja também":** de 4 pra até 6, e com link de volta (quem cita um guia aparece nele). Antes, 5 guias não recebiam link de guia nenhum (aviso prévio, corte de energia, falta justificada, prova de vida, usucapião); agora o que recebe menos tem 2. `relacionados` ajustado em 7 guias pros que ficavam com poucos.
+3. **Resposta direta no topo (busca por IA):** 48 dos 51 resumos respondiam o título nas duas primeiras frases. Os 3 que não respondiam (nome sujo, quando alguém morre, pensão por morte) ganharam o prazo logo na primeira frase, com fatos que já estavam no guia com fonte.
+4. **Amanhã (30/11):** passo a passo em `docs/seo/ligar-contas.md`, seção "Amanhã, 30/11".
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

@@ -117,7 +117,7 @@ export const guia: GuiaSite = {
     { titulo: "Equilibrado não quer dizer metade", texto: "A lei fala em tempo dividido de forma equilibrada, pelos interesses dos filhos. Ela não fixa 15 dias com cada um nem semana sim, semana não." },
     { titulo: "Risco de violência muda a regra", texto: "Desde a Lei 14.713/2023, o risco de violência doméstica ou familiar afasta a guarda compartilhada. O Ligue 180 orienta mulheres em situação de violência, de graça, 24 horas. Em emergência, o número é o 190." },
     { titulo: "Mudança sem acordo tem efeito", texto: "Descumprir sem motivo uma cláusula da guarda pode reduzir as prerrogativas de quem descumpriu. Mudar a residência do filho pra outro município depende do consentimento dos dois." },
-    { titulo: "No cartório, só com a guarda já decidida", texto: "O divórcio em cartório com filho menor ou incapaz só sai se guarda, visitas e pensão já tiverem sido resolvidas antes na Justiça." },
+    { titulo: "No cartório, só com a guarda já decidida", texto: "O [divórcio](/guias/divorcio-extrajudicial) em cartório com filho menor ou incapaz só sai se guarda, visitas e pensão já tiverem sido resolvidas antes na Justiça." },
   ],
   faq: [
     { p: "Guarda compartilhada: como funciona?", r: "Pai e mãe que não moram juntos dividem a responsabilidade e os direitos e deveres sobre os filhos, e o tempo de convívio é dividido de forma equilibrada, pelos interesses dos filhos." },

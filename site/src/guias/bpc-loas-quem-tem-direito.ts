@@ -136,7 +136,7 @@ export const guia: GuiaSite = {
     { titulo: "BPC não vira pensão", texto: "Quando a pessoa que recebe morre, o BPC acaba e não passa pra família. Só o valor que ficou sem receber em vida vai pros herdeiros." },
     { titulo: "Cadastro velho pode suspender", texto: "Com o CadÚnico sem atualizar há mais de 24 meses, chega um aviso, e o prazo pra regularizar é de 45 ou 90 dias. Sem atualizar, o benefício é suspenso." },
     { titulo: "Vale a renda maior", texto: "O INSS cruza o que foi declarado no CadÚnico com outros cadastros, e vale a informação de renda maior. A renda de todos que moram na casa entra na conta." },
-    { titulo: "Trabalho remunerado suspende", texto: "Pra pessoa com deficiência, trabalho remunerado, inclusive como MEI, suspende o BPC. Aprendiz é a exceção, por até 2 anos." },
+    { titulo: "Trabalho remunerado suspende", texto: "Pra pessoa com deficiência, trabalho remunerado, inclusive como [MEI](/guias/virei-autonomo-mei-e-carne-leao), suspende o BPC. Aprendiz é a exceção, por até 2 anos." },
   ],
   faq: [
     { p: "BPC/LOAS: quem tem direito?", r: "Quem tem 65 anos ou mais, ou tem deficiência com impedimento de longo prazo, e vive numa família com renda por pessoa de até 1/4 do salário mínimo. É preciso ter CPF e estar no CadÚnico. Não precisa ter contribuído pro INSS." },
@@ -144,10 +144,10 @@ export const guia: GuiaSite = {
     { p: "Qual a renda per capita do BPC/LOAS?", r: "Até 1/4 do salário mínimo por pessoa da família que mora na mesma casa. A lei permite que o regulamento amplie até meio salário mínimo em alguns casos; não conferimos se essa ampliação já está em uso." },
     { p: "Como solicitar o BPC/LOAS?", r: "Primeiro, a família precisa estar no Cadastro Único, no CRAS, com o cadastro atualizado há menos de 2 anos. Depois, o pedido é feito no Meu INSS, em \"Benefício assistencial ao idoso\" ou \"Benefício assistencial à pessoa com deficiência\", ou pelo 135." },
     { p: "BPC/LOAS do idoso: qual a idade?", r: "65 anos ou mais. Pro idoso, a lei pede idade e renda; a avaliação médica e social é da pessoa com deficiência." },
-    { p: "BPC/LOAS paga 13º?", r: "Não. O BPC não dá direito ao 13º e não deixa pensão por morte." },
+    { p: "BPC/LOAS paga 13º?", r: "Não. O BPC não dá direito ao 13º e não deixa [pensão por morte](/guias/pensao-por-morte-quem-tem-direito)." },
     { p: "Quem recebe BPC pode trabalhar?", r: "Pra pessoa com deficiência, trabalho remunerado, inclusive como MEI, suspende o BPC, e dá pra pedir o auxílio-inclusão. Quando o trabalho acaba, dá pra pedir a volta do BPC sem nova perícia. Como aprendiz, dá pra receber os dois juntos por até 2 anos." },
     { p: "Quem recebe BPC/LOAS pode fazer empréstimo consignado?", r: "Pode. A Lei 10.820/2003 permite o consignado pra quem recebe BPC, com desconto de no máximo 35% do benefício: até 30% pra empréstimo, financiamento e arrendamento mercantil, e até 5% pra cartão de crédito consignado ou cartão consignado de benefício." },
-    { p: "BPC/LOAS corta o Bolsa Família?", r: "O BPC pode ser recebido junto com o Bolsa Família: a LOAS proíbe somar o BPC com outro benefício, mas abre exceção pras transferências de renda da renda básica do art. 6º da Constituição, e a lei do Bolsa Família diz que ele faz parte dessa renda básica. Só que o valor do BPC entra na conta da renda por pessoa da família no Bolsa Família." },
+    { p: "BPC/LOAS corta o Bolsa Família?", r: "O BPC pode ser recebido junto com o [Bolsa Família](/guias/bolsa-familia-quem-tem-direito): a LOAS proíbe somar o BPC com outro benefício, mas abre exceção pras transferências de renda da renda básica do art. 6º da Constituição, e a lei do Bolsa Família diz que ele faz parte dessa renda básica. Só que o valor do BPC entra na conta da renda por pessoa da família no Bolsa Família." },
     { p: "Quem recebe BPC pode ter dinheiro na conta?", r: "Os critérios do BPC, no art. 20 da LOAS, não trazem um limite de dinheiro guardado. O critério é a renda: a soma do que as pessoas que moram na casa ganham por mês, sem descontos que a lei não preveja. Mas a lei permite usar outros elementos pra comprovar a miserabilidade e a vulnerabilidade da família, conforme o regulamento." },
     { p: "Fibromialgia dá direito ao BPC/LOAS?", r: "Desde janeiro de 2026, a lei permite equiparar a pessoa com fibromialgia à pessoa com deficiência, mas só depois de uma avaliação biopsicossocial por equipe multiprofissional e interdisciplinar. Mesmo com a equiparação, o BPC continua dependendo da renda da família e da avaliação médica e social do INSS." },
   ],
@@ -161,5 +161,5 @@ export const guia: GuiaSite = {
     "As regras do auxílio-inclusão, citado aqui só pelo nome.",
     "O prazo de resposta do pedido: a página do serviço estima até 45 dias, mas não lemos norma que fixe esse prazo.",
   ],
-  relacionados: ["auxilio-por-incapacidade-pericia-inss", "como-dar-entrada-na-aposentadoria", "perdi-meus-documentos", "segunda-via-de-certidao"],
+  relacionados: ["bolsa-familia-quem-tem-direito", "auxilio-por-incapacidade-pericia-inss", "como-dar-entrada-na-aposentadoria", "curatela-interdicao-como-pedir"],
 };

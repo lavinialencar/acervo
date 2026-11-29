@@ -111,7 +111,7 @@ export const guia: GuiaSite = {
   cuidados: [
     { titulo: "Cada turno conta separado", texto: "Segundo a Agência Senado e a Agência Brasil, citando o TSE, quem faltou aos dois turnos faz duas justificativas. E na conta das 3 eleições que cancelam o título, cada turno vale como uma eleição." },
     { titulo: "30 ou 60 dias", texto: "O Código Eleitoral fala em 30 dias pra justificar, e a Lei 6.091/1974, em 60 dias pra quem estava fora do domicílio. Segundo a Agência Senado, o TSE divulga 60 dias depois de cada turno." },
-    { titulo: "Sem quitação, o passaporte trava", texto: "A Polícia Federal confere a situação eleitoral na base do TSE e avisa a pendência já no agendamento do passaporte." },
+    { titulo: "Sem quitação, o passaporte trava", texto: "A Polícia Federal confere a situação eleitoral na base do TSE e avisa a pendência já no agendamento do [passaporte](/guias/como-tirar-passaporte)." },
     { titulo: "O cadastro fecha antes da eleição", texto: "Nos 150 dias antes de uma eleição, o pedido de título novo ou de transferência não é recebido." },
   ],
   faq: [
