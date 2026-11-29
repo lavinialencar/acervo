@@ -156,5 +156,5 @@ export const guia: GuiaSite = {
     "Desde quando os cartórios põem o CPF na certidão: terceiros falam em 2018, e a lei lida é de 2023.",
     "Procedimento de reconhecimento tardio de paternidade.",
   ],
-  relacionados: ["salario-maternidade-quem-tem-direito", "licenca-paternidade-quantos-dias", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
+  relacionados: ["salario-maternidade-quem-tem-direito", "adocao-como-adotar", "licenca-paternidade-quantos-dias", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
 };

@@ -151,5 +151,5 @@ export const guia: GuiaSite = {
     "Se o aprendiz dispensado tem direito ao seguro-desemprego.",
     "Estágio, que tem lei própria.",
   ],
-  relacionados: ["seguro-desemprego-quem-tem-direito", "rescisao-o-que-receber-e-prazo", "fgts-quando-posso-sacar", "diploma-digital-e-consulta-no-emec", "imposto-de-renda-quem-precisa-declarar"],
+  relacionados: ["seguro-desemprego-quem-tem-direito", "certidao-de-antecedentes-criminais", "ferias-clt-regras-e-prazos", "rescisao-o-que-receber-e-prazo", "fgts-quando-posso-sacar", "diploma-digital-e-consulta-no-emec", "imposto-de-renda-quem-precisa-declarar"],
 };

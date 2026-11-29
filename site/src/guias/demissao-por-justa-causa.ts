@@ -291,7 +291,7 @@ export const guia: GuiaSite = {
   cuidados: [
     { titulo: "A lista é da lei, o caso é seu", texto: "O guia não diz se uma conduta concreta é justa causa. Ele mostra a lista da CLT e o prazo pra discordar na Justiça do Trabalho." },
     { titulo: "Súmula não é lei", texto: "A regra dos 30 dias do abandono (Súmula 32) e o alcance da reclamação sem advogado (Súmula 425) são entendimento do TST. Eles não estão escritos na CLT." },
-    { titulo: "Férias vencidas entram", texto: "Mesmo na justa causa, as férias que você já tinha adquirido são pagas, com um terço a mais. As do período incompleto não." },
+    { titulo: "Férias vencidas entram", texto: "Mesmo na justa causa, as [férias](/guias/ferias-clt-regras-e-prazos) que você já tinha adquirido são pagas, com um terço a mais. As do período incompleto não." },
     { titulo: "Doméstico segue outra lei", texto: "Pro empregado doméstico, a lista de faltas e a rescisão indireta estão na Lei Complementar 150/2015, art. 27." },
   ],
   faq: [

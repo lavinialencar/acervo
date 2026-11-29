@@ -182,5 +182,5 @@ export const guia: GuiaSite = {
     "Pensão de servidor público e de militar, que têm regras próprias.",
     "Se a pensão por morte conta como renda no Bolsa Família ou no BPC.",
   ],
-  relacionados: ["o-que-fazer-quando-alguem-morre", "inventario-extrajudicial", "uniao-estavel-como-fazer", "como-dar-entrada-na-aposentadoria", "salario-maternidade-quem-tem-direito"],
+  relacionados: ["o-que-fazer-quando-alguem-morre", "revisao-da-aposentadoria-prazo", "inventario-extrajudicial", "uniao-estavel-como-fazer", "como-dar-entrada-na-aposentadoria", "salario-maternidade-quem-tem-direito"],
 };
