@@ -19,7 +19,7 @@ export const guiaPreNatal: Guia = {
       titulo: 'Estabilidade no emprego',
       tipoPrazo: 'legal',
       descricao:
-        'Veda demissão sem justa causa desde a confirmação da gravidez até 5 meses depois do parto. Vale mesmo que a empresa não soubesse da gravidez, e mesmo em contrato por prazo determinado.',
+        'Veda demissão sem justa causa desde a confirmação da gravidez até 5 meses depois do parto. O STF entende que vale mesmo que a empresa não soubesse da gravidez (Tema 497).',
       fonte: 'ADCT, art. 10, II, "b"; CLT, art. 391-A',
       url: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm',
       consultadoEm: '2026-11-18',

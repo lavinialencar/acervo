@@ -280,7 +280,16 @@ PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, p
 - **Formulários das lojas:** respostas prontas em `docs/loja/formularios-lojas.md`, com o que precisa ser conferido na hora marcado.
 - **Passo dela, pode ser hoje:** RevenueCat em modo de teste (Test Store), passo a passo em `docs/loja/lancamento.md`. Com ele dá pra testar a compra inteira no web app antes de qualquer conta de loja.
 
-## 29/11/2026, parte 11: preço da sincronização com plano anual
+## 29/11/2026, parte 11: leva de perguntas frequentes e 3 correções (SEO)
+Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-perguntas`, PR 30, publicado e conferido no ar.
+- **117 perguntas novas em 28 guias**, saídas do autocompletar e do "as pessoas também perguntam" do Google (plano de SEO, seção 3.1). 5 agentes pesquisaram; cada resposta tem a fonte oficial lida em 29/11 e o trecho literal em `docs/pesquisa/perguntas/<slug>.md`, com o que ficou de fora e o motivo. Na revisão: 1 pergunta tirada (voto do inquilino, vigência não lida), 2 ajustadas (condição do pedágio de 50%, EC 103 art. 17; atribuição da nota do INSS). 5 títulos com mais de 60 caracteres encurtados.
+- **Corrigido, achado pela pesquisa e conferido na fonte:**
+  - Multa (app e site): recurso de multa de órgão da União (PRF, DNIT) vai a colegiado especial de presidentes de JARI, não ao CETRAN (CTB art. 289, I e II). O passo do app virou "Recurso à segunda instância". Parcelar no cartão: Resolução Contran 918/2022 (facultativo pro órgão; fora as multas em dívida ativa; o SNE não parcela).
+  - Marca no INPI (site): a concessão sai sozinha, sem taxa, pros pedidos deferidos a partir da RPI 2.842, de 24/06/2025 (notícia do INPI; códigos 372 e 373 em R$ 0,00 na Portaria INPI/PR 10/2025). Pedido sem advogado (Lei 9.279, art. 216; procurador só pra quem mora no exterior, art. 217).
+  - Gestante (app e site): "mesmo que a empresa não soubesse" passa a aparecer como entendimento do STF (Tema 497). "Mesmo em contrato por prazo determinado" saiu e foi pro naoVerificado: não lemos as decisões.
+- **Conferido:** app com `tsc` limpo e 141/141 testes; build do site com a trava sem erro; IndexNow com as 57 URLs (200).
+
+## 29/11/2026, parte 12: preço da sincronização com plano anual
 - **Decisão dela:** plano anual de **R$ 129** ("pode ser 129") e o vitalício na casa dos R$ 300 ("tem que ir para a casa dos 300"), pra ele não esvaziar a assinatura. Com o mensal a R$ 10, 12 meses davam R$ 120, menos que o anual; ela fechou **mensal R$ 12,97, anual R$ 129, vitalício R$ 297** ("Sim, esses três"). Base: a pesquisa de preço de 29/11 (pesquisa interna): todo concorrente da App Store do Brasil tem anual; mensal de R$ 7,90 a R$ 15,99; vitalício até R$ 149,90. Substitui os R$ 10/mês e R$ 149 de 22/11/2026.
 - **No código:** a oferta do app mostra mensal, anual e vitalício (o preço vem da loja, nunca escrito no código); o servidor chama mensal e anual de "assinatura" (a API do RevenueCat só diz se o acesso tem data de fim). RevenueCat de teste: produto `acervo_sync_anual` ligado ao `sync` e pacote anual na oferta `default`, conferido na API.
 - **Atualizados com os preços novos:** política de privacidade, `docs/loja/descricao-lojas.md` e `docs/loja/lancamento.md` (com o que fica com Apple, Google e Hotmart em cada plano).
