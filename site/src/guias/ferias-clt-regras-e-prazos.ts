@@ -388,7 +388,7 @@ export const guia: GuiaSite = {
     { titulo: "A gente não calcula valor", texto: "O guia mostra a regra do pagamento, do terço e do abono, mas não faz conta. O valor aparece no recibo de férias." },
     { titulo: "Vender 10 dias ou um terço", texto: "A página do Ministério do Trabalho fala em vender 10 dias. A CLT fala em um terço do período a que você tem direito, que pode ser menor que 30 dias se houve faltas. O guia segue a CLT." },
     { titulo: "Súmula não é lei", texto: "As regras do TST neste guia (Súmulas 81, 261 e 328, e a Súmula 450, cancelada) são entendimento do tribunal. Elas não estão escritas na CLT." },
-    { titulo: "Repouso de 2 dias e o início das férias", texto: "A Emenda Constitucional 141/2026, publicada em 16/10/2026, passa a prever 2 dias de repouso semanal remunerado, valendo 2 meses depois da publicação. A regra da CLT que proíbe começar as férias nos 2 dias antes do repouso não foi reescrita, e não lemos norma que diga como as duas se combinam." },
+    { titulo: "Repouso de 2 dias e o início das férias", texto: "A Emenda Constitucional 141/2026, publicada em 16/10/2026, passa a prever [2 dias de repouso semanal remunerado](/guias/fim-da-escala-6x1-o-que-muda), valendo 2 meses depois da publicação. A regra da CLT que proíbe começar as férias nos 2 dias antes do repouso não foi reescrita, e não lemos norma que diga como as duas se combinam." },
   ],
   faq: [
     { p: "Férias CLT: são quantos dias?", r: "Até 30 dias corridos, depois de cada 12 meses de contrato. Com mais de 5 faltas no período, cai pra 24, 18 ou 12 dias, pela tabela do art. 130 da CLT. As ausências que a lei justifica, como as do art. 473, não contam como falta." },
