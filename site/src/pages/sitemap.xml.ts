@@ -1,14 +1,26 @@
 import type { APIRoute } from "astro";
 import { guias } from "../guias";
 import { categorias } from "../data/categorias";
+import { novidades } from "../data/novidades";
+
+// lastmod sai dos próprios dados, nunca de uma data escrita à mão: o Google só confia no
+// lastmod de quem não mente nele. Página de lista muda quando um guia dela muda.
+const mudou = (g: { publicadoEm: string; conferidoEm: string }) => (g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm);
+const maior = (datas: string[]) => datas.reduce((a, b) => (b > a ? b : a), "");
+// Páginas de texto fixo: atualizar a data aqui quando o texto delas mudar.
+const FIXAS: Record<string, string> = { "/app": "2026-11-29", "/como-fazemos": "2026-11-29", "/privacidade": "2026-11-29" };
 
 export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(p, site).toString();
-  const hoje = "2026-11-29";
+  const todosGuias = maior(guias.map(mudou));
+  const ultimaNovidade = maior(novidades.map((n) => n.data));
   const linhas: [string, string][] = [
-    ["/", hoje], ["/guias", hoje], ["/prazos", hoje], ["/novidades", hoje], ["/app", hoje], ["/como-fazemos", hoje], ["/privacidade", hoje],
-    ...categorias.filter((c) => guias.some((g) => g.categoria === c.slug)).map((c) => [`/categoria/${c.slug}`, hoje] as [string, string]),
-    ...guias.map((g) => [`/guias/${g.slug}`, g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm] as [string, string]),
+    ["/", maior([todosGuias, ultimaNovidade])], ["/guias", todosGuias], ["/prazos", todosGuias], ["/novidades", ultimaNovidade],
+    ...Object.entries(FIXAS),
+    ...categorias
+      .filter((c) => guias.some((g) => g.categoria === c.slug))
+      .map((c) => [`/categoria/${c.slug}`, maior(guias.filter((g) => g.categoria === c.slug).map(mudou))] as [string, string]),
+    ...guias.map((g) => [`/guias/${g.slug}`, mudou(g)] as [string, string]),
   ];
   const img = (p: string) => p.startsWith("/guias/") ? `<image:image><image:loc>${u(`/og/${p.slice(7)}.png`)}</image:loc></image:image>` : "";
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${linhas.map(([p, d]) => `  <url><loc>${u(p)}</loc><lastmod>${d}</lastmod>${img(p)}</url>`).join("\n")}\n</urlset>\n`;

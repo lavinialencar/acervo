@@ -211,7 +211,17 @@ Ramo `site-leva-4`, a partir do `main` (já com o SEO da parte 4), publicado e e
 - **Corrigido no caminho:** o commit do SEO tinha levado um atalho `app/node_modules` pro git e, ao juntar, a pasta real do app foi trocada por ele. Tirado do git (PRs 21 e 22) e dependências reinstaladas com `npm ci`.
 - **Pendente dela:** os 7 guias novos entrarem no app, somados aos 14 de antes.
 
-## 29/11/2026, parte 6: leva 5 do site e a trava do build ("Leva 5 e trava")
+## 29/11/2026, parte 6: plano de crescimento orgânico, SEO e busca por IA ("o orgânico aqui precisa liderar")
+Sessão própria, ramo `site-organico`. Plano inteiro em `docs/seo/plano.md`, passo a passo das contas em `docs/seo/ligar-contas.md`, dados em `docs/seo/dados/`.
+- **Retrato:** o Google e o Bing têm **0 páginas** do Acervo no índice (`site:` vazio nos dois). O site está pronto por dentro (Lighthouse no celular 100 de desempenho, SEO e boas práticas) e invisível por fora: falta o Search Console, o Bing Webmaster e qualquer link de fora.
+- **Quem ganha hoje as 25 perguntas dos guias:** Serasa (13 vagas de top 5), Jus.com.br (11), Migalhas (8), Caixa (6), Meutudo (5). Cerca de um terço é empresa com produto por trás; das 12 páginas que ganham, 0 linkam a lei e só 2 respondem nas duas primeiras frases. As Visões gerais de IA do Google citam até blog de escritório e post de Facebook: estar no índice e responder direto já basta pra entrar na briga.
+- **Corrigido no código:** contraste do cinza claro (`--fraco-mais` 4,1:1 → 5,1:1) e da mensagem da lista de espera (acessibilidade 96 → 100); `lastmod` do sitemap deixa de ser data escrita à mão e sai dos guias e das novidades; `/prazos` vira `<table>` de verdade, mesmo visual; Dataset do `/prazos` com criador, data, cobertura e o `fontes.json` como download.
+- **Palavra-chave:** 7,7 mil buscas do autocompletar e 96 perguntas do "as pessoas também perguntam", cruzadas com o texto de cada guia; mapa por guia na seção 3.1 do plano. Maior grupo de busca sem resposta: pensão por morte (30 buscas no guia de quando alguém morre); depois, quanto custa o divórcio em cartório (24).
+- **Busca por IA:** o que tem prova é estar no índice (Google e Bing), fonte e número no texto (estudo de Princeton, até +41% de visibilidade), resposta no começo, data visível, menção de marca e quem responde pelo site. `llms.txt` e JSON-LD não têm prova de efeito: ficam, sem investir mais.
+- **Medir sem rastrear:** Search Console e Bing Webmaster (o Bing tem, desde fevereiro de 2026, o relatório AI Performance com as citações em IA por página). Leitura só quando ela pedir.
+- **Decidido por ela, mesmo dia: "Liga no pages.dev já", "depois migramos para o domínio".** Search Console verificado no `pages.dev` pelo arquivo `site/public/google2581875ec2b82496.html` (precisa ficar no site pra sempre), sitemap enviado, IndexNow com as 49 URLs (200). Publicado do ramo `site-organico` (já com a leva 4 do `main`), junto das correções da auditoria. Pedido de indexação barrado pela cota diária da conta Google; Bing esperando o login dela.
+
+## 29/11/2026, parte 7: leva 5 do site e a trava do build ("Leva 5 e trava")
 PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, publicada e em PR.
 - **Escolha pelo autocompletar do Google** (mesmo script da parte 5): Bolsa Família (246 sugestões distintas), abono salarial (229), cartão do SUS (226), nova carteira de identidade (223), transferência de veículo (219), 13º salário (216), prova de vida do INSS (212), falta justificada (202). Regularizar CPF (178) ficou de reserva; conta pra menor (148) caiu de novo.
 - **8 guias novos, pesquisa lida na fonte em 29/11** (arquivo por tema em `docs/pesquisa/`): **198 passos, 198 lidos**. Site com **43 guias, 790 passos, 750 lidos, 209 links oficiais, 218 prazos**. Nenhum dos 8 está no app.
@@ -229,11 +239,12 @@ PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, p
   - **Corrigido no app** (`perdaDocumentosGolpe.ts`): a 2ª via em São Paulo já sai como CIN e são 5 isenções (faltava erro de emissão); tirado o travessão do texto. (`mudancaEndereco.ts`): na mudança dentro da cidade, os 30 dias são pra comunicar o endereço, e o CRLV muda no próximo licenciamento (CTB art. 123, § 2º). Suíte 80/80, `tsc` limpo.
   - **Corrigido no site:** guia do bebê com o CPF na certidão pela Lei 14.534/2023 (antes, terceiros); perdi meus documentos com as 5 isenções e o link pro guia da CIN.
 - **Bloqueios:** Caixa (laço de redirecionamento, de novo), DOU (404 em portarias do INSS e do MS; lidas em cópias oficiais do MS e páginas do INSS), Governo Digital (uma notícia pede login), Planalto pelo terminal (lido por citação literal).
-- **Publicado:** 57 URLs no sitemap, todas 200; IndexNow 200. A sessão de SEO foi avisada antes do deploy (o ramo dela ainda não está no ar).
+- **Publicado:** 57 URLs no sitemap, todas 200; IndexNow 200. Esse primeiro deploy saiu 5 minutos depois do deploy da sessão de SEO (parte 6) e tirou do ar o arquivo de verificação do Google; refeito com o ramo `site-organico` junto, e o arquivo voltou.
 - **Pendente dela:** os 8 guias novos entrarem no app, somados aos 21 de antes.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
+2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
