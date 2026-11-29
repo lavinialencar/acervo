@@ -322,7 +322,21 @@ PR 26 (leva 5) juntado ao `main` com o "s" dela. Leva 6 no ramo `site-leva-6`, c
 - **Nenhum prazo automático na leva 6:** compra (7, 30 ou 90 dias conforme o produto e onde comprou), pensão por morte (90 ou 180 dias conforme quem pede; o guia antigo "Faleceu um familiar" já gera essas pendências), energia e maternidade (as datas são de proteção ou de fim de benefício, não de ação), curatela e usucapião (prazos contados de atos do processo). Teste trava a escolha.
 - Texto de loja com 49 guias.
 
-## 29/11/2026, parte 16: segurança, lista de espera protegida e bateria de testes ("Proteger o formulário")
+## 29/11/2026, parte 16: identidade V2 e mídia kit final ("discutir profundamente identidade")
+Sessão de identidade do produto inteiro (app e site), uma pergunta por vez, com pesquisa de referência real (`docs/pesquisa/identidade-v2.md`). Tudo registrado no `DESIGN.md` V2, com o que foi testado e descartado. Produto e público em `PRODUCT.md` (resumo confirmado por ela).
+- **Momento de quem usa:** chega no susto, pela busca (site), e fica na rotina, pelo app.
+- **Personalidade:** calmo e preciso. Mais contido no luto, um pouco mais de cor no bebê.
+- **Voz:** entraram "morreu, não faleceu", sem pêsames, sem parabéns, prazo sem alarme, jargão explicado e "a fonte manda" (quem dita o prazo é a lei; o Acervo só reúne, com o link).
+- **O Acervo nunca usa:** botão ou pílula preta, gradiente, mascote, foto de banco, cara de governo, papel como tema, pressão pra baixar o app, humor.
+- **Traço à mão em todo o produto** (escolha dela, contra a minha recomendação de deixar só no site), mas **linha sempre reta** ("todas as linhas têm que ser reta normal"; "só as linhas": a ilustração continua à mão).
+- **Cor:** azul `#3A4DE8` em pouca dose; o + é o único botão azul cheio, o resto vira contorno azul (pedido dela: o azul cheio pesava dentro do app); prazo da lei sai do vermelho e vai pra tinta com contorno; fundo do desenho azul claro só nos guias de coisa boa.
+- **Símbolo:** o grafo de 5 nós saiu. Depois de duas rodadas recusadas (7 símbolos à mão e 5 fontes de título), ela escolheu num painel de marcas reais (Arc, Airbnb, Notion, Medium, Cora, Internet Archive) e, na terceira rodada, o **"a." minúsculo no bloco**, com o ponto azul como ponto final.
+- **Fonte:** **Rubik 600 nos títulos**, Inter no corpo, número e rótulo. Archivo Expanded recusada ("cara de IA"); ponto médio como separador também.
+- **Mídia kit final:** página de marca com a linha do tempo como espinha, feita com a skill `impeccable`, GSAP (o ponto azul cai no lugar e a espinha se desenha com a rolagem) e texto pelo `humanizer-pt-br`: https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo. Canvas de trabalho com todas as pranchas e o caminho até aqui: https://claude.ai/artifact/EQ5PWjAxqXQQyg1CFj8akF.
+- **Revisão de acabamento** (revisor da `impeccable`): 8 correções pedidas; 7 aplicadas. A oitava pedia tirar o rótulo de categoria e data de cima do título do guia; ficou, porque ela aprovou o rótulo nessa posição.
+- **Nada mudou no código do app nem do site.** A aplicação da V2 está em `DESIGN.md`, seção 11, como pendência.
+
+## 29/11/2026, parte 17: segurança, lista de espera protegida e bateria de testes ("Proteger o formulário")
 Auditoria pedida por ela ("segurança do site está boa?", "contra bot como se comporta?", "já fez a bateria de teste?"). Ramo `site-formulario-protegido`, publicado.
 - **Segurança, o que já estava bom:** cabeçalhos no ar (HSTS, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy), site estático sem banco nem login, dado marcado pela pessoa só no navegador, mensagem do formulário escrita como texto (sem injeção), chave do Brevo só no servidor, nenhuma chave no histórico do git nem no JS publicado. Falta só a política de conteúdo (CSP), camada extra sem ponto de injeção conhecido hoje.
 - **Lista de espera protegida** (`site/functions/api/espera.js`): só aceita envio do próprio site (Origin), campo-isca, verificação de humano do Turnstile conferida no servidor (com o hostname) e confirmação por e-mail do Brevo (`doubleOptinConfirmation`): ninguém entra na lista sem clicar no link, nem robô nem quem inscreve o e-mail de outra pessoa. Fecha por padrão: sem as 4 variáveis, 503. O script do Turnstile só carrega quando a pessoa clica no campo de e-mail. Página `/lista-confirmada` (fora do índice) e parágrafo na privacidade. 14 testes (`npm test`, também na checagem do GitHub). Conferido no ar: envio de outro site e sem origem, 403; do próprio site, 503 (lista ainda fechada).
