@@ -32,3 +32,60 @@ export async function escolherArquivoDeTexto(): Promise<string | null> {
   if (r.canceled || !r.assets?.[0]) return null;
   return new File(r.assets[0].uri).text();
 }
+
+// Área Documentos (29/11/2026): foto ou PDF de um documento, em bytes. No
+// navegador do celular o mesmo campo oferece tirar a foto na hora.
+export interface ArquivoEscolhido {
+  nome: string;
+  mime: string;
+  bytes: Uint8Array;
+}
+
+const MIME_POR_EXTENSAO: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  heic: 'image/heic',
+  webp: 'image/webp',
+  pdf: 'application/pdf',
+};
+
+export function mimeDoArquivo(nome: string, mimeInformado?: string | null): string {
+  if (mimeInformado && mimeInformado !== 'application/octet-stream') return mimeInformado;
+  const ext = nome.split('.').pop()?.toLowerCase() ?? '';
+  return MIME_POR_EXTENSAO[ext] ?? (mimeInformado || 'application/octet-stream');
+}
+
+export async function escolherArquivoDeDocumento(): Promise<ArquivoEscolhido | null> {
+  if (Platform.OS === 'web') {
+    const doc = (globalThis as unknown as { document: any }).document;
+    return new Promise((resolver) => {
+      const campo = doc.createElement('input');
+      campo.type = 'file';
+      campo.accept = 'image/*,application/pdf';
+      campo.onchange = async () => {
+        const arquivo = campo.files?.[0];
+        if (!arquivo) return resolver(null);
+        resolver({
+          nome: arquivo.name,
+          mime: mimeDoArquivo(arquivo.name, arquivo.type),
+          bytes: new Uint8Array(await arquivo.arrayBuffer()),
+        });
+      };
+      campo.oncancel = () => resolver(null);
+      campo.click();
+    });
+  }
+  const r = await DocumentPicker.getDocumentAsync({
+    type: ['image/*', 'application/pdf'],
+    copyToCacheDirectory: true,
+    multiple: false,
+  });
+  const asset = r.canceled ? null : r.assets?.[0];
+  if (!asset) return null;
+  return {
+    nome: asset.name,
+    mime: mimeDoArquivo(asset.name, asset.mimeType),
+    bytes: await new File(asset.uri).bytes(),
+  };
+}

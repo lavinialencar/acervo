@@ -12,6 +12,8 @@ import { FichaEmergenciaScreen } from '../screens/FichaEmergenciaScreen';
 import { AjustesScreen } from '../screens/AjustesScreen';
 import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
 import { PendenciaDetalheScreen } from '../screens/PendenciaDetalheScreen';
+import { DocumentosScreen } from '../screens/DocumentosScreen';
+import { DocumentoScreen } from '../screens/DocumentoScreen';
 import { RootStackParamList, TabParamList } from './types';
 import { cor, fonte } from '../theme/tokens';
 
@@ -109,6 +111,8 @@ export function Navegacao() {
           component={PendenciaDetalheScreen}
           options={{ title: '' }}
         />
+        <Stack.Screen name="Documentos" component={DocumentosScreen} options={{ title: '' }} />
+        <Stack.Screen name="Documento" component={DocumentoScreen} options={{ title: '' }} />
         <Stack.Screen
           name="Sincronizacao"
           component={SincronizacaoScreen}

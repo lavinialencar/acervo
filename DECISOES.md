@@ -387,6 +387,16 @@ Pedido dela: aplicar a V2 do `DESIGN.md` no código. O app ficou com a sessão d
 - **Conferido:** build do site com 0 erro e a trava de linha reta, telas vistas em 1280 e 390.
 - **Pendente:** os 5 prints de loja. Os ícones à mão da barra do app entraram no #2 (parte 20).
 
+## 29/11/2026, parte 22: tela de Documentos no app
+Pedido do coordenador do Acervo, com a fala dela ("e o que mais? bora evoluir"): o próximo passo do lançamento que não depende dela. O título da loja virou "Acervo: Documentos e Prazos" (parte 19) e o app não tinha tela de Documentos; o banco estava pronto desde a parte 7.
+- **Entrada:** o segundo atalho da Central passa de "Ficha de emergência" pra **"Documentos"**. A Ficha tem aba própria logo abaixo; Documentos não tinha outra entrada. Fica no `DESIGN.md`, seção 7. Se ela preferir a Ficha de volta, é uma linha.
+- **Lista:** nome, tipo, validade dita em palavra ("válido até", "vence em 21 dias", "vence amanhã", "venceu em") e quantos arquivos. Nó verde pra documento em dia, âmbar pro que pede atenção (30 dias, a mesma janela do primeiro aviso), cinza sem validade. Vencido em selo âmbar, nunca vermelho. O + da tela guarda um documento novo.
+- **Guardar e editar:** tipo (lista fechada, o nome acompanha o tipo enquanto a pessoa não escreve outro), nome, validade opcional, foto ou PDF (até 15 MB cada) e observação. Nada grava antes de "Salvar"; voltar no meio não deixa documento pela metade. Apagar pede confirmação e leva a foto, o PDF e o aviso junto.
+- **Arquivo:** no web app, o campo do navegador (no celular ele já oferece tirar a foto); abrir mostra o PDF ou a foto numa aba nova, e o HEIC desce como arquivo. No app de loja, o seletor de arquivos do sistema; abrir usa o menu de compartilhar, que mostra a prévia.
+- **Pendência de validade** ganha o card "De qual documento veio", que leva ao documento. Pendência que some enquanto a tela dela está embaixo (documento apagado) fecha sozinha, em vez de ficar uma tela em branco.
+- **Conferido no preview, em 375 px:** Central, lista vazia, guardar com validade e anexo, pendência na Central, caminho até o documento, abrir o arquivo, documento vencido e apagar até a Central vazia. Sem erro novo no console.
+- **Fica pro próximo passo:** câmera e galeria direto no app de loja (`expo-image-picker`, com o texto de permissão da Apple), a oferta da assinatura ao guardar o primeiro documento (`docs/loja/lancamento.md`), e o desenho à mão da tela vazia.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
