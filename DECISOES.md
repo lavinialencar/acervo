@@ -223,8 +223,15 @@ Chat dedicado do app aberto a pedido dela ("abre o chat do app também"), trabal
   - **Prazo automático só em 7**, onde o prazo conta mesmo da data que o app pergunta e vale pra todo mundo que usa o guia: rescisão (10 dias pra empresa pagar), CNH vencida (30 dias), auxílio por incapacidade (pedir até o 30º dia), casamento (certificado vale 90 dias), passaporte (taxa vale 5 anos), financiamento (15 dias da intimação) e título de eleitor (60 dias pra justificar). Seguro-desemprego e BPC ficam sem prazo automático porque o prazo muda conforme o caso (doméstico 90, carteira 120; município pequeno 45, grande 90); prazo em dias úteis também fica de fora (o modelo conta dias corridos).
   - O guia ganhou `perguntaData` (a pergunta da data ao marcar, ex.: "Qual é a data de validade da sua CNH?"), vinda do rótulo da linha do tempo do site.
   - Texto de loja atualizado pra 33 guias.
-- Suíte: **130 testes** (eram 80), `tsc` limpo.
-- **Achados pro web app, ainda abertos:** no navegador o `Alert` do React Native não aparece (confirmação de apagar, "pendências criadas" e erros somem) e o seletor de data não aparece (marcar evento usa sempre a data de hoje); o banco do navegador precisa dos cabeçalhos COOP/COEP no Cloudflare; falta "Importar cópia" pra fechar o ciclo do backup. Pro app de loja: falta `ios.appleTeamId` (sai da conta Apple) e o SQLCipher (cifra do banco, decisão de 05/10/2026, antes de dado real).
+- **Consertos do web app** (achados testando no preview):
+  - O `Alert` do React Native não aparece no navegador (confirmação de apagar, "pendências criadas" e erros sumiam): `app/src/logic/alerta.ts` vira `confirm`/`alert` do navegador, e o app de loja segue igual.
+  - O seletor de data não aparecia (marcar evento usava sempre hoje): no navegador entra o campo de data do próprio navegador. Data futura só vale quando o guia pergunta outra data (ex.: validade da CNH).
+  - **Cópia de segurança completa:** "Exportar meus dados" passa a levar pendências e documentos com a foto ou o PDF (`app/src/logic/copia.ts`), e Ajustes ganha "Importar uma cópia" (seletor de arquivo do sistema, nada de digitar caminho). Serve pro navegador que apaga dado, pra trocar de celular e pra passar do web app pro app de loja. A ficha de emergência continua de fora.
+  - O web app pede ao navegador armazenamento persistente ao abrir.
+  - **Erro achado no teste e corrigido:** pendência que aponta pra um documento que não veio junto (validade de documento chegando pelo sync, porque documento não sincroniza) quebrava a gravação. Agora fica sem origem.
+  - Conferido no preview: CNH com data futura gerou a pendência e a confirmação apareceu; exportar, apagar tudo e importar voltou com as 4 pendências.
+- Suíte: **141 testes** (eram 80), `tsc` limpo.
+- **Ainda abertos:** no web app, os cabeçalhos COOP/COEP no Cloudflare (o banco do navegador precisa), o manifesto pra instalar na tela de início e a publicação, que só sai com o "publica" dela. No app de loja, `ios.appleTeamId` (sai da conta Apple) e o SQLCipher (cifra do banco, decisão de 05/10/2026, antes de dado real).
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

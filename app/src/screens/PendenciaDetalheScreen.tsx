@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Alert } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps, NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { buscarPendencia, concluirPendencia, adiarPendencia, apagarPendencia, PendenciaRow } from '../db';
@@ -55,7 +56,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
   }
 
   function apagarConfirmando() {
-    Alert.alert('Apagar esta pendência?', 'Não dá pra desfazer.', [
+    alerta('Apagar esta pendência?', 'Não dá pra desfazer.', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Apagar',

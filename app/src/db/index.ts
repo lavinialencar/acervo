@@ -214,6 +214,15 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
   );
   if (local && local.atualizado_em >= p.atualizado_em) return;
 
+  // A pendência pode apontar pra um nó que não veio junto (ex.: validade de
+  // documento: o documento não sincroniza). Sem o nó aqui, fica sem origem em
+  // vez de quebrar a gravação.
+  let origemNo = p.origem_no_id ?? null;
+  if (origemNo) {
+    const no = await db.getFirstAsync<{ id: string }>('SELECT id FROM nos WHERE id = ?', [origemNo]);
+    if (!no) origemNo = null;
+  }
+
   await db.runAsync(
     `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -223,7 +232,7 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
       p.descricao,
       p.data_vencimento,
       p.tipo_prazo,
-      p.origem_no_id,
+      origemNo,
       p.origem_guia_id ?? null,
       p.concluida_em,
       p.criado_em,

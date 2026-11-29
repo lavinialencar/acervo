@@ -202,3 +202,38 @@ export async function apagarDocumento(id: string): Promise<void> {
   await db.runAsync('DELETE FROM pendencias WHERE id = ?', [idPendenciaDeValidade(id)]);
   await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'documento'", [id]);
 }
+
+// Cópia de segurança (Ajustes > Exportar / Importar, 29/11/2026): grava um
+// documento vindo de uma cópia, com o mesmo id e as mesmas datas. Só
+// sobrescreve se a cópia for mais nova (mesma regra do sync); os arquivos do
+// documento são trocados pelos da cópia.
+export async function aplicarDocumentoDaCopia(
+  doc: DadosDocumento & { id: string; criado_em: string; atualizado_em: string },
+  arquivos: { id: string; nome: string; mime: string; bytes: Uint8Array }[]
+): Promise<boolean> {
+  validarDados(doc);
+  const db = await getDb();
+  const local = await db.getFirstAsync<{ atualizado_em: string }>(
+    "SELECT atualizado_em FROM nos WHERE id = ? AND tipo = 'documento'",
+    [doc.id]
+  );
+  if (local && local.atualizado_em >= doc.atualizado_em) return false;
+  const dados: DadosDocumento = {
+    nome: doc.nome,
+    tipoDocumento: doc.tipoDocumento,
+    validade: doc.validade ?? null,
+    observacao: doc.observacao ?? null,
+  };
+  await db.runAsync(
+    `INSERT OR REPLACE INTO nos (id, tipo, dados, criado_em, atualizado_em) VALUES (?, 'documento', ?, ?, ?)`,
+    [doc.id, JSON.stringify(dados), doc.criado_em, doc.atualizado_em]
+  );
+  await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [doc.id]);
+  for (const a of arquivos) {
+    await db.runAsync(
+      'INSERT OR REPLACE INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [a.id, doc.id, a.nome, a.mime, a.bytes.length, a.bytes, doc.atualizado_em]
+    );
+  }
+  return true;
+}

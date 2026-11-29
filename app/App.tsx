@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AppState, Platform, Text, View } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { atualizarAvisos } from './src/avisos';
+import { pedirGuardaPermanente } from './src/logic/guardaPermanente';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import {
@@ -57,6 +58,7 @@ export default function App() {
   useEffect(() => {
     if (abertura !== 'app') return;
     atualizarAvisos();
+    pedirGuardaPermanente();
     const inscricao = AppState.addEventListener('change', (estado) => {
       if (estado === 'active') atualizarAvisos();
     });

@@ -168,6 +168,20 @@ describe('aplicarPendenciaDoSync (last-write-wins)', () => {
   });
 });
 
+describe('aplicarPendenciaDoSync com origem que não veio junto', () => {
+  it('pendência de validade de documento chega sem o documento (que não sincroniza): grava sem origem', async () => {
+    await db.aplicarPendenciaDoSync({
+      ...pendenciaDeTeste({ id: 'doc:abc:validade', origem_no_id: 'abc' }),
+      concluida_em: null,
+      criado_em: '2026-11-29T10:00:00.000Z',
+      atualizado_em: '2026-11-29T10:00:00.000Z',
+    });
+    const p = await db.buscarPendencia('doc:abc:validade');
+    expect(p).not.toBeNull();
+    expect(p!.origem_no_id).toBeNull();
+  });
+});
+
 describe('ficha de emergência', () => {
   it('lerFichaEmergencia devolve null antes de qualquer gravação', async () => {
     expect(await db.lerFichaEmergencia()).toBeNull();
