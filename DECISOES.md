@@ -294,6 +294,12 @@ Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-p
 - **No código:** a oferta do app mostra mensal, anual e vitalício (o preço vem da loja, nunca escrito no código); o servidor chama mensal e anual de "assinatura" (a API do RevenueCat só diz se o acesso tem data de fim). RevenueCat de teste: produto `acervo_sync_anual` ligado ao `sync` e pacote anual na oferta `default`, conferido na API.
 - **Atualizados com os preços novos:** política de privacidade, `docs/loja/descricao-lojas.md` e `docs/loja/lancamento.md` (com o que fica com Apple, Google e Hotmart em cada plano).
 
+## 29/11/2026, parte 13: os 8 guias da leva 5 no app
+- **Pedido dela:** "leva os 8 guias da leva 5 pro app". Abono salarial, Bolsa Família, cartão do SUS, 13º salário, falta justificada, nova carteira de identidade (CIN), prova de vida do INSS e transferência de veículo: **198 passos**, um arquivo por guia em `app/src/data/guias/`. App com **41 guias**.
+- O site passou a puxar esses passos com `de:` (fonte única), como na parte 7. Conferido: o site construído depois da troca saiu **idêntico** ao de antes (58 páginas, 0 diferença), e a trava de conferência passou com 0 erro.
+- **Prazo automático só no abono** (recurso em até 120 dias do fim do calendário, a data que o guia pergunta). Sem prazo automático porque o prazo muda conforme o caso: Bolsa Família (2 ou 18 meses, conforme a renda), CIN (5 ou 10 anos, conforme a idade), transferência de veículo (30 dias pra quem compra, 60 pra quem vende); o 13º tem datas fixas do ano. Teste trava a escolha.
+- Texto de loja atualizado pra 41 guias.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
