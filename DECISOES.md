@@ -432,6 +432,12 @@ Sessão do site, depois de medir a procura: "escala 6x1" tem 250 sugestões no a
 2. **Fonte:** o curl direto no Planalto cai; a emenda e o art. 7º da Constituição foram lidos pelo WebFetch, em trechos literais (`docs/pesquisa/guia-escala-6x1.md`). A CLT ainda tem o texto antigo (art. 67, descanso de 24 horas), e isso aparece nos cuidados.
 3. **O guia não diz que a escala 6x1 acabou sem ressalva**, porque com acordo coletivo pode haver semana com 1 dia de folga. As etapas aparecem pelo mês, já que a emenda não escreve o dia.
 
+## 29/11/2026, parte 28: linha órfã no site ("Corrige")
+No print do site no celular (390 px), a linha do tempo do guia de morte quebrava "Pedir a pensão: cônjuge e maiores de 16" com o "16" sozinho embaixo. A regra da dona é que linha órfã não passa.
+1. **Título do passo da linha do tempo (`.m-t`) com quebra equilibrada** (`text-wrap: balance`): agora fica "cônjuge / e maiores de 16".
+2. **A mesma regra do parágrafo vale pra lista, pergunta do FAQ, checklist e tabela** (`text-wrap: pretty` em `li`, `summary`, `label`, `td`, `th`, `dd`, `dt`, `figcaption` e `blockquote`, no `global.css`). Medido nas 77 páginas do build, contando uma palavra curta sozinha na última linha: 570 casos a 390 px antes, 19 depois.
+3. **O que sobra** são palavras com hífen no fim ("e-MEC", "má-fé", "seguro-desemprego"), que o navegador conta como duas, e o endereço da página na nota de licença, que quebra no meio. Ficam anotados; corrigir pede mexer no texto.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

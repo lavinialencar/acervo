@@ -26,6 +26,8 @@ h1,h2,h3{font-family:var(--ft)!important;font-weight:600!important}
 h1,h2{letter-spacing:-.02em!important}
 h3{letter-spacing:-.01em!important}
 p{margin:0 0 1em;text-wrap:pretty}
+/* linha órfã não passa: lista, pergunta do FAQ, checklist e tabela quebram como o parágrafo */
+li,summary,label,td,th,dd,dt,figcaption,blockquote{text-wrap:pretty}
 .num{font-variant-numeric:tabular-nums}
 html{scrollbar-color:#C9CBD2 transparent}
 .pular{position:absolute;left:12px;top:-100px;z-index:100;background:var(--no);color:#fff;font-weight:700;padding:10px 16px;border-radius:0 0 10px 10px;text-decoration:none}
