@@ -3,7 +3,7 @@ import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable } from
 import { alerta } from '../logic/alerta';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
 import { TelaErro } from '../components/TelaErro';
-import { cor, fonte, raio } from '../theme/tokens';
+import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { mostrarNotificacaoFichaEmergencia, removerNotificacaoFichaEmergencia } from '../notificacoes/fichaEmergencia';
 import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaIOS';
 
@@ -79,7 +79,7 @@ export function FichaEmergenciaScreen() {
 
       <View style={styles.linhaAtiva}>
         <Text style={styles.linhaAtivaTexto}>Mostrar na tela de bloqueio</Text>
-        <Switch value={ativa} onValueChange={setAtiva} />
+        <Switch trackColor={{ false: cor.linha, true: cor.no }} thumbColor={cor.papel} value={ativa} onValueChange={setAtiva} />
       </View>
 
       {CAMPOS.map((campo) => (
@@ -96,13 +96,13 @@ export function FichaEmergenciaScreen() {
 
       {ativa ? (
         <View style={styles.previa}>
-          <Text style={styles.previaTitulo}>Prévia de como aparece</Text>
+          <Text style={styles.previaTitulo}>Assim aparece na tela de bloqueio</Text>
           <Text style={styles.previaTexto}>{dados.nome || 'Nome'}</Text>
           {dados.tipoSanguineo ? <Text style={styles.previaTexto}>Tipo: {dados.tipoSanguineo}</Text> : null}
           {dados.alergias ? <Text style={styles.previaTexto}>Alergias: {dados.alergias}</Text> : null}
           {dados.contatoNome ? (
             <Text style={styles.previaTexto}>
-              Contato: {dados.contatoNome} {dados.contatoTelefone ? `· ${dados.contatoTelefone}` : ''}
+              Contato: {dados.contatoNome}{dados.contatoTelefone ? `, ${dados.contatoTelefone}` : ''}
             </Text>
           ) : null}
         </View>
@@ -117,9 +117,9 @@ export function FichaEmergenciaScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { padding: 20, paddingBottom: 48 },
-  titulo: { fontSize: 24, fontFamily: fonte.extraNegrito, letterSpacing: -0.2, color: cor.tinta },
-  aviso: { fontSize: 13, color: '#B9801E', marginTop: 8, marginBottom: 16, lineHeight: 18 },
+  conteudo: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 56 },
+  titulo: tituloDeTela,
+  aviso: { fontSize: 14, color: cor.ambarTexto, marginTop: 8, marginBottom: 16, lineHeight: 20 },
   linhaAtiva: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -132,32 +132,12 @@ const styles = StyleSheet.create({
   },
   linhaAtivaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
   campo: { marginBottom: 14 },
-  rotulo: { fontSize: 12, color: cor.textoFraco, marginBottom: 4 },
-  input: {
-    borderWidth: 1,
-    borderColor: cor.linha,
-    borderRadius: raio.pequeno,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: cor.tinta,
-    backgroundColor: cor.papelFosco,
-  },
+  rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginBottom: 6 },
+  input: { borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   inputMultilinha: { minHeight: 60, textAlignVertical: 'top' },
-  previa: {
-    backgroundColor: cor.tinta,
-    borderRadius: raio.card,
-    padding: 16,
-    marginTop: 8,
-    marginBottom: 20,
-  },
-  previaTitulo: { color: '#9DA0A8', fontSize: 11, marginBottom: 8 },
-  previaTexto: { color: cor.papel, fontSize: 14, marginBottom: 2 },
-  botaoSalvar: {
-    backgroundColor: cor.tinta,
-    borderRadius: raio.pequeno,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  botaoSalvarTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 15 },
+  previa: { backgroundColor: cor.fosco, borderRadius: raio.card, padding: 16, marginTop: 8, marginBottom: 20 },
+  previaTitulo: { color: cor.fraco, fontSize: 11, fontFamily: fonte.negrito, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 },
+  previaTexto: { color: cor.tinta, fontSize: 14, marginBottom: 2, lineHeight: 20 },
+  botaoSalvar: botaoPadrao,
+  botaoSalvarTexto: botaoPadraoTexto,
 });

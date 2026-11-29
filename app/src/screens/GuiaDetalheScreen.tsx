@@ -10,7 +10,9 @@ import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
 import { marcarEvento } from '../logic/marcarEvento';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
-import { cor, fonte, raio } from '../theme/tokens';
+import { botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { semViuva } from '../logic/texto';
+import { TipoPrazo } from '../types/modelo';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 
@@ -61,13 +63,16 @@ export function GuiaDetalheScreen({ route }: Props) {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
-      <Text style={styles.titulo}>{guia.titulo}</Text>
+      <Text style={styles.titulo}>{semViuva(guia.titulo)}</Text>
       <Text style={styles.resumo}>{guia.resumo}</Text>
 
       {temPassoComPrazo ? (
         <View style={styles.marcarBloco}>
           {!marcando ? (
-            <Pressable style={styles.botaoMarcar} onPress={() => setMarcando(true)}>
+            <Pressable
+              style={({ pressed }) => [styles.botaoMarcar, pressed && styles.botaoApertado]}
+              onPress={() => setMarcando(true)}
+            >
               <Text style={styles.botaoMarcarTexto}>Marcar que isso aconteceu</Text>
             </Pressable>
           ) : (
@@ -89,7 +94,7 @@ export function GuiaDetalheScreen({ route }: Props) {
                     fontFamily: 'inherit',
                     fontSize: 15,
                     padding: 12,
-                    borderRadius: 10,
+                    borderRadius: 12,
                     border: `1px solid ${cor.linha}`,
                     color: cor.tinta,
                     backgroundColor: cor.papel,
@@ -116,7 +121,10 @@ export function GuiaDetalheScreen({ route }: Props) {
                 <Pressable style={styles.botaoMarcarSecundario} onPress={() => setMarcando(false)}>
                   <Text style={styles.botaoMarcarSecundarioTexto}>Cancelar</Text>
                 </Pressable>
-                <Pressable style={[styles.botaoMarcar, { flex: 1 }]} onPress={confirmarMarcacao}>
+                <Pressable
+                  style={({ pressed }) => [styles.botaoMarcar, { flex: 1 }, pressed && styles.botaoApertado]}
+                  onPress={confirmarMarcacao}
+                >
                   <Text style={styles.botaoMarcarTexto}>Confirmar</Text>
                 </Pressable>
               </View>
@@ -125,55 +133,95 @@ export function GuiaDetalheScreen({ route }: Props) {
         </View>
       ) : null}
 
-      {guia.passos.map((passo, i) => (
-        <View key={i} style={styles.passo}>
-          <View style={styles.passoCabecalho}>
-            <Text style={styles.passoTitulo}>
-              {i + 1}. {passo.titulo}
-            </Text>
-            <BadgeTipoPrazo tipo={passo.tipoPrazo} />
+      {/* Legenda acima da linha do tempo (DESIGN.md V2, seção 7): só os tipos
+          que este guia tem, na ordem da lei pra recomendação. */}
+      <View style={styles.legenda}>
+        {ORDEM_LEGENDA.filter((tipo) => guia.passos.some((p) => p.tipoPrazo === tipo)).map((tipo) => (
+          <View key={tipo} style={styles.legendaItem}>
+            <View style={[styles.legendaNo, { backgroundColor: corNoPrazo[tipo] }]} />
+            <Text style={styles.legendaTexto}>{ROTULO_LEGENDA[tipo]}</Text>
           </View>
-          <Text style={styles.passoDescricao}>{passo.descricao}</Text>
-          {passo.documentos && passo.documentos.length > 0 ? (
-            <Text style={styles.passoDocumentos}>Documentos: {passo.documentos.join(', ')}</Text>
-          ) : null}
-          <View style={styles.fonteLinha}>
-            <Text style={styles.fonteTexto}>
-              Fonte: {passo.fonte} · consultado em {formatarData(passo.consultadoEm)}
-            </Text>
-            {passo.url ? (
-              <Pressable onPress={() => Linking.openURL(passo.url!)}>
-                <Text style={styles.fonteLink}>abrir</Text>
-              </Pressable>
-            ) : null}
+        ))}
+      </View>
+
+      {/* Linha do tempo vertical: linha reta de 2 px em tinta, nó de 18 px na
+          cor do tipo; o tempo numa linha própria acima do passo. */}
+      <View style={styles.linhaDoTempo}>
+        {guia.passos.map((passo, i) => (
+          <View key={i} style={styles.passo}>
+            <View style={styles.trilho}>
+              <View style={[styles.trilhoLinha, i === 0 && styles.trilhoLinhaInicio, i === guia.passos.length - 1 && styles.trilhoLinhaFim]} />
+              <View style={[styles.no, { backgroundColor: corNoPrazo[passo.tipoPrazo] }]} />
+            </View>
+            <View style={styles.passoCorpo}>
+              {quandoDoPasso(passo) ? <Text style={styles.passoQuando}>{quandoDoPasso(passo)}</Text> : null}
+              <Text style={styles.passoTitulo}>{semViuva(passo.titulo)}</Text>
+              <View style={styles.passoSelo}>
+                <BadgeTipoPrazo tipo={passo.tipoPrazo} />
+              </View>
+              <Text style={styles.passoDescricao}>{semViuva(passo.descricao)}</Text>
+              {passo.documentos && passo.documentos.length > 0 ? (
+                <Text style={styles.passoDocumentos}>Documentos: {passo.documentos.join(', ')}</Text>
+              ) : null}
+              <Text style={styles.fonteTexto}>{passo.fonte}</Text>
+              <Text style={styles.fonteData}>Conferido em {formatarData(passo.consultadoEm)}</Text>
+              {passo.url ? (
+                <Pressable onPress={() => Linking.openURL(passo.url!)} hitSlop={8}>
+                  <Text style={styles.fonteLink}>Abrir a fonte oficial</Text>
+                </Pressable>
+              ) : null}
+              {passo.naoVerificado ? (
+                <Text style={styles.aviso}>Orientação, sem lei lida. Confira na fonte antes de agir.</Text>
+              ) : null}
+            </View>
           </View>
-          {passo.naoVerificado ? (
-            <Text style={styles.aviso}>Ponto ainda não totalmente verificado, conferir antes de agir.</Text>
-          ) : null}
-        </View>
-      ))}
+        ))}
+      </View>
+
+      <Text style={styles.fonteOficial}>
+        Quem dita o prazo é a lei ou o órgão. O Acervo só reúne, com o link de cada um.
+      </Text>
 
       <View style={styles.secao}>
         <Text style={styles.secaoTitulo}>Documentos que este guia procura</Text>
         {guia.documentosProcurados.map((d, i) => (
-          <Text key={i} style={styles.item}>
-            • {d}
-          </Text>
+          <View key={i} style={styles.itemLinha}>
+            <View style={styles.itemPonto} />
+            <Text style={styles.item}>{d}</Text>
+          </View>
         ))}
       </View>
 
       {guia.naoVerificado.length > 0 ? (
         <View style={styles.secao}>
-          <Text style={styles.secaoTitulo}>Não verificado</Text>
+          <Text style={styles.secaoTitulo}>O que ainda não conferimos</Text>
           {guia.naoVerificado.map((d, i) => (
-            <Text key={i} style={styles.itemAviso}>
-              • {d}
-            </Text>
+            <View key={i} style={styles.itemLinha}>
+              <View style={[styles.itemPonto, { backgroundColor: cor.ambar }]} />
+              <Text style={styles.item}>{d}</Text>
+            </View>
           ))}
         </View>
       ) : null}
     </ScrollView>
   );
+}
+
+const ORDEM_LEGENDA: TipoPrazo[] = ['legal', 'regulamento', 'pratica', 'sem_prazo'];
+const ROTULO_LEGENDA: Record<TipoPrazo, string> = {
+  legal: 'Prazo da lei',
+  regulamento: 'Regra do órgão',
+  pratica: 'Recomendação',
+  sem_prazo: 'Sem prazo',
+};
+
+function quandoDoPasso(passo: { prazoDiasAPartirDoEvento?: number; prazoMesesAPartirDoEvento?: number }): string | null {
+  if (passo.prazoDiasAPartirDoEvento != null) return `Até ${passo.prazoDiasAPartirDoEvento} dias`;
+  if (passo.prazoMesesAPartirDoEvento != null) {
+    const m = passo.prazoMesesAPartirDoEvento;
+    return m % 12 === 0 ? `Até ${m / 12} ano${m > 12 ? 's' : ''}` : `Até ${m} ${m > 1 ? 'meses' : 'mês'}`;
+  }
+  return null;
 }
 
 function formatarData(iso: string): string {
@@ -190,65 +238,63 @@ function paraDataIso(data: Date): string {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { padding: 20, paddingBottom: 48 },
-  titulo: { fontSize: 24, fontFamily: fonte.extraNegrito, letterSpacing: -0.2, color: cor.tinta },
-  resumo: { fontSize: 14, color: cor.textoFraco, marginTop: 6, marginBottom: 20 },
-  passo: {
-    borderTopWidth: 1,
-    borderTopColor: cor.linha,
-    paddingVertical: 14,
-  },
-  passoCabecalho: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    gap: 8,
-  },
-  passoTitulo: { fontSize: 15, fontFamily: fonte.semiNegrito, flex: 1, color: cor.tinta },
-  passoDescricao: { fontSize: 13, color: '#3A3D42', marginTop: 6, lineHeight: 19 },
-  passoDocumentos: { fontSize: 12, color: cor.textoFraco, marginTop: 6 },
-  fonteLinha: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
-  fonteTexto: { fontSize: 11, color: cor.textoFracoMais, flex: 1 },
-  fonteLink: { fontSize: 11, color: cor.no, fontFamily: fonte.semiNegrito },
-  aviso: { fontSize: 11, color: '#B9801E', marginTop: 6, fontStyle: 'italic' },
+  conteudo: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 56 },
+  titulo: { ...tituloDeTela, fontSize: 26, lineHeight: 30 },
+  resumo: { fontSize: 15, color: cor.tinta2, marginTop: 8, marginBottom: 20, lineHeight: 22 },
+  legenda: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 4, marginBottom: 14 },
+  legendaItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendaNo: { width: 10, height: 10, borderRadius: 5 },
+  legendaTexto: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco },
+  linhaDoTempo: { marginBottom: 8 },
+  passo: { flexDirection: 'row' },
+  trilho: { width: 28, alignItems: 'center' },
+  trilhoLinha: { position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: cor.tinta },
+  trilhoLinhaInicio: { top: 12 },
+  trilhoLinhaFim: { bottom: undefined, height: 12 },
+  no: { width: 18, height: 18, borderRadius: 9, marginTop: 3, borderWidth: 3, borderColor: cor.papel },
+  passoCorpo: { flex: 1, paddingLeft: 12, paddingBottom: 28 },
+  passoQuando: { fontSize: 12, fontFamily: fonte.negrito, color: cor.tinta, marginBottom: 4, fontVariant: ['tabular-nums'] },
+  passoTitulo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },
+  passoSelo: { marginTop: 6 },
+  passoDescricao: { fontSize: 14, color: cor.tinta2, marginTop: 8, lineHeight: 21 },
+  passoDocumentos: { fontSize: 13, color: cor.fraco, marginTop: 6, lineHeight: 19 },
+  fonteTexto: { fontSize: 12, color: cor.fraco, marginTop: 10, lineHeight: 17 },
+  fonteData: { fontSize: 12, color: cor.fraco, marginTop: 2, fontVariant: ['tabular-nums'] },
+  fonteLink: { fontSize: 13, color: cor.no, fontFamily: fonte.semiNegrito, marginTop: 6 },
+  aviso: { fontSize: 12, color: cor.ambarTexto, marginTop: 8, lineHeight: 17 },
+  fonteOficial: { fontSize: 13, color: cor.fraco, lineHeight: 19, marginBottom: 8 },
   secao: { marginTop: 24 },
-  secaoTitulo: { fontSize: 15, fontFamily: fonte.negrito, marginBottom: 8, color: cor.tinta },
-  item: { fontSize: 13, color: '#3A3D42', marginBottom: 4 },
-  itemAviso: { fontSize: 13, color: '#B9801E', marginBottom: 4 },
+  secaoTitulo: { fontSize: 16, fontFamily: fonte.titulo, marginBottom: 10, color: cor.tinta },
+  itemLinha: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 8 },
+  itemPonto: { width: 6, height: 6, borderRadius: 3, backgroundColor: cor.fraco, marginTop: 8 },
+  item: { flex: 1, fontSize: 14, color: cor.tinta2, lineHeight: 21 },
   marcarBloco: {
-    backgroundColor: cor.papelFosco,
-    borderRadius: raio.card,
+    backgroundColor: cor.fosco,
+    borderRadius: raio.bloco,
     padding: 16,
     marginBottom: 20,
-    borderWidth: 1,
-    borderColor: cor.linha,
   },
-  botaoMarcar: {
-    backgroundColor: cor.tinta,
-    borderRadius: raio.pequeno,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  botaoMarcarTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  botaoMarcar: botaoPadrao,
+  botaoApertado: { backgroundColor: cor.noClaro },
+  botaoMarcarTexto: botaoPadraoTexto,
   botaoMarcarSecundario: {
-    borderRadius: raio.pequeno,
-    paddingVertical: 12,
+    borderRadius: raio.botao,
+    minHeight: 48,
+    justifyContent: 'center',
     alignItems: 'center',
     flex: 1,
   },
-  botaoMarcarSecundarioTexto: { color: cor.textoFraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
-  marcarRotulo: { fontSize: 12, color: cor.textoFraco, marginBottom: 6 },
+  botaoMarcarSecundarioTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 15 },
+  marcarRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginBottom: 8 },
   marcarInput: {
     borderWidth: 1,
     borderColor: cor.linha,
-    borderRadius: raio.pequeno,
+    borderRadius: raio.botao,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
+    paddingVertical: 12,
     backgroundColor: cor.papel,
-    marginBottom: 10,
-    color: cor.tinta,
+    marginBottom: 12,
   },
-  marcarInputTexto: { fontSize: 14, color: cor.tinta },
+  marcarInputTexto: { fontSize: 15, color: cor.tinta },
   marcarBotoes: { flexDirection: 'row', gap: 10 },
 });

@@ -35,7 +35,7 @@ function montarCorpo(dados: DadosFichaParaNotificacao): string {
     dados.tipoSanguineo ? `Tipo sanguíneo: ${dados.tipoSanguineo}` : null,
     dados.alergias ? `Alergias: ${dados.alergias}` : null,
     dados.contatoNome
-      ? `Contato: ${dados.contatoNome}${dados.contatoTelefone ? ' · ' + dados.contatoTelefone : ''}`
+      ? `Contato: ${dados.contatoNome}${dados.contatoTelefone ? ', ' + dados.contatoTelefone : ''}`
       : null,
   ].filter((linha): linha is string => linha != null);
   return linhas.length > 0 ? linhas.join('\n') : 'Toque pra ver a ficha completa.';
@@ -52,7 +52,7 @@ export async function mostrarNotificacaoFichaEmergencia(dados: DadosFichaParaNot
   await Notifications.scheduleNotificationAsync({
     identifier: ID_NOTIFICACAO,
     content: {
-      title: `Ficha de emergência · ${dados.nome || 'sem nome'}`,
+      title: dados.nome ? `Ficha de emergência de ${dados.nome}` : 'Ficha de emergência',
       body: montarCorpo(dados),
       sticky: true,
       autoDismiss: false,
