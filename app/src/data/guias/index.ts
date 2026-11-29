@@ -35,6 +35,14 @@ import { guiaSeguroDesemprego } from './seguroDesemprego';
 import { guiaTestamento } from './testamento';
 import { guiaTituloEleitor } from './tituloEleitor';
 import { guiaUniaoEstavel } from './uniaoEstavel';
+import { guiaAbonoSalarial } from './abonoSalarial';
+import { guiaBolsaFamilia } from './bolsaFamilia';
+import { guiaCartaoSus } from './cartaoSus';
+import { guiaCarteiraIdentidadeCin } from './carteiraIdentidadeCin';
+import { guiaDecimoTerceiro } from './decimoTerceiro';
+import { guiaFaltaJustificada } from './faltaJustificada';
+import { guiaProvaDeVida } from './provaDeVida';
+import { guiaTransferenciaVeiculo } from './transferenciaVeiculo';
 
 // Ordem: os 3 da v0.1 primeiro (filho, sinistro, multa), depois os 9
 // aprovados em 18/11/2026 (DECISOES.md), na mesma ordem em que foram
@@ -75,6 +83,16 @@ export const guias: Guia[] = [
   guiaTestamento,
   guiaTituloEleitor,
   guiaUniaoEstavel,
+  // 8 guias da leva 5 do site, vindos pro app em 29/11/2026 ("leva os 8
+  // guias da leva 5 pro app"). Ordem alfabética do id.
+  guiaAbonoSalarial,
+  guiaBolsaFamilia,
+  guiaCartaoSus,
+  guiaCarteiraIdentidadeCin,
+  guiaDecimoTerceiro,
+  guiaFaltaJustificada,
+  guiaProvaDeVida,
+  guiaTransferenciaVeiculo,
 ];
 
 export function getGuia(id: string): Guia | undefined {

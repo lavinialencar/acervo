@@ -152,7 +152,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Imagem de compartilhar (1200 por 630) | símbolo e nome no topo, título em Rubik, linha do tempo reta, desenho; sem faixa azul (o azul fica no nó) | `papel` |
 | Mídia kit | página de marca com a linha do tempo como espinha (estrutura escolhida por ela entre três, travada; um tema só, claro, de propósito) | `papel` |
 
-**Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 14).
+**Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 15).
 
 ## 10. Voz
 

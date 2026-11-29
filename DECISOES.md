@@ -309,7 +309,13 @@ PR 26 (leva 5) juntado ao `main` com o "s" dela. Leva 6 no ramo `site-leva-6`, c
 - **Publicado** depois de conferir que o último deploy de produção (5209850, da sessão de SEO) estava dentro do ramo: 65 URLs, todas 200; IndexNow 200; arquivo do Google 200.
 - **Pendente dela:** os 16 guias das levas 5 e 6 entrarem no app.
 
-## 29/11/2026, parte 14: identidade V2 e mídia kit final ("discutir profundamente identidade")
+## 29/11/2026, parte 14: os 8 guias da leva 5 no app
+- **Pedido dela:** "leva os 8 guias da leva 5 pro app". Abono salarial, Bolsa Família, cartão do SUS, 13º salário, falta justificada, nova carteira de identidade (CIN), prova de vida do INSS e transferência de veículo: **198 passos**, um arquivo por guia em `app/src/data/guias/`. App com **41 guias**.
+- O site passou a puxar esses passos com `de:` (fonte única), como na parte 7. Conferido: o site construído depois da troca saiu **idêntico** ao de antes (58 páginas, 0 diferença), e a trava de conferência passou com 0 erro.
+- **Prazo automático só no abono** (recurso em até 120 dias do fim do calendário, a data que o guia pergunta). Sem prazo automático porque o prazo muda conforme o caso: Bolsa Família (2 ou 18 meses, conforme a renda), CIN (5 ou 10 anos, conforme a idade), transferência de veículo (30 dias pra quem compra, 60 pra quem vende); o 13º tem datas fixas do ano. Teste trava a escolha.
+- Texto de loja atualizado pra 41 guias.
+
+## 29/11/2026, parte 15: identidade V2 e mídia kit final ("discutir profundamente identidade")
 Sessão de identidade do produto inteiro (app e site), uma pergunta por vez, com pesquisa de referência real (`docs/pesquisa/identidade-v2.md`). Tudo registrado no `DESIGN.md` V2, com o que foi testado e descartado. Produto e público em `PRODUCT.md` (resumo confirmado por ela).
 - **Momento de quem usa:** chega no susto, pela busca (site), e fica na rotina, pelo app.
 - **Personalidade:** calmo e preciso. Mais contido no luto, um pouco mais de cor no bebê.
