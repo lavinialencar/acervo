@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Alert, Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados } from '../db';
+import { cancelarTodosOsAvisos } from '../avisos';
 import { exportarDados } from '../logic/exportarDados';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, fonte } from '../theme/tokens';
@@ -35,6 +36,7 @@ export function AjustesScreen() {
           style: 'destructive',
           onPress: async () => {
             await apagarTodosOsDados();
+            await cancelarTodosOsAvisos();
             Alert.alert('Pronto', 'Os dados deste aparelho foram apagados.');
           },
         },

@@ -8,6 +8,7 @@ import {
   sincronizar,
   desparear,
 } from '../sync/clienteSync';
+import { atualizarAvisos } from '../avisos';
 import { cor, fonte, raio } from '../theme/tokens';
 
 type Modo = 'carregando' | 'nao_pareado' | 'escolher_entrar' | 'pareado';
@@ -59,6 +60,7 @@ export function SincronizacaoScreen() {
     setOcupado(true);
     try {
       const resultado = await sincronizar();
+      await atualizarAvisos();
       setUltimoResultado(
         `Enviado ${resultado.enviadas}, recebido ${resultado.recebidas}, agora mesmo.`
       );

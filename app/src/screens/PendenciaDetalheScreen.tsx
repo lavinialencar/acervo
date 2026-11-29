@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet, Alert } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps, NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { buscarPendencia, concluirPendencia, adiarPendencia, apagarPendencia, PendenciaRow } from '../db';
+import { atualizarAvisos } from '../avisos';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
@@ -41,6 +42,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
 
   async function marcarConcluida() {
     await concluirPendencia(pendencia!.id);
+    await atualizarAvisos();
     navigation.goBack();
   }
 
@@ -48,6 +50,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
     const nova = new Date(pendencia!.data_vencimento);
     nova.setDate(nova.getDate() + 7);
     await adiarPendencia(pendencia!.id, nova.toISOString());
+    await atualizarAvisos();
     carregar();
   }
 
@@ -59,6 +62,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
         style: 'destructive',
         onPress: async () => {
           await apagarPendencia(pendencia!.id);
+          await atualizarAvisos();
           navigation.goBack();
         },
       },

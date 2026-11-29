@@ -8,6 +8,7 @@ import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
 import { marcarEvento } from '../logic/marcarEvento';
+import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { cor, fonte, raio } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
@@ -41,6 +42,9 @@ export function GuiaDetalheScreen({ route }: Props) {
     try {
       const quantidade = await marcarEvento(guia!, dataIso);
       setMarcando(false);
+      // Permissão de aviso só agora, quando acabou de nascer prazo com data.
+      await pedirPermissaoAvisos();
+      await atualizarAvisos();
       Alert.alert(
         'Pendências criadas',
         `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${dataEvento.toLocaleDateString('pt-BR')}.`,

@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+// "Pôr no meu calendário" (29/11/2026): no web app não existe aviso agendado
+// sem servidor, então o Acervo entrega os prazos num arquivo de calendário
+// (.ics, RFC 5545) e quem avisa é o calendário do próprio celular. Nada sai do
+// aparelho: o arquivo é gerado aqui e aberto pela pessoa. Serve também no app
+// de loja, pra quem prefere ver os prazos junto com a agenda.
+//
+// Cada pendência vira um evento de dia inteiro no dia do vencimento, com os
+// mesmos alarmes do app (calcularAvisos.ts): 7 dias, véspera e o dia, às 9h;
+// validade de documento com 30, 7 e o dia. O UID é estável por pendência, pra
+// quem importar de novo atualizar em vez de duplicar (onde o calendário
+// respeitar o UID).
+import {
+  ANTECEDENCIA_DOCUMENTO,
+  ANTECEDENCIA_PRAZO,
+  HORA_DO_AVISO,
+  PendenciaParaAviso,
+  ehValidadeDeDocumento,
+} from './calcularAvisos';
+
+export interface PendenciaParaCalendario extends PendenciaParaAviso {
+  descricao?: string | null;
+}
+
+function doisDigitos(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function dataIcs(d: Date): string {
+  return `${d.getFullYear()}${doisDigitos(d.getMonth() + 1)}${doisDigitos(d.getDate())}`;
+}
+
+function carimboUtc(d: Date): string {
+  return (
+    `${d.getUTCFullYear()}${doisDigitos(d.getUTCMonth() + 1)}${doisDigitos(d.getUTCDate())}` +
+    `T${doisDigitos(d.getUTCHours())}${doisDigitos(d.getUTCMinutes())}${doisDigitos(d.getUTCSeconds())}Z`
+  );
+}
+
+// RFC 5545, 3.3.11: barra, ponto e vírgula, vírgula e quebra de linha
+// precisam de escape em texto.
+export function escaparTexto(t: string): string {
+  return t.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+
+// RFC 5545, 3.1: linha com mais de 75 octetos é dobrada com CRLF + espaço.
+// Conta em bytes UTF-8 e nunca parte um caractere acentuado no meio.
+export function dobrarLinha(linha: string): string {
+  const partes: string[] = [];
+  let atual = '';
+  let bytes = 0;
+  let limite = 75;
+  for (const ch of linha) {
+    const tam = new TextEncoder().encode(ch).length;
+    if (bytes + tam > limite) {
+      partes.push(atual);
+      atual = '';
+      bytes = 0;
+      limite = 74; // a continuação começa com um espaço
+    }
+    atual += ch;
+    bytes += tam;
+  }
+  partes.push(atual);
+  return partes.join('\r\n ');
+}
+
+// Alarme relativo ao início do evento de dia inteiro (meia-noite do dia do
+// vencimento): N dias antes, às 9h.
+export function gatilhoAlarme(diasAntes: number): string {
+  const horas = diasAntes * 24 - HORA_DO_AVISO;
+  if (horas <= 0) return `PT${-horas}H`;
+  const d = Math.floor(horas / 24);
+  const h = horas % 24;
+  return d > 0 ? `-P${d}DT${h}H` : `-PT${h}H`;
+}
+
+function uid(id: string): string {
+  return `${id.replace(/[^A-Za-z0-9._:-]/g, '-')}@acervo`;
+}
+
+export function gerarIcs(pendencias: PendenciaParaCalendario[], agora: Date): string {
+  const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  const linhas: string[] = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Acervo//Prazos//PT-BR',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Prazos do Acervo',
+  ];
+  for (const p of pendencias) {
+    if (p.concluida_em) continue;
+    const v = new Date(p.data_vencimento);
+    if (Number.isNaN(v.getTime())) continue;
+    const dia = new Date(v.getFullYear(), v.getMonth(), v.getDate());
+    if (dia.getTime() < hoje.getTime()) continue;
+    const fim = new Date(dia);
+    fim.setDate(fim.getDate() + 1);
+    const descricao = [p.descricao, 'Do Acervo. Os detalhes e a fonte estão no app.'].filter(Boolean).join('\n');
+    linhas.push(
+      'BEGIN:VEVENT',
+      `UID:${uid(p.id)}`,
+      `DTSTAMP:${carimboUtc(agora)}`,
+      `DTSTART;VALUE=DATE:${dataIcs(dia)}`,
+      `DTEND;VALUE=DATE:${dataIcs(fim)}`,
+      `SUMMARY:${escaparTexto(p.titulo)}`,
+      `DESCRIPTION:${escaparTexto(descricao)}`,
+      'TRANSP:TRANSPARENT'
+    );
+    const antecedencias = ehValidadeDeDocumento(p) ? ANTECEDENCIA_DOCUMENTO : ANTECEDENCIA_PRAZO;
+    for (const dias of antecedencias) {
+      linhas.push(
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escaparTexto(p.titulo)}`,
+        `TRIGGER;RELATED=START:${gatilhoAlarme(dias)}`,
+        'END:VALARM'
+      );
+    }
+    linhas.push('END:VEVENT');
+  }
+  linhas.push('END:VCALENDAR');
+  return linhas.map(dobrarLinha).join('\r\n') + '\r\n';
+}
