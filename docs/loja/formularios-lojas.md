@@ -6,8 +6,8 @@
 
 | Dado | Sai do aparelho? | Pra onde | Ligado à pessoa? |
 |---|---|---|---|
-| Pendências, guias marcados, documentos | Só com sync ligado, **cifrado de ponta a ponta** (o servidor não lê) | Servidor de sync do Acervo | Não: só o código aleatório da casa |
-| Foto ou PDF de documento | **Não** (nunca sincroniza) | Nenhum lugar | |
+| Pendências (inclui as de guia marcado e a de validade de documento) | Só com sync ligado, **cifrado de ponta a ponta** (o servidor não lê) | Servidor de sync do Acervo | Não: só o código aleatório da casa |
+| Documentos (nome, validade, foto ou PDF) | **Não** (nunca sincronizam) | Nenhum lugar | |
 | Ficha de emergência (saúde) | **Não** (nunca sincroniza) | Nenhum lugar | |
 | Compra da sincronização | Sim, quando a pessoa assina | Apple ou Google (quem cobra) e RevenueCat (quem confere) | Ao código aleatório da casa, não a nome ou e-mail |
 | Código da casa (householdId) | Sim, com sync ou assinatura | Servidor de sync e RevenueCat | Não: é aleatório |
