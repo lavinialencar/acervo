@@ -1,6 +1,6 @@
 # Site de guias do Acervo
 
-Astro estático + GSAP, servido pelo Cloudflare Pages (`acervo-1ys.pages.dev`). Decisões em `../DECISOES.md` (29/11/2026).
+Astro estático + GSAP, servido pelo Cloudflare Pages no domínio `acervodocs.com` (projeto `acervo`; o endereço antigo `acervo-1ys.pages.dev` redireciona com 301). Decisões em `../DECISOES.md` (29/11/2026).
 
 | Endereço | Arquivo |
 |---|---|

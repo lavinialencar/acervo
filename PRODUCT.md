@@ -13,7 +13,7 @@ Adulto no Brasil no meio de um momento da vida adulta (morte na família, bebê 
 ## Product Purpose
 
 O Acervo tem duas partes que trabalham juntas:
-1. **Site de guias** (https://acervo-1ys.pages.dev): guias grátis por momento da vida, com prazo, fonte oficial e data de conferência em cada passo.
+1. **Site de guias** (https://acervodocs.com): guias grátis por momento da vida, com prazo, fonte oficial e data de conferência em cada passo.
 2. **App local, grátis e aberto:** marca a data do evento, calcula cada prazo e guarda tudo no aparelho, com ficha de emergência.
 
 Sucesso é a pessoa cumprir os prazos que importam sem precisar entender a lei sozinha.

@@ -262,7 +262,7 @@ const dados = [
             <p><a href="/como-fazemos">Como a gente confere cada guia</a></p>
           </div>
         )}
-        <p class="lic">Guia gratuito do Acervo, publicado em {dataBR(g.publicadoEm)}. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>. A versão atualizada mora em {url.replace("https://", "")}.</p>
+        <p class="lic">Guia gratuito do Acervo, publicado em {dataBR(g.publicadoEm)}. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>. A&nbsp;versão atualizada mora em <span class="lic-url">{url.replace("https://", "").replace(/\/$/, "").split("/").map((parte, i, partes) => <>{parte}{i < partes.length - 1 && <>/<wbr /></>}</>)}.</span></p>
         {relacionados.length > 0 && (
           <nav class="rel nao-imprime" aria-label="Guias relacionados"><h2>Veja também</h2><ul>{relacionados.map((r) => <li><a href={`/guias/${r.slug}`}>{r.pergunta}</a></li>)}</ul></nav>
         )}

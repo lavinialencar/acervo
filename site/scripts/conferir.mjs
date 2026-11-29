@@ -178,6 +178,14 @@ for (const [s, de] of chegam) {
   else if (de.size < 3) aviso(`src/guias/${s}.ts`, `só ${de.size} guia(s) linkam pra este, o mínimo é 3; ${comoLigar}`);
 }
 
+// Endereço antigo: depois da troca pro domínio próprio (acervodocs.com), nada do build pode
+// apontar pro acervo-1ys.pages.dev, que só redireciona. Vale pra página, sitemap, llms e JSON.
+const ANTIGO = "acervo-1ys.pages.dev";
+const textos = [];
+const andaTudo = (d) => { for (const f of readdirSync(d, { withFileTypes: true })) { const p = join(d, f.name); if (f.isDirectory()) andaTudo(p); else if (/\.(html|xml|txt|json|md)$/.test(f.name)) textos.push(p); } };
+andaTudo(dist);
+for (const p of textos) if (readFileSync(p, "utf8").includes(ANTIGO)) erro("/" + p.slice(dist.length + 1), `aponta pro endereço antigo ${ANTIGO}`);
+
 for (const a of avisos) console.warn("  aviso  " + a);
 for (const e of erros) console.error("  ERRO   " + e);
 console.log(`conferir: ${slugs.size} guias, ${paginas.length} páginas, ${links} links internos, ${erros.length} erro(s), ${avisos.length} aviso(s)`);
