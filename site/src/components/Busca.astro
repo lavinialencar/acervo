@@ -1,0 +1,134 @@
+---
+// Busca do site inteiro (pedido dela, 29/11/2026: "essa busca deveria estar em todo o site").
+// Botão no cabeçalho, atalho Ctrl/Cmd+K ou "/", e um painel com os resultados enquanto digita.
+// Sem JavaScript, o botão é um link pra lista de guias, que tem a mesma busca.
+import { guias } from "../guias";
+const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
+---
+<a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+  <span class="busca-rot">Buscar</span>
+  <kbd class="busca-kbd" aria-hidden="true">Ctrl K</kbd>
+</a>
+<dialog class="busca-painel" aria-label="Buscar nos guias" data-busca-painel>
+  <form method="dialog" class="busca-cab" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <label class="vis" for="busca-q">O que aconteceu?</label>
+    <input id="busca-q" type="search" placeholder="O que aconteceu? Ex.: multa, pensão, RG" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="busca-lista" aria-autocomplete="list" />
+    <button type="submit" class="busca-fecha" value="fechar" aria-label="Fechar a busca">Esc</button>
+  </form>
+  <p class="busca-titulo" data-busca-titulo>Os mais procurados</p>
+  <ul id="busca-lista" class="busca-lista" role="listbox" data-busca-lista>
+    {sugestoes.map((g) => <li role="option"><a href={`/guias/${g.s}`}>{g.t}</a></li>)}
+  </ul>
+  <p class="busca-vazio" data-busca-vazio hidden>Ainda não temos guia pra isso. <a href="/guias">Ver todos os guias</a></p>
+</dialog>
+<script>
+  type Item = { s: string; t: string; c: string; r: string; k: string };
+  const tira = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const abre = document.querySelector<HTMLAnchorElement>("[data-busca-abre]");
+  const painel = document.querySelector<HTMLDialogElement>("[data-busca-painel]");
+  if (abre && painel && typeof painel.showModal === "function") {
+    const campo = painel.querySelector<HTMLInputElement>("#busca-q")!;
+    const lista = painel.querySelector<HTMLUListElement>("[data-busca-lista]")!;
+    const titulo = painel.querySelector<HTMLElement>("[data-busca-titulo]")!;
+    const vazio = painel.querySelector<HTMLElement>("[data-busca-vazio]")!;
+    const inicial = lista.innerHTML;
+    let itens: (Item & { x: string })[] | null = null;
+    let ativo = -1;
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    const kbd = abre.querySelector(".busca-kbd");
+    if (kbd) kbd.textContent = mac ? "⌘ K" : "Ctrl K";
+
+    const carregar = async () => {
+      if (itens) return;
+      try {
+        const r = await fetch("/busca.json");
+        const dados: Item[] = await r.json();
+        itens = dados.map((d) => ({ ...d, x: tira(`${d.t} ${d.c} ${d.r} ${d.k}`) }));
+      } catch { itens = []; }
+    };
+    const marcar = (i: number) => {
+      const opcoes = [...lista.querySelectorAll<HTMLElement>("li")];
+      ativo = opcoes.length ? (i + opcoes.length) % opcoes.length : -1;
+      opcoes.forEach((o, j) => o.setAttribute("aria-selected", String(j === ativo)));
+      opcoes[ativo]?.scrollIntoView({ block: "nearest" });
+    };
+    const mostrar = () => {
+      const q = tira(campo.value.trim());
+      if (!q) { lista.innerHTML = inicial; titulo.hidden = false; vazio.hidden = true; ativo = -1; return; }
+      const termos = q.split(/\s+/).filter(Boolean);
+      const achados = (itens ?? [])
+        .map((it) => ({ it, pontos: termos.reduce((n, t) => n + (it.x.includes(t) ? 1 : 0) + (tira(it.t).includes(t) ? 2 : 0), 0) }))
+        .filter((a) => termos.every((t) => a.it.x.includes(t)))
+        .sort((a, b) => b.pontos - a.pontos)
+        .slice(0, 8);
+      titulo.hidden = true;
+      vazio.hidden = achados.length > 0;
+      lista.innerHTML = "";
+      achados.forEach(({ it }) => {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        const a = document.createElement("a");
+        a.href = `/guias/${it.s}`;
+        const t = document.createElement("strong"); t.textContent = it.t;
+        const c = document.createElement("span"); c.textContent = it.c;
+        a.append(t, c); li.append(a); lista.append(li);
+      });
+      marcar(0);
+    };
+    const abrir = (e?: Event) => {
+      e?.preventDefault();
+      if (painel.open) return;
+      painel.showModal();
+      campo.value = "";
+      mostrar();
+      campo.focus();
+      carregar().then(mostrar);
+    };
+    abre.addEventListener("click", abrir);
+    campo.addEventListener("input", () => { carregar().then(mostrar); });
+    campo.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); painel.close(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); marcar(ativo + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); marcar(ativo - 1); }
+      else if (e.key === "Enter") {
+        const alvo = lista.querySelectorAll<HTMLAnchorElement>("li a")[Math.max(0, ativo)];
+        if (alvo) { e.preventDefault(); location.href = alvo.href; }
+        else if (campo.value.trim()) { e.preventDefault(); location.href = `/guias?q=${encodeURIComponent(campo.value.trim())}`; }
+      }
+    });
+    painel.addEventListener("click", (e) => { if (e.target === painel) painel.close(); });
+    document.addEventListener("keydown", (e) => {
+      const alvo = e.target as HTMLElement;
+      const digitando = alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable);
+      if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) abrir(e);
+      else if (e.key === "/" && !digitando) abrir(e);
+    });
+  }
+</script>
+<style>
+.busca-abre{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 12px;border:1.5px solid var(--linha);border-radius:12px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;background:var(--papel);transition:border-color .15s,color .15s}
+.busca-abre:hover{border-color:var(--no);color:var(--no-escuro)}
+.busca-abre svg{width:19px;height:19px;flex:none}
+.busca-kbd{font:inherit;font-size:12px;font-weight:600;color:var(--fraco);background:var(--fosco-forte);border-radius:6px;padding:2px 6px;line-height:1.4}
+.busca-painel{width:min(640px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 80px));margin:72px auto auto;padding:0;border:1px solid var(--linha);border-radius:18px;background:var(--papel);color:var(--tinta);overflow:auto}
+.busca-painel::backdrop{background:rgba(21,23,28,.42)}
+.busca-cab{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--papel)}
+.busca-cab svg{width:21px;height:21px;flex:none;color:var(--fraco)}
+.busca-cab input{flex:1;min-width:0;border:0;font:inherit;font-size:17px;padding:8px 0;background:transparent;color:var(--tinta)}
+.busca-cab input:focus{outline:none}
+.busca-cab input::placeholder{color:#7E828A}
+.busca-fecha{border:1px solid var(--linha);background:var(--fosco);border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;color:var(--fraco);padding:4px 8px;cursor:pointer}
+.busca-titulo{margin:14px 18px 4px;font-size:13.5px;font-weight:700;color:var(--fraco)}
+.busca-lista{list-style:none;margin:0;padding:6px 8px 10px}
+.busca-lista :global(li a){display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:12px;color:var(--tinta);text-decoration:none;font-weight:500;line-height:1.35}
+.busca-lista :global(li a strong){font-weight:600}
+.busca-lista :global(li a span){font-size:13.5px;color:var(--fraco)}
+.busca-lista :global(li[aria-selected=true] a),.busca-lista :global(li a:hover){background:var(--no-claro);color:var(--no-escuro)}
+.busca-vazio{margin:18px;color:var(--fraco)}
+.busca-vazio a{color:var(--no-escuro);font-weight:600}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.busca-kbd{display:none}}
+@media (max-width:560px){.busca-rot{display:none}.busca-abre{padding:0 10px}.busca-painel{margin-top:12px}}
+</style>
