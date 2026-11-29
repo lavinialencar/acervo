@@ -48,6 +48,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: |
+            site/package-lock.json
+            app/package-lock.json
+      # O site lê os guias de app/src, e o tsconfig do app herda do Expo: precisa das dependências do app.
+      - name: Dependências do app
+        run: npm ci --no-audit --no-fund
+        working-directory: app
       - run: npm ci --no-audit --no-fund
       - run: npm run build
