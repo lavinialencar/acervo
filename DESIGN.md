@@ -176,9 +176,9 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 **Pendências (aplicar a V2 no código; nada disso foi feito nesta sessão):**
 - [ ] Símbolo de produção em SVG com o "a" convertido em curva (sem depender da fonte); refazer ícone de loja, adaptive do Android, favicon, feature graphic e os 5 prints de loja.
 - [ ] Rubik 600 nos títulos do site (`@fontsource/rubik`) e do app; nome "acervo" em minúscula no cabeçalho do site. **App feito em 29/11/2026.**
-- [ ] App: + em `no` sem sombra; card "Guias por evento" e botões dos guias com contorno; ícones e desenhos à mão na barra de abas, no guia e nas telas vazias. **Feito no app em 29/11/2026 (DECISOES parte 19): o +, o card e os botões com contorno. Ícones à mão na barra de abas e no + também em 29/11/2026. Falta: desenhos à mão no guia e nas telas vazias.**
+- [ ] App: + em `no` sem sombra; card "Guias por evento" e botões dos guias com contorno; ícones e desenhos à mão na barra de abas, no guia e nas telas vazias. **Feito no app em 29/11/2026 (DECISOES parte 20): o +, o card e os botões com contorno. Ícones à mão na barra de abas e no + também em 29/11/2026. Falta: desenhos à mão no guia e nas telas vazias.**
 - [ ] App e site: selo e ponto de "prazo da lei" de vermelho `#B3261E` pra `tinta` com contorno. **App feito em 29/11/2026.**
-- [x] App: cards da Central só com a fonte, sem o nome do guia; legenda "Prazo da lei" e "Recomendação" acima da linha do tempo do guia (29/11/2026, DECISOES parte 19).
+- [x] App: cards da Central só com a fonte, sem o nome do guia; legenda "Prazo da lei" e "Recomendação" acima da linha do tempo do guia (29/11/2026, DECISOES parte 20).
 - [ ] Site: linha do tempo com o tempo acima da linha e o passo embaixo; botão "Ir direto aos prazos"; chamada pro app em bloco com botão; frase da fonte oficial.
 - [ ] Imagem de compartilhar (`site/src/lib/og.ts`): título em Rubik, símbolo novo, "Primeiros dias" no lugar de "logo".
 - [ ] Tirar ponto médio usado como separador no site e no app. **App feito em 29/11/2026.**

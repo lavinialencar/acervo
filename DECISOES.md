@@ -350,19 +350,6 @@ Auditoria pedida por ela ("segurança do site está boa?", "contra bot como se c
 - **Repositório novo, o antigo virou `lavinialencar/acervo-privado`** (privado, com o histórico completo e os PRs antigos). Motivo: num repositório reescrito, as páginas de PR antigas continuam mostrando os commits velhos (documentação do GitHub). **Os números de PR citados acima deste registro se referem ao `acervo-privado`;** no repositório público a contagem recomeça (o PR 35 antigo virou o #1).
 - **Regra daqui pra frente:** nenhum checkout feito antes de 29/11 empurra nada pro repositório público; toda sessão clona de novo. Empurrar ramo do histórico velho faria o conteúdo apagado voltar em público.
 - **Incidente no mesmo dia:** uma sessão empurrou por engano o ramo `app-lancamento`, do histórico velho, pro repositório público, antes de receber o aviso da troca. O ramo foi apagado com o ok dela ("Sim, apaga"); não tinha PR apontando pra ele e o repositório tinha 0 forks. Os commits soltos ainda abrem por quem tiver o hash, até o GitHub limpar; o pedido de remoção ao suporte do GitHub é dela. O push dos checkouts antigos foi desligado (`git remote set-url --push origin NAO-EMPURRE-historico-velho-use-um-clone-novo`).
-## 29/11/2026, parte 19: identidade V2 aplicada no app
-- **Pedido dela:** "junta o PR 33 e aplica a identidade". PR 33 juntado (o conflito era só neste arquivo; a entrada da identidade ficou como parte 16).
-- **Base** (`app/src/theme/tokens.ts`): cores da V2 (linha `#E4E4E8`, `no-escuro`, `no-claro`, `fosco`, `card`, `tinta-2`, verde e âmbar com claro e texto); `fraco-mais` só em ícone. Títulos em **Rubik 600** (`@expo-google-fonts/rubik`), corpo em Inter. Botão padrão com contorno azul; o **+ azul cheio, sem sombra**, é o único botão cheio da tela (Central, leva pra Guias).
-- **Selo de prazo** sem vermelho, com os rótulos do site: "prazo da lei" (tinta com contorno), "regra do órgão" (âmbar), "recomendação" (verde), "sem prazo".
-- **Símbolo novo** (`app/src/components/Simbolo.tsx`): "a." no bloco, com o "a" tirado da própria Rubik 600 como contorno (não depende da fonte no aparelho). Usado na primeira abertura.
-- **Central:** atalho "Guias por evento" com contorno azul; card de prazo com nó na cor do tipo, **só a fonte** embaixo do passo, data em negrito com o selo ao lado. Pendência antiga com 'Guia "..." · fonte' na descrição é limpa ao abrir o banco.
-- **Guia:** linha do tempo vertical, linha reta de 2 px e nó de 18 px na cor do tipo, o prazo ("Até 15 dias") acima do passo, legenda no topo, a frase da fonte oficial.
-- **Sem ponto médio** em lugar nenhum do app (inclusive na notificação da ficha). **Sem botão preto.** Linhas sempre retas.
-- **Quebra de linha:** título nunca deixa palavra sozinha na última linha (`app/src/logic/texto.ts`); primeira abertura com título e texto do passo 3 ajustados.
-- **Corrigido no caminho:** resumo do guia do filho sem acento ("saude, licenca, beneficios") e o passo "Licenca paternidade" virou "Licença-paternidade" (o guia do bebê no site aponta pro título novo). Rótulos da barra de abas cortados embaixo no navegador.
-- **Conferido no preview** (375 por 812): primeira abertura (3 passos), Central, Guias, guia do filho, detalhe de pendência, Ficha, Ajustes e Sincronização, sem erro no console. Suíte 158, `tsc` limpo, site com 0 erro na trava.
-- **Fica pra próxima rodada:** ícones e desenhos à mão (barra de abas, +, telas vazias e erro), que no app pedem o desenho pré-renderizado (o filtro de traço do site não roda no React Native); tela de Documentos e tela da oferta da assinatura; ícone de loja e prints com o símbolo novo.
-
 ## 29/11/2026, parte 19: preço final, ficha da loja, Android principal e afiliado
 Decisões dela depois da pesquisa de faturamento de apps parecidos ("Fecha a proposta").
 - **Preço final da sincronização:** **R$ 12,97 por mês, R$ 99,90 por ano, R$ 197 vitalício** ("Vale 99,90 e 197"), com desconto em data forte (Ano Novo, Black Friday) por cima do anual ou do vitalício, nunca um preço novo. Substitui a parte 12 (R$ 129 e R$ 297), depois que a pesquisa mostrou o conflito pra ela. Plano família fica como próximo degrau, sem preço. Base: na App Store do Brasil todo app parecido tem anual; mensal de R$ 7,90 a R$ 15,99, anual de R$ 32,99 a R$ 129,90, vitalício até R$ 149,90.
@@ -377,6 +364,19 @@ Decisões dela depois da pesquisa de faturamento de apps parecidos ("Fecha a pro
   4. No app, em Sincronização, "Tenho um código": o código liga a casa (o mesmo código aleatório do pareamento). Vitalício sem fim; anual com fim em um ano.
   5. Reembolso ou chargeback: o código perde a validade e a casa perde o acesso que veio dele.
   6. O servidor confere primeiro o que veio da Hotmart e depois o RevenueCat; quem paga por qualquer um dos dois sincroniza.
+
+## 29/11/2026, parte 20: identidade V2 aplicada no app
+- **Pedido dela:** "junta o PR 33 e aplica a identidade". PR 33 juntado (o conflito era só neste arquivo; a entrada da identidade ficou como parte 16).
+- **Base** (`app/src/theme/tokens.ts`): cores da V2 (linha `#E4E4E8`, `no-escuro`, `no-claro`, `fosco`, `card`, `tinta-2`, verde e âmbar com claro e texto); `fraco-mais` só em ícone. Títulos em **Rubik 600** (`@expo-google-fonts/rubik`), corpo em Inter. Botão padrão com contorno azul; o **+ azul cheio, sem sombra**, é o único botão cheio da tela (Central, leva pra Guias).
+- **Selo de prazo** sem vermelho, com os rótulos do site: "prazo da lei" (tinta com contorno), "regra do órgão" (âmbar), "recomendação" (verde), "sem prazo".
+- **Símbolo novo** (`app/src/components/Simbolo.tsx`): "a." no bloco, com o "a" tirado da própria Rubik 600 como contorno (não depende da fonte no aparelho). Usado na primeira abertura.
+- **Central:** atalho "Guias por evento" com contorno azul; card de prazo com nó na cor do tipo, **só a fonte** embaixo do passo, data em negrito com o selo ao lado. Pendência antiga com 'Guia "..." · fonte' na descrição é limpa ao abrir o banco.
+- **Guia:** linha do tempo vertical, linha reta de 2 px e nó de 18 px na cor do tipo, o prazo ("Até 15 dias") acima do passo, legenda no topo, a frase da fonte oficial.
+- **Sem ponto médio** em lugar nenhum do app (inclusive na notificação da ficha). **Sem botão preto.** Linhas sempre retas.
+- **Quebra de linha:** título nunca deixa palavra sozinha na última linha (`app/src/logic/texto.ts`); primeira abertura com título e texto do passo 3 ajustados.
+- **Corrigido no caminho:** resumo do guia do filho sem acento ("saude, licenca, beneficios") e o passo "Licenca paternidade" virou "Licença-paternidade" (o guia do bebê no site aponta pro título novo). Rótulos da barra de abas cortados embaixo no navegador.
+- **Conferido no preview** (375 por 812): primeira abertura (3 passos), Central, Guias, guia do filho, detalhe de pendência, Ficha, Ajustes e Sincronização, sem erro no console. Suíte 158, `tsc` limpo, site com 0 erro na trava.
+- **Fica pra próxima rodada:** ícones e desenhos à mão (barra de abas, +, telas vazias e erro), que no app pedem o desenho pré-renderizado (o filtro de traço do site não roda no React Native); tela de Documentos e tela da oferta da assinatura; ícone de loja e prints com o símbolo novo.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
