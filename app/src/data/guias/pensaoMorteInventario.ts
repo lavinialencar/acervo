@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+// Conteúdo do guia (passos, prazos, fontes) sob CC BY-SA 4.0, ver README.md "Licenças".
+
 import { Guia } from '../../types/modelo';
 
 // Fonte: docs/pesquisa/guia-pensao-morte-inventario.md, reconferido em fonte
@@ -69,11 +73,13 @@ export const guiaPensaoMorteInventario: Guia = {
     {
       titulo: 'Concluir o inventário',
       tipoPrazo: 'legal',
-      descricao: 'O inventário precisa terminar em até 12 meses do óbito, prorrogáveis pelo juiz.',
+      descricao: 'Depois de aberto, o inventário precisa terminar nos 12 meses seguintes. O juiz pode prorrogar.',
       fonte: 'CPC (Lei 13.105/2015), art. 611',
       url: 'http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm',
       consultadoEm: '2026-11-18',
-      prazoMesesAPartirDoEvento: 12,
+      // Sem prazoMesesAPartirDoEvento de propósito: o art. 611 diz "ultimando-se nos 12
+      // meses subsequentes" à instauração, não ao óbito. A data de abertura não é a do
+      // evento marcado, então este passo fica só pra consulta (correção de 29/11/2026).
     },
     {
       titulo: 'Inventário extrajudicial só sem testamento',

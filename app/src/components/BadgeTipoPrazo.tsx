@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TipoPrazo } from '../types/modelo';
-import { corSeloPrazo } from '../theme/tokens';
+import { corSeloPrazo, fonte } from '../theme/tokens';
 
 // Decisão de 05/10/2026: "o app nunca trata recomendação como obrigação".
 // Esse selo é o que torna essa regra visível na tela, não só no dado.
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
   texto: {
     fontSize: 10,
-    fontWeight: '700',
+    fontFamily: fonte.negrito,
     letterSpacing: 0.04,
   },
 });

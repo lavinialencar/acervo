@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 import { guias, getGuia } from './index';
 
 describe('getGuia', () => {
@@ -58,5 +61,15 @@ describe('integridade dos guias cadastrados', () => {
         expect(passo.consultadoEm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
     }
+  });
+
+  it('concluir o inventário não vence a partir do óbito (CPC art. 611: 12 meses depois de aberto)', () => {
+    const guia = guias.find((g) => g.id === 'pensao-morte-inventario');
+    const concluir = guia?.passos.find((p) => p.titulo === 'Concluir o inventário');
+    expect(concluir).toBeDefined();
+    expect(concluir?.prazoMesesAPartirDoEvento).toBeUndefined();
+    expect(concluir?.prazoDiasAPartirDoEvento).toBeUndefined();
+    const abrir = guia?.passos.find((p) => p.titulo === 'Abrir o inventário');
+    expect(abrir?.prazoMesesAPartirDoEvento).toBe(2);
   });
 });

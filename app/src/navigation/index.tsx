@@ -1,30 +1,84 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 import { CentralScreen } from '../screens/CentralScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
 import { GuiaDetalheScreen } from '../screens/GuiaDetalheScreen';
 import { FichaEmergenciaScreen } from '../screens/FichaEmergenciaScreen';
+import { AjustesScreen } from '../screens/AjustesScreen';
 import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
-import { RootStackParamList } from './types';
+import { PendenciaDetalheScreen } from '../screens/PendenciaDetalheScreen';
+import { RootStackParamList, TabParamList } from './types';
+import { cor, fonte } from '../theme/tokens';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+const Tab = createBottomTabNavigator<TabParamList>();
+
+type NomeAba = keyof TabParamList;
+
+const ICONE: Record<NomeAba, { ativo: keyof typeof Ionicons.glyphMap; inativo: keyof typeof Ionicons.glyphMap }> = {
+  Central: { ativo: 'home', inativo: 'home-outline' },
+  Guias: { ativo: 'list', inativo: 'list-outline' },
+  FichaEmergencia: { ativo: 'medkit', inativo: 'medkit-outline' },
+  Ajustes: { ativo: 'settings', inativo: 'settings-outline' },
+};
+
+const ROTULO: Record<NomeAba, string> = {
+  Central: 'Central',
+  Guias: 'Guias',
+  FichaEmergencia: 'Ficha',
+  Ajustes: 'Ajustes',
+};
+
+// Barra de baixo: 4 abas fixas (decisão de 24/11/2026, ela apontou a falta
+// dela). Sincronização saiu da barra e virou item dentro de Ajustes
+// (mapa de navegação de 24/11/2026: "Ajustes gerais" era só a aba Sync).
+function Abas() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: cor.no,
+        tabBarInactiveTintColor: cor.textoFracoMais,
+        tabBarLabelStyle: { fontFamily: fonte.semiNegrito, fontSize: 10.5, marginTop: -2 },
+        tabBarStyle: {
+          backgroundColor: cor.papel,
+          borderTopColor: cor.linha,
+          borderTopWidth: 1,
+          height: 58,
+          paddingBottom: 6,
+          paddingTop: 6,
+        },
+        tabBarIcon: ({ focused, color }) => {
+          const nomes = ICONE[route.name as NomeAba];
+          return <Ionicons name={focused ? nomes.ativo : nomes.inativo} size={22} color={color} />;
+        },
+      })}
+    >
+      <Tab.Screen name="Central" component={CentralScreen} options={{ tabBarLabel: ROTULO.Central }} />
+      <Tab.Screen name="Guias" component={GuiasScreen} options={{ tabBarLabel: ROTULO.Guias }} />
+      <Tab.Screen
+        name="FichaEmergencia"
+        component={FichaEmergenciaScreen}
+        options={{ tabBarLabel: ROTULO.FichaEmergencia }}
+      />
+      <Tab.Screen name="Ajustes" component={AjustesScreen} options={{ tabBarLabel: ROTULO.Ajustes }} />
+    </Tab.Navigator>
+  );
+}
 
 export function Navegacao() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen name="Central" component={CentralScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="Guias" component={GuiasScreen} options={{ title: 'Guias por evento' }} />
+        <Stack.Screen name="Abas" component={Abas} options={{ headerShown: false }} />
+        <Stack.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} options={{ title: '' }} />
         <Stack.Screen
-          name="GuiaDetalhe"
-          component={GuiaDetalheScreen}
+          name="PendenciaDetalhe"
+          component={PendenciaDetalheScreen}
           options={{ title: '' }}
-        />
-        <Stack.Screen
-          name="FichaEmergencia"
-          component={FichaEmergenciaScreen}
-          options={{ title: 'Ficha de emergência' }}
         />
         <Stack.Screen
           name="Sincronizacao"

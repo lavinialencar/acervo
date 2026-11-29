@@ -1,0 +1,197 @@
+<title>Acervo, 5 telas novas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --tinta: #15171C; --papel: #FFFFFF; --papel-fosco: #FAFAFB; --papel-fosco-forte: #F4F4F6;
+    --linha: #ECECEF; --texto-fraco: #5B5F68; --texto-fraco-mais: #8A8D94;
+    --no: #3A4DE8; --no-confirmado: #1F9D6C; --no-atencao: #E2A33B;
+    --legal-fundo: #FBEDD4; --legal-texto: #B9801E;
+    --fundo-pagina: #F4F4F6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --tinta: #F4F4F6; --papel: #1A1C22; --papel-fosco: #212329; --papel-fosco-forte: #272A31;
+      --linha: #33363E; --texto-fraco: #9EA2AC; --texto-fraco-mais: #767A84;
+      --legal-fundo: #3A2A10; --legal-texto: #F0B35C; --fundo-pagina: #0F1115;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --tinta: #F4F4F6; --papel: #1A1C22; --papel-fosco: #212329; --papel-fosco-forte: #272A31;
+    --linha: #33363E; --texto-fraco: #9EA2AC; --texto-fraco-mais: #767A84;
+    --legal-fundo: #3A2A10; --legal-texto: #F0B35C; --fundo-pagina: #0F1115;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo-pagina); color: var(--tinta);
+    font-family: 'Inter', system-ui, sans-serif;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 56px;
+  }
+  .envelope { max-width: 1240px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .sub { font-size: 13.5px; color: var(--texto-fraco); margin: 0 0 24px; max-width: 70ch; line-height: 1.5; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .num { font-size: 11px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .frame {
+    background: var(--papel); border: 1px solid var(--linha); border-radius: 28px;
+    padding: 16px 16px 0; min-height: 560px; display: flex; flex-direction: column;
+    box-shadow: 0 1px 0 var(--linha);
+  }
+  .conteudo { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+  .titulo-tela { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub-tela { font-size: 13px; color: var(--texto-fraco); line-height: 1.45; }
+  .chip { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--legal-fundo); color: var(--legal-texto); letter-spacing: 0.04em; width: fit-content; }
+  .card { border: 1px solid var(--linha); background: var(--papel-fosco); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .campo { border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--texto-fraco-mais); background: var(--papel); }
+  .btn { border-radius: 10px; padding: 13px; text-align: center; font-size: 14px; font-weight: 600; }
+  .btn.cheio { background: var(--tinta); color: var(--papel); }
+  .btn.fraco { color: var(--texto-fraco); }
+  .btn.fundo-fraco { background: var(--papel-fosco-forte); color: var(--tinta); }
+  .linha-h { height: 1px; background: var(--linha); }
+  .linha-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px; font-size: 14px; font-weight: 600; }
+  .linha-item .valor { font-size: 12.5px; color: var(--texto-fraco); font-weight: 500; }
+  .tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--linha); padding: 8px 0 14px; margin-top: auto; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; }
+  .tab svg { width: 20px; height: 20px; }
+  .tab.ativo { color: var(--no); }
+  .tab.inativo { color: var(--texto-fraco-mais); }
+  .simbolo { width: 72px; height: 72px; margin: 20px auto 4px; }
+  .pontos { display: flex; gap: 6px; justify-content: center; margin: 4px 0; }
+  .ponto { width: 6px; height: 6px; border-radius: 50%; background: var(--linha); }
+  .ponto.ativo { background: var(--tinta); }
+  .erro-icone { width: 56px; height: 56px; border-radius: 50%; background: #FBEDD4; display: flex; align-items: center; justify-content: center; margin: 40px auto 0; font-size: 24px; color: var(--no-atencao); font-weight: 800; }
+  footer { font-size: 12px; color: var(--texto-fraco-mais); border-top: 1px solid var(--linha); padding-top: 16px; margin-top: 32px; }
+</style>
+
+<div class="envelope">
+  <h1>Acervo, 5 telas novas em alta fidelidade</h1>
+  <p class="sub">Etapa 4 do discovery, com a identidade real do DESIGN.md: cor, Inter, barra de abas. Base pra construir no código depois de aprovado.</p>
+
+  <div class="grade">
+
+    <div>
+      <div class="num">1 · Primeira abertura</div>
+      <div class="frame">
+        <div class="conteudo" style="align-items:center; text-align:center;">
+          <svg class="simbolo" viewBox="0 0 100 100" fill="none">
+            <line x1="27" y1="33" x2="55" y2="21" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="27" y1="33" x2="31" y2="67" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="31" y1="67" x2="67" y2="75" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="55" y1="21" x2="75" y2="47" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="75" y1="47" x2="67" y2="75" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="27" cy="33" r="11" fill="#3A4DE8"/>
+            <circle cx="55" cy="21" r="8" fill="#1F9D6C"/>
+            <circle cx="75" cy="47" r="9" fill="#E2A33B"/>
+            <circle cx="31" cy="67" r="7" fill="var(--tinta)"/>
+            <circle cx="67" cy="75" r="13" fill="#3A4DE8"/>
+          </svg>
+          <div class="titulo-tela">Prazo com fonte, não achismo.</div>
+          <div class="sub-tela">Cada passo vem de lei, decreto ou site oficial, com data de conferência. Tudo fica neste aparelho, nunca na nuvem.</div>
+          <div class="pontos"><span class="ponto ativo"></span><span class="ponto"></span><span class="ponto"></span></div>
+          <div style="flex:1"></div>
+          <div class="btn cheio" style="width:100%">Começar</div>
+          <div class="btn fraco" style="width:100%">Pular</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="num">2 · Detalhe da pendência</div>
+      <div class="frame">
+        <div class="conteudo">
+          <div class="sub-tela">‹ Central</div>
+          <div class="titulo-tela">Incluir no plano de saúde</div>
+          <span class="chip">LEGAL</span>
+          <div class="sub-tela">Vence em 18/12/2026 · faltam 24 dias</div>
+          <div class="linha-h"></div>
+          <div class="card">
+            <div class="sub-tela" style="font-weight:600; color:var(--tinta)">De qual guia veio</div>
+            <div class="sub-tela">Filho: do parto ao primeiro ano › passo 2</div>
+          </div>
+          <div class="campo">Nota (opcional)</div>
+          <div style="flex:1"></div>
+          <div class="btn cheio">Marcar concluída</div>
+          <div class="btn fundo-fraco">Adiar data</div>
+          <div class="btn fraco" style="color:#B9801E">Apagar</div>
+        </div>
+        <div class="tabs">
+          <div class="tab ativo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v9h-5v-6H10v6H5v-9H3z"/></svg>Central</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="4" height="4"/><rect x="9" y="5" width="12" height="2"/><rect x="3" y="11" width="4" height="4"/><rect x="9" y="12" width="12" height="2"/><rect x="3" y="17" width="4" height="4"/><rect x="9" y="19" width="12" height="2"/></svg>Guias</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16v12H4z" opacity=".3"/><path d="M12 2l9 5-9 5-9-5z"/><path d="M4 9v10h16V9l-8 4.5z"/></svg>Ficha</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M5 9a7 7 0 0112-4M19 15a7 7 0 01-12 4"/></svg>Sync</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="num">3 · Ajustes gerais</div>
+      <div class="frame">
+        <div class="conteudo">
+          <div class="titulo-tela">Ajustes</div>
+          <div class="linha-item">Sincronização entre aparelhos<span class="valor">›</span></div>
+          <div class="linha-h"></div>
+          <div class="linha-item">Tema<span class="valor">Automático ›</span></div>
+          <div class="linha-h"></div>
+          <div class="linha-item">Exportar meus dados<span class="valor">›</span></div>
+          <div class="linha-h"></div>
+          <div class="linha-item">Sobre o Acervo<span class="valor">v0.1 ›</span></div>
+          <div class="linha-h"></div>
+          <div class="linha-item" style="color:#B9801E">Apagar todos os dados<span class="valor">›</span></div>
+          <div style="flex:1"></div>
+          <div class="sub-tela" style="text-align:center">código aberto, GPL-3.0</div>
+        </div>
+        <div class="tabs">
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v9h-5v-6H10v6H5v-9H3z"/></svg>Central</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="4" height="4"/><rect x="9" y="5" width="12" height="2"/><rect x="3" y="11" width="4" height="4"/><rect x="9" y="12" width="12" height="2"/><rect x="3" y="17" width="4" height="4"/><rect x="9" y="19" width="12" height="2"/></svg>Guias</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16v12H4z" opacity=".3"/><path d="M12 2l9 5-9 5-9-5z"/><path d="M4 9v10h16V9l-8 4.5z"/></svg>Ficha</div>
+          <div class="tab ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M5 9a7 7 0 0112-4M19 15a7 7 0 01-12 4"/></svg>Sync</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="num">4 · Buscar guia novo</div>
+      <div class="frame">
+        <div class="conteudo">
+          <div class="titulo-tela">Guias por evento</div>
+          <div class="campo">🔎 buscar por evento (ex. "casei")</div>
+          <div class="linha-h"></div>
+          <div class="card" style="align-items:center; text-align:center; padding:20px 14px;">
+            <div style="font-size:13px; font-weight:600;">Ainda não temos esse guia</div>
+            <div class="sub-tela">Guia sem fonte legal conferida é pior que guia nenhum, por isso só os 12 já checados estão aqui.</div>
+          </div>
+          <div class="campo">conta o que aconteceu, a gente avisa quando sair</div>
+          <div style="flex:1"></div>
+          <div class="btn cheio">Avisar quando tiver</div>
+        </div>
+        <div class="tabs">
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v9h-5v-6H10v6H5v-9H3z"/></svg>Central</div>
+          <div class="tab ativo"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="4" height="4"/><rect x="9" y="5" width="12" height="2"/><rect x="3" y="11" width="4" height="4"/><rect x="9" y="12" width="12" height="2"/><rect x="3" y="17" width="4" height="4"/><rect x="9" y="19" width="12" height="2"/></svg>Guias</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16v12H4z" opacity=".3"/><path d="M12 2l9 5-9 5-9-5z"/><path d="M4 9v10h16V9l-8 4.5z"/></svg>Ficha</div>
+          <div class="tab inativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M5 9a7 7 0 0112-4M19 15a7 7 0 01-12 4"/></svg>Sync</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="num">5 · Erro genérico</div>
+      <div class="frame">
+        <div class="conteudo" style="align-items:center; text-align:center;">
+          <div class="erro-icone">!</div>
+          <div class="titulo-tela" style="font-size:17px">Não deu pra carregar</div>
+          <div class="sub-tela">Algo falhou ao ler seus dados neste aparelho. Nada foi perdido.</div>
+          <div style="flex:1"></div>
+          <div class="btn cheio" style="width:100%">Tentar de novo</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Rascunho de 25/11/2026, pra aprovar antes de entrar no código. Símbolo e cor batem com `docs/design/producao/simbolo-acervo.svg` e o `DESIGN.md` aprovado em 19/11.</footer>
+</div>

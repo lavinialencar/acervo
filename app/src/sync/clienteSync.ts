@@ -1,10 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Orquestra o pareamento e a sincronização de verdade: chama o servidor
 // (sync-server/), cifra/decifra (criptografia.ts) e grava no banco local
 // (../db). A chave de cifra e o token do aparelho ficam no SecureStore do
 // sistema (Keychain/Keystore), nunca em texto puro.
 import * as SecureStore from 'expo-secure-store';
 import { cifrar, decifrar } from './criptografia';
-import { gerarCodigoPareamento, interpretarCodigoPareamento, CodigoPareamento } from './pareamento';
+import { gerarCodigoPareamento, interpretarCodigoPareamento, calcularVerificador, CodigoPareamento } from './pareamento';
 import { paraBase32, deBase32 } from './base32';
 import { listarPendenciasParaSync, aplicarPendenciaDoSync, PendenciaRow } from '../db';
 
@@ -48,7 +51,7 @@ export async function parearComoPrimeiroAparelho(
   const resposta = await fetch(`${baseUrl}/pareamento/iniciar`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ householdId: dados.householdId }),
+    body: JSON.stringify({ householdId: dados.householdId, verificador: calcularVerificador(dados.chave) }),
   });
   if (!resposta.ok) {
     throw new Error(`Não consegui iniciar o pareamento (código ${resposta.status}).`);
@@ -72,7 +75,7 @@ export async function parearComCodigo(codigo: string, baseUrl: string = SYNC_API
   const resposta = await fetch(`${baseUrl}/pareamento/entrar`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ householdId: dados.householdId }),
+    body: JSON.stringify({ householdId: dados.householdId, verificador: calcularVerificador(dados.chave) }),
   });
   if (!resposta.ok) {
     throw new Error(`Código não encontrado ou inválido (código ${resposta.status}).`);

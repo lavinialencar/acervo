@@ -8,7 +8,7 @@ import {
   sincronizar,
   desparear,
 } from '../sync/clienteSync';
-import { cor, raio } from '../theme/tokens';
+import { cor, fonte, raio } from '../theme/tokens';
 
 type Modo = 'carregando' | 'nao_pareado' | 'escolher_entrar' | 'pareado';
 
@@ -159,7 +159,7 @@ export function SincronizacaoScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel, padding: 20, paddingTop: 32 },
-  titulo: { fontSize: 22, fontWeight: '800', color: cor.tinta, letterSpacing: -0.2 },
+  titulo: { fontSize: 22, fontFamily: fonte.extraNegrito, color: cor.tinta, letterSpacing: -0.2 },
   explicacao: { fontSize: 13, color: cor.textoFraco, marginTop: 8, marginBottom: 24, lineHeight: 19 },
   bloco: { gap: 12 },
   rotulo: { fontSize: 12, color: cor.textoFraco },
@@ -179,23 +179,23 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
   },
-  botaoPrimarioTexto: { color: cor.papel, fontWeight: '600', fontSize: 14 },
+  botaoPrimarioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 14 },
   botaoSecundario: {
     backgroundColor: cor.papelFoscoForte,
     borderRadius: raio.pequeno,
     paddingVertical: 14,
     alignItems: 'center',
   },
-  botaoSecundarioTexto: { color: cor.tinta, fontWeight: '600', fontSize: 14 },
+  botaoSecundarioTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
   botaoPerigo: { paddingVertical: 14, alignItems: 'center' },
-  botaoPerigoTexto: { color: '#B9801E', fontWeight: '600', fontSize: 13 },
+  botaoPerigoTexto: { color: '#B9801E', fontFamily: fonte.semiNegrito, fontSize: 13 },
   cartaoCodigo: {
     backgroundColor: cor.tinta,
     borderRadius: raio.card,
     padding: 16,
   },
   cartaoCodigoRotulo: { color: '#9DA0A8', fontSize: 11, marginBottom: 8 },
-  cartaoCodigoTexto: { color: cor.papel, fontSize: 16, fontWeight: '700', letterSpacing: 0.5 },
+  cartaoCodigoTexto: { color: cor.papel, fontSize: 16, fontFamily: fonte.negrito, letterSpacing: 0.5 },
   cartaoCodigoAviso: { color: '#9DA0A8', fontSize: 11, marginTop: 10 },
   resultado: { fontSize: 12.5, color: cor.textoFraco, textAlign: 'center' },
 });

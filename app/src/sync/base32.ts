@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Crockford Base32: sem 0/O, 1/I/L confundíveis, bom pra código digitado à
 // mão. https://www.crockford.com/base32.html
 const ALFABETO = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';

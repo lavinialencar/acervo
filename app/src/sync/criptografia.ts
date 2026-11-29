@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Cifra de ponta a ponta do sync (decisão de 22-23/11/2026, DECISOES.md): o
 // servidor de sync nunca vê o conteúdo, só o blob cifrado. AES-256-GCM via
 // @noble/ciphers (puro JS, auditado, sem dependência nativa) e aleatoriedade

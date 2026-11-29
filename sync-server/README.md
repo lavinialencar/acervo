@@ -48,8 +48,8 @@ vai chamar.
 
 | Rota | O que faz |
 |---|---|
-| `POST /pareamento/iniciar` | Primeiro aparelho cria a "casa", recebe um token de aparelho |
-| `POST /pareamento/entrar` | Aparelho seguinte entra numa casa existente, recebe seu próprio token |
+| `POST /pareamento/iniciar` | Primeiro aparelho cria a "casa" (manda `householdId` e `verificador`), recebe um token de aparelho |
+| `POST /pareamento/entrar` | Aparelho seguinte entra numa casa existente, provando que tem a chave (mesmo `verificador`), recebe seu próprio token |
 | `PUT /sync` | Envia o blob cifrado mais recente (autenticado por `Authorization: Bearer <token>`) |
 | `GET /sync` | Baixa o blob cifrado mais recente da casa |
 

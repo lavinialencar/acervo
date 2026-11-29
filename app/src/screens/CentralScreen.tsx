@@ -1,23 +1,27 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, FlatList, Pressable, StyleSheet, RefreshControl } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { listarPendencias, concluirPendencia, PendenciaRow } from '../db';
+import { listarPendencias, PendenciaRow } from '../db';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
-import { RootStackParamList } from '../navigation/types';
-import { cor, raio } from '../theme/tokens';
+import { TelaErro } from '../components/TelaErro';
+import { NavegacaoAba } from '../navigation/types';
+import { cor, fonte, raio } from '../theme/tokens';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
 export function CentralScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<NavegacaoAba<'Central'>>();
   const [pendencias, setPendencias] = useState<PendenciaRow[]>([]);
   const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState(false);
 
   const carregar = useCallback(async () => {
     setCarregando(true);
+    setErro(false);
     try {
       setPendencias(await listarPendencias());
+    } catch {
+      setErro(true);
     } finally {
       setCarregando(false);
     }
@@ -28,6 +32,8 @@ export function CentralScreen() {
       carregar();
     }, [carregar])
   );
+
+  if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
   return (
     <View style={styles.container}>
@@ -55,10 +61,6 @@ export function CentralScreen() {
         </Pressable>
       </View>
 
-      <Pressable style={styles.linkSincronizacao} onPress={() => navigation.navigate('Sincronizacao')}>
-        <Text style={styles.linkSincronizacaoTexto}>Sincronização entre aparelhos</Text>
-      </Pressable>
-
       <FlatList
         data={pendencias}
         keyExtractor={(item) => item.id}
@@ -73,7 +75,10 @@ export function CentralScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <Pressable style={styles.cartao} onPress={() => concluirPendencia(item.id).then(carregar)}>
+          <Pressable
+            style={styles.cartao}
+            onPress={() => navigation.navigate('PendenciaDetalhe', { id: item.id })}
+          >
             <View style={styles.cartaoPonto} />
             <View style={styles.cartaoTexto}>
               <Text style={styles.cartaoTitulo}>{item.titulo}</Text>
@@ -96,20 +101,18 @@ function formatarData(iso: string): string {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 4 },
-  titulo: { fontSize: 28, fontWeight: '800', letterSpacing: -0.3, color: cor.tinta },
+  titulo: { fontSize: 28, fontFamily: fonte.extraNegrito, letterSpacing: -0.3, color: cor.tinta },
   subtitulo: { fontSize: 14, color: cor.textoFraco, marginTop: 4 },
   atalhos: { flexDirection: 'row', gap: 10, paddingHorizontal: 24, paddingTop: 18, paddingBottom: 6 },
   atalho: { flex: 1, borderRadius: raio.card, padding: 16, minHeight: 72, justifyContent: 'flex-end' },
   atalhoPrimario: { backgroundColor: cor.no },
   atalhoSecundario: { backgroundColor: cor.papelFoscoForte },
-  atalhoTextoPrimario: { color: cor.papel, fontWeight: '600', fontSize: 14 },
-  atalhoTextoSecundario: { color: cor.tinta, fontWeight: '600', fontSize: 14 },
-  linkSincronizacao: { paddingHorizontal: 24, paddingTop: 12, paddingBottom: 4 },
-  linkSincronizacaoTexto: { fontSize: 12.5, color: cor.textoFraco, fontWeight: '600' },
+  atalhoTextoPrimario: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  atalhoTextoSecundario: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
   lista: { paddingTop: 8, paddingBottom: 24 },
   listaVazia: { flexGrow: 1, justifyContent: 'center' },
   vazio: { alignItems: 'center', padding: 32 },
-  vazioTexto: { fontSize: 16, fontWeight: '600', color: cor.tinta },
+  vazioTexto: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta },
   vazioSubtexto: { fontSize: 13, color: cor.textoFraco, marginTop: 6, textAlign: 'center' },
   cartao: {
     flexDirection: 'row',
@@ -126,7 +129,7 @@ const styles = StyleSheet.create({
   },
   cartaoPonto: { width: 10, height: 10, borderRadius: 5, backgroundColor: cor.no, marginTop: 5 },
   cartaoTexto: { flex: 1 },
-  cartaoTitulo: { fontSize: 15, fontWeight: '600', color: cor.tinta },
+  cartaoTitulo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
   cartaoDescricao: { fontSize: 12.5, color: cor.textoFracoMais, marginTop: 2 },
   cartaoData: { fontSize: 12.5, color: cor.textoFracoMais, marginTop: 4 },
 });
