@@ -735,10 +735,6 @@
         },
         {
           "guia": "como-registrar-marca-no-inpi",
-          "passo": "Marca aprovada: pagar a taxa de concessão"
-        },
-        {
-          "guia": "como-registrar-marca-no-inpi",
           "passo": "Pedido negado: 60 dias pra recorrer"
         }
       ]
@@ -1109,6 +1105,17 @@
         {
           "guia": "transferencia-de-veiculo-prazo",
           "passo": "Débitos e multas quitados antes"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reitera-informacao-sobre-isencao-do-pagamento-da-taxa-de-concessao-em-marcas",
+      "fonte": "INPI, notícia \"INPI reitera informação sobre isenção do pagamento da taxa de concessão em marcas\"",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Marca aprovada: a concessão sai sozinha"
         }
       ]
     },
@@ -5086,14 +5093,14 @@
           "conferidoEm": "2026-10-05"
         },
         {
-          "passo": "Recurso ao CETRAN",
-          "sustenta": "Se a JARI negar, há 30 dias contados da decisão dela pra recorrer ao CETRAN. O CETRAN tem até 24 meses pra julgar. Se não julgar nesse prazo, o órgão perde o direito de punir.",
+          "passo": "Recurso à segunda instância",
+          "sustenta": "Se a JARI negar, há 30 dias contados da decisão dela pra recorrer. Multa de órgão estadual ou municipal, como o Detran, o DER e a prefeitura, vai ao CETRAN do estado. Multa de órgão da União, como a PRF e o DNIT, vai a um colegiado especial de presidentes de JARI. A segunda instância tem até 24 meses pra julgar; se não julgar nesse prazo, o órgão perde o direito de punir.",
           "prazo": "30 dias",
           "tipoPrazo": "legal",
-          "fonte": "CTB art. 289-A",
+          "fonte": "CTB arts. 288, 289 e 289-A",
           "link": null,
           "status": "lido",
-          "conferidoEm": "2026-10-05"
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Quantos pontos suspendem a CNH",
@@ -5108,7 +5115,6 @@
       ],
       "naoVerificado": [
         "Prazo de prescrição da pontuação em aplicação estadual e municipal (a Lei 9.873/1999 fixa 5 anos, 3 se o processo ficar parado, mas a aplicação local não foi confirmada)",
-        "Se dá pra parcelar multa de trânsito e em que condições.",
         "Se multa de trânsito vencida pode ir pra cadastro de inadimplentes.",
         "O canal online de defesa e recurso de cada órgão, Detran-PA incluído."
       ]
@@ -5485,7 +5491,6 @@
       ],
       "naoVerificado": [
         "Se abrir MEI tem custo.",
-        "Se dívida no nome (nome sujo) impede abrir MEI.",
         "O passo a passo oficial do Portal do Empreendedor: a página bloqueou a leitura com verificação anti-robô.",
         "A lista de atividades (CNAE) permitidas pro MEI, que fica numa resolução do Comitê Gestor do Simples Nacional.",
         "Se existe lei federal que nomeie o RPA como documento próprio.",
@@ -5781,7 +5786,7 @@
         },
         {
           "passo": "Estabilidade: da confirmação da gravidez até 5 meses após o parto",
-          "sustenta": "Nesse período, a gestante não pode ser demitida sem justa causa. Vale mesmo que a empresa não soubesse da gravidez e mesmo em contrato por prazo determinado.",
+          "sustenta": "Nesse período, a gestante não pode ser demitida sem justa causa. O STF entende que isso vale mesmo que a empresa não soubesse da gravidez (Tema 497).",
           "prazo": "até 5 meses após o parto",
           "tipoPrazo": "legal",
           "fonte": "ADCT, art. 10, II, \"b\"; CLT, art. 391-A",
@@ -5851,6 +5856,7 @@
         }
       ],
       "naoVerificado": [
+        "Se a estabilidade vale em contrato por prazo determinado, como o de experiência ou o temporário: não lemos as decisões dos tribunais sobre isso.",
         "O texto literal do art. 10, II, \"b\", do ADCT, que garante a estabilidade: conferimos só pela citação dele na CLT.",
         "Se a Rede Alyne, com 7 consultas, já substituiu em todo o país o padrão de 6 consultas da Rede Cegonha.",
         "Se parto prematuro ou complicação da gravidez conta como urgência no plano, com carência de 24 horas: só achamos isso em terceiros.",
@@ -5889,7 +5895,7 @@
         },
         {
           "passo": "Fazer o pedido e pagar a taxa",
-          "sustenta": "O pedido é feito num formulário on-line do INPI, com o pagamento de uma taxa, que o INPI chama de retribuição. Guarde o comprovante. A gente não cita valor: confira no site do INPI.",
+          "sustenta": "O pedido é feito num formulário on-line do INPI, com o pagamento de uma taxa, que o INPI chama de retribuição. Guarde o comprovante. O valor está na tabela de retribuições do INPI (veja as perguntas no fim deste guia).",
           "prazo": null,
           "tipoPrazo": "sem_prazo",
           "fonte": "Orientação de terceiros, sem norma do INPI lida",
@@ -5928,14 +5934,14 @@
           "conferidoEm": "2026-11-18"
         },
         {
-          "passo": "Marca aprovada: pagar a taxa de concessão",
-          "sustenta": "Se o pedido for deferido, sai a concessão do registro. Pra ele entrar em vigor, é preciso pagar a taxa de concessão. O prazo pra esse pagamento não está na nossa pesquisa: confira no aviso do INPI.",
+          "passo": "Marca aprovada: a concessão sai sozinha",
+          "sustenta": "Se o pedido for deferido, a concessão do registro sai sozinha. Segundo o INPI, pros pedidos deferidos a partir da Revista nº 2.842, de 24/06/2025, não existe mais taxa de concessão: a concessão ocorre automaticamente depois do deferimento.",
           "prazo": null,
-          "tipoPrazo": "regulamento",
-          "fonte": "INPI, Guia Básico do Pedido de Marca",
-          "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INPI, notícia \"INPI reitera informação sobre isenção do pagamento da taxa de concessão em marcas\"",
+          "link": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reitera-informacao-sobre-isencao-do-pagamento-da-taxa-de-concessao-em-marcas",
           "status": "lido",
-          "conferidoEm": "2026-11-18"
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Pedido negado: 60 dias pra recorrer",
@@ -6011,9 +6017,6 @@
       "naoVerificado": [
         "O tempo médio de análise de um pedido de marca hoje: não achamos um número oficial e atual do INPI.",
         "Se a proteção da marca vale desde a data do pedido, antes do registro sair.",
-        "Se dá pra fazer o pedido sem advogado ou procurador.",
-        "O valor das taxas do INPI e se existe desconto ou isenção.",
-        "O prazo pra pagar a taxa de concessão depois que a marca é aprovada.",
         "As regras pra registrar só o nome, só o logotipo ou os dois juntos.",
         "O que acontece com a marca depois dos 6 meses de graça sem renovação: terceiros citam o art. 142 da Lei 9.279/1996, que não conferimos.",
         "Se existe regra brasileira sobre o uso do símbolo TM.",

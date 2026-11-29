@@ -60,12 +60,12 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
-      titulo: 'Recurso ao CETRAN',
+      titulo: 'Recurso à segunda instância',
       tipoPrazo: 'legal',
       descricao:
-        '30 dias a partir da decisão da JARI. Julgamento em até 24 meses; se não julgar nesse prazo, prescreve a pretensão punitiva.',
-      fonte: 'CTB art. 289-A',
-      consultadoEm: '2026-10-05',
+        '30 dias a partir da decisão da JARI. Multa de órgão estadual ou municipal vai ao CETRAN; multa de órgão da União, como a PRF e o DNIT, vai a um colegiado especial de presidentes de JARI. Julgamento em até 24 meses; se não julgar nesse prazo, prescreve a pretensão punitiva.',
+      fonte: 'CTB arts. 288, 289 e 289-A',
+      consultadoEm: '2026-11-29',
     },
     {
       titulo: 'Pontuação na CNH',
