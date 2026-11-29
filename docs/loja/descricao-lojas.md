@@ -5,17 +5,20 @@
 ## Nome, título da ficha e subtítulo
 
 - **Nome do app:** Acervo
-- **Título da ficha de loja (App Store e Google Play, até 30 caracteres):** Acervo: Prazos e Documentos (28/30)
-- **Subtítulo (App Store, até 30 caracteres):** Multas, leis e certidões (25/30). Escolhido pra não repetir palavra que já está no título ("prazos", "documentos"), maximizando termo novo indexado pela busca.
+- **Título da ficha de loja (App Store e Google Play, até 30 caracteres):** Acervo: Documentos e Prazos (27/30). Ordem trocada em 29/11/2026, aprovada por ela ("Fecha a proposta"): "documentos" puxa a busca de vencimento de documento.
+- **Subtítulo (App Store, até 30 caracteres):** Vencimento, certidão, rescisão (30/30), desde 29/11/2026. Sai "Multas, leis e certidões": em "multas" o topo da busca é de apps fortes do ramo; em "vencimento de documentos" o topo tem apps com 0 a 4 avaliações. Não repete palavra do título.
 - **Categoria sugerida:** Produtividade (App Store) / Produtividade (Google Play)
 
-## Preço (decisão de 29/11/2026, revisando a de 22/11)
+## Preço (decisão final de 29/11/2026)
 
 - **Assinatura mensal de sincronização:** R$ 12,97.
-- **Assinatura anual:** R$ 129 (12 meses no mensal dão R$ 155,64; quem assina o ano economiza uns 17%).
-- **Vitalício (pagamento único, sincronização pra sempre):** R$ 297 (2,3 anos do anual).
-- O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga. Por que mudou: a pesquisa de preço de 29/11 (pesquisa interna) achou plano anual em todo concorrente da App Store do Brasil, mensal de R$ 7,90 a R$ 15,99 e vitalício até R$ 149,90. Ela escolheu ter o anual e subir o vitalício pra casa dos R$ 300, pra ele não esvaziar a assinatura; o mensal subiu pra R$ 12,97 pra o anual valer a pena (com R$ 10, 12 meses davam R$ 120, menos que o anual).
-- **Antes (22/11/2026):** R$ 10/mês e R$ 149 vitalício, sem anual.
+- **Assinatura anual:** R$ 99,90 (12 meses no mensal dão R$ 155,64; quem assina o ano economiza uns 36%).
+- **Vitalício (pagamento único, sincronização pra sempre):** R$ 197 (cerca de 2 anos do anual).
+- **Desconto em data forte** (Ano Novo, Black Friday) por cima do anual ou do vitalício, nunca um preço novo de tabela.
+- **Plano família:** próximo degrau, sem preço ainda.
+- O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga.
+- **Por que esses:** na App Store do Brasil, todo app parecido tem plano anual; o mensal vai de R$ 7,90 a R$ 15,99, o anual de R$ 32,99 a R$ 129,90 e o vitalício até R$ 149,90. O anual de R$ 99,90 fica no meio do mercado.
+- **Histórico:** R$ 10/mês e R$ 149 vitalício (22/11/2026); depois R$ 129/ano e R$ 297 vitalício (29/11/2026, de manhã), trocados no mesmo dia por estes, decisão dela ("Vale 99,90 e 197").
 
 ## Descrição curta (Google Play, até 80 caracteres)
 
@@ -44,8 +47,10 @@
 ## Palavras-chave (App Store, até 100 caracteres, separadas por vírgula, sem repetir palavra do título/subtítulo)
 
 ```
-recem-nascido,registro,inventario,recurso,cnh,ficha,medica,emergencia,cartorio,clt,sus,obito,pezinho
+carteira,validade,controle,lembrete,cnh,ipva,multas,fgts,segunda,via,nascimento,trabalhista,eleitor
 ```
+
+(99/100 caracteres, desde 29/11/2026, aprovado por ela. "Multas" saiu do subtítulo e entrou aqui. A lista anterior era: recem-nascido,registro,inventario,recurso,cnh,ficha,medica,emergencia,cartorio,clt,sus,obito,pezinho.)
 
 (100/100 caracteres. Vieram de pesquisa real do que o brasileiro digita no Google e nas lojas, não de suposição.)
 
