@@ -397,7 +397,7 @@ Pedido do coordenador do Acervo, com a fala dela ("e o que mais? bora evoluir"):
 - **Conferido no preview, em 375 px:** Central, lista vazia, guardar com validade e anexo, pendência na Central, caminho até o documento, abrir o arquivo, documento vencido e apagar até a Central vazia. Sem erro novo no console.
 - **Fica pro próximo passo:** câmera e galeria direto no app de loja (`expo-image-picker`, com o texto de permissão da Apple), a oferta da assinatura ao guardar o primeiro documento (`docs/loja/lancamento.md`), e o desenho à mão da tela vazia.
 
-## 29/11/2026, parte 23: web app primeiro, lojas depois
+## 29/11/2026, parte 24: web app primeiro, lojas depois
 Respostas dela à lista do que é dela, pelo coordenador do Acervo.
 - **Foco no web app** ("será focado em web app"): o Acervo estreia no navegador. D-U-N-S, contas Apple e Google, conta Expo e as chaves das lojas no RevenueCat saem da lista de agora e voltam quando o web app tiver venda. O que se perde e o que se ganha, com fonte, em `docs/loja/lancamento.md`, seção "Ordem nova".
 - **E-mail do RevenueCat confirmado** por ela ("confirmei o email"). O RevenueCat fica pras lojas.
