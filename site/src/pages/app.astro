@@ -1,47 +1,266 @@
 ---
+// Página do app: tudo o que o app faz, tirado do código do app (app/src, inventário de 29/11/2026).
+// Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". O que ainda não existe no
+// código (web app no ar, lojas, compra da sincronização) aparece como "em breve", sem data e sem preço.
+// As telas são ilustrações feitas em HTML no visual do app, com datas de exemplo.
 import Base from "../layouts/Base.astro";
+import BotaoApp from "../components/BotaoApp.astro";
+import { APP_WEB_URL } from "../data/config";
+import { guias as guiasApp } from "../../../app/src/data/guias";
+import { guias } from "../guias";
+
+const nApp = guiasApp.length;
 const dados = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
-  operatingSystem: "Android, iOS", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+  operatingSystem: "Android, iOS, navegador", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
   description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." }];
-const fotos = [
-  ["01-central", "Central: as pendências com a data de vencimento"],
-  ["04-marcar-evento", "Marcar um evento: o app calcula os prazos"],
-  ["02-guias", "Guias por evento da vida"],
+const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const pendencias = [
+  { t: "Fazer o teste do pezinho", f: "Ministério da Saúde", d: "vence em 04/12/2026", tipo: "pratica", selo: "recomendação" },
+  { t: "Registrar o bebê no cartório", f: "Lei 6.015/1973, art. 50", d: "vence em 14/12/2026", tipo: "legal", selo: "prazo da lei" },
+  { t: "Incluir o bebê no plano de saúde", f: "Lei 9.656/1998, art. 12", d: "vence em 29/12/2026", tipo: "legal", selo: "prazo da lei" },
 ];
 ---
-<Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis e de código aberto." caminho="/app" dados={dados}>
-  <section class="miolo heroi">
-    <h1>Sua papelada, em dia.</h1>
-    <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido.</p>
+<Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis, sem conta e de código aberto." caminho="/app" dados={dados}>
+  <section class="miolo topo-app">
+    <div class="topo-txt">
+      <h1>Sua papelada, em dia.</h1>
+      <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido. Depois avisa antes de vencer.</p>
+      <div class="topo-acao">
+        {APP_WEB_URL ? <BotaoApp /> : <p class="em-breve">Chega em breve no navegador, na App Store e no Google Play. Grátis, sem conta.</p>}
+        <a class="botao" href="/guias">Ver os guias agora<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      </div>
+    </div>
+    <figure class="cel" aria-label="Ilustração da Central do app, com datas de exemplo">
+      <div class="cel-tela">
+        <p class="cel-t">Sua papelada, em dia.</p>
+        <p class="cel-s">3 coisas pra resolver</p>
+        {pendencias.map((p) => (
+          <div class="cel-card">
+            <span class={`no ${p.tipo}`} aria-hidden="true"></span>
+            <span class="cel-c"><strong>{p.t}</strong><span>{p.f}</span><span class="cel-d"><em class="num">{p.d}</em><span class={`selo ${p.tipo}`}>{p.selo}</span></span></span>
+          </div>
+        ))}
+        <span class="cel-mais" aria-hidden="true">+</span>
+      </div>
+      <figcaption>Ilustração da Central, com datas de exemplo.</figcaption>
+    </figure>
   </section>
-  <section class="miolo fotos" aria-label="Telas do app">
-    {fotos.map(([f, alt]) => <figure><img src={`/app/${f}.jpg`} alt={alt} width="416" height="900" loading="lazy" decoding="async" /><figcaption>{alt}</figcaption></figure>)}
+
+  <section class="miolo passos" aria-labelledby="passos-t">
+    <h2 id="passos-t">Como funciona</h2>
+    <ol class="trilho-passos" role="list">
+      <li><span class="n" aria-hidden="true">1</span><h3>Escolha o que aconteceu</h3><p>São {nApp} guias no app, por momento da vida: filho, morte na família, multa, mudança, rescisão, golpe. Dá pra buscar pelo nome.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Marque a data</h3><p>Nos guias com prazo que conta de um dia, você marca quando aconteceu e o app calcula cada vencimento. As pendências vão pra Central.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Receba o aviso</h3><p>No celular, às 9h: 7 dias antes, na véspera e no dia. Tocar no aviso abre a pendência com o que fazer.</p></li>
+    </ol>
   </section>
-  <section class="miolo pilares" aria-labelledby="pil-t">
-    <h2 id="pil-t">O que o Acervo promete</h2>
-    <ul role="list">
-      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no seu aparelho. Sem conta, sem e-mail pra confirmar. Nunca guarda senha.</p></li>
-      <li><h3>Grátis e de código aberto</h3><p>Sem anúncio, sem comissão de indicação. Nunca empurra a compra de nada.</p></li>
-      <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Não recomenda seguro nem plano.</p></li>
-      <li><h3>Toda regra, com fonte</h3><p>Lei, norma ou recomendação, nunca misturadas, sempre com a data da conferência.</p></li>
+
+  <section class="miolo recursos" aria-labelledby="rec-t">
+    <h2 id="rec-t">Tudo o que o app faz</h2>
+    <p class="rec-nota">As telas desta página são ilustrações, com dados de exemplo.</p>
+
+    <article class="rec">
+      <div class="rec-txt">
+        <h3>Central de pendências</h3>
+        <p>Tudo o que você tem pra resolver, do vencimento mais perto pro mais longe. Cada pendência mostra a fonte e o selo do prazo: prazo da lei, regra do órgão, recomendação ou sem prazo.</p>
+        <ul role="list"><li>Marcar como concluída</li><li>Adiar 7 dias</li><li>Voltar pro guia ou pro documento de onde a pendência veio</li></ul>
+      </div>
+      <div class="rec-ilu" aria-hidden="true">
+        <div class="mini">
+          <p class="mini-t">Registrar o bebê no cartório</p>
+          <p class="mini-f">Lei 6.015/1973, art. 50</p>
+          <p class="mini-d num">vence em 14/12/2026 <span class="selo legal">prazo da lei</span></p>
+          <div class="mini-b"><span>Marcar concluída</span><span>Adiar 7 dias</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="rec-txt">
+        <h3>{nApp} guias, com a fonte em cada passo</h3>
+        <p>Cada guia é uma linha do tempo: o prazo de cada passo, os documentos, a lei ou o órgão de onde a regra saiu e a data em que a gente conferiu. O que não deu pra conferir aparece escrito. Funciona sem internet.</p>
+        <ul role="list"><li>Busca pelo nome do guia</li><li>Link pra fonte oficial de cada passo</li><li>Não achou o seu caso? Dá pra guardar o pedido no aparelho</li></ul>
+      </div>
+      <div class="rec-ilu" aria-hidden="true">
+        <ol class="mini-linha" role="list">
+          <li><span class="no legal"></span><b>Até 15 dias</b><span>Registrar o bebê</span></li>
+          <li><span class="no legal"></span><b>Até 30 dias</b><span>Incluir no plano de saúde</span></li>
+          <li><span class="no pratica"></span><b>Até 5 dias</b><span>Teste do pezinho</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="rec-txt">
+        <h3>Seus documentos, com a validade</h3>
+        <p>RG ou CIN, CPF, CNH, passaporte, título, certidões, carteira de trabalho, documento do carro, comprovante de residência, apólice, contrato. Foto ou PDF, mais de um arquivo por documento, tudo guardado só no aparelho.</p>
+        <ul role="list"><li>A validade em palavras: vence em 12 dias, venceu em 10/03</li><li>Aviso 30 dias antes, 7 dias antes e no dia</li><li>Uma observação, como onde está o original</li></ul>
+      </div>
+      <div class="rec-ilu" aria-hidden="true">
+        <ul class="mini-docs" role="list">
+          <li><span class="no ambar"></span><b>CNH</b><span>vence em 12 dias</span></li>
+          <li><span class="no verde"></span><b>Passaporte</b><span>válido até 03/2030</span></li>
+          <li><span class="no cinza"></span><b>Certidão de nascimento</b><span>sem validade</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="rec-txt">
+        <h3>Ficha de emergência na tela de bloqueio</h3>
+        <p>Nome, tipo sanguíneo, alergias, condições de saúde, medicamentos e um contato. Começa desligada, e o app avisa que, ligada, ela fica legível fora do app.</p>
+        <ul role="list"><li>No Android, um aviso fixo na tela de bloqueio</li><li>No iPhone, um widget na tela de bloqueio</li><li>No navegador, a ficha fica guardada no app</li></ul>
+      </div>
+      <div class="rec-ilu" aria-hidden="true">
+        <div class="mini-ficha">
+          <p class="mf-t">Ficha de emergência</p>
+          <dl>
+            <div><dt>Nome</dt><dd>Ana Souza</dd></div>
+            <div><dt>Tipo sanguíneo</dt><dd>O+</dd></div>
+            <div><dt>Alergias</dt><dd>Dipirona</dd></div>
+            <div><dt>Contato</dt><dd>Marcos, (91) 9 0000-0000</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="rec-txt">
+        <h3>No seu calendário e numa cópia sua</h3>
+        <p>O app gera um arquivo de calendário com cada prazo e os mesmos alarmes, pra você pôr no calendário que já usa. E exporta uma cópia dos seus dados, com as fotos e os PDFs dentro, que dá pra importar em outro aparelho sem apagar nada.</p>
+      </div>
+      <div class="rec-ilu" aria-hidden="true">
+        <ul class="mini-docs mini-cal" role="list">
+          <li><span class="dia num">14<small>dez</small></span><b>Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
+          <li><span class="dia num">29<small>dez</small></span><b>Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="rec">
+      <div class="rec-txt">
+        <h3>Sincronização cifrada, se você quiser</h3>
+        <p>Pra usar em mais de um aparelho, a sincronização é opcional e paga, e chega em breve. As pendências saem do aparelho cifradas com uma chave que só os seus aparelhos têm: nem quem opera o serviço consegue ler. Sem conta e sem senha, o pareamento é por um código.</p>
+        <ul role="list"><li>As fotos, os PDFs e a ficha de emergência não saem do aparelho</li><li>Perdeu o código, ninguém recupera: nem a gente</li></ul>
+      </div>
+      <div class="rec-ilu" aria-hidden="true">
+        <div class="mini-sync">
+          <p class="ms-r">Seu código</p>
+          <p class="ms-c num">ACV-7K2P9QXM-4TWD</p>
+          <p class="ms-a">Guarde esse código: sem ele, ninguém recupera o acesso.</p>
+          <span class="ms-b">Sincronizar agora</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="miolo promessas-app" aria-labelledby="pro-t">
+    <h2 id="pro-t">O que o Acervo promete</h2>
+    <ul class="pro-lista" role="list">
+      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no aparelho, num banco local. Sem conta, sem e-mail, sem senha. Os guias, os avisos e a cópia funcionam sem internet.</p></li>
+      <li><h3>Nada de rastreio</h3><p>Sem anúncio, sem ferramenta de análise. O app não manda nada pra internet, a não ser na sincronização, quando você liga.</p></li>
+      <li><h3>Grátis e de código aberto</h3><p>Tudo é grátis, menos a sincronização entre aparelhos. O código é aberto, sob a licença GPL-3.0.</p></li>
+      <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Mostra a regra, o prazo e a fonte.</p></li>
     </ul>
-    <p class="sync">Quer usar em mais de um aparelho? A sincronização é opcional, paga e cifrada de ponta a ponta: nem quem opera o serviço consegue ler o conteúdo.</p>
+    <div class="fecho">
+      <p>Enquanto o app não chega, os {guias.length} guias estão todos aqui no site, com os mesmos prazos e as mesmas fontes.</p>
+      <a class="botao" href="/guias">Ver os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+    </div>
   </section>
 </Base>
 <style>
-.heroi{padding-top:72px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
-h1{font-size:clamp(44px,7.4vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.98;grid-column:1/-1;max-width:10ch}
-.heroi p{font-size:clamp(18px,2vw,21px);color:var(--fraco);margin:0;max-width:46ch;line-height:1.5}
-.espera-box{background:var(--fosco-forte);color:var(--tinta);border-radius:22px;padding:26px}
-.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-figure{margin:0;background:var(--fosco-forte);border-radius:26px;padding:22px 22px 16px}
-img{width:100%;height:auto;border-radius:16px;display:block}
-figcaption{font-size:14px;font-weight:600;margin-top:12px;color:var(--fraco)}
-.pilares{margin-top:100px}
-h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em}
-.pilares ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
-.pilares h3{font-size:21px;font-weight:700;margin-bottom:6px}
-.pilares p{color:var(--fraco);margin:0;max-width:44ch}
-.sync{margin-top:40px!important;font-size:16px;color:var(--tinta)!important;max-width:64ch!important}
-@media (max-width:820px){.heroi{grid-template-columns:1fr;gap:24px}.fotos{grid-template-columns:1fr 1fr}.fotos figure:last-child{display:none}.pilares ul{grid-template-columns:1fr}}
+.botao svg{width:20px;height:20px;flex:none}
+.topo-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:40px}
+.topo-txt h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.025em!important;line-height:1.02;max-width:10ch}
+.topo-txt > p{font-size:clamp(18px,1.7vw,21px);color:var(--tinta-2);margin:24px 0 0;max-width:44ch;line-height:1.5}
+.topo-acao{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
+.em-breve{margin:0;font-weight:600;color:var(--tinta);max-width:34ch;line-height:1.45}
+.cel{margin:0;justify-self:center;width:100%;max-width:340px}
+.cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:30px 18px 70px;box-shadow:0 0 0 10px var(--fosco-forte)}
+.cel-t{font-family:var(--ft);font-weight:600;font-size:24px;letter-spacing:-.02em;margin:0;line-height:1.15}
+.cel-s{font-size:13px;color:var(--fraco);margin:4px 0 18px}
+.cel-card{display:flex;gap:11px;align-items:flex-start;background:var(--fosco);border:1px solid var(--linha);border-radius:14px;padding:12px 13px;margin-bottom:8px}
+.no{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tinta);margin-top:6px}
+.no.regulamento{background:var(--ambar)}
+.no.pratica{background:var(--verde)}
+.cel-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cel-c strong{font-size:14px;line-height:1.3}
+.cel-c > span{font-size:12.5px;color:var(--fraco)}
+.cel-d{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}
+.cel-d em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--tinta-2)}
+.cel-d .selo{font-size:11px}
+.cel-mais{position:absolute;right:20px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--no);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:500;line-height:1}
+.cel figcaption{font-size:13px;color:var(--fraco);margin-top:20px;text-align:left}
+h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.passos{margin-top:96px}
+.trilho-passos{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
+.trilho-passos li{position:relative;padding-top:58px}
+.trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:40px;right:-28px;top:19px;height:2px;background:var(--tinta)}
+.n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--no);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.trilho-passos h3{font-size:21px;margin-bottom:8px}
+.trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55;max-width:36ch}
+.recursos{margin-top:110px}
+.rec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--linha)}
+.recursos h2{margin-bottom:12px}
+.rec:nth-of-type(even) .rec-ilu{order:-1}
+.rec h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.rec-txt > p{color:var(--tinta-2);font-size:17px;line-height:1.55;margin:0;max-width:52ch}
+.rec-txt ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rec-txt ul li{position:relative;padding-left:22px;color:var(--tinta);font-weight:500}
+.rec-txt ul li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--no)}
+.rec-ilu{background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:28px;min-height:220px;display:grid;place-items:center}
+.rec-nota{margin:0 0 8px;color:var(--fraco);font-size:14.5px}
+.mini-docs{list-style:none;margin:0;padding:6px 18px;width:100%;max-width:360px;background:var(--papel);border:1px solid var(--linha);border-radius:16px}
+.mini-docs li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 0}
+.mini-docs li + li{border-top:1px solid var(--linha)}
+.mini-docs .no{grid-row:1/span 2;margin-top:5px}
+.mini-docs b{font-size:15px}
+.mini-docs li > span:last-child{grid-column:2;font-size:13.5px;color:var(--fraco)}
+.no.ambar{background:var(--ambar)}.no.verde{background:var(--verde)}.no.cinza{background:#B9BCC4}
+.mini-cal li{grid-template-columns:44px minmax(0,1fr)}
+.mini-cal .dia{grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--linha);border-radius:10px;font-weight:700;font-size:17px;line-height:1;padding:6px 0}
+.mini-cal .dia small{font-size:11px;font-weight:600;color:var(--fraco);margin-top:2px}
+.mini-ficha{width:100%;max-width:320px;background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
+.mf-t{font-family:var(--ft);font-weight:600;font-size:17px;margin:0 0 10px}
+.mini-ficha dl{margin:0;display:grid;gap:8px}
+.mini-ficha dt{font-size:12.5px;color:var(--fraco);font-weight:600}
+.mini-ficha dd{margin:0;font-size:14.5px;font-weight:600}
+.mini-sync{width:100%;max-width:320px;background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px}
+.ms-r{margin:0;font-size:12.5px;font-weight:600;color:var(--fraco)}
+.ms-c{margin:4px 0 8px;font-weight:700;font-size:18px;letter-spacing:.02em}
+.ms-a{margin:0 0 16px;font-size:13.5px;color:var(--tinta-2);line-height:1.45}
+.ms-b{display:inline-flex;border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.mini{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px;width:100%;max-width:340px}
+.mini-t{font-family:var(--ft);font-weight:600;font-size:18px;margin:0}
+.mini-f{font-size:13.5px;color:var(--fraco);margin:4px 0 10px}
+.mini-d{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:0 0 16px}
+.mini-b{display:flex;gap:8px;flex-wrap:wrap}
+.mini-b span{border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
+.mini-linha{list-style:none;margin:0;padding:6px 0;width:100%;max-width:320px;position:relative}
+.mini-linha li{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:14px;padding-bottom:16px}
+.mini-linha li:not(:last-child)::after{content:"";position:absolute;left:7px;top:10px;bottom:-10px;width:2px;background:var(--tinta)}
+.mini-linha .no{grid-row:1/span 2;width:16px;height:16px;margin-top:2px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--fosco)}
+.mini-linha b{font-size:15px}
+.mini-linha li > span:last-child{grid-column:2;font-size:14px;color:var(--tinta-2)}
+.promessas-app{margin-top:90px}
+.pro-lista{list-style:none;margin:28px 0 0;padding:6px 26px;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.pro-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:20px 0;border-bottom:1px solid var(--linha)}
+.pro-lista li:nth-last-child(-n+2){border-bottom:0}
+.pro-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:9px}
+.pro-lista h3{grid-column:2;font-size:19px;margin-bottom:6px}
+.pro-lista p{grid-column:2;margin:0;color:var(--tinta-2);line-height:1.5}
+.fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:28px;padding:24px 26px;border:1.5px solid var(--no);border-radius:18px}
+.fecho p{margin:0;font-size:17px;max-width:56ch}
+@media (max-width:899px){
+  .topo-app{grid-template-columns:1fr;gap:44px;padding-top:40px}
+  .trilho-passos{grid-template-columns:1fr;gap:0}
+  .trilho-passos li{padding:0 0 28px 58px}
+  .trilho-passos li:not(:last-child)::after{left:19px;right:auto;top:40px;bottom:0;width:2px;height:auto}
+  .rec{grid-template-columns:1fr;gap:24px;padding:36px 0}
+  .rec:nth-of-type(even) .rec-ilu{order:0}
+  .rec-ilu{min-height:0;padding:22px}
+  .pro-lista{grid-template-columns:1fr;padding:4px 20px}
+  .pro-lista li:nth-last-child(-n+2){border-bottom:1px solid var(--linha)}
+  .pro-lista li:last-child{border-bottom:0}
+}
 </style>
