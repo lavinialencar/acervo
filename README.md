@@ -2,6 +2,8 @@
 
 Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada da vida adulta, avisa o que vence e, a cada evento da vida (filho, sinistro, multa, divórcio, mudança...), diz o que fazer, em que prazo e com quais documentos, apontando sempre o app ou órgão oficial.
 
+**Site de guias:** https://acervo-1ys.pages.dev, gratuito, sem cadastro e sem rastreador. Os guias do site e do app saem da mesma fonte (`app/src/data/guias/`).
+
 **Status:** primeiro código no ar desde 18/11/2026 (`app/`). Recorte da v0.1 aprovado em 05/10/2026.
 
 ## O que há aqui
@@ -9,11 +11,12 @@ Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada
 | Caminho | O que é |
 |---|---|
 | [`app/`](app/) | o app: Expo, React Native, TypeScript, SQLite local |
-| [`docs/pesquisa/hub-vida-adulta-v1.md`](docs/pesquisa/hub-vida-adulta-v1.md) | **comece por aqui**: visão da v1, princípios, modelo de dados em grafo, telas, recorte aprovado, arquitetura conceitual |
+| [`site/`](site/) | o site de guias da vida adulta (Astro): cada guia com prazo e fonte oficial lida, no ar em https://acervo-1ys.pages.dev |
 | [`docs/pesquisa/boas-praticas-dev.md`](docs/pesquisa/boas-praticas-dev.md) | pesquisa de workflow e arquitetura pra quando o código começou |
 | [`DECISOES.md`](DECISOES.md) | decisões tomadas, com data |
 | [`AGENTS.md`](AGENTS.md) | regras para quem trabalha neste repositório (pessoas e agentes de IA) |
-| `docs/pesquisa/` | pesquisa e decisões brutas, vindas do Br[AI]n, em ordem: v1, mapa, desenho, guias, pesquisa de futuro, radar, boas práticas |
+| `docs/pesquisa/` | a pesquisa de cada guia, lida na fonte oficial, com a data da consulta |
+| `docs/seo/` | plano de crescimento orgânico do site (busca e IAs) e os dados da pesquisa de palavra-chave |
 
 ## Princípios
 
