@@ -1,0 +1,42 @@
+name: Erro em guia
+description: Um guia do site ou do app diz algo errado ou incompleto.
+title: "Erro em guia: "
+labels: ["erro em guia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigada por avisar. Cada correção precisa da fonte oficial que mostra o certo: lei, decreto, resolução ou página do órgão. Não escreva aqui nenhum dado pessoal seu nem de outra pessoa.
+  - type: input
+    id: guia
+    attributes:
+      label: Link do guia
+      placeholder: https://acervo-1ys.pages.dev/guias/...
+    validations:
+      required: true
+  - type: textarea
+    id: errado
+    attributes:
+      label: O que está errado
+      description: Copie o trecho do guia e diga o que não confere.
+    validations:
+      required: true
+  - type: textarea
+    id: certo
+    attributes:
+      label: O que a fonte oficial diz
+      description: O trecho da norma ou da página oficial, com o artigo quando houver.
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Link da fonte oficial
+      placeholder: https://www.planalto.gov.br/... ou https://www.gov.br/...
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Quando você consultou a fonte
+      placeholder: dd/mm/aaaa

@@ -1,38 +1,97 @@
 # Acervo
 
-Um app brasileiro, **local, gratuito e de código aberto** que guarda a papelada da vida adulta, avisa o que vence e, a cada evento da vida (filho, sinistro, multa, divórcio, mudança...), diz o que fazer, em que prazo e com quais documentos, apontando sempre o app ou órgão oficial.
+[![Checagem](https://github.com/lavinialencar/acervo/actions/workflows/checagem.yml/badge.svg)](https://github.com/lavinialencar/acervo/actions/workflows/checagem.yml)
 
-**Site de guias:** https://acervo-1ys.pages.dev, gratuito, sem cadastro e sem rastreador. Os guias do site e do app saem da mesma fonte (`app/src/data/guias/`).
+**A papelada da vida adulta no Brasil, em ordem.** O Acervo é um app grátis e local que guarda o que vence. A cada coisa que acontece na vida (filho, mudança, multa, morte na família), ele mostra o que fazer, em que prazo e com quais documentos. Junto vem um site de guias abertos, com a lei ou a norma oficial de cada prazo e a data em que ela foi conferida.
 
-**Status:** primeiro código no ar desde 18/11/2026 (`app/`). Recorte da v0.1 aprovado em 05/10/2026.
+**Site:** [acervo-1ys.pages.dev](https://acervo-1ys.pages.dev), grátis, sem cadastro e sem rastreador.
 
-## O que há aqui
+<p>
+  <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app: três prazos vindos do nascimento de um filho, com a data de vencimento e o tipo de prazo de cada um">
+  <img src="docs/vitrine/app-guias.png" width="250" alt="Lista de guias por evento no app">
+  <img src="docs/vitrine/app-guia.png" width="250" alt="Guia do filho no app, com a licença-paternidade, a lei citada e a data da conferência">
+</p>
 
-| Caminho | O que é |
+<img src="docs/vitrine/site-guia.png" width="760" alt="Guia do site sobre o que fazer quando alguém da família morre, com a data da conferência e o número de fontes oficiais lidas">
+
+## O que tem aqui
+
+| Pasta | O que é |
 |---|---|
-| [`app/`](app/) | o app: Expo, React Native, TypeScript, SQLite local |
-| [`site/`](site/) | o site de guias da vida adulta (Astro): cada guia com prazo e fonte oficial lida, no ar em https://acervo-1ys.pages.dev |
-| [`docs/pesquisa/boas-praticas-dev.md`](docs/pesquisa/boas-praticas-dev.md) | pesquisa de workflow e arquitetura pra quando o código começou |
-| [`DECISOES.md`](DECISOES.md) | decisões tomadas, com data |
-| [`AGENTS.md`](AGENTS.md) | regras para quem trabalha neste repositório (pessoas e agentes de IA) |
-| `docs/pesquisa/` | a pesquisa de cada guia, lida na fonte oficial, com a data da consulta |
-| `docs/seo/` | plano de crescimento orgânico do site (busca e IAs) e os dados da pesquisa de palavra-chave |
+| [`app/`](app/) | o app: Expo, React Native e TypeScript, com os dados num SQLite no próprio aparelho |
+| [`site/`](site/) | o site de guias, estático, feito em Astro; os passos de cada guia vêm de `app/src/data/guias/`, a mesma fonte do app |
+| [`sync-server/`](sync-server/) | o servidor do sync entre aparelhos (opcional, cifrado de ponta a ponta), em Cloudflare Workers e D1 |
+| [`docs/pesquisa/`](docs/pesquisa/) | a pesquisa de cada guia, lida na fonte oficial, com a data da consulta |
+| [`docs/seo/`](docs/seo/) | como o site é achado no Google, no Bing e nas IAs |
+| [`DECISOES.md`](DECISOES.md) | as decisões do projeto, com data |
+| [`DESIGN.md`](DESIGN.md) | a identidade visual: cor, tipo e desenho |
+| [`AGENTS.md`](AGENTS.md) | as regras de quem trabalha aqui, pessoas e agentes de IA |
+
+**Dados abertos do site:**
+- [`/fontes.json`](https://acervo-1ys.pages.dev/fontes.json): todas as fontes de cada guia.
+- [`/prazos`](https://acervo-1ys.pages.dev/prazos): os prazos numa tabela só.
+- Versão `.md`: cada guia em texto puro, no mesmo endereço terminado em `.md`.
+- [`/llms.txt`](https://acervo-1ys.pages.dev/llms.txt): o resumo do site pra IAs.
 
 ## Princípios
 
-1. Facilitar o máximo: centralizar o que der e apontar pro oficial quando ele é melhor.
-2. Dados locais por padrão; nada pessoal sobe pra nuvem sem a pessoa optar. Exceção: sync pago entre aparelhos (decisão de 12/11/2026), opcional, autohospedável, e que nunca leva ficha de emergência nem dado de saúde.
-3. O app nunca guarda senha.
-4. Não vira controle financeiro (só overview de onde estão bancos e investimentos).
-5. Informa, não aconselha. Toda regra mostra norma, fonte e data. Guia sem fonte não entra.
-6. Sem afiliado e sem ganho com indicação. Nunca empurra compra.
-7. Guardar não basta, como preferência: sempre que der, função nova vira saída útil (pacote, aviso, guia). Guardar simples também é válido quando é só isso que a pessoa precisa.
+1. **Informa, não aconselha.** Toda regra mostra a norma, a fonte e a data. Guia sem fonte lida não entra. O Acervo não calcula benefício, multa nem imposto.
+2. **Cada prazo com o peso certo:** prazo da lei, regra do órgão ou recomendação. Recomendação nunca aparece como obrigação.
+3. **Local por padrão.** O que a pessoa guarda fica no aparelho, e não precisa de conta. O sync entre aparelhos é opcional, cifrado de ponta a ponta, e nunca leva a ficha de emergência nem dado de saúde.
+4. **Nunca guarda senha.**
+5. **Sem afiliado, sem comissão e sem anúncio.** O Acervo não indica banco, seguro, advogado nem loja. Quando o caso pede alguém de verdade, aponta a Defensoria Pública ou o órgão oficial.
+6. **Aponta o oficial quando ele é melhor.** O Acervo reúne, mas quem dita o prazo é a lei ou o órgão.
+
+## Rodar no seu computador
+
+Precisa de Node 24, o mesmo da checagem automática.
+
+**App:**
+
+```bash
+cd app
+npm ci
+npm start
+```
+
+No terminal do Expo, `w` abre no navegador, `i` no simulador de iPhone e `a` no emulador de Android. Pra rodar os testes e conferir os tipos:
+
+```bash
+cd app
+npm test
+npx tsc --noEmit
+```
+
+**Site:** os guias do site importam os passos do app, então instale primeiro as dependências do `app/`.
+
+```bash
+cd app && npm ci && cd ../site
+npm ci
+npm run dev
+```
+
+O `npm run build` gera o site em `site/dist` e roda a trava do projeto (`site/scripts/conferir.mjs`). A trava quebra o build se um guia tiver:
+- travessão;
+- frase de conselho;
+- link pra guia que não existe;
+- "prazo da lei" sustentado só por decisão de tribunal.
+
+**Servidor do sync:** veja [`sync-server/README.md`](sync-server/README.md).
+
+## Contribuir
+
+A contribuição que mais ajuda é **avisar que um prazo mudou ou que um guia tem erro**, sempre com a fonte oficial. Não precisa saber programar: abra uma [issue](https://github.com/lavinialencar/acervo/issues/new/choose) com o link do guia e o link da lei ou da página do órgão.
+
+Guia novo, correção de texto e código seguem o [CONTRIBUTING.md](CONTRIBUTING.md). A regra que vale pra tudo é **fonte primária lida, não lembrada.** Resumo de blog, resumo de outra IA ou "todo mundo sabe" não contam.
+
+Achou uma falha de segurança? Não abra issue pública: veja o [SECURITY.md](SECURITY.md). Quem participa segue o [código de conduta](CODE_OF_CONDUCT.md).
 
 ## Licenças
 
-- **Código:** GPL-3.0 no app, AGPL-3.0 no servidor de sync, sem CLA (decisão de 05/10/2026, revisada em 12/11/2026).
-- **Dados dos guias** (passos, prazos, resumos e a curadoria das fontes oficiais em `docs/pesquisa/guia-*.md` e `app/src/data/`): **CC BY-SA 4.0** (decisão de 20/11/2026, ver `DECISOES.md`). A lei, decreto ou norma citada não tem dono (ato oficial não é objeto de direito de autor, LDA art. 8º, IV); a licença protege só o trabalho de seleção, resumo e organização feito pelo Acervo. Texto completo: [creativecommons.org/licenses/by-sa/4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR).
+- **Código do app e do site:** [GPL-3.0](LICENSE).
+- **Servidor do sync:** [AGPL-3.0](sync-server/LICENSE).
+- **Conteúdo dos guias:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR). Vale pra passos, prazos, resumos, perguntas e a curadoria das fontes, em `app/src/data/`, `site/src/guias/` e `docs/pesquisa/`. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença.
 
-## Aviso de privacidade deste repositório
+A lei, o decreto e a norma citados não têm dono (Lei 9.610/1998, art. 8º, IV). A licença cobre só a seleção, o resumo e a organização feitos aqui.
 
-O conteúdo de `docs/pesquisa/` nasceu de conversas de trabalho e menciona o contexto e as ferramentas da autora. **Este repositório é privado. Antes de torná-lo público, revisar dado pessoal e contexto pessoal em todos os arquivos.**
+Não há CLA (acordo de cessão de direitos). Quem contribui mantém o direito sobre o que escreveu e licencia nos mesmos termos da pasta onde a contribuição entra.
