@@ -6,3 +6,8 @@ compatibility_date = "2026-11-01"
 binding = "DB"
 database_name = "acervo-sync"
 database_id = "COLOQUE_AQUI_DEPOIS_DE_CRIAR_O_BANCO"
+
+# Cobrança da sincronização (29/11/2026). "ligada" só no servidor oficial do
+# Acervo; quem hospeda o próprio servidor deixa "desligada" e sincroniza de graça.
+[vars]
+COBRANCA = "desligada"

@@ -243,6 +243,13 @@ Chat dedicado do app aberto a pedido dela ("abre o chat do app também"), trabal
 - Suíte: **141 testes** (eram 80), `tsc` limpo.
 - **Ainda abertos:** no web app, os cabeçalhos COOP/COEP no Cloudflare (o banco do navegador precisa), o manifesto pra instalar na tela de início e a publicação, que só sai com o "publica" dela. No app de loja, `ios.appleTeamId` (sai da conta Apple) e o SQLCipher (cifra do banco, decisão de 05/10/2026, antes de dado real).
 
+## 29/11/2026, parte 8: cobrança do sync na estreia
+- **Decisão dela: a cobrança entra na estreia** ("Quero na estreia"), contra a recomendação de deixar pra 1.1 (o app não tinha código de cobrança nenhum). Informado uma vez, decidido.
+- **Servidor** (`sync-server/`): migration `0002_acesso.sql` (tabela `acessos`: mensal com fim, vitalício e cortesia sem fim), PUT e GET `/sync` só pra casa com acesso (402 com mensagem clara, 503 se a fonte de pagamento estiver fora do ar e não houver nada guardado, nunca "não pagou" por falha de rede), `GET /acesso` pro app saber o estado. Conferência positiva vale 6 horas; vitalício e cortesia não reconferem. Variável `COBRANCA`: "ligada" só no servidor oficial; quem hospeda o próprio servidor sincroniza de graça (AGPL). A fonte de pagamento entra por uma interface (`FonteDePagamento`), ainda sem nenhuma ligada.
+- **Testes do servidor:** 8 casos com `node --test` (`npm test`), num D1 de mentira em cima do SQLite de verdade do Node, rodando as mesmas migrations.
+- **App:** `ErroSemAcesso` no cliente de sync (402 vira "falta pagar", não erro de código). Suíte do app 142.
+- **Números das opções** em `docs/loja/lancamento.md`, seção "Cobrança na estreia": Apple no Brasil 15% (10% + 5%); Hotmart 9,9% + R$ 2,49, que come 35% da mensalidade de R$ 10; RevenueCat grátis até US$ 2.500/mês, depois 1%.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

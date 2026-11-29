@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "db:criar": "wrangler d1 create acervo-sync",
     "db:migrar:local": "wrangler d1 migrations apply acervo-sync --local",
-    "db:migrar:prod": "wrangler d1 migrations apply acervo-sync --remote"
+    "db:migrar:prod": "wrangler d1 migrations apply acervo-sync --remote",
+    "test": "node --test testes/"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.0.0",

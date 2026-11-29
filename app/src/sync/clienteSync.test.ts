@@ -33,6 +33,7 @@ import {
   sincronizar,
   estaPareado,
   desparear,
+  ErroSemAcesso,
 } from './clienteSync';
 import { cifrar } from './criptografia';
 import { deBase32 } from './base32';
@@ -142,6 +143,23 @@ describe('sincronizar', () => {
     const resultado = await sincronizar(BASE_URL);
 
     expect(resultado.recebidas).toBe(0);
+    expect(mockBanco.aplicadas).toHaveLength(0);
+  });
+
+  it('casa sem pagamento no servidor oficial (402): erro próprio pra tela mostrar a oferta, nada é apagado', async () => {
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ deviceToken: 'token-1' }));
+    await parearComoPrimeiroAparelho(BASE_URL);
+    mockBanco.pendencias = [{ id: 'a', titulo: 'Registro', atualizado_em: '2026-01-01T00:00:00.000Z' }];
+
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: false,
+      status: 402,
+      json: async () => ({ erro: 'A sincronização é paga.', codigo: 'sem_acesso' }),
+    } as unknown as Response);
+
+    const erro = await sincronizar(BASE_URL).catch((e) => e);
+    expect(erro).toBeInstanceOf(ErroSemAcesso);
+    expect(erro.message).toBe('A sincronização é paga.');
     expect(mockBanco.aplicadas).toHaveLength(0);
   });
 });

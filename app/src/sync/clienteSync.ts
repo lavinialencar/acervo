@@ -97,6 +97,30 @@ export interface ResultadoSincronizacao {
 // Envia o estado local e baixa o do outro aparelho, mesclando por
 // atualizado_em (ver aplicarPendenciaDoSync em ../db). Nunca toca na ficha de
 // emergência, ela não participa do sync (decisão de 05/10/2026).
+// O servidor oficial cobra pela sincronização (29/11/2026): casa sem
+// assinatura nem vitalício recebe 402. A tela usa este erro pra mostrar a
+// oferta, não um "erro de código". Os dados continuam no aparelho.
+export class ErroSemAcesso extends Error {
+  constructor(mensagem: string) {
+    super(mensagem);
+    this.name = 'ErroSemAcesso';
+  }
+}
+
+async function erroDoServidor(r: Response, acao: string): Promise<Error> {
+  let mensagem: string | undefined;
+  try {
+    mensagem = ((await r.json()) as { erro?: string }).erro;
+  } catch {
+    // corpo sem JSON: fica a mensagem genérica
+  }
+  if (r.status === 402) {
+    return new ErroSemAcesso(mensagem ?? 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos da casa.');
+  }
+  if (r.status === 503 && mensagem) return new Error(mensagem);
+  return new Error(`Não consegui ${acao} a sincronização (código ${r.status}).`);
+}
+
 export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<ResultadoSincronizacao> {
   const estado = await lerEstado();
   if (!estado) {
@@ -116,7 +140,7 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
     body: blobParaEnviar as unknown as BodyInit,
   });
   if (!envio.ok) {
-    throw new Error(`Não consegui enviar a sincronização (código ${envio.status}).`);
+    throw await erroDoServidor(envio, 'enviar');
   }
 
   const baixa = await fetch(`${baseUrl}/sync`, {
@@ -126,7 +150,7 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
     return { enviadas: pendencias.length, recebidas: 0 };
   }
   if (!baixa.ok) {
-    throw new Error(`Não consegui baixar a sincronização (código ${baixa.status}).`);
+    throw await erroDoServidor(baixa, 'baixar');
   }
 
   const blobRecebido = new Uint8Array(await baixa.arrayBuffer());
