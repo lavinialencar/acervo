@@ -77,7 +77,7 @@ Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.5
 - Conta aproximada por venda, com a taxa da Hotmart (9,9% + R$ 2,49) e 40% sobre o preço: **vitalício** R$ 197, cerca de R$ 79 pro afiliado e R$ 96 pra Lavs; **anual** R$ 99,90, cerca de R$ 40 pro afiliado e R$ 48 pra Lavs. A Hotmart mostra o valor exato na configuração do programa de afiliados.
 - O mensal não entra (a Hotmart come 29% dele).
 - Captação de afiliado: conversa sobre o vídeo primeiro, proposta depois.
-- **Falta no produto:** quem compra pela Hotmart precisa de um **código de ativação** pra ligar o sync no app, e o código precisa perder a validade em caso de reembolso. Desenho proposto pra ela aprovar antes de construir, em `DECISOES.md`, parte 18.
+- **Falta no produto:** quem compra pela Hotmart precisa de um **código de ativação** pra ligar o sync no app, e o código precisa perder a validade em caso de reembolso. Desenho proposto pra ela aprovar antes de construir, em `DECISOES.md`, parte 19.
 - **Falta na política de privacidade**, no dia em que a venda pela Hotmart abrir: a Hotmart recebe os dados de quem compra por ela.
 
 ### O que é dela, nesta ordem
