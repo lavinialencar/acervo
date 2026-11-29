@@ -1,24 +1,20 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-// Conteúdo curado pelo Acervo. Guia só do site: o app ainda não tem guia de passaporte, então todo passo
-// é inline. Os fatos vêm de docs/pesquisa/guia-passaporte.md (lidos na fonte oficial em 29/11/2026:
+// Conteúdo curado pelo Acervo. Os passos vêm de app/src/data/guias/passaporte.ts (fonte única desde 29/11/2026);
+// aqui fica só o que é do site (onde, selo de prazo, seções, perguntas). Os fatos vêm de docs/pesquisa/guia-passaporte.md (lidos na fonte oficial em 29/11/2026:
 // páginas da Polícia Federal no gov.br, Instrução Normativa DG/PF 173/2020 na página da PF, Decreto 5.978/2006
 // e Código Eleitoral no Planalto). Os valores em reais são os da página oficial da PF naquela data.
 // O decreto é norma regulamentar, por isso os prazos dele aparecem como regra do órgão.
 import type { GuiaSite } from "../data/tipos";
+import { guiaPassaporte as app } from "../../../app/src/data/guias/passaporte";
 
-const D = "2026-11-29";
 const SERVICO_URL = "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro";
-const PF = { nome: "Polícia Federal, serviço Obter passaporte (gov.br)", url: SERVICO_URL, consultadoEm: D, status: "lido" as const };
-const DOCS = { nome: "Polícia Federal, Documentação necessária do passaporte", url: "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro", consultadoEm: D, status: "lido" as const };
-const FAQ = { nome: "Polícia Federal, Dúvidas frequentes do passaporte", url: "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas", consultadoEm: D, status: "lido" as const };
-const IN = (art: string) => ({ nome: `Instrução Normativa DG/PF 173/2020, ${art}`, url: "https://www.gov.br/pf/pt-br/assuntos/passaporte/legislacao/instrucao-normativa-173", consultadoEm: D, status: "lido" as const });
-const DEC = (art: string) => ({ nome: `Decreto 5.978/2006, ${art}`, url: "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm", consultadoEm: D, status: "lido" as const });
 const SERVICO = { nome: "gov.br, Obter passaporte (Polícia Federal)", url: SERVICO_URL };
 
 export const guia: GuiaSite = {
   slug: "como-tirar-passaporte",
   ordem: 33,
   categoria: "documentos-e-golpe",
+  app,
   pergunta: "Como tirar passaporte: passo a passo, documentos e valor",
   tituloSeo: "Como tirar passaporte: valor, documentos e agendamento",
   descricao: "Formulário, taxa de R$ 257,25 e atendimento presencial na Polícia Federal. Entrega em até 6 dias úteis e cancelamento se não buscar em 90 dias.",
@@ -49,25 +45,9 @@ export const guia: GuiaSite = {
       curto: "Quem pode",
       titulo: "Quem emite e quem pode tirar",
       passos: [
-        {
-          titulo: "Quem emite é a Polícia Federal",
-          texto: "No Brasil, o passaporte comum é pedido à Polícia Federal, pelo serviço Obter passaporte, no gov.br. A PF diz que esse é o único site oficial pro pedido e que não é preciso pagar assessoria. Fora do país, o pedido é com o Ministério das Relações Exteriores.",
-          tipoPrazo: "sem_prazo",
-          onde: SERVICO,
-          fonte: { ...PF, nome: "Polícia Federal, serviço Obter passaporte e Dúvidas frequentes (gov.br)" },
-        },
-        {
-          titulo: "Estar em dia com a eleição e o serviço militar",
-          texto: "Quem tinha entre 18 e 70 anos na última eleição precisa ter votado, justificado ou pago a multa, nos dois turnos se houve. Quem fez 18 anos depois da eleição precisa ter tirado o título. Homem que faz de 19 a 45 anos no ano precisa estar em dia com o serviço militar. A PF confere isso sozinha nas bases do TSE e do Serviço Militar, e a pendência aparece já no agendamento. Menor de 18 anos e quem não é alfabetizado ficam dispensados da parte eleitoral.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DEC("art. 20"), nome: "Decreto 5.978/2006, art. 20, IN DG/PF 173/2020, art. 15, e Polícia Federal, Documentação necessária" },
-        },
-        {
-          titulo: "Nome sujo e dívida com a Receita não impedem",
-          texto: "Segundo a PF, negativação no Serasa ou pendência com a Receita Federal não impedem o passaporte, porque nenhuma lei prevê isso. Processo na Justiça pode impedir, se houver ordem de impedimento ou restrição. Se você responde a processo e não sabe se há restrição, a PF orienta consultar a Vara do processo.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
+        { de: "Quem emite é a Polícia Federal", onde: SERVICO },
+        { de: "Estar em dia com a eleição e o serviço militar" },
+        { de: "Nome sujo e dívida com a Receita não impedem" },
       ],
     },
     {
@@ -76,48 +56,12 @@ export const guia: GuiaSite = {
       titulo: "Passo a passo, do formulário à entrega",
       intro: "Quase tudo começa pela internet, mas ninguém tira passaporte sem ir à PF: o atendimento presencial é obrigatório pra todos, de qualquer idade, e não vale procuração.",
       passos: [
-        {
-          titulo: "Preencher o formulário",
-          texto: "O formulário fica no serviço Obter passaporte, no gov.br, e gera o protocolo e a taxa. Tudo o que você informar é conferido depois com os documentos. A PF avisa que campo em branco atrasa a entrega e que informação falsa pode ser crime de falsidade ideológica.",
-          tipoPrazo: "sem_prazo",
-          onde: SERVICO,
-          fonte: PF,
-        },
-        {
-          titulo: "Pagar a taxa e agendar o atendimento",
-          texto: "Depois que o pagamento compensa, você agenda no mesmo serviço. O passaporte pronto fica no mesmo posto do atendimento, então a escolha do posto vale pras duas idas. Cada CPF só pode ter 1 agendamento por vez: pra marcar outro, é preciso cancelar o anterior.",
-          tipoPrazo: "sem_prazo",
-          onde: SERVICO,
-          fonte: { ...PF, nome: "Polícia Federal, serviço Obter passaporte e Dúvidas frequentes (gov.br)" },
-        },
-        {
-          titulo: "Ir ao posto com os documentos originais",
-          texto: "No dia marcado, você leva os documentos em via original: cópia não é aceita, nem autenticada. O atendente confere tudo, colhe as digitais e a foto e informa a data de entrega. Os originais são devolvidos depois da conferência.",
-          tipoPrazo: "sem_prazo",
-          documentos: ["Documento de identidade original", "CPF válido", "Passaporte anterior, se ainda estiver válido", "Certidão de casamento ou divórcio, se mudou de nome"],
-          fonte: { ...DEC("art. 21"), nome: "Decreto 5.978/2006, art. 21, e Polícia Federal, Documentação necessária" },
-        },
-        {
-          titulo: "Quais documentos de identidade servem",
-          texto: "Servem RG de qualquer estado, CNH mesmo vencida (se tiver o local de nascimento), passaporte brasileiro antigo, carteira de trabalho, carteira de conselho profissional e identidade digital com validação por QR Code. Boletim de ocorrência e protocolo de pedido de RG não servem. O documento precisa ter nome completo, data e cidade de nascimento e nome dos pais. O CPF tem de estar válido, inclusive o de criança: CPF suspenso ou cancelado impede o passaporte.",
-          tipoPrazo: "sem_prazo",
-          fonte: DOCS,
-        },
-        {
-          titulo: "Buscar o passaporte em até 6 dias úteis",
-          texto: "O passaporte é entregue no posto em até 6 dias úteis depois do atendimento, com conferência das digitais. A página do serviço fala em 6 a 10 dias úteis em geral. O andamento pode ser acompanhado no próprio serviço.",
-          prazo: "até 6 dias úteis",
-          tipoPrazo: "regulamento",
-          onde: SERVICO,
-          fonte: IN("art. 52"),
-        },
-        {
-          titulo: "Não buscou em 90 dias, é cancelado",
-          texto: "Passaporte pronto e não retirado em 90 dias é cancelado. A página da PF diz que a taxa paga se perde.",
-          prazo: "90 dias",
-          tipoPrazo: "regulamento",
-          fonte: { ...DEC("art. 29"), nome: "Decreto 5.978/2006, art. 29, e serviço Obter passaporte" },
-        },
+        { de: "Preencher o formulário", onde: SERVICO },
+        { de: "Pagar a taxa e agendar o atendimento", onde: SERVICO },
+        { de: "Ir ao posto com os documentos originais" },
+        { de: "Quais documentos de identidade servem" },
+        { de: "Buscar o passaporte em até 6 dias úteis", onde: SERVICO, prazo: "até 6 dias úteis" },
+        { de: "Não buscou em 90 dias, é cancelado", prazo: "90 dias" },
       ],
     },
     {
@@ -126,32 +70,10 @@ export const guia: GuiaSite = {
       titulo: "Quanto custa e como pagar",
       intro: "O valor é o mesmo em todo o país. Os números abaixo são os que a página da Polícia Federal mostrava em 29/11/2026.",
       passos: [
-        {
-          titulo: "Taxa comum: R$ 257,25",
-          texto: "É a taxa de qualquer pedido de passaporte comum, segundo a página da PF em 29/11/2026. As taxas são fixadas em tabela aprovada pelos Ministérios da Justiça e das Relações Exteriores.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...PF, nome: "Polícia Federal, serviço Obter passaporte (gov.br), e Decreto 5.978/2006, art. 30" },
-        },
-        {
-          titulo: "Como pagar",
-          texto: "O pagamento é pelo PagTesouro: Pix, cartão, carteira digital ou boleto. No Pix, a página do serviço diz que a compensação é imediata; as Dúvidas frequentes falam em poucos minutos, podendo chegar a 24 horas úteis conforme o banco. No boleto, o agendamento só abre 72 horas úteis depois da data do pagamento. No cartão de crédito, a PF informa uma taxa extra de R$ 7,69 à vista. Transferência bancária não é reconhecida.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
-        {
-          titulo: "Urgência e emergência têm taxa extra",
-          texto: "Quem comprova com documento que não pode esperar o prazo normal pode ter passaporte de urgência, entregue em até 72 horas úteis, ou de emergência, entregue em até 24 horas e válido por 1 ano. Os dois têm taxa adicional de R$ 77,17, gerada no atendimento. A PF avisa que o de emergência não é aceito por todos os países. Todas as capitais têm posto que emite.",
-          prazo: "até 72 horas úteis ou 24 horas",
-          tipoPrazo: "regulamento",
-          fonte: { ...FAQ, nome: "Polícia Federal, Dúvidas frequentes do passaporte, e IN DG/PF 173/2020, art. 60" },
-        },
-        {
-          titulo: "A taxa paga vale por 5 anos",
-          texto: "Se você pagou e não usou, a taxa ainda serve por 5 anos a contar do pagamento. Depois disso, ela não vale mais e também não pode ser devolvida.",
-          prazo: "5 anos do pagamento",
-          tipoPrazo: "regulamento",
-          fonte: FAQ,
-        },
+        { de: "Taxa comum: R$ 257,25" },
+        { de: "Como pagar" },
+        { de: "Urgência e emergência têm taxa extra", prazo: "até 72 horas úteis ou 24 horas" },
+        { de: "A taxa paga vale por 5 anos", prazo: "5 anos do pagamento" },
       ],
     },
     {
@@ -160,44 +82,12 @@ export const guia: GuiaSite = {
       titulo: "Passaporte de criança e adolescente",
       intro: "A criança vai ao atendimento em qualquer idade. O que muda é a autorização dos pais e, na entrega, quem precisa ir.",
       passos: [
-        {
-          titulo: "Precisa da autorização dos pais",
-          texto: "Pra menor de 18 anos, o decreto proíbe emitir passaporte sem autorização expressa dos dois pais ou do responsável legal. Basta um quando o outro morreu ou perdeu o poder familiar, comprovado por certidão ou decisão judicial, ou quando só um está na certidão. Se os pais não concordam, o passaporte só sai com decisão judicial. Menor emancipado não precisa de autorização, se comprovar a emancipação por certidão ou outro documento aceito pela PF. Escritura sozinha não serve.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DEC("art. 27"), nome: "Decreto 5.978/2006, art. 27, e Polícia Federal, Documentação necessária" },
-        },
-        {
-          titulo: "Um dos pais não pode ir",
-          texto: "Se os dois vão, assinam no atendimento o Formulário Simples, preenchido em casa. Se um não pode ir, a assinatura dele no formulário precisa de firma reconhecida em cartório, ou ele faz procuração pública, ou particular com firma reconhecida. Documento do pai ou da mãe ausente não substitui o reconhecimento de firma, e assinatura digital, mesmo pelo gov.br, também não.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DOCS, nome: "Polícia Federal, Documentação necessária e Dúvidas frequentes" },
-        },
-        {
-          titulo: "Nenhum dos pais no atendimento",
-          texto: "De 16 a 18 anos, o adolescente pode ir sem os pais, com o formulário assinado por eles e com as firmas reconhecidas. Em qualquer idade, os pais podem fazer procuração pública pra um adulto, que acompanha a criança no atendimento.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...IN("arts. 22 a 24"), nome: "IN DG/PF 173/2020, arts. 22 a 24, e Polícia Federal, Documentação necessária" },
-        },
-        {
-          titulo: "A autorização vale por 1 ano",
-          texto: "A autorização ou a procuração só é aceita se foi feita, ou teve a firma reconhecida, há menos de 1 ano.",
-          prazo: "menos de 1 ano",
-          tipoPrazo: "regulamento",
-          fonte: IN("art. 30"),
-        },
-        {
-          titulo: "A autorização de viagem pode vir impressa",
-          texto: "No formulário, os pais escolhem o tipo. O Tipo 1 imprime no passaporte a autorização pra viajar com os dois ou com um deles. O Tipo 2 permite também viajar desacompanhado. O Tipo 3 não imprime autorização, e aí a viagem sem os dois pais pede uma autorização à parte. Depois do atendimento, mudar o tipo só com passaporte novo.",
-          tipoPrazo: "sem_prazo",
-          fonte: DOCS,
-        },
-        {
-          titulo: "Foto, documento e entrega",
-          texto: "Menor de 5 anos leva uma foto 5x7 recente, com fundo branco, e mesmo assim precisa ir ao atendimento. Menor de 12 anos pode usar a certidão de nascimento como documento de identidade. Na entrega, menor de 12 não precisa ir: o passaporte sai pro responsável, com o documento original da criança. De 12 a 16 anos, vai com um responsável.",
-          tipoPrazo: "sem_prazo",
-          documentos: ["Certidão de nascimento ou identidade da criança", "CPF da criança", "Autorização dos pais", "Documento de identidade de quem acompanha", "Foto 5x7 com fundo branco, se tiver menos de 5 anos"],
-          fonte: { ...DOCS, nome: "Polícia Federal, Documentação necessária e serviço Obter passaporte" },
-        },
+        { de: "Precisa da autorização dos pais" },
+        { de: "Um dos pais não pode ir" },
+        { de: "Nenhum dos pais no atendimento" },
+        { de: "A autorização vale por 1 ano", prazo: "menos de 1 ano" },
+        { de: "A autorização de viagem pode vir impressa" },
+        { de: "Foto, documento e entrega" },
       ],
     },
     {
@@ -205,31 +95,10 @@ export const guia: GuiaSite = {
       curto: "Validade",
       titulo: "Validade e renovação",
       passos: [
-        {
-          titulo: "Adulto: 10 anos, sem prorrogação",
-          texto: "O passaporte comum vale no máximo 10 anos, e esse prazo não pode ser prorrogado.",
-          prazo: "10 anos",
-          tipoPrazo: "regulamento",
-          fonte: DEC("art. 38, I"),
-        },
-        {
-          titulo: "Criança: a validade depende da idade",
-          texto: "Até 1 ano incompleto, vale 1 ano. De 1 a 2 anos, vale 2 anos. De 2 a 3, 3 anos. De 3 a 4, 4 anos. De 4 a 18 anos incompletos, 5 anos.",
-          tipoPrazo: "regulamento",
-          fonte: IN("art. 61, § 2º"),
-        },
-        {
-          titulo: "Não existe renovação",
-          texto: "A PF diz que no Brasil não há previsão de renovar nem revalidar passaporte. Venceu, o caminho é pedir um novo, com os mesmos passos.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
-        {
-          titulo: "Mercosul a turismo: a identidade serve",
-          texto: "Em viagem a turismo pra países do Mercosul, a PF diz que o passaporte é dispensado com carteira de identidade emitida há menos de 10 anos e com foto que ainda identifique. CNH, carteira de conselho e certidão não servem. Pra trabalho, estudo ou moradia, é preciso passaporte.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
+        { de: "Adulto: 10 anos, sem prorrogação", prazo: "10 anos" },
+        { de: "Criança: a validade depende da idade" },
+        { de: "Não existe renovação" },
+        { de: "Mercosul a turismo: a identidade serve" },
       ],
     },
     {
@@ -238,27 +107,9 @@ export const guia: GuiaSite = {
       titulo: "Perdi o passaporte ou roubaram",
       intro: "Se outros documentos foram junto, como RG e CNH, veja também o guia de documentos perdidos.",
       passos: [
-        {
-          titulo: "Avisar a Polícia Federal logo",
-          texto: "O decreto diz que o titular comunica imediatamente à autoridade que emite a perda, o furto, o roubo ou a destruição do passaporte, e também se ele for encontrado depois.",
-          prazo: "imediato",
-          tipoPrazo: "regulamento",
-          fonte: DEC("art. 33"),
-        },
-        {
-          titulo: "Roubo ou furto: ocorrência policial e taxa comum",
-          texto: "Se o passaporte ainda válido foi roubado ou furtado, você leva ao atendimento a ocorrência ou a certidão policial que cite o roubo ou o furto. Nesse caso, só a taxa comum é cobrada.",
-          tipoPrazo: "sem_prazo",
-          documentos: ["Ocorrência ou certidão policial que cite o roubo ou furto"],
-          fonte: DOCS,
-        },
-        {
-          titulo: "Perda: comunicação de ocorrência e taxa adicional",
-          texto: "Se o passaporte ainda válido foi perdido, destruído ou ficou retido com embaixada ou empresa, não precisa ir à Polícia Civil: você preenche e imprime a comunicação de ocorrência da PF e entrega no atendimento. Aí há taxa adicional, e a página da PF indica total de R$ 514,50, pela Portaria 927/2015 do Ministério da Justiça. Quem mora em região com calamidade pública decretada pelo Congresso paga só a taxa comum.",
-          tipoPrazo: "sem_prazo",
-          documentos: ["Comunicação de ocorrência, preenchida e impressa"],
-          fonte: { ...DOCS, nome: "Polícia Federal, Documentação necessária, e IN DG/PF 173/2020, art. 19" },
-        },
+        { de: "Avisar a Polícia Federal logo", prazo: "imediato" },
+        { de: "Roubo ou furto: ocorrência policial e taxa comum" },
+        { de: "Perda: comunicação de ocorrência e taxa adicional" },
       ],
     },
   ],

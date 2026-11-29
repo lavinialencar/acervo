@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Alert } from 'react-native';
+import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable } from 'react-native';
+import { alerta } from '../logic/alerta';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
 import { TelaErro } from '../components/TelaErro';
 import { cor, fonte, raio } from '../theme/tokens';
@@ -60,7 +61,7 @@ export function FichaEmergenciaScreen() {
       contatoNome: dados.contatoNome,
       contatoTelefone: dados.contatoTelefone,
     });
-    Alert.alert('Salvo', 'Ficha de emergência atualizada. Fica só neste aparelho.');
+    alerta('Salvo', 'Ficha de emergência atualizada. Fica só neste aparelho.');
   }
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;

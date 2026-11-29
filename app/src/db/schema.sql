@@ -58,3 +58,19 @@ CREATE TABLE IF NOT EXISTS config (
   chave TEXT PRIMARY KEY,
   valor TEXT NOT NULL
 );
+
+-- Arquivos dos documentos (29/11/2026): o documento em si e um no `nos` de
+-- tipo 'documento' (nome, tipo, validade, observacao em `dados`); a foto ou o
+-- PDF fica aqui, dentro do banco, igual no app de loja e no web app.
+-- Nunca sincroniza (o sync leva so texto).
+CREATE TABLE IF NOT EXISTS arquivos (
+  id TEXT PRIMARY KEY,
+  no_id TEXT NOT NULL,
+  nome TEXT NOT NULL,
+  mime TEXT NOT NULL,
+  tamanho INTEGER NOT NULL,
+  conteudo BLOB NOT NULL,
+  criado_em TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_arquivos_no ON arquivos (no_id);

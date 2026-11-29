@@ -37,7 +37,7 @@
 > **Grátis e de código aberto**
 > O Acervo é mantido em código aberto. Não tem anúncio, não ganha comissão de indicação, nunca empurra a compra de nada.
 >
-> 12 guias já no app: filho, sinistro, multa, mudança de endereço, falecimento de familiar, perda de documento ou golpe, pré-natal, autônomo, aposentadoria, cancelamento de serviço, marca e sociedade, diploma digital. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
+> 33 guias já no app, do nascimento de um filho ao inventário: casamento e união estável, divórcio, rescisão, seguro-desemprego, FGTS, aluguel, nome sujo, CNH vencida, passaporte, título de eleitor, imposto de renda, plano de saúde que negou cobertura, multa, sinistro e mais. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
 
 ## Palavras-chave (App Store, até 100 caracteres, separadas por vírgula, sem repetir palavra do título/subtítulo)
 
@@ -53,7 +53,7 @@ Telas reais do app, sem gente de banco de imagem. Ordem atualizada em 25/11/2026
 
 1. **Primeira abertura** (onboarding, passo 1, com o símbolo) — a promessa central do app, antes de qualquer tela de uso.
 2. **Central de pendências** — mostra os cards com data e selo de prazo, barra de abas visível embaixo.
-3. **Guias por evento** — a lista dos guias disponíveis (12, não só 3).
+3. **Guias por evento** — a lista dos guias disponíveis (33 desde 29/11/2026).
 4. **Detalhe de um guia** (filho) — o passo a passo com a fonte visível.
 5. **Ficha de emergência** — a tela de opt-in, com o aviso de privacidade visível.
 

@@ -1,5 +1,7 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import React, { useEffect } from 'react';
+import { Platform } from 'react-native';
+import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
+import * as Notifications from 'expo-notifications';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -69,9 +71,28 @@ function Abas() {
   );
 }
 
+const navegacaoRef = createNavigationContainerRef<RootStackParamList>();
+
+// Tocar num aviso de prazo (app/src/avisos) abre a pendência dele. Vale com o
+// app aberto e com o app fechado (resposta que abriu o app).
+function abrirPendenciaDoAviso(resposta: Notifications.NotificationResponse | null) {
+  const id = resposta?.notification.request.content.data?.pendenciaId;
+  if (typeof id !== 'string') return;
+  const ir = () => navegacaoRef.navigate('PendenciaDetalhe', { id });
+  if (navegacaoRef.isReady()) ir();
+  else setTimeout(ir, 300);
+}
+
 export function Navegacao() {
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    Notifications.getLastNotificationResponseAsync().then(abrirPendenciaDoAviso).catch(() => {});
+    const inscricao = Notifications.addNotificationResponseReceivedListener(abrirPendenciaDoAviso);
+    return () => inscricao.remove();
+  }, []);
+
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navegacaoRef}>
       <Stack.Navigator>
         <Stack.Screen name="Abas" component={Abas} options={{ headerShown: false }} />
         <Stack.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} options={{ title: '' }} />

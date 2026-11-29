@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Linking, Pressable, Alert, Platform } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Linking, Pressable, Platform } from 'react-native';
+import { alerta } from '../logic/alerta';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
@@ -8,6 +9,7 @@ import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
 import { marcarEvento } from '../logic/marcarEvento';
+import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { cor, fonte, raio } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
@@ -27,6 +29,9 @@ export function GuiaDetalheScreen({ route }: Props) {
     );
   }
 
+  // Quando a data que conta não é "o dia do evento" (ex.: validade da CNH),
+  // ela pode estar no futuro; nos outros guias, o evento já aconteceu.
+  const dataPodeSerFutura = guia.perguntaData != null;
   const temPassoComPrazo = guia.passos.some(
     (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
   );
@@ -41,13 +46,16 @@ export function GuiaDetalheScreen({ route }: Props) {
     try {
       const quantidade = await marcarEvento(guia!, dataIso);
       setMarcando(false);
-      Alert.alert(
+      // Permissão de aviso só agora, quando acabou de nascer prazo com data.
+      await pedirPermissaoAvisos();
+      await atualizarAvisos();
+      alerta(
         'Pendências criadas',
         `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${dataEvento.toLocaleDateString('pt-BR')}.`,
         [{ text: 'Ver central', onPress: () => navigation.navigate('Abas', { screen: 'Central' }) }]
       );
     } catch (e) {
-      Alert.alert('Data inválida', 'Escolha uma data pelo calendário.');
+      alerta('Data inválida', 'Escolha uma data pelo calendário.');
     }
   }
 
@@ -64,7 +72,31 @@ export function GuiaDetalheScreen({ route }: Props) {
             </Pressable>
           ) : (
             <View>
-              <Text style={styles.marcarRotulo}>Data do evento</Text>
+              <Text style={styles.marcarRotulo}>{guia.perguntaData ?? 'Data do evento'}</Text>
+              {Platform.OS === 'web' ? (
+                // No navegador o seletor nativo do React Native não aparece
+                // (29/11/2026): usa o campo de data do próprio navegador.
+                <input
+                  type="date"
+                  aria-label={guia.perguntaData ?? 'Data do evento'}
+                  value={paraDataIso(dataEvento)}
+                  max={dataPodeSerFutura ? undefined : paraDataIso(new Date())}
+                  onChange={(e) => {
+                    const d = new Date(e.currentTarget.value + 'T00:00:00');
+                    if (!Number.isNaN(d.getTime())) setDataEvento(d);
+                  }}
+                  style={{
+                    fontFamily: 'inherit',
+                    fontSize: 15,
+                    padding: 12,
+                    borderRadius: 10,
+                    border: `1px solid ${cor.linha}`,
+                    color: cor.tinta,
+                    backgroundColor: cor.papel,
+                    marginBottom: 12,
+                  }}
+                />
+              ) : null}
               {Platform.OS === 'android' ? (
                 <Pressable style={styles.marcarInput} onPress={() => setMostrarPicker(true)}>
                   <Text style={styles.marcarInputTexto}>{dataEvento.toLocaleDateString('pt-BR')}</Text>
@@ -75,7 +107,7 @@ export function GuiaDetalheScreen({ route }: Props) {
                   value={dataEvento}
                   mode="date"
                   display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                  maximumDate={new Date()}
+                  maximumDate={dataPodeSerFutura ? undefined : new Date()}
                   locale="pt-BR"
                   onChange={aoMudarData}
                 />

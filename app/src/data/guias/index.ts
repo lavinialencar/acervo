@@ -14,10 +14,31 @@ import { guiaRendaAutonomo } from './rendaAutonomo';
 import { guiaCancelamentoServicos } from './cancelamentoServicos';
 import { guiaAposentadoria } from './aposentadoria';
 import { guiaPerdaDocumentosGolpe } from './perdaDocumentosGolpe';
+import { guiaAluguel } from './aluguel';
+import { guiaAuxilioIncapacidade } from './auxilioIncapacidade';
+import { guiaBpcLoas } from './bpcLoas';
+import { guiaCarteiraTrabalhoDigital } from './carteiraTrabalhoDigital';
+import { guiaCasamentoCivil } from './casamentoCivil';
+import { guiaCnhVencida } from './cnhVencida';
+import { guiaDivorcioExtrajudicial } from './divorcioExtrajudicial';
+import { guiaFgts } from './fgts';
+import { guiaFinanciamentoConsorcioImovel } from './financiamentoConsorcioImovel';
+import { guiaImpostoDeRenda } from './impostoDeRenda';
+import { guiaLicencaPaternidade } from './licencaPaternidade';
+import { guiaNomeSujo } from './nomeSujo';
+import { guiaPassaporte } from './passaporte';
+import { guiaPensaoAlimenticia } from './pensaoAlimenticia';
+import { guiaPlanoSaudeNegativa } from './planoSaudeNegativa';
+import { guiaRescisao } from './rescisao';
+import { guiaSegundaViaCertidao } from './segundaViaCertidao';
+import { guiaSeguroDesemprego } from './seguroDesemprego';
+import { guiaTestamento } from './testamento';
+import { guiaTituloEleitor } from './tituloEleitor';
+import { guiaUniaoEstavel } from './uniaoEstavel';
 
 // Ordem: os 3 da v0.1 primeiro (filho, sinistro, multa), depois os 9
 // aprovados em 18/11/2026 (DECISOES.md), na mesma ordem em que foram
-// reconferidos em fonte oficial.
+// reconferidos em fonte oficial; depois, os 21 que vieram do site.
 export const guias: Guia[] = [
   guiaFilho,
   guiaSinistro,
@@ -31,6 +52,29 @@ export const guias: Guia[] = [
   guiaCancelamentoServicos,
   guiaAposentadoria,
   guiaPerdaDocumentosGolpe,
+  // 21 guias que nasceram no site (levas 2, 3 e 4) e vieram pro app em
+  // 29/11/2026, com o ok dela ("Sim, leva"). Ordem alfabética do id.
+  guiaAluguel,
+  guiaAuxilioIncapacidade,
+  guiaBpcLoas,
+  guiaCarteiraTrabalhoDigital,
+  guiaCasamentoCivil,
+  guiaCnhVencida,
+  guiaDivorcioExtrajudicial,
+  guiaFgts,
+  guiaFinanciamentoConsorcioImovel,
+  guiaImpostoDeRenda,
+  guiaLicencaPaternidade,
+  guiaNomeSujo,
+  guiaPassaporte,
+  guiaPensaoAlimenticia,
+  guiaPlanoSaudeNegativa,
+  guiaRescisao,
+  guiaSegundaViaCertidao,
+  guiaSeguroDesemprego,
+  guiaTestamento,
+  guiaTituloEleitor,
+  guiaUniaoEstavel,
 ];
 
 export function getGuia(id: string): Guia | undefined {
