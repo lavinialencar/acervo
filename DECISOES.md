@@ -193,6 +193,24 @@ Feito num worktree separado (`site-seo`), pra não atropelar a sessão da leva 4
 - **Sitemap com a imagem de cada guia**; **robots.txt** com os robôs de IA nomeados e liberados.
 - **Depende dela:** Google Search Console (verificar o site e mandar o sitemap) e Bing Webmaster Tools (dá pra importar do Search Console). O Google não aceita mais aviso de sitemap sem a conta.
 
+## 29/11/2026, parte 5: leva 4 do site, temas pelo autocompletar do Google
+Ramo `site-leva-4`, a partir do `main` (já com o SEO da parte 4), publicado e em PR pra ela revisar de uma vez.
+- **Escolha pelo autocompletar do Google** (script em `docs/pesquisa/scripts/autocompletar-google.py`, método e números em `docs/pesquisa/site-leva-4-autocompletar.md`): dos 8 temas candidatos, 7 entraram. Conta e Pix pra menor ficou de fora: procura menor e quase toda puxada por marca de banco.
+- **7 guias novos, pesquisa lida na fonte em 29/11** (arquivo por tema em `docs/pesquisa/`): quem precisa declarar imposto de renda, financiamento e consórcio de imóvel (só documentos e prazos), Carteira de Trabalho Digital e primeiro emprego, licença-paternidade, passaporte, título de eleitor (tirar e regularizar) e plano de saúde que negou cobertura. **164 passos, 160 lidos**; as 4 orientações são do título de eleitor (o TSE bloqueou a leitura; entram a Agência Senado e a Agência Brasil citando o TSE). Site com **35 guias, 591 passos, 550 lidos, 141 links oficiais, 170 prazos**. Nenhum dos 7 está no app.
+- **4 desenhos novos** no traço seco (passaporte, urna, estetoscópio, recibo) e frases das categorias com os temas novos.
+- **Linha do tempo no celular:** o selo desce pra baixo do prazo (rótulo longo ficava espremido em 4 linhas, inclusive nos guias antigos), e a legenda passa a explicar "regra do órgão".
+- **Achados lidos na fonte:**
+  - ANS: a RN 395/2016 foi revogada pela RN 623/2024 (em vigor desde 01/07/2025): negativa por escrito mesmo sem pedir, resposta em 5 ou 10 dias úteis, reanálise pela Ouvidoria em 7 dias úteis. Pela RN 657/2025, a falta do protocolo não impede a NIP desde 01/05/2026. O STF (ADI 7265, 18/09/2025) exige 5 critérios juntos pra cobertura fora do rol, e a Lei 14.454/2022 usa "ou": o guia mostra os dois, o do STF como entendimento do tribunal.
+  - Licença-paternidade (Lei 15.371/2026 lida inteira): os números do app batiam, mas faltavam a condição do Empresa Cidadã (pedir em até 2 dias úteis depois do parto, com orientação sobre paternidade responsável) e a consequência da meta fiscal (os 20 dias só a partir do segundo exercício seguinte ao cumprimento). **Corrigido no app** (`app/src/data/guias/filho.ts`: texto, fonte com a CLT art. 473, III, link da lei e data de conferência; deixou de ser "não verificado") e no guia do bebê. A pesquisa do pré-natal dizia "exercício seguinte" e foi corrigida. Suíte 80/80, `tsc` limpo.
+  - Código Eleitoral: o impedimento de pegar empréstimo em banco público sem quitação foi revogado pela Lei 14.690/2023.
+  - Consórcio: a Resolução BCB 285/2023 substituiu a Circular 3.432/2009 pros grupos formados desde 01/07/2024.
+  - Lei 15.270/2025: o que muda na declaração de 2027 (redução até R$ 60 mil no ano, imposto mínimo acima de R$ 600 mil). Os critérios de quem é obrigado em 2027 ainda não saíram.
+  - Cuidado com a cópia local `leis-brasil`: o Decreto 5.978/2006 lá é o texto original (passaporte de 5 anos); o vigente diz 10 anos, pela redação do Decreto 8.374/2014.
+- **Bloqueios:** TSE e TREs (403); Caixa (laço de redirecionamento, a lista de documentos da Caixa ficou de fora); texto da IN RFB 2.312/2026 (DOU 404, usadas as respostas oficiais da Receita); sistema de normas da ANS (só com JavaScript, lido no Saúde Legis do Ministério da Saúde).
+- **Publicado:** 49 URLs no sitemap, todas respondendo 200; IndexNow 200.
+- **Corrigido no caminho:** o commit do SEO tinha levado um atalho `app/node_modules` pro git e, ao juntar, a pasta real do app foi trocada por ele. Tirado do git (PRs 21 e 22) e dependências reinstaladas com `npm ci`.
+- **Pendente dela:** os 7 guias novos entrarem no app, somados aos 14 de antes.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 
