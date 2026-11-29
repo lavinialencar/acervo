@@ -195,3 +195,8 @@ a.onde:hover{background:#DCE1FC;color:var(--no-escuro)}
   .faq details{display:block}
   .faq details > p{display:block}
 }
+
+/* compartilhar: o guia é lido por quem está passando pelo problema e mandado pra família */
+.zap{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:11px 16px;border-radius:12px;background:#E7F7EE;color:#0E6B3B;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s}
+.zap:hover{background:#D3F0DF;color:#0E6B3B}
+.zap svg{width:20px;height:20px;flex:none}
