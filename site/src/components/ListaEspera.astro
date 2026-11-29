@@ -149,7 +149,6 @@ const { origem } = Astro.props;
       bt.disabled = false; bt.textContent = TEXTO;
       avisar("");
       email.focus();
-      email.setSelectionRange(email.value.length, email.value.length);
     });
 
     f.addEventListener("submit", async (e) => {
