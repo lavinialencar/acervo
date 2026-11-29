@@ -112,6 +112,11 @@ export function gerarIcs(pendencias: PendenciaParaCalendario[], agora: Date): st
     );
     const antecedencias = ehValidadeDeDocumento(p) ? ANTECEDENCIA_DOCUMENTO : ANTECEDENCIA_PRAZO;
     for (const dias of antecedencias) {
+      // Alarme que já passou não entra (mesma regra dos avisos do app).
+      const quando = new Date(dia);
+      quando.setDate(quando.getDate() - dias);
+      quando.setHours(HORA_DO_AVISO, 0, 0, 0);
+      if (quando.getTime() <= agora.getTime()) continue;
       linhas.push(
         'BEGIN:VALARM',
         'ACTION:DISPLAY',

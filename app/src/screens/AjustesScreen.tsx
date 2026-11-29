@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Alert, Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados } from '../db';
-import { cancelarTodosOsAvisos } from '../avisos';
+import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
 import { exportarDados } from '../logic/exportarDados';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, fonte } from '../theme/tokens';
@@ -22,6 +22,17 @@ export function AjustesScreen() {
       Alert.alert('Não deu pra exportar', (e as Error).message);
     } finally {
       setExportando(false);
+    }
+  }
+
+  async function porNoCalendario() {
+    try {
+      const quantos = await exportarCalendario();
+      if (quantos === 0) {
+        Alert.alert('Nenhum prazo por enquanto', 'Quando você marcar um evento num guia, os prazos dele podem ir pro seu calendário.');
+      }
+    } catch (e) {
+      Alert.alert('Não deu pra gerar o calendário', (e as Error).message);
     }
   }
 
@@ -58,6 +69,12 @@ export function AjustesScreen() {
         <Text style={[styles.linhaTexto, { color: cor.textoFraco }]}>Tema</Text>
         <Text style={styles.linhaValor}>Automático · em breve</Text>
       </View>
+      <View style={styles.divisor} />
+
+      <Pressable style={styles.linha} onPress={porNoCalendario}>
+        <Text style={styles.linhaTexto}>Pôr os prazos no meu calendário</Text>
+        <Text style={styles.linhaSeta}>›</Text>
+      </Pressable>
       <View style={styles.divisor} />
 
       <Pressable style={styles.linha} onPress={exportar} disabled={exportando}>

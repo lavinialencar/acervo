@@ -66,6 +66,14 @@ describe('gerarIcs', () => {
     expect(vazio).not.toContain('BEGIN:VEVENT');
   });
 
+  it('alarme que já passou fica de fora (prazo curto)', () => {
+    const curto = gerarIcs([{ ...pendencia, data_vencimento: new Date(2026, 11, 4).toISOString() }], agora);
+    expect(curto.match(/TRIGGER;RELATED=START:[^\r]+/g)).toEqual([
+      'TRIGGER;RELATED=START:-PT15H',
+      'TRIGGER;RELATED=START:PT9H',
+    ]);
+  });
+
   it('vencimento hoje ainda entra', () => {
     const hoje = gerarIcs([{ ...pendencia, data_vencimento: new Date(2026, 11, 1).toISOString() }], agora);
     expect(hoje).toContain('DTSTART;VALUE=DATE:20261201');

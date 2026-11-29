@@ -7,9 +7,10 @@
 // Central, que é a fonte da verdade (schema.sql, decisão de 05/10/2026).
 import { listarPendencias } from '../db';
 import { reagendarAvisos } from './agendarAvisos';
+import { gerarIcs } from './calendario';
+import { salvarArquivo } from '../logic/salvarArquivo';
 
 export { pedirPermissaoAvisos, cancelarTodosOsAvisos, avisosDisponiveis } from './agendarAvisos';
-export { gerarIcs } from './calendario';
 
 export async function atualizarAvisos(): Promise<void> {
   try {
@@ -18,4 +19,16 @@ export async function atualizarAvisos(): Promise<void> {
   } catch (e) {
     console.warn('[avisos] não consegui reagendar', e);
   }
+}
+
+// Ajustes > "Pôr os prazos no meu calendário" (29/11/2026): o caminho do
+// aviso no web app, e opção pra quem quer os prazos junto da agenda no app de
+// loja. Devolve quantos prazos foram no arquivo (0: nada pra pôr).
+export async function exportarCalendario(agora: Date = new Date()): Promise<number> {
+  const pendencias = await listarPendencias();
+  const ics = gerarIcs(pendencias, agora);
+  const quantos = (ics.match(/BEGIN:VEVENT/g) ?? []).length;
+  if (quantos === 0) return 0;
+  await salvarArquivo('acervo-prazos.ics', ics, 'text/calendar', 'Pôr os prazos no calendário');
+  return quantos;
 }
