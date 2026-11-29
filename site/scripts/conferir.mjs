@@ -163,6 +163,21 @@ for (const p of paginas) {
   }
 }
 
+// Link de chegada: todo guia precisa de caminho vindo de outros guias (texto ou "Veja também").
+// Guia novo entra por último no "Veja também" e pode ficar sem link nenhum (29/11/2026).
+const chegam = new Map([...slugs].map((s) => [s, new Set()]));
+for (const s of slugs) {
+  const arq = join(dist, "guias", s + ".html");
+  if (!existsSync(arq)) continue;
+  for (const m of readFileSync(arq, "utf8").matchAll(/href="\/guias\/([a-z0-9-]+)"/g))
+    if (m[1] !== s && chegam.has(m[1])) chegam.get(m[1]).add(s);
+}
+const comoLigar = "ponha o guia nos relacionados de guias do mesmo assunto ou use [trecho](/guias/slug) no texto";
+for (const [s, de] of chegam) {
+  if (de.size === 0) erro(`src/guias/${s}.ts`, `nenhum outro guia linka pra este; ${comoLigar}`);
+  else if (de.size < 3) aviso(`src/guias/${s}.ts`, `só ${de.size} guia(s) linkam pra este, o mínimo é 3; ${comoLigar}`);
+}
+
 for (const a of avisos) console.warn("  aviso  " + a);
 for (const e of erros) console.error("  ERRO   " + e);
 console.log(`conferir: ${slugs.size} guias, ${paginas.length} páginas, ${links} links internos, ${erros.length} erro(s), ${avisos.length} aviso(s)`);
