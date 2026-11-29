@@ -11,7 +11,7 @@ let statusBrevo;
 
 beforeEach(() => {
   chamadas = [];
-  respostaTurnstile = { success: true, hostname: "acervo-1ys.pages.dev" };
+  respostaTurnstile = { success: true, hostname: "acervodocs.com" };
   statusBrevo = 201;
   globalThis.fetch = async (url, init) => {
     chamadas.push({ url: String(url), init });
@@ -20,12 +20,12 @@ beforeEach(() => {
   };
 });
 
-function pedido(campos, { origem = "https://acervo-1ys.pages.dev", cabecalhos = {} } = {}) {
+function pedido(campos, { origem = "https://acervodocs.com", cabecalhos = {} } = {}) {
   const corpo = new FormData();
   for (const [k, v] of Object.entries(campos)) corpo.append(k, v);
   const headers = new Headers(cabecalhos);
   if (origem) headers.set("origin", origem);
-  return new Request("https://acervo-1ys.pages.dev/api/espera", { method: "POST", body: corpo, headers });
+  return new Request("https://acervodocs.com/api/espera", { method: "POST", body: corpo, headers });
 }
 const valido = { email: "Pessoa@Exemplo.com.br", "cf-turnstile-response": "token-falso" };
 const chamar = (req, env = ENV) => onRequestPost({ request: req, env });
@@ -41,12 +41,20 @@ test("envio vindo de outro site: recusa", async () => {
   assert.equal((await chamar(pedido(valido, { origem: "https://golpe.example" }))).status, 403);
   assert.equal((await chamar(pedido(valido, { origem: "https://acervo-1ys.pages.dev.golpe.example" }))).status, 403);
   assert.equal((await chamar(pedido(valido, { origem: "http://acervo-1ys.pages.dev" }))).status, 403);
+  assert.equal((await chamar(pedido(valido, { origem: "https://acervodocs.com.golpe.example" }))).status, 403);
+  assert.equal((await chamar(pedido(valido, { origem: "http://acervodocs.com" }))).status, 403);
   assert.equal(chamadas.length, 0);
 });
 
 test("prévia do próprio site (<hash>.acervo-1ys.pages.dev) é aceita", async () => {
+  respostaTurnstile = { success: true, hostname: "35303914.acervo-1ys.pages.dev" };
   const r = await chamar(pedido(valido, { origem: "https://35303914.acervo-1ys.pages.dev" }));
   assert.equal(r.status, 200);
+});
+
+test("endereço antigo (acervo-1ys.pages.dev) continua aceito", async () => {
+  respostaTurnstile = { success: true, hostname: "acervo-1ys.pages.dev" };
+  assert.equal((await chamar(pedido(valido, { origem: "https://acervo-1ys.pages.dev" }))).status, 200);
 });
 
 test("corpo grande demais: recusa", async () => {
@@ -110,7 +118,7 @@ test("tudo certo: pede ao Brevo a confirmação por e-mail, não inscreve direto
     email: "pessoa@exemplo.com.br",
     includeListIds: [7],
     templateId: 12,
-    redirectionUrl: "https://acervo-1ys.pages.dev/lista-confirmada",
+    redirectionUrl: "https://acervodocs.com/lista-confirmada",
   });
 });
 

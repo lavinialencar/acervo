@@ -1,6 +1,6 @@
 # Site de guias do Acervo
 
-Astro estático + GSAP, servido pelo Cloudflare Pages (`acervo-1ys.pages.dev`). Decisões em `../DECISOES.md` (29/11/2026).
+Astro estático + GSAP, servido pelo Cloudflare Pages no domínio `acervodocs.com` (projeto `acervo`; o endereço antigo `acervo-1ys.pages.dev` redireciona com 301). Decisões em `../DECISOES.md` (29/11/2026).
 
 | Endereço | Arquivo |
 |---|---|
@@ -38,5 +38,5 @@ Pra ligar (uma vez, com o login dela):
 3. No Terminal, dentro de `site/`: `bash scripts/ligar-lista-de-espera.sh`. O script pede os cinco valores, confere cada um no Brevo e no Cloudflare e só grava se tudo passar (segredos no projeto do Pages, chave pública em `src/data/config.ts`).
 4. Publicar de novo (os segredos só valem em deploy novo).
 
-Domínio próprio no futuro: variável `HOSTS_EXTRA` com o domínio, e o domínio também no widget do Turnstile.
+Domínio próprio: `acervodocs.com` já está no código da função (`functions/api/espera.js`), junto com o endereço antigo pras prévias. Falta o domínio no widget do Turnstile (Cloudflare > Turnstile > o widget > Hostnames: `acervodocs.com`). Outro domínio, se um dia houver: variável `HOSTS_EXTRA`.
 - Bing: depois de publicar, mandar as URLs pro IndexNow com a chave de `public/<chave>.txt`.

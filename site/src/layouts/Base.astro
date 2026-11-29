@@ -21,7 +21,7 @@ interface Props {
 }
 const { titulo, descricao, caminho, tipo = "website", dados = [], semIndex = false, imagem = "/og.png", markdown } = Astro.props;
 const raiz = Astro.site?.toString() ?? "/";
-const organizacao = { "@context": "https://schema.org", "@type": "Organization", "@id": `${raiz}#acervo`, name: "Acervo", url: raiz, logo: new URL("/icone-512.png", Astro.site).toString(), description: "Guias gratuitos da vida adulta no Brasil, com prazo e fonte oficial de cada regra, e o app Acervo pra organizar a papelada.", areaServed: { "@type": "Country", name: "Brasil" }, knowsLanguage: "pt-BR" };
+const organizacao = { "@context": "https://schema.org", "@type": "Organization", "@id": `${raiz}#acervo`, name: "Acervo", url: raiz, sameAs: ["https://github.com/lavinialencar/acervo"], logo: new URL("/icone-512.png", Astro.site).toString(), description: "Guias gratuitos da vida adulta no Brasil, com prazo e fonte oficial de cada regra, e o app Acervo pra organizar a papelada.", areaServed: { "@type": "Country", name: "Brasil" }, knowsLanguage: "pt-BR" };
 const url = new URL(caminho, Astro.site).toString().replace(/\/$/, caminho === "/" ? "/" : "");
 const og = new URL(imagem, Astro.site).toString();
 ---

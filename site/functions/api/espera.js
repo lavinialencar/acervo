@@ -9,10 +9,12 @@
 // Fecha por padrão: se faltar qualquer variável, responde 503 e o site diz "a lista ainda não abriu".
 // Variáveis no projeto do Cloudflare Pages: BREVO_API_KEY e TURNSTILE_SECRET (segredos),
 // BREVO_LISTA_ID e BREVO_MODELO_DOI (números). A chave pública do Turnstile fica em src/data/config.ts.
-// Domínio próprio, quando houver: HOSTS_EXTRA com os nomes separados por vírgula.
+// Outro domínio, se um dia houver: HOSTS_EXTRA com os nomes separados por vírgula.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const HOST = "acervo-1ys.pages.dev";
+const HOST = "acervodocs.com";
+// O endereço antigo continua aceito: as prévias de cada deploy moram em <hash>.acervo-1ys.pages.dev.
+const HOSTS = [HOST, "acervo-1ys.pages.dev"];
 const CONFIRMADO = `https://${HOST}/lista-confirmada`;
 const LIMITE_CORPO = 8 * 1024;
 
@@ -51,10 +53,10 @@ export async function onRequestPost({ request, env }) {
 
 function hostsPermitidos(env) {
   const extra = (env.HOSTS_EXTRA || "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
-  return [HOST, ...extra];
+  return [...HOSTS, ...extra];
 }
 
-// O próprio site ou uma prévia dele (<hash>.acervo-1ys.pages.dev), sempre por HTTPS.
+// O próprio site (acervodocs.com e subdomínios) ou uma prévia dele (<hash>.acervo-1ys.pages.dev), sempre por HTTPS.
 function origemDoSite(origem, hosts) {
   if (!origem) return false;
   let u;

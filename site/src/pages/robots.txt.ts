@@ -1,4 +1,9 @@
-# Acervo: guias abertos, licença CC BY-SA 4.0. Buscadores e IAs podem ler e citar tudo.
+// robots.txt gerado no build, pra o endereço do sitemap sair do `site` do astro.config.mjs
+// (troca de domínio em um lugar só). O texto é o mesmo do antigo public/robots.txt.
+import type { APIRoute } from "astro";
+
+export const GET: APIRoute = ({ site }) =>
+  new Response(`# Acervo: guias abertos, licença CC BY-SA 4.0. Buscadores e IAs podem ler e citar tudo.
 # Ao citar, use o link do guia e a fonte oficial de cada passo. Cada guia tem versão em
 # texto puro no mesmo endereço terminado em .md, e o resumo pra IA está em /llms.txt.
 
@@ -23,4 +28,5 @@ User-agent: DuckAssistBot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://acervo-1ys.pages.dev/sitemap.xml
+Sitemap: ${new URL("/sitemap.xml", site)}
+`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

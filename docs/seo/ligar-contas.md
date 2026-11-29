@@ -15,6 +15,8 @@ Analogia: o site é uma loja pronta numa rua que ainda não está no mapa. O Sea
 3. [feito] Parte 2, 29/11: Bing Webmaster com o site importado do Search Console (só o Acervo; a conta tinha outro site, que ficou de fora), sitemap com status Success e 57 URLs encontradas no mesmo dia.
 
 ## Amanhã, 30/11: o que falta (uns 10 minutos)
+**Domínio próprio a caminho (acervodocs.com):** se a compra sair antes do pedido de indexação, os pedidos vão direto pra propriedade nova, depois da troca (roteiro em `troca-de-dominio.md`). Pedir indexação no endereço antigo e trocar em seguida gasta a cota à toa.
+
 Em 29/11, às 17h50: Google e Bing ainda com **0** páginas no índice, o que é normal no primeiro dia. No Search Console, o sitemap estava em "Não foi possível buscar" e o relatório de páginas em "processando". O IndexNow foi avisado das **65** páginas (resposta 200).
 
 **Parte dela (2 coisas):**
