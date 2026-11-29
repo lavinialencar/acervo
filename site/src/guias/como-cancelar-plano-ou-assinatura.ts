@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   descricao: "Telefone e internet: cancela a qualquer hora, efeito imediato com atendente ou em 2 dias úteis pelo app. Arrependimento em 7 dias. Fidelidade de até 12 meses.",
   resumo: "Pra telefone, internet e TV, a regra de cancelamento é da Anatel e vale pra qualquer operadora. Pra compra pela internet ou por telefone, o CDC dá 7 dias pra desistir. Aqui está cada regra, com a norma.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-11-29",
   desenho: "tesoura",
   pressa: [
     { ancora: "telecom", titulo: "Plano de celular ou internet", sub: "cancelar e a fidelidade" },
@@ -30,7 +30,7 @@ export const guia: GuiaSite = {
   linha: {
     titulo: "A linha do tempo, a partir do dia em que você contratou",
     rotuloData: "Quando você contratou?",
-    nota: "O prazo de 7 dias conta da assinatura do contrato ou do recebimento do produto ou serviço, o que vier depois. Nada sai do seu aparelho.",
+    nota: "O prazo de 7 dias conta da assinatura do contrato ou do recebimento do produto ou serviço, conforme o caso. Nada sai do seu aparelho.",
     marcos: [
       { quando: "7 dias", dias: 7, titulo: "Último dia pra desistir sem justificar", tipoPrazo: "legal", ancora: "arrependimento" },
       { quando: "a qualquer momento", titulo: "Pedir o cancelamento do plano", tipoPrazo: "regulamento", ancora: "telecom" },
@@ -48,7 +48,7 @@ export const guia: GuiaSite = {
           de: "Direito de arrependimento, 7 dias",
           titulo: "Desistir em até 7 dias",
           prazo: "7 dias",
-          texto: "Contratou por telefone, site ou app? Dá pra desistir em até 7 dias, sem dar motivo. O prazo conta da assinatura ou do recebimento, o que vier depois. O que você pagou volta na hora, com correção.",
+          texto: "Contratou por telefone, site ou app? Dá pra desistir em até 7 dias, sem dar motivo. O prazo conta da assinatura ou do recebimento, conforme o caso. O que você pagou volta na hora, com correção.",
         },
         {
           de: "Como exercer o arrependimento",
@@ -167,5 +167,5 @@ export const guia: GuiaSite = {
     "O que diz o art. 31, V do RGC, uma das hipóteses em que a multa de fidelidade não pode ser cobrada.",
     "O teor do Acórdão Anatel 389/2024 sobre renovação da fidelidade.",
   ],
-  relacionados: ["golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
+  relacionados: ["compra-arrependimento-e-produto-com-defeito", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
 };

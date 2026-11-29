@@ -106,6 +106,18 @@ for (const arq of arquivos) {
 
 for (const [ordem, lista] of ordens) if (lista.length > 1) aviso("src/guias", `ordem ${ordem} repetida: ${lista.join(", ")}`);
 
+// Linha de interface é reta (regra dela, 29/11/2026): filtro de tremida só nas ilustrações.
+for (const pasta of ["styles", "components", "layouts", "pages"]) {
+  const dir = join(raiz, "src", pasta);
+  if (!existsSync(dir)) continue;
+  for (const arq of readdirSync(dir, { recursive: true }).map(String)) {
+    if (!/\.(css|astro)$/.test(arq) || /Filtros\.astro$|Desenho\.astro$/.test(arq)) continue;
+    readFileSync(join(dir, arq), "utf8").split("\n").forEach((l, i) => {
+      if (/filter\s*:\s*url\(#|filter="url\(#/.test(l)) erro(`src/${pasta}/${arq}:${i + 1}`, "filtro de tremida em elemento de interface: linha do tempo, nó e divisor são retos");
+    });
+  }
+}
+
 // Novidades e categorias: sem travessão, e todo guia citado existe.
 for (const arq of ["novidades.ts", "categorias.ts"]) {
   const t = readFileSync(join(raiz, "src", "data", arq), "utf8");
