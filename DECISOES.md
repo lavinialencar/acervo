@@ -378,6 +378,15 @@ Decisões dela depois da pesquisa de faturamento de apps parecidos ("Fecha a pro
 - **Conferido no preview** (375 por 812): primeira abertura (3 passos), Central, Guias, guia do filho, detalhe de pendência, Ficha, Ajustes e Sincronização, sem erro no console. Suíte 158, `tsc` limpo, site com 0 erro na trava.
 - **Fica pra próxima rodada:** ícones e desenhos à mão (barra de abas, +, telas vazias e erro), que no app pedem o desenho pré-renderizado (o filtro de traço do site não roda no React Native); tela de Documentos e tela da oferta da assinatura; ícone de loja e prints com o símbolo novo.
 
+## 29/11/2026, parte 21: identidade V2 no site e nos arquivos de marca ("Aplicar a identidade V2")
+Pedido dela: aplicar a V2 do `DESIGN.md` no código. O app ficou com a sessão do App (PR lavinialencar/acervo#2); aqui entrou o site e tudo o que é arquivo de marca.
+- **Símbolo em curva:** `site/src/lib/marca.ts` desenha o "a." no bloco a partir da Rubik 600 de verdade (opentype.js), e `site/scripts/gerar-marca.mjs` gera dali o favicon, os ícones do site, do app e da Play, o adaptativo do Android e a peça da loja. Um desenho só pra tudo.
+- **Site:** Rubik 600 nos títulos, nome "acervo" em minúscula, botões com contorno azul, selo da lei em tinta, linha do tempo com o tempo acima da linha, "Ir direto aos prazos", frase da fonte oficial, fundo azul claro nos guias de coisa boa e ponto médio fora do texto. Os três blocos azuis cheios viraram cinza claro.
+- **"Perda e luto" virou "Morte e luto"** só no nome da categoria; o endereço não mudou.
+- **Imagem de compartilhar** refeita com a V2 (as 51 do site saem no build).
+- **Conferido:** build do site com 0 erro e a trava de linha reta, telas vistas em 1280 e 390.
+- **Pendente:** os 5 prints de loja. Os ícones à mão da barra do app entraram no #2 (parte 20).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

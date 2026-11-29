@@ -32,7 +32,7 @@ export const guia: GuiaSite = {
     nota: "Coloque a data e a gente mostra o dia exato de cada prazo. Nada sai do seu aparelho.",
     marcos: [
       { quando: "24 horas", dias: 1, titulo: "Registrar o óbito no cartório", tipoPrazo: "legal", ancora: "primeiras-horas" },
-      { quando: "logo", titulo: "Avisar o INSS e o banco", tipoPrazo: "pratica", ancora: "avisos" },
+      { quando: "Primeiros dias", titulo: "Avisar o INSS e o banco", tipoPrazo: "pratica", ancora: "avisos" },
       { quando: "2 meses", meses: 2, titulo: "Abrir o inventário", tipoPrazo: "legal", ancora: "inventario" },
       { quando: "90 dias", dias: 90, titulo: "Pedir a pensão: cônjuge e maiores de 16", tipoPrazo: "legal", ancora: "pensao" },
       { quando: "180 dias", dias: 180, titulo: "Pedir a pensão: filho menor de 16", tipoPrazo: "legal", ancora: "pensao" },

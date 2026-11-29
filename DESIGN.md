@@ -152,7 +152,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Imagem de compartilhar (1200 por 630) | símbolo e nome no topo, título em Rubik, linha do tempo reta, desenho; sem faixa azul (o azul fica no nó) | `papel` |
 | Mídia kit | página de marca com a linha do tempo como espinha (estrutura escolhida por ela entre três, travada; um tema só, claro, de propósito) | `papel` |
 
-**Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 15).
+**Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 16).
 
 ## 10. Voz
 
@@ -173,17 +173,21 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 
 ## 11. Pendências e descartado
 
-**Pendências (aplicar a V2 no código; nada disso foi feito nesta sessão):**
-- [ ] Símbolo de produção em SVG com o "a" convertido em curva (sem depender da fonte); refazer ícone de loja, adaptive do Android, favicon, feature graphic e os 5 prints de loja.
-- [ ] Rubik 600 nos títulos do site (`@fontsource/rubik`) e do app; nome "acervo" em minúscula no cabeçalho do site. **App feito em 29/11/2026.**
-- [ ] App: + em `no` sem sombra; card "Guias por evento" e botões dos guias com contorno; ícones e desenhos à mão na barra de abas, no guia e nas telas vazias. **Feito no app em 29/11/2026 (DECISOES parte 20): o +, o card e os botões com contorno. Ícones à mão na barra de abas e no + também em 29/11/2026. Falta: desenhos à mão no guia e nas telas vazias.**
-- [ ] App e site: selo e ponto de "prazo da lei" de vermelho `#B3261E` pra `tinta` com contorno. **App feito em 29/11/2026.**
-- [x] App: cards da Central só com a fonte, sem o nome do guia; legenda "Prazo da lei" e "Recomendação" acima da linha do tempo do guia (29/11/2026, DECISOES parte 20).
-- [ ] Site: linha do tempo com o tempo acima da linha e o passo embaixo; botão "Ir direto aos prazos"; chamada pro app em bloco com botão; frase da fonte oficial.
-- [ ] Imagem de compartilhar (`site/src/lib/og.ts`): título em Rubik, símbolo novo, "Primeiros dias" no lugar de "logo".
-- [ ] Tirar ponto médio usado como separador no site e no app. **App feito em 29/11/2026.**
-- [ ] Categoria "Perda e luto" vira "Morte e luto" (conferir endereço e busca antes de trocar).
+**Pendências (aplicar a V2 no código):**
+- [x] Símbolo de produção com o "a" em curva tirado da Rubik 600 (`site/src/lib/marca.ts`, gerado por `site/scripts/gerar-marca.mjs`): símbolo, versão pequena, assinatura, ícone do app e da Play, adaptativo do Android, favicon, `apple-touch-icon`, `icone-512` e a peça da loja (também a imagem padrão de compartilhar).
+- [ ] Os 5 prints de loja: precisam das telas novas rodando no aparelho.
+- [x] Site: Rubik 600 nos títulos (`@fontsource/rubik`); nome "acervo" em minúscula no cabeçalho.
+- [x] Site: botões com contorno azul; os blocos azuis cheios (chamada do app no guia, na inicial e na página do app) viraram `fosco` com texto em tinta.
+- [x] Site: selo e nó de "prazo da lei" em tinta com contorno, sem o vermelho `#B3261E`.
+- [x] Site: linha do tempo com o tempo numa linha própria acima, linha reta de 2 px pelo centro dos nós; botão "Ir direto aos prazos"; frase da fonte oficial; fundo do desenho `no-claro` nos guias de coisa boa (`site/src/data/momento.ts`).
+- [x] Imagem de compartilhar (`site/src/lib/og.ts`): título em Rubik, símbolo novo, nó da lei em tinta, sem faixa azul; o marco "logo" do guia de morte virou "Primeiros dias".
+- [x] Site: ponto médio fora do texto (fonte do passo, tabela de prazos, versão em Markdown). Fica de fora o separador do título da aba ("· Acervo"), que é do SEO.
+- [x] Categoria "Perda e luto" virou "Morte e luto" só no nome; o endereço `/categoria/perda-e-luto` ficou igual.
 - [x] Linha reta e sem tremida na interface do site (feito na leva 6, `DECISOES.md` parte 13).
+- [x] App: código da V2 no PR lavinialencar/acervo#2 (`DECISOES.md` parte 20): Rubik 600 nos títulos, + em `no` sem sombra, card "Guias por evento" e botões com contorno, selo e ponto da lei em tinta, cards da Central só com a fonte, legenda "Prazo da lei" e "Recomendação" acima da linha do tempo, ponto médio fora; ícones à mão na barra de abas e no +.
+- [ ] App: desenhos à mão no guia e nas telas vazias.
+- [ ] App: o título do guia "Faleceu um familiar" ainda usa "faleceu" (texto de guia, decisão dela).
+- [ ] App: a 4ª aba segue "Ajustes" (decisão de 24/11/2026).
 
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".

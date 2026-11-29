@@ -1,11 +1,13 @@
-/* Tokens do Acervo (DESIGN.md, seção 2). Site de guias: papel branco, tinta, um azul de nó com peso. */
+/* Tokens do Acervo, identidade V2 (DESIGN.md, seção 2). Papel branco, tinta, um azul de nó em pouca dose. */
 :root{
   --tinta:#15171C; --papel:#FFFFFF; --fosco:#FAFAFB; --fosco-forte:#F4F4F6;
-  --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#6B6E76;
+  --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#6B6E76; --tinta-2:#33363D;
   --no:#3A4DE8; --no-escuro:#2433B8; --no-claro:#E9ECFD;
   --verde:#1F9D6C; --verde-claro:#E4F5EE; --ambar:#E2A33B; --ambar-claro:#FBF1DE; --ambar-texto:#8A5A0B;
-  --legal:#B3261E; --legal-claro:#FBE9E7;
+  /* prazo da lei: tinta com contorno, sem vermelho (V2). O vermelho #B3261E saiu. */
+  --legal:#15171C; --legal-claro:#F4F4F6;
   --ff:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ft:"Rubik","Inter",system-ui,sans-serif;
   --medida:68ch;
 }
 *{box-sizing:border-box}
@@ -19,6 +21,10 @@ a{color:var(--no-escuro);text-underline-offset:.18em;text-decoration-thickness:1
 a:hover{color:var(--tinta)}
 :focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:6px}
 h1,h2,h3,h4{margin:0;letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
+/* título em Rubik 600 em todo o site (V2): vale por cima do peso que cada página escolheu */
+h1,h2,h3{font-family:var(--ft)!important;font-weight:600!important}
+h1,h2{letter-spacing:-.02em!important}
+h3{letter-spacing:-.01em!important}
 p{margin:0 0 1em;text-wrap:pretty}
 .num{font-variant-numeric:tabular-nums}
 html{scrollbar-color:#C9CBD2 transparent}
@@ -27,21 +33,20 @@ html{scrollbar-color:#C9CBD2 transparent}
 .miolo{max-width:1120px;margin:0 auto;padding:0 24px}
 @media (max-width:640px){.miolo{padding:0 16px}}
 
-/* botões: azul de nó com peso, nunca preto (feedback dela) */
-.botao{display:inline-flex;align-items:center;gap:10px;background:var(--no);color:#fff;font-weight:700;font-size:16px;
-  padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;
-  transition:background .18s ease, transform .18s cubic-bezier(.2,.8,.2,1)}
-.botao:hover{background:var(--no-escuro);color:#fff;transform:translateY(-1px)}
-.botao:active{transform:translateY(0)}
+/* botões (V2): contorno azul sobre papel, nunca cheio e nunca preto */
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--papel);color:var(--no);font-weight:600;font-size:16px;
+  padding:0 20px;min-height:48px;border-radius:12px;text-decoration:none;border:1.5px solid var(--no);cursor:pointer;font-family:inherit;
+  transition:background .18s ease, color .18s ease}
+.botao:hover{background:var(--no-claro);color:var(--no-escuro)}
+.botao:active{background:#DCE1FC}
 .botao[disabled]{opacity:.55;cursor:not-allowed;transform:none}
-.botao.claro{background:var(--no-claro);color:var(--no-escuro)}
+.botao.claro{background:var(--no-claro);color:var(--no-escuro);border-color:var(--no-claro)}
 .botao.claro:hover{background:#DCE1FC;color:var(--no-escuro)}
 
 /* selo de tipo de prazo: paleta semântica própria (DESIGN.md, seção 2) */
 .selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;
-  padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
-.selo::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.selo.legal{background:var(--legal-claro);color:var(--legal)}
+  padding:2px 9px;border-radius:6px;white-space:nowrap;line-height:1.5;border:1px solid transparent}
+.selo.legal{background:var(--fosco-forte);color:var(--tinta);border-color:var(--tinta)}
 .selo.regulamento{background:var(--ambar-claro);color:var(--ambar-texto)}
 .selo.pratica{background:var(--verde-claro);color:#13714D}
 .selo.sem_prazo{background:var(--fosco-forte);color:var(--fraco)}
