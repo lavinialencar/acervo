@@ -62,18 +62,33 @@ A comissão das lojas pesa pouco no começo: no Brasil, desde junho de 2026, a A
 
 **Conclusão:** Hotmart serve pro vitalício, mas come 35% da mensalidade de R$ 10. No web app, o caminho é a Stripe, com a taxa conferida no painel antes de ligar.
 
-### Quem confere se a casa pagou
+### Quem confere se a casa pagou: RevenueCat (decisão dela, 29/11/2026: "Sim, RevenueCat")
 
-- **Recomendado: RevenueCat** como porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.500 de receita por mês, depois 1% `[li na fonte: revenuecat.com/pricing]`. Cuida de renovação, cancelamento, reembolso e troca de aparelho num lugar só. Custo de privacidade: ele vê a compra ligada ao código aleatório da casa (sem nome, sem e-mail); a política de privacidade e as fichas das lojas passam a declarar "compras".
-- **Alternativa: sem terceiro.** O servidor confere direto com Apple, Google e Stripe. Mais código e mais manutenção; mesmas chaves pra ela gerar.
+Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.500 de receita por mês, depois 1% `[li na fonte: revenuecat.com/pricing]`. Ele vê a compra ligada ao código aleatório da casa, sem nome e sem e-mail do nosso lado; a política de privacidade já diz isso (`site/src/pages/_privacidade-corpo.html`, seção "Pagamento da sincronização").
 
-### O que é dela, nesta ordem (depois das contas de empresa)
+**Pronto no código (29/11/2026):**
+- Servidor: consulta os acessos ativos da casa na API v2 do RevenueCat (`fonteRevenueCat` em `sync-server/src/index.ts`). Precisa de 3 coisas dela: a chave secreta, o id do projeto e o id do acesso "sync".
+- App: `app/src/pagamento/` (oferta com mensal e vitalício no preço da loja, compra como casa, "restaurar compras"). As chaves públicas ficam em `app/src/pagamento/chaves.ts`; vazias, o app mostra a assinatura como "em breve".
+- Web app: o cofre do sistema não existe no navegador; lá o pareamento fica no armazenamento do site (`app/src/sync/guardaSegura.ts`).
 
-1. **Conta na Stripe** no nome da Lavs (pode ser já, não depende do D-U-N-S).
-2. **Conta no RevenueCat**, se for o caminho escolhido (grátis, pode ser já).
-3. **Apple, App Store Connect:** aceitar o contrato de apps pagos, cadastrar o banco e os impostos da Lavs, entrar no Small Business Program e criar os 2 produtos (assinatura mensal e compra única do vitalício).
-4. **Google, Play Console:** perfil de pagamentos da Lavs e os mesmos 2 produtos.
-5. **Cloudflare:** subir o servidor de sync com a cobrança ligada (o comando fica pronto aqui).
+### O que é dela, nesta ordem
+
+**Passo A, pode ser hoje, não depende das lojas: o RevenueCat em modo de teste.** Com ele, dá pra testar a compra inteira no web app, com cartão de teste, antes de qualquer conta de loja.
+
+1. Criar a conta em app.revenuecat.com com `contato@lavinialencar.com.br`.
+2. Criar o projeto **Acervo**.
+3. Em **Entitlements** (acessos), criar um com o identificador **`sync`**.
+4. Em **Products**, na loja de teste (**Test Store**), criar 2 produtos: **`acervo_sync_mensal`** (assinatura mensal, R$ 10) e **`acervo_sync_vitalicio`** (compra única, R$ 149). Ligar os dois ao acesso `sync`.
+5. Em **Offerings**, deixar a oferta padrão (**default**) com 2 pacotes: **Monthly** apontando pro mensal e **Lifetime** pro vitalício.
+6. Me mandar 3 coisas, que não são segredo: a **chave pública da Test Store** (começa com `test_`), o **id do projeto** e o **id do acesso `sync`** (começa com `entl`).
+7. **A chave secreta nunca vem pro chat.** Criar uma chave secreta da **API v2** só com a permissão de ler clientes (`customer_information:customers:read`). Quando o servidor for pro ar, ela cola essa chave uma vez no terminal, num comando que eu deixo pronto e que testa a chave antes de gravar.
+
+**Passo B, depois das contas de empresa:**
+1. **Stripe** no nome da Lavs, ligada ao RevenueCat em **Web Billing** (é o pagamento do web app).
+2. **Apple, App Store Connect:** aceitar o contrato de apps pagos, cadastrar o banco e os impostos da Lavs, entrar no Small Business Program, criar os 2 produtos com os mesmos ids (mensal num grupo de assinatura "Sincronização"; vitalício como compra não consumível) e ligar a Apple ao RevenueCat.
+3. **Google, Play Console:** perfil de pagamentos da Lavs, os mesmos 2 produtos (mensal como assinatura com plano mensal; vitalício como produto de compra única) e ligar o Google ao RevenueCat.
+4. Me mandar as chaves públicas da Apple (`appl_`), do Google (`goog_`) e do Web Billing (`rcb_`).
+5. **Cloudflare:** subir o servidor de sync com a cobrança ligada (comando pronto aqui, junto com o da chave secreta).
 
 ### O que é comigo
 
