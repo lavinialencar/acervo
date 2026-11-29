@@ -139,10 +139,9 @@ export const guia: GuiaSite = {
   checklist: {
     titulo: "O que vão te pedir no Cadastro Único",
     itens: [
-      "CPF do responsável pela família (ou título de eleitor)",
+      "CPF de cada pessoa da família",
       "Documento com foto do responsável, como RG ou carteira de trabalho",
       "Comprovante de endereço, ou declaração de onde mora",
-      "Um documento de cada pessoa da família, de preferência o CPF",
       "A renda de cada pessoa que mora na casa",
       "Ajuda levar: comprovante de matrícula escolar das crianças e carteira de trabalho",
     ],
@@ -156,7 +155,7 @@ export const guia: GuiaSite = {
   faq: [
     { p: "Bolsa Família 2026: quem tem direito?", r: "A família inscrita no Cadastro Único com renda de até R$ 218 por pessoa por mês. Estar no cadastro não garante entrada na hora: o governo ajusta o número de famílias ao orçamento." },
     { p: "Bolsa Família: quem tem direito e qual o valor?", r: "Desde outubro de 2026, R$ 164 por pessoa, complemento pra família chegar a R$ 691, mais R$ 173 por criança de até 6 anos e R$ 58 por gestante, nutriz, criança ou adolescente de 7 a 17. O valor da sua família aparece no app Bolsa Família e no extrato." },
-    { p: "Como se cadastrar no Bolsa Família?", r: "Pelo Cadastro Único, no posto de atendimento da prefeitura ou no CRAS. Vai o responsável pela família, com CPF, documento com foto, comprovante de endereço e um documento de cada pessoa. É de graça." },
+    { p: "Como se cadastrar no Bolsa Família?", r: "Pelo Cadastro Único, no posto de atendimento da prefeitura ou no CRAS. Vai o responsável pela família, com documento com foto, comprovante de endereço e o CPF de cada pessoa da família. É de graça." },
     { p: "Bolsa Família: como saber se fui aprovada?", r: "Quem entra recebe uma notificação no endereço do cadastro ou por outro meio do MDS. A situação do benefício aparece no app Bolsa Família. Dúvidas: Disque Social 121." },
     { p: "Bolsa Família unipessoal: quem tem direito?", r: "Quem mora sozinho segue a mesma regra de renda, mas só entra depois de cadastro ou atualização por entrevista em casa, salvo exceções. Cada cidade também tem um limite de famílias de uma pessoa." },
     { p: "Cadastro Único: de quanto em quanto tempo atualizar?", r: "A cada 2 anos, contados da inclusão ou da última atualização, e sempre que algo mudar na família. Quem recebe o Bolsa Família com cadastro há mais de 24 meses sem atualizar é convocado." },

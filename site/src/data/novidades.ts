@@ -5,6 +5,24 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 export const novidades: Novidade[] = [
   {
     data: "2026-11-29", tipo: "novo",
+    titulo: "8 guias novos: férias, justa causa, Cadastro Único, adoção e mais",
+    texto: "Alistamento militar, certidão de antecedentes criminais, demissão por justa causa, férias CLT, revisão da aposentadoria, Cadastro Único, Juizado Especial (pequenas causas) e adoção. São os assuntos com mais procura no Google que o site ainda não tinha, todos com a norma lida na fonte oficial.",
+    guias: ["alistamento-militar-prazo", "certidao-de-antecedentes-criminais", "demissao-por-justa-causa", "ferias-clt-regras-e-prazos", "revisao-da-aposentadoria-prazo", "cadastro-unico-como-fazer", "juizado-especial-pequenas-causas", "adocao-como-adotar"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Cadastro Único: CPF de todas as pessoas da família, sem o título de eleitor",
+    texto: "Desde dezembro de 2025, a Portaria MDS 1.133 mudou a regra dos documentos: o CPF passou a ser obrigatório pra todas as pessoas da família, e o título de eleitor deixou de valer no lugar do CPF do responsável. O guia do Bolsa Família e o app Acervo ainda aceitavam o título e foram corrigidos. A página do serviço no gov.br ainda fala no título.",
+    guias: ["bolsa-familia-quem-tem-direito", "cadastro-unico-como-fazer"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Revisão da vida toda: o STF encerrou o caso",
+    texto: "O processo da revisão da vida toda transitou em julgado em maio de 2026. Vale o que o STF decidiu em novembro de 2025: o aposentado não pode escolher a regra que conta os salários de antes de julho de 1994, mesmo que seja melhor pra ele. Quem recebeu a revisão por decisão judicial até 5 de abril de 2024 não devolve o que recebeu.",
+    guias: ["revisao-da-aposentadoria-prazo"],
+  },
+  {
+    data: "2026-11-29", tipo: "novo",
     titulo: "8 guias novos: salário-maternidade, pensão por morte, usucapião e mais",
     texto: "Salário-maternidade, pensão por morte, aviso prévio e pedido de demissão, compra com arrependimento ou defeito, curatela, guarda compartilhada, usucapião e corte de energia. São os assuntos com mais procura no Google que o site ainda não tinha, todos com a norma lida na fonte oficial.",
     guias: ["salario-maternidade-quem-tem-direito", "pensao-por-morte-quem-tem-direito", "aviso-previo-e-pedido-de-demissao", "compra-arrependimento-e-produto-com-defeito", "curatela-interdicao-como-pedir", "guarda-compartilhada-como-funciona", "usucapiao-como-funciona", "corte-de-energia-falta-de-pagamento"],
