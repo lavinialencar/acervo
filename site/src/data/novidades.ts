@@ -4,10 +4,28 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Multa da PRF e do DNIT: a segunda instância não é o CETRAN",
+    texto: "O guia dizia que todo recurso depois da JARI vai ao CETRAN. Pelo Código de Trânsito, art. 289, multa de órgão da União, como a PRF e o DNIT, vai a um colegiado especial de presidentes de JARI; o CETRAN julga a multa de órgão estadual ou municipal. Corrigido no site e no app. O guia também passou a dizer quando dá pra parcelar a multa no cartão.",
+    guias: ["como-recorrer-de-multa"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Marca no INPI: a concessão não tem mais taxa",
+    texto: "O guia mandava pagar a taxa de concessão depois que a marca é aprovada. Segundo o INPI, pros pedidos deferidos a partir de 24/06/2025 a concessão sai sozinha, sem taxa. O guia agora traz também os valores da tabela atual, os descontos e que dá pra pedir sem advogado.",
+    guias: ["como-registrar-marca-no-inpi"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Estabilidade da gestante: o que é lei e o que é entendimento do STF",
+    texto: "O guia apresentava como texto da lei que a estabilidade vale mesmo sem a empresa saber da gravidez. Isso é entendimento do STF (Tema 497), e agora aparece assim. A frase sobre contrato por prazo determinado saiu, porque não lemos as decisões dos tribunais sobre isso. Corrigido no site e no app.",
+    guias: ["direitos-da-gestante-e-pre-natal"],
+  },
+  {
     data: "2026-11-29", tipo: "novo",
-    titulo: "109 perguntas novas em 26 guias",
+    titulo: "117 perguntas novas em 28 guias",
     texto: "As perguntas que mais se buscam no Google e que os guias ainda não respondiam, cada uma com a lei ou a página oficial lida no dia: o 13º da pensão por morte, quem paga as dívidas de quem morreu, os dias de folga no trabalho, se o BPC corta o Bolsa Família, como saber se a contestação do Pix foi aprovada, se o nome sujo impede tirar CNH ou passaporte, e mais.",
-    guias: ["acidente-de-carro-o-que-fazer", "aluguel-direitos-do-inquilino", "auxilio-por-incapacidade-pericia-inss", "bebe-nasceu-registro-e-documentos", "bpc-loas-quem-tem-direito", "casamento-civil-documentos", "cnh-vencida-o-que-fazer", "como-cancelar-plano-ou-assinatura", "como-dar-entrada-na-aposentadoria", "como-fazer-testamento", "diploma-digital-e-consulta-no-emec", "direitos-da-gestante-e-pre-natal", "divorcio-extrajudicial", "fgts-quando-posso-sacar", "golpe-do-pix-o-que-fazer", "inventario-extrajudicial", "mudei-de-endereco", "nome-sujo-negativacao-e-prazo", "o-que-fazer-quando-alguem-morre", "pensao-alimenticia-como-pedir", "perdi-meus-documentos", "rescisao-o-que-receber-e-prazo", "segunda-via-de-certidao", "seguro-desemprego-quem-tem-direito", "uniao-estavel-como-fazer", "virei-autonomo-mei-e-carne-leao"],
+    guias: ["acidente-de-carro-o-que-fazer", "aluguel-direitos-do-inquilino", "auxilio-por-incapacidade-pericia-inss", "bebe-nasceu-registro-e-documentos", "bpc-loas-quem-tem-direito", "casamento-civil-documentos", "cnh-vencida-o-que-fazer", "como-cancelar-plano-ou-assinatura", "como-dar-entrada-na-aposentadoria", "como-fazer-testamento", "como-recorrer-de-multa", "como-registrar-marca-no-inpi", "diploma-digital-e-consulta-no-emec", "direitos-da-gestante-e-pre-natal", "divorcio-extrajudicial", "fgts-quando-posso-sacar", "golpe-do-pix-o-que-fazer", "inventario-extrajudicial", "mudei-de-endereco", "nome-sujo-negativacao-e-prazo", "o-que-fazer-quando-alguem-morre", "pensao-alimenticia-como-pedir", "perdi-meus-documentos", "rescisao-o-que-receber-e-prazo", "segunda-via-de-certidao", "seguro-desemprego-quem-tem-direito", "uniao-estavel-como-fazer", "virei-autonomo-mei-e-carne-leao"],
   },
   {
     data: "2026-11-29", tipo: "novo",

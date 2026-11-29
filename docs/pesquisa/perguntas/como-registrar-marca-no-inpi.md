@@ -22,6 +22,8 @@ Fonte: INPI, página "Descontos", https://www.gov.br/inpi/pt-br/servicos/custos-
 Trecho: "pessoas físicas hipossuficientes, com registro no Cadastro Único (CadÚnico)" e "pessoas com deficiência, com registro de Referência da Pessoa com Deficiência do Governo Federal"
 De onde veio a pergunta: autocompletar, grupos "Pessoa física pode registrar marca no INPI ou precisa ser MEI/PJ?" (6) e "Quanto custa" (11), ex.: "valor registrar marca mei", "mei pode registrar marca no inpi", "como registrar marca sendo mei".
 
+Revisão da sessão de SEO (29/11): aplicada com a correção do guia. A concessão automática, sem taxa, foi lida na notícia do INPI "INPI reitera informação sobre isenção do pagamento da taxa de concessão em marcas" (https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reitera-informacao-sobre-isencao-do-pagamento-da-taxa-de-concessao-em-marcas), trecho: "a concessão passa a ocorrer automaticamente após o deferimento do pedido de registro, não havendo mais o pagamento da taxa final anteriormente prevista nos serviços 372 e 373". Na resposta de custo, "paga na concessão" virou "da concessão".
+
 ## Descartadas
 1. É melhor registrar a marca no CPF ou CNPJ? ("as pessoas também perguntam"): pedido de conselho. O fato por trás dela (pessoa física pode pedir) entrou na pergunta 2.
 2. Registrar marca na Argentina, no Chile, a nível mundial, fora do Brasil (16 buscas) e buscas em espanhol (IMPI, Indecopi, 30 buscas): outro país.
