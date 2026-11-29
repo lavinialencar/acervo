@@ -1,31 +1,107 @@
 ---
-// Lista de espera do app (Brevo, conta separada da Cafuaçu). Sem chave configurada,
-// a função responde 503 e o formulário diz que o app chega em breve, sem fingir sucesso.
+// Lista de espera do app (Brevo, conta separada da Cafuaçu). Proteção contra robô (29/11/2026):
+// campo-isca, Turnstile do Cloudflare (verificação de humano, carregada só quando a pessoa clica
+// no campo de e-mail) e confirmação por e-mail no Brevo. Sem a chave pública do Turnstile em
+// src/data/config.ts, o formulário aparece igual e a função responde "a lista ainda não abriu".
+import { TURNSTILE_SITEKEY } from "../data/config";
 interface Props { origem: string }
 const { origem } = Astro.props;
 ---
-<form class="espera" action="/api/espera" method="post" data-espera>
+<form class="espera" action="/api/espera" method="post" data-espera data-sitekey={TURNSTILE_SITEKEY}>
   <label for={`email-${origem}`}>Avise quando o app sair</label>
   <div class="linha-f">
     <input id={`email-${origem}`} name="email" type="email" inputmode="email" autocomplete="email" required placeholder="seu@email.com" />
     <input type="hidden" name="origem" value={origem} />
+    <input type="hidden" name="cf-turnstile-response" value="" />
     <input class="mel" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="botao" type="submit">Quero o Acervo</button>
   </div>
+  <div class="humano"></div>
   <p class="msg" role="status" aria-live="polite">Só um e-mail quando chegar na App Store e no Google Play. Nada de spam. <a href="/privacidade">Privacidade</a>.</p>
 </form>
 <script>
+  type Turnstile = {
+    render: (el: Element, op: Record<string, unknown>) => string;
+    reset: (id?: string) => void;
+  };
+  const API = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  let carregando: Promise<void> | null = null;
+
+  // Carrega o script do Turnstile uma vez só, e só quando alguém vai usar o formulário.
+  function carregarTurnstile(): Promise<void> {
+    if ((window as unknown as { turnstile?: Turnstile }).turnstile) return Promise.resolve();
+    if (!carregando) {
+      carregando = new Promise<void>((ok, erro) => {
+        const s = document.createElement("script");
+        s.src = API;
+        s.async = true;
+        s.onload = () => ok();
+        s.onerror = () => { carregando = null; erro(new Error("turnstile")); };
+        document.head.appendChild(s);
+      });
+    }
+    return carregando;
+  }
+
   document.querySelectorAll<HTMLFormElement>("[data-espera]").forEach((f) => {
+    const chave = f.dataset.sitekey || "";
+    const caixa = f.querySelector<HTMLElement>(".humano")!;
+    const campo = f.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]')!;
+    const msg = f.querySelector<HTMLElement>(".msg")!;
+    const bt = f.querySelector<HTMLButtonElement>("button")!;
+    let widget: string | undefined;
+    let esperando: ((t: string) => void)[] = [];
+
+    const preparar = async () => {
+      if (!chave || widget !== undefined) return;
+      await carregarTurnstile();
+      const ts = (window as unknown as { turnstile: Turnstile }).turnstile;
+      widget = ts.render(caixa, {
+        sitekey: chave,
+        appearance: "interaction-only",
+        callback: (t: string) => { campo.value = t; esperando.splice(0).forEach((r) => r(t)); },
+        "expired-callback": () => { campo.value = ""; },
+        "error-callback": () => { campo.value = ""; },
+      });
+    };
+    const token = () => campo.value
+      ? Promise.resolve(campo.value)
+      : new Promise<string>((ok) => { esperando.push(ok); setTimeout(() => ok(campo.value), 15000); });
+    const renovar = () => {
+      campo.value = "";
+      if (widget !== undefined) (window as unknown as { turnstile: Turnstile }).turnstile.reset(widget);
+    };
+
+    f.querySelector<HTMLInputElement>("input[type=email]")!
+      .addEventListener("focus", () => { preparar().catch(() => {}); }, { once: true });
+
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msg = f.querySelector<HTMLElement>(".msg")!;
-      const bt = f.querySelector<HTMLButtonElement>("button")!;
       bt.disabled = true; bt.textContent = "Enviando...";
       try {
+        if (chave) {
+          await preparar();
+          if (!campo.value) msg.textContent = "Conferindo que é uma pessoa...";
+          if (!(await token())) {
+            msg.textContent = "A verificação não terminou. Tenta de novo daqui a pouco.";
+            renovar();
+            bt.disabled = false; bt.textContent = "Quero o Acervo";
+            return;
+          }
+        }
         const r = await fetch(f.action, { method: "POST", body: new FormData(f) });
-        if (r.ok) { msg.textContent = "Pronto. Você vai saber assim que o Acervo chegar nas lojas."; f.classList.add("ok"); bt.textContent = "Inscrito"; return; }
-        msg.textContent = r.status === 400 ? "Esse e-mail parece incompleto. Confere e tenta de novo." : "A lista ainda não abriu. O Acervo chega em breve na App Store e no Google Play.";
-      } catch { msg.textContent = "Sem conexão agora. Tenta de novo daqui a pouco."; }
+        if (r.ok) {
+          msg.textContent = "Quase lá: mandamos um e-mail pra você confirmar. Você só entra na lista depois de clicar no link.";
+          f.classList.add("ok"); bt.textContent = "E-mail enviado";
+          return;
+        }
+        msg.textContent = r.status === 400 ? "Esse e-mail parece incompleto. Confere e tenta de novo."
+          : r.status === 403 ? "Não deu pra confirmar que é uma pessoa. Tenta de novo."
+          : "A lista ainda não abriu. O Acervo chega em breve na App Store e no Google Play.";
+        renovar();
+      } catch {
+        msg.textContent = "Sem conexão agora. Tenta de novo daqui a pouco.";
+      }
       bt.disabled = false; bt.textContent = "Quero o Acervo";
     });
   });
@@ -37,6 +113,7 @@ const { origem } = Astro.props;
 .linha-f input[type=email]::placeholder{color:#8A8D94}
 .linha-f input[type=email]:focus{outline:3px solid #fff;outline-offset:2px}
 .mel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.humano:not(:empty){margin-top:12px}
 .espera .botao{background:#fff;color:var(--no-escuro)}
 .espera .botao:hover{background:var(--no-claro);color:var(--no-escuro)}
 .msg{font-size:13.5px;margin:12px 0 0;color:#E0E4FF}
