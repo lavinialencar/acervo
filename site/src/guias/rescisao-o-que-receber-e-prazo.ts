@@ -146,5 +146,5 @@ export const guia: GuiaSite = {
     "Culpa recíproca reconhecida pela Justiça: lemos só que a indenização cai pela metade e a multa do FGTS fica em 20%.",
     "Regras próprias do empregado doméstico e do trabalhador rural, e as estabilidades que impedem a dispensa, como a da gestante.",
   ],
-  relacionados: ["aviso-previo-e-pedido-de-demissao", "demissao-por-justa-causa", "ferias-clt-regras-e-prazos", "fgts-quando-posso-sacar", "seguro-desemprego-quem-tem-direito", "decimo-terceiro-salario-quando-cai"],
+  relacionados: ["aviso-previo-e-pedido-de-demissao", "fim-da-escala-6x1-o-que-muda", "demissao-por-justa-causa", "ferias-clt-regras-e-prazos", "fgts-quando-posso-sacar", "seguro-desemprego-quem-tem-direito", "decimo-terceiro-salario-quando-cai"],
 };
