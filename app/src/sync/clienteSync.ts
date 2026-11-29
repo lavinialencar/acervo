@@ -3,9 +3,10 @@
 
 // Orquestra o pareamento e a sincronização de verdade: chama o servidor
 // (sync-server/), cifra/decifra (criptografia.ts) e grava no banco local
-// (../db). A chave de cifra e o token do aparelho ficam no SecureStore do
-// sistema (Keychain/Keystore), nunca em texto puro.
-import * as SecureStore from 'expo-secure-store';
+// (../db). A chave de cifra e o token do aparelho ficam no cofre do sistema
+// (Keychain/Keystore) no app de loja, e no armazenamento do site no web app
+// (guardaSegura.ts).
+import { apagarGuardado, guardar, lerGuardado } from './guardaSegura';
 import { cifrar, decifrar } from './criptografia';
 import { gerarCodigoPareamento, interpretarCodigoPareamento, calcularVerificador, CodigoPareamento } from './pareamento';
 import { paraBase32, deBase32 } from './base32';
@@ -25,12 +26,34 @@ interface EstadoPareamento {
 }
 
 async function lerEstado(): Promise<EstadoPareamento | null> {
-  const bruto = await SecureStore.getItemAsync(CHAVE_SECURE_STORE);
+  const bruto = await lerGuardado(CHAVE_SECURE_STORE);
   return bruto ? (JSON.parse(bruto) as EstadoPareamento) : null;
 }
 
 async function salvarEstado(estado: EstadoPareamento): Promise<void> {
-  await SecureStore.setItemAsync(CHAVE_SECURE_STORE, JSON.stringify(estado));
+  await guardar(CHAVE_SECURE_STORE, JSON.stringify(estado));
+}
+
+// A casa deste aparelho (o código aleatório do pareamento), ou null se não
+// pareou. É o "cliente" da compra no RevenueCat (app/src/pagamento).
+export async function casaAtual(): Promise<string | null> {
+  return (await lerEstado())?.householdId ?? null;
+}
+
+// Pergunta ao servidor se a casa tem acesso ao sync pago (29/11/2026).
+export interface EstadoAcesso {
+  cobranca: boolean;
+  temAcesso: boolean;
+  plano?: 'mensal' | 'vitalicio' | 'cortesia' | null;
+  validoAte?: string | null;
+}
+
+export async function consultarAcesso(baseUrl: string = SYNC_API_BASE_URL): Promise<EstadoAcesso | null> {
+  const estado = await lerEstado();
+  if (!estado) return null;
+  const r = await fetch(`${baseUrl}/acesso`, { headers: { Authorization: `Bearer ${estado.deviceToken}` } });
+  if (!r.ok) throw await erroDoServidor(r, 'conferir');
+  return (await r.json()) as EstadoAcesso;
 }
 
 export async function estaPareado(): Promise<boolean> {
@@ -38,7 +61,7 @@ export async function estaPareado(): Promise<boolean> {
 }
 
 export async function desparear(): Promise<void> {
-  await SecureStore.deleteItemAsync(CHAVE_SECURE_STORE);
+  await apagarGuardado(CHAVE_SECURE_STORE);
 }
 
 // Primeiro aparelho de uma "casa": cria o pareamento e devolve o código pra
@@ -97,6 +120,30 @@ export interface ResultadoSincronizacao {
 // Envia o estado local e baixa o do outro aparelho, mesclando por
 // atualizado_em (ver aplicarPendenciaDoSync em ../db). Nunca toca na ficha de
 // emergência, ela não participa do sync (decisão de 05/10/2026).
+// O servidor oficial cobra pela sincronização (29/11/2026): casa sem
+// assinatura nem vitalício recebe 402. A tela usa este erro pra mostrar a
+// oferta, não um "erro de código". Os dados continuam no aparelho.
+export class ErroSemAcesso extends Error {
+  constructor(mensagem: string) {
+    super(mensagem);
+    this.name = 'ErroSemAcesso';
+  }
+}
+
+async function erroDoServidor(r: Response, acao: string): Promise<Error> {
+  let mensagem: string | undefined;
+  try {
+    mensagem = ((await r.json()) as { erro?: string }).erro;
+  } catch {
+    // corpo sem JSON: fica a mensagem genérica
+  }
+  if (r.status === 402) {
+    return new ErroSemAcesso(mensagem ?? 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos da casa.');
+  }
+  if (r.status === 503 && mensagem) return new Error(mensagem);
+  return new Error(`Não consegui ${acao} a sincronização (código ${r.status}).`);
+}
+
 export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<ResultadoSincronizacao> {
   const estado = await lerEstado();
   if (!estado) {
@@ -116,7 +163,7 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
     body: blobParaEnviar as unknown as BodyInit,
   });
   if (!envio.ok) {
-    throw new Error(`Não consegui enviar a sincronização (código ${envio.status}).`);
+    throw await erroDoServidor(envio, 'enviar');
   }
 
   const baixa = await fetch(`${baseUrl}/sync`, {
@@ -126,7 +173,7 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
     return { enviadas: pendencias.length, recebidas: 0 };
   }
   if (!baixa.ok) {
-    throw new Error(`Não consegui baixar a sincronização (código ${baixa.status}).`);
+    throw await erroDoServidor(baixa, 'baixar');
   }
 
   const blobRecebido = new Uint8Array(await baixa.arrayBuffer());
