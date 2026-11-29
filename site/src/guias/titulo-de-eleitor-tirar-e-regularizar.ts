@@ -16,7 +16,7 @@ export const guia: GuiaSite = {
   categoria: "documentos-e-golpe",
   app,
   pergunta: "Título de eleitor: como tirar o primeiro e como regularizar",
-  tituloSeo: "Título de eleitor: tirar, regularizar e justificar o voto",
+  tituloSeo: "Título de eleitor: tirar, regularizar e justificar",
   descricao: "Justificativa em até 60 dias depois de cada turno, cancelamento após 3 eleições sem votar nem justificar e o que trava sem quitação. Com a lei.",
   resumo: "O título é pedido à Justiça Eleitoral, pela internet ou no cartório eleitoral. Quem é obrigado a votar e faltou justifica ou paga a multa. Sem isso, fica sem quitação e não consegue, por exemplo, tirar passaporte ou tomar posse em concurso.",
   publicadoEm: "2026-11-29",
