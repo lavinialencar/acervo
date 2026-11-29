@@ -68,10 +68,13 @@ Escala de 4px. Raio de borda: 10px em botão pequeno e selo, 14–16px em card, 
 - **Card de pendência:** fundo `papel-fosco`, borda `linha`, raio 14px, pontinho do nó à esquerda (10px, cor do tipo), título em `tinta` 600, legenda em `texto-fraco`, selo de tipo de prazo à direita (paleta própria do selo, não a de marca).
 - **Botão de ação flutuante (FAB):** círculo 60px, fundo `tinta`, ícone branco, sombra dura. É o botão de "marcar evento" — mantém o padrão já visto em ClickUp e Evernote (botão central sempre com tratamento diferente dos outros).
 - **Card de atalho (duplo, topo da Central):** dois cards lado a lado, um em `no` com texto branco (ação de destaque, ex. "Guias por evento"), outro em `papel-fosco` com texto `tinta` (ação secundária, ex. "Ficha de emergência").
+- **Barra de abas (24/11/2026, ela apontou a falta: "não tem barra de menu no app?").** 4 abas fixas, sem rótulo de marca pintada: Central, Guias, Ficha, Sync. Ícone e rótulo em `texto-fraco-mais` quando inativo, `no` quando ativo; fundo `papel`, fio `linha` no topo da barra, sem destaque de ação central (o Acervo não tem uma ação de captura rápida tipo "novo" ainda). GuiaDetalhe continua empilhado por cima das abas (a barra some nessa tela, volta ao fechar).
 
 ## 8. Ilustração e imagem
 
 Nenhuma ilustração figurativa por enquanto. O único elemento gráfico de marca é o grafo de nós (símbolo, seção 4). Quando o app precisar de ilustração (tela vazia, onboarding), ela nasce do mesmo vocabulário: nós e linhas, nunca personagem ou cena.
+
+**Exceção do site de guias (29/11/2026, escolha dela):** as ilustrações do site são de **traço seco à mão, a mesma técnica dos guias da Cafuaçu** (filtros `seco` e `seco-fino` em `site/src/components/Filtros.astro`), em `tinta` sobre `papel-fosco-forte`, com **um nó colorido da marca** em cada desenho (`site/src/components/Desenho.astro`). Objeto do dia a dia (flor, sapatinho, casa, pasta, documento, carro, tesoura, celular, calendário, ampulheta), nunca personagem. A linha do tempo usa o filtro `traco` (só tremida, sem grão). O app continua sem ilustração figurativa.
 
 ## 9. Aplicações
 
@@ -90,6 +93,8 @@ Direta, sem gíria forçada, frases curtas. Nunca travessão (regra de toda peç
 
 **Pendências:**
 - [x] Aplicar a paleta nos componentes já existentes do app (`BadgeTipoPrazo`, `CentralScreen`, `GuiasScreen`, `GuiaDetalheScreen`, `FichaEmergenciaScreen`).
+- [x] Carregar a tipografia Inter de verdade no app (24/11/2026). Até aqui o código usava a cor certa mas a fonte do sistema, nunca Inter — provável motivo de "não to curtindo" na primeira olhada no app rodando.
+- [x] Construir a barra de abas de baixo (24/11/2026), pendência nova desta sessão (ver seção 7).
 - [x] Desenhar o símbolo final em SVG limpo (o da peça de aprovação é rascunho de posicionamento, não arquivo de produção) — concluído em `docs/design/producao/simbolo-acervo.svg` e `marca-acervo.svg`.
 - [x] Ícone do app em todos os tamanhos exigidos por App Store e Google Play — concluído em `docs/design/producao/` (`icone-app-1024.png`, `icone-play-512.png`, adaptive foreground/background em PNG e SVG).
 - [x] Screenshots de loja e feature graphic — concluído em `docs/design/producao/` (5 prints de loja em 1284×2778 e `feature-graphic-play.png` em 1024×500).

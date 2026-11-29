@@ -1,0 +1,52 @@
+---
+// Moldura de toda página: SEO (Google, Bing e buscadores de IA), fontes e estilo global.
+import "../styles/global.css";
+import Topo from "../components/Topo.astro";
+import Rodape from "../components/Rodape.astro";
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;          // "/guias/xxx", sem domínio
+  tipo?: "website" | "article";
+  dados?: object[];         // JSON-LD
+  semIndex?: boolean;
+}
+const { titulo, descricao, caminho, tipo = "website", dados = [], semIndex = false } = Astro.props;
+const url = new URL(caminho, Astro.site).toString().replace(/\/$/, caminho === "/" ? "/" : "");
+const og = new URL("/og.png", Astro.site).toString();
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descricao} />
+  <link rel="canonical" href={url} />
+  {semIndex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />}
+  <meta property="og:type" content={tipo} />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Acervo" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IA" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  {dados.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular pro conteúdo</a>
+  <Topo />
+  <main id="conteudo" tabindex="-1"><slot /></main>
+  <Rodape />
+</body>
+</html>

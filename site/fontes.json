@@ -1,0 +1,1680 @@
+{
+  "sobre": "Fontes oficiais dos guias do Acervo. conferidoEm = data em que a fonte foi lida. Licença do conteúdo: CC BY-SA 4.0.",
+  "geradoEm": "2026-11-29",
+  "linksUnicos": [
+    {
+      "link": "https://www.anoreg.org.br/site/atos-extrajudiciais/registro-civil/obito/",
+      "fonte": "Orientação da Arpen-SP e da Anoreg",
+      "conferidoEm": "2026-10-05",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Pegar a certidão de óbito"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+      "fonte": "Lei 6.015/1973, art. 78",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Registrar o óbito no cartório"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Ter a certidão de óbito"
+        }
+      ]
+    },
+    {
+      "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+      "fonte": "Lei 8.213/1991, art. 16",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Quem tem direito à pensão por morte"
+        },
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Não precisa de tempo mínimo de contribuição"
+        },
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Pedir em até 90 dias: cônjuge e maiores de 16"
+        },
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Pedir em até 180 dias: filho menor de 16"
+        },
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Pagar até o dia 15 do mês seguinte"
+        },
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "O que a lei exige"
+        },
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Primeiro pagamento em até 45 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2015/Lei/L13135.htm",
+      "fonte": "Lei 8.213/1991, art. 77, §2º, V (redação da Lei 13.135/2015)",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Quanto tempo dura a pensão do cônjuge"
+        }
+      ]
+    },
+    {
+      "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+      "fonte": "CPC (Lei 13.105/2015), art. 611",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Abrir em até 2 meses"
+        },
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Cartório ou Justiça"
+        },
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Terminar nos 12 meses seguintes"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "As condições: todos capazes, de acordo e sem testamento"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Advogado ou defensor público é obrigatório"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Fazer a escritura no tabelionato de notas"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Abrir em até 2 meses"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Terminar nos 12 meses seguintes"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "fonte": "Resolução do Senado Federal nº 9/1992; EC 132/2023",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "O imposto da herança é do estado"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Cada estado tem sua regra"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "O imposto tem que ser progressivo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288",
+      "fonte": "Poupatempo, página oficial de 2ª via",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "perdi-meus-documentos",
+          "passo": "2ª via do RG em São Paulo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2014/lei-15293-08.01.2014.html",
+      "fonte": "Lei estadual SP 15.293/2014, arts. 1º a 3º",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "perdi-meus-documentos",
+          "passo": "Perdeu os documentos em enchente ou desastre"
+        }
+      ]
+    },
+    {
+      "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao4-4.pdf",
+      "fonte": "Guia MED do Pix, versão 4.4",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "Contestar em até 80 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Pix_Regulation/Resolution_BCB_1.pdf",
+      "fonte": "Regulamento do Pix, art. 39-B, §4º",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "O dinheiro pode ficar bloqueado por até 72 horas"
+        },
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "Quem recebeu pode devolver por conta própria"
+        }
+      ]
+    },
+    {
+      "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf",
+      "fonte": "Guia MED do Pix, versão 4.4",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "Os prazos do banco depois do pedido"
+        }
+      ]
+    },
+    {
+      "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/XI_Manual_de_resolucao_de_disputa.pdf",
+      "fonte": "Manual de Resolução de Disputas do Pix, itens 3.2 e 3.6",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "Reclamar no Banco Central em até 45 dias"
+        },
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "Falar com o banco suspende a contagem"
+        }
+      ]
+    },
+    {
+      "link": "https://www.bcb.gov.br/nor/relcidfin/cap03.html",
+      "fonte": "Banco Central, página sobre o uso das reclamações",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "golpe-do-pix-o-que-fazer",
+          "passo": "Não é obrigatório passar pelo SAC antes"
+        }
+      ]
+    },
+    {
+      "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
+      "fonte": "CTB (Lei 9.503/1997), art. 123, §2º",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "Mudou dentro da mesma cidade: 30 dias pro carro"
+        },
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "Mudou de cidade: novo CRLV logo"
+        },
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "CNH: sem prazo em dias, mas com multa"
+        },
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "A notificação de multa vai pro endereço velho e vale"
+        }
+      ]
+    },
+    {
+      "link": "http://www.planalto.gov.br/ccivil_03/leis/l4737.htm",
+      "fonte": "Código Eleitoral (Lei 4.737/1965), art. 55 §1º; Lei 9.504/1997, art. 91",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "Quando dá pra transferir o título"
+        },
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "Servidor público removido não espera o prazo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.correios.com.br/receber",
+      "fonte": "Correios, páginas oficiais de serviço",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "mudei-de-endereco",
+          "passo": "Os Correios não mandam suas cartas pro endereço novo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      "fonte": "CDC (Lei 8.078/1990), art. 49",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Desistir em até 7 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm",
+      "fonte": "Decreto 7.962/2013, art. 5º",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Como desistir"
+        }
+      ]
+    },
+    {
+      "link": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765",
+      "fonte": "Resolução Anatel 765/2023 (RGC), art. 82",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Dá pra cancelar a qualquer hora"
+        },
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Quando o cancelamento vale"
+        },
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Cancelar no primeiro menu do telefone"
+        },
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Pedir o comprovante"
+        },
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Fidelidade: até 12 meses, multa proporcional"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Lei/L13828.htm",
+      "fonte": "Lei 13.828/2019, que altera a Lei 12.485/2011, art. 33, VII",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "TV por assinatura: cancelar por telefone ou internet"
+        }
+      ]
+    },
+    {
+      "link": "https://www.consumidor.gov.br/pages/principal/?1",
+      "fonte": "consumidor.gov.br",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-cancelar-plano-ou-assinatura",
+          "passo": "Reclamar no consumidor.gov.br"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l7713.htm",
+      "fonte": "Lei 7.713/1988, art. 8º; Lei 8.383/1991, art. 6º, II",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Pagar até o último dia útil do mês seguinte"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+      "fonte": "Lei 15.270/2025, que insere o art. 3º-A na Lei 9.250/1995",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Até R$ 5.000 no mês não paga imposto"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm",
+      "fonte": "Lei 9.430/1996, art. 44, II, \"a\"",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Atrasar dá multa, mesmo sem imposto no fim do ano"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "fonte": "LC 123/2006, art. 18-A",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Quem pode ser MEI em 2026"
+        },
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "No ano em que abre, o teto é por mês"
+        }
+      ]
+    },
+    {
+      "link": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+      "fonte": "LC 238/2026, que altera o art. 18-A da LC 123/2006",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "O teto sobe em 2027 e em 2028"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/nfse/pt-br/perguntas-frequentes/perguntas-frequentes-nfs-e-v1-3-20261106.pdf",
+      "fonte": "FAQ oficial do Sistema Nacional NFS-e, v1.3",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Nota fiscal depende da prefeitura"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/marco/receita-federal-anuncia-regras-para-declaracao-do-imposto-de-renda-da-pessoa-fisica-2026",
+      "fonte": "IN RFB nº 2.312/2026, resumida pelo gov.br/fazenda",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "virei-autonomo-mei-e-carne-leao",
+          "passo": "Quando o autônomo precisa declarar"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/simular-aposentadoria",
+      "fonte": "gov.br, \"Simular Aposentadoria\"",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Simular a aposentadoria"
+        },
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Fazer o pedido"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/aposentadorias",
+      "fonte": "gov.br/inss, \"Aposentadorias\"",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Os tipos de aposentadoria do INSS"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+      "fonte": "EC 103/2019, art. 19; Lei 8.213/1991, art. 25, II",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Aposentadoria por idade"
+        },
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Regras de transição: pontos e idade mínima"
+        },
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Regras de transição: pedágio de 50% e de 100%"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/aposentadorias/aposentadoria-por-incapacidade-permanente",
+      "fonte": "gov.br/inss, \"Aposentadoria por incapacidade permanente\"",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Quem já tinha a doença antes de contribuir"
+        },
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Adicional de 25% pra quem precisa de ajuda"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+      "fonte": "Lei 9.784/1999, art. 49",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-dar-entrada-na-aposentadoria",
+          "passo": "Quanto tempo o INSS tem pra decidir"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    {
+      "guia": "o-que-fazer-quando-alguem-morre",
+      "titulo": "O que fazer quando alguém da família morre",
+      "url": "https://acervo-1ys.pages.dev/guias/o-que-fazer-quando-alguem-morre",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Registrar o óbito no cartório",
+          "sustenta": "A regra é registrar em até 24 horas. Se não der, pela distância ou outro motivo forte, o registro é feito depois, com a maior urgência, nos prazos do art. 50 da mesma lei: 15 dias, ou até 3 meses quando o cartório fica a mais de 30 km.",
+          "prazo": "24 horas",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, art. 78",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pegar a certidão de óbito",
+          "sustenta": "É o documento que todos os outros passos pedem. A primeira via sai no cartório que fez o registro. Depois, qualquer pessoa pode pedir segunda via em qualquer cartório, e também pela internet.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação da Arpen-SP e da Anoreg",
+          "link": "https://www.anoreg.org.br/site/atos-extrajudiciais/registro-civil/obito/",
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Avisar o INSS",
+          "sustenta": "O cartório manda a informação pro INSS, mas não na hora. Se a pessoa recebia aposentadoria ou outro benefício, avise direto, pra suspender. Valor que cai na conta depois da morte pode ter que ser devolvido.",
+          "prazo": "o quanto antes",
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação do INSS, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Avisar o banco",
+          "sustenta": "Com a certidão de óbito, o banco bloqueia a conta. É uma proteção pros herdeiros: ninguém mexe no dinheiro até o inventário decidir a partilha.",
+          "prazo": "o quanto antes",
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação dos bancos, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Quem tem direito à pensão por morte",
+          "sustenta": "Primeiro vêm cônjuge, companheiro ou companheira e filho não emancipado: menor de 21 anos, ou inválido, ou com deficiência. Só se não houver ninguém desse grupo a vez passa pros pais, e depois pros irmãos.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 16",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Não precisa de tempo mínimo de contribuição",
+          "sustenta": "Não existe um número mínimo de contribuições. Basta que a pessoa ainda fosse segurada do INSS no dia da morte.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 26, I",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pedir em até 90 dias: cônjuge e maiores de 16",
+          "sustenta": "Pedindo em até 90 dias do óbito, a pensão é paga desde o dia da morte. Depois disso, ela é paga a partir do dia do pedido: o direito continua, só se perdem as parcelas do meio.",
+          "prazo": "até 90 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 74, I (redação da Lei 13.846/2019)",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pedir em até 180 dias: filho menor de 16",
+          "sustenta": "Pro filho com menos de 16 anos o prazo é maior: pedindo em até 180 dias, a pensão é paga desde o dia da morte.",
+          "prazo": "até 180 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 74, I (redação da Lei 13.846/2019)",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quanto tempo dura a pensão do cônjuge",
+          "sustenta": "Se a pessoa tinha 18 contribuições e o casamento ou a união durava 2 anos ou mais, a duração depende da idade do cônjuge no dia do óbito: de 3 anos, pra quem tinha até 20, até a vida toda, pra quem tinha 44 ou mais. Sem essas duas condições, dura 4 meses.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 77, §2º, V (redação da Lei 13.135/2015)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2015/Lei/L13135.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Abrir em até 2 meses",
+          "sustenta": "O inventário precisa ser aberto em até 2 meses contados do óbito. O juiz pode prorrogar.",
+          "prazo": "até 2 meses",
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 611",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Cartório ou Justiça",
+          "sustenta": "Dá pra fazer em cartório quando todos os herdeiros são maiores e capazes, estão de acordo e não há testamento. Havendo testamento ou herdeiro incapaz, é sempre na Justiça. Nos dois casos a família precisa de advogado ou de defensor público.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CPC, art. 610; Lei 11.441/2007",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Terminar nos 12 meses seguintes",
+          "sustenta": "Depois de aberto, o inventário deve terminar nos 12 meses seguintes. O juiz também pode prorrogar esse prazo.",
+          "prazo": "12 meses",
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 611",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O imposto da herança é do estado",
+          "sustenta": "O ITCMD é cobrado pelo estado, e cada um tem sua alíquota e seu prazo, até um teto nacional fixado pelo Senado. Atrasar o inventário pode gerar multa sobre esse imposto. A gente não calcula valor: confira na Secretaria da Fazenda do estado onde está o imóvel.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução do Senado Federal nº 9/1992; EC 132/2023",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "Se existe prazo em lei, e não só orientação, pra avisar banco, plano de saúde ou empregador.",
+        "A lista de documentos do INSS e do cartório: é a lista de costume, não conferimos uma norma que a fixe.",
+        "Prazo e multa do ITCMD em cada estado."
+      ]
+    },
+    {
+      "guia": "inventario-extrajudicial",
+      "titulo": "Inventário extrajudicial: documentos e passo a passo",
+      "url": "https://acervo-1ys.pages.dev/guias/inventario-extrajudicial",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "As condições: todos capazes, de acordo e sem testamento",
+          "sustenta": "Todos os herdeiros precisam ser maiores e capazes e estar de acordo com a partilha, e não pode haver testamento. Havendo testamento ou herdeiro menor ou incapaz, é sempre na Justiça. A lei não abre exceção.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CPC, art. 610; Lei 11.441/2007",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Advogado ou defensor público é obrigatório",
+          "sustenta": "O tabelião só faz a escritura se todos estiverem acompanhados de advogado ou de defensor público. Pode ser um advogado comum a todos os herdeiros, ou um pra cada.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 610, § 2º",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Ter a certidão de óbito",
+          "sustenta": "É o primeiro documento que o cartório pede. O registro do óbito é feito em até 24 horas. Se não der, pela distância ou outro motivo forte, é feito depois, com a maior urgência.",
+          "prazo": "24 horas",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, art. 78",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Reunir os documentos",
+          "sustenta": "A lista completa está mais abaixo. É a lista de costume dos cartórios: cada tabelionato pode pedir um papel a mais ou a menos, então confirme com o que for fazer a escritura.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de cartórios e escritórios, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Fazer a escritura no tabelionato de notas",
+          "sustenta": "Com todos de acordo, o inventário e a partilha são feitos por escritura pública, num tabelionato de notas. Não há processo judicial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 610, § 1º",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quanto tempo costuma levar",
+          "sustenta": "Resumos de cartórios e escritórios falam em 30 a 90 dias no cartório. É estimativa de prática, não prazo da lei.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Estimativa citada por cartórios e escritórios",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Abrir em até 2 meses",
+          "sustenta": "O inventário precisa ser aberto em até 2 meses contados do óbito. O juiz pode prorrogar, por conta própria ou a pedido.",
+          "prazo": "até 2 meses",
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 611",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Terminar nos 12 meses seguintes",
+          "sustenta": "Depois de aberto, o inventário deve terminar nos 12 meses subsequentes. O juiz também pode prorrogar esse prazo.",
+          "prazo": "12 meses",
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 611",
+          "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Cada estado tem sua regra",
+          "sustenta": "O ITCMD é cobrado pelo estado, e cada um tem sua alíquota e seu prazo, até um teto nacional fixado pelo Senado. Atrasar o inventário pode gerar multa sobre esse imposto. A gente não calcula valor.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução do Senado Federal nº 9/1992; EC 132/2023",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O imposto tem que ser progressivo",
+          "sustenta": "Desde a Emenda Constitucional 132, de 2023, a Constituição manda que o ITCMD seja progressivo conforme o valor do quinhão, do legado ou da doação: quanto maior a parte, maior a alíquota.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 155, § 1º, VI (redação da EC 132/2023)",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "Se o prazo do art. 611 do CPC vale do mesmo jeito pro inventário em cartório: é a referência que os tabelionatos usam, mas não está escrito no artigo.",
+        "Custo de cartório e honorários de advogado.",
+        "Inventário negativo, quando a pessoa não deixou bens: não pesquisamos.",
+        "A lista de documentos de cada estado, inclusive São Paulo: é a lista de costume, não conferimos norma estadual.",
+        "O percentual do teto do ITCMD na letra da Resolução do Senado 9/1992.",
+        "Prazo e multa do ITCMD em cada estado.",
+        "O efeito da Lei Complementar 227/2026 sobre o ITCMD estado por estado."
+      ]
+    },
+    {
+      "guia": "bebe-nasceu-registro-e-documentos",
+      "titulo": "Bebê nasceu: como fazer o registro de nascimento e os documentos",
+      "url": "https://acervo-1ys.pages.dev/guias/bebe-nasceu-registro-e-documentos",
+      "conferidoEm": "2026-10-05",
+      "fontes": [
+        {
+          "passo": "Registrar em até 15 dias, de graça",
+          "sustenta": "O prazo é de 15 dias depois do nascimento. Se a família mora a mais de 30 km do cartório, sobe pra até 3 meses. O registro e a primeira via da certidão são gratuitos. Quem declara é o pai ou a mãe. Se um deles não puder, o outro tem mais 45 dias.",
+          "prazo": "até 15 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, arts. 30 e 50",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "O CPF já sai junto com a certidão",
+          "sustenta": "Desde 2018, a certidão de nascimento já vem com o número do CPF do bebê. Esse número é o que se usa depois no plano de saúde e no Imposto de Renda.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Informação de terceiros, não conferida na norma",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Teste do pezinho: entre 48 horas e o 5º dia",
+          "sustenta": "O recomendado é fazer a partir da 48ª hora de vida e até o 5º dia. Passou disso, a orientação é fazer o quanto antes. É gratuito no SUS.",
+          "prazo": "até o 5º dia",
+          "tipoPrazo": "pratica",
+          "fonte": "Ministério da Saúde",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Incluir no plano de saúde em até 30 dias",
+          "sustenta": "Incluindo o bebê em até 30 dias do nascimento, ele entra sem cumprir carência de novo e sem que o plano alegue doença preexistente. Isso só vale se o plano já tiver cobertura de parto (obstétrica).",
+          "prazo": "até 30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.656/1998, art. 12, III, b",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Vacinas do primeiro ano",
+          "sustenta": "Aos 2 meses: penta, VIP, rotavírus e pneumocócica. Aos 3 meses: meningocócica C. Aos 6 meses: gripe (influenza) e covid. Aos 9 meses: febre amarela. Aos 12 meses: tríplice viral. A rotavírus tem idade limite: a 1ª dose até 11 meses e 29 dias, a 2ª até 23 meses e 29 dias. Vacinar é obrigatório nos casos que o calendário recomenda. Os meses exatos são recomendação, não lei.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Ministério da Saúde, calendário nacional de vacinação; ECA art. 14 §1º",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Licença-maternidade de 120 dias",
+          "sustenta": "São 120 dias. Na empresa que aderiu ao programa Empresa Cidadã, somam-se mais 60, se pedidos até o fim do primeiro mês. Sobre a carência do salário-maternidade, as páginas oficiais não batem: o INSS diz que é isenta pra todas as seguradas, e a página de serviço do gov.br ainda cita 10 meses pra algumas. Confirme no Meu INSS.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT art. 392; IN INSS 188/2025",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Licença-paternidade: 5 dias até o fim de 2026",
+          "sustenta": "Até 31/12/2026 são 5 dias corridos. A partir de 01/01/2027, por uma lei nova: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "ADCT art. 10 §1º; Lei 15.371, de 31/03/2026",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Salário-família",
+          "sustenta": "Em 2026, são R$ 67,54 por filho de até 14 anos, pra quem recebe até R$ 1.980,38 por mês.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria MPS/MF 13/2026",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Colocar o bebê como dependente no IR",
+          "sustenta": "O filho precisa ter CPF pra entrar como dependente. A tabela de 2026 deduz R$ 2.275,08 por ano por dependente. Vale até os 21 anos, ou 24 se estiver na faculdade.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Tabela do IRPF 2026",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "Registro de nascimento depois do prazo legal: como funciona e o que o cartório pede.",
+        "Registro de nascimento pela internet.",
+        "Lista de documentos de cada cartório e estado (não lemos o Provimento CNJ 149/2023).",
+        "O CPF na certidão desde 2018: veio de terceiros, não da norma.",
+        "Procedimento de reconhecimento tardio de paternidade.",
+        "Valores atuais do Bolsa Família Primeira Infância."
+      ]
+    },
+    {
+      "guia": "perdi-meus-documentos",
+      "titulo": "Perdi meus documentos: o que fazer",
+      "url": "https://acervo-1ys.pages.dev/guias/perdi-meus-documentos",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Bloquear o que dá pra bloquear",
+          "sustenta": "Se o cartão ou o celular foram junto, bloqueie primeiro: o cartão no app do banco, o celular na operadora. Se houve Pix ou compra que você não fez, veja o guia de golpe do Pix.",
+          "prazo": "o quanto antes",
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação das fontes consultadas, sem lei que fixe a ordem",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Registrar o Boletim de Ocorrência",
+          "sustenta": "Não existe lei federal com prazo pra registrar o B.O. de perda ou furto. O recomendado é fazer o quanto antes. O B.O. pela internet vale o mesmo que o feito na delegacia.",
+          "prazo": "o quanto antes",
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Prática das Delegacias Eletrônicas estaduais",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "2ª via do RG em São Paulo",
+          "sustenta": "A taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
+          "prazo": "até 26 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "Poupatempo, página oficial de 2ª via",
+          "link": "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Perdeu os documentos em enchente ou desastre",
+          "sustenta": "Em São Paulo, quem teve a casa atingida por catástrofe com emergência ou calamidade decretada pode pedir a 2ª via do RG e da CNH sem taxa. O pedido tem que ser feito em até 60 dias depois do fim do estado de calamidade. Perda ou roubo comum não entram.",
+          "prazo": "60 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei estadual SP 15.293/2014, arts. 1º a 3º",
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2014/lei-15293-08.01.2014.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "2ª via da CNH: o Detran costuma pedir o B.O.",
+          "sustenta": "Na prática, os Detrans pedem o Boletim de Ocorrência antes da 2ª via por perda, furto ou roubo. Taxa e prazo de entrega são de cada Detran: confira no site do seu estado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Exigência administrativa dos Detrans, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "2ª via do CPF: o número não muda",
+          "sustenta": "O número do CPF é sempre o mesmo, por isso não precisa de B.O. A 2ª via sai de graça pela internet, no app CPF Digital ou no e-CAC.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação da Receita, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "Taxa e prazo da 2ª via da CNH no Detran-SP e no Detran-PA (páginas bloqueadas por login ou erro de conexão).",
+        "Isenção da taxa do RG com B.O. no Pará (site oficial com erro de DNS).",
+        "Validade da Carteira de Identidade Nacional (CIN) por idade.",
+        "Documentos aceitos pra votar e pra embarcar em voo sem o RG.",
+        "Prazo pra registrar o B.O.: não reconferido em 18/11/2026."
+      ]
+    },
+    {
+      "guia": "golpe-do-pix-o-que-fazer",
+      "titulo": "Caí no golpe do Pix: o que fazer",
+      "url": "https://acervo-1ys.pages.dev/guias/golpe-do-pix-o-que-fazer",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Avisar o banco pelo canal oficial",
+          "sustenta": "Fale com o seu banco pelo app ou pelo telefone oficial. Peça o bloqueio do que for preciso e a abertura do MED pra transação do golpe.",
+          "prazo": "o quanto antes",
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação das fontes consultadas, sem norma que fixe a ordem",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Registrar o B.O.",
+          "sustenta": "Se foi estelionato ou fraude eletrônica, registre o Boletim de Ocorrência. Dá pra fazer pela Delegacia Eletrônica do seu estado. O guia de documentos perdidos explica o B.O. com mais detalhe.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação das fontes consultadas",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Se o celular com o app do banco sumiu",
+          "sustenta": "O app Celular Seguro, do Ministério da Justiça, permite pedir de outro aparelho, com login gov.br, o bloqueio da linha e dos apps de banco ao mesmo tempo.",
+          "prazo": "o quanto antes",
+          "tipoPrazo": "pratica",
+          "fonte": "Informação de terceiros sobre o Celular Seguro",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Contestar em até 80 dias",
+          "sustenta": "A transação contestada pode ter no máximo 80 dias. O MED cobre fraude e golpe, mesmo que você tenha autorizado o Pix com senha ou biometria. Não cobre arrependimento de compra nem erro de valor.",
+          "prazo": "até 80 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Guia MED do Pix, versão 4.4",
+          "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao4-4.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O dinheiro pode ficar bloqueado por até 72 horas",
+          "sustenta": "O banco de quem recebeu pode segurar o valor suspeito por até 72 horas, pra investigar com mais calma se é fraude.",
+          "prazo": "até 72 horas",
+          "tipoPrazo": "regulamento",
+          "fonte": "Regulamento do Pix, art. 39-B, §4º",
+          "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Pix_Regulation/Resolution_BCB_1.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Os prazos do banco depois do pedido",
+          "sustenta": "O banco de quem recebeu tem até 7 dias corridos pra analisar o pedido. Se confirmar a fraude, seu banco começa a devolução em até 72 horas, e o banco de quem recebeu devolve em até 6 horas na maioria dos casos.",
+          "prazo": "7 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Guia MED do Pix, versão 4.4",
+          "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quem recebeu pode devolver por conta própria",
+          "sustenta": "Fora do MED, quem recebeu o Pix pode devolver o valor por vontade própria em até 90 dias corridos da transação. Nesse caso ninguém precisa provar fraude.",
+          "prazo": "até 90 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Regulamento do Pix (Resolução BCB nº 1/2020), art. 41-A",
+          "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Pix_Regulation/Resolution_BCB_1.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Reclamar no Banco Central em até 45 dias",
+          "sustenta": "Você pode registrar a reclamação no RDR do Banco Central em até 45 dias corridos do fato. A instituição tem até 10 dias úteis pra responder.",
+          "prazo": "até 45 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Manual de Resolução de Disputas do Pix, itens 3.2 e 3.6",
+          "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/XI_Manual_de_resolucao_de_disputa.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Falar com o banco suspende a contagem",
+          "sustenta": "Enquanto você tenta resolver direto com o banco, a contagem dos 45 dias fica parada, até a resposta formal dele nos canais de atendimento.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Manual de Resolução de Disputas do Pix, item 3.2",
+          "link": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/XI_Manual_de_resolucao_de_disputa.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Não é obrigatório passar pelo SAC antes",
+          "sustenta": "O Banco Central descreve um caminho: SAC do banco, depois a ouvidoria, depois o órgão do governo. Mas a página não diz que isso é obrigatório. A ouvidoria do banco tem prazo de 10 dias úteis pra responder.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Banco Central, página sobre o uso das reclamações",
+          "link": "https://www.bcb.gov.br/nor/relcidfin/cap03.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Banco não liga pedindo senha",
+          "sustenta": "A orientação da Febraban é que banco nunca liga pedindo senha, dado pessoal ou que você instale um app. Se o cartão foi clonado, fale com o banco pelos canais oficiais e peça o bloqueio e a contestação das compras.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação da Febraban, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Ver se abriram conta ou chave Pix no seu nome",
+          "sustenta": "O Registrato, do Banco Central, mostra de graça as contas, empréstimos, financiamentos e chaves Pix ligados ao seu CPF. Precisa de login gov.br nível prata ou ouro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Informação de terceiros sobre o Registrato",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "Regra geral de responsabilidade do banco por golpe e cartão clonado (Resolução CMN/BCB 4.753/2019 não foi lida).",
+        "Prazo de contestação de compra no cartão (chargeback): números diferentes entre bandeiras e fontes.",
+        "Número exato de horas pro bloqueio do IMEI do celular pela Anatel (página bloqueada por verificação antirrobô).",
+        "Funcionamento detalhado do Registrato (a página oficial não abriu como texto).",
+        "Prazos do Procon e do consumidor.gov.br."
+      ]
+    },
+    {
+      "guia": "como-recorrer-de-multa",
+      "titulo": "Como recorrer de multa de trânsito",
+      "url": "https://acervo-1ys.pages.dev/guias/como-recorrer-de-multa",
+      "conferidoEm": "2026-10-05",
+      "fontes": [
+        {
+          "passo": "Chegou a Notificação da Autuação",
+          "sustenta": "O órgão tem 30 dias, contados do auto de infração, pra expedir a NA. Se não expedir, o processo é arquivado. A NA traz o prazo pra defesa, que é de no mínimo 30 dias. Se ela voltar porque seu endereço está desatualizado, continua valendo. A notificação eletrônica vale 30 dias depois do envio.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro (CTB); Resolução Contran 918/2022",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Indicar quem dirigia",
+          "sustenta": "Se não era você ao volante, há 30 dias contados da NA pra indicar o condutor. Quando o carro é de empresa e ela não indica, a multa é cobrada em dobro.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CTB art. 257, §7º e §8º",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Apresentar a defesa prévia",
+          "sustenta": "A defesa prévia vai no mesmo prazo escrito na NA, de no mínimo 30 dias. A lei não exige documento do órgão que autuou pra você apresentar a defesa.",
+          "prazo": "o prazo da NA",
+          "tipoPrazo": "legal",
+          "fonte": "CTB art. 285, §4º",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Chegou a Notificação da Penalidade",
+          "sustenta": "O órgão tem até 180 dias da infração pra mandar a NP, ou 360 dias se você apresentou defesa. Passado esse prazo, perde o direito de aplicar a multa. A NP traz a data final pra recorrer e pra pagar, sempre com no mínimo 30 dias.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB; Resolução Contran 918/2022",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Quanto se paga e o desconto",
+          "sustenta": "Pagando até o vencimento da NP, você paga 80% do valor. O desconto de 40% é só pra quem aderiu ao SNE antes da NA e não apresentou defesa nem recurso. Depois do vencimento, entra Selic mais 1%. A gente não calcula o valor da sua multa.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB art. 284; Resolução Contran 918/2022, arts. 20 a 23",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Recurso à JARI",
+          "sustenta": "O recurso vai no prazo escrito na NP. Enquanto ele não é julgado, a multa fica suspensa, então dá pra recorrer sem pagar. A JARI tem até 24 meses pra julgar. Se você pagou e depois ganhou, o valor volta corrigido.",
+          "prazo": "a data da NP",
+          "tipoPrazo": "legal",
+          "fonte": "CTB art. 285",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Recurso ao CETRAN",
+          "sustenta": "Se a JARI negar, há 30 dias contados da decisão dela pra recorrer ao CETRAN. O CETRAN tem até 24 meses pra julgar. Se não julgar nesse prazo, o órgão perde o direito de punir.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CTB art. 289-A",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Quantos pontos suspendem a CNH",
+          "sustenta": "Cada infração vale 7, 5, 4 ou 3 pontos. A CNH é suspensa ao somar, em 12 meses, 20 pontos com duas ou mais gravíssimas, 30 pontos com uma gravíssima, ou 40 pontos sem nenhuma gravíssima. A suspensão só vem depois de um processo em que você pode se defender.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB arts. 261 e 265",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "Prazo de prescrição da pontuação em aplicação estadual e municipal (a Lei 9.873/1999 fixa 5 anos, 3 se o processo ficar parado, mas a aplicação local não foi confirmada)",
+        "Se dá pra parcelar multa de trânsito e em que condições.",
+        "Se multa de trânsito vencida pode ir pra cadastro de inadimplentes.",
+        "O canal online de defesa e recurso de cada órgão, Detran-PA incluído."
+      ]
+    },
+    {
+      "guia": "mudei-de-endereco",
+      "titulo": "Mudei de endereço: quem preciso avisar e com que prazo",
+      "url": "https://acervo-1ys.pages.dev/guias/mudei-de-endereco",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Mudou dentro da mesma cidade: 30 dias pro carro",
+          "sustenta": "Se a mudança foi dentro do mesmo município, você tem 30 dias pra informar o endereço novo ao Detran, no registro do veículo.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), art. 123, §2º",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Mudou de cidade: novo CRLV logo",
+          "sustenta": "Se você foi pra outro município, o pedido de novo documento do carro deve ser feito logo. A lei não dá número de dias, diz que a providência é imediata.",
+          "prazo": "imediato",
+          "tipoPrazo": "legal",
+          "fonte": "CTB (Lei 9.503/1997), art. 123, §1º",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "CNH: sem prazo em dias, mas com multa",
+          "sustenta": "Pra CNH, o Código de Trânsito não fixa número de dias. Mas deixar o cadastro do carro ou da habilitação desatualizado é infração leve, com multa de R$ 88,38.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB, arts. 241 e 258, I",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "A notificação de multa vai pro endereço velho e vale",
+          "sustenta": "Se uma notificação de trânsito voltar porque o endereço está desatualizado, ela é considerada válida pra todos os efeitos. Manter o endereço em dia é o que evita isso.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CTB, art. 282 (redação da Lei 14.229/2021)",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9503.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quando dá pra transferir o título",
+          "sustenta": "Precisa ter passado 1 ano da inscrição ou da última transferência, e você precisa morar há pelo menos 3 meses no endereço novo. O pedido não é recebido nos 150 dias antes de qualquer eleição.",
+          "prazo": "fecha 150 dias antes da eleição",
+          "tipoPrazo": "legal",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 55 §1º; Lei 9.504/1997, art. 91",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l4737.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Servidor público removido não espera o prazo",
+          "sustenta": "Servidor público, civil ou militar, removido por necessidade do serviço, e a família dele, ficam dispensados do 1 ano e dos 3 meses.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 55, §2º",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l4737.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Onde pedir",
+          "sustenta": "Segundo terceiros, o pedido sai pelo autoatendimento do eleitor, no site ou no app do TSE. Não conseguimos abrir as páginas do TSE pra confirmar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação do TSE, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Os Correios não mandam suas cartas pro endereço novo",
+          "sustenta": "Não achamos serviço dos Correios que redirecione a correspondência. A Caixa Postal é outra coisa: um endereço de retirada na agência. O jeito é avisar direto banco, Receita, INSS e assinaturas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Correios, páginas oficiais de serviço",
+          "link": "https://www.correios.com.br/receber",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "CPF na Receita",
+          "sustenta": "Existe o dever de manter o CPF atualizado, endereço incluído, mas não achamos prazo em dias. Segundo terceiros, a atualização sai pelo e-CAC, pelo serviço Meu CPF no gov.br ou pela declaração do Imposto de Renda.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação da Receita Federal, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "INSS, se você recebe benefício",
+          "sustenta": "O INSS orienta manter o cadastro em dia, porque usa o endereço pra mandar convocação, como perícia e prova de vida. Não achamos prazo em dias nem a norma exata. A atualização é pelo Meu INSS ou pelo 135.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação do INSS, citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "MEI",
+          "sustenta": "Segundo terceiros, o MEI muda o endereço de graça pelo Portal do Empreendedor, na área de quem já é MEI, e não há prazo formal pra isso. Não reconferimos na fonte oficial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "Se existe prazo em dias (não só dever genérico) pra atualizar o CPF após mudança de endereço (IN RFB 2.172/2024, texto não lido)",
+        "Base legal exata do dever do beneficiário do INSS manter o endereço atualizado (a citação anterior, Decreto 10.046/2019, foi conferida e está errada; não achamos o substituto certo)",
+        "Prazo pra MEI e CNPJ comum avisarem mudança de endereço (não reconferido)",
+        "A data exata de 2026 (7 de maio) na Resolução TSE 23.760/2026: o TSE recusou a leitura automatizada.",
+        "Se o prazo de 100 dias do Código Eleitoral (art. 55, §1º, I) ainda vale ao lado dos 150 dias da Lei das Eleições.",
+        "Se existe prazo de 30 dias pra CNH em norma do Detran ou do Contran.",
+        "O canal de transferência do título no site e no app do TSE."
+      ]
+    },
+    {
+      "guia": "como-cancelar-plano-ou-assinatura",
+      "titulo": "Como cancelar plano de celular, internet ou assinatura",
+      "url": "https://acervo-1ys.pages.dev/guias/como-cancelar-plano-ou-assinatura",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Desistir em até 7 dias",
+          "sustenta": "Contratou por telefone, site ou app? Dá pra desistir em até 7 dias, sem dar motivo. O prazo conta da assinatura ou do recebimento, o que vier depois. O que você pagou volta na hora, com correção.",
+          "prazo": "7 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CDC (Lei 8.078/1990), art. 49",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Como desistir",
+          "sustenta": "Você pode desistir pelo mesmo canal em que contratou. A empresa tem que mandar confirmação de que recebeu o pedido. E é ela, não você, quem avisa o banco ou o cartão pra cobrança não entrar na fatura, ou ser estornada.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 7.962/2013, art. 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Dá pra cancelar a qualquer hora",
+          "sustenta": "Você pode pedir o cancelamento quando quiser, por qualquer canal de atendimento da operadora, mesmo com conta atrasada.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Anatel 765/2023 (RGC), art. 82",
+          "link": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quando o cancelamento vale",
+          "sustenta": "Pedido com atendente vale na hora: a operadora não pode cobrar por nada depois dele. Pedido sem atendente, pelo app ou pelo site, vale em até 2 dias úteis. Nesse intervalo você paga o que usar e pode desistir do pedido.",
+          "prazo": "imediato ou 2 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Anatel 765/2023 (RGC), arts. 83 e 84",
+          "link": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Cancelar no primeiro menu do telefone",
+          "sustenta": "O primeiro menu do atendimento por telefone tem que oferecer o cancelamento automático, sem precisar falar com atendente.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Anatel 765/2023 (RGC), art. 18, I",
+          "link": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pedir o comprovante",
+          "sustenta": "A operadora tem que dar comprovante do pedido de cancelamento, por carta ou pelo meio eletrônico que você escolher.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Anatel 765/2023 (RGC), art. 85",
+          "link": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Fidelidade: até 12 meses, multa proporcional",
+          "sustenta": "A fidelidade dura no máximo 12 meses. A multa por sair antes é proporcional ao tempo que falta e nunca passa do valor do benefício que você recebeu. A fidelidade não pode ser renovada sem você concordar expressamente. A gente não calcula o valor da multa.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Anatel 765/2023 (RGC), arts. 36 a 38",
+          "link": "https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "TV por assinatura: cancelar por telefone ou internet",
+          "sustenta": "Pra TV por assinatura, uma lei federal garante cancelar por telefone ou pela internet. Pra streaming e outras assinaturas, essa regra ainda é só projeto de lei. Neles, vale o direito de arrependimento de 7 dias quando a contratação foi pelo site ou pelo app.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 13.828/2019, que altera a Lei 12.485/2011, art. 33, VII",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Lei/L13828.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Reclamar no consumidor.gov.br",
+          "sustenta": "A reclamação vai direto pra empresa, que tem até 10 dias pra analisar e responder.",
+          "prazo": "10 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "consumidor.gov.br",
+          "link": "https://www.consumidor.gov.br/pages/principal/?1",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Reclamar na Anatel",
+          "sustenta": "Pra problema com operadora de telefone, internet ou TV, a reclamação pode ir pra Anatel, pelo site, pelo telefone 1331 ou pelo app Anatel Consumidor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Procurar o Procon",
+          "sustenta": "O Procon do seu estado ou da sua cidade recebe reclamação formal e pode chamar a empresa pra uma audiência de conciliação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação citada por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "Se há exceção ao direito de arrependimento pra serviço digital já consumido (streaming assistido): a lei não traz essa exceção, e não há posição judicial fechada sobre o tema",
+        "Lei estadual de SP nº 16.383/2017 sobre cancelamento pelo mesmo canal da contratação",
+        "Status do PL 4734/2024 pode mudar rápido (estava em regime de urgência em 17/11/2026); reconferir antes de qualquer afirmação",
+        "Os canais da Anatel (site, 1331, app) e do Procon: mantidos da pesquisa de 05/10/2026, não reconferidos.",
+        "O que diz o art. 31, V do RGC, uma das hipóteses em que a multa de fidelidade não pode ser cobrada.",
+        "O teor do Acórdão Anatel 389/2024 sobre renovação da fidelidade."
+      ]
+    },
+    {
+      "guia": "virei-autonomo-mei-e-carne-leao",
+      "titulo": "Virei autônomo: como pagar imposto e quando abrir MEI",
+      "url": "https://acervo-1ys.pages.dev/guias/virei-autonomo-mei-e-carne-leao",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Pagar até o último dia útil do mês seguinte",
+          "sustenta": "Recebeu de pessoa física ou do exterior, sem imposto retido? O carnê-leão daquele mês vence no último dia útil do mês seguinte ao recebimento.",
+          "prazo": "último dia útil do mês seguinte",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.713/1988, art. 8º; Lei 8.383/1991, art. 6º, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7713.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Até R$ 5.000 no mês não paga imposto",
+          "sustenta": "Desde janeiro de 2026, rendimento tributável de até R$ 5.000,00 no mês não paga imposto. Entre R$ 5.000,01 e R$ 7.350,00 o imposto tem uma redução parcial. A gente não calcula o seu valor.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.270/2025, que insere o art. 3º-A na Lei 9.250/1995",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Atrasar dá multa, mesmo sem imposto no fim do ano",
+          "sustenta": "Deixar de pagar o carnê-leão do mês gera multa de 50% sobre o valor que não foi pago. A multa vale mesmo que, na declaração anual, não sobre imposto a pagar.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.430/1996, art. 44, II, \"a\"",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pagar até o dia 15 do mês seguinte",
+          "sustenta": "A contribuição de cada mês vence no dia 15 do mês seguinte. Sem contribuir, o tempo não conta e não há direito a benefício. O valor você confere no canal oficial: a gente não calcula.",
+          "prazo": "dia 15 do mês seguinte",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 11, V; Lei 8.212/1991, art. 30, II",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quem pode ser MEI em 2026",
+          "sustenta": "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. Além disso, o MEI não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "LC 123/2006, art. 18-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "No ano em que abre, o teto é por mês",
+          "sustenta": "No primeiro ano, o limite é de R$ 6.750,00 por mês de atividade. Mês começado conta como mês inteiro.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "LC 123/2006, art. 18-A, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O teto sobe em 2027 e em 2028",
+          "sustenta": "Já é lei: o teto de R$ 81.000,00 vale até 31/12/2026. Sobe pra R$ 110.000,00 em 2027 e pra R$ 140.000,00 em 2028. A própria lei condiciona a mudança a ela ser considerada nos orçamentos de 2027 a 2029.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "LC 238/2026, que altera o art. 18-A da LC 123/2006",
+          "link": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Onde abrir o MEI",
+          "sustenta": "O MEI é aberto no Portal do Empreendedor, no gov.br, e paga um boleto mensal, o DAS. Segundo orientação de terceiros, o sistema gera o CNPJ e o CCMEI, o certificado do MEI, no mesmo ato, sem passar pela Junta Comercial. A página oficial bloqueou a nossa leitura, então confira lá o passo a passo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, página oficial do MEI não lida",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Nota fiscal depende da prefeitura",
+          "sustenta": "Não existe uma lei federal única que obrigue o autônomo pessoa física a emitir nota. Quem cadastra e autoriza a emissão é a prefeitura, e a regra muda de cidade pra cidade.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "FAQ oficial do Sistema Nacional NFS-e, v1.3",
+          "link": "https://www.gov.br/nfse/pt-br/perguntas-frequentes/perguntas-frequentes-nfs-e-v1-3-20261106.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O recibo de autônomo (RPA) é da empresa que contrata",
+          "sustenta": "Quando uma empresa paga um autônomo sem CNPJ, quem costuma emitir o recibo, o RPA, é a empresa. Não achamos uma lei federal que crie o RPA com esse nome: é prática contábil.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, sem lei federal que nomeie o RPA",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quando o autônomo precisa declarar",
+          "sustenta": "Na declaração de 2026, era obrigado quem teve mais de R$ 35.584,00 de rendimento tributável no ano anterior, e a renda de autônomo entra nessa conta. Há outros critérios, de bens, ganho de capital e bolsa. O prazo em 2026 foi de 23/03 a 29/05.",
+          "prazo": "em 2026: 23/03 a 29/05",
+          "tipoPrazo": "legal",
+          "fonte": "IN RFB nº 2.312/2026, resumida pelo gov.br/fazenda",
+          "link": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/marco/receita-federal-anuncia-regras-para-declaracao-do-imposto-de-renda-da-pessoa-fisica-2026",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "Se abrir MEI tem custo.",
+        "Se dívida no nome (nome sujo) impede abrir MEI.",
+        "O passo a passo oficial do Portal do Empreendedor: a página bloqueou a leitura com verificação anti-robô.",
+        "A lista de atividades (CNAE) permitidas pro MEI, que fica numa resolução do Comitê Gestor do Simples Nacional.",
+        "Se existe lei federal que nomeie o RPA como documento próprio.",
+        "O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026 da declaração: conferimos pelo resumo oficial do gov.br."
+      ]
+    },
+    {
+      "guia": "como-dar-entrada-na-aposentadoria",
+      "titulo": "Como dar entrada na aposentadoria pelo Meu INSS",
+      "url": "https://acervo-1ys.pages.dev/guias/como-dar-entrada-na-aposentadoria",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Simular a aposentadoria",
+          "sustenta": "O serviço \"Simular Aposentadoria\" usa os seus dados reais e diz quanto falta ou se você já cumpre os requisitos. É gratuito e pede conta gov.br. O resultado é só informativo: não garante o direito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, \"Simular Aposentadoria\"",
+          "link": "https://www.gov.br/pt-br/servicos/simular-aposentadoria",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Fazer o pedido",
+          "sustenta": "No fim da simulação, o próprio serviço mostra as opções \"Pedir Aposentadoria\" ou \"Baixar PDF\". Funciona no site meu.inss.gov.br ou no aplicativo Meu INSS. A simulação deixa ajustar vínculos e a data de nascimento antes.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, \"Simular Aposentadoria\"",
+          "link": "https://www.gov.br/pt-br/servicos/simular-aposentadoria",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Conferir o extrato do CNIS",
+          "sustenta": "O CNIS é a base onde o INSS registra seus vínculos de trabalho e contribuições. Segundo orientação de terceiros, a simulação e o pedido usam só o que está ali: vínculo que falta não entra na conta. Pra corrigir, a orientação citada é pedir \"Atualização de Vínculos e Remunerações\" e anexar documentos, como carteira de trabalho, holerites ou declaração da empresa.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Orientação de terceiros, não reconferida em página oficial",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Os tipos de aposentadoria do INSS",
+          "sustenta": "O INSS lista, entre outras: aposentadoria especial, por idade (rural e urbana), por idade da pessoa com deficiência, por incapacidade permanente e a aposentadoria programada.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "gov.br/inss, \"Aposentadorias\"",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/aposentadorias",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Aposentadoria por idade",
+          "sustenta": "Mulher: 62 anos de idade e 15 anos de contribuição. Homem: 65 anos e 20 anos de contribuição. Pros dois existe ainda a carência, de 180 contribuições mensais. Pra mulher os dois números coincidem.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "EC 103/2019, art. 19; Lei 8.213/1991, art. 25, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Regras de transição: pontos e idade mínima",
+          "sustenta": "Pra quem já contribuía antes da reforma de 2019. Por pontos, a soma de idade e tempo de contribuição em 2026 é 93 pra mulher e 103 pra homem. Por idade mínima, em 2026 é 59 anos e 6 meses pra mulher e 64 anos e 6 meses pra homem. Esses números sobem todo 1º de janeiro.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "EC 103/2019, arts. 15 e 16",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Regras de transição: pedágio de 50% e de 100%",
+          "sustenta": "O pedágio de 50% vale só pra quem, em 13/11/2019, já tinha mais de 28 anos (mulher) ou 33 anos (homem) de contribuição: completa 30 ou 35 anos e mais metade do tempo que faltava naquela data, sem idade mínima. O de 100% pede 57 anos (mulher) ou 60 anos (homem), 30 ou 35 anos de contribuição e um período adicional de pedágio, contado sobre o tempo que faltava em 13/11/2019.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "EC 103/2019, arts. 17 e 20",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O que a lei exige",
+          "sustenta": "Incapacidade total e permanente pra trabalhar, sem possibilidade de reabilitação, atestada por perícia do INSS. A carência é de 12 contribuições, e não é exigida em caso de acidente ou de doença profissional ou do trabalho.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, arts. 25, I, 26, II, 42 e 45",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quem já tinha a doença antes de contribuir",
+          "sustenta": "Quem começa a contribuir já com a doença ou lesão que causaria a incapacidade não tem direito ao benefício. A exceção é quando a incapacidade vem de piora da doença depois disso.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br/inss, \"Aposentadoria por incapacidade permanente\"",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/aposentadorias/aposentadoria-por-incapacidade-permanente",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Adicional de 25% pra quem precisa de ajuda",
+          "sustenta": "Quem precisa da ajuda permanente de outra pessoa tem direito a um acréscimo de 25%. O pedido é feito no Meu INSS, no serviço \"Solicitação de Acréscimo de 25%\", e passa por nova perícia. A gente não calcula o valor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br/inss, \"Aposentadoria por incapacidade permanente\"",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/aposentadorias/aposentadoria-por-incapacidade-permanente",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quanto tempo o INSS tem pra decidir",
+          "sustenta": "A lei geral do processo administrativo dá 30 dias pra decidir depois de concluída a análise do processo, com mais 30 se houver justificativa. Não achamos, na parte lida da lei do INSS, um prazo próprio por tipo de aposentadoria.",
+          "prazo": "30 dias, mais 30",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.784/1999, art. 49",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Primeiro pagamento em até 45 dias",
+          "sustenta": "Aprovado o pedido, o primeiro pagamento sai em até 45 dias da entrega dos documentos. Esse é o prazo de pagar, não o de decidir.",
+          "prazo": "até 45 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 41-A, §5º",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "A lista de documentos pra dar entrada: é a lista de costume, sem uma página oficial única que a fixe.",
+        "O que o laudo médico da incapacidade precisa ter (CID, assinatura e outros).",
+        "A lista de doenças que dispensam carência na aposentadoria por incapacidade: a lei diz que ela existe, mas não achamos a lista.",
+        "Prazos de 90, 45 ou 60 dias pro INSS decidir por tipo de benefício, citados por terceiros.",
+        "O prazo pro INSS corrigir vínculo no CNIS. Existe um prazo de 180 dias pro INSS informar os vínculos, mas não está confirmado que seja o mesmo procedimento.",
+        "Telefone 135 e atendimento presencial: horários e agendamento não reconferidos."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import ListaEspera from "../components/ListaEspera.astro";
+const dados = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
+  operatingSystem: "Android, iOS", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+  description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." }];
+const fotos = [
+  ["01-central", "Central: as pendências com a data de vencimento"],
+  ["04-marcar-evento", "Marcar um evento: o app calcula os prazos"],
+  ["02-guias", "Guias por evento da vida"],
+];
+---
+<Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis e de código aberto." caminho="/app" dados={dados}>
+  <section class="miolo heroi">
+    <h1>Sua papelada, em dia.</h1>
+    <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido.</p>
+    <div class="espera-box"><ListaEspera origem="app" /></div>
+  </section>
+  <section class="miolo fotos" aria-label="Telas do app">
+    {fotos.map(([f, alt]) => <figure><img src={`/app/${f}.jpg`} alt={alt} width="416" height="900" loading="lazy" decoding="async" /><figcaption>{alt}</figcaption></figure>)}
+  </section>
+  <section class="miolo pilares" aria-labelledby="pil-t">
+    <h2 id="pil-t">O que o Acervo promete</h2>
+    <ul role="list">
+      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no seu aparelho. Sem conta, sem e-mail pra confirmar. Nunca guarda senha.</p></li>
+      <li><h3>Grátis e de código aberto</h3><p>Sem anúncio, sem comissão de indicação. Nunca empurra a compra de nada.</p></li>
+      <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Não recomenda seguro nem plano.</p></li>
+      <li><h3>Toda regra, com fonte</h3><p>Lei, norma ou recomendação, nunca misturadas, sempre com a data da conferência.</p></li>
+    </ul>
+    <p class="sync">Quer usar em mais de um aparelho? A sincronização é opcional, paga e cifrada de ponta a ponta: nem quem opera o serviço consegue ler o conteúdo.</p>
+  </section>
+</Base>
+<style>
+.heroi{padding-top:72px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+h1{font-size:clamp(44px,7.4vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.98;grid-column:1/-1;max-width:10ch}
+.heroi p{font-size:clamp(18px,2vw,21px);color:var(--fraco);margin:0;max-width:46ch;line-height:1.5}
+.espera-box{background:var(--no);color:#fff;border-radius:22px;padding:26px}
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+figure{margin:0;background:var(--fosco-forte);border-radius:26px;padding:22px 22px 16px}
+img{width:100%;height:auto;border-radius:16px;display:block}
+figcaption{font-size:14px;font-weight:600;margin-top:12px;color:var(--fraco)}
+.pilares{margin-top:100px}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em}
+.pilares ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.pilares h3{font-size:21px;font-weight:700;margin-bottom:6px}
+.pilares p{color:var(--fraco);margin:0;max-width:44ch}
+.sync{margin-top:40px!important;font-size:16px;color:var(--tinta)!important;max-width:64ch!important}
+@media (max-width:820px){.heroi{grid-template-columns:1fr;gap:24px}.fotos{grid-template-columns:1fr 1fr}.fotos figure:last-child{display:none}.pilares ul{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Conteúdo curado pelo Acervo. Passos com `de` vêm de app/src/data/guias/filho.ts
+// (pesquisa de 05/10/2026). O único passo inline (CPF na certidão) segue
+// docs/pesquisa/hub-vida-adulta-dossie-e-filho.md, seção "Guia filho", rotulado (terceiro).
+import type { GuiaSite } from "../data/tipos";
+import { guiaFilho as app } from "../../../app/src/data/guias/filho";
+
+const CARTORIO = { nome: "Cartório de Registro Civil" };
+const MEU_INSS = { nome: "Meu INSS (site ou app) ou telefone 135", url: "https://meu.inss.gov.br" };
+
+export const guia: GuiaSite = {
+  slug: "bebe-nasceu-registro-e-documentos",
+  ordem: 3,
+  categoria: "familia",
+  app,
+  pergunta: "Bebê nasceu: como fazer o registro de nascimento e os documentos",
+  tituloSeo: "Registro de nascimento: prazo, custo e documentos do bebê",
+  descricao: "Registro em 15 dias (3 meses a mais de 30 km do cartório), certidão gratuita, plano de saúde em 30 dias e teste do pezinho até o 5º dia. Com a fonte de cada prazo.",
+  resumo: "Nas primeiras semanas do bebê, poucos prazos têm data na lei: o registro no cartório e a inclusão no plano de saúde. Aqui estão eles, com o que é só recomendação e o que é benefício.",
+  publicadoEm: "2026-11-29",
+  conferidoEm: "2026-10-05",
+  desenho: "berco",
+  pressa: [
+    { ancora: "registro", titulo: "Registro no cartório", sub: "prazo, custo e quem declara" },
+    { ancora: "saude", titulo: "Plano e teste do pezinho", sub: "o que tem data no primeiro mês" },
+    { ancora: "licencas", titulo: "Licenças e benefícios", sub: "maternidade, paternidade, salário-família" },
+    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
+  ],
+  linha: {
+    titulo: "A linha do tempo, a partir do dia do nascimento",
+    rotuloData: "Qual foi o dia do nascimento?",
+    nota: "Coloque a data e a gente mostra o dia de cada prazo. Nada sai do seu aparelho.",
+    marcos: [
+      { quando: "5º dia", dias: 5, titulo: "Fazer o teste do pezinho (a partir de 48 horas de vida)", tipoPrazo: "pratica", ancora: "saude" },
+      { quando: "15 dias", dias: 15, titulo: "Registrar o bebê no cartório", tipoPrazo: "legal", ancora: "registro" },
+      { quando: "30 dias", dias: 30, titulo: "Incluir o bebê no plano de saúde", tipoPrazo: "legal", ancora: "saude" },
+      { quando: "3 meses", meses: 3, titulo: "Registrar, se a família mora a mais de 30 km do cartório", tipoPrazo: "legal", ancora: "registro" },
+    ],
+  },
+  secoes: [
+    {
+      id: "registro",
+      curto: "Registro",
+      titulo: "Registro de nascimento",
+      intro: "É o primeiro documento do bebê, e os outros dependem dele. O hospital entrega a Declaração de Nascido Vivo, e com ela a família vai ao cartório.",
+      passos: [
+        {
+          de: "Registro de nascimento (DNV e certidão)",
+          titulo: "Registrar em até 15 dias, de graça",
+          prazo: "até 15 dias",
+          onde: CARTORIO,
+          texto: "O prazo é de 15 dias depois do nascimento. Se a família mora a mais de 30 km do cartório, sobe pra até 3 meses. O registro e a primeira via da certidão são gratuitos. Quem declara é o pai ou a mãe. Se um deles não puder, o outro tem mais 45 dias.",
+        },
+        {
+          titulo: "O CPF já sai junto com a certidão",
+          texto: "Desde 2018, a certidão de nascimento já vem com o número do CPF do bebê. Esse número é o que se usa depois no plano de saúde e no Imposto de Renda.",
+          tipoPrazo: "sem_prazo",
+          onde: CARTORIO,
+          fonte: { nome: "Informação de terceiros, não conferida na norma", consultadoEm: "2026-10-05", status: "orientacao" },
+        },
+      ],
+    },
+    {
+      id: "saude",
+      curto: "Saúde",
+      titulo: "Saúde no primeiro mês",
+      passos: [
+        {
+          de: "Teste do pezinho",
+          titulo: "Teste do pezinho: entre 48 horas e o 5º dia",
+          prazo: "até o 5º dia",
+          onde: { nome: "Unidade de saúde do SUS" },
+          texto: "O recomendado é fazer a partir da 48ª hora de vida e até o 5º dia. Passou disso, a orientação é fazer o quanto antes. É gratuito no SUS.",
+        },
+        {
+          de: "Incluir no plano de saúde",
+          titulo: "Incluir no plano de saúde em até 30 dias",
+          prazo: "até 30 dias",
+          texto: "Incluindo o bebê em até 30 dias do nascimento, ele entra sem cumprir carência de novo e sem que o plano alegue doença preexistente. Isso só vale se o plano já tiver cobertura de parto (obstétrica).",
+        },
+        {
+          de: "Vacinas do calendário nacional (primeiro ano)",
+          titulo: "Vacinas do primeiro ano",
+          texto: "Aos 2 meses: penta, VIP, rotavírus e pneumocócica. Aos 3 meses: meningocócica C. Aos 6 meses: gripe (influenza) e covid. Aos 9 meses: febre amarela. Aos 12 meses: tríplice viral. A rotavírus tem idade limite: a 1ª dose até 11 meses e 29 dias, a 2ª até 23 meses e 29 dias. Vacinar é obrigatório nos casos que o calendário recomenda. Os meses exatos são recomendação, não lei.",
+        },
+      ],
+    },
+    {
+      id: "licencas",
+      curto: "Licenças",
+      titulo: "Licenças e benefícios",
+      intro: "Duas destas regras estão em mudança ou com informação desencontrada entre páginas oficiais. Por isso aparecem como orientação: confira antes de decidir.",
+      passos: [
+        {
+          de: "Licença e salário-maternidade",
+          titulo: "Licença-maternidade de 120 dias",
+          onde: MEU_INSS,
+          texto: "São 120 dias. Na empresa que aderiu ao programa Empresa Cidadã, somam-se mais 60, se pedidos até o fim do primeiro mês. Sobre a carência do salário-maternidade, as páginas oficiais não batem: o INSS diz que é isenta pra todas as seguradas, e a página de serviço do gov.br ainda cita 10 meses pra algumas. Confirme no Meu INSS.",
+        },
+        {
+          de: "Licenca paternidade",
+          titulo: "Licença-paternidade: 5 dias até o fim de 2026",
+          texto: "Até 31/12/2026 são 5 dias corridos. A partir de 01/01/2027, por uma lei nova: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias.",
+        },
+        {
+          de: "Salário-família",
+          texto: "Em 2026, são R$ 67,54 por filho de até 14 anos, pra quem recebe até R$ 1.980,38 por mês.",
+        },
+        {
+          de: "Dependente no Imposto de Renda",
+          titulo: "Colocar o bebê como dependente no IR",
+          texto: "O filho precisa ter CPF pra entrar como dependente. A tabela de 2026 deduz R$ 2.275,08 por ano por dependente. Vale até os 21 anos, ou 24 se estiver na faculdade.",
+        },
+      ],
+    },
+  ],
+  checklist: {
+    titulo: "O que vão te pedir",
+    itens: [
+      "Declaração de Nascido Vivo (via amarela), pro cartório",
+      "Documento e CPF dos pais",
+      "Certidão de casamento ou escritura de união estável, se houver",
+      "Certidão de nascimento do bebê, com o CPF",
+      "Cartão do plano de saúde e contrato, pra incluir o bebê",
+      "Cartão de vacinação ou Caderneta da Criança",
+      "Resultados dos testes do recém-nascido",
+      "Carteira de trabalho ou comprovantes de contribuição, pro salário-maternidade",
+    ],
+  },
+  cuidados: [
+    { titulo: "O plano só aceita sem carência se tiver obstetrícia", texto: "A regra dos 30 dias vale pra plano que já tem cobertura de parto. Confira o contrato antes de contar com ela." },
+    { titulo: "Licença-paternidade muda em 2027", texto: "Até 31/12/2026 são 5 dias. A lei nova começa em 01/01/2027. A regulamentação ainda não saiu: confirme com a empresa ou o INSS perto da data." },
+    { titulo: "Carência do salário-maternidade: páginas desencontradas", texto: "O INSS e o gov.br dizem coisas diferentes pra quem contribui como individual, facultativa ou segurada especial. Confirme no Meu INSS antes de decidir." },
+    { titulo: "Registro e primeira via não se pagam", texto: "A lei garante a gratuidade do registro de nascimento e da primeira via da certidão." },
+  ],
+  faq: [
+    { p: "Registro de nascimento tem prazo?", r: "Tem. São 15 dias depois do nascimento, ou até 3 meses se a família mora a mais de 30 km do cartório. Se o pai ou a mãe não puder declarar, o outro tem mais 45 dias." },
+    { p: "Registro de nascimento é gratuito?", r: "Sim. O registro e a primeira via da certidão são gratuitos por lei." },
+    { p: "Como tirar CPF de recém-nascido?", r: "Desde 2018 o CPF já vem impresso na certidão de nascimento, feita no cartório. Essa informação vem de terceiros: se não vier na sua, pergunte no cartório." },
+    { p: "Registro de nascimento após o prazo legal: e agora?", r: "Os prazos da lei são 15 dias ou 3 meses. Como fica o registro feito depois disso e o que o cartório pede a gente não conferiu. Pergunte no Cartório de Registro Civil." },
+    { p: "Dá pra fazer o registro de nascimento online?", r: "Não conferimos essa possibilidade na fonte. O que a lei fixa é o prazo e a gratuidade. Pergunte no cartório da sua cidade." },
+    { p: "Quanto tempo tenho pra colocar o bebê no plano de saúde?", r: "Até 30 dias do nascimento, sem carência e sem alegação de doença preexistente, desde que o plano tenha cobertura obstétrica." },
+    { p: "Quando fazer o teste do pezinho?", r: "Entre a 48ª hora de vida e o 5º dia. Depois disso, o quanto antes. É gratuito no SUS." },
+  ],
+  ajuda: "Procure o Cartório de Registro Civil pra dúvidas do registro, o INSS pros benefícios e a ANS ou o Procon se o plano recusar a inclusão do bebê. Em registro sem um dos pais ou com dúvida de paternidade, procure a Defensoria Pública, se não tiver como pagar advogado, ou um advogado. Este guia organiza os prazos e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
+  appTexto: "No Acervo, você marca a data do nascimento e o app cria as pendências com o dia de cada prazo: teste do pezinho até o 5º dia, registro em 15 dias e plano de saúde em 30. A certidão e os outros documentos ficam guardados no seu celular, sem conta e sem nuvem.",
+  naoVerificado: [
+    "Registro de nascimento depois do prazo legal: como funciona e o que o cartório pede.",
+    "Registro de nascimento pela internet.",
+    "Lista de documentos de cada cartório e estado (não lemos o Provimento CNJ 149/2023).",
+    "O CPF na certidão desde 2018: veio de terceiros, não da norma.",
+    "Procedimento de reconhecimento tardio de paternidade.",
+    "Valores atuais do Bolsa Família Primeira Infância.",
+  ],
+  relacionados: ["perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
+};

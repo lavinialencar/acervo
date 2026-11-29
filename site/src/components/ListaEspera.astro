@@ -1,0 +1,45 @@
+---
+// Lista de espera do app (Brevo, conta separada da Cafuaçu). Sem chave configurada,
+// a função responde 503 e o formulário diz que o app chega em breve, sem fingir sucesso.
+interface Props { origem: string }
+const { origem } = Astro.props;
+---
+<form class="espera" action="/api/espera" method="post" data-espera>
+  <label for={`email-${origem}`}>Avise quando o app sair</label>
+  <div class="linha-f">
+    <input id={`email-${origem}`} name="email" type="email" inputmode="email" autocomplete="email" required placeholder="seu@email.com" />
+    <input type="hidden" name="origem" value={origem} />
+    <input class="mel" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="botao" type="submit">Quero o Acervo</button>
+  </div>
+  <p class="msg" role="status" aria-live="polite">Só um e-mail quando chegar na App Store e no Google Play. Nada de spam. <a href="/privacidade">Privacidade</a>.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-espera]").forEach((f) => {
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = f.querySelector<HTMLElement>(".msg")!;
+      const bt = f.querySelector<HTMLButtonElement>("button")!;
+      bt.disabled = true; bt.textContent = "Enviando...";
+      try {
+        const r = await fetch(f.action, { method: "POST", body: new FormData(f) });
+        if (r.ok) { msg.textContent = "Pronto. Você vai saber assim que o Acervo chegar nas lojas."; f.classList.add("ok"); bt.textContent = "Inscrito"; return; }
+        msg.textContent = r.status === 400 ? "Esse e-mail parece incompleto. Confere e tenta de novo." : "A lista ainda não abriu. O Acervo chega em breve na App Store e no Google Play.";
+      } catch { msg.textContent = "Sem conexão agora. Tenta de novo daqui a pouco."; }
+      bt.disabled = false; bt.textContent = "Quero o Acervo";
+    });
+  });
+</script>
+<style>
+.espera label{display:block;font-weight:700;font-size:15.5px;margin-bottom:10px;color:inherit}
+.linha-f{display:flex;gap:8px;flex-wrap:wrap}
+.linha-f input[type=email]{flex:1 1 220px;min-width:0;font:inherit;font-size:16.5px;padding:13px 16px;border-radius:12px;border:0;background:#fff;color:var(--tinta)}
+.linha-f input[type=email]::placeholder{color:#8A8D94}
+.linha-f input[type=email]:focus{outline:3px solid #fff;outline-offset:2px}
+.mel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.espera .botao{background:#fff;color:var(--no-escuro)}
+.espera .botao:hover{background:var(--no-claro);color:var(--no-escuro)}
+.msg{font-size:13.5px;margin:12px 0 0;color:#D5DAFF}
+.msg a{color:#fff}
+.ok .msg{color:#fff;font-weight:600}
+</style>

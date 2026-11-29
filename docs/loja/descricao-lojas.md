@@ -37,7 +37,7 @@
 > **Grátis e de código aberto**
 > O Acervo é mantido em código aberto. Não tem anúncio, não ganha comissão de indicação, nunca empurra a compra de nada.
 >
-> Guias de hoje: filho, aconteceu um sinistro, recebi uma multa. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
+> 12 guias já no app: filho, sinistro, multa, mudança de endereço, falecimento de familiar, perda de documento ou golpe, pré-natal, autônomo, aposentadoria, cancelamento de serviço, marca e sociedade, diploma digital. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
 
 ## Palavras-chave (App Store, até 100 caracteres, separadas por vírgula, sem repetir palavra do título/subtítulo)
 
@@ -49,19 +49,19 @@ recem-nascido,registro,inventario,recurso,cnh,ficha,medica,emergencia,cartorio,c
 
 ## O que aparece nos prints de loja (briefing pra quem for montar a arte)
 
-Telas reais do app, sem gente de banco de imagem. Ordem sugerida:
+Telas reais do app, sem gente de banco de imagem. Ordem atualizada em 25/11/2026 (o app ganhou onboarding e barra de abas; o primeiro print é o mais importante pra conversão, por isso a promessa central abre a sequência):
 
-1. **Central de pendências** — mostra os cards com data e selo de prazo.
-2. **Guias por evento** — a lista dos guias disponíveis.
-3. **Detalhe de um guia** (filho) — o passo a passo com a fonte visível.
-4. **Marcar evento** — o momento de confirmar a data e ver a pendência nascer.
+1. **Primeira abertura** (onboarding, passo 1, com o símbolo) — a promessa central do app, antes de qualquer tela de uso.
+2. **Central de pendências** — mostra os cards com data e selo de prazo, barra de abas visível embaixo.
+3. **Guias por evento** — a lista dos guias disponíveis (12, não só 3).
+4. **Detalhe de um guia** (filho) — o passo a passo com a fonte visível.
 5. **Ficha de emergência** — a tela de opt-in, com o aviso de privacidade visível.
 
 Frase curta em cada print (uma por tela, não recomendação de produto):
-1. "O que vence, numa tela só."
-2. "Marque o que aconteceu com você."
-3. "Cada passo, com a fonte."
-4. "A pendência nasce com a data certa."
+1. "Prazo com fonte, não achismo."
+2. "O que vence, numa tela só."
+3. "Marque o que aconteceu com você."
+4. "Cada passo, com a fonte."
 5. "Opt-in. Nunca vai pra nuvem."
 
 ## Plano de primeiro usuário, sem anúncio (decisão de 22/11/2026)
@@ -76,3 +76,4 @@ Frase curta em cada print (uma por tela, não recomendação de produto):
 - [ ] Teste fechado do Google Play (12 a 20 testadores, 14 dias) ainda não começou, precisa da conta primeiro.
 - [ ] Prints de loja finais (produção de imagem) vão pro Antigravity, a partir das telas reais do app já restilizadas com a Direção D.
 - [ ] Ícone do app em produção, mesmo lugar.
+- [x] Política de privacidade escrita (`site/privacidade.html`, 26/11/2026), exigida nas duas fichas de loja. URL no ar desde 29/11/2026: https://acervo-1ys.pages.dev/privacidade (colar no campo "Privacy Policy URL" da App Store e do Google Play; trocar se vier domínio próprio).

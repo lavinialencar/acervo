@@ -1,0 +1,24 @@
+---
+import Marca from "./Marca.astro";
+const atual = Astro.url.pathname;
+---
+<header class="topo nao-imprime">
+  <div class="miolo in">
+    <a href="/" class="casa" aria-label="Acervo, página inicial"><Marca /></a>
+    <nav aria-label="Principal">
+      <a href="/guias" aria-current={atual.startsWith("/guias") ? "page" : undefined}>Guias</a>
+      <a href="/app" aria-current={atual === "/app" ? "page" : undefined}>O app</a>
+      <a href="/como-fazemos" aria-current={atual === "/como-fazemos" ? "page" : undefined}>Como conferimos</a>
+    </nav>
+  </div>
+</header>
+<style>
+.topo{border-bottom:1px solid var(--linha);background:var(--papel)}
+.in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.casa{text-decoration:none}
+nav{display:flex;gap:4px}
+nav a{color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;transition:background .15s,color .15s}
+nav a:hover{background:var(--fosco-forte);color:var(--tinta)}
+nav a[aria-current]{color:var(--no-escuro);background:var(--no-claro)}
+@media (max-width:560px){nav a[href="/como-fazemos"]{display:none} nav a{padding:8px 10px;font-size:14.5px}}
+</style>

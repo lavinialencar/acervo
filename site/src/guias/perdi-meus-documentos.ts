@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Conteúdo curado pelo Acervo. Passos com `de` vêm de app/src/data/guias/perdaDocumentosGolpe.ts
+// (reconferido na fonte em 18/11/2026). Os inline seguem docs/pesquisa/guia-perda-documentos-golpe.md,
+// seções 1 a 4, itens rotulados (terceiro), por isso entram como orientação.
+// Este guia cobre só documento perdido ou roubado. Pix, golpe e cartão ficam em golpe-do-pix-o-que-fazer.
+import type { GuiaSite } from "../data/tipos";
+import { guiaPerdaDocumentosGolpe as app } from "../../../app/src/data/guias/perdaDocumentosGolpe";
+
+const PESQUISA_0510 = { consultadoEm: "2026-10-05", status: "orientacao" as const };
+
+export const guia: GuiaSite = {
+  slug: "perdi-meus-documentos",
+  ordem: 4,
+  categoria: "documentos-e-golpe",
+  app,
+  pergunta: "Perdi meus documentos: o que fazer",
+  tituloSeo: "Perdi meus documentos: B.O., 2ª via de RG, CNH e CPF",
+  descricao: "B.O. sem prazo na lei e com validade igual pela internet, 2ª via de RG em SP por R$ 66,72 em até 26 dias úteis, CNH e CPF. Com a fonte de cada regra.",
+  resumo: "Perder a carteira não tem prazo de lei pra correr atrás. O que existe é uma ordem que ajuda: bloquear o que dá, registrar o B.O. e pedir cada segunda via no órgão certo.",
+  publicadoEm: "2026-11-29",
+  conferidoEm: "2026-11-18",
+  desenho: "documento",
+  pressa: [
+    { ancora: "primeiro", titulo: "Acabei de perder", sub: "a ordem e o B.O." },
+    { ancora: "rg", titulo: "2ª via do RG", sub: "taxa, prazo e isenção em SP" },
+    { ancora: "cnh-cpf", titulo: "CNH e CPF", sub: "o que cada um pede" },
+    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
+  ],
+  secoes: [
+    {
+      id: "primeiro",
+      curto: "Primeiro",
+      titulo: "Logo que percebeu a perda",
+      intro: "Nenhuma lei fixa essa ordem. É a sequência que as próprias fontes oficiais e de orientação costumam indicar.",
+      passos: [
+        {
+          titulo: "Bloquear o que dá pra bloquear",
+          texto: "Se o cartão ou o celular foram junto, bloqueie primeiro: o cartão no app do banco, o celular na operadora. Se houve Pix ou compra que você não fez, veja o guia de golpe do Pix.",
+          tipoPrazo: "pratica",
+          prazo: "o quanto antes",
+          fonte: { nome: "Orientação das fontes consultadas, sem lei que fixe a ordem", ...PESQUISA_0510 },
+        },
+        {
+          de: "Boletim de Ocorrência",
+          titulo: "Registrar o Boletim de Ocorrência",
+          prazo: "o quanto antes",
+          onde: { nome: "Delegacia Eletrônica do seu estado, ou delegacia presencial" },
+          texto: "Não existe lei federal com prazo pra registrar o B.O. de perda ou furto. O recomendado é fazer o quanto antes. O B.O. pela internet vale o mesmo que o feito na delegacia.",
+        },
+      ],
+    },
+    {
+      id: "rg",
+      curto: "RG",
+      titulo: "Segunda via do RG",
+      intro: "Cada estado tem sua taxa e seu prazo. Conferimos na fonte oficial só a regra de São Paulo.",
+      passos: [
+        {
+          de: "2ª via de RG em São Paulo",
+          titulo: "2ª via do RG em São Paulo",
+          prazo: "até 26 dias úteis",
+          onde: { nome: "Poupatempo", url: "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288" },
+          texto: "A taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
+        },
+        {
+          de: "Isenção de taxa por desastre natural (RG e CNH)",
+          titulo: "Perdeu os documentos em enchente ou desastre",
+          prazo: "60 dias",
+          texto: "Em São Paulo, quem teve a casa atingida por catástrofe com emergência ou calamidade decretada pode pedir a 2ª via do RG e da CNH sem taxa. O pedido tem que ser feito em até 60 dias depois do fim do estado de calamidade. Perda ou roubo comum não entram.",
+        },
+      ],
+    },
+    {
+      id: "cnh-cpf",
+      curto: "CNH e CPF",
+      titulo: "CNH e CPF",
+      intro: "Não conseguimos abrir as páginas oficiais dos Detrans de São Paulo e do Pará. O que segue é orientação, não regra conferida.",
+      passos: [
+        {
+          titulo: "2ª via da CNH: o Detran costuma pedir o B.O.",
+          texto: "Na prática, os Detrans pedem o Boletim de Ocorrência antes da 2ª via por perda, furto ou roubo. Taxa e prazo de entrega são de cada Detran: confira no site do seu estado.",
+          tipoPrazo: "sem_prazo",
+          onde: { nome: "Detran do seu estado" },
+          fonte: { nome: "Exigência administrativa dos Detrans, citada por terceiros", ...PESQUISA_0510 },
+        },
+        {
+          titulo: "2ª via do CPF: o número não muda",
+          texto: "O número do CPF é sempre o mesmo, por isso não precisa de B.O. A 2ª via sai de graça pela internet, no app CPF Digital ou no e-CAC.",
+          tipoPrazo: "sem_prazo",
+          onde: { nome: "Receita Federal (app CPF Digital ou e-CAC)" },
+          fonte: { nome: "Orientação da Receita, citada por terceiros", ...PESQUISA_0510 },
+        },
+      ],
+    },
+  ],
+  checklist: {
+    titulo: "O que guardar",
+    itens: [
+      "Boletim de Ocorrência",
+      "Protocolo de cada pedido de 2ª via",
+    ],
+  },
+  cuidados: [
+    { titulo: "B.O. não dá isenção da taxa do RG em São Paulo", texto: "Muita página diz que, com B.O. de furto ou roubo, a 2ª via sai de graça. A página oficial do Poupatempo não lista essa isenção." },
+    { titulo: "Não existe prazo de lei pro B.O.", texto: "Desconfie de quem diz que o B.O. tem que ser feito em X dias. Não achamos lei federal com esse prazo. O recomendado é o quanto antes." },
+    { titulo: "Cada estado tem sua regra", texto: "Taxa, isenção e prazo da 2ª via mudam de estado pra estado. O valor deste guia é o de São Paulo." },
+  ],
+  faq: [
+    { p: "Perdi meus documentos: o que fazer primeiro?", r: "Bloqueie o que dá pra bloquear, como cartão e celular. Depois registre o B.O. e peça a 2ª via de cada documento no órgão que emite. Essa ordem é orientação, não lei." },
+    { p: "Como fazer boletim de ocorrência pela internet?", r: "Pela Delegacia Eletrônica do seu estado. O B.O. online tem a mesma validade do presencial. Não existe lei federal com prazo pra registrar." },
+    { p: "Quanto custa a segunda via do RG?", r: "Em São Paulo, R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios, pronta em até 26 dias úteis. Em outros estados o valor é outro: confira no órgão de identificação do seu estado." },
+    { p: "Com B.O. a 2ª via do RG sai de graça?", r: "Em São Paulo, não. As isenções do Poupatempo são por idade, desemprego, falta de condição de pagar ou catástrofe natural." },
+    { p: "Perdi meus documentos: posso votar?", r: "Não conferimos a regra da Justiça Eleitoral sobre isso. Confira no site do TSE ou do Tribunal Regional Eleitoral do seu estado." },
+    { p: "Perdi meus documentos e preciso viajar de avião: e agora?", r: "Não conferimos quais documentos as companhias aéreas e a ANAC aceitam no embarque. Confira com a companhia antes de ir ao aeroporto." },
+  ],
+  ajuda: "Procure o órgão que emite cada documento pra taxa, isenção e prazo: Poupatempo ou instituto de identificação, Detran, Receita Federal. Se alguém usou seus documentos pra abrir conta ou fazer dívida, procure a delegacia e, se não tiver como pagar advogado, a Defensoria Pública. Este guia organiza os passos e aponta a fonte. Ele não substitui o atendimento do órgão.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular o B.O. e os protocolos de 2ª via, sem conta e sem nuvem.",
+  naoVerificado: [
+    "Taxa e prazo da 2ª via da CNH no Detran-SP e no Detran-PA (páginas bloqueadas por login ou erro de conexão).",
+    "Isenção da taxa do RG com B.O. no Pará (site oficial com erro de DNS).",
+    "Validade da Carteira de Identidade Nacional (CIN) por idade.",
+    "Documentos aceitos pra votar e pra embarcar em voo sem o RG.",
+    "Prazo pra registrar o B.O.: não reconferido em 18/11/2026.",
+  ],
+  relacionados: ["golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
+};

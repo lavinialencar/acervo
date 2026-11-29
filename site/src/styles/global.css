@@ -1,0 +1,57 @@
+/* Tokens do Acervo (DESIGN.md, seção 2). Site de guias: papel branco, tinta, um azul de nó com peso. */
+:root{
+  --tinta:#15171C; --papel:#FFFFFF; --fosco:#FAFAFB; --fosco-forte:#F4F4F6;
+  --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#7A7D85;
+  --no:#3A4DE8; --no-escuro:#2433B8; --no-claro:#E9ECFD;
+  --verde:#1F9D6C; --verde-claro:#E4F5EE; --ambar:#E2A33B; --ambar-claro:#FBF1DE; --ambar-texto:#8A5A0B;
+  --legal:#B3261E; --legal-claro:#FBE9E7;
+  --ff:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --medida:68ch;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--ff);background:var(--papel);color:var(--tinta);font-size:17px;line-height:1.6;
+  font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility;overflow-x:clip}
+::selection{background:var(--no);color:#fff}
+img,svg{max-width:100%}
+a{color:var(--no-escuro);text-underline-offset:.18em;text-decoration-thickness:1.5px}
+a:hover{color:var(--tinta)}
+:focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+html{scrollbar-color:#C9CBD2 transparent}
+.pular{position:absolute;left:12px;top:-100px;z-index:100;background:var(--no);color:#fff;font-weight:700;padding:10px 16px;border-radius:0 0 10px 10px;text-decoration:none}
+.pular:focus{top:0;color:#fff}
+.miolo{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.miolo{padding:0 16px}}
+
+/* botões: azul de nó com peso, nunca preto (feedback dela) */
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--no);color:#fff;font-weight:700;font-size:16px;
+  padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+  transition:background .18s ease, transform .18s cubic-bezier(.2,.8,.2,1)}
+.botao:hover{background:var(--no-escuro);color:#fff;transform:translateY(-1px)}
+.botao:active{transform:translateY(0)}
+.botao[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.botao.claro{background:var(--no-claro);color:var(--no-escuro)}
+.botao.claro:hover{background:#DCE1FC;color:var(--no-escuro)}
+
+/* selo de tipo de prazo: paleta semântica própria (DESIGN.md, seção 2) */
+.selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;
+  padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.selo::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.selo.legal{background:var(--legal-claro);color:var(--legal)}
+.selo.regulamento{background:var(--ambar-claro);color:var(--ambar-texto)}
+.selo.pratica{background:var(--verde-claro);color:#13714D}
+.selo.sem_prazo{background:var(--fosco-forte);color:var(--fraco)}
+
+/* desenho de traço seco: sempre sobre o fosco, nunca solto em branco puro */
+.quadro{background:var(--fosco-forte);border-radius:22px;display:grid;place-items:center;overflow:hidden}
+.quadro svg{width:78%;height:auto;display:block}
+
+@media print{
+  .nao-imprime{display:none!important}
+  body{font-size:12pt}
+  a{color:inherit;text-decoration:none}
+}

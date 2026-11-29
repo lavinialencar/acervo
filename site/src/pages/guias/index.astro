@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import ListaGuias from "../../components/ListaGuias.astro";
+import { guias } from "../../guias";
+import { categorias } from "../../data/categorias";
+const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guias da vida adulta", inLanguage: "pt-BR",
+  hasPart: guias.map((g) => ({ "@type": "Article", headline: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }];
+---
+<Base titulo="Todos os guias da vida adulta · Acervo" descricao="Guias com passo a passo, prazo e fonte oficial: morte na família, filho, multa, golpe do Pix, MEI, aposentadoria, mudança e mais." caminho="/guias" dados={dados}>
+  <div class="miolo topo-g">
+    <h1>Todos os guias</h1>
+    <label for="filtro" class="vis">Filtrar guias</label>
+    <input id="filtro" type="search" placeholder="Filtrar: pensão, multa, documento..." autocomplete="off" />
+    <nav class="cs" aria-label="Assuntos"><ul role="list">{categorias.map((c) => <li><a href={`/categoria/${c.slug}`}>{c.nome}</a></li>)}</ul></nav>
+  </div>
+  <div class="miolo"><ListaGuias lista={guias} /><p class="nada" hidden>Ainda não temos esse guia. Os próximos estão sendo conferidos na fonte.</p></div>
+  <script>
+    const campo = document.getElementById("filtro") as HTMLInputElement;
+    const itens = [...document.querySelectorAll<HTMLElement>(".lg li")];
+    const nada = document.querySelector<HTMLElement>(".nada")!;
+    const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const filtrar = () => {
+      const termos = norm(campo.value).split(/\s+/).filter(Boolean);
+      let n = 0;
+      itens.forEach((li) => { const ok = termos.every((t) => li.dataset.busca!.includes(t)); li.hidden = !ok; if (ok) n++; });
+      nada.hidden = n > 0;
+    };
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) campo.value = q;
+    campo.addEventListener("input", filtrar);
+    filtrar();
+  </script>
+</Base>
+<style>
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topo-g{padding-top:56px;padding-bottom:36px}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.04em}
+#filtro{display:block;width:100%;max-width:560px;margin:26px 0 20px;font:inherit;font-size:17px;padding:14px 18px;border:1.5px solid #CFD1D8;border-radius:14px}
+#filtro:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.cs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cs a{display:block;padding:7px 14px;border-radius:999px;background:var(--fosco-forte);text-decoration:none;color:var(--tinta);font-weight:600;font-size:14.5px}
+.cs a:hover{background:var(--no-claro);color:var(--no-escuro)}
+.nada{color:var(--fraco);font-size:17px;margin-top:24px}
+</style>
