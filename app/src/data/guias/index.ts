@@ -43,6 +43,14 @@ import { guiaDecimoTerceiro } from './decimoTerceiro';
 import { guiaFaltaJustificada } from './faltaJustificada';
 import { guiaProvaDeVida } from './provaDeVida';
 import { guiaTransferenciaVeiculo } from './transferenciaVeiculo';
+import { guiaAvisoPrevio } from './avisoPrevio';
+import { guiaCompraArrependimentoDefeito } from './compraArrependimentoDefeito';
+import { guiaCorteEnergia } from './corteEnergia';
+import { guiaCuratela } from './curatela';
+import { guiaGuardaCompartilhada } from './guardaCompartilhada';
+import { guiaPensaoPorMorte } from './pensaoPorMorte';
+import { guiaSalarioMaternidade } from './salarioMaternidade';
+import { guiaUsucapiao } from './usucapiao';
 
 // Ordem: os 3 da v0.1 primeiro (filho, sinistro, multa), depois os 9
 // aprovados em 18/11/2026 (DECISOES.md), na mesma ordem em que foram
@@ -93,6 +101,16 @@ export const guias: Guia[] = [
   guiaFaltaJustificada,
   guiaProvaDeVida,
   guiaTransferenciaVeiculo,
+  // 8 guias da leva 6 do site, vindos pro app em 29/11/2026 ("Sim, leva").
+  // Ordem alfabética do id.
+  guiaAvisoPrevio,
+  guiaCompraArrependimentoDefeito,
+  guiaCorteEnergia,
+  guiaCuratela,
+  guiaGuardaCompartilhada,
+  guiaPensaoPorMorte,
+  guiaSalarioMaternidade,
+  guiaUsucapiao,
 ];
 
 export function getGuia(id: string): Guia | undefined {
