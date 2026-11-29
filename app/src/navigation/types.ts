@@ -17,6 +17,8 @@ export type RootStackParamList = {
   GuiaDetalhe: { guiaId: string };
   PendenciaDetalhe: { id: string };
   Sincronizacao: undefined;
+  Documentos: undefined;
+  Documento: { id?: string };
 };
 
 // Tela dentro de uma aba precisa navegar tanto pra outra aba (mesmo nível)

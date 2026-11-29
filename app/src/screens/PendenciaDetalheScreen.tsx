@@ -25,11 +25,18 @@ export function PendenciaDetalheScreen({ route }: Props) {
   const carregar = useCallback(async () => {
     setErro(false);
     try {
-      setPendencia(await buscarPendencia(route.params.id));
+      const encontrada = await buscarPendencia(route.params.id);
+      // Sumiu enquanto esta tela estava embaixo (ex.: o documento dela foi
+      // apagado): volta em vez de ficar uma tela em branco.
+      if (!encontrada && navigation.canGoBack()) {
+        navigation.goBack();
+        return;
+      }
+      setPendencia(encontrada);
     } catch {
       setErro(true);
     }
-  }, [route.params.id]);
+  }, [route.params.id, navigation]);
 
   useFocusEffect(
     useCallback(() => {
@@ -78,7 +85,19 @@ export function PendenciaDetalheScreen({ route }: Props) {
       <Text style={styles.data}>vence em {formatarData(pendencia.data_vencimento)}</Text>
 
       {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
-      {pendencia.descricao ? <Text style={styles.descricao}>{pendencia.descricao}</Text> : null}
+      {pendencia.descricao ? <Text style={styles.descricao}>{semViuva(pendencia.descricao)}</Text> : null}
+
+      {/* Validade anotada num documento (doc:<id>:validade) leva de volta a
+          ele, pra conferir a foto ou trocar a data depois de renovar. */}
+      {pendencia.id.startsWith('doc:') && pendencia.origem_no_id ? (
+        <Pressable
+          style={styles.cartaoGuia}
+          onPress={() => navigation.navigate('Documento', { id: pendencia.origem_no_id! })}
+        >
+          <Text style={styles.cartaoGuiaRotulo}>De qual documento veio</Text>
+          <Text style={styles.cartaoGuiaTexto}>{semViuva(pendencia.titulo.replace(/^Vence: /, ''))}</Text>
+        </Pressable>
+      ) : null}
 
       {guia ? (
         <Pressable

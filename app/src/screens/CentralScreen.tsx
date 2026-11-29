@@ -55,11 +55,13 @@ export function CentralScreen() {
         >
           <Text style={styles.atalhoTextoPrimario}>Guias por evento</Text>
         </Pressable>
+        {/* Segundo atalho: Documentos (29/11/2026). A Ficha de emergência
+            tem aba própria logo abaixo; Documentos não tinha outra entrada. */}
         <Pressable
-          style={[styles.atalho, styles.atalhoSecundario]}
-          onPress={() => navigation.navigate('FichaEmergencia')}
+          style={({ pressed }) => [styles.atalho, styles.atalhoSecundario, pressed && styles.atalhoSecundarioApertado]}
+          onPress={() => navigation.navigate('Documentos')}
         >
-          <Text style={styles.atalhoTextoSecundario}>Ficha de emergência</Text>
+          <Text style={styles.atalhoTextoSecundario}>Documentos</Text>
         </Pressable>
       </View>
 
@@ -84,7 +86,7 @@ export function CentralScreen() {
             <View style={[styles.cartaoPonto, { backgroundColor: corNoPrazo[item.tipo_prazo] }]} />
             <View style={styles.cartaoTexto}>
               <Text style={styles.cartaoTitulo}>{semViuva(item.titulo)}</Text>
-              {item.descricao ? <Text style={styles.cartaoFonte}>{item.descricao}</Text> : null}
+              {item.descricao ? <Text style={styles.cartaoFonte}>{semViuva(item.descricao)}</Text> : null}
               <View style={styles.cartaoRodape}>
                 <Text style={styles.cartaoData}>vence em {formatarData(item.data_vencimento)}</Text>
                 <BadgeTipoPrazo tipo={item.tipo_prazo} />
@@ -124,6 +126,7 @@ const styles = StyleSheet.create({
   atalhoPrimario: { backgroundColor: cor.papel, borderWidth: 1.5, borderColor: cor.no },
   atalhoPrimarioApertado: { backgroundColor: cor.noClaro },
   atalhoSecundario: { backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
+  atalhoSecundarioApertado: { backgroundColor: cor.fosco },
   atalhoTextoPrimario: { color: cor.no, fontFamily: fonte.semiNegrito, fontSize: 14 },
   atalhoTextoSecundario: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
   lista: { paddingTop: 8, paddingBottom: 104 },

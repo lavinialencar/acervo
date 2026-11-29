@@ -126,7 +126,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 - **Botão padrão:** altura 48, raio 12, contorno 1,5 px `no`, fundo `papel`, texto `no` Inter 600 15 px. Hover: fundo `no-claro`, texto `no-escuro`. Foco: anel `no` de 2 px a 3 px de distância. Ícone opcional à direita (seta), desenhado à mão.
 - **Botão +:** círculo de 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio.**
-- **Cards de atalho (Central):** "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Ficha de emergência" com fundo `card` e contorno `linha`.
+- **Cards de atalho (Central):** "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada.
 - **Card de prazo:** nó de 10 px à esquerda (cor do tipo), passo em Inter 600 15 px, **só a fonte** embaixo (ex.: "Lei 6.015, art. 50"), data em Inter 600 12 px tabular com o selo ao lado da data.
 - **Selo de prazo:** os 4 tipos da seção 2, raio 6, Inter 700 11 a 12 px.
 - **Linha do tempo:** o tempo ("24 horas", "Primeiros dias", "2 meses") numa linha própria **acima** da linha, em Inter 700 (20 px no site, 12 px no app); linha reta de 2 px `tinta`; nós de 18 px (lei em `tinta`, recomendação em `verde`); o passo e a fonte **embaixo**, com respiro. Legenda "Prazo da lei" e "Recomendação" no topo. No app a linha é vertical.
