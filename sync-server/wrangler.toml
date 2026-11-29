@@ -14,5 +14,5 @@ COBRANCA = "desligada"
 # RevenueCat (29/11/2026). Preencher com o id do projeto e o id da entitlement
 # "sync" (painel do RevenueCat). A chave secreta nunca entra aqui: vai por
 # `npx wrangler secret put REVENUECAT_SECRET`.
-REVENUECAT_PROJETO = ""
-REVENUECAT_ENTITLEMENT = ""
+REVENUECAT_PROJETO = "proj579af5b4"
+REVENUECAT_ENTITLEMENT = "entlf21385feb2"

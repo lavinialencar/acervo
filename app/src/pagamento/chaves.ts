@@ -10,7 +10,10 @@
 export const CHAVES_REVENUECAT = {
   ios: '', // appl_...
   android: '', // goog_...
-  web: '', // rcb_... (ou test_... pra testar)
+  // Por enquanto a chave da Test Store do projeto Acervo (29/11/2026): compra
+  // de teste, sem cobrança. Trocar pela do Web Billing (rcb_...) antes de
+  // publicar o web app com cobrança de verdade.
+  web: 'test_FhuEgYtFZKwrNrLgPHWCBzUFzzs',
 };
 
 // Nome (lookup key) do acesso que libera o sync, igual ao do painel do RevenueCat.

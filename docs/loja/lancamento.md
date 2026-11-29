@@ -73,6 +73,10 @@ Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.5
 
 ### O que é dela, nesta ordem
 
+**Passo A, feito em 29/11/2026:** conta criada por ela; projeto **Acervo** (`proj579af5b4`), acesso **`sync`** (`entlf21385feb2`), produtos de teste `acervo_sync_mensal` e `acervo_sync_vitalicio` ligados ao `sync`, oferta `default` com os pacotes mensal e vitalício (conferida na API). A chave da Test Store está em `app/src/pagamento/chaves.ts` e os ids no `sync-server/wrangler.toml`. O preço da Test Store ficou em US$ 9,99 (padrão dela); o preço real vem de cada loja. Falta dela: confirmar o e-mail da conta (link que o RevenueCat mandou).
+
+<details><summary>Como era o passo A</summary>
+
 **Passo A, pode ser hoje, não depende das lojas: o RevenueCat em modo de teste.** Com ele, dá pra testar a compra inteira no web app, com cartão de teste, antes de qualquer conta de loja.
 
 1. Criar a conta em app.revenuecat.com com `contato@lavinialencar.com.br`.
@@ -82,6 +86,8 @@ Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.5
 5. Em **Offerings**, deixar a oferta padrão (**default**) com 2 pacotes: **Monthly** apontando pro mensal e **Lifetime** pro vitalício.
 6. Me mandar 3 coisas, que não são segredo: a **chave pública da Test Store** (começa com `test_`), o **id do projeto** e o **id do acesso `sync`** (começa com `entl`).
 7. **A chave secreta nunca vem pro chat.** Criar uma chave secreta da **API v2** só com a permissão de ler clientes (`customer_information:customers:read`). Quando o servidor for pro ar, ela cola essa chave uma vez no terminal, num comando que eu deixo pronto e que testa a chave antes de gravar.
+
+</details>
 
 **Passo B, depois das contas de empresa:**
 1. **Stripe** no nome da Lavs, ligada ao RevenueCat em **Web Billing** (é o pagamento do web app).
