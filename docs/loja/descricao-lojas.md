@@ -39,7 +39,7 @@
 > **Grátis e de código aberto**
 > O Acervo é mantido em código aberto. Não tem anúncio, não ganha comissão de indicação, nunca empurra a compra de nada.
 >
-> 41 guias já no app, do nascimento de um filho ao inventário: casamento e união estável, divórcio, rescisão, seguro-desemprego, FGTS, 13º salário, abono do PIS, Bolsa Família, aluguel, nome sujo, nova carteira de identidade, CNH vencida, transferência de veículo, passaporte, título de eleitor, imposto de renda, prova de vida do INSS, plano de saúde que negou cobertura, multa, sinistro e mais. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
+> 49 guias já no app, do nascimento de um filho ao inventário: casamento, união estável, guarda compartilhada, divórcio, pensão por morte, curatela, rescisão, aviso prévio, seguro-desemprego, salário-maternidade, FGTS, 13º salário, abono do PIS, Bolsa Família, aluguel, usucapião, corte de luz, compra com defeito, nome sujo, nova carteira de identidade, CNH vencida, transferência de veículo, passaporte, título de eleitor, imposto de renda, prova de vida do INSS, plano de saúde que negou cobertura, multa, sinistro e mais. Mais guias chegando, sempre com fonte oficial conferida antes de entrar.
 
 ## Palavras-chave (App Store, até 100 caracteres, separadas por vírgula, sem repetir palavra do título/subtítulo)
 
@@ -55,7 +55,7 @@ Telas reais do app, sem gente de banco de imagem. Ordem atualizada em 25/11/2026
 
 1. **Primeira abertura** (onboarding, passo 1, com o símbolo) — a promessa central do app, antes de qualquer tela de uso.
 2. **Central de pendências** — mostra os cards com data e selo de prazo, barra de abas visível embaixo.
-3. **Guias por evento** — a lista dos guias disponíveis (41 desde 29/11/2026).
+3. **Guias por evento** — a lista dos guias disponíveis (49 desde 29/11/2026).
 4. **Detalhe de um guia** (filho) — o passo a passo com a fonte visível.
 5. **Ficha de emergência** — a tela de opt-in, com o aviso de privacidade visível.
 

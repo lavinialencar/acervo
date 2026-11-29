@@ -16,8 +16,8 @@ describe('getGuia', () => {
 });
 
 describe('integridade dos guias cadastrados', () => {
-  it('tem pelo menos os 41 guias (3 da v0.1, 9 de 18/11/2026, 21 + 8 vindos do site em 29/11/2026)', () => {
-    expect(guias.length).toBeGreaterThanOrEqual(41);
+  it('tem pelo menos os 49 guias (3 da v0.1, 9 de 18/11/2026, 21 + 8 + 8 vindos do site em 29/11/2026)', () => {
+    expect(guias.length).toBeGreaterThanOrEqual(49);
   });
 
   it('não repete id entre guias', () => {
@@ -113,7 +113,11 @@ describe('prazo automático dos guias vindos do site', () => {
   });
 
   it('sem prazo automático quando o prazo muda conforme o caso: seguro-desemprego (doméstico 90, carteira 120), BPC (município 45 ou 90), Bolsa Família (2 ou 18 meses), CIN (5 ou 10 anos pela idade), transferência de veículo (comprador 30, vendedor 60)', () => {
-    for (const id of ['seguro-desemprego', 'bpc-loas', 'bolsa-familia', 'carteira-identidade-cin', 'transferencia-veiculo']) {
+    for (const id of [
+      'seguro-desemprego', 'bpc-loas', 'bolsa-familia', 'carteira-identidade-cin', 'transferencia-veiculo',
+      // leva 6: compra (7, 30 ou 90 dias conforme o produto), pensão por morte (90 ou 180 dias conforme quem pede)
+      'compra-arrependimento-defeito', 'pensao-por-morte',
+    ]) {
       const guia = getGuia(id)!;
       expect(guia.passos.some((p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null)).toBe(false);
     }
