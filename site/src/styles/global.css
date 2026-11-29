@@ -1,7 +1,7 @@
 /* Tokens do Acervo (DESIGN.md, seção 2). Site de guias: papel branco, tinta, um azul de nó com peso. */
 :root{
   --tinta:#15171C; --papel:#FFFFFF; --fosco:#FAFAFB; --fosco-forte:#F4F4F6;
-  --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#7A7D85;
+  --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#6B6E76;
   --no:#3A4DE8; --no-escuro:#2433B8; --no-claro:#E9ECFD;
   --verde:#1F9D6C; --verde-claro:#E4F5EE; --ambar:#E2A33B; --ambar-claro:#FBF1DE; --ambar-texto:#8A5A0B;
   --legal:#B3261E; --legal-claro:#FBE9E7;
