@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import worker, { temAcesso } from '../src/index.ts';
+import worker, { temAcesso, fonteRevenueCat, fonteDePagamento } from '../src/index.ts';
 import { criarD1 } from './d1Falso.ts';
 
 const MIGRATIONS = join(import.meta.dirname, '..', 'migrations');
@@ -91,4 +91,43 @@ test('vitalício não reconfere com a fonte', async () => {
   c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'vitalicio', NULL, 'loja', '2020-01-01T00:00:00.000Z')").run();
   const fonte = { nome: 'loja', consultar: async () => { throw new Error('não devia perguntar'); } };
   assert.equal(await temAcesso(c.env, 'CASA1', new Date('2026-11-29T12:00:00Z'), fonte), 'sim');
+});
+
+// RevenueCat (API v2, active_entitlements). Resposta de mentira no formato
+// da documentação lida em 29/11/2026.
+function respostaRc(status: number, corpo?: unknown) {
+  return async (url: string | URL | Request, init?: RequestInit) => {
+    respostaRc.ultima = { url: String(url), auth: (init?.headers as Record<string, string>)?.Authorization };
+    return new Response(corpo === undefined ? null : JSON.stringify(corpo), { status });
+  };
+}
+respostaRc.ultima = null as null | { url: string; auth: string };
+
+test('RevenueCat: assinatura ativa vira mensal com a data de fim', async () => {
+  const fonte = fonteRevenueCat('sk_segredo', 'proj1', 'entlSync', respostaRc(200, {
+    items: [{ object: 'customer.active_entitlement', entitlement_id: 'entlSync', expires_at: Date.parse('2026-12-29T00:00:00Z') }],
+  }) as typeof fetch);
+  assert.deepEqual(await fonte.consultar('CASA1'), { plano: 'mensal', valido_ate: '2026-12-29T00:00:00.000Z' });
+  assert.equal(respostaRc.ultima!.url, 'https://api.revenuecat.com/v2/projects/proj1/customers/CASA1/active_entitlements?limit=20');
+  assert.equal(respostaRc.ultima!.auth, 'Bearer sk_segredo');
+});
+
+test('RevenueCat: vitalício vem sem data de fim', async () => {
+  const fonte = fonteRevenueCat('s', 'p', 'entlSync', respostaRc(200, { items: [{ entitlement_id: 'entlSync', expires_at: null }] }) as typeof fetch);
+  assert.deepEqual(await fonte.consultar('CASA1'), { plano: 'vitalicio', valido_ate: null });
+});
+
+test('RevenueCat: outro acesso que não o do sync, lista vazia ou casa que nunca comprou (404) = sem acesso', async () => {
+  for (const r of [respostaRc(200, { items: [{ entitlement_id: 'outro', expires_at: null }] }), respostaRc(200, { items: [] }), respostaRc(404)]) {
+    assert.equal(await fonteRevenueCat('s', 'p', 'entlSync', r as typeof fetch).consultar('CASA1'), null);
+  }
+});
+
+test('RevenueCat fora do ar (500): erro, pro servidor cair no "tente depois" e nunca no "não pagou"', async () => {
+  await assert.rejects(fonteRevenueCat('s', 'p', 'entlSync', respostaRc(500) as typeof fetch).consultar('CASA1'));
+});
+
+test('sem as 3 configurações do RevenueCat, não existe fonte (servidor de quem hospeda o próprio)', () => {
+  assert.equal(fonteDePagamento({ DB: null as any, REVENUECAT_SECRET: 's', REVENUECAT_PROJETO: 'p' }), null);
+  assert.equal(fonteDePagamento({ DB: null as any, REVENUECAT_SECRET: 's', REVENUECAT_PROJETO: 'p', REVENUECAT_ENTITLEMENT: 'e' })!.nome, 'revenuecat');
 });

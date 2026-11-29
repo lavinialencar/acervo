@@ -10,6 +10,13 @@ export interface Env {
   // "ligada" só no servidor oficial. Quem hospeda o próprio servidor (AGPL,
   // grátis) deixa como está: sem cobrança, todo pareamento sincroniza.
   COBRANCA?: string;
+  // RevenueCat (decisão dela em 29/11/2026: "Sim, RevenueCat"). A chave é
+  // secreta (wrangler secret put REVENUECAT_SECRET), da API v2, só com a
+  // permissão customer_information:customers:read. Projeto e entitlement
+  // ficam em [vars] no wrangler.toml.
+  REVENUECAT_SECRET?: string;
+  REVENUECAT_PROJETO?: string;
+  REVENUECAT_ENTITLEMENT?: string;
 }
 
 const TAMANHO_MAXIMO_BLOB = 2 * 1024 * 1024; // 2 MB. Sync é texto (pendência, guia marcado), não mídia.
@@ -192,8 +199,41 @@ export interface FonteDePagamento {
   consultar(householdId: string): Promise<AcessoConsultado | null>;
 }
 
-export function fonteDePagamento(_env: Env): FonteDePagamento | null {
+export function fonteDePagamento(env: Env): FonteDePagamento | null {
+  if (env.REVENUECAT_SECRET && env.REVENUECAT_PROJETO && env.REVENUECAT_ENTITLEMENT) {
+    return fonteRevenueCat(env.REVENUECAT_SECRET, env.REVENUECAT_PROJETO, env.REVENUECAT_ENTITLEMENT);
+  }
   return null;
+}
+
+// RevenueCat, API v2: "acessos ativos" do cliente. O cliente é a casa: o app
+// compra com o householdId como app user id, um código aleatório, sem nome
+// nem e-mail. GET nesse endpoint não cria cliente (a v1 criava). O acesso
+// vitalício vem sem data de fim (expires_at nulo).
+// Documentação lida em 29/11/2026: revenuecat.com/docs/api-v2/customer/resources.
+export function fonteRevenueCat(
+  segredo: string,
+  projeto: string,
+  entitlement: string,
+  buscar: typeof fetch = fetch
+): FonteDePagamento {
+  return {
+    nome: 'revenuecat',
+    async consultar(householdId: string): Promise<AcessoConsultado | null> {
+      const url =
+        `https://api.revenuecat.com/v2/projects/${encodeURIComponent(projeto)}` +
+        `/customers/${encodeURIComponent(householdId)}/active_entitlements?limit=20`;
+      const r = await buscar(url, { headers: { Authorization: `Bearer ${segredo}` } });
+      if (r.status === 404) return null; // casa que nunca comprou
+      if (!r.ok) throw new Error(`RevenueCat respondeu ${r.status}`);
+      const corpo = (await r.json()) as { items?: { entitlement_id: string; expires_at: number | null }[] };
+      const ativo = corpo.items?.find((i) => i.entitlement_id === entitlement);
+      if (!ativo) return null;
+      return ativo.expires_at == null
+        ? { plano: 'vitalicio', valido_ate: null }
+        : { plano: 'mensal', valido_ate: new Date(ativo.expires_at).toISOString() };
+    },
+  };
 }
 
 // Quanto tempo uma conferência positiva vale antes de perguntar de novo.

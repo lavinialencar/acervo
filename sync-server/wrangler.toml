@@ -11,3 +11,8 @@ database_id = "COLOQUE_AQUI_DEPOIS_DE_CRIAR_O_BANCO"
 # Acervo; quem hospeda o próprio servidor deixa "desligada" e sincroniza de graça.
 [vars]
 COBRANCA = "desligada"
+# RevenueCat (29/11/2026). Preencher com o id do projeto e o id da entitlement
+# "sync" (painel do RevenueCat). A chave secreta nunca entra aqui: vai por
+# `npx wrangler secret put REVENUECAT_SECRET`.
+REVENUECAT_PROJETO = ""
+REVENUECAT_ENTITLEMENT = ""
