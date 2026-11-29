@@ -89,10 +89,10 @@ export const guiaBolsaFamilia: Guia = {
     {
       titulo: "Os documentos",
       tipoPrazo: "sem_prazo",
-      descricao: "Do responsável: CPF ou título de eleitor, documento com foto e comprovante de endereço. Sem comprovante, vale uma declaração de onde mora. De cada pessoa da família, um documento. Faltando documento, a prefeitura cadastra, mas o cadastro fica incompleto e a família não consegue entrar nos programas.",
-      documentos: ["Responsável: CPF (de preferência) ou título de eleitor","Responsável: documento com foto, como RG ou carteira de trabalho","Comprovante de endereço ou declaração de residência","De cada pessoa: CPF (de preferência), título, certidão de nascimento ou casamento, RG ou carteira de trabalho"],
-      fonte: "gov.br, serviço Inscrever-se no Cadastro Único (atualizado em 15/12/2025)",
-      url: "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal",
+      descricao: "Desde dezembro de 2025, o CPF é obrigatório pra todas as pessoas da família, não só pro responsável. O responsável leva também um documento com foto e um comprovante de endereço; sem comprovante, vale uma declaração de onde mora. Quem ainda não tem CPF é encaminhado pela prefeitura pra tirar o documento.",
+      documentos: ["Todas as pessoas da família: CPF","Responsável: documento com foto, como RG ou carteira de trabalho","Comprovante de endereço ou declaração de residência"],
+      fonte: "Portaria MC 810/2022, art. 8º, I, II e § 1º, na redação da Portaria MDS 1.133/2025 (texto consolidado pelo MDS)",
+      url: "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/Portaria_N_810_texto_consolidado_dezembro_2025.pdf",
       consultadoEm: "2026-11-29",
     },
     {
@@ -272,6 +272,6 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
   ],
-  documentosProcurados: ["CPF do responsável pela família (ou título de eleitor)","Documento com foto do responsável, como RG ou carteira de trabalho","Comprovante de endereço, ou declaração de onde mora","Um documento de cada pessoa da família, de preferência o CPF","A renda de cada pessoa que mora na casa","Ajuda levar: comprovante de matrícula escolar das crianças e carteira de trabalho"],
+  documentosProcurados: ["CPF de cada pessoa da família","Documento com foto do responsável, como RG ou carteira de trabalho","Comprovante de endereço, ou declaração de onde mora","A renda de cada pessoa que mora na casa","Ajuda levar: comprovante de matrícula escolar das crianças e carteira de trabalho"],
   naoVerificado: ["Texto da Portaria MDS 1.221/2026, do calendário extraordinário: lemos só o informe do MDS que a descreve.","Calendário de pagamento de 2027: não achamos página oficial até 29/11/2026.","Se os 18 meses valem também pra quem entrou na regra de proteção entre julho de 2025 e junho de 2026, quando o prazo era de 12 meses.","Prazo exato pra atender a convocação do cadastro e prazo do recurso por condicionalidade: ficam em normas e calendários do MDS que não lemos.","Página do Bolsa Família no site da Caixa: não abriu."],
 };
