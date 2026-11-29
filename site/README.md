@@ -10,12 +10,18 @@ Astro estático + GSAP, servido pelo Cloudflare Pages (`acervo-1ys.pages.dev`). 
 | `/app`, `/como-fazemos`, `/privacidade` | `src/pages/` |
 | `/sitemap.xml`, `/llms.txt`, `/llms-full.txt` | gerados de `src/guias/` |
 | `/fontes.json` (e `fontes.json` no repo) | `src/pages/fontes.json.ts`, gerado no build; lido pela conferência semanal |
+| `/og/<slug>.png` | `src/pages/og/[slug].png.ts` + `src/lib/og.ts`: imagem de compartilhamento de cada guia, texto em vetor com a Inter |
+| `/novidades`, `/novidades.xml` | `src/pages/novidades.astro`, dados em `src/data/novidades.ts` |
+| `/prazos` | `src/pages/prazos.astro`, gerada dos guias |
 | `/api/espera` | `functions/api/espera.js` (lista de espera, Brevo) |
 
 ## Guia novo
 1. Um arquivo `src/guias/<slug>.ts` exportando `guia` (modelo em `src/data/tipos.ts`). Entra sozinho no site, no sitemap e no `llms.txt`.
 2. Passo que existe no app usa `de: "<título do passo no app>"`: fonte, tipo de prazo e data vêm de `../app/src/data/guias/`. Passo sem `de` precisa de fonte completa.
 3. `npm run build` quebra se um `de` não existir.
+
+## Correção ou prazo que mudou
+Toda correção de guia ganha uma entrada no topo de `src/data/novidades.ts` (aparece em `/novidades` e no RSS `/novidades.xml`) e a data `conferidoEm` do guia muda.
 
 ## Rodar e publicar
 - `npm install`, `npm run dev` (porta 4321) ou `npm run build`.

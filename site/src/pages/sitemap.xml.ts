@@ -6,7 +6,7 @@ export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(p, site).toString();
   const hoje = "2026-11-29";
   const linhas: [string, string][] = [
-    ["/", hoje], ["/guias", hoje], ["/prazos", hoje], ["/app", hoje], ["/como-fazemos", hoje], ["/privacidade", hoje],
+    ["/", hoje], ["/guias", hoje], ["/prazos", hoje], ["/novidades", hoje], ["/app", hoje], ["/como-fazemos", hoje], ["/privacidade", hoje],
     ...categorias.filter((c) => guias.some((g) => g.categoria === c.slug)).map((c) => [`/categoria/${c.slug}`, hoje] as [string, string]),
     ...guias.map((g) => [`/guias/${g.slug}`, g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm] as [string, string]),
   ];

@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { novidades } from "../data/novidades";
+import { guiaPorSlug } from "../guias";
+import { dataBR } from "../data/tipos";
+const rot = { correcao: "Correção", novo: "Guia novo", prazo: "Prazo que mudou" };
+---
+<Base titulo="O que mudou nos guias · Acervo" descricao="Toda correção e todo guia novo do Acervo, com data. As fontes oficiais são conferidas toda semana." caminho="/novidades">
+  <div class="miolo texto">
+    <h1>O que mudou</h1>
+    <p class="lead">Lei muda, resolução muda, a gente erra. Toda semana as fontes oficiais dos guias são abertas de novo, e tudo o que mudou fica aqui, com data. <a href="/novidades.xml">Assinar por RSS</a>.</p>
+    <ol class="lista" role="list">
+      {novidades.map((n) => (
+        <li class={n.tipo}>
+          <p class="meta"><time datetime={n.data}>{dataBR(n.data)}</time><span>{rot[n.tipo]}</span></p>
+          <h2>{n.titulo}</h2>
+          <p>{n.texto}</p>
+          {n.guias && <p class="gs">{n.guias.map(guiaPorSlug).filter(Boolean).map((g) => <a href={`/guias/${g!.slug}`}>{g!.pergunta}</a>)}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+<style>
+.texto{max-width:780px;padding-top:56px}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.04em}
+.lead{font-size:19px;color:var(--fraco);margin:18px 0 48px;line-height:1.55}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.lista li{border:1px solid var(--linha);border-radius:20px;padding:24px 26px}
+.meta{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:700;margin:0 0 8px;color:var(--fraco)}
+.meta span{padding:3px 10px;border-radius:999px;background:var(--fosco-forte);color:var(--tinta)}
+.correcao .meta span{background:var(--legal-claro);color:var(--legal)}
+.prazo .meta span{background:var(--ambar-claro);color:var(--ambar-texto)}
+.novo .meta span{background:var(--no-claro);color:var(--no-escuro)}
+h2{font-size:22px;font-weight:700;margin-bottom:8px}
+.lista p{color:#33363D;margin:0 0 10px;line-height:1.6}
+.gs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
+.gs a{font-size:14.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--fosco-forte);color:var(--tinta);text-decoration:none}
+.gs a:hover{background:var(--no-claro);color:var(--no-escuro)}
+</style>
