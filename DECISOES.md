@@ -264,6 +264,22 @@ PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, p
 - **Publicado:** 57 URLs no sitemap, todas 200; IndexNow 200. Esse primeiro deploy saiu 5 minutos depois do deploy da sessão de SEO (parte 6) e tirou do ar o arquivo de verificação do Google; refeito com o ramo `site-organico` junto, e o arquivo voltou.
 - **Pendente dela:** os 8 guias da leva 5 entrarem no app (os 21 de antes entraram na parte 7).
 
+## 29/11/2026, parte 9: cobrança do sync na estreia
+- **Decisão dela: a cobrança entra na estreia** ("Quero na estreia"), contra a recomendação de deixar pra 1.1 (o app não tinha código de cobrança nenhum). Informado uma vez, decidido.
+- **Servidor** (`sync-server/`): migration `0002_acesso.sql` (tabela `acessos`: mensal com fim, vitalício e cortesia sem fim), PUT e GET `/sync` só pra casa com acesso (402 com mensagem clara, 503 se a fonte de pagamento estiver fora do ar e não houver nada guardado, nunca "não pagou" por falha de rede), `GET /acesso` pro app saber o estado. Conferência positiva vale 6 horas; vitalício e cortesia não reconferem. Variável `COBRANCA`: "ligada" só no servidor oficial; quem hospeda o próprio servidor sincroniza de graça (AGPL). A fonte de pagamento entra por uma interface (`FonteDePagamento`), ainda sem nenhuma ligada.
+- **Testes do servidor:** 8 casos com `node --test` (`npm test`), num D1 de mentira em cima do SQLite de verdade do Node, rodando as mesmas migrations.
+- **App:** `ErroSemAcesso` no cliente de sync (402 vira "falta pagar", não erro de código). Suíte do app 142.
+- **Números das opções** em `docs/loja/lancamento.md`, seção "Cobrança na estreia": Apple no Brasil 15% (10% + 5%); Hotmart 9,9% + R$ 2,49, que come 35% da mensalidade de R$ 10; RevenueCat grátis até US$ 2.500/mês, depois 1%.
+
+## 29/11/2026, parte 10: RevenueCat como porteiro das compras
+- **Decisão dela: RevenueCat** ("Sim, RevenueCat"), em vez de o servidor conferir direto com cada loja. Grátis até US$ 2.500 de receita por mês, depois 1%.
+- **Servidor:** `fonteRevenueCat` consulta a API v2 (`/v2/projects/{projeto}/customers/{casa}/active_entitlements`), que não cria cliente ao consultar (a v1 criava). Sem data de fim = vitalício. 404 = casa que nunca comprou. Erro do RevenueCat cai no "tente depois", nunca no "não pagou". Configuração: `REVENUECAT_SECRET` (segredo do Worker, chave v2 só com leitura de clientes), `REVENUECAT_PROJETO` e `REVENUECAT_ENTITLEMENT` (vars). 13 testes no servidor.
+- **App** (`app/src/pagamento/`, SDK `react-native-purchases` 12, o mesmo pro iPhone, Android e web app): a compra é da casa (o householdId aleatório é o cliente), oferta com mensal e vitalício no preço da loja, "restaurar compras" (exigido pela Apple). Quem ainda não pareou vira o primeiro aparelho da casa na hora de assinar. Sem chave pública da plataforma, a assinatura aparece como "em breve". A tela da oferta sai com a identidade nova. Suíte do app: **155 testes**.
+- **Achado e corrigido:** o `expo-secure-store` não existe no navegador (o módulo web dele é vazio), então o pareamento, e com ele o sync pago, quebrava no web app. No navegador o pareamento vai pro armazenamento do site (`app/src/sync/guardaSegura.ts`).
+- **Política de privacidade** (`site/src/pages/_privacidade-corpo.html`): nova seção "Pagamento da sincronização" (Apple, Google, Stripe e RevenueCat, o que cada um recebe), o web app guardando no navegador, e o pedido de remoção também no RevenueCat. Build do site com a trava de conferência: 0 erro.
+- **Formulários das lojas:** respostas prontas em `docs/loja/formularios-lojas.md`, com o que precisa ser conferido na hora marcado.
+- **Passo dela, pode ser hoje:** RevenueCat em modo de teste (Test Store), passo a passo em `docs/loja/lancamento.md`. Com ele dá pra testar a compra inteira no web app antes de qualquer conta de loja.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

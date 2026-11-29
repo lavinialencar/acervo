@@ -45,6 +45,64 @@ Ela pediu web app além das lojas, pra não travar nada (ideia vinda de um víde
 
 A comissão das lojas pesa pouco no começo: no Brasil, desde junho de 2026, a Apple cobra 10% na maioria das compras (mais 5% se usar o pagamento dela) e 15% em venda por site linkado no app.
 
+## Cobrança na estreia (decisão dela, 29/11/2026: "Quero na estreia")
+
+**Como funciona:** o app continua grátis. O que é pago é a sincronização, por **casa** (todos os aparelhos pareados juntos): **R$ 10 por mês** ou **R$ 149 uma vez** (vitalício), preços de 22/11/2026. Parear é livre; o servidor oficial só sincroniza a casa que pagou. Quem hospeda o próprio servidor (código aberto, AGPL) sincroniza de graça. O servidor nunca sabe quem é a pessoa: a casa é só um código aleatório.
+
+**Pronto no código (29/11/2026):** o servidor guarda quem tem acesso (mensal com data de fim, vitalício sem fim, cortesia dada à mão) e recusa o sync de quem não pagou, com mensagem clara; se a fonte de pagamento sair do ar, vale o que já estava confirmado. O app entende essa resposta como "falta pagar", não como erro. Falta ligar a fonte de pagamento e a tela da oferta (sai com a identidade nova).
+
+### Onde a pessoa paga e quanto fica pelo caminho
+
+| Onde | Como | No R$ 10/mês | No R$ 149 | Fonte |
+|---|---|---|---|---|
+| iPhone | compra no app, pela Apple | 15% (10% + 5% do pagamento da Apple): **R$ 1,50** | **R$ 22,35** | newsroom da Apple, jun/2026 `[li na fonte]` |
+| Android | cobrança do Google Play | 15% na regra antiga: **R$ 1,50** | **R$ 22,35** | ajuda do Google; data do Brasil no modelo novo não saiu `[não verifiquei pro Brasil]` |
+| Web app | checkout próprio | Hotmart: 9,9% + R$ 2,49 = **R$ 3,48 (35%)** | **R$ 17,24 (11,6%)** | página de taxas da Hotmart `[terceiro, via busca]` |
+| Web app | Stripe (cartão) | taxa a confirmar no painel da Stripe | idem | a página oficial do Brasil não abriu; terceiros falam em 2,9% + R$ 0,30 `[não verifiquei]` |
+
+**Conclusão:** Hotmart serve pro vitalício, mas come 35% da mensalidade de R$ 10. No web app, o caminho é a Stripe, com a taxa conferida no painel antes de ligar.
+
+### Quem confere se a casa pagou: RevenueCat (decisão dela, 29/11/2026: "Sim, RevenueCat")
+
+Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.500 de receita por mês, depois 1% `[li na fonte: revenuecat.com/pricing]`. Ele vê a compra ligada ao código aleatório da casa, sem nome e sem e-mail do nosso lado; a política de privacidade já diz isso (`site/src/pages/_privacidade-corpo.html`, seção "Pagamento da sincronização").
+
+**Pronto no código (29/11/2026):**
+- Servidor: consulta os acessos ativos da casa na API v2 do RevenueCat (`fonteRevenueCat` em `sync-server/src/index.ts`). Precisa de 3 coisas dela: a chave secreta, o id do projeto e o id do acesso "sync".
+- App: `app/src/pagamento/` (oferta com mensal e vitalício no preço da loja, compra como casa, "restaurar compras"). As chaves públicas ficam em `app/src/pagamento/chaves.ts`; vazias, o app mostra a assinatura como "em breve".
+- Web app: o cofre do sistema não existe no navegador; lá o pareamento fica no armazenamento do site (`app/src/sync/guardaSegura.ts`).
+
+### O que é dela, nesta ordem
+
+**Passo A, feito em 29/11/2026:** conta criada por ela; projeto **Acervo** (`proj579af5b4`), acesso **`sync`** (`entlf21385feb2`), produtos de teste `acervo_sync_mensal` e `acervo_sync_vitalicio` ligados ao `sync`, oferta `default` com os pacotes mensal e vitalício (conferida na API). A chave da Test Store está em `app/src/pagamento/chaves.ts` e os ids no `sync-server/wrangler.toml`. O preço da Test Store ficou em US$ 9,99 (padrão dela); o preço real vem de cada loja. Falta dela: confirmar o e-mail da conta (link que o RevenueCat mandou).
+
+<details><summary>Como era o passo A</summary>
+
+**Passo A, pode ser hoje, não depende das lojas: o RevenueCat em modo de teste.** Com ele, dá pra testar a compra inteira no web app, com cartão de teste, antes de qualquer conta de loja.
+
+1. Criar a conta em app.revenuecat.com com `contato@lavinialencar.com.br`.
+2. Criar o projeto **Acervo**.
+3. Em **Entitlements** (acessos), criar um com o identificador **`sync`**.
+4. Em **Products**, na loja de teste (**Test Store**), criar 2 produtos: **`acervo_sync_mensal`** (assinatura mensal, R$ 10) e **`acervo_sync_vitalicio`** (compra única, R$ 149). Ligar os dois ao acesso `sync`.
+5. Em **Offerings**, deixar a oferta padrão (**default**) com 2 pacotes: **Monthly** apontando pro mensal e **Lifetime** pro vitalício.
+6. Me mandar 3 coisas, que não são segredo: a **chave pública da Test Store** (começa com `test_`), o **id do projeto** e o **id do acesso `sync`** (começa com `entl`).
+7. **A chave secreta nunca vem pro chat.** Criar uma chave secreta da **API v2** só com a permissão de ler clientes (`customer_information:customers:read`). Quando o servidor for pro ar, ela cola essa chave uma vez no terminal, num comando que eu deixo pronto e que testa a chave antes de gravar.
+
+</details>
+
+**Passo B, depois das contas de empresa:**
+1. **Stripe** no nome da Lavs, ligada ao RevenueCat em **Web Billing** (é o pagamento do web app).
+2. **Apple, App Store Connect:** aceitar o contrato de apps pagos, cadastrar o banco e os impostos da Lavs, entrar no Small Business Program, criar os 2 produtos com os mesmos ids (mensal num grupo de assinatura "Sincronização"; vitalício como compra não consumível) e ligar a Apple ao RevenueCat.
+3. **Google, Play Console:** perfil de pagamentos da Lavs, os mesmos 2 produtos (mensal como assinatura com plano mensal; vitalício como produto de compra única) e ligar o Google ao RevenueCat.
+4. Me mandar as chaves públicas da Apple (`appl_`), do Google (`goog_`) e do Web Billing (`rcb_`).
+5. **Cloudflare:** subir o servidor de sync com a cobrança ligada (comando pronto aqui, junto com o da chave secreta).
+
+### O que é comigo
+
+- Ligar a fonte de pagamento escolhida no servidor e a compra no app (iPhone, Android e web app), com "restaurar compras", que a Apple exige.
+- A oferta nos 3 momentos que mais convertem (pesquisa de 29/11, interna): na primeira abertura, ao guardar o primeiro documento e ao parear o segundo aparelho, sem travar nada do app. A tela sai com a identidade nova.
+- A tela de oferta com o que a Apple pede pra assinatura: preço, período, renovação automática e os links de termos e privacidade.
+- Atualizar a política de privacidade e as respostas dos formulários das lojas (passa a ter "compras").
+
 ## Passo 0: separar antes de começar
 
 1. **Comprovante CNPJ, contrato social e certidão de inteiro teor.** Ficam guardados com os documentos da empresa. Os dados da empresa entram **exatamente como estão no Comprovante CNPJ** (nome sem abreviar, endereço da sede igual). Diferença de uma letra entre a D&B, a Apple e o Google trava a verificação.
