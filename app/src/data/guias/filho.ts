@@ -17,12 +17,12 @@ export const guiaFilho: Guia = {
       titulo: 'Licenca paternidade',
       tipoPrazo: 'legal',
       descricao:
-        'Hoje (até 31/12/2026): 5 dias corridos (ADCT art. 10, parágrafo 1º). A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028, 20 em 2029 (os 20 dependem de meta fiscal). Empresa Cidadã pode somar 15 dias, por adesão da empresa.',
-      fonte: 'ADCT art. 10 §1º; Lei 15.371, de 31/03/2026',
+        'Hoje (até 31/12/2026): 5 dias consecutivos (CLT art. 473, III; ADCT art. 10, parágrafo 1º). A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028, 20 em 2029. Os 20 dependem de meta fiscal; se ela não for cumprida, só valem a partir do segundo ano seguinte ao do cumprimento (art. 11). Empresa Cidadã soma 15 dias, se a empresa aderiu e o empregado pedir em até 2 dias úteis depois do parto, comprovando participação em orientação sobre paternidade responsável (Lei 11.770/2008, art. 1º).',
+      fonte: 'CLT art. 473, III; ADCT art. 10 §1º; Lei 15.371/2026, art. 11; Lei 11.770/2008, art. 1º',
+      url: 'https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm',
       dataNorma: '2026-03-31',
-      consultadoEm: '2026-10-05',
+      consultadoEm: '2026-11-29',
       validaAte: '2026-12-31',
-      naoVerificado: true,
     },
     {
       titulo: 'Registro de nascimento (DNV e certidão)',
