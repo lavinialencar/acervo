@@ -14,7 +14,7 @@ import { Platform } from 'react-native';
 import Purchases, { PACKAGE_TYPE, PURCHASES_ERROR_CODE, PurchasesPackage } from 'react-native-purchases';
 import { ACESSO_SYNC, CHAVES_REVENUECAT } from './chaves';
 
-export type TipoPlano = 'mensal' | 'vitalicio';
+export type TipoPlano = 'mensal' | 'anual' | 'vitalicio';
 
 export interface OpcaoDeCompra {
   tipo: TipoPlano;
@@ -52,16 +52,18 @@ export async function prepararCompras(householdId?: string): Promise<void> {
   }
 }
 
-// Mensal e vitalício da oferta atual do painel do RevenueCat, nessa ordem.
+// Mensal, anual e vitalício da oferta atual do painel do RevenueCat, nessa
+// ordem (anual entrou em 29/11/2026, decisão dela: R$ 129 por ano).
 export async function opcoesDoSync(): Promise<OpcaoDeCompra[]> {
   const ofertas = await Purchases.getOfferings();
   const pacotes = ofertas.current?.availablePackages ?? [];
   const opcoes: OpcaoDeCompra[] = [];
   for (const pacote of pacotes) {
     if (pacote.packageType === PACKAGE_TYPE.MONTHLY) opcoes.push({ tipo: 'mensal', preco: pacote.product.priceString, pacote });
+    if (pacote.packageType === PACKAGE_TYPE.ANNUAL) opcoes.push({ tipo: 'anual', preco: pacote.product.priceString, pacote });
     if (pacote.packageType === PACKAGE_TYPE.LIFETIME) opcoes.push({ tipo: 'vitalicio', preco: pacote.product.priceString, pacote });
   }
-  const ordem: Record<TipoPlano, number> = { mensal: 0, vitalicio: 1 };
+  const ordem: Record<TipoPlano, number> = { mensal: 0, anual: 1, vitalicio: 2 };
   return opcoes.sort((a, b) => ordem[a.tipo] - ordem[b.tipo]);
 }
 

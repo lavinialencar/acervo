@@ -51,16 +51,16 @@ test('cortesia dada à mão libera a casa inteira, sem data de fim', async () =>
   assert.deepEqual(await c.acesso(), { cobranca: true, temAcesso: true, plano: 'cortesia', validoAte: null });
 });
 
-test('mensal vencido sem fonte de pagamento pra reconferir: bloqueia', async () => {
+test('assinatura vencida sem fonte de pagamento pra reconferir: bloqueia', async () => {
   const c = await casaPareada('ligada');
-  c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'mensal', '2026-11-01T00:00:00.000Z', 'loja', '2026-10-01T00:00:00.000Z')").run();
+  c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'assinatura', '2026-11-01T00:00:00.000Z', 'loja', '2026-10-01T00:00:00.000Z')").run();
   assert.equal(await temAcesso(c.env, 'CASA1', new Date('2026-11-29T12:00:00Z'), null), 'nao');
 });
 
-test('fonte de pagamento: confirma o mensal, guarda e não pergunta de novo por 6 horas', async () => {
+test('fonte de pagamento: confirma a assinatura, guarda e não pergunta de novo por 6 horas', async () => {
   const c = await casaPareada('ligada');
   let perguntas = 0;
-  const fonte = { nome: 'loja', consultar: async () => (perguntas++, { plano: 'mensal' as const, valido_ate: '2026-12-29T00:00:00.000Z' }) };
+  const fonte = { nome: 'loja', consultar: async () => (perguntas++, { plano: 'assinatura' as const, valido_ate: '2026-12-29T00:00:00.000Z' }) };
   const agora = new Date('2026-11-29T12:00:00Z');
   assert.equal(await temAcesso(c.env, 'CASA1', agora, fonte), 'sim');
   assert.equal(await temAcesso(c.env, 'CASA1', new Date('2026-11-29T15:00:00Z'), fonte), 'sim');
@@ -71,7 +71,7 @@ test('fonte de pagamento: confirma o mensal, guarda e não pergunta de novo por 
 
 test('fonte diz que não pagou (assinatura cancelada): tira o acesso guardado', async () => {
   const c = await casaPareada('ligada');
-  c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'mensal', '2026-12-29T00:00:00.000Z', 'loja', '2026-11-01T00:00:00.000Z')").run();
+  c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'assinatura', '2026-12-29T00:00:00.000Z', 'loja', '2026-11-01T00:00:00.000Z')").run();
   const fonte = { nome: 'loja', consultar: async () => null };
   assert.equal(await temAcesso(c.env, 'CASA1', new Date('2026-11-29T12:00:00Z'), fonte), 'nao');
   assert.equal(c.DB.sqlite.prepare("SELECT COUNT(*) n FROM acessos").get()!.n, 0);
@@ -82,7 +82,7 @@ test('fonte fora do ar: vale o que estava guardado; sem nada guardado, "tente de
   const quebrada = { nome: 'loja', consultar: async () => { throw new Error('fora do ar'); } };
   const agora = new Date('2026-11-29T12:00:00Z');
   assert.equal(await temAcesso(c.env, 'CASA1', agora, quebrada), 'indisponivel');
-  c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'mensal', '2026-12-29T00:00:00.000Z', 'loja', '2026-11-01T00:00:00.000Z')").run();
+  c.DB.sqlite.prepare("INSERT INTO acessos VALUES ('CASA1', 'assinatura', '2026-12-29T00:00:00.000Z', 'loja', '2026-11-01T00:00:00.000Z')").run();
   assert.equal(await temAcesso(c.env, 'CASA1', agora, quebrada), 'sim');
 });
 
@@ -103,11 +103,11 @@ function respostaRc(status: number, corpo?: unknown) {
 }
 respostaRc.ultima = null as null | { url: string; auth: string };
 
-test('RevenueCat: assinatura ativa vira mensal com a data de fim', async () => {
+test('RevenueCat: assinatura (mensal ou anual) ativa vira assinatura com a data de fim', async () => {
   const fonte = fonteRevenueCat('sk_segredo', 'proj1', 'entlSync', respostaRc(200, {
     items: [{ object: 'customer.active_entitlement', entitlement_id: 'entlSync', expires_at: Date.parse('2026-12-29T00:00:00Z') }],
   }) as typeof fetch);
-  assert.deepEqual(await fonte.consultar('CASA1'), { plano: 'mensal', valido_ate: '2026-12-29T00:00:00.000Z' });
+  assert.deepEqual(await fonte.consultar('CASA1'), { plano: 'assinatura', valido_ate: '2026-12-29T00:00:00.000Z' });
   assert.equal(respostaRc.ultima!.url, 'https://api.revenuecat.com/v2/projects/proj1/customers/CASA1/active_entitlements?limit=20');
   assert.equal(respostaRc.ultima!.auth, 'Bearer sk_segredo');
 });
