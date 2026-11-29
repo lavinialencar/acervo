@@ -1,6 +1,36 @@
-# Lançamento nas lojas: o passo a passo
+# Lançamento: o passo a passo
 
 **V1, 29/11/2026.** Caminho escolhido pela autora em 29/11/2026: **contas das duas lojas no nome da empresa** (Lavs Criação e Tecnologia Ltda), não pessoa física. Fontes no fim, todas lidas em 29/11/2026.
+
+## Ordem nova: web app primeiro, lojas depois (decisão dela, 29/11/2026, noite)
+
+Ela pediu foco no web app ("será focado em web app"). O Acervo estreia no navegador, aberto do site de guias. As lojas ficam pra quando o web app tiver venda.
+
+**Sai da lista de agora:** D-U-N-S, conta Apple Developer (US$ 99 por ano), conta Google Play Console, conta Expo e as chaves das lojas no RevenueCat. Nada disso é preciso pra web. Os passos continuam abaixo, pra quando chegar a vez.
+
+**O que se perde no navegador** (fontes no fim):
+1. **Aviso de prazo sozinho:** no navegador não existe aviso agendado sem servidor. No iPhone, o web app só recebe aviso vindo de servidor, e só quando está na tela de início. O que o web app faz: "Pôr os prazos no meu calendário" (pronto), e quem avisa é o calendário do celular.
+2. **Dado guardado:** no Safari, o site que a pessoa não usa por 7 dias pode ter o armazenamento apagado. O app adicionado à tela de início fica fora dessa regra. O que o web app faz: ensina a pôr na tela de início, pede armazenamento persistente e lembra de exportar a cópia (exportar e importar já estão prontos).
+3. **Ficha na tela de bloqueio e cifra própria do banco:** só existem no app de loja.
+4. **Uma aba por vez:** o banco do navegador abre numa aba só; a segunda fica em branco (visto no teste de 29/11/2026).
+
+**O que se ganha:** lança sem esperar o D-U-N-S (até 5 dias úteis na Apple, o Google fala em até 30) nem a revisão das lojas; sem os US$ 99 por ano da Apple; sem comissão de loja; cada correção vai pro ar na hora.
+
+**Como cobra na web:** pela Hotmart, com o código de acesso (`DECISOES.md` partes 19 e 25; desenho técnico em `docs/loja/codigo-de-acesso.md`). A pessoa compra, recebe o código e abre o seu Acervo em qualquer aparelho. **Mensal a R$ 12,97 e anual a R$ 99,90 como assinatura que renova sozinha**; vitalício a R$ 197, pagamento único. A Hotmart fica com R$ 3,77, R$ 12,38 e R$ 21,99. Afiliado de 40% no anual e no vitalício. O RevenueCat fica pras lojas.
+
+**Mensal, decidido em 29/11/2026, noite:** entra já na estreia, pela assinatura da Hotmart, junto com o anual.
+
+**O que é dela agora:**
+1. Criar os 3 produtos na Hotmart (mensal e anual como assinatura, vitalício como pagamento único). Eu passo o texto e a configuração.
+2. Cadastrar o aviso da Hotmart (webhook) com a URL do servidor.
+3. No dia de publicar: colar o token da Hotmart no terminal, num comando que eu deixo pronto, e dizer "publica".
+
+**O que é comigo agora, nesta ordem:**
+1. Código de acesso da Hotmart, como em `docs/loja/codigo-de-acesso.md`: servidor (aviso, código, renovação, reembolso, 6 aparelhos, 90 dias) e app ("Tenho um código", próxima cobrança, cancelar, sincronizar ao abrir).
+2. Tela da oferta: planos, preço, link do checkout da Hotmart e "Tenho um código".
+3. Proteções do navegador: tela de início (manifesto e o passo a passo do iPhone), armazenamento persistente e lembrete de cópia.
+4. Publicar o web app e o servidor de sync no Cloudflare, com o "publica" dela.
+5. Política de privacidade: a Hotmart recebe os dados de quem compra por ela.
 
 ## Por que conta de empresa
 
@@ -13,7 +43,7 @@
 
 O mesmo número D-U-N-S serve pras duas lojas.
 
-## Caminho crítico
+## Caminho crítico das lojas (depois do web app)
 
 ```
 D-U-N-S (até 5 dias úteis, Apple; o Google fala em até 30)
@@ -30,16 +60,16 @@ A ficha de loja promete "guarda sua papelada, avisa o prazo certo". No site, o f
 1. **Não avisa sozinho.** A única notificação agendada no app é a da ficha de emergência (`app/src/notificacoes/fichaEmergencia.ts`). As pendências com data aparecem na Central, mas nada toca no celular perto do vencimento.
 2. **Não guarda documento.** As telas são Central, Guias, Ficha, Ajustes, detalhe de guia, detalhe de pendência e Sincronização. O tipo `Documento` existe no modelo (`app/src/types/modelo.ts`), mas nenhuma tela usa. A área Documentos estava no recorte aprovado da v0.1 (`docs/pesquisa/hub-vida-adulta-v1.md`).
 
-**Estado em 29/11/2026, à tarde (ela aprovou os dois: "Sim, os dois"):** avisos prontos (notificação agendada no app de loja, arquivo de calendário no web app, `app/src/avisos/`); Documentos prontos no banco (`app/src/db/documentos.ts`: foto ou PDF dentro do banco, validade vira pendência com aviso 30 dias antes, 7 dias antes e no dia). Falta a tela de Documentos, que sai junto com a identidade nova.
+**Estado em 29/11/2026, à tarde (ela aprovou os dois: "Sim, os dois"):** avisos prontos (notificação agendada no app de loja, arquivo de calendário no web app, `app/src/avisos/`); Documentos prontos no banco (`app/src/db/documentos.ts`: foto ou PDF dentro do banco, validade vira pendência com aviso 30 dias antes, 7 dias antes e no dia). **Tela de Documentos pronta em 29/11/2026, à noite** (`DECISOES.md`, parte 22): lista, guardar e editar com foto ou PDF, validade que vira pendência na Central. No app de loja a foto vem do seletor de arquivos; câmera e galeria direto ficam pro próximo passo.
 
 Sem essas duas coisas, o app é um guia offline, e o site já entrega o guia de graça. São elas que justificam baixar o app. Também protegem a revisão: a Apple recusa ficha que promete o que o app não faz (diretriz 2.3, metadado preciso).
 
-## Web app primeiro, lojas em paralelo (decisão dela, 29/11/2026)
+## Web app primeiro, lojas em paralelo (decisão dela, 29/11/2026, à tarde; a ordem nova, no topo, troca esta)
 
 Ela pediu web app além das lojas, pra não travar nada (ideia vinda de um vídeo sobre app com IA). O mesmo código (Expo) sai como web app, aberto direto do site de guias, enquanto as contas de empresa das lojas andam. Os limites do navegador, informados uma vez, e o conserto de cada um:
 
 1. **Aviso de prazo:** no navegador não existe aviso agendado sem servidor (a API de Notification Triggers foi abandonada; no iPhone o web app só recebe push vindo de servidor). Conserto: "Pôr os prazos no meu calendário" gera um arquivo de calendário com os alarmes, e quem avisa é o calendário do celular. Nada sai do aparelho.
-2. **O navegador pode apagar os dados:** o WebKit guarda dado de site em modo "melhor esforço"; a persistência depende de heurística (melhora com o app na tela de início). Conserto: pedir armazenamento persistente e lembrar a pessoa de exportar uma cópia; falta o "Importar cópia" pra fechar o ciclo.
+2. **O navegador pode apagar os dados:** o WebKit guarda dado de site em modo "melhor esforço"; a persistência depende de heurística (melhora com o app na tela de início). Conserto: pedir armazenamento persistente e lembrar a pessoa de exportar uma cópia; o "Importar cópia" já está pronto.
 3. **Ficha na tela de bloqueio** (widget no iPhone, notificação fixa no Android) só existe no app de loja.
 4. **Sem cifra própria no banco do navegador:** o SQLCipher só existe no app de loja. No web app, o que protege o documento é o bloqueio do próprio aparelho.
 
@@ -174,6 +204,8 @@ Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.5
 - Notification Triggers abandonada: https://developer.chrome.com/docs/web-platform/notification-triggers `[li na fonte]`
 - Push em web app do iPhone, só por servidor: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ `[li na fonte]`
 - Remoção de dado de site no WebKit: https://webkit.org/blog/14403/updates-to-storage-policy/ `[li na fonte]`
+- Regra dos 7 dias sem uso e a exceção do app na tela de início: https://webkit.org/tracking-prevention/ e https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/ `[via busca, 29/11/2026, noite]`
+- Aviso de compra da Hotmart (webhook, com compra aprovada, reembolso e chargeback, e o token que prova que veio dela): https://help.hotmart.com/pt-br/article/como-configurar-sua-api-atraves-do-webhook-postback-/360001491352 `[via busca; os nomes exatos dos eventos, conferir na documentação de desenvolvedor antes de construir]`
 - Taxa do Google no Brasil: o modelo novo (10% em assinatura) começou por EUA, Reino Unido e Espaço Econômico Europeu; o Brasil não aparece. `[não verifiquei a taxa do Brasil]`
 
 ## Não verificado

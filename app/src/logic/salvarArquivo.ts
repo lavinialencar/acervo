@@ -35,3 +35,36 @@ export async function salvarArquivo(
     await Sharing.shareAsync(arquivo.uri, { mimeType, dialogTitle: tituloDialogo });
   }
 }
+
+// Área Documentos (29/11/2026): mostra a foto ou o PDF guardado. No web app
+// abre numa aba nova quando o navegador sabe mostrar (PDF, JPG, PNG, WebP);
+// HEIC e o resto descem como arquivo. No app de loja abre o menu do sistema,
+// que já mostra a prévia e deixa enviar pra quem precisar.
+const ABRE_NO_NAVEGADOR = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+
+export async function abrirArquivo(nome: string, mime: string, bytes: Uint8Array): Promise<void> {
+  if (Platform.OS === 'web') {
+    const global = globalThis as unknown as { document: any; open?: (u: string, alvo: string) => unknown };
+    const blob = new Blob([bytes as BlobPart], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const aba = ABRE_NO_NAVEGADOR.includes(mime) && global.open ? global.open(url, '_blank') : null;
+    if (!aba) {
+      const link = global.document.createElement('a');
+      link.href = url;
+      link.download = nome;
+      global.document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+    // A aba nova precisa do endereço vivo enquanto carrega.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    return;
+  }
+
+  const arquivo = new File(Paths.cache, nome);
+  if (arquivo.exists) arquivo.delete();
+  await arquivo.write(bytes);
+  if (await Sharing.isAvailableAsync()) {
+    await Sharing.shareAsync(arquivo.uri, { mimeType: mime, dialogTitle: nome });
+  }
+}

@@ -387,6 +387,15 @@ Pedido dela: aplicar a V2 do `DESIGN.md` no código. O app ficou com a sessão d
 - **Conferido:** build do site com 0 erro e a trava de linha reta, telas vistas em 1280 e 390.
 - **Pendente:** os 5 prints de loja. Os ícones à mão da barra do app entraram no #2 (parte 20).
 
+## 29/11/2026, parte 22: tela de Documentos no app
+Pedido do coordenador do Acervo, com a fala dela ("e o que mais? bora evoluir"): o próximo passo do lançamento que não depende dela. O título da loja virou "Acervo: Documentos e Prazos" (parte 19) e o app não tinha tela de Documentos; o banco estava pronto desde a parte 7.
+- **Entrada:** o segundo atalho da Central passa de "Ficha de emergência" pra **"Documentos"**. A Ficha tem aba própria logo abaixo; Documentos não tinha outra entrada. Fica no `DESIGN.md`, seção 7. Se ela preferir a Ficha de volta, é uma linha.
+- **Lista:** nome, tipo, validade dita em palavra ("válido até", "vence em 21 dias", "vence amanhã", "venceu em") e quantos arquivos. Nó verde pra documento em dia, âmbar pro que pede atenção (30 dias, a mesma janela do primeiro aviso), cinza sem validade. Vencido em selo âmbar, nunca vermelho. O + da tela guarda um documento novo.
+- **Guardar e editar:** tipo (lista fechada, o nome acompanha o tipo enquanto a pessoa não escreve outro), nome, validade opcional, foto ou PDF (até 15 MB cada) e observação. Nada grava antes de "Salvar"; voltar no meio não deixa documento pela metade. Apagar pede confirmação e leva a foto, o PDF e o aviso junto.
+- **Arquivo:** no web app, o campo do navegador (no celular ele já oferece tirar a foto); abrir mostra o PDF ou a foto numa aba nova, e o HEIC desce como arquivo. No app de loja, o seletor de arquivos do sistema; abrir usa o menu de compartilhar, que mostra a prévia.
+- **Pendência de validade** ganha o card "De qual documento veio", que leva ao documento. Pendência que some enquanto a tela dela está embaixo (documento apagado) fecha sozinha, em vez de ficar uma tela em branco.
+- **Conferido no preview, em 375 px:** Central, lista vazia, guardar com validade e anexo, pendência na Central, caminho até o documento, abrir o arquivo, documento vencido e apagar até a Central vazia. Sem erro novo no console.
+- **Fica pro próximo passo:** câmera e galeria direto no app de loja (`expo-image-picker`, com o texto de permissão da Apple), a oferta da assinatura ao guardar o primeiro documento (`docs/loja/lancamento.md`), e o desenho à mão da tela vazia.
 ## 29/11/2026, parte 23: links entre guias e resposta direta no topo ("e o que mais? bora evoluir")
 Sessão de SEO, depois da conferência do site no ar (51 guias, 65 páginas, tudo com dado estruturado, `llms.txt` e versão `.md`; Google e Bing ainda com 0 página no índice, IndexNow avisado das 65).
 1. **Link dentro do texto:** nenhum guia linkava outro no texto, só no "Veja também". Agora o texto das perguntas frequentes e dos cuidados (campos só do site) aceita `[trecho](/guias/slug)`; **52** links aplicados em 32 guias, na primeira menção do assunto de outro guia. A página mostra o link, o `.md` e o `llms-full.txt` levam o endereço completo e o dado estruturado leva o texto limpo. A trava do build quebra se o slug não existir.
@@ -394,7 +403,23 @@ Sessão de SEO, depois da conferência do site no ar (51 guias, 65 páginas, tud
 3. **Resposta direta no topo (busca por IA):** 48 dos 51 resumos respondiam o título nas duas primeiras frases. Os 3 que não respondiam (nome sujo, quando alguém morre, pensão por morte) ganharam o prazo logo na primeira frase, com fatos que já estavam no guia com fonte.
 4. **Amanhã (30/11):** passo a passo em `docs/seo/ligar-contas.md`, seção "Amanhã, 30/11".
 
-## 29/11/2026, parte 24: home nova e leva 7 de guias ("e o que mais? bora evoluir", "Segue com o que tu mesma apontou")
+## 29/11/2026, parte 24: web app primeiro, lojas depois
+Respostas dela à lista do que é dela, pelo coordenador do Acervo.
+- **Foco no web app** ("será focado em web app"): o Acervo estreia no navegador. D-U-N-S, contas Apple e Google, conta Expo e as chaves das lojas no RevenueCat saem da lista de agora e voltam quando o web app tiver venda. O que se perde e o que se ganha, com fonte, em `docs/loja/lancamento.md`, seção "Ordem nova".
+- **E-mail do RevenueCat confirmado** por ela ("confirmei o email"). O RevenueCat fica pras lojas.
+- **Código de ativação da Hotmart aprovado** ("sim", desenho da parte 19). Vira o jeito de cobrar na web: anual e vitalício pela Hotmart, com o afiliado de 40%.
+- **Aberto:** o mensal na web (só anual e vitalício, mensal pela Hotmart com 29% de taxa, ou mensal pela Stripe).
+
+## 29/11/2026, parte 25: código de acesso, assinatura que renova e mensal na estreia
+Respostas dela à proposta de manter e derrubar o acesso, pelo coordenador do Acervo. Desenho técnico em `docs/loja/codigo-de-acesso.md`.
+- **Um código só, sem conta e sem senha** ("pode ser por código de acesso, não?"; depois "concordo"). O código da Hotmart abre o seu Acervo em qualquer aparelho. O código também abre a chave da cifra, e o servidor guarda só uma impressão dele: segue sem ler os dados.
+- **Mensal e anual renovam sozinhos** pela assinatura da Hotmart ("deixa só a renovação automática, sim, viu?"; e, perguntada sobre o anual, "Mensal e anual"). Vitalício segue pagamento único. Cancelar vale até o fim do período pago. Contra a queixa de renovação não esperada: a página de compra e o app dizem que renova, o app mostra a data da próxima cobrança e o caminho de cancelar.
+- **Mensal entra já na estreia** ("mensal já entra"), pela Hotmart: ela fica com R$ 3,77 de R$ 12,97 (29%). A Stripe fica como troca futura; a taxa de cartão dela no Brasil não está na página oficial.
+- **6 aparelhos por código** ("s"); no 7º, a lista de aparelhos pra tirar um antigo.
+- **90 dias de guarda** do pacote cifrado depois que o acesso acaba ("s").
+- **"Seu Acervo"** no lugar de "casa" em todo texto do usuário ("casa? e se a pessoa usar em outro endereço?"), PR #11 e `DESIGN.md` seção 10.
+
+## 29/11/2026, parte 26: home nova e leva 7 de guias ("e o que mais? bora evoluir", "Segue com o que tu mesma apontou")
 Sessão do site. As duas frentes que a auditoria de design e o plano de SEO apontaram, num PR e numa publicação só.
 1. **Home nova, dentro da identidade V2 (skill `impeccable`, contrato em `.impeccable/surfaces/`):** o topo ganhou à direita 3 guias reais em abas (bebê, multa, golpe do Pix), cada um com 4 marcos da linha do tempo reta, o selo, a fonte lida e o botão "Abrir o guia". A linha fica horizontal a partir de 1.100 px e vertical abaixo disso, desenhada pelo GSAP sem esconder texto. A parede de cartões virou "Escolha o momento", com até 4 guias por categoria no computador e abre e fecha no celular, em contorno e sem círculo cheio. O "Por que confiar" mostra um passo de verdade anotado com linha reta e nó azul, mais as contagens tiradas dos dados no build. As chamadas viraram botão de contorno. **A página no celular foi de 23.149 px para 4.907 px; no computador, de 11.379 px para 3.772 px.** Passou por 2 rodadas do revisor de acabamento da `impeccable`, com 0 violação de acessibilidade (axe, WCAG A e AA) no celular e no computador.
 2. **Leva 7, 8 guias novos pela procura do plano de SEO (`docs/seo/dados/autocompletar-lacunas.json`):** alistamento militar (242 sugestões no autocompletar), certidão de antecedentes criminais (217), demissão por justa causa (230), férias CLT (146), revisão da aposentadoria (151), Cadastro Único (256), Juizado Especial (229) e adoção (205). Somam **249** passos, todos lidos na fonte oficial em 29/11/2026. O site passa a ter 59 guias, com 1.299 passos, dos quais 1.260 foram lidos na fonte. Ação de despejo ficou fora porque o guia do aluguel já cobre. IPVA e auxílio-funeral ficaram fora por serem regra de cada estado ou município. Os passos estão no site (inline) e ainda não no app.
