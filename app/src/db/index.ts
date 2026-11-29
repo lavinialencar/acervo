@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 import * as SQLite from 'expo-sqlite';
 import { TipoPrazo } from '../types/modelo';
 
@@ -61,7 +64,48 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       dados TEXT NOT NULL DEFAULT '{}',
       atualizado_em TEXT NOT NULL
     );
+
+    -- Chave-valor pra configuração geral do app (tela de Ajustes, 25/11/2026):
+    -- onboarding_visto, tema. Nunca dado pessoal, por isso não entra no sync.
+    CREATE TABLE IF NOT EXISTS config (
+      chave TEXT PRIMARY KEY,
+      valor TEXT NOT NULL
+    );
   `);
+
+  // Coluna nova em banco que já existia antes de 25/11/2026 (detalhe da
+  // pendência precisa saber de qual guia ela veio pra linkar de volta).
+  // ALTER falha com "duplicate column" se já rodou antes; é o esperado.
+  try {
+    await db.execAsync('ALTER TABLE pendencias ADD COLUMN origem_guia_id TEXT;');
+  } catch {
+    // coluna já existe, segue o jogo
+  }
+}
+
+// Guias > "ainda não temos esse guia" (25/11/2026): guarda o pedido local,
+// sem servidor nenhum por trás ainda — por isso o texto do botão nunca
+// promete aviso, só confirma que foi guardado neste aparelho.
+export async function salvarPedidoGuia(texto: string): Promise<void> {
+  const anteriorStr = await lerConfig('pedidos_guia');
+  const anterior: string[] = anteriorStr ? JSON.parse(anteriorStr) : [];
+  anterior.push(texto);
+  await salvarConfig('pedidos_guia', JSON.stringify(anterior));
+}
+
+export async function lerConfig(chave: string): Promise<string | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ valor: string }>('SELECT valor FROM config WHERE chave = ?', [chave]);
+  return row?.valor ?? null;
+}
+
+export async function salvarConfig(chave: string, valor: string): Promise<void> {
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO config (chave, valor) VALUES (?, ?)
+     ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor`,
+    [chave, valor]
+  );
 }
 
 export interface PendenciaRow {
@@ -71,6 +115,7 @@ export interface PendenciaRow {
   data_vencimento: string;
   tipo_prazo: TipoPrazo;
   origem_no_id: string | null;
+  origem_guia_id?: string | null;
   concluida_em: string | null;
   criado_em: string;
   atualizado_em: string;
@@ -97,10 +142,26 @@ export async function criarPendencia(
   const db = await getDb();
   const agora = new Date().toISOString();
   await db.runAsync(
-    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, concluida_em, criado_em, atualizado_em)
-     VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
-    [p.id, p.titulo, p.descricao, p.data_vencimento, p.tipo_prazo, p.origem_no_id, agora, agora]
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+    [
+      p.id,
+      p.titulo,
+      p.descricao,
+      p.data_vencimento,
+      p.tipo_prazo,
+      p.origem_no_id,
+      p.origem_guia_id ?? null,
+      agora,
+      agora,
+    ]
   );
+}
+
+export async function buscarPendencia(id: string): Promise<PendenciaRow | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<PendenciaRow>('SELECT * FROM pendencias WHERE id = ?', [id]);
+  return row ?? null;
 }
 
 export async function concluirPendencia(id: string): Promise<void> {
@@ -111,6 +172,21 @@ export async function concluirPendencia(id: string): Promise<void> {
     agora,
     id,
   ]);
+}
+
+export async function adiarPendencia(id: string, novaDataIso: string): Promise<void> {
+  const db = await getDb();
+  const agora = new Date().toISOString();
+  await db.runAsync(`UPDATE pendencias SET data_vencimento = ?, atualizado_em = ? WHERE id = ?`, [
+    novaDataIso,
+    agora,
+    id,
+  ]);
+}
+
+export async function apagarPendencia(id: string): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('DELETE FROM pendencias WHERE id = ?', [id]);
 }
 
 // Grava uma pendência vinda de outro aparelho pelo sync. Só sobrescreve se a
@@ -125,8 +201,8 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
   if (local && local.atualizado_em >= p.atualizado_em) return;
 
   await db.runAsync(
-    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, concluida_em, criado_em, atualizado_em)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       p.id,
       p.titulo,
@@ -134,6 +210,7 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
       p.data_vencimento,
       p.tipo_prazo,
       p.origem_no_id,
+      p.origem_guia_id ?? null,
       p.concluida_em,
       p.criado_em,
       p.atualizado_em,
@@ -145,6 +222,16 @@ export interface FichaEmergenciaRow {
   ativa: 0 | 1;
   dados: string;
   atualizado_em: string;
+}
+
+// Ajustes > Apagar todos os dados (25/11/2026). Zera pendências, ficha de
+// emergência e config; nunca mexe no pareamento de sync (desparear é ação
+// separada, já existe em app/src/sync/clienteSync.ts).
+export async function apagarTodosOsDados(): Promise<void> {
+  const db = await getDb();
+  await db.execAsync(
+    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config;'
+  );
 }
 
 export async function lerFichaEmergencia(): Promise<FichaEmergenciaRow | null> {

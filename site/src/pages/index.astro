@@ -1,0 +1,138 @@
+---
+import Base from "../layouts/Base.astro";
+import Filtros from "../components/Filtros.astro";
+import Desenho from "../components/Desenho.astro";
+import ListaEspera from "../components/ListaEspera.astro";
+import ListaGuias from "../components/ListaGuias.astro";
+import { categorias } from "../data/categorias";
+import { guias } from "../guias";
+const porCat = (s: string) => guias.filter((g) => g.categoria === s);
+const destaque = guias[0];
+const dados = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Acervo", url: Astro.site?.toString(), inLanguage: "pt-BR",
+    description: "Guias gratuitos da vida adulta no Brasil: o que fazer, em que prazo e com quais documentos, com a fonte oficial de cada regra." },
+  { "@context": "https://schema.org", "@type": "Organization", name: "Acervo", url: Astro.site?.toString(), logo: new URL("/icone-512.png", Astro.site).toString() },
+];
+---
+<Base titulo="Acervo: guias da vida adulta, com prazo e fonte oficial" descricao="O que fazer quando alguém morre, quando o bebê nasce, quando chega uma multa ou some um documento. Passo a passo, prazo e a lei de cada regra. Grátis." caminho="/" dados={dados}>
+  <Filtros />
+  <section class="miolo heroi">
+    <h1>A papelada da vida adulta, em ordem.</h1>
+    <p>Guias grátis pra quando a vida acontece: o que fazer, até quando e o que levar. Cada prazo traz a lei de onde saiu e a data em que a gente conferiu.</p>
+    <form class="busca" role="search" action="/guias" method="get">
+      <label for="q" class="rot-busca">O que aconteceu?</label>
+      <input id="q" name="q" type="search" placeholder="Ex.: multa, pensão, perdi o RG" autocomplete="off" />
+      <button class="botao" type="submit">Buscar</button>
+    </form>
+  </section>
+
+  <section class="miolo cats" aria-labelledby="cats-t">
+    <h2 id="cats-t">Escolha o momento</h2>
+    <ul role="list">
+      {categorias.map((c) => (
+        <li>
+          <a href={`/categoria/${c.slug}`}>
+            <span class="quadro" aria-hidden="true"><Desenho nome={c.desenho} /></span>
+            <span class="c-n">{c.nome}</span>
+            <span class="c-f">{c.frase}</span>
+            <span class="c-q num">{porCat(c.slug).length ? `${porCat(c.slug).length} ${porCat(c.slug).length === 1 ? "guia" : "guias"}` : "em breve"}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {destaque && (
+    <section class="miolo dest" aria-labelledby="dest-t">
+      <div>
+        <h2 id="dest-t">{destaque.pergunta}</h2>
+        <p>{destaque.resumo}</p>
+        <a class="botao" href={`/guias/${destaque.slug}`}>Abrir o guia</a>
+      </div>
+      <ol class="mini" role="list">
+        {destaque.linha?.marcos.slice(0, 5).map((m) => <li><span class={`no ${m.tipoPrazo}`} aria-hidden="true"></span><strong class="num">{m.quando}</strong><span>{m.titulo}</span></li>)}
+      </ol>
+    </section>
+  )}
+
+  <section class="miolo todos" aria-labelledby="todos-t">
+    <div class="todos-cab"><h2 id="todos-t">Todos os guias</h2><a href="/prazos">Ver todos os prazos numa página</a></div>
+    <ListaGuias lista={guias} />
+  </section>
+
+  <section class="miolo como" aria-labelledby="como-t">
+    <h2 id="como-t">Por que confiar</h2>
+    <ul role="list">
+      <li><h3>A lei, não o achismo</h3><p>Todo prazo mostra a norma e a data em que a gente abriu e leu. O que não deu pra conferir aparece escrito.</p></li>
+      <li><h3>Sem nada pra vender</h3><p>Nenhum guia empurra advogado, crédito ou seguro. Não tem afiliado nem anúncio.</p></li>
+      <li><h3>Organiza, não aconselha</h3><p>A gente mostra o caminho e aponta o órgão oficial. Seu caso continua sendo seu.</p></li>
+    </ul>
+    <a href="/como-fazemos">Como a gente confere cada guia</a>
+  </section>
+
+  <section class="miolo appb" aria-labelledby="appb-t">
+    <div>
+      <h2 id="appb-t">E depois do guia, o Acervo</h2>
+      <p>O app guarda seus documentos no celular, sem conta e sem nuvem, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
+      <a href="/app">Conhecer o app</a>
+    </div>
+    <ListaEspera origem="inicio" />
+  </section>
+</Base>
+<style>
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.heroi{padding-top:72px;padding-bottom:64px}
+.heroi h1{font-size:clamp(44px,8vw,104px);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:11ch}
+.heroi p{font-size:clamp(18px,2vw,22px);color:var(--fraco);max-width:48ch;margin:28px 0 32px;line-height:1.5}
+.rot-busca{flex-basis:100%;font-weight:700;font-size:16px}
+.busca{display:flex;gap:8px;max-width:620px;flex-wrap:wrap}
+.busca input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:15px 18px;border:1.5px solid #CFD1D8;border-radius:14px;background:var(--papel)}
+.busca input:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em}
+.cats{margin-top:40px}
+.cats ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cats li:first-child{grid-column:span 2;grid-row:span 2}
+.cats a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--tinta);border-radius:22px;padding:12px 12px 18px;border:1px solid var(--linha);transition:border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1)}
+.cats a:hover{border-color:var(--no);transform:translateY(-3px)}
+.cats .quadro{aspect-ratio:4/3;margin-bottom:14px}
+.cats li:first-child .quadro{aspect-ratio:auto;flex:1}
+.cats .quadro :global(svg){width:52%}
+.cats li:nth-child(6),.cats li:nth-child(7){grid-column:span 2}
+.cats li:nth-child(6) .quadro,.cats li:nth-child(7) .quadro{aspect-ratio:auto;height:150px}
+.cats li:nth-child(6) .quadro :global(svg),.cats li:nth-child(7) .quadro :global(svg){width:132px;height:132px}
+.c-n{font-weight:800;font-size:20px;letter-spacing:-.02em;padding:0 6px;line-height:1.15;text-wrap:balance}
+.cats li:first-child .c-n{font-size:30px}
+.c-f{color:var(--fraco);font-size:15px;padding:2px 6px 0;line-height:1.45}
+.c-q{margin:10px 6px 0;font-size:13px;font-weight:700;color:var(--no-escuro)}
+.dest{margin-top:110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;background:var(--fosco);border:1px solid var(--linha);border-radius:28px;padding:48px}
+.dest p{color:var(--fraco);font-size:18px;margin:16px 0 26px;max-width:44ch}
+.mini{list-style:none;margin:0;padding:0;position:relative}
+.mini::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:3px;background:var(--tinta);border-radius:3px}
+.mini li{position:relative;display:grid;grid-template-columns:24px 92px minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0}
+.mini .no{width:24px;height:24px;border-radius:50%;border:3px solid var(--tinta);background:#fff;position:relative;top:5px}
+.mini .no.legal{box-shadow:inset 0 0 0 4px #fff;background:var(--legal)}
+.mini .no.pratica{box-shadow:inset 0 0 0 4px #fff;background:var(--verde)}
+.mini strong{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.mini span:last-child{font-weight:600}
+.todos{margin-top:110px}
+.todos-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
+.todos-cab a{font-weight:700}
+.como{margin-top:110px}
+.como ul{list-style:none;margin:28px 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.como h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.como p{color:var(--fraco);margin:0}
+.como > a{font-weight:700}
+.appb{margin-top:110px;background:var(--no);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.appb h2{color:#fff}
+.appb p{color:#E1E5FF;font-size:18px;margin:16px 0 18px;max-width:44ch}
+.appb a{color:#fff;font-weight:700}
+@media (max-width:900px){
+  .cats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cats li:nth-child(6),.cats li:nth-child(7){grid-column:auto}
+  .cats li:nth-child(6) .quadro,.cats li:nth-child(7) .quadro{aspect-ratio:4/3;height:auto}
+  .cats li:nth-child(6) .quadro :global(svg),.cats li:nth-child(7) .quadro :global(svg){width:52%;height:auto}
+  .dest,.appb{grid-template-columns:1fr;padding:32px 24px}
+  .como ul{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:520px){.cats li:first-child{grid-column:span 2;grid-row:auto}.cats li:first-child .quadro{aspect-ratio:16/9}.mini li{grid-template-columns:24px 76px minmax(0,1fr)}}
+</style>

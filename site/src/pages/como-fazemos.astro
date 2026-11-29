@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base titulo="Como o Acervo confere cada guia" descricao="Cada prazo dos guias do Acervo vem da lei ou da norma oficial lida na íntegra, com a data da conferência. O que não foi conferido aparece escrito." caminho="/como-fazemos">
+  <div class="miolo texto">
+    <h1>Como a gente confere cada guia</h1>
+    <p class="lead">Guia da vida adulta lida com prazo que muda dinheiro e direito. Por isso o Acervo segue cinco regras, sempre.</p>
+    <ol class="regras">
+      <li><h2>A fonte primária, lida inteira</h2><p>Um prazo só entra como "prazo da lei" depois que alguém abriu a lei, o decreto ou a página oficial (Planalto, gov.br, Banco Central, Anatel, INPI, TSE) e leu o artigo. Resumo de blog ou de outra IA não conta como leitura.</p></li>
+      <li><h2>Peso certo pra cada prazo</h2><p>Cada passo diz o tipo: <span class="selo legal">prazo da lei</span> quando está escrito em lei, <span class="selo regulamento">regra do órgão</span> quando vem de norma de um órgão, <span class="selo pratica">recomendação</span> quando é orientação sem força de lei. Recomendação nunca aparece como obrigação.</p></li>
+      <li><h2>Data em tudo</h2><p>Todo passo mostra quando a fonte foi consultada. Lei muda: em 2026, por exemplo, mudou a regra do MED do Pix e o teto do MEI.</p></li>
+      <li><h2>Conferência toda semana</h2><p>Toda segunda-feira as páginas oficiais citadas são abertas de novo pra ver se algo mudou. Se mudou, o guia é revisto e ganha data nova. A lista inteira de fontes, guia por guia, está aberta em <a href="/fontes.json">fontes.json</a>.</p></li>
+      <li><h2>O que falta, escrito</h2><p>No fim de cada guia existe a lista "O que ainda não conferimos". Página que bloqueou leitura, número que não deu pra ler no texto original: fica dito, não escondido.</p></li>
+    </ol>
+    <h2 class="h2b">O que o Acervo não faz</h2>
+    <p>Não dá conselho jurídico, não calcula benefício, multa nem imposto, não indica advogado, banco ou seguro, e não ganha comissão de ninguém. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
+    <h2 class="h2b">Licença</h2>
+    <p>O conteúdo dos guias é livre, sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença. A lei citada não tem dono (Lei 9.610/1998, art. 8º, IV).</p>
+    <h2 class="h2b">Achou um erro?</h2>
+    <p>Escreva pra <a href="mailto:contato@lavinialencar.com.br">contato@lavinialencar.com.br</a> com o link do guia e a fonte. Corrigido, o guia ganha data nova.</p>
+  </div>
+</Base>
+<style>
+.texto{max-width:780px;padding-top:56px}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.04em}
+.lead{font-size:20px;color:var(--fraco);margin:20px 0 40px;line-height:1.5}
+.regras{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:30px}
+.regras li{counter-increment:r;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 18px}
+.regras li::before{content:counter(r);grid-row:span 2;width:42px;height:42px;border-radius:50%;background:var(--no);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.regras h2{font-size:22px;font-weight:700}
+.regras p{margin:6px 0 0;color:#33363D;line-height:1.65}
+.h2b{font-size:24px;font-weight:800;margin:56px 0 12px}
+p{color:#33363D;line-height:1.65}
+</style>

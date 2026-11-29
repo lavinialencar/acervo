@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Servidor de sync do Acervo (decisão de 22-23/11/2026, DECISOES.md).
 // Guarda só o blob cifrado de cada "casa" (household) e roteia aparelho pra
 // aparelho por um token. Nunca vê o conteúdo: a chave de cifra fica só nos
@@ -28,13 +31,34 @@ export default {
   },
 };
 
+// Formato do verificador (app/src/sync/pareamento.ts, calcularVerificador):
+// HMAC-SHA256 em hex, 32 bytes = 64 caracteres. Nunca a chave em si.
+const VERIFICADOR_REGEX = /^[0-9a-f]{64}$/;
+
+// Comparação em tempo constante: evita que a diferença de tempo de resposta
+// vaze, byte a byte, se o verificador recebido está certo (ataque de timing).
+// `timingSafeEqual` do Node não existe no runtime do Worker, por isso esta
+// versão manual.
+function compararConstante(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diferenca = 0;
+  for (let i = 0; i < a.length; i++) {
+    diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diferenca === 0;
+}
+
 // Primeiro aparelho: cria a "casa" com o householdId que ele mesmo gerou
 // (app/src/sync/pareamento.ts), recebe de volta um token de aparelho.
 async function pareamentoIniciar(request: Request, env: Env): Promise<Response> {
-  const corpo = await request.json<{ householdId?: string }>().catch(() => null);
+  const corpo = await request.json<{ householdId?: string; verificador?: string }>().catch(() => null);
   const householdId = corpo?.householdId;
+  const verificador = corpo?.verificador;
   if (!householdId || !/^[0-9A-Z]{4,16}$/.test(householdId)) {
     return Response.json({ erro: 'householdId inválido' }, { status: 400 });
+  }
+  if (!verificador || !VERIFICADOR_REGEX.test(verificador)) {
+    return Response.json({ erro: 'verificador inválido' }, { status: 400 });
   }
 
   const existente = await env.DB.prepare('SELECT id FROM households WHERE id = ?').bind(householdId).first();
@@ -45,7 +69,11 @@ async function pareamentoIniciar(request: Request, env: Env): Promise<Response> 
   const agora = new Date().toISOString();
   const deviceToken = crypto.randomUUID();
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO households (id, criado_em) VALUES (?, ?)').bind(householdId, agora),
+    env.DB.prepare('INSERT INTO households (id, verificador, criado_em) VALUES (?, ?, ?)').bind(
+      householdId,
+      verificador,
+      agora
+    ),
     env.DB.prepare('INSERT INTO devices (token, household_id, criado_em) VALUES (?, ?, ?)').bind(
       deviceToken,
       householdId,
@@ -58,16 +86,23 @@ async function pareamentoIniciar(request: Request, env: Env): Promise<Response> 
 
 // Segundo aparelho (e seguintes): entra numa casa que já existe, a partir do
 // householdId que tirou do código de pareamento que o primeiro aparelho
-// mostrou.
+// mostrou. Exige também o verificador (prova de que tem a chave, não só o
+// id): achado de segurança de 26/11/2026, ver comentário em `households`
+// na migration e `calcularVerificador` em app/src/sync/pareamento.ts.
 async function pareamentoEntrar(request: Request, env: Env): Promise<Response> {
-  const corpo = await request.json<{ householdId?: string }>().catch(() => null);
+  const corpo = await request.json<{ householdId?: string; verificador?: string }>().catch(() => null);
   const householdId = corpo?.householdId;
-  if (!householdId) {
-    return Response.json({ erro: 'householdId inválido' }, { status: 400 });
+  const verificador = corpo?.verificador;
+  if (!householdId || !verificador) {
+    return Response.json({ erro: 'householdId ou verificador inválido' }, { status: 400 });
   }
 
-  const casa = await env.DB.prepare('SELECT id FROM households WHERE id = ?').bind(householdId).first();
-  if (!casa) {
+  const casa = await env.DB.prepare('SELECT verificador FROM households WHERE id = ?')
+    .bind(householdId)
+    .first<{ verificador: string }>();
+  // Mesma mensagem de erro pra id inexistente e pra verificador errado: não
+  // dá pra um atacante descobrir, só pela resposta, se chegou a acertar o id.
+  if (!casa || !compararConstante(casa.verificador, verificador)) {
     return Response.json({ erro: 'Código de pareamento não encontrado.' }, { status: 404 });
   }
 

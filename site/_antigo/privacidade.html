@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acervo — política de privacidade</title>
+<meta name="description" content="O que o Acervo guarda, onde fica e quem tem acesso. Sem conta, sem anúncio, sem venda de dado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #15171C;
+    --papel: #FFFFFF;
+    --papel-fosco: #FAFAFB;
+    --papel-fosco-forte: #F4F4F6;
+    --linha: #ECECEF;
+    --texto-fraco: #5B5F68;
+    --texto-fraco-mais: #8A8D94;
+    --no: #3A4DE8;
+    --no-confirmado: #1F9D6C;
+    --no-atencao: #E2A33B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--papel);
+    color: var(--tinta);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 24px 0;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); }
+  .marca span { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+
+  main { padding: 40px 0 64px; }
+  h1 {
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 8px;
+  }
+  .atualizado { color: var(--texto-fraco-mais); font-size: 13px; margin: 0 0 40px; }
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 40px 0 12px;
+  }
+  p { font-size: 15.5px; line-height: 1.65; color: var(--texto-fraco); margin: 0 0 14px; }
+  p strong { color: var(--tinta); font-weight: 600; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { font-size: 15.5px; line-height: 1.65; color: var(--texto-fraco); margin-bottom: 6px; }
+  .resumo {
+    background: var(--papel-fosco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 28px 0 8px;
+  }
+  .resumo p:last-child { margin-bottom: 0; }
+  a { color: var(--no); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer {
+    padding: 40px 24px 56px;
+    text-align: center;
+    color: var(--texto-fraco-mais);
+    font-size: 13px;
+  }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="marca" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 104 104" aria-hidden="true">
+      <line x1="30" y1="34" x2="58" y2="22" stroke="#15171C" stroke-width="5"/>
+      <line x1="30" y1="34" x2="34" y2="68" stroke="#15171C" stroke-width="5"/>
+      <line x1="58" y1="22" x2="78" y2="46" stroke="#15171C" stroke-width="5"/>
+      <line x1="34" y1="68" x2="62" y2="82" stroke="#15171C" stroke-width="5"/>
+      <circle cx="30" cy="34" r="6" fill="#15171C"/>
+      <circle cx="58" cy="22" r="6" fill="#15171C"/>
+      <circle cx="78" cy="46" r="7" fill="#15171C"/>
+      <circle cx="34" cy="68" r="7" fill="#15171C"/>
+      <circle cx="62" cy="82" r="6" fill="#15171C"/>
+    </svg>
+    <span>Acervo</span>
+  </a>
+</header>
+
+<main class="wrap">
+  <h1>Política de privacidade</h1>
+  <p class="atualizado">Última atualização: 26 de novembro de 2026.</p>
+
+  <div class="resumo">
+    <p><strong>Resumo, antes do texto todo:</strong> o Acervo guarda sua papelada só no seu aparelho. Não existe conta, não pede e-mail, não guarda senha. Não tem anúncio, não vende dado, não usa ferramenta de análise ou rastreio de terceiro. A sincronização entre aparelhos é opcional, paga, e cifrada de ponta a ponta: nem quem opera o serviço consegue ler o conteúdo.</p>
+  </div>
+
+  <h2>O que o Acervo guarda</h2>
+  <p>Tudo que você digita no app (eventos marcados, pendências, datas, anotações) fica salvo num banco de dados local, dentro do próprio aparelho, da mesma forma que um app de notas guarda localmente. O Acervo não exige e-mail, telefone, nome ou qualquer cadastro para funcionar. Não existe tela de login.</p>
+
+  <h2>Ficha de emergência</h2>
+  <p>A ficha de emergência é a única parte do app pensada para guardar dado sensível de saúde, e é opt-in: só existe se você preencher. Por decisão de projeto, <strong>a ficha de emergência nunca sai do aparelho</strong>, mesmo que a sincronização esteja ativada. Ela nunca é enviada a nenhum servidor.</p>
+
+  <h2>Sincronização entre aparelhos (serviço pago, opcional)</h2>
+  <p>O app funciona inteiro, pra sempre, sem pagar nada. Quem quiser usar o Acervo em mais de um aparelho pode ativar a sincronização paga. Antes de qualquer dado sair do aparelho, ele é cifrado (AES-256-GCM) com uma chave que só existe nos seus próprios aparelhos; o servidor de sincronização guarda e repassa blocos cifrados, sem conseguir ler o conteúdo. O pareamento entre aparelhos usa um código único gerado na hora, não uma conta com e-mail e senha.</p>
+  <p>O código do servidor de sincronização é aberto (licença AGPL-3.0) e pode ser auto-hospedado por quem preferir não usar o serviço oficial.</p>
+
+  <h2>O que o Acervo não faz</h2>
+  <ul>
+    <li>Não tem anúncio, de nenhum tipo.</li>
+    <li>Não vende, aluga ou compartilha dado com ninguém.</li>
+    <li>Não usa ferramenta de análise de uso, rastreio ou métrica de terceiro (nenhum SDK de analytics, propaganda ou "crash report" de terceiro está presente no app).</li>
+    <li>Não lê, acessa nem faz backup automático do conteúdo pra nenhum servidor, a não ser que você ative a sincronização paga, e mesmo assim só o conteúdo cifrado trafega.</li>
+  </ul>
+
+  <h2>Apagar seus dados</h2>
+  <p>Em Ajustes, "Apagar todos os dados" remove tudo do aparelho na hora. Quem usa a sincronização paga também pode pedir a remoção do que está guardado no servidor, escrevendo para o contato abaixo.</p>
+
+  <h2>Código aberto</h2>
+  <p>O Acervo é mantido em código aberto: o app sob licença GPL-3.0 e o servidor de sincronização sob AGPL-3.0. Qualquer pessoa pode ler o código e confirmar o que está escrito aqui.</p>
+
+  <h2>Contato</h2>
+  <p>Dúvida sobre esta política, ou pedido de remoção de dado da sincronização: <a href="mailto:contato@lavinialencar.com.br">contato@lavinialencar.com.br</a>.</p>
+</main>
+
+<footer>
+  <p>Acervo. Feito no Brasil, pra ser usado em português.</p>
+  <p>Sem anúncio, sem afiliado, sem indicação paga.</p>
+</footer>
+
+</body>
+</html>

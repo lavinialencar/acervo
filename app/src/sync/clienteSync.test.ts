@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 jest.mock('expo-crypto', () => ({
   getRandomBytesAsync: async (n: number) => new Uint8Array(require('crypto').randomBytes(n)),
 }));
@@ -52,29 +55,33 @@ beforeEach(() => {
 });
 
 describe('pareamento', () => {
-  it('primeiro aparelho: chama /pareamento/iniciar e salva o estado', async () => {
+  it('primeiro aparelho: chama /pareamento/iniciar com o verificador e salva o estado', async () => {
     (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ deviceToken: 'token-1' }));
 
     const { codigoParaCompartilhar } = await parearComoPrimeiroAparelho(BASE_URL);
 
     expect(codigoParaCompartilhar.startsWith('ACV-')).toBe(true);
-    expect(globalThis.fetch).toHaveBeenCalledWith(
-      `${BASE_URL}/pareamento/iniciar`,
-      expect.objectContaining({ method: 'POST' })
-    );
+    const [, opcoes] = (globalThis.fetch as jest.Mock).mock.calls[0];
+    expect(opcoes.method).toBe('POST');
+    const corpo = JSON.parse(opcoes.body);
+    expect(corpo.householdId).toBeDefined();
+    expect(corpo.verificador).toMatch(/^[0-9a-f]{64}$/);
     expect(await estaPareado()).toBe(true);
   });
 
-  it('segundo aparelho: interpreta o código e chama /pareamento/entrar', async () => {
+  it('segundo aparelho: interpreta o código e chama /pareamento/entrar com o mesmo verificador do primeiro', async () => {
     (globalThis.fetch as jest.Mock)
       .mockResolvedValueOnce(respostaJson({ deviceToken: 'token-primeiro' })) // primeiro aparelho gera
       .mockResolvedValueOnce(respostaJson({ deviceToken: 'token-segundo' })); // segundo aparelho entra
 
     const { codigoParaCompartilhar } = await parearComoPrimeiroAparelho(BASE_URL);
+    const corpoPrimeiro = JSON.parse((globalThis.fetch as jest.Mock).mock.calls[0][1].body);
     await desparear(); // simula ser outro aparelho, sem o estado do primeiro
 
     await parearComCodigo(codigoParaCompartilhar, BASE_URL);
 
+    const corpoSegundo = JSON.parse((globalThis.fetch as jest.Mock).mock.calls[1][1].body);
+    expect(corpoSegundo.verificador).toBe(corpoPrimeiro.verificador);
     expect(await estaPareado()).toBe(true);
   });
 

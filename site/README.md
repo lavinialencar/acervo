@@ -1,0 +1,24 @@
+# Site de guias do Acervo
+
+Astro estático + GSAP, servido pelo Cloudflare Pages (`acervo-1ys.pages.dev`). Decisões em `../DECISOES.md` (29/11/2026).
+
+| Endereço | Arquivo |
+|---|---|
+| `/` | `src/pages/index.astro` |
+| `/guias`, `/guias/<slug>` | `src/pages/guias/`, modelo em `src/components/GuiaPagina.astro` |
+| `/categoria/<slug>` | `src/pages/categoria/[slug].astro`, lista em `src/data/categorias.ts` |
+| `/app`, `/como-fazemos`, `/privacidade` | `src/pages/` |
+| `/sitemap.xml`, `/llms.txt`, `/llms-full.txt` | gerados de `src/guias/` |
+| `/fontes.json` (e `fontes.json` no repo) | `src/pages/fontes.json.ts`, gerado no build; lido pela conferência semanal |
+| `/api/espera` | `functions/api/espera.js` (lista de espera, Brevo) |
+
+## Guia novo
+1. Um arquivo `src/guias/<slug>.ts` exportando `guia` (modelo em `src/data/tipos.ts`). Entra sozinho no site, no sitemap e no `llms.txt`.
+2. Passo que existe no app usa `de: "<título do passo no app>"`: fonte, tipo de prazo e data vêm de `../app/src/data/guias/`. Passo sem `de` precisa de fonte completa.
+3. `npm run build` quebra se um `de` não existir.
+
+## Rodar e publicar
+- `npm install`, `npm run dev` (porta 4321) ou `npm run build`.
+- Publicar: `npx wrangler pages deploy dist --project-name acervo`.
+- Lista de espera: no projeto do Pages, variáveis `BREVO_API_KEY` (segredo) e `BREVO_LISTA_ID`.
+- Bing: depois de publicar, mandar as URLs pro IndexNow com a chave de `public/<chave>.txt`.

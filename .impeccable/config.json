@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-26T10:17:05.643Z",
+        "reason": "Design System Freela aprovado usa Inter em todo o site, decisão de marca já fechada (ver memory reference-design-system-freela)"
+      }
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Alert } from 'react-native';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
-import { cor, raio } from '../theme/tokens';
+import { TelaErro } from '../components/TelaErro';
+import { cor, fonte, raio } from '../theme/tokens';
 import { mostrarNotificacaoFichaEmergencia, removerNotificacaoFichaEmergencia } from '../notificacoes/fichaEmergencia';
 import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaIOS';
 
@@ -22,16 +23,22 @@ export function FichaEmergenciaScreen() {
   const [ativa, setAtiva] = useState(false);
   const [dados, setDados] = useState<Record<string, string>>({});
   const [carregado, setCarregado] = useState(false);
+  const [erro, setErro] = useState(false);
 
-  useEffect(() => {
-    lerFichaEmergencia().then((row) => {
-      if (row) {
-        setAtiva(!!row.ativa);
-        setDados(JSON.parse(row.dados));
-      }
-      setCarregado(true);
-    });
-  }, []);
+  function carregar() {
+    setErro(false);
+    lerFichaEmergencia()
+      .then((row) => {
+        if (row) {
+          setAtiva(!!row.ativa);
+          setDados(JSON.parse(row.dados));
+        }
+        setCarregado(true);
+      })
+      .catch(() => setErro(true));
+  }
+
+  useEffect(carregar, []);
 
   async function salvar() {
     await salvarFichaEmergencia(ativa, dados);
@@ -56,6 +63,7 @@ export function FichaEmergenciaScreen() {
     Alert.alert('Salvo', 'Ficha de emergência atualizada. Fica só neste aparelho.');
   }
 
+  if (erro) return <TelaErro onTentarDeNovo={carregar} />;
   if (!carregado) {
     return <View style={styles.container} />;
   }
@@ -109,7 +117,7 @@ export function FichaEmergenciaScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { padding: 20, paddingBottom: 48 },
-  titulo: { fontSize: 24, fontWeight: '800', letterSpacing: -0.2, color: cor.tinta },
+  titulo: { fontSize: 24, fontFamily: fonte.extraNegrito, letterSpacing: -0.2, color: cor.tinta },
   aviso: { fontSize: 13, color: '#B9801E', marginTop: 8, marginBottom: 16, lineHeight: 18 },
   linhaAtiva: {
     flexDirection: 'row',
@@ -121,7 +129,7 @@ const styles = StyleSheet.create({
     borderColor: cor.linha,
     marginBottom: 16,
   },
-  linhaAtivaTexto: { fontSize: 15, fontWeight: '600', color: cor.tinta },
+  linhaAtivaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
   campo: { marginBottom: 14 },
   rotulo: { fontSize: 12, color: cor.textoFraco, marginBottom: 4 },
   input: {
@@ -150,5 +158,5 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
   },
-  botaoSalvarTexto: { color: cor.papel, fontWeight: '600', fontSize: 15 },
+  botaoSalvarTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 15 },
 });

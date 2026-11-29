@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+// Conteúdo do guia (passos, prazos, fontes) sob CC BY-SA 4.0, ver README.md "Licenças".
+
 import { Guia } from '../../types/modelo';
 
 // Fonte: docs/pesquisa/guia-pensao-morte-inventario.md, reconferido em fonte
@@ -69,26 +73,46 @@ export const guiaPensaoMorteInventario: Guia = {
     {
       titulo: 'Concluir o inventário',
       tipoPrazo: 'legal',
-      descricao: 'O inventário precisa terminar em até 12 meses do óbito, prorrogáveis pelo juiz.',
+      descricao: 'Depois de aberto, o inventário precisa terminar nos 12 meses seguintes. O juiz pode prorrogar.',
       fonte: 'CPC (Lei 13.105/2015), art. 611',
       url: 'http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm',
       consultadoEm: '2026-11-18',
-      prazoMesesAPartirDoEvento: 12,
+      // Sem prazoMesesAPartirDoEvento de propósito: o art. 611 diz "ultimando-se nos 12
+      // meses subsequentes" à instauração, não ao óbito. A data de abertura não é a do
+      // evento marcado, então este passo fica só pra consulta (correção de 29/11/2026).
     },
     {
-      titulo: 'Inventário extrajudicial só sem testamento',
+      titulo: 'Inventário em cartório: a regra do CPC',
       tipoPrazo: 'legal',
       descricao:
-        'Pra fazer o inventário em cartório (mais rápido), todos os herdeiros precisam ser capazes, estar de acordo, e não pode haver testamento. Havendo testamento ou herdeiro incapaz, é sempre judicial, sem exceção na lei.',
+        'Pelo CPC, o inventário pode ser feito em cartório (mais rápido) quando todos os herdeiros são capazes e estão de acordo; havendo testamento ou herdeiro incapaz, a lei manda pra Justiça. Desde 2024 uma resolução do CNJ abriu exceções pra esses dois casos (próximo passo).',
       fonte: 'CPC, art. 610; Lei 11.441/2007',
       url: 'http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm',
       consultadoEm: '2026-11-18',
     },
     {
+      titulo: 'Exceções do CNJ: herdeiro menor e testamento',
+      tipoPrazo: 'regulamento',
+      descricao:
+        'Com herdeiro menor ou incapaz, dá pra fazer em cartório se a parte dele for paga em fração de cada bem e o Ministério Público concordar; os bens dele não podem ser vendidos nesse ato. Com testamento, dá se todos tiverem advogado, forem capazes e concordarem, e o juiz tiver autorizado na ação de abertura do testamento, com sentença definitiva. Se o testamento reconhece filho, continua sendo na Justiça.',
+      fonte: 'Resolução CNJ 35/2007, arts. 12-A e 12-B (incluídos pela Resolução CNJ 571/2024)',
+      url: 'https://atos.cnj.jus.br/atos/detalhar/179',
+      consultadoEm: '2026-11-29',
+    },
+    {
+      titulo: 'Cartório não exige o ITCMD pago antes da escritura',
+      tipoPrazo: 'regulamento',
+      descricao:
+        'Desde agosto de 2026, a escritura de inventário não depende de provar que o ITCMD já foi pago. As partes declaram que sabem do imposto, e se ele não foi pago o tabelião avisa o fisco do estado em 5 dias. O imposto continua devido.',
+      fonte: 'Resolução CNJ 35/2007, art. 15 (redação da Resolução CNJ 695/2026)',
+      url: 'https://atos.cnj.jus.br/atos/detalhar/179',
+      consultadoEm: '2026-11-29',
+    },
+    {
       titulo: 'ITCMD: imposto estadual, sem valor calculado aqui',
       tipoPrazo: 'regulamento',
       descricao:
-        'Cada estado tem sua própria alíquota e prazo pro ITCMD, até o teto nacional de 8%. O Acervo nunca calcula o valor, só aponta que existe e que atrasar o inventário pode gerar multa sobre esse imposto.',
+        'Cada estado tem sua própria alíquota e prazo pro ITCMD, até um teto nacional fixado pelo Senado. O Acervo nunca calcula o valor, só aponta que existe e que atrasar o inventário pode gerar multa sobre esse imposto.',
       fonte: 'Resolução do Senado Federal nº 9/1992; EC 132/2023',
       url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm',
       consultadoEm: '2026-11-18',

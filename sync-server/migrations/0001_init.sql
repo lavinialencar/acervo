@@ -4,6 +4,10 @@
 
 CREATE TABLE IF NOT EXISTS households (
   id TEXT PRIMARY KEY,
+  -- HMAC-SHA256 da chave de cifra (app/src/sync/pareamento.ts,
+  -- calcularVerificador), nunca a chave em si. Prova que quem está entrando
+  -- tem a chave, não só o id (achado de segurança de 26/11/2026).
+  verificador TEXT NOT NULL,
   criado_em TEXT NOT NULL
 );
 

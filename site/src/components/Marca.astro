@@ -1,0 +1,16 @@
+---
+// Símbolo do Acervo (grafo de 5 nós, DESIGN.md seção 4) + nome. Chapado, sem gradiente.
+interface Props { tamanho?: number }
+const { tamanho = 28 } = Astro.props;
+---
+<span class="marca">
+  <svg width={tamanho} height={tamanho} viewBox="0 0 100 100" aria-hidden="true" fill="none">
+    <g stroke="#15171C" stroke-width="5" stroke-linecap="round"><line x1="27" y1="33" x2="55" y2="21"/><line x1="27" y1="33" x2="31" y2="67"/><line x1="31" y1="67" x2="67" y2="75"/><line x1="55" y1="21" x2="75" y2="47"/><line x1="75" y1="47" x2="67" y2="75"/></g>
+    <circle cx="27" cy="33" r="11" fill="#3A4DE8"/><circle cx="55" cy="21" r="8" fill="#15171C"/><circle cx="75" cy="47" r="9" fill="#1F9D6C"/><circle cx="67" cy="75" r="10" fill="#E2A33B"/><circle cx="31" cy="67" r="8" fill="#15171C"/>
+  </svg>
+  <span class="nome">Acervo</span>
+</span>
+<style>
+.marca{display:inline-flex;align-items:center;gap:9px}
+.nome{font-weight:800;font-size:19px;letter-spacing:-.025em;color:var(--tinta)}
+</style>

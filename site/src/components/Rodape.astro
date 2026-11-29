@@ -1,0 +1,42 @@
+---
+import Marca from "./Marca.astro";
+import { categorias } from "../data/categorias";
+const ano = new Date().getFullYear();
+---
+<footer class="rodape nao-imprime">
+  <div class="miolo grade">
+    <div class="sobre">
+      <Marca />
+      <p>Guias gratuitos da vida adulta no Brasil. A gente organiza e aponta a fonte oficial de cada prazo. Não é conselho jurídico.</p>
+    </div>
+    <div>
+      <h2>Guias por assunto</h2>
+      <ul>{categorias.map((c) => <li><a href={`/categoria/${c.slug}`}>{c.nome}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Acervo</h2>
+      <ul>
+        <li><a href="/prazos">Todos os prazos</a></li>
+        <li><a href="/app">O app</a></li>
+        <li><a href="/como-fazemos">Como conferimos cada guia</a></li>
+        <li><a href="/privacidade">Privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="miolo fim">
+    <p>Conteúdo dos guias sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar e adaptar, citando o Acervo e mantendo a mesma licença. Lei e norma oficial não têm dono. © {ano} Acervo.</p>
+  </div>
+</footer>
+<style>
+.rodape{margin-top:120px;border-top:1px solid var(--linha);background:var(--fosco);padding:56px 0 28px;font-size:15px}
+.grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.sobre p{color:var(--fraco);max-width:38ch;margin-top:14px}
+h2{font-size:14px;font-weight:700;letter-spacing:0;margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+a{color:var(--fraco);text-decoration:none}
+a:hover{color:var(--no-escuro);text-decoration:underline}
+.fim{margin-top:40px;padding-top:20px;border-top:1px solid var(--linha)}
+.fim p{color:var(--fraco-mais);font-size:13.5px;margin:0;max-width:90ch}
+.fim a{text-decoration:underline}
+@media (max-width:720px){.grade{grid-template-columns:1fr 1fr}.sobre{grid-column:1/-1}}
+</style>

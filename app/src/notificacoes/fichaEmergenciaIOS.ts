@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Tela de bloqueio no iOS: widget nativo de verdade (WidgetKit, família
 // accessoryRectangular/accessoryInline), ver targets/widget/widgets.swift.
 // Esse módulo só escreve no App Group compartilhado; quem lê e desenha é o

@@ -1,0 +1,218 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Conteúdo curado pelo Acervo. Passos com `de` vêm de app/src/data/guias/marcaSociedade.ts
+// (reconferido na fonte em 18/11/2026). Os inline seguem docs/pesquisa/guia-marca-e-sociedade.md:
+// exame de mérito, concessão, recurso e Coletor Nacional são [li na fonte]; busca prévia, classe,
+// pedido e a diferença entre marca, nome empresarial e domínio são [terceiro], por isso entram como orientação.
+// O MEI fica no guia virei-autonomo-mei-e-carne-leao. Nenhum valor de taxa do INPI é citado.
+// O art. 195 da Lei 9.279/1996 não tipifica o uso indevido do "®": o guia não diz que é crime.
+import type { GuiaSite } from "../data/tipos";
+import { guiaMarcaSociedade as app } from "../../../app/src/data/guias/marcaSociedade";
+
+const INPI_GUIA = { nome: "INPI, Guia Básico do Pedido de Marca", url: "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf", consultadoEm: "2026-11-18", status: "lido" as const };
+const TERCEIROS = { nome: "Orientação de terceiros, sem norma do INPI lida", consultadoEm: "2026-10-05", status: "orientacao" as const };
+const CNPJ_GOV = { nome: "gov.br, Inscrever ou atualizar CNPJ", url: "https://www.gov.br/pt-br/servicos/inscrever-ou-atualizar-cadastro-nacional-de-pessoas-juridicas", consultadoEm: "2026-11-18", status: "lido" as const };
+const INPI = { nome: "INPI, pelo site do órgão" };
+
+export const guia: GuiaSite = {
+  slug: "como-registrar-marca-no-inpi",
+  ordem: 13,
+  categoria: "trabalho-e-renda",
+  app,
+  pergunta: "Como registrar marca no INPI, passo a passo",
+  tituloSeo: "Como registrar marca no INPI: passo a passo e prazos",
+  descricao: "Exigência formal em 5 dias, oposição em 60 dias da publicação, recurso em 60 dias e registro que vale 10 anos. Cada prazo com a fonte do INPI ou da lei.",
+  resumo: "O pedido de marca passa por exame, publicação e decisão do INPI, e cada etapa tem um prazo pra responder. Aqui está a ordem, com a fonte de cada prazo, e o que muda se você também vai abrir uma empresa.",
+  publicadoEm: "2026-11-29",
+  conferidoEm: "2026-11-18",
+  desenho: "documento",
+  pressa: [
+    { ancora: "pedido", titulo: "Quero registrar", sub: "busca, classe e pedido" },
+    { ancora: "exame", titulo: "Meu pedido já está no INPI", sub: "exigência, oposição e decisão" },
+    { ancora: "renovacao", titulo: "Já tenho a marca", sub: "validade e renovação" },
+    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos em ordem" },
+  ],
+  linha: {
+    titulo: "A linha do tempo, a partir da publicação do pedido na Revista do INPI",
+    rotuloData: "Quando o pedido saiu na Revista da Propriedade Industrial?",
+    nota: "Só o prazo de oposição conta da publicação. Os outros dependem de uma exigência, de uma oposição, da decisão ou da concessão, por isso aparecem sem dia calculado. Nada sai do seu aparelho.",
+    marcos: [
+      { quando: "5 dias, se houver exigência", titulo: "Cumprir a exigência formal, se houver", tipoPrazo: "regulamento", ancora: "exame" },
+      { quando: "60 dias", dias: 60, titulo: "Termina o prazo de oposição de terceiros", tipoPrazo: "regulamento", ancora: "exame" },
+      { quando: "60 dias, se houver oposição ou exigência", titulo: "Responder a oposição ou a exigência de mérito", tipoPrazo: "regulamento", ancora: "exame" },
+      { quando: "60 dias, se for negado", titulo: "Recorrer, se o pedido for negado", tipoPrazo: "regulamento", ancora: "exame" },
+      { quando: "10 anos da concessão", titulo: "O registro vence: renovar no último ano", tipoPrazo: "legal", ancora: "renovacao" },
+      { quando: "6 meses depois do vencimento", titulo: "Último prazo pra renovar, com taxa adicional", tipoPrazo: "legal", ancora: "renovacao" },
+    ],
+  },
+  secoes: [
+    {
+      id: "pedido",
+      curto: "O pedido",
+      titulo: "Antes e durante o pedido",
+      intro: "Estas três primeiras etapas vêm de orientação de terceiros: não lemos uma norma do INPI que as descreva. A partir do exame, os prazos estão no guia publicado pelo próprio INPI.",
+      passos: [
+        {
+          titulo: "Pesquisar se a marca já existe",
+          texto: "Antes de pedir, dá pra pesquisar na base pública do INPI se já existe marca igual ou parecida na mesma classe. Não é obrigatório. Quem orienta sobre o tema costuma chamar essa busca de etapa mais importante.",
+          tipoPrazo: "sem_prazo",
+          onde: { nome: "Busca do INPI", url: "https://busca.inpi.gov.br" },
+          fonte: TERCEIROS,
+        },
+        {
+          titulo: "Escolher a classe da marca",
+          texto: "O Brasil segue a Classificação de Nice, com 45 classes: 34 de produto e 11 de serviço. A marca vale no país todo, mas só na classe pedida. É a classe que define em que ramo ela fica protegida.",
+          tipoPrazo: "sem_prazo",
+          fonte: TERCEIROS,
+        },
+        {
+          titulo: "Fazer o pedido e pagar a taxa",
+          texto: "O pedido é feito num formulário on-line do INPI, com o pagamento de uma taxa, que o INPI chama de retribuição. Guarde o comprovante. A gente não cita valor: confira no site do INPI.",
+          tipoPrazo: "sem_prazo",
+          onde: INPI,
+          fonte: TERCEIROS,
+        },
+      ],
+    },
+    {
+      id: "exame",
+      curto: "Exame",
+      titulo: "Depois do pedido: exame, publicação e decisão",
+      intro: "Os prazos desta parte estão no Guia Básico do Pedido de Marca, publicado pelo INPI. São prazos do procedimento do INPI. Não achamos um prazo oficial pra o pedido inteiro terminar.",
+      passos: [
+        {
+          de: "Exigência formal do INPI",
+          titulo: "Se faltar algo: 5 dias pra cumprir a exigência formal",
+          prazo: "5 dias",
+          texto: "Primeiro o INPI confere se o pedido está completo. Se faltar algo, ele publica uma exigência formal. São 5 dias pra cumprir. Sem resposta, o pedido é considerado inexistente.",
+        },
+        {
+          de: "Publicação e oposição de terceiro",
+          titulo: "Publicação na Revista e 60 dias pra oposição",
+          prazo: "60 dias",
+          onde: { nome: "Revista da Propriedade Industrial (RPI), no site do INPI" },
+          texto: "O pedido é publicado na Revista da Propriedade Industrial, a RPI. A partir da publicação, outras pessoas têm 60 dias pra contestar, o que se chama oposição. Se alguém se opuser, você tem outros 60 dias pra responder.",
+        },
+        {
+          titulo: "Exame de mérito: 60 dias pra responder uma exigência",
+          texto: "Depois o INPI analisa se a marca pode ser registrada. Se ele fizer uma exigência nessa fase, o prazo pra responder também é de 60 dias. Sem resposta, o pedido é arquivado.",
+          prazo: "60 dias",
+          tipoPrazo: "regulamento",
+          fonte: INPI_GUIA,
+        },
+        {
+          titulo: "Marca aprovada: pagar a taxa de concessão",
+          texto: "Se o pedido for deferido, sai a concessão do registro. Pra ele entrar em vigor, é preciso pagar a taxa de concessão. O prazo pra esse pagamento não está na nossa pesquisa: confira no aviso do INPI.",
+          tipoPrazo: "regulamento",
+          fonte: INPI_GUIA,
+        },
+        {
+          titulo: "Pedido negado: 60 dias pra recorrer",
+          texto: "Se o INPI indeferir o pedido, cabe recurso em 60 dias.",
+          prazo: "60 dias",
+          tipoPrazo: "regulamento",
+          fonte: INPI_GUIA,
+        },
+      ],
+    },
+    {
+      id: "renovacao",
+      curto: "Validade",
+      titulo: "Depois de concedida: validade e renovação",
+      intro: "Estes prazos estão na própria Lei de Propriedade Industrial, a Lei 9.279/1996.",
+      passos: [
+        {
+          de: "Validade do registro de marca",
+          titulo: "A marca vale 10 anos",
+          prazo: "10 anos",
+          texto: "O registro vale 10 anos, contados da concessão. Dá pra prorrogar por períodos iguais, sem limite de vezes.",
+        },
+        {
+          de: "Renovar antes de vencer, ou nos 6 meses de graça",
+          titulo: "Renovar no último ano, ou nos 6 meses seguintes",
+          prazo: "último ano de vigência",
+          onde: INPI,
+          texto: "O pedido de renovação é feito durante o último ano dos 10. Se esse prazo passar, ainda dá pra pedir nos 6 meses seguintes ao vencimento, pagando uma taxa adicional.",
+        },
+      ],
+    },
+    {
+      id: "simbolo",
+      curto: "® e TM",
+      titulo: "O símbolo ® e o TM",
+      passos: [
+        {
+          de: "Usar \"®\" sem registro concedido",
+          titulo: "Usar ® antes do registro sair",
+          texto: "Nem a lei nem as fontes que lemos obrigam a usar ® ou TM. A Lei de Propriedade Industrial não tem um artigo que torne crime usar ® sem ter o registro concedido. A leitura mais defensável, só em tese, é a de publicidade enganosa pelo Código de Defesa do Consumidor, porque o símbolo comunica uma proteção que ainda não existe. Essa aplicação ao ® não foi conferida.",
+        },
+      ],
+    },
+    {
+      id: "empresa",
+      curto: "Empresa",
+      titulo: "Se você também vai abrir uma empresa",
+      intro: "Marca, nome da empresa e domínio do site são três registros diferentes, em lugares diferentes. Um não substitui o outro. Se a empresa for MEI, veja o guia do autônomo e do MEI.",
+      passos: [
+        {
+          titulo: "Nome na Junta e domínio não protegem a marca",
+          texto: "A marca é registrada no INPI e vale no país todo, na classe pedida. O nome da empresa fica na Junta Comercial do estado e, em regra, vale só no estado. O domínio é registrado no Registro.br e protege só o endereço do site. Ter o nome aprovado na Junta não garante usar esse nome como marca.",
+          tipoPrazo: "sem_prazo",
+          fonte: { ...TERCEIROS, nome: "Orientação de terceiros, sem artigo de lei conferido" },
+        },
+        {
+          titulo: "O CNPJ começa pelo Coletor Nacional da Redesim",
+          texto: "O pedido de CNPJ começa pelo Documento Básico de Entrada, o DBE, gerado no Coletor Nacional da Redesim. Segundo a página oficial, todas as Juntas Comerciais estão integradas à Redesim: a própria Junta faz o cadastro no CNPJ junto com o registro da empresa. O MEI tem caminho próprio, pelo Portal do Empreendedor.",
+          tipoPrazo: "sem_prazo",
+          onde: { nome: "gov.br, inscrição no CNPJ", url: CNPJ_GOV.url },
+          fonte: CNPJ_GOV,
+        },
+        {
+          de: "Junta Comercial decidir registro de LTDA",
+          titulo: "A Junta tem 2 dias úteis pra decidir a LTDA",
+          prazo: "2 dias úteis",
+          onde: { nome: "Junta Comercial do seu estado" },
+          texto: "Com o pedido completo, a Junta Comercial tem 2 dias úteis pra decidir o registro de uma sociedade limitada. Sociedade anônima e fusão ou incorporação têm prazo próprio, de 5 dias úteis. Esse prazo é só da decisão da Junta: não inclui a consulta de viabilidade, o CNPJ na Receita nem o alvará da prefeitura.",
+        },
+      ],
+    },
+  ],
+  checklist: {
+    titulo: "O que guardar",
+    itens: [
+      "Comprovante do pedido de marca no INPI",
+      "Comprovante de cada taxa paga: pedido, concessão e renovação",
+      "Certificado do registro, quando a marca for concedida",
+      "Se abrir empresa: consulta de viabilidade do nome empresarial",
+      "Se abrir empresa: contrato social",
+    ],
+  },
+  cuidados: [
+    { titulo: "A exigência formal tem só 5 dias", texto: "É o prazo mais curto do processo. Sem resposta, o pedido é considerado inexistente." },
+    { titulo: "Aprovada ainda não é em vigor", texto: "Depois do deferimento, o registro só entra em vigor com o pagamento da taxa de concessão." },
+    { titulo: "Passou do último ano? Ainda há 6 meses", texto: "Perdeu o prazo de renovação, dá pra pedir nos 6 meses seguintes ao vencimento, com taxa adicional." },
+    { titulo: "Nome aprovado na Junta não é marca", texto: "O registro na Junta Comercial e o domínio do site não dão a proteção da marca. A marca é registrada só no INPI." },
+  ],
+  faq: [
+    { p: "Como registrar marca no INPI passo a passo?", r: "Segundo orientação de terceiros: busca prévia na base do INPI, escolha da classe e pedido on-line com pagamento da taxa. Pelo guia do INPI, depois vêm o exame formal, a publicação na Revista com 60 dias pra oposição, o exame de mérito e a decisão. Aprovada, a marca entra em vigor com a taxa de concessão." },
+    { p: "Como registrar marca no INPI sozinho?", r: "Não conferimos numa norma se o pedido pode ser feito sem advogado ou procurador. Segundo orientação de terceiros, o pedido é feito num formulário on-line do INPI. Os prazos de cada etapa estão no Guia Básico do Pedido de Marca, do próprio INPI." },
+    { p: "Como registrar marca grátis?", r: "Não conferimos se existe isenção ou desconto. Pelo guia do INPI, a marca aprovada só entra em vigor com o pagamento da taxa de concessão. Segundo orientação de terceiros, o próprio pedido também tem taxa. Os valores, confira no site do INPI." },
+    { p: "Como registrar marca e logotipo?", r: "Não conferimos as regras de cada forma de marca, como só o nome, só o desenho ou os dois juntos. As etapas e os prazos deste guia são os do pedido de marca no INPI em geral." },
+    { p: "Quanto tempo demora pra registrar uma marca?", r: "Não achamos um prazo oficial pra o pedido inteiro, nem um número oficial e atual do tempo médio de análise. O que tem prazo são as etapas: 60 dias de oposição depois da publicação, 60 dias pra responder oposição ou exigência e 60 dias pra recorrer." },
+    { p: "Quanto tempo vale o registro de marca?", r: "10 anos, contados da concessão, e dá pra renovar sem limite de vezes. A renovação é pedida no último ano. Se passar, ainda há 6 meses, com taxa adicional." },
+    { p: "Posso usar ® antes do registro sair?", r: "A Lei de Propriedade Industrial não tem artigo que torne crime usar ® sem registro concedido. Em tese, pode ser lido como publicidade enganosa pelo Código de Defesa do Consumidor, mas essa aplicação não foi conferida. Nem a lei nem as fontes que lemos obrigam a usar ® ou TM." },
+  ],
+  ajuda: "Procure o próprio INPI pra dúvida sobre o andamento do pedido e as taxas, e a Junta Comercial do seu estado pra abrir empresa. Se houver oposição, exigência de mérito, pedido negado ou alguém usando marca parecida, um advogado pode olhar o seu caso. Este guia organiza as etapas e aponta a fonte. Ele não substitui quem vai cuidar do seu caso.",
+  appTexto: "No Acervo, este guia fica pra consulta e você guarda no celular, sem conta, o comprovante do pedido no INPI e, se abrir empresa, o contrato social. Os prazos contam de publicações e decisões do INPI, então o app não cria pendência sozinho.",
+  naoVerificado: [
+    "O tempo médio de análise de um pedido de marca hoje: não achamos um número oficial e atual do INPI.",
+    "Se a proteção da marca vale desde a data do pedido, antes do registro sair.",
+    "Se dá pra fazer o pedido sem advogado ou procurador.",
+    "O valor das taxas do INPI e se existe desconto ou isenção.",
+    "O prazo pra pagar a taxa de concessão depois que a marca é aprovada.",
+    "As regras pra registrar só o nome, só o logotipo ou os dois juntos.",
+    "O que acontece com a marca depois dos 6 meses de graça sem renovação: terceiros citam o art. 142 da Lei 9.279/1996, que não conferimos.",
+    "Se existe regra brasileira sobre o uso do símbolo TM.",
+    "A lista oficial de documentos pra abrir LTDA em cada Junta Comercial.",
+  ],
+  relacionados: ["virei-autonomo-mei-e-carne-leao"],
+};

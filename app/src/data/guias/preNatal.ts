@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+// Conteúdo do guia (passos, prazos, fontes) sob CC BY-SA 4.0, ver README.md "Licenças".
+
 import { Guia } from '../../types/modelo';
 
 // Fonte: docs/pesquisa/guia-pre-natal.md, reconferido em fonte oficial em

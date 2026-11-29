@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+const mockEscritas: { destino: unknown; nome: string; conteudo?: string }[] = [];
+
+class MockFileFalso {
+  uri: string;
+  private nome: string;
+
+  constructor(destino: unknown, nome: string) {
+    this.nome = nome;
+    this.uri = `file://falso/${nome}`;
+    mockEscritas.push({ destino, nome });
+  }
+
+  async write(conteudo: string): Promise<void> {
+    const registro = mockEscritas.find((e) => e.nome === this.nome);
+    if (registro) registro.conteudo = conteudo;
+  }
+}
+
+jest.mock('expo-file-system', () => ({
+  File: MockFileFalso,
+  Paths: { cache: 'CACHE_DIR_FALSO' },
+}));
+
+const mockIsAvailableAsync = jest.fn();
+const mockShareAsync = jest.fn();
+jest.mock('expo-sharing', () => ({
+  isAvailableAsync: () => mockIsAvailableAsync(),
+  shareAsync: (...args: unknown[]) => mockShareAsync(...args),
+}));
+
+const mockListarPendenciasParaSync = jest.fn();
+jest.mock('../db', () => ({
+  listarPendenciasParaSync: () => mockListarPendenciasParaSync(),
+}));
+
+// Import tardio de propósito (não top-level): com import no topo, o require
+// de 'expo-file-system' que o próprio exportarDados.ts faz roda antes do
+// jest.mock acima surtir efeito nesta combinação de babel-preset-expo + ts,
+// e o teste pega o File nativo de verdade em vez do falso.
+const { exportarDados } = require('./exportarDados');
+
+const PENDENCIA = {
+  id: 'p1',
+  titulo: 'Pendência de teste',
+  descricao: null,
+  data_vencimento: '2026-12-01T00:00:00.000Z',
+  tipo_prazo: 'legal',
+  origem_no_id: null,
+  concluida_em: null,
+  criado_em: '2026-11-01T00:00:00.000Z',
+  atualizado_em: '2026-11-01T00:00:00.000Z',
+};
+
+beforeEach(() => {
+  mockEscritas.length = 0;
+  mockIsAvailableAsync.mockReset();
+  mockShareAsync.mockReset();
+  mockListarPendenciasParaSync.mockReset();
+  mockListarPendenciasParaSync.mockResolvedValue([PENDENCIA]);
+});
+
+describe('exportarDados', () => {
+  it('escreve um JSON com exportadoEm e as pendências vindas do banco', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+
+    await exportarDados();
+
+    expect(mockEscritas).toHaveLength(1);
+    const conteudo = JSON.parse(mockEscritas[0].conteudo!);
+    expect(conteudo.pendencias).toEqual([PENDENCIA]);
+    expect(typeof conteudo.exportadoEm).toBe('string');
+  });
+
+  it('salva o arquivo em Paths.cache, com nome acervo-pendencias-<algo>.json', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+
+    await exportarDados();
+
+    expect(mockEscritas[0].destino).toBe('CACHE_DIR_FALSO');
+    expect(mockEscritas[0].nome).toMatch(/^acervo-pendencias-\d+\.json$/);
+  });
+
+  it('nunca inclui a ficha de emergência: só usa listarPendenciasParaSync', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+
+    await exportarDados();
+
+    expect(mockListarPendenciasParaSync).toHaveBeenCalledTimes(1);
+  });
+
+  it('chama Sharing.shareAsync quando a partilha está disponível (nativo)', async () => {
+    mockIsAvailableAsync.mockResolvedValue(true);
+
+    await exportarDados();
+
+    expect(mockShareAsync).toHaveBeenCalledTimes(1);
+    const [uri, opts] = mockShareAsync.mock.calls[0];
+    expect(uri).toBe(mockEscritas[0] && `file://falso/${mockEscritas[0].nome}`);
+    expect(opts).toMatchObject({ mimeType: 'application/json' });
+  });
+
+  it('não chama Sharing.shareAsync quando a partilha não está disponível (web)', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+
+    await exportarDados();
+
+    expect(mockShareAsync).not.toHaveBeenCalled();
+  });
+});

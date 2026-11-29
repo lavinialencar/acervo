@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 jest.mock('expo-crypto', () => ({
   getRandomBytesAsync: async (n: number) => new Uint8Array(require('crypto').randomBytes(n)),
 }));

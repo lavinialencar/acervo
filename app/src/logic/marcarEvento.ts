@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 import { Guia } from '../types/modelo';
 import { criarPendencia } from '../db';
 
@@ -6,6 +9,11 @@ import { criarPendencia } from '../db';
 // pendências com data real na central. Só os passos com prazo relativo claro
 // (prazoDiasAPartirDoEvento ou prazoMesesAPartirDoEvento) viram pendência; os
 // demais são informativos.
+//
+// O id da pendência NÃO leva a data do evento (decisão de 26/11/2026,
+// DECISOES.md): marcar o mesmo guia de novo sempre sobrescreve a marcação
+// anterior (criarPendencia faz INSERT OR REPLACE), em vez de deixar um
+// segundo conjunto de pendências esquecido na Central com a data errada.
 export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<number> {
   const dataEvento = new Date(dataEventoISO + 'T00:00:00');
   if (Number.isNaN(dataEvento.getTime())) {
@@ -24,12 +32,13 @@ export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<n
     }
 
     await criarPendencia({
-      id: `${guia.id}-${passo.titulo}-${dataEventoISO}`.replace(/\s+/g, '-').toLowerCase(),
+      id: `${guia.id}-${passo.titulo}`.replace(/\s+/g, '-').toLowerCase(),
       titulo: passo.titulo,
       descricao: `Guia "${guia.titulo}" · ${passo.fonte}`,
       data_vencimento: vencimento.toISOString(),
       tipo_prazo: passo.tipoPrazo,
       origem_no_id: null,
+      origem_guia_id: guia.id,
     });
     geradas++;
   }

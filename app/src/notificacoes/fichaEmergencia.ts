@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Equivalente Android da "tela de bloqueio" (DECISOES.md, 22-23/11/2026):
 // Android não tem API madura e universal de widget de tela de bloqueio
 // (voltou a existir só no Android 16 QPR2, dez/2025, e nem todo aparelho

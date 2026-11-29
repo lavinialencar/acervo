@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 import { marcarEvento } from './marcarEvento';
 import { criarPendencia } from '../db';
 import { Guia } from '../types/modelo';
@@ -149,7 +152,7 @@ describe('marcarEvento', () => {
     expect(criarPendenciaMock).toHaveBeenCalledTimes(2);
   });
 
-  it('monta o id da pendência em minúsculas, sem espaços, com guia-passo-data', async () => {
+  it('monta o id da pendência em minúsculas, sem espaços, só com guia-passo (sem a data: decisão de 26/11/2026, marcar de novo sobrescreve)', async () => {
     const guia = guiaDeTeste({
       id: 'guia-teste',
       passos: [
@@ -166,7 +169,28 @@ describe('marcarEvento', () => {
 
     await marcarEvento(guia, '2026-01-10');
 
-    expect(criarPendenciaMock.mock.calls[0][0].id).toBe('guia-teste-passo-com-espaço-2026-01-10');
+    expect(criarPendenciaMock.mock.calls[0][0].id).toBe('guia-teste-passo-com-espaço');
+  });
+
+  it('marcar o mesmo guia de novo, com outra data, gera o mesmo id (sobrescreve em vez de duplicar)', async () => {
+    const guia = guiaDeTeste({
+      id: 'guia-teste',
+      passos: [
+        {
+          titulo: 'Passo',
+          tipoPrazo: 'legal',
+          descricao: 'd',
+          fonte: 'f',
+          consultadoEm: '2026-01-01',
+          prazoDiasAPartirDoEvento: 1,
+        },
+      ],
+    });
+
+    await marcarEvento(guia, '2026-01-10');
+    await marcarEvento(guia, '2026-03-20');
+
+    expect(criarPendenciaMock.mock.calls[0][0].id).toBe(criarPendenciaMock.mock.calls[1][0].id);
   });
 
   it('cita o título do guia e a fonte do passo na descrição da pendência', async () => {

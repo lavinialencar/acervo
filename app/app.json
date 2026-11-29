@@ -8,7 +8,8 @@
     "scheme": "acervo",
     "platforms": [
       "android",
-      "ios"
+      "ios",
+      "web"
     ],
     "icon": "./assets/icon.png",
     "backgroundColor": "#FAFAFB",
@@ -35,7 +36,9 @@
       "@react-native-community/datetimepicker",
       "expo-notifications",
       "@bacons/apple-targets",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-font",
+      "expo-sharing"
     ]
   }
 }

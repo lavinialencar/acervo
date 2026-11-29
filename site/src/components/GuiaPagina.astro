@@ -1,0 +1,238 @@
+---
+// Modelo de página de guia (aprovado por ela em 29/11/2026):
+// título com a pergunta da busca, "com pressa?", linha do tempo com calculadora,
+// passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
+import Base from "../layouts/Base.astro";
+import Filtros from "./Filtros.astro";
+import Desenho from "./Desenho.astro";
+import ListaEspera from "./ListaEspera.astro";
+import { categoriaPorSlug } from "../data/categorias";
+import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
+import { guiaPorSlug } from "../guias";
+import "../styles/guia.css";
+
+interface Props { g: GuiaSite }
+const { g } = Astro.props;
+const cat = categoriaPorSlug(g.categoria);
+const caminho = `/guias/${g.slug}`;
+const url = new URL(caminho, Astro.site).toString();
+const secoes = g.secoes.map((s) => ({ ...s, resolvidos: s.passos.map((p) => resolverPasso(g, p)) }));
+// Conta documentos, não citações: o mesmo link (sem âncora, sem barra final) é uma fonte só.
+const chaveFonte = (f: { nome: string; url?: string }) =>
+  f.url ? f.url.replace(/^https?:\/\/(www\.)?/, "").replace(/[#?].*$/, "").replace(/\/$/, "").toLowerCase() : f.nome.split(",")[0].trim().toLowerCase();
+const fontesLidas = new Set(secoes.flatMap((s) => s.resolvidos.filter((p) => p.fonte.status === "lido").map((p) => chaveFonte(p.fonte)))).size;
+let n = 0;
+const chips = [
+  ...(g.linha ? [{ id: "linha", curto: "Linha do tempo" }] : []),
+  ...g.secoes.map((s) => ({ id: s.id, curto: s.curto })),
+  { id: "documentos", curto: "Documentos" },
+  { id: "perguntas", curto: "Perguntas" },
+];
+const relacionados = (g.relacionados ?? []).map(guiaPorSlug).filter(Boolean) as GuiaSite[];
+
+const dados = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.pergunta,
+    description: g.descricao,
+    inLanguage: "pt-BR",
+    datePublished: g.publicadoEm,
+    dateModified: g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm,
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by-sa/4.0/",
+    about: cat.nome,
+    author: { "@type": "Organization", name: "Acervo", url: Astro.site?.toString() },
+    publisher: { "@type": "Organization", name: "Acervo", url: Astro.site?.toString(), logo: { "@type": "ImageObject", url: new URL("/icone-512.png", Astro.site).toString() } },
+    mainEntityOfPage: url,
+    citation: [...new Map(secoes.flatMap((s) => s.resolvidos).filter((p) => p.fonte.url).map((p) => [p.fonte.url, { "@type": "CreativeWork", name: p.fonte.nome, url: p.fonte.url }])).values()],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Guias", item: new URL("/guias", Astro.site).toString() },
+      { "@type": "ListItem", position: 2, name: cat.nome, item: new URL(`/categoria/${cat.slug}`, Astro.site).toString() },
+      { "@type": "ListItem", position: 3, name: g.pergunta, item: url },
+    ],
+  },
+];
+---
+<Base titulo={`${g.tituloSeo} · Acervo`} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados}>
+  <Filtros />
+  <article class="guia" data-guia={g.slug}>
+    <header class="miolo abre">
+      <nav class="trilha nao-imprime" aria-label="Você está em">
+        <a href="/guias">Guias</a><span aria-hidden="true">/</span><a href={`/categoria/${cat.slug}`}>{cat.nome}</a>
+      </nav>
+      <div class="abre-grade">
+        <div>
+          <h1>{g.pergunta}</h1>
+          <p class="resumo">{g.resumo}</p>
+          <ul class="meta" role="list">
+            <li><time datetime={g.conferidoEm}>Conferido na fonte em {dataBR(g.conferidoEm)}</time></li>
+            <li>{fontesLidas} {fontesLidas === 1 ? "fonte oficial lida" : "fontes oficiais lidas"}</li>
+            <li>Grátis, sem cadastro</li>
+          </ul>
+        </div>
+        <div class="quadro desenho-abre" aria-hidden="true"><Desenho nome={g.desenho} /></div>
+      </div>
+    </header>
+
+    <nav class="sumario nao-imprime" aria-label="Neste guia">
+      <div class="miolo"><ol class="chips">{chips.map((c) => <li><a href={`#${c.id}`} data-alvo={c.id}>{c.curto}</a></li>)}</ol></div>
+      <div class="progresso" aria-hidden="true"><i></i></div>
+    </nav>
+
+    <div class="miolo corpo">
+      <nav class="pressa nao-imprime" aria-labelledby="pressa-t">
+        <h2 id="pressa-t">Com pressa? Pule pra cá</h2>
+        <ul role="list">
+          {g.pressa.map((p) => (
+            <li><a href={`#${p.ancora}`}><strong>{p.titulo}</strong><span>{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          ))}
+        </ul>
+      </nav>
+
+      {g.linha && (
+        <section id="linha" class="linha" aria-labelledby="linha-t">
+          <div class="linha-cab">
+            <h2 id="linha-t">{g.linha.titulo}</h2>
+            <div class="calc nao-imprime">
+              <label for="data-evento">{g.linha.rotuloData ?? "Quando aconteceu?"}</label>
+              <input id="data-evento" type="date" />
+              {g.linha.nota && <p>{g.linha.nota}</p>}
+            </div>
+          </div>
+          <ol class="trilho" role="list" style={`--n:${g.linha.marcos.length}`}>
+            {g.linha.marcos.map((m) => (
+              <li class="marco" data-dias={m.dias} data-meses={m.meses}>
+                <a href={`#${m.ancora}`}>
+                  <span class={`no ${m.tipoPrazo}`} aria-hidden="true"></span>
+                  <span class="quando num">{m.quando}</span>
+                  <span class="m-t">{m.titulo}</span>
+                  <span class="m-data num" aria-live="polite"></span>
+                  <span class={`selo ${m.tipoPrazo}`}>{rotuloPrazo[m.tipoPrazo]}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="linha-pe">O selo diz o peso de cada prazo: <span class="selo legal">prazo da lei</span> está escrito em lei, <span class="selo pratica">recomendação</span> é orientação do órgão, sem lei que obrigue.</p>
+        </section>
+      )}
+
+      {secoes.map((s) => (
+        <section id={s.id} class="secao" aria-labelledby={`${s.id}-t`}>
+          <h2 id={`${s.id}-t`}>{s.titulo}</h2>
+          {s.intro && <p class="intro">{s.intro}</p>}
+          <ol class="passos" role="list">
+            {s.resolvidos.map((p) => { n += 1; return (
+              <li class="passo">
+                <span class="bola num" aria-hidden="true">{n}</span>
+                <div class="p-corpo">
+                  <div class="p-cab">
+                    <h3>{p.titulo}</h3>
+                    <span class="p-prazo">{p.prazo && <strong class="num">{p.prazo}</strong>}<span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span></span>
+                  </div>
+                  <p>{p.texto}</p>
+                  {p.documentos && p.documentos.length > 0 && (
+                    <div class="p-docs"><h4>Leve</h4><ul>{p.documentos.map((d) => <li>{d}</li>)}</ul></div>
+                  )}
+                  <div class="p-pe">
+                    {p.onde && (p.onde.url
+                      ? <a class="onde" href={p.onde.url} rel="noopener" target="_blank">Onde fazer: {p.onde.nome}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                      : <span class="onde sem">Onde fazer: {p.onde.nome}</span>)}
+                    <p class={`fonte ${p.fonte.status}`}>
+                      <span class="f-ico" aria-hidden="true"></span>
+                      {p.fonte.status === "lido" ? "Lemos a fonte:" : "Orientação, sem lei lida:"}{" "}
+                      {p.fonte.url ? <a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : p.fonte.nome}
+                      <span class="f-data">· {dataBR(p.fonte.consultadoEm)}</span>
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ); })}
+          </ol>
+        </section>
+      ))}
+
+      <section id="documentos" class="docs" aria-labelledby="documentos-t">
+        <div class="docs-cab">
+          <h2 id="documentos-t">{g.checklist.titulo}</h2>
+          <p>Separe antes de sair de casa. Marque o que já tem: fica salvo só neste aparelho.</p>
+          <button class="botao claro nao-imprime" type="button" data-imprimir>Imprimir a lista</button>
+        </div>
+        <ul class="check" role="list">
+          {g.checklist.itens.map((it, i) => (
+            <li><label><input type="checkbox" data-i={i} /><span class="caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{it}</span></label></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cuidados" aria-labelledby="cuidados-t">
+        <h2 id="cuidados-t">Cuidado com isso</h2>
+        <ul role="list">{g.cuidados.map((c) => <li><h3>{c.titulo}</h3><p>{c.texto}</p></li>)}</ul>
+      </section>
+
+      <section id="perguntas" class="faq" aria-labelledby="perguntas-t">
+        <h2 id="perguntas-t">Perguntas que todo mundo faz</h2>
+        <div class="faq-lista">
+          {g.faq.map((f) => (
+            <details>
+              <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
+              <p>{f.r}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <aside class="ajuda" aria-labelledby="ajuda-t">
+        <h2 id="ajuda-t">Quando procurar ajuda</h2>
+        <p>{g.ajuda}</p>
+      </aside>
+
+      <section class="app nao-imprime" aria-labelledby="app-t">
+        <div class="app-texto">
+          <h2 id="app-t">Organize isso no Acervo</h2>
+          <p>{g.appTexto}</p>
+          <ListaEspera origem={g.slug} />
+        </div>
+        <div class="celular" aria-hidden="true">
+          <div class="tela">
+            <p class="t-topo">Central</p>
+            <p class="t-sub">{g.app?.titulo ?? g.pergunta}</p>
+            {g.linha?.marcos.filter((m) => m.dias || m.meses).slice(0, 4).map((m) => (
+              <div class="card" data-dias={m.dias} data-meses={m.meses}>
+                <span class={`no ${m.tipoPrazo}`}></span>
+                <span class="c-t">{m.titulo}<em class="num" data-data>{m.quando}</em></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer class="pe-guia">
+        {g.naoVerificado && g.naoVerificado.length > 0 && (
+          <div class="nv">
+            <h2>O que ainda não conferimos</h2>
+            <ul>{g.naoVerificado.map((x) => <li>{x}</li>)}</ul>
+            <p><a href="/como-fazemos">Como a gente confere cada guia</a></p>
+          </div>
+        )}
+        <p class="lic">Guia gratuito do Acervo, publicado em {dataBR(g.publicadoEm)}. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>. A versão atualizada mora em {url.replace("https://", "")}.</p>
+        {relacionados.length > 0 && (
+          <nav class="rel nao-imprime" aria-label="Guias relacionados"><h2>Veja também</h2><ul>{relacionados.map((r) => <li><a href={`/guias/${r.slug}`}>{r.pergunta}</a></li>)}</ul></nav>
+        )}
+      </footer>
+    </div>
+  </article>
+  <script>
+    import { iniciarGuia } from "../scripts/guia";
+    iniciarGuia();
+  </script>
+</Base>

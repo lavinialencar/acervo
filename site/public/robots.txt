@@ -1,0 +1,7 @@
+# Acervo: guias abertos. Todo buscador pode ler, inclusive os de IA
+# (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended, Bingbot).
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://acervo-1ys.pages.dev/sitemap.xml

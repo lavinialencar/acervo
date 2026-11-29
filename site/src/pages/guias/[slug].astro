@@ -1,0 +1,9 @@
+---
+import GuiaPagina from "../../components/GuiaPagina.astro";
+import { guias } from "../../guias";
+export function getStaticPaths() {
+  return guias.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+---
+<GuiaPagina g={g} />

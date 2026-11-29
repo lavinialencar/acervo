@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS pendencias (
   data_vencimento TEXT NOT NULL,
   tipo_prazo TEXT NOT NULL CHECK (tipo_prazo IN ('legal', 'regulamento', 'pratica', 'sem_prazo')),
   origem_no_id TEXT REFERENCES nos (id) ON DELETE SET NULL,
+  origem_guia_id TEXT, -- id do guia que gerou (app/src/data/guias), pra linkar de volta na tela de detalhe (25/11/2026)
   concluida_em TEXT,
   criado_em TEXT NOT NULL
 );
@@ -49,4 +50,11 @@ CREATE TABLE IF NOT EXISTS ficha_emergencia (
   ativa INTEGER NOT NULL DEFAULT 0,
   dados TEXT NOT NULL DEFAULT '{}', -- JSON: nome, tipo sanguineo, alergias, contato, etc.
   atualizado_em TEXT NOT NULL
+);
+
+-- Config geral do app (tela de Ajustes, 25/11/2026): onboarding_visto, tema.
+-- Nunca dado pessoal, por isso fora do sync.
+CREATE TABLE IF NOT EXISTS config (
+  chave TEXT PRIMARY KEY,
+  valor TEXT NOT NULL
 );

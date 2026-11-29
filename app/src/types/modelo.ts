@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
 // Modelo de dados do Acervo: grafo (pessoa, item, documento, evento, regra, orgao).
 // Fonte da verdade do desenho: docs/pesquisa/hub-vida-adulta-v1.md, seção "Modelo de dados".
 

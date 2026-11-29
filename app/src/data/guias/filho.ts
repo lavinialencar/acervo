@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+// Conteúdo do guia (passos, prazos, fontes) sob CC BY-SA 4.0, ver README.md "Licenças".
+
 import { Guia } from '../../types/modelo';
 
 // Fonte: docs/pesquisa/hub-vida-adulta-dossie-e-filho.md, seção "Guia 'filho'" (pesquisa de 05/10/2026).

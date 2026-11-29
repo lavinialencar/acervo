@@ -1,0 +1,173 @@
+<title>Acervo, wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --fg: #1A1A1A;
+    --fraco: #6B6B6B;
+    --linha: #D8D8D8;
+    --caixa: #E4E4E4;
+    --caixa-escura: #C7C7C7;
+    --frame-bg: #FAFAFA;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414; --fg: #EDEDED; --fraco: #9A9A9A; --linha: #3A3A3A;
+      --caixa: #2A2A2A; --caixa-escura: #383838; --frame-bg: #1C1C1C;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141414; --fg: #EDEDED; --fraco: #9A9A9A; --linha: #3A3A3A;
+    --caixa: #2A2A2A; --caixa-escura: #383838; --frame-bg: #1C1C1C;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: Inter, system-ui, sans-serif;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 56px;
+  }
+  .envelope { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .sub { font-size: 13.5px; color: var(--fraco); margin: 0 0 8px; max-width: 64ch; line-height: 1.5; }
+  .aviso {
+    font-size: 12px; color: var(--fraco); border: 1px dashed var(--linha);
+    border-radius: 10px; padding: 8px 12px; margin-bottom: 28px; display: inline-block;
+  }
+  .grade {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+  }
+  .cartao-frame { min-width: 0; }
+  .num {
+    font-size: 11px; font-weight: 700; color: var(--fraco); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .frame {
+    background: var(--frame-bg); border: 1px solid var(--linha); border-radius: 18px;
+    padding: 14px 12px; display: flex; flex-direction: column; gap: 10px;
+    min-height: 480px;
+  }
+  .barra { height: 10px; border-radius: 3px; background: var(--caixa); }
+  .barra.sm { width: 40%; }
+  .barra.md { width: 70%; }
+  .barra.lg { width: 92%; }
+  .barra.titulo { height: 16px; width: 80%; background: var(--caixa-escura); }
+  .caixa { background: var(--caixa); border-radius: 10px; }
+  .box-img { background: var(--caixa); border: 1px dashed var(--fraco); border-radius: 10px; min-height: 70px; display: flex; align-items: center; justify-content: center; font-size: 10.5px; color: var(--fraco); text-align: center; padding: 6px; }
+  .rotulo { font-size: 12px; color: var(--fg); font-weight: 600; }
+  .rotulo-fraco { font-size: 11px; color: var(--fraco); }
+  .btn {
+    border: 1.5px solid var(--fg); border-radius: 8px; padding: 9px 10px;
+    text-align: center; font-size: 12px; font-weight: 700;
+  }
+  .btn.cheio { background: var(--fg); color: var(--bg); }
+  .btn.fraco { border-color: var(--linha); color: var(--fraco); font-weight: 600; }
+  .linha-h { height: 1px; background: var(--linha); margin: 2px 0; }
+  .campo { border: 1px solid var(--linha); border-radius: 8px; padding: 10px; min-height: 34px; }
+  .card {
+    border: 1px solid var(--linha); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .chip { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--caixa); color: var(--fraco); }
+  .linha-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 2px; }
+  footer { font-size: 12px; color: var(--fraco); border-top: 1px solid var(--linha); padding-top: 16px; margin-top: 32px; }
+</style>
+
+<div class="envelope">
+  <h1>Acervo, wireframes</h1>
+  <p class="sub">Etapa 3 do discovery: esqueleto das 5 telas que o mapa de navegação marcou como faltando ou incompletas. Só estrutura e texto, nenhuma cor de marca ainda, essa vem na etapa 4.</p>
+  <div class="aviso">Cinza de propósito. A identidade (cor, fonte Inter) só entra depois disto aprovado.</div>
+
+  <div class="grade">
+
+    <div class="cartao-frame">
+      <div class="num">1. Primeira abertura</div>
+      <div class="frame">
+        <div class="box-img" style="min-height:120px">símbolo do Acervo</div>
+        <div class="barra titulo"></div>
+        <div class="barra md"></div>
+        <div class="rotulo-fraco">"Sua papelada, com prazo e fonte legal. Tudo no aparelho, nada na nuvem."</div>
+        <div style="flex:1"></div>
+        <div style="display:flex; gap:6px; justify-content:center;">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--fg)"></div>
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--caixa)"></div>
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--caixa)"></div>
+        </div>
+        <div class="btn cheio">Começar</div>
+        <div class="btn fraco">Pular</div>
+      </div>
+    </div>
+
+    <div class="cartao-frame">
+      <div class="num">2. Detalhe da pendência</div>
+      <div class="frame">
+        <div class="rotulo-fraco">‹ voltar</div>
+        <div class="barra titulo"></div>
+        <span class="chip">LEGAL</span>
+        <div class="rotulo-fraco">vence em 18/12/2026 · 24 dias</div>
+        <div class="linha-h"></div>
+        <div class="rotulo">De qual guia veio</div>
+        <div class="card">
+          <div class="barra sm"></div>
+          <div class="rotulo-fraco">Filho: do parto ao primeiro ano › passo 2</div>
+        </div>
+        <div class="rotulo">Nota (opcional)</div>
+        <div class="campo"></div>
+        <div style="flex:1"></div>
+        <div class="btn cheio">Marcar concluída</div>
+        <div class="btn fraco">Adiar</div>
+        <div class="btn fraco" style="border-color:transparent">Apagar</div>
+      </div>
+    </div>
+
+    <div class="cartao-frame">
+      <div class="num">3. Ajustes gerais</div>
+      <div class="frame">
+        <div class="barra titulo"></div>
+        <div class="linha-item"><span class="rotulo">Sincronização entre aparelhos</span><span class="rotulo-fraco">›</span></div>
+        <div class="linha-h"></div>
+        <div class="linha-item"><span class="rotulo">Tema</span><span class="rotulo-fraco">Automático ›</span></div>
+        <div class="linha-h"></div>
+        <div class="linha-item"><span class="rotulo">Exportar meus dados</span><span class="rotulo-fraco">›</span></div>
+        <div class="linha-h"></div>
+        <div class="linha-item"><span class="rotulo">Sobre o Acervo</span><span class="rotulo-fraco">v0.1 ›</span></div>
+        <div class="linha-h"></div>
+        <div class="linha-item"><span class="rotulo" style="color:var(--fraco)">Apagar todos os dados</span><span class="rotulo-fraco">›</span></div>
+        <div style="flex:1"></div>
+        <div class="rotulo-fraco" style="text-align:center">código aberto, GPL-3.0</div>
+      </div>
+    </div>
+
+    <div class="cartao-frame">
+      <div class="num">4. Buscar um guia novo</div>
+      <div class="frame">
+        <div class="barra titulo"></div>
+        <div class="campo rotulo-fraco">buscar por evento (ex. "casei")</div>
+        <div class="linha-h"></div>
+        <div class="box-img" style="min-height:90px">nenhum guia encontrado pra "casei"</div>
+        <div class="rotulo">Ainda não temos esse guia</div>
+        <div class="rotulo-fraco">"Guia sem fonte legal é pior que guia nenhum, por isso só os 12 que já conferimos estão aqui."</div>
+        <div class="campo rotulo-fraco">conta o que aconteceu, a gente avisa quando sair</div>
+        <div style="flex:1"></div>
+        <div class="btn cheio">Avisar quando tiver</div>
+      </div>
+    </div>
+
+    <div class="cartao-frame">
+      <div class="num">5. Estado de erro (genérico)</div>
+      <div class="frame" style="align-items:center; justify-content:center; text-align:center;">
+        <div class="box-img" style="width:56px;height:56px;border-radius:50%;min-height:56px">!</div>
+        <div class="rotulo">Não deu pra carregar</div>
+        <div class="rotulo-fraco">Algo falhou ao ler seus dados neste aparelho. Nada foi perdido.</div>
+        <div class="btn cheio" style="width:100%">Tentar de novo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Rascunho de 24/11/2026. Próximo passo normal, se aprovado: design de alta fidelidade de cada uma dessas 5, com a identidade do DESIGN.md (cor, Inter, barra de abas).</footer>
+</div>

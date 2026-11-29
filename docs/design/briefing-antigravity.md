@@ -2,6 +2,8 @@
 
 **19/11/2026.** Direção já fechada com ela, nada aqui é pra reabrir discussão de estilo, só pra produzir o arquivo final.
 
+**Atualização de 25/11/2026 (noite):** o app ganhou barra de abas embaixo (Central, Guias, Ficha, Ajustes) e 5 telas novas desde a versão usada nos prints atuais (`print-loja-*.png`, ainda sem a barra). Ponto 4 abaixo já reflete a lista certa pra refazer; os 5 arquivos de produção existentes ficam valendo até serem substituídos.
+
 ## Origem (passo zero, já feito)
 
 - `padrao-de-estilo.md` e a página "Direção de Design" (Notion) lidos antes de propor qualquer coisa.
@@ -15,7 +17,7 @@
 1. **Símbolo final em SVG limpo** (vetor de produção, não o rascunho de posicionamento do canvas): grafo de até 5 nós, círculos de tamanho variado ligados por linha fina, cor chapada (nunca gradiente), linhas sempre na cor `tinta` (#15171C). Precisa funcionar sozinho, sem o nome "Acervo" ao lado, legível pequeno (até 24px).
 2. **Ícone do app**, todos os tamanhos exigidos por App Store (1024×1024 sem transparência, cantos retos, a loja arredonda sozinha) e Google Play (512×512 PNG com transparência, mais o adaptive icon de camadas, foreground e background separados).
 3. **Imagem de capa / feature graphic da Google Play** (1024×500), usando o símbolo e a cor de marca, sem telas do app dentro (regra da própria loja).
-4. **Prints de loja**, a partir das telas reais do app (já restilizadas com a Direção D, em `app/src/screens/`), não telas inventadas: Central de pendências, Guias por evento, Detalhe de um guia, Marcar evento, Ficha de emergência. Texto de apoio em cada print, ver `docs/loja/descricao-lojas.md`, seção "O que aparece nos prints de loja".
+4. **Prints de loja**, a partir das telas reais do app (já restilizadas com a Direção D, em `app/src/screens/`), não telas inventadas. Lista atualizada em 25/11/2026, com a barra de abas visível em toda tela que não for onboarding ou empilhada por cima dela: Primeira abertura (onboarding, passo 1, com o símbolo), Central de pendências, Guias por evento, Detalhe de um guia, Ficha de emergência. Texto de apoio em cada print, ver `docs/loja/descricao-lojas.md`, seção "O que aparece nos prints de loja" (conferir se bate com a lista nova antes de produzir).
 
 ## O que não fazer
 

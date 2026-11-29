@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Conteúdo curado pelo Acervo. Passos com `de` vêm de app/src/data/guias/rendaAutonomo.ts
+// (reconferido na fonte em 18/11/2026). Os inline seguem docs/pesquisa/guia-renda-autonomo.md
+// e, só no teto do MEI pela LC 238/2026, docs/pesquisa/guia-marca-e-sociedade.md.
+// Nenhum valor de imposto ou contribuição é calculado. O guia não diz se MEI é melhor que autônomo.
+import type { GuiaSite } from "../data/tipos";
+import { guiaRendaAutonomo as app } from "../../../app/src/data/guias/rendaAutonomo";
+
+const LC123 = { nome: "LC 123/2006, art. 18-A", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm", consultadoEm: "2026-11-18", status: "lido" as const };
+const LC238 = { nome: "LC 238/2026, que altera o art. 18-A da LC 123/2006", url: "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm", consultadoEm: "2026-11-18", status: "lido" as const };
+const RECEITA_CARNE = { nome: "Receita Federal, pagamento do carnê-leão", url: "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao" };
+const PORTAL_MEI = { nome: "Portal do Empreendedor (gov.br/mei)", url: "https://www.gov.br/mei/pt-br" };
+
+export const guia: GuiaSite = {
+  slug: "virei-autonomo-mei-e-carne-leao",
+  ordem: 9,
+  categoria: "trabalho-e-renda",
+  app,
+  pergunta: "Virei autônomo: como pagar imposto e quando abrir MEI",
+  tituloSeo: "Virei autônomo: carnê-leão, INSS e MEI, passo a passo",
+  descricao: "Carnê-leão até o último dia útil do mês seguinte, INSS até o dia 15 e teto do MEI de R$ 81 mil em 2026. Cada regra com a lei e a data em que conferimos.",
+  resumo: "Quem passa a receber como autônomo ganha algumas obrigações todo mês e uma por ano. Aqui estão elas, com o prazo de cada uma, e o que muda se você abrir MEI.",
+  publicadoEm: "2026-11-29",
+  conferidoEm: "2026-11-18",
+  desenho: "pasta",
+  pressa: [
+    { ancora: "carne-leao", titulo: "Autônomo sem CNPJ", sub: "o carnê-leão" },
+    { ancora: "inss", titulo: "INSS do autônomo", sub: "até o dia 15" },
+    { ancora: "mei", titulo: "Abrir MEI", sub: "teto e requisitos" },
+    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
+  ],
+  linha: {
+    titulo: "Todo mês, contando do mês em que você recebeu",
+    rotuloData: "Quando você recebeu?",
+    nota: "Esses prazos se repetem a cada mês em que entra dinheiro de autônomo. Eles contam do mês do recebimento, por isso a linha mostra a regra, sem dia calculado.",
+    marcos: [
+      { quando: "dia 15 do mês seguinte", titulo: "Pagar a contribuição ao INSS", tipoPrazo: "legal", ancora: "inss" },
+      { quando: "último dia útil do mês seguinte", titulo: "Pagar o carnê-leão", tipoPrazo: "legal", ancora: "carne-leao" },
+      { quando: "ano seguinte", titulo: "Entregar a declaração anual de IR", tipoPrazo: "legal", ancora: "declaracao" },
+    ],
+  },
+  secoes: [
+    {
+      id: "carne-leao",
+      curto: "Carnê-leão",
+      titulo: "Carnê-leão: o imposto de quem recebe sem desconto na fonte",
+      intro: "Quem trabalha como autônomo sem CNPJ continua pessoa física. Quando recebe de outra pessoa física, ou do exterior, ninguém desconta o imposto antes. Quem faz isso é você, todo mês, pelo carnê-leão.",
+      passos: [
+        { de: "Carnê-leão, prazo de recolhimento", titulo: "Pagar até o último dia útil do mês seguinte", prazo: "último dia útil do mês seguinte", onde: RECEITA_CARNE, texto: "Recebeu de pessoa física ou do exterior, sem imposto retido? O carnê-leão daquele mês vence no último dia útil do mês seguinte ao recebimento." },
+        { de: "Isenção de carnê-leão até R$ 5.000 por mês", titulo: "Até R$ 5.000 no mês não paga imposto", texto: "Desde janeiro de 2026, rendimento tributável de até R$ 5.000,00 no mês não paga imposto. Entre R$ 5.000,01 e R$ 7.350,00 o imposto tem uma redução parcial. A gente não calcula o seu valor." },
+        { de: "Multa por atraso no carnê-leão", titulo: "Atrasar dá multa, mesmo sem imposto no fim do ano", texto: "Deixar de pagar o carnê-leão do mês gera multa de 50% sobre o valor que não foi pago. A multa vale mesmo que, na declaração anual, não sobre imposto a pagar." },
+      ],
+    },
+    {
+      id: "inss",
+      curto: "INSS",
+      titulo: "Contribuição ao INSS",
+      intro: "Quem trabalha por conta própria é segurado obrigatório do INSS, como contribuinte individual. Não existe desconto automático: o próprio autônomo paga.",
+      passos: [
+        { de: "Contribuição ao INSS, dia 15", titulo: "Pagar até o dia 15 do mês seguinte", prazo: "dia 15 do mês seguinte", onde: { nome: "Meu INSS (site ou app)", url: "https://meu.inss.gov.br" }, texto: "A contribuição de cada mês vence no dia 15 do mês seguinte. Sem contribuir, o tempo não conta e não há direito a benefício. O valor você confere no canal oficial: a gente não calcula." },
+      ],
+    },
+    {
+      id: "mei",
+      curto: "MEI",
+      titulo: "Se você abrir MEI",
+      intro: "O MEI é uma empresa, com CNPJ, no Simples Nacional. O autônomo sem CNPJ continua pessoa física. O Acervo não diz qual caminho é melhor: mostra só as regras de cada um.",
+      passos: [
+        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI em 2026", texto: "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. Além disso, o MEI não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado." },
+        {
+          titulo: "No ano em que abre, o teto é por mês",
+          texto: "No primeiro ano, o limite é de R$ 6.750,00 por mês de atividade. Mês começado conta como mês inteiro.",
+          tipoPrazo: "legal",
+          fonte: { ...LC123, nome: "LC 123/2006, art. 18-A, §§ 1º e 2º" },
+        },
+        {
+          titulo: "O teto sobe em 2027 e em 2028",
+          texto: "Já é lei: o teto de R$ 81.000,00 vale até 31/12/2026. Sobe pra R$ 110.000,00 em 2027 e pra R$ 140.000,00 em 2028. A própria lei condiciona a mudança a ela ser considerada nos orçamentos de 2027 a 2029.",
+          tipoPrazo: "legal",
+          fonte: LC238,
+        },
+        {
+          titulo: "Onde abrir o MEI",
+          texto: "O MEI é aberto no Portal do Empreendedor, no gov.br, e paga um boleto mensal, o DAS. Segundo orientação de terceiros, o sistema gera o CNPJ e o CCMEI, o certificado do MEI, no mesmo ato, sem passar pela Junta Comercial. A página oficial bloqueou a nossa leitura, então confira lá o passo a passo.",
+          tipoPrazo: "sem_prazo",
+          onde: PORTAL_MEI,
+          fonte: { nome: "Orientação de terceiros, página oficial do MEI não lida", consultadoEm: "2026-11-18", status: "orientacao" },
+        },
+      ],
+    },
+    {
+      id: "nota",
+      curto: "Nota fiscal",
+      titulo: "Nota fiscal e recibo",
+      passos: [
+        { de: "Nota fiscal é regra do seu município", titulo: "Nota fiscal depende da prefeitura", onde: { nome: "Prefeitura da sua cidade" }, texto: "Não existe uma lei federal única que obrigue o autônomo pessoa física a emitir nota. Quem cadastra e autoriza a emissão é a prefeitura, e a regra muda de cidade pra cidade." },
+        {
+          titulo: "O recibo de autônomo (RPA) é da empresa que contrata",
+          texto: "Quando uma empresa paga um autônomo sem CNPJ, quem costuma emitir o recibo, o RPA, é a empresa. Não achamos uma lei federal que crie o RPA com esse nome: é prática contábil.",
+          tipoPrazo: "sem_prazo",
+          fonte: { nome: "Orientação de terceiros, sem lei federal que nomeie o RPA", consultadoEm: "2026-11-18", status: "orientacao" },
+        },
+      ],
+    },
+    {
+      id: "declaracao",
+      curto: "Declaração",
+      titulo: "Declaração anual de Imposto de Renda",
+      passos: [
+        { de: "Declaração anual de IR", titulo: "Quando o autônomo precisa declarar", prazo: "em 2026: 23/03 a 29/05", texto: "Na declaração de 2026, era obrigado quem teve mais de R$ 35.584,00 de rendimento tributável no ano anterior, e a renda de autônomo entra nessa conta. Há outros critérios, de bens, ganho de capital e bolsa. O prazo em 2026 foi de 23/03 a 29/05." },
+      ],
+    },
+  ],
+  checklist: {
+    titulo: "O que guardar",
+    itens: [
+      "Comprovantes de cada recebimento",
+      "DARF de cada carnê-leão pago",
+      "Guia de cada contribuição ao INSS (GPS)",
+      "CCMEI, o certificado do MEI, se você abrir MEI",
+      "Notas fiscais emitidas, se a sua prefeitura exigir",
+    ],
+  },
+  cuidados: [
+    { titulo: "Multa mesmo sem imposto no fim do ano", texto: "A multa de 50% pelo carnê-leão atrasado vale mesmo que a declaração anual não tenha imposto a pagar. Ela é cobrada à parte." },
+    { titulo: "R$ 81 mil é o teto só até 2026", texto: "A lei já aprovou R$ 110 mil em 2027 e R$ 140 mil em 2028, com a condição dos orçamentos. Desconfie de conteúdo antigo com outro número." },
+    { titulo: "Sócio de outra empresa não pode ser MEI", texto: "Quem é titular, sócio ou administrador de outra empresa fica fora do MEI pela lei." },
+    { titulo: "Nota fiscal não é igual em todo lugar", texto: "Cadastro e emissão de nota do autônomo dependem da prefeitura. O que vale numa cidade pode não valer na outra." },
+  ],
+  faq: [
+    { p: "Como abrir MEI pelo gov?", r: "Pelo Portal do Empreendedor, no gov.br. Segundo orientação de terceiros, o CNPJ e o certificado do MEI saem no mesmo ato. A página oficial bloqueou a nossa leitura, então o passo a passo confira lá." },
+    { p: "Abrir MEI é de graça?", r: "Não conferimos. A página oficial do MEI bloqueou a nossa leitura. Confira direto no Portal do Empreendedor." },
+    { p: "Nome sujo pode abrir MEI?", r: "Não conferimos se dívida no nome impede. Os requisitos que lemos na lei são: faturar até o teto, não ser titular, sócio ou administrador de outra empresa, ter no máximo 1 empregado e exercer atividade permitida." },
+    { p: "Autônomo sem CNPJ paga imposto de renda?", r: "Paga pelo carnê-leão, quando recebe de pessoa física ou do exterior sem imposto retido. Vence no último dia útil do mês seguinte. Até R$ 5.000,00 de rendimento tributável no mês, não há imposto." },
+    { p: "Imposto de renda autônomo: como declarar?", r: "Durante o ano, pelo carnê-leão mensal. Na declaração anual, a renda de autônomo entra no rendimento tributável: em 2026, quem passou de R$ 35.584,00 no ano anterior era obrigado a declarar." },
+    { p: "Autônomo é obrigado a pagar INSS?", r: "Sim. Quem trabalha por conta própria é segurado obrigatório, como contribuinte individual, e paga até o dia 15 do mês seguinte." },
+    { p: "Qual o limite do MEI em 2027?", r: "R$ 110.000,00 por ano, pela LC 238/2026. Em 2028 sobe pra R$ 140.000,00. A lei condiciona a mudança aos orçamentos de 2027 a 2029." },
+  ],
+  ajuda: "Procure a Receita Federal pra dúvida de carnê-leão e de declaração, o INSS pelo Meu INSS pra contribuição, e a prefeitura da sua cidade pra nota fiscal. Se a sua renda vem de mais de um lugar ou você está entre MEI e autônomo, um contador pode olhar o seu caso. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar da sua situação.",
+  appTexto: "No Acervo, este guia fica pra consulta e você guarda no celular, sem conta, os comprovantes, as guias pagas e o CCMEI. Como os prazos são mensais, o app não cria pendência com data a partir de um único dia.",
+  naoVerificado: [
+    "Se abrir MEI tem custo.",
+    "Se dívida no nome (nome sujo) impede abrir MEI.",
+    "O passo a passo oficial do Portal do Empreendedor: a página bloqueou a leitura com verificação anti-robô.",
+    "A lista de atividades (CNAE) permitidas pro MEI, que fica numa resolução do Comitê Gestor do Simples Nacional.",
+    "Se existe lei federal que nomeie o RPA como documento próprio.",
+    "O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026 da declaração: conferimos pelo resumo oficial do gov.br.",
+  ],
+  relacionados: ["como-dar-entrada-na-aposentadoria"],
+};
