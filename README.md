@@ -2,13 +2,13 @@
 
 [![Checagem](https://github.com/lavinialencar/acervo/actions/workflows/checagem.yml/badge.svg)](https://github.com/lavinialencar/acervo/actions/workflows/checagem.yml)
 
-**A papelada da vida adulta no Brasil, em ordem.** O Acervo é um app grátis e local que guarda o que vence. A cada coisa que acontece na vida (filho, mudança, multa, morte na família), ele mostra o que fazer, em que prazo e com quais documentos. Junto vem um site de guias abertos, com a lei ou a norma oficial de cada prazo e a data em que ela foi conferida.
+**A papelada da vida adulta no Brasil, em ordem.** O Acervo é um app grátis e local que guarda seus documentos e avisa o que vence. A cada coisa que acontece na vida (filho, mudança, multa, morte na família), ele mostra o que fazer, em que prazo e com quais documentos. Junto vem um site de guias abertos, com a lei ou a norma oficial de cada prazo e a data em que ela foi conferida.
 
 **Site:** [acervo-1ys.pages.dev](https://acervo-1ys.pages.dev), grátis, sem cadastro e sem rastreador.
 
 <p>
-  <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app: três prazos vindos do nascimento de um filho, com a data de vencimento e o tipo de prazo de cada um">
-  <img src="docs/vitrine/app-guias.png" width="250" alt="Lista de guias por evento no app">
+  <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app: os prazos do nascimento de um filho e a validade de uma CNH, cada um com a data e o tipo de prazo">
+  <img src="docs/vitrine/app-documentos.png" width="250" alt="Tela Documentos do app: uma certidão sem validade, uma CNH que vence em 21 dias e um passaporte válido até 2031">
   <img src="docs/vitrine/app-guia.png" width="250" alt="Guia do filho no app, com a licença-paternidade, a lei citada e a data da conferência">
 </p>
 
