@@ -1,0 +1,43 @@
+name: Prazo mudou
+description: Uma lei, norma ou regra de órgão mudou e o guia ainda mostra a regra antiga.
+title: "Prazo mudou: "
+labels: ["prazo mudou"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lei muda, e o Acervo confere as fontes toda semana. Se você viu a mudança antes, conta aqui com o link da norma nova. Não escreva nenhum dado pessoal.
+  - type: input
+    id: guia
+    attributes:
+      label: Link do guia afetado
+      placeholder: https://acervo-1ys.pages.dev/guias/...
+    validations:
+      required: true
+  - type: input
+    id: norma
+    attributes:
+      label: Norma nova (nome e número)
+      placeholder: "ex.: Lei 15.371/2026, art. 11"
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Link oficial da norma nova
+      placeholder: https://www.planalto.gov.br/...
+    validations:
+      required: true
+  - type: input
+    id: vigencia
+    attributes:
+      label: A partir de quando vale
+      description: Se a norma já foi publicada mas ainda não vale, diga a data de início.
+      placeholder: dd/mm/aaaa
+  - type: textarea
+    id: mudanca
+    attributes:
+      label: O que muda
+      description: O trecho da norma que muda o prazo ou a regra.
+    validations:
+      required: true
