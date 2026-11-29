@@ -26,24 +26,32 @@ function sumario() {
   const barra = document.querySelector<HTMLElement>(".progresso i");
   const alvos = links.map((a) => document.getElementById(a.dataset.alvo!)).filter(Boolean) as HTMLElement[];
   const artigo = document.querySelector<HTMLElement>(".guia");
-  const trilha = document.querySelector<HTMLElement>(".chips");
+  const botao = document.querySelector<HTMLButtonElement>(".sum-bt");
+  const lista = document.querySelector<HTMLElement>(".sum-lista");
+  const rotulo = document.querySelector<HTMLElement>("[data-sum-atual]");
+  const inicial = rotulo?.textContent ?? "";
+  // Barra com a seção atual; a lista abre numa linha reta com nós (29/11/2026). Nada aqui rola a
+  // página: o scrollIntoView antigo puxava a página de volta e travava a rolagem com o dedo.
+  const abrir = (sim: boolean) => {
+    if (!botao || !lista) return;
+    lista.hidden = !sim;
+    botao.setAttribute("aria-expanded", String(sim));
+  };
+  botao?.addEventListener("click", () => abrir(lista?.hidden ?? false));
+  links.forEach((a) => a.addEventListener("click", () => abrir(false)));
+  document.addEventListener("click", (e) => { if (lista && !lista.hidden && !(e.target as HTMLElement).closest(".sum-in")) abrir(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lista && !lista.hidden) { abrir(false); botao?.focus(); } });
   let pedido = false;
   let anterior = -2;
   const atualizar = () => {
     pedido = false;
     const y = window.scrollY + 140;
     let atual = -1;
-    alvos.forEach((el, i) => { if (el.offsetTop <= y) atual = i; });
-    // Só a barra do sumário rola, pro lado, e só quando o item ativo muda. scrollIntoView aqui
-    // puxava a página de volta pra posição da barra fixa e travava a rolagem com o dedo (29/11/2026).
+    alvos.forEach((el, i) => { if (el.getBoundingClientRect().top + window.scrollY <= y) atual = i; });
     if (atual !== anterior) {
       anterior = atual;
       links.forEach((a, i) => a.classList.toggle("ativo", i === atual));
-      const ativo = links[atual];
-      if (ativo && trilha) {
-        const desvio = ativo.getBoundingClientRect().left - trilha.getBoundingClientRect().left;
-        trilha.scrollBy({ left: desvio - (trilha.clientWidth - ativo.offsetWidth) / 2, behavior: "smooth" });
-      }
+      if (rotulo) rotulo.textContent = links[atual]?.textContent ?? inicial;
     }
     if (barra && artigo) {
       const ini = artigo.offsetTop, fim = ini + artigo.offsetHeight - window.innerHeight;

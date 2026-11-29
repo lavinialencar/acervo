@@ -49,11 +49,6 @@ const dados = [
     <div class="topo-txt">
       <h1>A papelada da vida adulta, em ordem.</h1>
       <p>Guias grátis pra quando a vida acontece: o que fazer, até quando e o que levar. Cada prazo traz a lei de onde saiu e a data em que a gente conferiu.</p>
-      <form class="busca" role="search" action="/guias" method="get">
-        <label for="q" class="rot-busca">O que aconteceu?</label>
-        <input id="q" name="q" type="search" placeholder="Ex.: multa, pensão, RG" autocomplete="off" />
-        <button class="botao" type="submit">Buscar</button>
-      </form>
     </div>
 
     {demos.length > 0 && (
@@ -80,10 +75,12 @@ const dados = [
                   </li>
                 ))}
               </ol>
-              {d.fonte && (
-                <p class="p-fonte"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={visto} /><span>Lemos a fonte: {d.fonte.nome}, em {dataBR(d.fonte.consultadoEm)}.</span></p>
-              )}
-              <a class="botao" href={`/guias/${d.g.slug}`}>Abrir o guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+              <div class="p-pe">
+                {d.fonte && (
+                  <p class="p-fonte"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={visto} /><span>Lemos a fonte: {d.fonte.nome}, em {dataBR(d.fonte.consultadoEm)}.</span></p>
+                )}
+                <a class="botao" href={`/guias/${d.g.slug}`}>Abrir o guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+              </div>
             </div>
           ))}
         </div>
@@ -92,7 +89,10 @@ const dados = [
   </section>
 
   <section class="miolo momentos" aria-labelledby="momentos-t">
-    <h2 id="momentos-t">Escolha o momento</h2>
+    <div class="sec-cab">
+      <h2 id="momentos-t">Escolha o momento</h2>
+      <a class="botao" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+    </div>
     <div class="grade-cats">
       {categorias.filter((c) => porCat(c.slug).length).map((c) => (
         <details class="cat">
@@ -109,6 +109,12 @@ const dados = [
           </div>
         </details>
       ))}
+      <a class="cat-prazos" href="/prazos">
+        <span class="quadro c-q" aria-hidden="true"><Desenho nome="calendario" /></span>
+        <span class="c-n">Todos os prazos numa página</span>
+        <span class="cp-f">Os prazos dos {guias.length} guias num lugar só, cada um com o selo e a fonte.</span>
+        <span class="cp-ir">Ver os prazos<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></span>
+      </a>
     </div>
     <script is:inline>
       (function () {
@@ -123,23 +129,14 @@ const dados = [
         m.addEventListener("change", function () { if (!m.matches) document.querySelectorAll(".cat").forEach(function (d) { d.open = false; }); ajusta(); });
       })();
     </script>
-    <div class="momentos-pe">
-      <a class="botao" href="/prazos">Ver todos os prazos numa página<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
-      <a class="botao" href="/guias">Procurar em todos os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
-    </div>
   </section>
 
   <section class="miolo prova" aria-labelledby="prova-t">
-    <div class="prova-txt">
+    <div class="prova-cab">
       <h2 id="prova-t">Por que confiar</h2>
       <p class="prova-n">Hoje são <strong class="num">{guias.length}</strong> guias e <strong class="num">{milhar(nPassos)}</strong> passos. Em <strong class="num">{milhar(nLidos)}</strong> deles a gente abriu a lei ou a página oficial e leu. Os outros avisam que são orientação.</p>
-      <ul class="promessas" role="list">
-        <li><h3>A lei, não o achismo</h3><p>Todo prazo mostra a norma e a data em que a gente abriu e leu. O que não deu pra conferir aparece escrito.</p></li>
-        <li><h3>Sem nada pra vender</h3><p>Nenhum guia empurra advogado, crédito ou seguro. Não tem afiliado nem anúncio.</p></li>
-        <li><h3>Organiza, não aconselha</h3><p>A gente mostra o caminho e aponta o órgão oficial. Seu caso continua sendo seu.</p></li>
-      </ul>
-      <a class="botao" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
     </div>
+    <div class="prova-grade">
 
     {exemplo && bebe && (
       <figure class="anat">
@@ -159,6 +156,15 @@ const dados = [
         <figcaption>Um passo do guia <a href={`/guias/${bebe.slug}`}>{bebe.pergunta}</a>, do jeito que aparece no site.</figcaption>
       </figure>
     )}
+      <div class="prova-lado">
+        <ul class="promessas" role="list">
+          <li><h3>A lei, não o achismo</h3><p>Todo prazo mostra a norma e a data em que a gente abriu e leu. O que não deu pra conferir aparece escrito.</p></li>
+          <li><h3>Sem nada pra vender</h3><p>Nenhum guia empurra advogado, crédito ou seguro. Não tem afiliado nem anúncio.</p></li>
+          <li><h3>Organiza, não aconselha</h3><p>A gente mostra o caminho e aponta o órgão oficial. Seu caso continua sendo seu.</p></li>
+        </ul>
+        <a class="botao" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      </div>
+    </div>
   </section>
 
   <section class="miolo appb" aria-labelledby="appb-t">
@@ -232,15 +238,10 @@ const dados = [
 
 <style>
 /* topo: frase e busca à esquerda, três guias funcionando à direita */
-.topo-h{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:96px}
-.topo-txt h1{font-size:clamp(44px,4.6vw,66px);letter-spacing:-.025em!important;line-height:1.03;max-width:11ch}
-.topo-txt > p{font-size:clamp(18px,1.7vw,21px);color:var(--tinta-2);max-width:42ch;margin:26px 0 30px;line-height:1.5}
-.rot-busca{flex-basis:100%;font-weight:700;font-size:16px}
-.busca{display:flex;gap:8px;max-width:560px;flex-wrap:wrap}
-.busca input{flex:1 1 240px;min-width:0;font:inherit;font-size:17px;padding:13px 16px;min-height:52px;border:1.5px solid #CFD1D8;border-radius:12px;background:var(--papel);color:var(--tinta)}
-.busca input::placeholder{color:var(--fraco)}
-.busca input:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
-.busca .botao{min-height:52px}
+.topo-h{padding-top:64px;padding-bottom:96px}
+.topo-txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:44px}
+.topo-txt h1{font-size:clamp(44px,5.4vw,76px);letter-spacing:-.025em!important;line-height:1.02;max-width:11ch}
+.topo-txt > p{font-size:clamp(18px,1.6vw,21px);color:var(--tinta-2);max-width:44ch;margin:0 0 8px;line-height:1.5}
 .botao svg{width:20px;height:20px;flex:none}
 
 .demo{background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:8px 26px 26px}
@@ -269,14 +270,24 @@ const dados = [
 .tl .quando{grid-column:2;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .tl .selo{grid-column:3;grid-row:1;align-self:center}
 .tl .m-t{grid-column:2/4;font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
-.p-fonte{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--fraco);line-height:1.45;margin:6px 0 20px;padding-top:16px;border-top:1px solid var(--linha)}
+.p-pe{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:8px;padding-top:18px;border-top:1px solid var(--linha)}
+.p-pe .botao{flex:none}
+.p-fonte{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--fraco);line-height:1.45;margin:0;max-width:44ch}
 .p-fonte svg{width:20px;height:20px;flex:none;margin-top:-1px}
 
 /* momentos: a lista inteira por categoria, aberta no computador, em toque no celular */
 .momentos{padding-top:8px}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-.grade-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));column-gap:36px;row-gap:44px;margin:36px 0 44px}
-.cat{border-top:1px solid var(--tinta);padding-top:18px}
+.sec-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.grade-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px;margin:28px 0 0}
+.cat{background:var(--fosco);border:1px solid var(--linha);border-radius:18px;padding:16px 18px 6px}
+.cat .c-q,.cat-prazos .c-q{background:var(--papel)}
+.cat-prazos{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 18px 18px;border:1.5px solid var(--no);border-radius:18px;background:var(--papel);color:var(--tinta);text-decoration:none;transition:background .18s ease}
+.cat-prazos:hover{background:var(--no-claro)}
+.cat-prazos .c-q{margin-bottom:6px}
+.cp-f{color:var(--tinta-2);font-size:15px;line-height:1.45}
+.cp-ir{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;color:var(--no-escuro);font-weight:600}
+.cp-ir svg{width:18px;height:18px}
 .cat li:nth-child(n+5):not(.c-todos){display:none}
 .cat li.c-todos a{font-weight:600;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:.22em}
 .cat li.c-todos a:hover{color:var(--tinta);text-decoration-color:var(--tinta)}
@@ -293,21 +304,24 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .cat li{border-bottom:1px solid var(--linha)}
 .cat li a{display:block;padding:10px 0;color:var(--tinta);text-decoration:none;font-size:16px;font-weight:500;line-height:1.38}
 .cat li a:hover{color:var(--no-escuro);text-decoration:underline}
-.momentos-pe{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 
 /* por que confiar: um passo de verdade, com o que cada parte quer dizer */
-.prova{margin-top:120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
-.prova-n{font-size:18px;color:var(--tinta-2);margin:20px 0 26px;max-width:40ch;line-height:1.55}
+.prova{margin-top:120px}
+.prova-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:32px}
+.prova-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+.prova-lado{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:6px 26px 24px}
+.prova-lado .botao{margin-top:auto;align-self:flex-start}
+.prova-n{font-size:18px;color:var(--tinta-2);margin:0 0 4px;max-width:44ch;line-height:1.55}
 .prova-n strong{color:var(--tinta);font-weight:700}
-.promessas{list-style:none;margin:0 0 28px;padding:4px 24px;background:var(--fosco);border:1px solid var(--linha);border-radius:18px}
+.promessas{list-style:none;margin:0 0 22px;padding:0}
 .promessas li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:16px;padding:18px 0}
 .promessas li + li{border-top:1px solid var(--linha)}
 .promessas li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:9px}
 .promessas h3{grid-column:2;font-size:19px;margin-bottom:6px}
 .promessas p{grid-column:2;color:var(--tinta-2);margin:0;font-size:16px;line-height:1.5}
 
-.anat{margin:0;align-self:center;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:32px 28px 24px}
-.anat-grade{display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:0}
+.anat{margin:0;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:32px 28px 24px}
+.anat-grade{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:0}
 .a-cel{background:var(--papel);border-left:1px solid var(--linha);border-right:1px solid var(--linha);padding:10px 24px;display:flex;align-items:center;gap:10px;min-height:52px}
 .a-ini{display:block;border-top:1px solid var(--linha);border-radius:16px 16px 0 0;padding-top:22px}
 .a-fim{border-bottom:1px solid var(--linha);border-radius:0 0 16px 16px;padding-bottom:22px}
@@ -330,9 +344,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px;max-width:44ch}
 
 @media (min-width:1100px){
-  .topo-h{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px}
   .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .tl li{display:flex;flex-direction:column;padding:0 14px 6px 0}
+  .tl li{display:flex;flex-direction:column;padding:0 26px 6px 0}
   .tl li:not(:last-child)::before{top:64px;left:9px;right:-9px;bottom:auto;width:auto;height:2px;transform-origin:left;transform:scaleX(var(--tl))}
   .tl .quando{order:0;height:2.3em;display:flex;align-items:flex-end;margin-bottom:12px;font-size:18px;line-height:1.15}
   .tl .no{order:1;margin:0 0 14px}
@@ -340,11 +353,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .tl .m-t{order:3;font-size:14px;line-height:1.4}
 }
 @media (max-width:1080px){
-  .topo-h{gap:40px}
   .anat-grade{grid-template-columns:minmax(0,1fr) 160px}
 }
 @media (max-width:899px){
-  .topo-h{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:64px}
+  .topo-h{padding-top:40px;padding-bottom:64px}
+  .topo-txt{grid-template-columns:1fr;gap:20px;margin-bottom:32px}
+  .p-pe{flex-direction:column;align-items:flex-start;gap:16px}
   .topo-txt h1{max-width:12ch}
   .demo{padding:4px 18px 20px}
   .grade-cats{display:block;margin-top:24px}
@@ -362,8 +376,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .c-todos{display:none}
   .cat ul{margin:6px 0 0}
   .cat li:last-child,.cat li:has(+ .c-todos){border-bottom:0}
-  .momentos-pe{margin-top:18px}
-  .prova{grid-template-columns:1fr;gap:40px;margin-top:96px}
+  .prova{margin-top:96px}
+  .prova-cab{grid-template-columns:1fr;gap:16px;margin-bottom:24px}
+  .prova-grade{grid-template-columns:1fr;gap:16px}
+  .prova-lado{padding:4px 20px 20px}
+  .sec-cab .botao{width:100%;justify-content:space-between}
+  .cat-prazos{margin-top:10px}
   .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px;margin-top:96px}
 }
 @media (max-width:620px){
@@ -376,6 +394,5 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .a-vazia{display:none}
   .a-fim{border-bottom:0;border-radius:0;padding-bottom:4px}
   .anat-grade > .a-nota:last-child{border-bottom:1px solid var(--linha);border-radius:0 0 16px 16px;padding-bottom:20px}
-  .momentos-pe .botao{width:100%;justify-content:space-between}
 }
 </style>
