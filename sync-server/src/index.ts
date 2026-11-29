@@ -183,11 +183,11 @@ async function syncBaixar(request: Request, env: Env): Promise<Response> {
 
 // Cobrança (29/11/2026, decisão dela: "Quero na estreia"). O pareamento
 // continua livre; o que é pago é a sincronização em si (PUT e GET /sync).
-// A casa paga uma vez (vitalício) ou por mês, e vale pra todos os aparelhos
+// A casa paga uma vez (vitalício) ou assina (mensal ou anual), e vale pra todos os aparelhos
 // dela. O servidor guarda só o resultado da conferência na tabela `acessos`.
 
 export interface AcessoConsultado {
-  plano: 'mensal' | 'vitalicio';
+  plano: 'assinatura' | 'vitalicio';
   valido_ate: string | null;
 }
 
@@ -231,7 +231,7 @@ export function fonteRevenueCat(
       if (!ativo) return null;
       return ativo.expires_at == null
         ? { plano: 'vitalicio', valido_ate: null }
-        : { plano: 'mensal', valido_ate: new Date(ativo.expires_at).toISOString() };
+        : { plano: 'assinatura', valido_ate: new Date(ativo.expires_at).toISOString() };
     },
   };
 }
@@ -240,7 +240,7 @@ export function fonteRevenueCat(
 const RECONFERIR_DEPOIS_MS = 6 * 60 * 60 * 1000;
 
 interface AcessoRow {
-  plano: 'mensal' | 'vitalicio' | 'cortesia';
+  plano: 'assinatura' | 'vitalicio' | 'cortesia';
   valido_ate: string | null;
   origem: string;
   conferido_em: string;

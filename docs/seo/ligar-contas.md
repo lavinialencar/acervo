@@ -12,7 +12,7 @@ Analogia: o site é uma loja pronta numa rua que ainda não está no mapa. O Sea
 ## Estado em 29/11/2026
 1. [feito] Parte 1, passos 1 a 6: propriedade `https://acervo-1ys.pages.dev/` verificada pelo arquivo `google2581875ec2b82496.html`, sitemap enviado (o primeiro status foi "Não foi possível buscar", comum em propriedade nova; o arquivo abre certo pro robô do Google).
 2. Falta o passo 7 (pedir indexação): a cota diária da conta estourou em 29/11. Tentar de novo no dia seguinte.
-3. Falta a Parte 2 (Bing): entrar com a conta dela.
+3. [feito] Parte 2, 29/11: Bing Webmaster com o site importado do Search Console (só o Acervo; a conta tinha outro site, que ficou de fora), sitemap com status Success e 57 URLs encontradas no mesmo dia.
 
 ## Parte 1: Google Search Console
 1. Abrir https://search.google.com/search-console/welcome

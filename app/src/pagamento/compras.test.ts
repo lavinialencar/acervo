@@ -56,14 +56,22 @@ describe('compras do sync', () => {
     expect(mockRc.logIn).toHaveBeenCalledWith('CASA1');
   });
 
-  it('oferta: mensal e vitalício, nessa ordem, com o preço da loja; ignora outros pacotes', async () => {
+  it('oferta: mensal, anual e vitalício, nessa ordem, com o preço da loja; ignora outros pacotes', async () => {
     mockRc.getOfferings.mockResolvedValue({
-      current: { availablePackages: [pacote('LIFETIME', 'R$ 149,00'), pacote('ANNUAL', 'R$ 99,00'), pacote('MONTHLY', 'R$ 10,00')] },
+      current: {
+        availablePackages: [
+          pacote('LIFETIME', 'R$ 297,00'),
+          pacote('WEEKLY', 'R$ 3,00'),
+          pacote('ANNUAL', 'R$ 129,00'),
+          pacote('MONTHLY', 'R$ 12,97'),
+        ],
+      },
     });
     const opcoes = await compras.opcoesDoSync();
     expect(opcoes.map((o) => [o.tipo, o.preco])).toEqual([
-      ['mensal', 'R$ 10,00'],
-      ['vitalicio', 'R$ 149,00'],
+      ['mensal', 'R$ 12,97'],
+      ['anual', 'R$ 129,00'],
+      ['vitalicio', 'R$ 297,00'],
     ]);
   });
 

@@ -289,7 +289,12 @@ Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-p
   - Gestante (app e site): "mesmo que a empresa não soubesse" passa a aparecer como entendimento do STF (Tema 497). "Mesmo em contrato por prazo determinado" saiu e foi pro naoVerificado: não lemos as decisões.
 - **Conferido:** app com `tsc` limpo e 141/141 testes; build do site com a trava sem erro; IndexNow com as 57 URLs (200).
 
-## 29/11/2026, parte 12: leva 6 do site, linhas retas e checagem no GitHub ("Leva 6 e checagem")
+## 29/11/2026, parte 12: preço da sincronização com plano anual
+- **Decisão dela:** plano anual de **R$ 129** ("pode ser 129") e o vitalício na casa dos R$ 300 ("tem que ir para a casa dos 300"), pra ele não esvaziar a assinatura. Com o mensal a R$ 10, 12 meses davam R$ 120, menos que o anual; ela fechou **mensal R$ 12,97, anual R$ 129, vitalício R$ 297** ("Sim, esses três"). Base: a pesquisa de preço de 29/11 (pesquisa interna): todo concorrente da App Store do Brasil tem anual; mensal de R$ 7,90 a R$ 15,99; vitalício até R$ 149,90. Substitui os R$ 10/mês e R$ 149 de 22/11/2026.
+- **No código:** a oferta do app mostra mensal, anual e vitalício (o preço vem da loja, nunca escrito no código); o servidor chama mensal e anual de "assinatura" (a API do RevenueCat só diz se o acesso tem data de fim). RevenueCat de teste: produto `acervo_sync_anual` ligado ao `sync` e pacote anual na oferta `default`, conferido na API.
+- **Atualizados com os preços novos:** política de privacidade, `docs/loja/descricao-lojas.md` e `docs/loja/lancamento.md` (com o que fica com Apple, Google e Hotmart em cada plano).
+
+## 29/11/2026, parte 13: leva 6 do site, linhas retas e checagem no GitHub ("Leva 6 e checagem")
 PR 26 (leva 5) juntado ao `main` com o "s" dela. Leva 6 no ramo `site-leva-6`, com o `site-perguntas` (SEO) e o `main` juntos, publicada e no PR 29.
 - **8 guias novos pela procura do plano de SEO** (`docs/seo/plano.md`, 3.2): salário-maternidade (288 sugestões), usucapião (278), curatela (273), aviso prévio e pedido de demissão (262 e 254), guarda compartilhada (251), corte de energia (245), compra com arrependimento ou defeito (221 e 221) e pensão por morte. **260 passos, 260 lidos.** Site com **51 guias, 1.050 passos, 1.011 lidos, 249 links oficiais**. Nenhum dos 8 está no app.
 - **Linhas retas (regra dela, "Só as linhas"):** linha e nós da linha do tempo sem o filtro de tremida; o filtro `traco` saiu de `Filtros.astro`. Os desenhos das ilustrações continuam à mão. A trava quebra o build se um estilo de interface usar filtro de tremida. `DESIGN.md`, seção 8, atualizado.

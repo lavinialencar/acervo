@@ -44,7 +44,7 @@ export async function casaAtual(): Promise<string | null> {
 export interface EstadoAcesso {
   cobranca: boolean;
   temAcesso: boolean;
-  plano?: 'mensal' | 'vitalicio' | 'cortesia' | null;
+  plano?: 'assinatura' | 'vitalicio' | 'cortesia' | null;
   validoAte?: string | null;
 }
 
