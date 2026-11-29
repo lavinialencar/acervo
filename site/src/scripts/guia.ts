@@ -26,15 +26,25 @@ function sumario() {
   const barra = document.querySelector<HTMLElement>(".progresso i");
   const alvos = links.map((a) => document.getElementById(a.dataset.alvo!)).filter(Boolean) as HTMLElement[];
   const artigo = document.querySelector<HTMLElement>(".guia");
+  const trilha = document.querySelector<HTMLElement>(".chips");
   let pedido = false;
+  let anterior = -2;
   const atualizar = () => {
     pedido = false;
     const y = window.scrollY + 140;
     let atual = -1;
     alvos.forEach((el, i) => { if (el.offsetTop <= y) atual = i; });
-    links.forEach((a, i) => a.classList.toggle("ativo", i === atual));
-    const ativo = links[atual];
-    if (ativo) ativo.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // Só a barra do sumário rola, pro lado, e só quando o item ativo muda. scrollIntoView aqui
+    // puxava a página de volta pra posição da barra fixa e travava a rolagem com o dedo (29/11/2026).
+    if (atual !== anterior) {
+      anterior = atual;
+      links.forEach((a, i) => a.classList.toggle("ativo", i === atual));
+      const ativo = links[atual];
+      if (ativo && trilha) {
+        const desvio = ativo.getBoundingClientRect().left - trilha.getBoundingClientRect().left;
+        trilha.scrollBy({ left: desvio - (trilha.clientWidth - ativo.offsetWidth) / 2, behavior: "smooth" });
+      }
+    }
     if (barra && artigo) {
       const ini = artigo.offsetTop, fim = ini + artigo.offsetHeight - window.innerHeight;
       barra.style.transform = `scaleX(${Math.min(1, Math.max(0, (window.scrollY - ini) / Math.max(1, fim - ini)))})`;
