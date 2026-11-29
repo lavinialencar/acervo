@@ -184,7 +184,8 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [x] Site: ponto médio fora do texto (fonte do passo, tabela de prazos, versão em Markdown). Fica de fora o separador do título da aba ("· Acervo"), que é do SEO.
 - [x] Categoria "Perda e luto" virou "Morte e luto" só no nome; o endereço `/categoria/perda-e-luto` ficou igual.
 - [x] Linha reta e sem tremida na interface do site (feito na leva 6, `DECISOES.md` parte 13).
-- [ ] App: código da V2 (tokens, Rubik, botões, selo, Central, linha do tempo) no PR lavinialencar/acervo#2; ícones à mão na barra de abas e no + entram depois dele.
+- [x] App: código da V2 no PR lavinialencar/acervo#2 (`DECISOES.md` parte 20): Rubik 600 nos títulos, + em `no` sem sombra, card "Guias por evento" e botões com contorno, selo e ponto da lei em tinta, cards da Central só com a fonte, legenda "Prazo da lei" e "Recomendação" acima da linha do tempo, ponto médio fora; ícones à mão na barra de abas e no +.
+- [ ] App: desenhos à mão no guia e nas telas vazias.
 - [ ] App: o título do guia "Faleceu um familiar" ainda usa "faleceu" (texto de guia, decisão dela).
 - [ ] App: a 4ª aba segue "Ajustes" (decisão de 24/11/2026).
 

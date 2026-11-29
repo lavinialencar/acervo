@@ -366,14 +366,14 @@ Decisões dela depois da pesquisa de faturamento de apps parecidos ("Fecha a pro
 - **Regra daqui pra frente:** nenhum checkout feito antes de 29/11 empurra nada pro repositório público; toda sessão clona de novo. Empurrar ramo do histórico velho faria o conteúdo apagado voltar em público.
 - **Incidente no mesmo dia:** uma sessão empurrou por engano o ramo `app-lancamento`, do histórico velho, pro repositório público, antes de receber o aviso da troca. O ramo foi apagado com o ok dela ("Sim, apaga"); não tinha PR apontando pra ele e o repositório tinha 0 forks. Os commits soltos ainda abrem por quem tiver o hash, até o GitHub limpar; o pedido de remoção ao suporte do GitHub é dela. O push dos checkouts antigos foi desligado (`git remote set-url --push origin NAO-EMPURRE-historico-velho-use-um-clone-novo`).
 
-## 29/11/2026, parte 18: identidade V2 no site e nos arquivos de marca ("Aplicar a identidade V2")
+## 29/11/2026, parte 21: identidade V2 no site e nos arquivos de marca ("Aplicar a identidade V2")
 Pedido dela: aplicar a V2 do `DESIGN.md` no código. O app ficou com a sessão do App (PR lavinialencar/acervo#2); aqui entrou o site e tudo o que é arquivo de marca.
 - **Símbolo em curva:** `site/src/lib/marca.ts` desenha o "a." no bloco a partir da Rubik 600 de verdade (opentype.js), e `site/scripts/gerar-marca.mjs` gera dali o favicon, os ícones do site, do app e da Play, o adaptativo do Android e a peça da loja. Um desenho só pra tudo.
 - **Site:** Rubik 600 nos títulos, nome "acervo" em minúscula, botões com contorno azul, selo da lei em tinta, linha do tempo com o tempo acima da linha, "Ir direto aos prazos", frase da fonte oficial, fundo azul claro nos guias de coisa boa e ponto médio fora do texto. Os três blocos azuis cheios viraram cinza claro.
 - **"Perda e luto" virou "Morte e luto"** só no nome da categoria; o endereço não mudou.
 - **Imagem de compartilhar** refeita com a V2 (as 51 do site saem no build).
 - **Conferido:** build do site com 0 erro e a trava de linha reta, telas vistas em 1280 e 390.
-- **Pendente:** os 5 prints de loja; os ícones à mão da barra do app, que entram por cima do #2.
+- **Pendente:** os 5 prints de loja. Os ícones à mão da barra do app entraram no #2 (parte 20).
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
