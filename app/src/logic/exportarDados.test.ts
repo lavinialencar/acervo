@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
+const mockPlatform = { OS: 'ios' as 'ios' | 'web' };
+jest.mock('react-native', () => ({ Platform: mockPlatform }));
+
 const mockEscritas: { destino: unknown; nome: string; conteudo?: string }[] = [];
 
 class MockFileFalso {
@@ -55,6 +58,7 @@ const PENDENCIA = {
 };
 
 beforeEach(() => {
+  mockPlatform.OS = 'ios';
   mockEscritas.length = 0;
   mockIsAvailableAsync.mockReset();
   mockShareAsync.mockReset();
@@ -108,5 +112,22 @@ describe('exportarDados', () => {
     await exportarDados();
 
     expect(mockShareAsync).not.toHaveBeenCalled();
+  });
+  it('no web app baixa o arquivo pelo navegador, sem passar pelo sistema de arquivos', async () => {
+    mockPlatform.OS = 'web';
+    const cliques: string[] = [];
+    const link: any = { click: () => cliques.push(link.download), remove: () => {} };
+    (globalThis as any).document = {
+      createElement: () => link,
+      body: { appendChild: () => {} },
+    };
+
+    await exportarDados();
+
+    expect(cliques).toHaveLength(1);
+    expect(cliques[0]).toMatch(/^acervo-pendencias-\d+\.json$/);
+    expect(link.href).toMatch(/^blob:/);
+    expect(mockEscritas).toHaveLength(0);
+    delete (globalThis as any).document;
   });
 });

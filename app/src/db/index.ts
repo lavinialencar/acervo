@@ -71,6 +71,20 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       chave TEXT PRIMARY KEY,
       valor TEXT NOT NULL
     );
+
+    -- Arquivos dos documentos (29/11/2026): foto ou PDF guardado dentro do
+    -- próprio banco, o mesmo caminho no app de loja e no web app. Nunca entra
+    -- no sync (o sync leva só texto, DECISOES.md 22-23/11/2026).
+    CREATE TABLE IF NOT EXISTS arquivos (
+      id TEXT PRIMARY KEY,
+      no_id TEXT NOT NULL,
+      nome TEXT NOT NULL,
+      mime TEXT NOT NULL,
+      tamanho INTEGER NOT NULL,
+      conteudo BLOB NOT NULL,
+      criado_em TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_arquivos_no ON arquivos (no_id);
   `);
 
   // Coluna nova em banco que já existia antes de 25/11/2026 (detalhe da
@@ -225,12 +239,12 @@ export interface FichaEmergenciaRow {
 }
 
 // Ajustes > Apagar todos os dados (25/11/2026). Zera pendências, ficha de
-// emergência e config; nunca mexe no pareamento de sync (desparear é ação
+// emergência, documentos e seus arquivos (29/11/2026) e config; nunca mexe no pareamento de sync (desparear é ação
 // separada, já existe em app/src/sync/clienteSync.ts).
 export async function apagarTodosOsDados(): Promise<void> {
   const db = await getDb();
   await db.execAsync(
-    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config;'
+    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config;'
   );
 }
 
