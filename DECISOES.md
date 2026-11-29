@@ -184,6 +184,15 @@ PR 19 juntado ao `main` com o "sim" dela. Leva 3 no mesmo ramo `site-guias`, pub
 - **Achados dos agentes, registrados nos guias:** a Lei 15.265/2025 limita o auxílio pelo Atestmed a 30 dias, e o INSS informa até 90 (o guia mostra os dois); a página de perguntas do MTE diz que a multa por atraso da rescisão é 1 salário mínimo, mas a CLT art. 477 § 8º diz "salário" do empregado (o guia segue a CLT).
 - **Limites de leitura:** o Planalto recusa conexão direta pelo terminal; os agentes leram por citação literal e conferiram com a cópia local. O CPC só abre até o art. 737 por esse caminho.
 
+## 29/11/2026, parte 4: SEO e leitura por IA ("já cria o SEO e ser achado por IA")
+Feito num worktree separado (`site-seo`), pra não atropelar a sessão da leva 4, e publicado.
+- **Conferido no ar:** GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended, Googlebot e Bingbot recebem 200 (o Cloudflare não bloqueia robô de IA neste projeto).
+- **`/guias/<slug>.md`:** cada guia em Markdown, com fonte, tipo de prazo e data por passo, anunciado no `<head>` (`rel="alternate" type="text/markdown"`) e no `llms.txt`. Fica fora do índice do Google (`X-Robots-Tag: noindex`) pra não duplicar a página.
+- **Dados estruturados:** Organization em toda página; nos guias, Article com palavras-chave, cobertura Brasil, público e `speakable`, mais HowTo (passos e documentos), FAQPage e BreadcrumbList; ItemList nas categorias. 0 JSON-LD inválido no build.
+- **`hreflang` pt-BR** e x-default, pronto pro dia de ter versão em outro idioma.
+- **Sitemap com a imagem de cada guia**; **robots.txt** com os robôs de IA nomeados e liberados.
+- **Depende dela:** Google Search Console (verificar o site e mandar o sitemap) e Bing Webmaster Tools (dá pra importar do Search Console). O Google não aceita mais aviso de sitemap sem a conta.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 

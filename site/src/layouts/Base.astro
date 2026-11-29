@@ -16,8 +16,11 @@ interface Props {
   dados?: object[];         // JSON-LD
   semIndex?: boolean;
   imagem?: string;          // caminho da imagem de compartilhamento; padrão /og.png
+  markdown?: string;        // versão em texto puro da página, pra IA (ex. /guias/x.md)
 }
-const { titulo, descricao, caminho, tipo = "website", dados = [], semIndex = false, imagem = "/og.png" } = Astro.props;
+const { titulo, descricao, caminho, tipo = "website", dados = [], semIndex = false, imagem = "/og.png", markdown } = Astro.props;
+const raiz = Astro.site?.toString() ?? "/";
+const organizacao = { "@context": "https://schema.org", "@type": "Organization", "@id": `${raiz}#acervo`, name: "Acervo", url: raiz, logo: new URL("/icone-512.png", Astro.site).toString(), description: "Guias gratuitos da vida adulta no Brasil, com prazo e fonte oficial de cada regra, e o app Acervo pra organizar a papelada.", areaServed: { "@type": "Country", name: "Brasil" }, knowsLanguage: "pt-BR" };
 const url = new URL(caminho, Astro.site).toString().replace(/\/$/, caminho === "/" ? "/" : "");
 const og = new URL(imagem, Astro.site).toString();
 ---
@@ -29,6 +32,9 @@ const og = new URL(imagem, Astro.site).toString();
   <title>{titulo}</title>
   <meta name="description" content={descricao} />
   <link rel="canonical" href={url} />
+  <link rel="alternate" hreflang="pt-BR" href={url} />
+  <link rel="alternate" hreflang="x-default" href={url} />
+  {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Este guia em texto puro" />}
   {semIndex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />}
   <meta property="og:type" content={tipo} />
   <meta property="og:locale" content="pt_BR" />
@@ -47,6 +53,7 @@ const og = new URL(imagem, Astro.site).toString();
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IA" />
   <link rel="sitemap" href="/sitemap.xml" />
   <link rel="alternate" type="application/rss+xml" href="/novidades.xml" title="Acervo: o que mudou" />
+  <script type="application/ld+json" set:html={JSON.stringify(organizacao)} />
   {dados.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <slot name="head" />
 </head>
