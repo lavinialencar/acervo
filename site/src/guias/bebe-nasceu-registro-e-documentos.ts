@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   descricao: "Registro em 15 dias (3 meses a mais de 30 km do cartório), certidão gratuita, plano de saúde em 30 dias e teste do pezinho até o 5º dia. Com a fonte de cada prazo.",
   resumo: "Nas primeiras semanas do bebê, poucos prazos têm data na lei: o registro no cartório e a inclusão no plano de saúde. Aqui estão eles, com o que é só recomendação e o que é benefício.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-10-05",
+  conferidoEm: "2026-11-29",
   desenho: "berco",
   pressa: [
     { ancora: "registro", titulo: "Registro no cartório", sub: "prazo, custo e quem declara" },
@@ -100,7 +100,7 @@ export const guia: GuiaSite = {
         {
           de: "Licenca paternidade",
           titulo: "Licença-paternidade: 5 dias até o fim de 2026",
-          texto: "Até 31/12/2026 são 5 dias corridos. A partir de 01/01/2027, por uma lei nova: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias.",
+          texto: "Até 31/12/2026 são 5 dias seguidos. A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias, pedidos em até 2 dias úteis depois do parto. O guia da licença-paternidade tem o resto da lei nova.",
         },
         {
           de: "Salário-família",
@@ -129,7 +129,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "O plano só aceita sem carência se tiver obstetrícia", texto: "A regra dos 30 dias vale pra plano que já tem cobertura de parto. Confira o contrato antes de contar com ela." },
-    { titulo: "Licença-paternidade muda em 2027", texto: "Até 31/12/2026 são 5 dias. A lei nova começa em 01/01/2027. A regulamentação ainda não saiu: confirme com a empresa ou o INSS perto da data." },
+    { titulo: "Licença-paternidade muda em 2027", texto: "Até 31/12/2026 são 5 dias. A lei nova começa em 01/01/2027 e já traz os dias de cada ano. O que ainda depende de regulamento é o pagamento do salário-paternidade e o reembolso à empresa: confirme com a empresa ou o INSS perto da data." },
     { titulo: "Carência do salário-maternidade: páginas desencontradas", texto: "O INSS e o gov.br dizem coisas diferentes pra quem contribui como individual, facultativa ou segurada especial. Confirme no Meu INSS antes de decidir." },
     { titulo: "Registro e primeira via não se pagam", texto: "A lei garante a gratuidade do registro de nascimento e da primeira via da certidão." },
   ],
@@ -152,5 +152,5 @@ export const guia: GuiaSite = {
     "Procedimento de reconhecimento tardio de paternidade.",
     "Valores atuais do Bolsa Família Primeira Infância.",
   ],
-  relacionados: ["perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
+  relacionados: ["licenca-paternidade-quantos-dias", "perdi-meus-documentos", "o-que-fazer-quando-alguem-morre"],
 };

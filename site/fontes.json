@@ -81,6 +81,14 @@
         {
           "guia": "segunda-via-de-certidao",
           "passo": "Segunda via de graça pra quem declara pobreza"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "O cartório tem 10 dias pra registrar"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Exigência do cartório: 20 dias pra resolver"
         }
       ]
     },
@@ -370,6 +378,14 @@
         {
           "guia": "nome-sujo-negativacao-e-prazo",
           "passo": "Muitas dívidas: o pedido de repactuação"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Pagar antes reduz os juros"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Multa por atraso: no máximo 2%"
         }
       ]
     },
@@ -452,6 +468,18 @@
         {
           "guia": "virei-autonomo-mei-e-carne-leao",
           "passo": "Até R$ 5.000 no mês não paga imposto"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Desde janeiro de 2026: até R$ 5 mil por mês, imposto zero"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Na declaração de 2027: até R$ 60 mil no ano"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Renda acima de R$ 600 mil no ano: imposto mínimo"
         }
       ]
     },
@@ -653,6 +681,18 @@
         {
           "guia": "direitos-da-gestante-e-pre-natal",
           "passo": "Nos 60 dias a mais, sem outro trabalho pago"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Mais 15 dias, além dos 5"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Pedir em até 2 dias úteis depois do parto"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Durante a prorrogação, sem outro trabalho pago"
         }
       ]
     },
@@ -664,6 +704,26 @@
         {
           "guia": "direitos-da-gestante-e-pre-natal",
           "passo": "Carência pra parto: no máximo 300 dias"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Conferir se o procedimento está no rol"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Fora do rol: o que diz a lei"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "O que a lei chama de urgência e de emergência"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Carência máxima de 24 horas"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Atendido fora da rede na urgência: reembolso"
         }
       ]
     },
@@ -892,6 +952,77 @@
       ]
     },
     {
+      "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+      "fonte": "CLT art. 473, III; ADCT art. 10 §1º; Lei 15.371/2026, art. 11; Lei 11.770/2008, art. 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bebe-nasceu-registro-e-documentos",
+          "passo": "Licença-paternidade: 5 dias até o fim de 2026"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Em 2027, os 15 dias continuam"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "10 dias em 2027, 15 em 2028 e 20 em 2029"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Os 20 dias dependem da meta fiscal"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Vale pra nascimento, adoção e guarda pra adoção"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Conta do dia do nascimento"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Criança com deficiência: mais 1/3"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Sem a mãe no registro, vale a licença-maternidade"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Avisar a empresa 30 dias antes"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Parto antes da hora: afastamento na hora"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Sem dispensa até 1 mês depois da licença"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Férias logo depois da licença"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Na licença, sem trabalho pago e cuidando da criança"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Empregado com carteira: a empresa paga"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Doméstico, avulso e outros segurados: a Previdência paga"
+        },
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Pago com a certidão e com o afastamento"
+        }
+      ]
+    },
+    {
       "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
       "fonte": "Lei 7.998/1990, arts. 2º, I, e 3º",
       "conferidoEm": "2026-11-29",
@@ -931,6 +1062,10 @@
         {
           "guia": "seguro-desemprego-quem-tem-direito",
           "passo": "Fraude ou recusa de emprego cancelam o seguro"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "No primeiro pedido, 12 meses nos últimos 18"
         }
       ]
     },
@@ -1010,6 +1145,26 @@
         {
           "guia": "fgts-quando-posso-sacar",
           "passo": "O saque depende de a empresa informar a saída"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Vale pra comprovar o emprego"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Pra carteira, basta o CPF"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "A lei dá 5 dias úteis pra registrar"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Você vê o registro em até 48 horas"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Empresa que se recusa a registrar"
         }
       ]
     },
@@ -1283,6 +1438,10 @@
         {
           "guia": "pensao-alimenticia-como-pedir",
           "passo": "Pensão atrasada: 2 anos pra cobrar cada parcela"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Só vira dono depois do registro"
         }
       ]
     },
@@ -1510,6 +1669,18 @@
         {
           "guia": "rescisao-o-que-receber-e-prazo",
           "passo": "2 anos pra entrar na Justiça do Trabalho"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "O ITBI é da prefeitura"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Quem é obrigado e quem pode tirar"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Título suspenso e direitos políticos"
         }
       ]
     },
@@ -1600,6 +1771,18 @@
         {
           "guia": "fgts-quando-posso-sacar",
           "passo": "Desastre natural: até 90 dias"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "FGTS na compra: 3 anos de trabalho com FGTS"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Quando não dá pra usar"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "FGTS nas parcelas ou pra quitar"
         }
       ]
     },
@@ -2203,6 +2386,756 @@
           "passo": "Fazer 18 anos não acaba a pensão sozinho"
         }
       ]
+    },
+    {
+      "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+      "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, pergunta 001 (IN RFB 2.312/2026, art. 2º), e página Quem está obrigado?",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Renda acima de R$ 35.584,00 no ano"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Bens acima de R$ 800.000,00 ou venda com lucro"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Outros casos: rural, mudança pro Brasil e exterior"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Dependente de outra pessoa não declara à parte"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Idade, doença grave e empresa não decidem sozinhas"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "MEI: o que é isento e o que não é"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Quem não é obrigado pode declarar"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "O prazo de 2026 foi de 23/03 a 29/05"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "A multa por atraso: a regra"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Como entregar a declaração atrasada"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Errou? Dá pra corrigir por 5 anos"
+        },
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Aposentadoria com doença grave é isenta, com laudo oficial"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/janeiro/receita-divulga-nova-tabela-do-irpf-com-as-mudancas-apos-isencao-para-quem-ganha-ate-r-5-mil",
+      "fonte": "Ministério da Fazenda, notícia da nova tabela do IRPF (07/01/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "imposto-de-renda-quem-precisa-declarar",
+          "passo": "Mais de uma renda pode deixar imposto pra declaração"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+      "fonte": "Lei 9.514/1997, art. 38",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "O contrato do banco vale como escritura"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Carência: o prazo do contrato, ou 15 dias"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Intimação: 15 dias pra pagar no cartório"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Imóvel residencial: mais 30 dias"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Leilão em 60 dias e direito de preferência"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "O que sobrar do leilão volta pra você em 5 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/cidades/pt-br/composicao/ouvidoria/perguntas-frequentes/perguntas-frequentes",
+      "fonte": "Ministério das Cidades, perguntas frequentes do Minha Casa, Minha Vida, pergunta 10",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "A análise e o contrato são com o banco"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Quem pode financiar pelo Minha Casa, Minha Vida"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Faixa 1: inscrição e documentos na prefeitura"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm",
+      "fonte": "Lei 11.795/2008, art. 22, e Resolução BCB 285/2023, arts. 11 a 13",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Contemplação: por sorteio ou por lance"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "A carta de crédito e onde usar"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "A garantia, em regra, é o próprio imóvel"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Quem saiu recebe de volta na contemplação"
+        },
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Fim do grupo: 60 dias pra avisar quem não usou o crédito"
+        }
+      ]
+    },
+    {
+      "link": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285",
+      "fonte": "Resolução BCB 285/2023, arts. 32 e 57",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "financiamento-e-consorcio-de-imovel",
+          "passo": "Desistiu ou parou de pagar: a exclusão"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+      "fonte": "Ministério do Trabalho, perguntas frequentes nº 8 e 21, e CLT, arts. 14 e 16",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Ela já existe pra quem tem CPF"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Dois níveis de acesso"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Nunca trabalhou registrado? Aparecem só seus dados"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Não consegue criar a senha"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "E-mail ou telefone que você não reconhece"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "O código de verificação não chega"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Nome ou data de nascimento errados"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Dado errado no contrato"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Não serve como identidade"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "A carteira de papel continua valendo"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "A empresa envia a admissão antes de você começar"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho",
+      "fonte": "gov.br, Obter a Carteira de Trabalho, e perguntas frequentes do Ministério do Trabalho, nº 24",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Entrar pelo app ou pelo site, com a conta gov.br"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-07-atualizada-2022-1.pdf",
+      "fonte": "CLT, art. 168, I, e NR-7, itens 7.5.8, I, e 7.5.19",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Exame admissional antes de começar, pago pela empresa"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11180.htm",
+      "fonte": "CLT, art. 428, caput e § 5º (Lei 11.180/2005), e Constituição, art. 7º, XXXIII",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "De 14 a 24 anos, inscrito num curso"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
+      "fonte": "CLT, art. 428, § 3º (Lei 11.788/2008), e art. 433 (Lei 11.180/2005)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Contrato escrito, por até 2 anos"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Carteira registrada e escola"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm",
+      "fonte": "CLT, art. 428, § 2º (Lei 13.420/2017), e art. 432 (Lei 10.097/2000)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Salário mínimo hora e até 6 horas por dia"
+        },
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Empresas têm cota de aprendizes"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
+      "fonte": "Ministério do Trabalho, Aprendizagem Profissional",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+          "passo": "Onde ver os cursos"
+        }
+      ]
+    },
+    {
+      "link": "https://www2.camara.leg.br/legin/fed/conadc/1988/constituicao.adct-1988-5-outubro-1988-322234-normaatualizada-pl.html",
+      "fonte": "Constituição, ADCT, art. 10, § 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "São 5 dias, pela Constituição"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm",
+      "fonte": "CLT, art. 473, caput (Decreto-Lei 229/1967) e III (Lei 14.457/2022)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Na CLT, 5 dias consecutivos"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+      "fonte": "Lei 8.112/1990, art. 208",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "5 dias consecutivos"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8737.htm",
+      "fonte": "Decreto 8.737/2016, arts. 2º e 3º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "Mais 15 dias, pedidos em 2 dias úteis"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/servicoscompartilhados/pt-br/servicos/catalogo-de-servicos/tutorial-como-solicitar-licenca-paternidade.pdf",
+      "fonte": "Ministério da Gestão, tutorial \"Como solicitar licença paternidade\" (SouGov)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "licenca-paternidade-quantos-dias",
+          "passo": "O pedido é no SouGov"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
+      "fonte": "Polícia Federal, serviço Obter passaporte e Dúvidas frequentes (gov.br)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Quem emite é a Polícia Federal"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Preencher o formulário"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Pagar a taxa e agendar o atendimento"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Taxa comum: R$ 257,25"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+      "fonte": "Decreto 5.978/2006, art. 20, IN DG/PF 173/2020, art. 15, e Polícia Federal, Documentação necessária",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Estar em dia com a eleição e o serviço militar"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Ir ao posto com os documentos originais"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Não buscou em 90 dias, é cancelado"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Precisa da autorização dos pais"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Adulto: 10 anos, sem prorrogação"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Avisar a Polícia Federal logo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+      "fonte": "Polícia Federal, Dúvidas frequentes do passaporte",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Nome sujo e dívida com a Receita não impedem"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Como pagar"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Urgência e emergência têm taxa extra"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "A taxa paga vale por 5 anos"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Não existe renovação"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Mercosul a turismo: a identidade serve"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+      "fonte": "Polícia Federal, Documentação necessária do passaporte",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Quais documentos de identidade servem"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Um dos pais não pode ir"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "A autorização de viagem pode vir impressa"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Foto, documento e entrega"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Roubo ou furto: ocorrência policial e taxa comum"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Perda: comunicação de ocorrência e taxa adicional"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Onde tirar a certidão"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/legislacao/instrucao-normativa-173",
+      "fonte": "Instrução Normativa DG/PF 173/2020, art. 52",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Buscar o passaporte em até 6 dias úteis"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Nenhum dos pais no atendimento"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "A autorização vale por 1 ano"
+        },
+        {
+          "guia": "como-tirar-passaporte",
+          "passo": "Criança: a validade depende da idade"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+      "fonte": "Código Eleitoral (Lei 4.737/1965), art. 8º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Sem multa se pedir a tempo depois dos 19 anos"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Não justificou: multa aplicada pelo juiz"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "O que você não consegue fazer"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Empréstimo em banco público saiu da lista"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "No exterior, o passaporte não trava"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "3 eleições seguidas sem votar nem justificar"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Não foi à revisão do eleitorado"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Outras causas de cancelamento"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Segunda via até 10 dias antes da eleição"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7444.htm",
+      "fonte": "Lei 7.444/1985, art. 5º, § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "O documento que a lei pede"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9504.htm",
+      "fonte": "Lei 9.504/1997, art. 91",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "O cadastro fecha 150 dias antes da eleição"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "O que a certidão de quitação mostra"
+        }
+      ]
+    },
+    {
+      "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-11/justica-eleitoral-reabre-cadastro-e-retoma-servicos-ao-eleitor",
+      "fonte": "Agência Brasil, citando a Justiça Eleitoral (03/11/2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Onde pedir: Autoatendimento Eleitoral ou cartório"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Onde regularizar"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l6091.htm",
+      "fonte": "Lei 6.091/1974, art. 16, e Código Eleitoral, art. 7º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "60 dias pra justificar"
+        },
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Estava no exterior: 30 dias depois de voltar"
+        }
+      ]
+    },
+    {
+      "link": "https://www12.senado.leg.br/noticias/materias/2026/08/31/faltou-a-eleicao-saiba-como-justificar-e-evitar-multas",
+      "fonte": "Agência Senado e Agência Brasil, citando o TSE",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "Como justificar e pagar a multa"
+        }
+      ]
+    },
+    {
+      "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/eleicoes-2026-e-titulo-permite-justificar-ausencia-pelo-celular",
+      "fonte": "Agência Brasil, citando o TSE, e Polícia Federal",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "titulo-de-eleitor-tirar-e-regularizar",
+          "passo": "O e-Título no celular"
+        }
+      ]
+    },
+    {
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+      "fonte": "RN ANS 623/2024, art. 10",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Número de protocolo logo no começo do atendimento"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "A negativa vem por escrito, com o motivo"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Pedir reanálise na Ouvidoria do plano"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Pedir a gravação e os registros do atendimento"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Até 5 dias úteis na maioria dos pedidos"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Até 10 dias úteis em cirurgia eletiva e alta complexidade"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "\"Em análise\" não vale como resposta"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Mensalidade, reajuste e contrato: 7 dias úteis"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Resposta imediata e telefone 24 horas"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento",
+      "fonte": "RN ANS 566/2022, art. 3º, e página de prazos da ANS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Consultas: 7 ou 14 dias úteis"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Exames: 3 ou 10 dias úteis"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Cirurgia eletiva e alta complexidade: 21 dias úteis"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Não conseguiu marcar: protocolo e data"
+        }
+      ]
+    },
+    {
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2023/res0566_02_01_2023.html",
+      "fonte": "RN ANS 566/2022, art. 3º, § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "O prazo vale pra rede, não pra um médico específico"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Sem vaga na rede: atendimento fora da rede ou na cidade vizinha"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Não existe o serviço na cidade: vizinhas, região e transporte"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Pagou do bolso: reembolso integral em até 30 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://noticias.stf.jus.br/postsnoticias/stf-fixa-criterios-para-que-planos-de-saude-cubram-tratamentos-fora-da-lista-da-ans/",
+      "fonte": "STF, julgamento da ADI 7265 (18/09/2025)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Fora do rol: o que o STF decidiu em 2025"
+        }
+      ]
+    },
+    {
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2025/res_0657_31_12_2025.html",
+      "fonte": "RN ANS 483/2022, art. 6º, na redação da RN 657/2025, e página da NIP da ANS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Primeiro o plano, depois a ANS"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Responder à ANS em 10 dias se resolveu ou não"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/ans/pt-br/arquivos/assuntos/consumidor/caminho-do-consumidor/Cartilha_NIP_2026__mediao_de_conflitos_ALTERADA_web_r04.pdf",
+      "fonte": "ANS, página da NIP e cartilha Mediação de conflitos (setembro de 2026)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Onde registrar a reclamação"
+        },
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Se não resolver na NIP"
+        }
+      ]
+    },
+    {
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2022/res0483_31_03_2022.html",
+      "fonte": "RN ANS 483/2022, arts. 5º, 10 e 11, e página da NIP da ANS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "O plano tem 5 dias úteis em problema de cobertura"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/notificacao-de-intermediacao-preliminar-nip",
+      "fonte": "ANS, Acompanhamento de Reclamações e página da NIP",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "plano-de-saude-negou-cobertura",
+          "passo": "Acompanhar a reclamação"
+        }
+      ]
     }
   ],
   "guias": [
@@ -2500,7 +3433,7 @@
       "guia": "bebe-nasceu-registro-e-documentos",
       "titulo": "Bebê nasceu: como fazer o registro de nascimento e os documentos",
       "url": "https://acervo-1ys.pages.dev/guias/bebe-nasceu-registro-e-documentos",
-      "conferidoEm": "2026-10-05",
+      "conferidoEm": "2026-11-29",
       "fontes": [
         {
           "passo": "Registrar em até 15 dias, de graça",
@@ -2564,13 +3497,13 @@
         },
         {
           "passo": "Licença-paternidade: 5 dias até o fim de 2026",
-          "sustenta": "Até 31/12/2026 são 5 dias corridos. A partir de 01/01/2027, por uma lei nova: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias.",
+          "sustenta": "Até 31/12/2026 são 5 dias seguidos. A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias, pedidos em até 2 dias úteis depois do parto. O guia da licença-paternidade tem o resto da lei nova.",
           "prazo": null,
           "tipoPrazo": "legal",
-          "fonte": "ADCT art. 10 §1º; Lei 15.371, de 31/03/2026",
-          "link": null,
-          "status": "orientacao",
-          "conferidoEm": "2026-10-05"
+          "fonte": "CLT art. 473, III; ADCT art. 10 §1º; Lei 15.371/2026, art. 11; Lei 11.770/2008, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Salário-família",
@@ -6934,6 +7867,1758 @@
         "Investigação de paternidade quando o nome do pai não está na certidão.",
         "Súmula 596 do STJ, sobre a obrigação dos avós: não lemos; o guia usa só o Código Civil.",
         "O portal de súmulas do STJ recusou a leitura automática; lemos a Súmula 358 no Arquivo Cidadão do STJ."
+      ]
+    },
+    {
+      "guia": "imposto-de-renda-quem-precisa-declarar",
+      "titulo": "Quem precisa declarar Imposto de Renda",
+      "url": "https://acervo-1ys.pages.dev/guias/imposto-de-renda-quem-precisa-declarar",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Renda acima de R$ 35.584,00 no ano",
+          "sustenta": "Era obrigado quem recebeu em 2025 mais de R$ 35.584,00 em rendimentos tributáveis, como salário, aposentadoria e aluguel. Também quem recebeu mais de R$ 200.000,00 em rendimentos isentos, não tributáveis ou tributados só na fonte, como FGTS, indenização trabalhista e pensão alimentícia.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, pergunta 001 (IN RFB 2.312/2026, art. 2º), e página Quem está obrigado?",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Bens acima de R$ 800.000,00 ou venda com lucro",
+          "sustenta": "Também era obrigado quem tinha, em 31/12/2025, bens e direitos que somavam mais de R$ 800.000,00, e quem vendeu algum bem com ganho de capital sujeito a imposto, em qualquer mês de 2025. Na bolsa de valores, quem vendeu mais de R$ 40.000,00 no ano ou teve ganho líquido sujeito a imposto.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, pergunta 001",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Outros casos: rural, mudança pro Brasil e exterior",
+          "sustenta": "A lista de 2026 inclui ainda atividade rural com receita bruta acima de R$ 177.920,00, quem passou a morar no Brasil em 2025 e continuava aqui em 31 de dezembro, quem usou a isenção na venda de imóvel residencial com compra de outro em até 180 dias, e quem tem aplicação, empresa controlada, trust ou lucros no exterior.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, pergunta 001",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dependente de outra pessoa não declara à parte",
+          "sustenta": "Quem entrou como dependente na declaração de outra pessoa, com seus rendimentos e bens informados lá, fica dispensado, mesmo cumprindo um critério. A exceção é quem deixou de ser dependente durante o ano. Todo dependente precisa ter CPF.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 001 e 059, e página Quem está obrigado?",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Idade, doença grave e empresa não decidem sozinhas",
+          "sustenta": "Não existe idade que obrigue ou dispense. Ter doença grave também não dispensa, mesmo com a isenção. E ser titular ou sócio de empresa não obriga, por si só: o que vale são os critérios do ano.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 003, 006 e 011",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "MEI: o que é isento e o que não é",
+          "sustenta": "O lucro do MEI é isento de imposto até um limite: um percentual da receita bruta fixado em lei, salvo se a contabilidade mostrar lucro maior. Pró-labore, aluguel e pagamento por serviço prestado não entram nessa isenção. Quem é MEI declara se cumprir um dos critérios do ano.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 003 e 184",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem não é obrigado pode declarar",
+          "sustenta": "Dá pra entregar a declaração mesmo sem ser obrigado. Só não pode aparecer em duas declarações do mesmo ano, como titular numa e dependente noutra, salvo quando a dependência mudou no ano.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, pergunta 002",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O prazo de 2026 foi de 23/03 a 29/05",
+          "sustenta": "A declaração de 2026 podia ser entregue de 23 de março a 29 de maio de 2026, até 23h59min59s, horário de Brasília. Estar viajando no último dia não prorroga o prazo. Entregar é gratuito, pelo Meu Imposto de Renda, pelo programa da Receita ou pelo app.",
+          "prazo": "23/03 a 29/05/2026",
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 021 e 023 (IN RFB 2.312/2026, art. 7º), e gov.br",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A multa por atraso: a regra",
+          "sustenta": "Quem era obrigado e entregou depois do prazo paga multa de 1% por mês de atraso sobre o imposto devido, mesmo que já pago, com mínimo de R$ 165,74 e máximo de 20% do imposto devido. Sem imposto devido, a multa é de R$ 165,74. Esses são os valores da declaração de 2026. Quem não era obrigado não paga multa. A gente não calcula o seu valor.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 024 e 025",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Como entregar a declaração atrasada",
+          "sustenta": "Baixe no site da Receita o programa do ano que ficou pra trás, preencha com as regras daquele ano e envie pela internet, pelo próprio programa ou pelo Meu Imposto de Renda. Também dá pra entregar numa unidade da Receita, em mídia removível. Banco não recebe declaração. Se a multa não for paga no vencimento, ela é descontada da restituição.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 024, 040, 041 e 042",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Errou? Dá pra corrigir por 5 anos",
+          "sustenta": "A declaração retificadora corrige a original e não tem multa por atraso. O direito de retificar acaba em 5 anos. O começo dessa contagem depende de ter havido imposto pago durante o ano, como carnê-leão ou imposto retido.",
+          "prazo": "5 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 024 e 044",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desde janeiro de 2026: até R$ 5 mil por mês, imposto zero",
+          "sustenta": "Desde janeiro de 2026, quem recebe até R$ 5.000,00 por mês em rendimentos tributáveis tem uma redução que zera o imposto do mês. Entre R$ 5.000,01 e R$ 7.350,00, a redução é parcial e diminui conforme a renda sobe. Acima de R$ 7.350,00, não há redução. A regra vale também pro 13º salário.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.270/2025, art. 2º (art. 3º-A da Lei 9.250/1995) e art. 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Na declaração de 2027: até R$ 60 mil no ano",
+          "sustenta": "Na declaração de 2027, sobre o ano de 2026, quem teve até R$ 60.000,00 de rendimentos tributáveis no ano tem uma redução que zera o imposto anual. De R$ 60.000,01 a R$ 88.200,00, a redução é parcial. Acima de R$ 88.200,00, não há redução.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.270/2025, art. 2º (art. 11-A da Lei 9.250/1995)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais de uma renda pode deixar imposto pra declaração",
+          "sustenta": "Segundo o Ministério da Fazenda, quem tem mais de uma fonte de renda precisa complementar o imposto na declaração anual, mesmo que cada renda, sozinha, fique abaixo de R$ 5 mil por mês.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Fazenda, notícia da nova tabela do IRPF (07/01/2026)",
+          "link": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/janeiro/receita-divulga-nova-tabela-do-irpf-com-as-mudancas-apos-isencao-para-quem-ganha-ate-r-5-mil",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Renda acima de R$ 600 mil no ano: imposto mínimo",
+          "sustenta": "A partir da declaração de 2027, quem somar mais de R$ 600.000,00 de rendimentos em 2026, contando também os isentos e os tributados só na fonte, fica sujeito a uma tributação mínima. A lei lista o que fica fora dessa conta. A gente não calcula esse imposto.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.270/2025, art. 2º (art. 16-A da Lei 9.250/1995)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Aposentadoria com doença grave é isenta, com laudo oficial",
+          "sustenta": "Aposentadoria, reforma e pensão de quem tem uma das doenças graves listadas em lei são isentas de imposto. A doença precisa ser comprovada por laudo pericial de serviço médico oficial da União, do estado, do Distrito Federal ou do município. A isenção não dispensa de entregar a declaração.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Receita Federal, Perguntas e Respostas IRPF 2026, perguntas 011 e 282",
+          "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 29/11/2026.",
+        "Se o limite de R$ 35.584,00 de rendimentos tributáveis pra ser obrigado muda em 2027. A Lei 15.270/2025 não trata disso nos artigos que lemos.",
+        "O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026: lemos as respostas oficiais da Receita que citam cada artigo, não a norma publicada no Diário Oficial.",
+        "O que acontece com o CPF de quem era obrigado e não declarou.",
+        "A declaração anual da empresa MEI (DASN-Simei), que é diferente da declaração da pessoa física."
+      ]
+    },
+    {
+      "guia": "financiamento-e-consorcio-de-imovel",
+      "titulo": "Documentos para financiamento de imóvel e como funciona o consórcio",
+      "url": "https://acervo-1ys.pages.dev/guias/financiamento-e-consorcio-de-imovel",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "O contrato do banco vale como escritura",
+          "sustenta": "Nos contratos da lei da alienação fiduciária, inclusive os que transferem o imóvel, a lei permite usar escritura pública ou contrato particular com efeito de escritura pública.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.514/1997, art. 38",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Só vira dono depois do registro",
+          "sustenta": "Pela lei, a propriedade só passa pro comprador com o registro no Registro de Imóveis. Enquanto o título não é registrado, o vendedor continua sendo tratado como dono. A garantia do banco também só existe depois do registro do contrato.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.245, e Lei 9.514/1997, art. 23",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O cartório tem 10 dias pra registrar",
+          "sustenta": "Depois que o título é protocolado, o cartório tem 10 dias pra registrar ou pra devolver com as exigências. Alguns casos têm 5 dias, como a escritura de compra e venda sem cláusulas especiais e o documento eletrônico enviado pelo Serp, quando não há exigência nem custa pendente. O registro é feito no cartório da cidade onde fica o imóvel.",
+          "prazo": "10 dias do protocolo",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, arts. 169 e 188",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Exigência do cartório: 20 dias pra resolver",
+          "sustenta": "Se faltar algo, o cartório tem de dizer por escrito, de uma vez só e de forma clara, dentro daquele mesmo prazo. Se a exigência não for atendida em 20 dias do lançamento no protocolo, a prenotação, que é o lançamento no protocolo, perde o efeito.",
+          "prazo": "20 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, arts. 198 e 205",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O ITBI é da prefeitura",
+          "sustenta": "O imposto sobre a transmissão do imóvel, o ITBI, é dos municípios, pela Constituição. Alíquota e prazo de pagamento mudam de cidade pra cidade. A gente não calcula: confira na prefeitura da cidade onde fica o imóvel.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 156, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A análise e o contrato são com o banco",
+          "sustenta": "No Minha Casa, Minha Vida financiado não há inscrição nem sorteio. A família escolhe um imóvel que atenda às exigências do financiamento e vai a um banco habilitado, que faz a análise de crédito. O contrato é assinado direto entre a família e o banco.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério das Cidades, perguntas frequentes do Minha Casa, Minha Vida, pergunta 10",
+          "link": "https://www.gov.br/cidades/pt-br/composicao/ouvidoria/perguntas-frequentes/perguntas-frequentes",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem pode financiar pelo Minha Casa, Minha Vida",
+          "sustenta": "Na área urbana, a linha financiada atende família com renda bruta de até R$ 13 mil por mês, pelas faixas de 2026. Não pode ter outro financiamento ativo do Sistema Financeiro da Habitação nem ser dono de outro imóvel no lugar onde mora ou vai morar. Auxílio-doença, auxílio-acidente, seguro-desemprego, BPC e Bolsa Família não entram na conta da renda.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério das Cidades, perguntas frequentes do Minha Casa, Minha Vida, perguntas 7 e 8",
+          "link": "https://www.gov.br/cidades/pt-br/composicao/ouvidoria/perguntas-frequentes/perguntas-frequentes",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Faixa 1: inscrição e documentos na prefeitura",
+          "sustenta": "A linha subsidiada, pra renda de até R$ 3.200,00 por mês, tem inscrição no cadastro habitacional da prefeitura ou do estado. É lá que se sabe se as inscrições estão abertas e quais documentos são pedidos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério das Cidades, perguntas frequentes do Minha Casa, Minha Vida, perguntas 3 e 4",
+          "link": "https://www.gov.br/cidades/pt-br/composicao/ouvidoria/perguntas-frequentes/perguntas-frequentes",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "FGTS na compra: 3 anos de trabalho com FGTS",
+          "sustenta": "Dá pra usar o FGTS no preço da moradia própria com pelo menos 3 anos de trabalho com FGTS, somando empresas, numa compra que caiba nas condições do Sistema Financeiro da Habitação. O FGTS só pode ser usado pra comprar um único imóvel.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, VII e § 3º, e Portal do FGTS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando não dá pra usar",
+          "sustenta": "Não dá quando você já é dono ou promitente comprador de imóvel na cidade onde mora, ou já tem financiamento do Sistema Financeiro da Habitação em qualquer lugar do país. A lei também permite o uso fora desse sistema, com os mesmos limites e as regras do Conselho Curador do FGTS.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, §§ 17 e 23",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "FGTS nas parcelas ou pra quitar",
+          "sustenta": "No financiamento do Sistema Financeiro da Habitação, o FGTS pode pagar parte das prestações, com 3 anos de trabalho com FGTS, por no mínimo 12 meses e até 80% de cada prestação. Também pode amortizar ou quitar o saldo devedor, com intervalo mínimo de 2 anos entre um uso e outro.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, V e VI",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pagar antes reduz os juros",
+          "sustenta": "Você pode antecipar o pagamento da dívida, toda ou em parte, e os juros e demais acréscimos caem na mesma proporção. É um direito do consumidor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código de Defesa do Consumidor, art. 52, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Multa por atraso: no máximo 2%",
+          "sustenta": "No financiamento ao consumidor, a multa por atraso não pode passar de 2% do valor da prestação. A gente não calcula valor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código de Defesa do Consumidor, art. 52, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Carência: o prazo do contrato, ou 15 dias",
+          "sustenta": "O contrato pode fixar um prazo de carência depois do vencimento, e só depois dele sai a intimação. Se o contrato não fixar, a carência é de 15 dias.",
+          "prazo": "15 dias, se o contrato não fixar",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.514/1997, art. 26, §§ 2º e 2º-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Intimação: 15 dias pra pagar no cartório",
+          "sustenta": "O cartório de imóveis intima você, a pedido do banco, a pagar em 15 dias as parcelas vencidas e as que vencerem até o pagamento, com juros, multa, encargos, tributos, condomínio e despesas da cobrança. Pagando no cartório, o contrato continua.",
+          "prazo": "15 dias da intimação",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.514/1997, art. 26, §§ 1º e 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Imóvel residencial: mais 30 dias",
+          "sustenta": "No financiamento pra comprar ou construir o imóvel residencial do devedor, a consolidação, que passa a propriedade pro banco, só é averbada 30 dias depois do fim do prazo de 15 dias. Até essa averbação, ainda dá pra pagar as parcelas vencidas e as despesas, e o contrato continua.",
+          "prazo": "30 dias depois dos 15",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.514/1997, art. 26-A, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Leilão em 60 dias e direito de preferência",
+          "sustenta": "Com a propriedade consolidada, o banco faz o leilão em até 60 dias do registro da consolidação. Se o primeiro leilão não alcançar o valor do imóvel, há um segundo nos 15 dias seguintes. Até o segundo leilão, você tem preferência pra comprar o imóvel pelo valor da dívida, somado a despesas, seguro, encargos, condomínio e tributos.",
+          "prazo": "60 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.514/1997, art. 27, caput e §§ 1º e 2º-B",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que sobrar do leilão volta pra você em 5 dias",
+          "sustenta": "Se o imóvel for vendido no leilão por mais do que a dívida, as despesas e os encargos, o banco entrega a diferença em até 5 dias depois da venda, com a indenização de benfeitorias.",
+          "prazo": "5 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.514/1997, art. 27, § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contemplação: por sorteio ou por lance",
+          "sustenta": "O crédito é liberado na contemplação, por sorteio ou por lance, como o contrato prevê. Só concorre quem está em dia. O lance só é contemplado depois dos sorteios da assembleia e quando a administradora recebe o valor. A norma também permite o lance embutido, que usa parte do próprio crédito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.795/2008, art. 22, e Resolução BCB 285/2023, arts. 11 a 13",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A carta de crédito e onde usar",
+          "sustenta": "O crédito do contemplado é o valor do bem previsto no contrato na data da assembleia, mais os rendimentos até o uso. No consórcio de imóvel, dá pra comprar imóvel pronto ou na planta, terreno, ou usar em construção ou reforma, como o contrato prever. Também dá pra quitar um financiamento seu, com a concordância da administradora.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.795/2008, arts. 22, § 3º, e 24, e Resolução BCB 285/2023, art. 15",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A garantia, em regra, é o próprio imóvel",
+          "sustenta": "O contrato tem de dizer, de forma clara, que garantias são pedidas pra usar o crédito. As garantias iniciais recaem sobre o bem comprado. No consórcio de imóvel, a administradora pode aceitar outro imóvel de valor suficiente.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.795/2008, art. 14, caput e §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desistiu ou parou de pagar: a exclusão",
+          "sustenta": "É excluído quem avisa, de um jeito que dê pra comprovar, que não quer continuar no grupo, e quem deixa de pagar três vencimentos. Quem já foi contemplado e usou o crédito pra comprar o bem não pode ser excluído. Essas regras valem pros grupos formados a partir de 1º de julho de 2024.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução BCB 285/2023, arts. 32 e 57",
+          "link": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem saiu recebe de volta na contemplação",
+          "sustenta": "Quem saiu sem ter sido contemplado recebe de volta o que pagou ao fundo comum, calculado pelo percentual que já amortizou do valor do bem na data da contemplação, mais os rendimentos. Essa devolução também depende de contemplação: quem saiu continua concorrendo. Nos grupos formados a partir de 1º/7/2024, não se cobra taxa de administração depois da saída, e a multa do contrato, se houver, tem limites e só é cobrada nessa hora.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.795/2008, arts. 22 e 30, e Resolução BCB 285/2023, arts. 21 e 32-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fim do grupo: 60 dias pra avisar quem não usou o crédito",
+          "sustenta": "Em até 60 dias da última assembleia de contemplação, a administradora avisa quem não usou o crédito, e também quem saiu e não recebeu, que o dinheiro está disponível. O grupo é encerrado em até 120 dias da última assembleia, com prestação de contas.",
+          "prazo": "60 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 11.795/2008, arts. 31 e 32, e Resolução BCB 285/2023, art. 38",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "A lista de documentos da Caixa pra financiamento e pro Minha Casa, Minha Vida: o site da Caixa não abriu pra leitura em 29/11/2026.",
+        "Alíquota, base de cálculo e momento de pagar o ITBI: são de cada município.",
+        "Custas e emolumentos do cartório: variam por estado.",
+        "As regras antigas do Banco Central que ainda valem pros grupos de consórcio formados antes de 1º/7/2024.",
+        "Se existe prazo de arrependimento na compra de cota de consórcio fora da loja.",
+        "As regras do Conselho Curador do FGTS pro uso fora do Sistema Financeiro da Habitação e no consórcio."
+      ]
+    },
+    {
+      "guia": "carteira-de-trabalho-digital-primeiro-emprego",
+      "titulo": "Carteira de trabalho digital: como fazer, entrar e usar no primeiro emprego",
+      "url": "https://acervo-1ys.pages.dev/guias/carteira-de-trabalho-digital-primeiro-emprego",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Ela já existe pra quem tem CPF",
+          "sustenta": "A Carteira de Trabalho Digital já está emitida pra todo brasileiro ou estrangeiro que tem CPF. Falta só habilitar, pelo app ou pelo site. O número dela é o próprio CPF.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes nº 8 e 21, e CLT, arts. 14 e 16",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Entrar pelo app ou pelo site, com a conta gov.br",
+          "sustenta": "Você precisa do CPF e de uma conta gov.br, nível bronze, prata ou ouro. Baixe o app Carteira de Trabalho Digital (Android ou iOS) ou entre pelo site, no serviço \"Obter a Carteira de Trabalho\", clique em obter e depois em solicitar. O atendimento é imediato e gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, Obter a Carteira de Trabalho, e perguntas frequentes do Ministério do Trabalho, nº 24",
+          "link": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dois níveis de acesso",
+          "sustenta": "No primeiro acesso, aparecem seus dados pessoais e as três últimas ocorrências do último emprego. Pra ver salários e toda a vida de trabalho, você responde cinco perguntas e precisa acertar quatro, ou faz a validação facial no app gov.br. Banco credenciado e certificado digital também servem.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 27",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nunca trabalhou registrado? Aparecem só seus dados",
+          "sustenta": "Quem nunca teve carteira assinada também entra. Nesse caso, a carteira mostra só seus dados pessoais. Ela mostra vínculos de empregado e de empregado doméstico; o resto das contribuições fica no Meu INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 22, 30 e 31",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não consegue criar a senha",
+          "sustenta": "Dá pra fazer a validação pelo app gov.br, por um banco credenciado, pelo internet banking de um banco credenciado ou por certificado digital, tudo na plataforma de acesso do gov.br.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 4",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "E-mail ou telefone que você não reconhece",
+          "sustenta": "Se a conta gov.br já tem um e-mail ou telefone que não são seus, peça a alteração no formulário de atendimento do gov.br. A equipe do gov.br analisa o pedido.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 5",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O código de verificação não chega",
+          "sustenta": "O código da verificação em duas etapas chega pelo app gov.br, não por SMS. Por isso o Ministério do Trabalho pede que o app gov.br fique instalado. Se continuar sem chegar, há um formulário do gov.br pra desativar a verificação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 6",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nome ou data de nascimento errados",
+          "sustenta": "Os dados pessoais vêm do CPF. A correção é pedida na Receita Federal e no INSS, pelo Meu INSS, em \"Atualização de Dados Cadastrais\". Depois a carteira atualiza sozinha.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 32",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dado errado no contrato",
+          "sustenta": "Se o erro é de contrato depois de setembro de 2019, o Ministério do Trabalho orienta avisar a empresa e pedir a correção. Ela corrige pelo eSocial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 7 e 11",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não serve como identidade",
+          "sustenta": "O Ministério do Trabalho diz que a Carteira de Trabalho Digital não é aceita como documento de identificação civil.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 17 e 18",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vale pra comprovar o emprego",
+          "sustenta": "Ela vale como documento pra acompanhar e comprovar o vínculo de trabalho. Pela CLT, o registro eletrônico feito pela empresa equivale à antiga anotação na carteira de papel.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 29, § 7º, e perguntas frequentes do Ministério do Trabalho, nº 17",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A carteira de papel continua valendo",
+          "sustenta": "O Ministério do Trabalho orienta guardar a carteira de papel: ela continua comprovando os empregos anteriores à carteira digital.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 2 e 19",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pra carteira, basta o CPF",
+          "sustenta": "Informar o CPF à empresa vale como apresentar a carteira de trabalho. A empresa não precisa dar recibo. Os outros documentos da admissão, cada empresa pede os seus.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 29, § 6º, e perguntas frequentes do Ministério do Trabalho, nº 1",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A empresa envia a admissão antes de você começar",
+          "sustenta": "O Ministério do Trabalho diz que a empresa envia a admissão ao eSocial antes do início do trabalho. Sem todos os dados, ela pode mandar uma admissão preliminar e completar depois. Esse envio vale como assinar a carteira.",
+          "prazo": "antes do primeiro dia",
+          "tipoPrazo": "regulamento",
+          "fonte": "Ministério do Trabalho, perguntas frequentes da Carteira de Trabalho Digital, nº 10",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/carteira-de-trabalho/perguntas-frequentes-carteira-de-trabalho-digital/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A lei dá 5 dias úteis pra registrar",
+          "sustenta": "A CLT dá à empresa 5 dias úteis pra anotar na carteira a data de admissão, o salário e as condições especiais, se houver.",
+          "prazo": "5 dias úteis",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 29, caput",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Você vê o registro em até 48 horas",
+          "sustenta": "A lei garante que você veja na carteira o que a empresa registrou em até 48 horas depois do registro. Se algo não bater com o combinado, você pode pedir à empresa que corrija.",
+          "prazo": "48 horas",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 29, § 8º, e perguntas frequentes do Ministério do Trabalho, nº 9",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Exame admissional antes de começar, pago pela empresa",
+          "sustenta": "O exame médico na admissão é obrigatório e por conta da empresa. A NR-7 diz que ele é feito antes de você assumir as atividades. No fim, o médico emite o ASO, o atestado de saúde ocupacional, que diz se você está apto pra função. Você tem direito a receber o ASO, em papel se pedir.",
+          "prazo": "antes de começar",
+          "tipoPrazo": "regulamento",
+          "fonte": "CLT, art. 168, I, e NR-7, itens 7.5.8, I, e 7.5.19",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-07-atualizada-2022-1.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empresa que se recusa a registrar",
+          "sustenta": "É proibido a empresa fazer anotação que desabone você na carteira. Se ela se recusar a fazer as anotações, a CLT permite reclamar pessoalmente ou pelo sindicato, \"perante a Delegacia Regional ou órgão autorizado\".",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 29, § 4º, e art. 36",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "De 14 a 24 anos, inscrito num curso",
+          "sustenta": "O contrato de aprendizagem é pra quem tem mais de 14 e menos de 24 anos e está inscrito num programa de aprendizagem. Pra pessoa com deficiência, não há idade máxima.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 428, caput e § 5º (Lei 11.180/2005), e Constituição, art. 7º, XXXIII",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11180.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contrato escrito, por até 2 anos",
+          "sustenta": "O contrato é escrito e tem prazo. Não pode passar de 2 anos, salvo pro aprendiz com deficiência. Ele também termina quando o aprendiz completa 24 anos.",
+          "prazo": "até 2 anos",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 428, § 3º (Lei 11.788/2008), e art. 433 (Lei 11.180/2005)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Carteira registrada e escola",
+          "sustenta": "O contrato só vale com registro na carteira, inscrição no programa de aprendizagem e matrícula e frequência na escola, pra quem não terminou o ensino médio. Onde não há ensino médio, pode contratar sem escola, se o aprendiz já terminou o ensino fundamental.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 428, §§ 1º e 7º (redação da Lei 11.788/2008)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Salário mínimo hora e até 6 horas por dia",
+          "sustenta": "O aprendiz recebe pelo menos o salário mínimo hora, salvo condição melhor. A jornada é de até 6 horas por dia, sem hora extra nem compensação. Pode chegar a 8 horas pra quem já terminou o ensino fundamental, se as horas de aula teórica entrarem nessa conta.",
+          "prazo": "até 6 horas por dia",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 428, § 2º (Lei 13.420/2017), e art. 432 (Lei 10.097/2000)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empresas têm cota de aprendizes",
+          "sustenta": "A CLT obriga os estabelecimentos a contratar aprendizes entre 5% e 15% dos trabalhadores cujas funções pedem formação profissional.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 429 (redação da Lei 10.097/2000)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde ver os cursos",
+          "sustenta": "O Ministério do Trabalho mantém o Cadastro Nacional de Aprendizagem Profissional, com as entidades habilitadas e os cursos autorizados em cada lugar. Empresas de grande e médio porte podem contratar como aprendiz quem está matriculado num curso de aprendizagem profissional.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho, Aprendizagem Profissional",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No primeiro pedido, 12 meses nos últimos 18",
+          "sustenta": "Pra pedir o seguro-desemprego pela primeira vez, é preciso ter recebido salário em pelo menos 12 dos 18 meses antes da dispensa. As outras regras estão no guia do seguro-desemprego.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 3º, I, a",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "A Portaria MTP 671/2021, norma da carteira digital e do eSocial citada pelo gov.br.",
+        "O Manual de Orientação do eSocial, com os prazos exatos de envio da admissão.",
+        "Uma lista oficial dos documentos que a empresa pode pedir na admissão: não achamos.",
+        "A multa da empresa que não registra o empregado.",
+        "As regras da Portaria MTE 3.872/2023 e do Decreto 9.579/2018 sobre os programas de aprendizagem.",
+        "Se o aprendiz dispensado tem direito ao seguro-desemprego.",
+        "Estágio, que tem lei própria."
+      ]
+    },
+    {
+      "guia": "licenca-paternidade-quantos-dias",
+      "titulo": "Licença-paternidade: quantos dias, em 2026 e a partir de 2027",
+      "url": "https://acervo-1ys.pages.dev/guias/licenca-paternidade-quantos-dias",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "São 5 dias, pela Constituição",
+          "sustenta": "A Constituição diz que a licença-paternidade é fixada em lei. Até essa lei existir, uma regra provisória dela fixa o prazo em cinco dias. Essa regra vale até 31/12/2026.",
+          "prazo": "5 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, ADCT, art. 10, § 1º",
+          "link": "https://www2.camara.leg.br/legin/fed/conadc/1988/constituicao.adct-1988-5-outubro-1988-322234-normaatualizada-pl.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Na CLT, 5 dias consecutivos",
+          "sustenta": "Pro empregado com carteira, a CLT diz que ele pode faltar sem prejuízo do salário por 5 dias consecutivos, em caso de nascimento de filho, adoção ou guarda compartilhada. Consecutivos quer dizer seguidos. A lei não fala em dias úteis.",
+          "prazo": "5 dias seguidos",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 473, caput (Decreto-Lei 229/1967) e III (Lei 14.457/2022)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais 15 dias, além dos 5",
+          "sustenta": "Na empresa que aderiu ao programa, a licença-paternidade ganha mais 15 dias, além dos 5 da Constituição. Vale também pra quem adota ou obtém guarda judicial pra adoção de criança.",
+          "prazo": "+15 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 11.770/2008, art. 1º, II e § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir em até 2 dias úteis depois do parto",
+          "sustenta": "Os 15 dias são garantidos se você pedir no prazo de 2 dias úteis depois do parto e comprovar que participou de programa ou atividade de orientação sobre paternidade responsável.",
+          "prazo": "2 dias úteis após o parto",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 11.770/2008, art. 1º, § 1º, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Durante a prorrogação, sem outro trabalho pago",
+          "sustenta": "Nos 15 dias extras, você não pode ter nenhuma atividade remunerada, e a criança fica sob seus cuidados. Quem descumpre perde o direito à prorrogação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.770/2008, art. 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Em 2027, os 15 dias continuam",
+          "sustenta": "A lei nova reescreve a regra do programa: os 15 dias passam a ser somados ao período obrigatório fixado em lei, e não mais aos 5 dias. A lei nova não mexe no prazo de 2 dias úteis pra pedir.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 10",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "10 dias em 2027, 15 em 2028 e 20 em 2029",
+          "sustenta": "A duração total da licença passa a ser de 10 dias a partir de 1º/01/2027, de 15 dias a partir de 1º/01/2028 e de 20 dias a partir de 1º/01/2029.",
+          "prazo": "10, 15 ou 20 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, arts. 11 e 14",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os 20 dias dependem da meta fiscal",
+          "sustenta": "Os 20 dias só valem se for cumprida a meta fiscal da lei de diretrizes orçamentárias que a própria lei aponta. Se não for, os 20 dias só começam no segundo ano seguinte àquele em que a meta for cumprida.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 11, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vale pra nascimento, adoção e guarda pra adoção",
+          "sustenta": "A licença é do empregado, no nascimento de filho, na adoção ou na guarda judicial pra adoção de criança ou adolescente, sem perder o emprego nem o salário. Também vale no parto antecipado e quando a mãe morre.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 15.371/2026, art. 2º, caput e § 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Conta do dia do nascimento",
+          "sustenta": "A licença conta da data do nascimento, da adoção ou da guarda. Se a mãe ou o bebê ficar internado por causa do parto, a licença é prorrogada pelo tempo da internação e volta a correr na última alta.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 2º, § 1º, e CLT, art. 392, § 8º (redação da Lei 15.371)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Criança com deficiência: mais 1/3",
+          "sustenta": "No nascimento ou na adoção de criança ou adolescente com deficiência, o período da licença aumenta 1/3.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 12",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem a mãe no registro, vale a licença-maternidade",
+          "sustenta": "Quando a mãe não consta no registro de nascimento, ou quando só o pai adota ou obtém a guarda pra adoção, a licença-paternidade fica igual à licença-maternidade, na duração e na estabilidade.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 392-D (redação da Lei 15.371/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Avisar a empresa 30 dias antes",
+          "sustenta": "Você comunica à empresa o período da licença com pelo menos 30 dias de antecedência, junto com atestado médico da data provável do parto. Na adoção, vai a certidão da Vara da Infância com a previsão do termo de guarda. Depois, você entrega a certidão de nascimento ou o termo de guarda.",
+          "prazo": "30 dias antes",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Parto antes da hora: afastamento na hora",
+          "sustenta": "Se o parto for antecipado, o afastamento é imediato. Você avisa a empresa o quanto antes e entrega o documento depois.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 3º, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem dispensa até 1 mês depois da licença",
+          "sustenta": "A empresa não pode dispensar sem justa causa do início da licença até 1 mês depois do fim dela. Se o contrato for encerrado depois do aviso e antes de a licença começar, impedindo a licença, a lei manda indenizar em dobro esse período.",
+          "prazo": "até 1 mês após o fim",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.371/2026, art. 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Férias logo depois da licença",
+          "sustenta": "Você pode emendar as férias no fim da licença, se avisar com pelo menos 30 dias antes da data esperada do parto ou do termo de guarda. No parto antecipado, esse aviso é dispensado.",
+          "prazo": "30 dias antes",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 134, §§ 4º e 5º (redação da Lei 15.371/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Na licença, sem trabalho pago e cuidando da criança",
+          "sustenta": "Durante o afastamento, você não pode ter atividade remunerada e participa dos cuidados e da convivência com a criança. A lei prevê suspender ou negar a licença em caso de violência doméstica ou abandono, nos termos de um regulamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 15.371/2026, art. 2º, §§ 2º e 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empregado com carteira: a empresa paga",
+          "sustenta": "Pro empregado, o salário-paternidade é igual à remuneração integral, proporcional aos dias. A empresa paga e depois é reembolsada, nos termos de um regulamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, art. 73-D (incluído pela Lei 15.371/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Doméstico, avulso e outros segurados: a Previdência paga",
+          "sustenta": "Pro empregado doméstico, o avulso, o empregado de MEI e os demais segurados, como o contribuinte individual e o facultativo, a Previdência paga direto.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, arts. 73-D, § 3º, e 73-E (incluídos pela Lei 15.371/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pago com a certidão e com o afastamento",
+          "sustenta": "O pagamento depende da certidão de nascimento, do termo de adoção ou do termo de guarda, nos termos de um regulamento, e de você se afastar do trabalho. Pode ser recebido junto com o salário-maternidade pela mesma criança.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, arts. 73-A, 73-C e 73-F (incluídos pela Lei 15.371/2026)",
+          "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "5 dias consecutivos",
+          "sustenta": "Pelo nascimento ou pela adoção de filho, o servidor federal tem licença-paternidade de 5 dias consecutivos.",
+          "prazo": "5 dias seguidos",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.112/1990, art. 208",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais 15 dias, pedidos em 2 dias úteis",
+          "sustenta": "A prorrogação de 15 dias é dada ao servidor que pedir no prazo de 2 dias úteis depois do nascimento ou da adoção. Ela começa no dia seguinte ao fim dos 5 dias. Na adoção, vale pra criança de até 12 anos incompletos. Durante a prorrogação, sem atividade remunerada.",
+          "prazo": "2 dias úteis após o nascimento",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 8.737/2016, arts. 2º e 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8737.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O pedido é no SouGov",
+          "sustenta": "No SouGov.br, em Solicitações, \"Licença Gestante / Paternidade / Adotante\", você informa a data do nascimento e o app já marca a prorrogação de 15 dias. Anexe a certidão de nascimento ou o aviso de nascimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério da Gestão, tutorial \"Como solicitar licença paternidade\" (SouGov)",
+          "link": "https://www.gov.br/servicoscompartilhados/pt-br/servicos/catalogo-de-servicos/tutorial-como-solicitar-licenca-paternidade.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Como fica a licença de quem tem filho no fim de 2026 e continua de licença em 2027: a lei não diz.",
+        "Decreto que regulamente a Lei 15.371/2026: não achamos até 29/11/2026, o que não prova que não exista.",
+        "Página do INSS sobre o salário-paternidade e a carência exigida: não achamos nem lemos.",
+        "Se a contagem dos 5 dias exclui feriado ou começa no primeiro dia útil: não achamos norma sobre isso.",
+        "Se os servidores federais terão 10, 15 e 20 dias: a Lei 15.371 não altera a Lei 8.112.",
+        "Licença de servidor estadual e municipal.",
+        "Qual é o ano da meta fiscal que a lei chama de \"segundo ano\"."
+      ]
+    },
+    {
+      "guia": "como-tirar-passaporte",
+      "titulo": "Como tirar passaporte: passo a passo, documentos e valor",
+      "url": "https://acervo-1ys.pages.dev/guias/como-tirar-passaporte",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Quem emite é a Polícia Federal",
+          "sustenta": "No Brasil, o passaporte comum é pedido à Polícia Federal, pelo serviço Obter passaporte, no gov.br. A PF diz que esse é o único site oficial pro pedido e que não é preciso pagar assessoria. Fora do país, o pedido é com o Ministério das Relações Exteriores.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, serviço Obter passaporte e Dúvidas frequentes (gov.br)",
+          "link": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Estar em dia com a eleição e o serviço militar",
+          "sustenta": "Quem tinha entre 18 e 70 anos na última eleição precisa ter votado, justificado ou pago a multa, nos dois turnos se houve. Quem fez 18 anos depois da eleição precisa ter tirado o título. Homem que faz de 19 a 45 anos no ano precisa estar em dia com o serviço militar. A PF confere isso sozinha nas bases do TSE e do Serviço Militar, e a pendência aparece já no agendamento. Menor de 18 anos e quem não é alfabetizado ficam dispensados da parte eleitoral.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 5.978/2006, art. 20, IN DG/PF 173/2020, art. 15, e Polícia Federal, Documentação necessária",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nome sujo e dívida com a Receita não impedem",
+          "sustenta": "Segundo a PF, negativação no Serasa ou pendência com a Receita Federal não impedem o passaporte, porque nenhuma lei prevê isso. Processo na Justiça pode impedir, se houver ordem de impedimento ou restrição. Se você responde a processo e não sabe se há restrição, a PF orienta consultar a Vara do processo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Dúvidas frequentes do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Preencher o formulário",
+          "sustenta": "O formulário fica no serviço Obter passaporte, no gov.br, e gera o protocolo e a taxa. Tudo o que você informar é conferido depois com os documentos. A PF avisa que campo em branco atrasa a entrega e que informação falsa pode ser crime de falsidade ideológica.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, serviço Obter passaporte (gov.br)",
+          "link": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pagar a taxa e agendar o atendimento",
+          "sustenta": "Depois que o pagamento compensa, você agenda no mesmo serviço. O passaporte pronto fica no mesmo posto do atendimento, então a escolha do posto vale pras duas idas. Cada CPF só pode ter 1 agendamento por vez: pra marcar outro, é preciso cancelar o anterior.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, serviço Obter passaporte e Dúvidas frequentes (gov.br)",
+          "link": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ir ao posto com os documentos originais",
+          "sustenta": "No dia marcado, você leva os documentos em via original: cópia não é aceita, nem autenticada. O atendente confere tudo, colhe as digitais e a foto e informa a data de entrega. Os originais são devolvidos depois da conferência.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 5.978/2006, art. 21, e Polícia Federal, Documentação necessária",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quais documentos de identidade servem",
+          "sustenta": "Servem RG de qualquer estado, CNH mesmo vencida (se tiver o local de nascimento), passaporte brasileiro antigo, carteira de trabalho, carteira de conselho profissional e identidade digital com validação por QR Code. Boletim de ocorrência e protocolo de pedido de RG não servem. O documento precisa ter nome completo, data e cidade de nascimento e nome dos pais. O CPF tem de estar válido, inclusive o de criança: CPF suspenso ou cancelado impede o passaporte.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Buscar o passaporte em até 6 dias úteis",
+          "sustenta": "O passaporte é entregue no posto em até 6 dias úteis depois do atendimento, com conferência das digitais. A página do serviço fala em 6 a 10 dias úteis em geral. O andamento pode ser acompanhado no próprio serviço.",
+          "prazo": "até 6 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "Instrução Normativa DG/PF 173/2020, art. 52",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/legislacao/instrucao-normativa-173",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não buscou em 90 dias, é cancelado",
+          "sustenta": "Passaporte pronto e não retirado em 90 dias é cancelado. A página da PF diz que a taxa paga se perde.",
+          "prazo": "90 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 5.978/2006, art. 29, e serviço Obter passaporte",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Taxa comum: R$ 257,25",
+          "sustenta": "É a taxa de qualquer pedido de passaporte comum, segundo a página da PF em 29/11/2026. As taxas são fixadas em tabela aprovada pelos Ministérios da Justiça e das Relações Exteriores.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, serviço Obter passaporte (gov.br), e Decreto 5.978/2006, art. 30",
+          "link": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Como pagar",
+          "sustenta": "O pagamento é pelo PagTesouro: Pix, cartão, carteira digital ou boleto. No Pix, a página do serviço diz que a compensação é imediata; as Dúvidas frequentes falam em poucos minutos, podendo chegar a 24 horas úteis conforme o banco. No boleto, o agendamento só abre 72 horas úteis depois da data do pagamento. No cartão de crédito, a PF informa uma taxa extra de R$ 7,69 à vista. Transferência bancária não é reconhecida.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Dúvidas frequentes do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Urgência e emergência têm taxa extra",
+          "sustenta": "Quem comprova com documento que não pode esperar o prazo normal pode ter passaporte de urgência, entregue em até 72 horas úteis, ou de emergência, entregue em até 24 horas e válido por 1 ano. Os dois têm taxa adicional de R$ 77,17, gerada no atendimento. A PF avisa que o de emergência não é aceito por todos os países. Todas as capitais têm posto que emite.",
+          "prazo": "até 72 horas úteis ou 24 horas",
+          "tipoPrazo": "regulamento",
+          "fonte": "Polícia Federal, Dúvidas frequentes do passaporte, e IN DG/PF 173/2020, art. 60",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A taxa paga vale por 5 anos",
+          "sustenta": "Se você pagou e não usou, a taxa ainda serve por 5 anos a contar do pagamento. Depois disso, ela não vale mais e também não pode ser devolvida.",
+          "prazo": "5 anos do pagamento",
+          "tipoPrazo": "regulamento",
+          "fonte": "Polícia Federal, Dúvidas frequentes do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Precisa da autorização dos pais",
+          "sustenta": "Pra menor de 18 anos, o decreto proíbe emitir passaporte sem autorização expressa dos dois pais ou do responsável legal. Basta um quando o outro morreu ou perdeu o poder familiar, comprovado por certidão ou decisão judicial, ou quando só um está na certidão. Se os pais não concordam, o passaporte só sai com decisão judicial. Menor emancipado não precisa de autorização, se comprovar a emancipação por certidão ou outro documento aceito pela PF. Escritura sozinha não serve.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 5.978/2006, art. 27, e Polícia Federal, Documentação necessária",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Um dos pais não pode ir",
+          "sustenta": "Se os dois vão, assinam no atendimento o Formulário Simples, preenchido em casa. Se um não pode ir, a assinatura dele no formulário precisa de firma reconhecida em cartório, ou ele faz procuração pública, ou particular com firma reconhecida. Documento do pai ou da mãe ausente não substitui o reconhecimento de firma, e assinatura digital, mesmo pelo gov.br, também não.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária e Dúvidas frequentes",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nenhum dos pais no atendimento",
+          "sustenta": "De 16 a 18 anos, o adolescente pode ir sem os pais, com o formulário assinado por eles e com as firmas reconhecidas. Em qualquer idade, os pais podem fazer procuração pública pra um adulto, que acompanha a criança no atendimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "IN DG/PF 173/2020, arts. 22 a 24, e Polícia Federal, Documentação necessária",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/legislacao/instrucao-normativa-173",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A autorização vale por 1 ano",
+          "sustenta": "A autorização ou a procuração só é aceita se foi feita, ou teve a firma reconhecida, há menos de 1 ano.",
+          "prazo": "menos de 1 ano",
+          "tipoPrazo": "regulamento",
+          "fonte": "Instrução Normativa DG/PF 173/2020, art. 30",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/legislacao/instrucao-normativa-173",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A autorização de viagem pode vir impressa",
+          "sustenta": "No formulário, os pais escolhem o tipo. O Tipo 1 imprime no passaporte a autorização pra viajar com os dois ou com um deles. O Tipo 2 permite também viajar desacompanhado. O Tipo 3 não imprime autorização, e aí a viagem sem os dois pais pede uma autorização à parte. Depois do atendimento, mudar o tipo só com passaporte novo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Foto, documento e entrega",
+          "sustenta": "Menor de 5 anos leva uma foto 5x7 recente, com fundo branco, e mesmo assim precisa ir ao atendimento. Menor de 12 anos pode usar a certidão de nascimento como documento de identidade. Na entrega, menor de 12 não precisa ir: o passaporte sai pro responsável, com o documento original da criança. De 12 a 16 anos, vai com um responsável.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária e serviço Obter passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Adulto: 10 anos, sem prorrogação",
+          "sustenta": "O passaporte comum vale no máximo 10 anos, e esse prazo não pode ser prorrogado.",
+          "prazo": "10 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 5.978/2006, art. 38, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Criança: a validade depende da idade",
+          "sustenta": "Até 1 ano incompleto, vale 1 ano. De 1 a 2 anos, vale 2 anos. De 2 a 3, 3 anos. De 3 a 4, 4 anos. De 4 a 18 anos incompletos, 5 anos.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Instrução Normativa DG/PF 173/2020, art. 61, § 2º",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/legislacao/instrucao-normativa-173",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não existe renovação",
+          "sustenta": "A PF diz que no Brasil não há previsão de renovar nem revalidar passaporte. Venceu, o caminho é pedir um novo, com os mesmos passos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Dúvidas frequentes do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mercosul a turismo: a identidade serve",
+          "sustenta": "Em viagem a turismo pra países do Mercosul, a PF diz que o passaporte é dispensado com carteira de identidade emitida há menos de 10 anos e com foto que ainda identifique. CNH, carteira de conselho e certidão não servem. Pra trabalho, estudo ou moradia, é preciso passaporte.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Dúvidas frequentes do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/duvidas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Avisar a Polícia Federal logo",
+          "sustenta": "O decreto diz que o titular comunica imediatamente à autoridade que emite a perda, o furto, o roubo ou a destruição do passaporte, e também se ele for encontrado depois.",
+          "prazo": "imediato",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 5.978/2006, art. 33",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5978.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Roubo ou furto: ocorrência policial e taxa comum",
+          "sustenta": "Se o passaporte ainda válido foi roubado ou furtado, você leva ao atendimento a ocorrência ou a certidão policial que cite o roubo ou o furto. Nesse caso, só a taxa comum é cobrada.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária do passaporte",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Perda: comunicação de ocorrência e taxa adicional",
+          "sustenta": "Se o passaporte ainda válido foi perdido, destruído ou ficou retido com embaixada ou empresa, não precisa ir à Polícia Civil: você preenche e imprime a comunicação de ocorrência da PF e entrega no atendimento. Aí há taxa adicional, e a página da PF indica total de R$ 514,50, pela Portaria 927/2015 do Ministério da Justiça. Quem mora em região com calamidade pública decretada pelo Congresso paga só a taxa comum.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária, e IN DG/PF 173/2020, art. 19",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O texto da Portaria 927/2015 do Ministério da Justiça, que fixa as taxas. Os valores do guia são os da página oficial da Polícia Federal em 29/11/2026.",
+        "De que dia contam os 90 dias pra buscar o passaporte: nenhuma das fontes lidas diz.",
+        "A autorização de viagem de criança ao exterior feita fora do passaporte, que segue outras normas.",
+        "As regras do passaporte pedido no exterior, que são do Ministério das Relações Exteriores."
+      ]
+    },
+    {
+      "guia": "titulo-de-eleitor-tirar-e-regularizar",
+      "titulo": "Título de eleitor: como tirar o primeiro e como regularizar",
+      "url": "https://acervo-1ys.pages.dev/guias/titulo-de-eleitor-tirar-e-regularizar",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Quem é obrigado e quem pode tirar",
+          "sustenta": "Tirar o título e votar são obrigatórios a partir dos 18 anos. São facultativos pra quem tem 16 ou 17 anos, pra quem tem mais de 70 e pra quem não é alfabetizado. Estrangeiros não podem tirar título, nem os conscritos durante o serviço militar obrigatório.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição Federal, art. 14, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem multa se pedir a tempo depois dos 19 anos",
+          "sustenta": "Quem nasceu brasileiro e não tira o título até os 19 anos fica sujeito a multa. O naturalizado tem 1 ano depois de receber a nacionalidade. A lei dispensa a multa de quem pede a inscrição até o 101º dia antes da primeira eleição depois de completar 19 anos.",
+          "prazo": "até o 101º dia antes da eleição",
+          "tipoPrazo": "legal",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O documento que a lei pede",
+          "sustenta": "A lei de 1985 diz que o pedido de inscrição vai com um destes documentos: carteira de identidade, certificado de quitação do serviço militar, carteira de conselho profissional, certidão do registro civil que mostre a idade, instrumento público que mostre a idade mínima de 18 anos e a qualificação, ou documento que mostre a nacionalidade brasileira. A lista que a Justiça Eleitoral pede hoje está em resolução do TSE, que não conseguimos abrir.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.444/1985, art. 5º, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7444.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O cadastro fecha 150 dias antes da eleição",
+          "sustenta": "Nenhum pedido de título novo ou de transferência é recebido nos 150 dias antes de uma eleição.",
+          "prazo": "150 dias antes da eleição",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.504/1997, art. 91",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9504.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde pedir: Autoatendimento Eleitoral ou cartório",
+          "sustenta": "Segundo a Agência Brasil, o primeiro título é pedido pelo Autoatendimento Eleitoral, no portal do TSE, ou num cartório eleitoral. Pela internet, você escolhe o serviço, preenche o requerimento e anexa os documentos. Em alguns casos, a Justiça Eleitoral pede que a pessoa vá ao cartório. O cadastro ficou fechado desde 7 de maio de 2026, por causa da eleição, e reabriu em 3 de novembro de 2026. Não conseguimos abrir as páginas do TSE pra confirmar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Agência Brasil, citando a Justiça Eleitoral (03/11/2026)",
+          "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-11/justica-eleitoral-reabre-cadastro-e-retoma-servicos-ao-eleitor",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "60 dias pra justificar",
+          "sustenta": "A Lei 6.091/1974 dá 60 dias pra quem faltou por estar fora do seu domicílio eleitoral justificar a falta ao juiz eleitoral da sua zona. O Código Eleitoral, de 1965, fala em 30 dias depois da eleição.",
+          "prazo": "60 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.091/1974, art. 16, e Código Eleitoral, art. 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6091.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Estava no exterior: 30 dias depois de voltar",
+          "sustenta": "Quem estava fora do país no dia da eleição tem 30 dias, contados da volta ao Brasil, pra justificar.",
+          "prazo": "30 dias da volta",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.091/1974, art. 16, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6091.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Como justificar e pagar a multa",
+          "sustenta": "Segundo a Agência Senado e a Agência Brasil, depois da eleição a justificativa é feita pelo app e-Título, pelo Autoatendimento Eleitoral nos sites da Justiça Eleitoral ou no cartório eleitoral, com documento que comprove o motivo da falta, como atestado médico ou comprovante de viagem. Quem decide se aceita é o juiz eleitoral. O prazo divulgado é de 60 dias depois de cada turno, e cada turno tem a sua justificativa. Pra eleição de 2026, as duas agências informam, citando o TSE, os prazos de 3 de dezembro de 2026 pro 1º turno e 8 de janeiro de 2027 pro 2º. A multa pode ser paga pelos mesmos canais.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Agência Senado e Agência Brasil, citando o TSE",
+          "link": "https://www12.senado.leg.br/noticias/materias/2026/08/31/faltou-a-eleicao-saiba-como-justificar-e-evitar-multas",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não justificou: multa aplicada pelo juiz",
+          "sustenta": "Quem não vota e não justifica fica sujeito a multa, aplicada pelo juiz eleitoral. O Código Eleitoral, de 1965, fala em 3% a 10% sobre o salário mínimo da região. Não lemos a norma do TSE que diz o valor cobrado hoje, por isso o guia não traz número.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que você não consegue fazer",
+          "sustenta": "Sem prova de que votou, justificou ou pagou a multa da última eleição, a lei impede: fazer inscrição ou tomar posse em concurso público; receber o salário de cargo ou emprego público referente ao segundo mês depois da eleição; participar de concorrência pública do governo; tirar passaporte ou carteira de identidade; renovar matrícula em escola ou faculdade oficial ou fiscalizada pelo governo; e qualquer ato que exija quitação do serviço militar ou do Imposto de Renda. Quem tem 18 anos ou mais e não tirou o título fica com os mesmos impedimentos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 7º, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empréstimo em banco público saiu da lista",
+          "sustenta": "Até 2023, a lista também impedia pegar empréstimo em banco do governo, como as caixas econômicas, e fazer contrato com essas entidades. Esse item foi revogado pela Lei 14.690/2023.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 7º, § 1º, IV",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No exterior, o passaporte não trava",
+          "sustenta": "O impedimento do passaporte não vale pro eleitor no exterior que pede passaporte novo pra se identificar e voltar ao Brasil.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 7º, § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que a certidão de quitação mostra",
+          "sustenta": "A certidão de quitação eleitoral cobre só isto: estar em pleno gozo dos direitos políticos, ter votado regularmente, ter atendido às convocações da Justiça Eleitoral pra trabalhar na eleição, não ter multa eleitoral definitiva sem pagar e ter apresentado contas de campanha eleitoral.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.504/1997, art. 11, § 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9504.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde tirar a certidão",
+          "sustenta": "A Polícia Federal orienta consultar a situação eleitoral no site do TSE e salvar a certidão emitida lá. Ela aceita como prova o comprovante de votação, de justificativa ou de multa paga, e o título ou e-Título emitido depois da última eleição. Sem nada disso, a orientação da PF é procurar um cartório eleitoral. Não encontramos o serviço da certidão no portal gov.br.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Polícia Federal, Documentação necessária do passaporte, seção Situação eleitoral",
+          "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/documentacao/lista-brasileiro",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "3 eleições seguidas sem votar nem justificar",
+          "sustenta": "A inscrição é cancelada quando a pessoa não vota em 3 eleições seguidas e não paga a multa nem justifica em até 6 meses, contados da última dessas eleições.",
+          "prazo": "6 meses da última eleição",
+          "tipoPrazo": "legal",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 7º, § 3º, e art. 71, V",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não foi à revisão do eleitorado",
+          "sustenta": "Quando o Tribunal Regional Eleitoral manda revisar o eleitorado de uma zona ou cidade, o título de quem não se apresenta à revisão é cancelado de ofício, diz o Código Eleitoral. Não conseguimos abrir as páginas do TSE sobre a revisão com biometria pra confirmar como ela é feita hoje.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 71, § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Outras causas de cancelamento",
+          "sustenta": "A lei também cancela o título por suspensão ou perda dos direitos políticos, por inscrição em duplicidade, por morte do eleitor e, desde março de 2026, por prisão provisória, incluída pela Lei 15.358/2026.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 71",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Título suspenso e direitos políticos",
+          "sustenta": "A Constituição só admite perder ou ter suspensos os direitos políticos em 5 casos: cancelamento da naturalização por sentença definitiva, incapacidade civil absoluta, condenação criminal definitiva enquanto durarem os efeitos, recusa de cumprir obrigação imposta a todos e improbidade administrativa. Não conseguimos abrir as páginas do TSE que explicam a situação \"suspenso\" no cadastro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição Federal, art. 15",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde regularizar",
+          "sustenta": "Segundo a Agência Brasil, a regularização da situação eleitoral é pedida pelo Autoatendimento Eleitoral, no portal do TSE, ou nos cartórios eleitorais, e em alguns casos a Justiça Eleitoral pede comparecimento. O serviço voltou em 3 de novembro de 2026, com a reabertura do cadastro. A Agência Senado informa que, na conta das 3 eleições, cada turno vale como uma eleição.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Agência Brasil e Agência Senado, citando a Justiça Eleitoral",
+          "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-11/justica-eleitoral-reabre-cadastro-e-retoma-servicos-ao-eleitor",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Segunda via até 10 dias antes da eleição",
+          "sustenta": "Se você perdeu o título, a segunda via é pedida ao juiz eleitoral do seu domicílio até 10 dias antes da eleição.",
+          "prazo": "até 10 dias antes da eleição",
+          "tipoPrazo": "legal",
+          "fonte": "Código Eleitoral (Lei 4.737/1965), art. 52",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O e-Título no celular",
+          "sustenta": "O e-Título é a versão digital do título, num aplicativo da Justiça Eleitoral. A Polícia Federal aceita o e-Título como prova no pedido de passaporte. Segundo a Agência Brasil, o app serve pra consultar a situação eleitoral e, no dia da eleição, pra justificar por geolocalização, só pra títulos em situação regular ou suspensa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Agência Brasil, citando o TSE, e Polícia Federal",
+          "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/eleicoes-2026-e-titulo-permite-justificar-ausencia-pelo-celular",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "As páginas do TSE e dos TREs sobre Autoatendimento Eleitoral, justificativa e certidão de quitação, que recusaram a leitura automatizada (erro 403). Canais e datas de 2026 vêm da Agência Senado e da Agência Brasil.",
+        "As Resoluções TSE 23.659/2021 (cadastro eleitoral) e 23.759/2026 (justificativas de 2026): não abrimos o texto.",
+        "O valor da multa cobrado hoje por turno: não lemos a norma do TSE que fixa o valor.",
+        "A lista de documentos que a Justiça Eleitoral pede hoje no primeiro título.",
+        "Por que o prazo do 2º turno de 2026 vai até 8 de janeiro de 2027, mais de 60 dias depois da eleição.",
+        "Como é feita hoje a revisão do eleitorado com biometria.",
+        "O que significa a situação \"suspenso\" no cadastro do TSE."
+      ]
+    },
+    {
+      "guia": "plano-de-saude-negou-cobertura",
+      "titulo": "O que fazer quando o plano de saúde não autoriza um procedimento",
+      "url": "https://acervo-1ys.pages.dev/guias/plano-de-saude-negou-cobertura",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Número de protocolo logo no começo do atendimento",
+          "sustenta": "Todo pedido feito ao plano, por telefone, app, site ou balcão, recebe um número de protocolo como primeira ação do atendimento. Também vale quando é o médico ou o hospital que faz o pedido em seu nome. O pedido do procedimento tem de vir de um profissional de saúde habilitado.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, art. 10",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A negativa vem por escrito, com o motivo",
+          "sustenta": "Se o plano negar, ele tem de colocar a negativa por escrito e explicar o motivo em linguagem clara, dizendo qual cláusula do contrato ou qual norma justifica. Isso acontece mesmo que você não peça, dentro do prazo de resposta, num formato que dê pra imprimir ou baixar.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, art. 14",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir reanálise na Ouvidoria do plano",
+          "sustenta": "Você pode pedir que a Ouvidoria da operadora reveja a negativa. A própria negativa tem de dizer isso e listar os canais da Ouvidoria. A resposta sai em até 7 dias úteis do pedido, e o plano não pode exigir formalidades pra aceitar o pedido.",
+          "prazo": "até 7 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, art. 16",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir a gravação e os registros do atendimento",
+          "sustenta": "Você tem acesso, sem pagar nada, às gravações e aos registros dos seus atendimentos, em até 72 horas do pedido. O plano guarda a gravação por 90 dias e os demais registros por 2 anos, ou por 5 anos se você reclamar nesse período.",
+          "prazo": "até 72 horas",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, arts. 10, §§ 5º e 7º, e 19",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Até 5 dias úteis na maioria dos pedidos",
+          "sustenta": "Urgência e emergência têm resposta imediata. Nos outros pedidos, se o plano não responder na hora, tem até 5 dias úteis a partir do pedido. Se o prazo pra realizar o atendimento for menor que isso, a resposta tem de sair dentro dele.",
+          "prazo": "até 5 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, art. 12, I, II, a, e § 1º",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Até 10 dias úteis em cirurgia eletiva e alta complexidade",
+          "sustenta": "Pra procedimento de alta complexidade e internação eletiva, aquela que é marcada com antecedência, o plano tem até 10 dias úteis a partir do pedido pra responder.",
+          "prazo": "até 10 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, art. 12, II, b",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "\"Em análise\" não vale como resposta",
+          "sustenta": "A norma não aceita resposta genérica como \"em análise\", \"em processamento\" ou \"em auditoria\". Se falta algo de logística pra marcar o procedimento, o plano tem de explicar o que é. E você pode consultar o andamento do pedido a qualquer momento, inclusive por um canal virtual.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, arts. 12, § 5º, e 13",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mensalidade, reajuste e contrato: 7 dias úteis",
+          "sustenta": "Pedido que não é de cobertura, como dúvida de mensalidade, reajuste ou cláusula do contrato, tem resposta em até 7 dias úteis do registro.",
+          "prazo": "até 7 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, art. 11",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Consultas: 7 ou 14 dias úteis",
+          "sustenta": "Consulta básica (pediatria, clínica médica, cirurgia geral, ginecologia e obstetrícia): até 7 dias úteis. Consulta nas demais especialidades médicas: até 14 dias úteis. Consulta com dentista: até 7 dias úteis. Sessão com fonoaudiólogo, nutricionista, psicólogo, terapeuta ocupacional, fisioterapeuta ou enfermeiro obstetra: até 10 dias úteis. A consulta de retorno fica a critério do profissional.",
+          "prazo": "7, 10 ou 14 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, art. 3º, e página de prazos da ANS",
+          "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Exames: 3 ou 10 dias úteis",
+          "sustenta": "Exame de laboratório de análises clínicas: até 3 dias úteis. Demais exames e terapias sem internação: até 10 dias úteis. Atendimento em hospital-dia: até 10 dias úteis. Tratamento contra o câncer com remédio oral, radioterapia ou hemoterapia: até 10 dias úteis.",
+          "prazo": "3 ou 10 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, art. 3º, e página de prazos da ANS",
+          "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cirurgia eletiva e alta complexidade: 21 dias úteis",
+          "sustenta": "Procedimento de alta complexidade e internação eletiva têm de acontecer em até 21 dias úteis. Urgência e emergência são imediatas.",
+          "prazo": "até 21 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, art. 3º, e página de prazos da ANS",
+          "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O prazo vale pra rede, não pra um médico específico",
+          "sustenta": "O plano cumpre o prazo oferecendo qualquer profissional ou estabelecimento da rede habilitado na sua cidade. Se você quer um médico específico, o prazo não vale pra agenda dele.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, art. 3º, § 2º",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2023/res0566_02_01_2023.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não conseguiu marcar: protocolo e data",
+          "sustenta": "A orientação da ANS é tentar com a rede e, sem conseguir marcar no prazo, ligar pro plano e pedir uma alternativa, anotando o número de protocolo e a data desse contato. O plano é obrigado a fornecer o protocolo. Se ele não garantir o atendimento, a reclamação na ANS é feita com esse número.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, art. 12, e página de prazos da ANS",
+          "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem vaga na rede: atendimento fora da rede ou na cidade vizinha",
+          "sustenta": "Se o plano tem prestador na sua cidade, mas ele não está disponível no prazo, o plano tem de garantir o atendimento com um prestador fora da rede na mesma cidade ou com um prestador, da rede ou não, nas cidades vizinhas. Fora da rede, quem paga o prestador é o plano. Vale também pra urgência e emergência, sem autorização prévia.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, arts. 1º, § 1º, VI, e 4º",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2023/res0566_02_01_2023.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não existe o serviço na cidade: vizinhas, região e transporte",
+          "sustenta": "Se não existe nenhum prestador do serviço na sua cidade, o plano tem de garantir o atendimento nas cidades vizinhas ou na região de saúde. Em alguns casos, o plano também garante o transporte de ida e volta. Quando o rol garante acompanhante, o transporte se estende a ele, pra menores de 18 anos, maiores de 60 e pessoas com deficiência.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, arts. 1º, § 1º, VII, 5º e 9º",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2023/res0566_02_01_2023.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pagou do bolso: reembolso integral em até 30 dias",
+          "sustenta": "Se o plano não garantiu o atendimento dessas formas e você teve de pagar, ele reembolsa o valor integral, inclusive o transporte, em até 30 dias do pedido de reembolso. Em plano com livre escolha de prestadores, o reembolso segue os limites do contrato, e a coparticipação pode ser descontada.",
+          "prazo": "até 30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 566/2022, art. 10",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2023/res0566_02_01_2023.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Conferir se o procedimento está no rol",
+          "sustenta": "O rol vale pros planos contratados a partir de 1999 e pros antigos que foram adaptados à Lei dos Planos de Saúde. A cobertura muda conforme o plano seja ambulatorial, hospitalar com ou sem obstetrícia, referência ou odontológico. A ANS tem um buscador pra conferir se o procedimento está na lista.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.656/1998, art. 10, § 12, e página da ANS sobre cobertura",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fora do rol: o que diz a lei",
+          "sustenta": "Desde 2022, a lei diz que o plano tem de autorizar tratamento prescrito pelo médico ou dentista que não está no rol quando existe comprovação de eficácia baseada em evidências científicas e plano terapêutico, ou quando há recomendação da Conitec ou de um órgão internacional de avaliação de tecnologias em saúde.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.656/1998, art. 10, § 13 (incluído pela Lei 14.454/2022)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fora do rol: o que o STF decidiu em 2025",
+          "sustenta": "Em 18/09/2025, no julgamento da ADI 7265, o STF entendeu que a cobertura fora do rol só é obrigatória quando cinco critérios são cumpridos juntos: prescrição pelo médico ou dentista; o tratamento não ter sido negado expressamente pela ANS nem estar em análise pra entrar no rol; não haver alternativa adequada no rol; comprovação científica de eficácia e segurança; e registro na Anvisa. Isso é entendimento do tribunal, não prazo da lei.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "STF, julgamento da ADI 7265 (18/09/2025)",
+          "link": "https://noticias.stf.jus.br/postsnoticias/stf-fixa-criterios-para-que-planos-de-saude-cubram-tratamentos-fora-da-lista-da-ans/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que a lei chama de urgência e de emergência",
+          "sustenta": "Emergência é o caso com risco imediato de vida ou de lesão irreparável, com declaração do médico. Urgência é o caso que vem de acidente pessoal ou de complicação na gravidez. A cobertura dos dois é obrigatória.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.656/1998, art. 35-C",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Carência máxima de 24 horas",
+          "sustenta": "Pra urgência e emergência, a carência é de no máximo 24 horas depois da contratação. Pra parto a termo, de no máximo 300 dias, e pros demais casos, de no máximo 180 dias. O contrato pode ter prazo menor, nunca maior.",
+          "prazo": "24 horas",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.656/1998, art. 12, V, e página da ANS sobre carência",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Resposta imediata e telefone 24 horas",
+          "sustenta": "Pedido de urgência e emergência tem de ser respondido na hora. Toda operadora mantém canal telefônico de orientação 24 horas, todos os dias, pros casos de urgência e emergência.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 623/2024, arts. 8º e 12, I",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2024/res0623_19_12_2024.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Atendido fora da rede na urgência: reembolso",
+          "sustenta": "Se na urgência ou emergência não deu pra usar a rede do plano, a lei prevê reembolso das despesas, nos limites do contrato e pela tabela do plano, pago em até 30 dias depois da entrega dos documentos.",
+          "prazo": "até 30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.656/1998, art. 12, VI",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Primeiro o plano, depois a ANS",
+          "sustenta": "A ANS orienta reclamar antes com a operadora e anotar o número de protocolo. Desde maio de 2026, a norma diz que a ANS estimula a apresentação do protocolo, mas a falta dele não impede o registro da reclamação. Sem protocolo, a ANS pergunta dados como a data e a hora do contato com o plano.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "RN ANS 483/2022, art. 6º, na redação da RN 657/2025, e página da NIP da ANS",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2025/res_0657_31_12_2025.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde registrar a reclamação",
+          "sustenta": "Pelo Disque ANS, 0800 701 9656, de segunda a sexta, exceto feriados nacionais. Pela internet, no Fale Conosco do site da ANS, com login gov.br nível prata ou ouro. Ou nos núcleos da ANS, com agendamento. Pessoas com deficiência auditiva têm o 0800 021 2105. Não é preciso juntar documentos pra abrir: o relato basta.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "ANS, página da NIP e cartilha Mediação de conflitos (setembro de 2026)",
+          "link": "https://www.gov.br/ans/pt-br/arquivos/assuntos/consumidor/caminho-do-consumidor/Cartilha_NIP_2026__mediao_de_conflitos_ALTERADA_web_r04.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O plano tem 5 dias úteis em problema de cobertura",
+          "sustenta": "Depois de notificada, a operadora tem até 5 dias úteis pra resolver na NIP assistencial e até 10 dias úteis na não assistencial, contados a partir do primeiro dia útil seguinte à notificação. Ela também tem 10 dias úteis pra responder à ANS. Esses prazos correm ao mesmo tempo, não se somam.",
+          "prazo": "5 ou 10 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 483/2022, arts. 5º, 10 e 11, e página da NIP da ANS",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2022/res0483_31_03_2022.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Responder à ANS em 10 dias se resolveu ou não",
+          "sustenta": "Terminado o prazo da operadora, a ANS manda um formulário por e-mail, e o link fica aberto por 10 dias. Se você não responder, a reclamação é considerada resolvida. A qualquer momento dá pra voltar e dizer que não foi resolvida, e ela é reaberta. Também dá pra responder pelo Disque ANS.",
+          "prazo": "10 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "RN ANS 483/2022, art. 12, na redação da RN 657/2025, e página da NIP da ANS",
+          "link": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2025/res_0657_31_12_2025.html",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Acompanhar a reclamação",
+          "sustenta": "Durante a NIP, o andamento aparece na Área do Solicitante, no site da ANS, ou no Disque ANS. Depois que a NIP termina, só dá pra consultar pelo Disque ANS ou nos núcleos da ANS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "ANS, Acompanhamento de Reclamações e página da NIP",
+          "link": "https://www.gov.br/ans/pt-br/assuntos/consumidor/notificacao-de-intermediacao-preliminar-nip",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Se não resolver na NIP",
+          "sustenta": "A reclamação que continua sem solução pode entrar numa amostra que a ANS analisa depois, e a ANS pode aplicar advertência ou multa. A própria ANS avisa que a multa não obriga a operadora a resolver o problema.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "RN ANS 483/2022, art. 12, § 5º, na redação da RN 657/2025, e cartilha da ANS",
+          "link": "https://www.gov.br/ans/pt-br/arquivos/assuntos/consumidor/caminho-do-consumidor/Cartilha_NIP_2026__mediao_de_conflitos_ALTERADA_web_r04.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O texto consolidado da RN 566/2022 no sistema de legislação da ANS, que só abre com JavaScript. Os números de prazo vêm da página e da cartilha da ANS, porque a cópia da norma no Saúde Legis parece incompleta no art. 3º.",
+        "As regras da junta médica (RN 424/2017), que mudam o prazo de informação quando o plano abre uma junta.",
+        "As Resoluções Consu 8 e 13/1998, sobre a cobertura de urgência e emergência, inclusive durante a carência.",
+        "A RN 465/2021 e as Diretrizes de Utilização, que trazem critérios de cobertura pra alguns itens do rol.",
+        "O horário do Disque ANS: a página da ANS diz das 8h às 20h, e a cartilha de setembro de 2026 diz das 9h às 17h.",
+        "Se alguma norma da ANS publicada depois de 21/10/2026 mudou os prazos deste guia."
       ]
     }
   ]
