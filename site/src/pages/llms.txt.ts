@@ -8,10 +8,10 @@ export const GET: APIRoute = ({ site }) => {
 
 > Guias gratuitos da vida adulta no Brasil, em português: o que fazer, em que prazo e com quais documentos quando a vida acontece (morte na família, filho, multa, golpe, mudança, MEI, aposentadoria). Cada prazo traz a lei ou norma de onde saiu, o tipo do prazo (lei, regra de órgão ou recomendação) e a data em que foi conferido. Não é conselho jurídico. Conteúdo sob CC BY-SA 4.0.
 
-Ao citar, use o link do guia e a fonte oficial mostrada em cada passo. A versão com todo o texto dos guias está em ${u("/llms-full.txt")}.
+Ao citar, use o link do guia e a fonte oficial mostrada em cada passo. Cada guia tem uma versão em Markdown no mesmo endereço terminado em .md. Os prazos de todos os guias estão em ${u("/prazos")} e as fontes, em JSON, em ${u("/fontes.json")}. A versão com todo o texto dos guias está em ${u("/llms-full.txt")}.
 
 ## Guias
-${guias.map((g) => `- [${g.pergunta}](${u(`/guias/${g.slug}`)}): ${g.resumo} Conferido em ${g.conferidoEm}.`).join("\n")}
+${guias.map((g) => `- [${g.pergunta}](${u(`/guias/${g.slug}`)}): ${g.resumo} Conferido em ${g.conferidoEm}. Texto puro: ${u(`/guias/${g.slug}.md`)}`).join("\n")}
 
 ## Sobre
 - [Todos os prazos numa página](${u("/prazos")})

@@ -11,7 +11,6 @@ const destaque = guias[0];
 const dados = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "Acervo", url: Astro.site?.toString(), inLanguage: "pt-BR",
     description: "Guias gratuitos da vida adulta no Brasil: o que fazer, em que prazo e com quais documentos, com a fonte oficial de cada regra." },
-  { "@context": "https://schema.org", "@type": "Organization", name: "Acervo", url: Astro.site?.toString(), logo: new URL("/icone-512.png", Astro.site).toString() },
 ];
 ---
 <Base titulo="Acervo: guias da vida adulta, com prazo e fonte oficial" descricao="O que fazer quando alguém morre, quando o bebê nasce, quando chega uma multa ou some um documento. Passo a passo, prazo e a lei de cada regra. Grátis." caminho="/" dados={dados}>

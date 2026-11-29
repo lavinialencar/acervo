@@ -44,10 +44,25 @@ const dados = [
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by-sa/4.0/",
     about: cat.nome,
-    author: { "@type": "Organization", name: "Acervo", url: Astro.site?.toString() },
+    keywords: [g.pergunta, ...g.faq.map((f) => f.p)].join(", "),
+    spatialCoverage: { "@type": "Country", name: "Brasil" },
+    audience: { "@type": "Audience", audienceType: "Adultos no Brasil", geographicArea: { "@type": "Country", name: "Brasil" } },
+    image: new URL(`/og/${g.slug}.png`, Astro.site).toString(),
+    speakable: { "@type": "SpeakableSpecification", cssSelector: [".abre h1", ".resumo", ".trilho"] },
+    author: { "@id": `${Astro.site?.toString()}#acervo`, "@type": "Organization", name: "Acervo", url: Astro.site?.toString() },
     publisher: { "@type": "Organization", name: "Acervo", url: Astro.site?.toString(), logo: { "@type": "ImageObject", url: new URL("/icone-512.png", Astro.site).toString() } },
     mainEntityOfPage: url,
     citation: [...new Map(secoes.flatMap((s) => s.resolvidos).filter((p) => p.fonte.url).map((p) => [p.fonte.url, { "@type": "CreativeWork", name: p.fonte.nome, url: p.fonte.url }])).values()],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: g.pergunta,
+    description: g.resumo,
+    inLanguage: "pt-BR",
+    image: new URL(`/og/${g.slug}.png`, Astro.site).toString(),
+    supply: g.checklist.itens.map((i) => ({ "@type": "HowToSupply", name: i })),
+    step: secoes.flatMap((s) => s.resolvidos.map((p, i) => ({ "@type": "HowToStep", name: p.titulo, text: p.texto, url: `${url}#${s.id}` }))),
   },
   {
     "@context": "https://schema.org",
@@ -65,7 +80,7 @@ const dados = [
   },
 ];
 ---
-<Base titulo={`${g.tituloSeo} · Acervo`} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`}>
+<Base titulo={`${g.tituloSeo} · Acervo`} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
   <Filtros />
   <article class="guia" data-guia={g.slug}>
     <header class="miolo abre">
