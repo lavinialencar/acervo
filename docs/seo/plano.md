@@ -41,7 +41,11 @@ gov.br              ███             3
 2. "o que fazer quando alguém da família morre": um post de Facebook, um site de pais em luto e um escritório de advocacia.
 3. "nome sujo quanto tempo dura": Jusbrasil, Blog Nubank, Serasa e uma consultoria financeira.
 
-**Leitura:** a IA do Google cita site pequeno quando ele está no índice e responde direto. A vaga existe; falta estar lá. Perplexity barrou o teste automático (verificação de robô, não contornei); ChatGPT, Gemini, Copilot e Claude ficam pro teste manual da seção 6.
+### O que o ChatGPT (sem login, com busca) cita hoje
+1. "o que fazer quando alguém da família morre no Brasil": meu.inss.gov.br e gov.br.
+2. "caí no golpe do pix, o que fazer" e "nome sujo quanto tempo dura": respondeu de memória, **sem buscar e sem citar ninguém**.
+
+**Leitura:** a IA do Google cita site pequeno quando ele está no índice e responde direto: a vaga existe, falta estar lá. O ChatGPT só busca (e só cita) quando a pergunta pede detalhe; nas curtas ele responde do que já aprendeu, e aí pesa a marca ser conhecida (menção de fora, seção 5). Perplexity barrou o teste automático (verificação de robô, não contornei); Gemini, Copilot e Claude ficam pro teste manual da seção 6.
 
 ## 1. Ligar as contas (o passo que destrava todo o resto)
 Passo a passo mastigado em `docs/seo/ligar-contas.md`. Resumo:
@@ -108,7 +112,39 @@ Fica de fora de propósito: notícia do dia ("acidente hoje"), página por loja 
 ### 3.2 O que falta cobrir: guias novos pela procura
 Mesma régua da proposta do site (sugestões únicas do autocompletar; teto perto de 250 por semente). A leva 4 (já no ar) cobre imposto de renda, financiamento, carteira de trabalho, licença-paternidade, passaporte, título de eleitor e plano de saúde.
 
-(ver 3.2 preenchida abaixo, quando a coleta terminar)
+40 assuntos testados; a contagem é de sugestões únicas pra uma semente (semente curta tende a contar mais que semente longa, então "celular roubado o que fazer", com 84, está subestimado). Dados em `dados/autocompletar-lacunas.json`.
+
+```
+salário-maternidade        ██████████████  288
+décimo terceiro            ██████████████  278
+usucapião                  ██████████████  278
+curatela                   ██████████████  273
+aposentadoria por idade    ██████████████  271
+transferência de veículo   █████████████   268
+aviso prévio               █████████████   262
+cadastro único             █████████████   256
+pedido de demissão         █████████████   254
+nova identidade (CIN)      █████████████   251
+guarda compartilhada       █████████████   251
+corte de energia           ████████████    245
+alistamento militar        ████████████    242
+ação de despejo            ████████████    240
+juizado de pequenas causas ███████████     229
+produto com defeito        ███████████     221
+direito de arrependimento  ███████████     221
+declaração anual do MEI    ███████████     212
+```
+
+**Proposta de leva 5 (7 guias, mesmo formato da leva 4)**, escolhidos por procura, prazo nacional escrito em lei e ligação com os guias que já existem:
+1. **Pensão por morte** (guia próprio): maior grupo de busca sem resposta do site (30 buscas só dentro do guia de quando alguém morre) e 210 sugestões na pesquisa da proposta do site.
+2. **Comprei e me arrependi ou veio com defeito:** 7 dias de arrependimento e 30 ou 90 dias pra reclamar do defeito (Código de Defesa do Consumidor). Junta duas sementes de 221.
+3. **Transferência de veículo:** 30 dias pra quem comprou transferir e, passado esse prazo, 60 dias pra quem vendeu comunicar a venda (Código de Trânsito, arts. 123 e 134, lidos na cópia local da lei).
+4. **Décimo terceiro:** as duas parcelas têm data na lei (30 de novembro e 20 de dezembro).
+5. **Salário-maternidade:** maior procura da lista e liga no guia da gestante.
+6. **Nova carteira de identidade (CIN):** até quando o RG antigo vale.
+7. **Aviso prévio e pedido de demissão:** duas sementes fortes (262 e 254) que o guia de rescisão só toca de leve.
+
+Na fila depois: corte de energia por falta de pagamento, alistamento militar, declaração anual do MEI, curatela, guarda compartilhada, usucapião, ação de despejo, Cadastro Único. Fora por ser regra de cada estado ou município: IPVA atrasado e auxílio-funeral.
 
 ## 4. Busca por IA (GEO): o que tem prova e o que é mito
 
