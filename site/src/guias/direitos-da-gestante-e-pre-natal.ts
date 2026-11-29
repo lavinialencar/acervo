@@ -180,5 +180,5 @@ export const guia: GuiaSite = {
     "O projeto de lei que estenderia a estabilidade a contrato temporário ou intermitente (PL 3522/2025): não é lei, e não conferimos o andamento.",
     "A lista de documentos pra começar o pré-natal e fazer o Cartão SUS: vem de terceiros.",
   ],
-  relacionados: ["bebe-nasceu-registro-e-documentos", "cartao-do-sus-como-tirar"],
+  relacionados: ["salario-maternidade-quem-tem-direito", "bebe-nasceu-registro-e-documentos", "cartao-do-sus-como-tirar"],
 };

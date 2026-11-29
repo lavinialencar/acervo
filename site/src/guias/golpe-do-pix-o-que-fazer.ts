@@ -190,7 +190,7 @@ export const guia: GuiaSite = {
     "Prazo de contestação de compra no cartão (chargeback): números diferentes entre bandeiras e fontes.",
     "Número exato de horas pro bloqueio do IMEI do celular pela Anatel (página bloqueada por verificação antirrobô).",
     "Funcionamento detalhado do Registrato (a página oficial não abriu como texto).",
-    "Prazos do Procon e do consumidor.gov.br.",
+    "Prazo de resposta do Procon: não achamos prazo nacional, cada Procon tem o seu.",
   ],
-  relacionados: ["perdi-meus-documentos", "como-cancelar-plano-ou-assinatura"],
+  relacionados: ["perdi-meus-documentos", "como-cancelar-plano-ou-assinatura", "compra-arrependimento-e-produto-com-defeito"],
 };

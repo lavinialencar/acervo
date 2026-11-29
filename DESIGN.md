@@ -74,7 +74,7 @@ Escala de 4px. Raio de borda: 10px em botão pequeno e selo, 14–16px em card, 
 
 Nenhuma ilustração figurativa por enquanto. O único elemento gráfico de marca é o grafo de nós (símbolo, seção 4). Quando o app precisar de ilustração (tela vazia, onboarding), ela nasce do mesmo vocabulário: nós e linhas, nunca personagem ou cena.
 
-**Exceção do site de guias (29/11/2026, escolha dela):** as ilustrações do site são de **traço seco à mão, a mesma técnica dos guias da Cafuaçu** (filtros `seco` e `seco-fino` em `site/src/components/Filtros.astro`), em `tinta` sobre `papel-fosco-forte`, com **um nó colorido da marca** em cada desenho (`site/src/components/Desenho.astro`). Objeto do dia a dia (flor, sapatinho, casa, pasta, documento, carro, tesoura, celular, calendário, ampulheta), nunca personagem. A linha do tempo usa o filtro `traco` (só tremida, sem grão). O app continua sem ilustração figurativa.
+**Exceção do site de guias (29/11/2026, escolha dela):** as ilustrações do site são de **traço seco à mão, a mesma técnica dos guias da Cafuaçu** (filtros `seco` e `seco-fino` em `site/src/components/Filtros.astro`), em `tinta` sobre `papel-fosco-forte`, com **um nó colorido da marca** em cada desenho (`site/src/components/Desenho.astro`). Objeto do dia a dia (flor, sapatinho, casa, pasta, documento, carro, tesoura, celular, calendário, ampulheta), nunca personagem. Linha de interface (linha do tempo, nós, divisores, conectores) é **reta**, sem filtro (regra dela, 29/11/2026: "todas as linhas têm que ser reta normal"); o traço à mão fica só nas ilustrações. O app continua sem ilustração figurativa.
 
 ## 9. Aplicações
 

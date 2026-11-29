@@ -294,6 +294,21 @@ Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-p
 - **No código:** a oferta do app mostra mensal, anual e vitalício (o preço vem da loja, nunca escrito no código); o servidor chama mensal e anual de "assinatura" (a API do RevenueCat só diz se o acesso tem data de fim). RevenueCat de teste: produto `acervo_sync_anual` ligado ao `sync` e pacote anual na oferta `default`, conferido na API.
 - **Atualizados com os preços novos:** política de privacidade, `docs/loja/descricao-lojas.md` e `docs/loja/lancamento.md` (com o que fica com Apple, Google e Hotmart em cada plano).
 
+## 29/11/2026, parte 13: leva 6 do site, linhas retas e checagem no GitHub ("Leva 6 e checagem")
+PR 26 (leva 5) juntado ao `main` com o "s" dela. Leva 6 no ramo `site-leva-6`, com o `site-perguntas` (SEO) e o `main` juntos, publicada e no PR 29.
+- **8 guias novos pela procura do plano de SEO** (`docs/seo/plano.md`, 3.2): salário-maternidade (288 sugestões), usucapião (278), curatela (273), aviso prévio e pedido de demissão (262 e 254), guarda compartilhada (251), corte de energia (245), compra com arrependimento ou defeito (221 e 221) e pensão por morte. **260 passos, 260 lidos.** Site com **51 guias, 1.050 passos, 1.011 lidos, 249 links oficiais**. Nenhum dos 8 está no app.
+- **Linhas retas (regra dela, "Só as linhas"):** linha e nós da linha do tempo sem o filtro de tremida; o filtro `traco` saiu de `Filtros.astro`. Os desenhos das ilustrações continuam à mão. A trava quebra o build se um estilo de interface usar filtro de tremida. `DESIGN.md`, seção 8, atualizado.
+- **Checagem no GitHub** (`.github/workflows/checagem.yml`): em todo PR e push no `main`, testes e tipos do app e build do site com a trava. A primeira rodada falhou porque o build do site lê o `tsconfig` do app, que herda do Expo; o passo do site instala as dependências do app antes.
+- **Título da linha do tempo alinhado no topo** (com nota longa ficava um vazio acima dele) e 2 desenhos novos (lâmpada, duas casas).
+- **Corrigido no app e nos guias antigos, lido na fonte:**
+  - Pensão por morte: pra óbitos desde 01/01/2021 vale a tabela da Portaria ME 424/2020 (3 anos abaixo de 22; vitalícia aos 45 ou mais), lida na IN 128 e na página do INSS. O app (`pensaoMorteInventario.ts`), o guia de quando alguém morre e a pesquisa antiga usavam a tabela da lei (44 anos).
+  - Salário-maternidade: sem carência pra nenhuma segurada desde 5/4/2024 (STF, ADI 2110; IN 128, art. 195, VI). O app (`filho.ts`) e o guia do bebê diziam que as páginas não batiam; a página do gov.br com 10 meses está desatualizada. O passo do app deixou de ser "não verificado".
+  - Arrependimento (CDC art. 49): o guia de cancelar plano dizia "o que vier depois"; virou "conforme o caso".
+- **Outros achados:** Lei 15.415/2026 (salário-maternidade pago pelo INSS em até 30 dias, senão provisório e automático); Lei 15.235/2025 (Tarifa Social com 100% até 80 kWh); Provimento CNJ 65/2017 revogado pelo Código Nacional de Normas (usucapião em cartório sem ITBI e com defensor público); cartilha da Senacon de 2026 (frete de volta não é pago por quem desiste).
+- **Bloqueios:** site da ANEEL (403; resolução lida no Diário Oficial e conferida com uma compilação de agosto de 2025, aviso no guia), Planalto pelo terminal, DOU (IN 188/2025).
+- **Publicado** depois de conferir que o último deploy de produção (5209850, da sessão de SEO) estava dentro do ramo: 65 URLs, todas 200; IndexNow 200; arquivo do Google 200.
+- **Pendente dela:** os 16 guias das levas 5 e 6 entrarem no app.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
