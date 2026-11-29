@@ -47,20 +47,20 @@ A comissão das lojas pesa pouco no começo: no Brasil, desde junho de 2026, a A
 
 ## Cobrança na estreia (decisão dela, 29/11/2026: "Quero na estreia")
 
-**Como funciona:** o app continua grátis. O que é pago é a sincronização, por **casa** (todos os aparelhos pareados juntos): **R$ 12,97 por mês**, **R$ 129 por ano** ou **R$ 297 uma vez** (vitalício), preços de 29/11/2026. Parear é livre; o servidor oficial só sincroniza a casa que pagou. Quem hospeda o próprio servidor (código aberto, AGPL) sincroniza de graça. O servidor nunca sabe quem é a pessoa: a casa é só um código aleatório.
+**Como funciona:** o app continua grátis. O que é pago é a sincronização, por **casa** (todos os aparelhos pareados juntos): **R$ 12,97 por mês**, **R$ 99,90 por ano** ou **R$ 197 uma vez** (vitalício), preços finais de 29/11/2026. **Android é a loja principal** do lançamento (decisão dela, 29/11/2026): na pesquisa, a maior parte da receita de apps solo brasileiros parecidos veio da Google Play. Parear é livre; o servidor oficial só sincroniza a casa que pagou. Quem hospeda o próprio servidor (código aberto, AGPL) sincroniza de graça. O servidor nunca sabe quem é a pessoa: a casa é só um código aleatório.
 
 **Pronto no código (29/11/2026):** o servidor guarda quem tem acesso (mensal com data de fim, vitalício sem fim, cortesia dada à mão) e recusa o sync de quem não pagou, com mensagem clara; se a fonte de pagamento sair do ar, vale o que já estava confirmado. O app entende essa resposta como "falta pagar", não como erro. Falta ligar a fonte de pagamento e a tela da oferta (sai com a identidade nova).
 
 ### Onde a pessoa paga e quanto fica pelo caminho
 
-| Onde | Como | No R$ 12,97/mês | No R$ 129/ano | No R$ 297 | Fonte |
+| Onde | Como | No R$ 12,97/mês | No R$ 99,90/ano | No R$ 197 | Fonte |
 |---|---|---|---|---|---|
-| iPhone | compra no app, pela Apple | 15% (10% + 5% do pagamento da Apple): **R$ 1,95** | **R$ 19,35** | **R$ 44,55** | newsroom da Apple, jun/2026 `[li na fonte]` |
-| Android | cobrança do Google Play | 15% na regra antiga: **R$ 1,95** | **R$ 19,35** | **R$ 44,55** | ajuda do Google; data do Brasil no modelo novo não saiu `[não verifiquei pro Brasil]` |
-| Web app | checkout próprio | Hotmart: 9,9% + R$ 2,49 = **R$ 3,77 (29%)** | **R$ 15,26 (11,8%)** | **R$ 31,89 (10,7%)** | página de taxas da Hotmart `[terceiro, via busca]` |
+| iPhone | compra no app, pela Apple | 15% (10% + 5% do pagamento da Apple): **R$ 1,95** | **R$ 14,98** | **R$ 29,55** | newsroom da Apple, jun/2026 `[li na fonte]` |
+| Android | cobrança do Google Play | 15% na regra antiga: **R$ 1,95** | **R$ 14,98** | **R$ 29,55** | ajuda do Google; data do Brasil no modelo novo não saiu `[não verifiquei pro Brasil]` |
+| Web app | checkout próprio | Hotmart: 9,9% + R$ 2,49 = **R$ 3,77 (29%)** | **R$ 12,38 (12,4%)** | **R$ 21,99 (11,2%)** | página de taxas da Hotmart `[terceiro, via busca]` |
 | Web app | Stripe (cartão) | taxa a confirmar no painel da Stripe | idem | idem | a página oficial do Brasil não abriu; terceiros falam em 2,9% + R$ 0,30 `[não verifiquei]` |
 
-**Conclusão:** Hotmart serve pro anual e pro vitalício, mas come 29% da mensalidade. No web app, o caminho é a Stripe, com a taxa conferida no painel antes de ligar.
+**Conclusão:** Hotmart serve pro anual e pro vitalício, mas come 29% da mensalidade. Por isso, desde 29/11/2026, **a Hotmart entra só pra venda por afiliado** (anual e vitalício, seção abaixo); o mensal fica só nas lojas. No web app, o caminho é a Stripe, com a taxa conferida no painel antes de ligar.
 
 ### Quem confere se a casa pagou: RevenueCat (decisão dela, 29/11/2026: "Sim, RevenueCat")
 
@@ -70,6 +70,15 @@ Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.5
 - Servidor: consulta os acessos ativos da casa na API v2 do RevenueCat (`fonteRevenueCat` em `sync-server/src/index.ts`). Precisa de 3 coisas dela: a chave secreta, o id do projeto e o id do acesso "sync".
 - App: `app/src/pagamento/` (oferta com mensal, anual e vitalício no preço da loja, compra como casa, "restaurar compras"). As chaves públicas ficam em `app/src/pagamento/chaves.ts`; vazias, o app mostra a assinatura como "em breve".
 - Web app: o cofre do sistema não existe no navegador; lá o pareamento fica no armazenamento do site (`app/src/sync/guardaSegura.ts`).
+
+### Afiliado (decisão dela, 29/11/2026: "40% só no vitalício e no anual")
+
+- Criador de conteúdo de nicho (YouTube) vende o anual e o vitalício pela Hotmart e ganha **40%** de comissão; só recebe quando vende.
+- Conta aproximada por venda, com a taxa da Hotmart (9,9% + R$ 2,49) e 40% sobre o preço: **vitalício** R$ 197, cerca de R$ 79 pro afiliado e R$ 96 pra Lavs; **anual** R$ 99,90, cerca de R$ 40 pro afiliado e R$ 48 pra Lavs. A Hotmart mostra o valor exato na configuração do programa de afiliados.
+- O mensal não entra (a Hotmart come 29% dele).
+- Captação de afiliado: conversa sobre o vídeo primeiro, proposta depois.
+- **Falta no produto:** quem compra pela Hotmart precisa de um **código de ativação** pra ligar o sync no app, e o código precisa perder a validade em caso de reembolso. Desenho proposto pra ela aprovar antes de construir, em `DECISOES.md`, parte 18.
+- **Falta na política de privacidade**, no dia em que a venda pela Hotmart abrir: a Hotmart recebe os dados de quem compra por ela.
 
 ### O que é dela, nesta ordem
 
@@ -91,7 +100,7 @@ Porteiro único das três compras (Apple, Google e Stripe). Grátis até US$ 2.5
 
 **Passo B, depois das contas de empresa:**
 1. **Stripe** no nome da Lavs, ligada ao RevenueCat em **Web Billing** (é o pagamento do web app).
-2. **Apple, App Store Connect:** aceitar o contrato de apps pagos, cadastrar o banco e os impostos da Lavs, entrar no Small Business Program, criar os 3 produtos com os mesmos ids e preços (mensal R$ 12,97 e anual R$ 129 no mesmo grupo de assinatura "Sincronização"; vitalício R$ 297 como compra não consumível) e ligar a Apple ao RevenueCat.
+2. **Apple, App Store Connect:** aceitar o contrato de apps pagos, cadastrar o banco e os impostos da Lavs, entrar no Small Business Program, criar os 3 produtos com os mesmos ids e preços (mensal R$ 12,97 e anual R$ 99,90 no mesmo grupo de assinatura "Sincronização"; vitalício R$ 197 como compra não consumível) e ligar a Apple ao RevenueCat.
 3. **Google, Play Console:** perfil de pagamentos da Lavs, os mesmos 3 produtos (mensal e anual como assinatura; vitalício como produto de compra única) e ligar o Google ao RevenueCat.
 4. Me mandar as chaves públicas da Apple (`appl_`), do Google (`goog_`) e do Web Billing (`rcb_`).
 5. **Cloudflare:** subir o servidor de sync com a cobrança ligada (comando pronto aqui, junto com o da chave secreta).

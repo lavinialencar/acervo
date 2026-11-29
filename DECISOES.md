@@ -344,6 +344,20 @@ Auditoria pedida por ela ("segurança do site está boa?", "contra bot como se c
 - **Bateria de testes em todas as páginas (29/11):** 68 páginas, 2.664 links internos e 835 âncoras sem nenhum quebrado; acessibilidade com o axe (WCAG A e AA) nas 67 páginas, no celular e no computador: 0 violação; nenhum erro de JavaScript. Lighthouse no celular com rede lenta: acessibilidade, boas práticas e SEO 100; velocidade 100 em `/guias`, `/prazos` e nos guias, 84 a 100 na página inicial; peso de 120 a 190 KB por página; sem deslocamento de layout (CLS 0). Uma primeira rodada com o Mac sobrecarregado deu 63 a 65 e foi descartada depois de repetir.
 - **A trava agora confere todas as páginas do build** (links internos, âncoras, idioma, título, descrição, um `<h1>`, `alt`), em todo build e todo PR.
 - **Design, auditado e não mexido:** as páginas de guia têm cara própria; a página inicial é a que mais parece modelo pronto (metade direita do topo vazia, quase só neutro, mosaico de categorias cinza, "por que confiar" em 3 colunas, parede de 51 cartões). Refazer a inicial espera ela escolher uma direção.
+## 29/11/2026, parte 18: preço final, ficha da loja, Android principal e afiliado
+Decisões dela depois da pesquisa de faturamento de apps parecidos ("Fecha a proposta").
+- **Preço final da sincronização:** **R$ 12,97 por mês, R$ 99,90 por ano, R$ 197 vitalício** ("Vale 99,90 e 197"), com desconto em data forte (Ano Novo, Black Friday) por cima do anual ou do vitalício, nunca um preço novo. Substitui a parte 12 (R$ 129 e R$ 297), depois que a pesquisa mostrou o conflito pra ela. Plano família fica como próximo degrau, sem preço. Base: na App Store do Brasil todo app parecido tem anual; mensal de R$ 7,90 a R$ 15,99, anual de R$ 32,99 a R$ 129,90, vitalício até R$ 149,90.
+- **Ficha da loja:** título "Acervo: Documentos e Prazos", subtítulo "Vencimento, certidão, rescisão" (sai "Multas, leis e certidões"), palavra-chave da Apple com 99 de 100 caracteres (`docs/loja/descricao-lojas.md`). Mesma lógica de palavra na ficha do Google Play.
+- **Android é a loja principal** no lançamento: na pesquisa, a maior parte da receita de apps solo brasileiros parecidos veio da Google Play.
+- **Afiliado com 40%, só no vitalício e no anual, vendidos pela Hotmart** ("40% só no vitalício e no anual"); o mensal fica só nas lojas. Conta em `docs/loja/lancamento.md`, seção "Afiliado".
+- **Distinção que passa a valer:** o princípio "sem afiliado e sem ganho com indicação" (05/10/2026) é sobre o **app** não ganhar comissão indicando serviço de terceiro pra quem usa. Afiliado que **vende o próprio Acervo** é outra coisa e passa a valer. O app continua sem recomendar compra de nada de fora.
+- **Proposta pra ela aprovar antes de construir: código de ativação da compra pela Hotmart.**
+  1. A Hotmart avisa o servidor de sync a cada compra aprovada, reembolso ou chargeback (postback com o token da conta, conferido no servidor).
+  2. Na compra aprovada, o servidor cria um código curto (10 letras e números) ligado à transação, sem guardar nome nem e-mail de quem comprou.
+  3. A página de obrigado da Hotmart leva pra uma página do site que mostra o código daquela compra.
+  4. No app, em Sincronização, "Tenho um código": o código liga a casa (o mesmo código aleatório do pareamento). Vitalício sem fim; anual com fim em um ano.
+  5. Reembolso ou chargeback: o código perde a validade e a casa perde o acesso que veio dele.
+  6. O servidor confere primeiro o que veio da Hotmart e depois o RevenueCat; quem paga por qualquer um dos dois sincroniza.
 
 ## 29/11/2026, parte 18: repositório aberto ("abre o repositório no GitHub", "Limpa e abre", "Sim, faz assim")
 - **https://github.com/lavinialencar/acervo é público.** Antes de abrir, o histórico inteiro foi varrido: 0 segredo (gitleaks e busca pelas chaves dos serviços do projeto), 0 CPF, 0 e-mail pessoal.
