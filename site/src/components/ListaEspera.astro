@@ -109,14 +109,12 @@ const { origem } = Astro.props;
 <style>
 .espera label{display:block;font-weight:700;font-size:15.5px;margin-bottom:10px;color:inherit}
 .linha-f{display:flex;gap:8px;flex-wrap:wrap}
-.linha-f input[type=email]{flex:1 1 220px;min-width:0;font:inherit;font-size:16.5px;padding:13px 16px;border-radius:12px;border:0;background:#fff;color:var(--tinta)}
+.linha-f input[type=email]{flex:1 1 220px;min-width:0;font:inherit;font-size:16.5px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta)}
 .linha-f input[type=email]::placeholder{color:#8A8D94}
-.linha-f input[type=email]:focus{outline:3px solid #fff;outline-offset:2px}
 .mel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .humano:not(:empty){margin-top:12px}
-.espera .botao{background:#fff;color:var(--no-escuro)}
-.espera .botao:hover{background:var(--no-claro);color:var(--no-escuro)}
-.msg{font-size:13.5px;margin:12px 0 0;color:#E0E4FF}
-.msg a{color:#fff}
-.ok .msg{color:#fff;font-weight:600}
+.espera input[type=email]:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.msg{font-size:13.5px;margin:12px 0 0;color:var(--fraco)}
+.msg a{color:var(--no-escuro)}
+.ok .msg{color:var(--tinta);font-weight:600}
 </style>

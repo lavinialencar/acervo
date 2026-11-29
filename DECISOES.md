@@ -345,6 +345,15 @@ Auditoria pedida por ela ("segurança do site está boa?", "contra bot como se c
 - **A trava agora confere todas as páginas do build** (links internos, âncoras, idioma, título, descrição, um `<h1>`, `alt`), em todo build e todo PR.
 - **Design, auditado e não mexido:** as páginas de guia têm cara própria; a página inicial é a que mais parece modelo pronto (metade direita do topo vazia, quase só neutro, mosaico de categorias cinza, "por que confiar" em 3 colunas, parede de 51 cartões). Refazer a inicial espera ela escolher uma direção.
 
+## 29/11/2026, parte 18: identidade V2 no site e nos arquivos de marca ("Aplicar a identidade V2")
+Pedido dela: aplicar a V2 do `DESIGN.md` no código. O app ficou com a sessão do App (PR lavinialencar/acervo#2); aqui entrou o site e tudo o que é arquivo de marca.
+- **Símbolo em curva:** `site/src/lib/marca.ts` desenha o "a." no bloco a partir da Rubik 600 de verdade (opentype.js), e `site/scripts/gerar-marca.mjs` gera dali o favicon, os ícones do site, do app e da Play, o adaptativo do Android e a peça da loja. Um desenho só pra tudo.
+- **Site:** Rubik 600 nos títulos, nome "acervo" em minúscula, botões com contorno azul, selo da lei em tinta, linha do tempo com o tempo acima da linha, "Ir direto aos prazos", frase da fonte oficial, fundo azul claro nos guias de coisa boa e ponto médio fora do texto. Os três blocos azuis cheios viraram cinza claro.
+- **"Perda e luto" virou "Morte e luto"** só no nome da categoria; o endereço não mudou.
+- **Imagem de compartilhar** refeita com a V2 (as 51 do site saem no build).
+- **Conferido:** build do site com 0 erro e a trava de linha reta, telas vistas em 1280 e 390.
+- **Pendente:** os 5 prints de loja; os ícones à mão da barra do app, que entram por cima do #2.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

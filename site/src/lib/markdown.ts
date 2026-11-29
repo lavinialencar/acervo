@@ -12,7 +12,7 @@ export function guiaEmMarkdown(g: GuiaSite, site: URL | undefined): string {
     `- Página: ${u(`/guias/${g.slug}`)}`,
     `- Assunto: ${categoriaPorSlug(g.categoria).nome}`,
     `- Conferido na fonte oficial em: ${g.conferidoEm}`,
-    `- Publicado por: Acervo (${u("/")}) · licença CC BY-SA 4.0`,
+    `- Publicado por: Acervo (${u("/")}), licença CC BY-SA 4.0`,
     `- Aviso: organiza e aponta a fonte oficial; não é conselho jurídico.`, "",
   ];
   if (g.linha) {

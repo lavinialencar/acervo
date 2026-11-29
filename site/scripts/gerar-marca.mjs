@@ -1,0 +1,62 @@
+// Gera os arquivos de marca da identidade V2 a partir de src/lib/marca.ts (o mesmo desenho do
+// site): ícones do site e do app, favicon, peças da loja e a imagem padrão de compartilhar.
+// Rodar de dentro de site/: node scripts/gerar-marca.mjs
+import sharp from "sharp";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { simboloConteudo, iconeConteudo, nomeEmCurva, larguraNome, RUBIK, textoEmCurva, carregarFonte, TINTA, NO } from "../src/lib/marca.ts";
+import { desenhoSvg } from "../src/data/desenhos.ts";
+
+// mesmos filtros de tremida da imagem de compartilhar (só na ilustração)
+const filtros = `<defs><filter id="seco" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.020" numOctaves="3" seed="29" result="r1"/><feDisplacementMap in="SourceGraphic" in2="r1" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="seco-fino" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="r1"/><feDisplacementMap in="SourceGraphic" in2="r1" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+
+const PROD = "../docs/design/producao", PUB = "public", APP = "../app/assets";
+mkdirSync(PROD, { recursive: true });
+const png = (svg, arq, w, h = w) => sharp(Buffer.from(svg)).resize(w, h).png({ compressionLevel: 9 }).toFile(arq);
+const svgDe = (conteudo, w, h, fundo) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${fundo ? `<rect width="${w}" height="${h}" fill="${fundo}"/>` : ""}${conteudo}</svg>`;
+const noQuadro = (conteudo, lado, x = 0, y = 0) => `<svg x="${x}" y="${y}" width="${lado}" height="${lado}" viewBox="0 0 400 400">${conteudo}</svg>`;
+
+// 1. símbolo: grande (contorno 20) e pequeno (contorno 34, pra 32 px e menos)
+const simbolo = (px) => `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">${simboloConteudo(px)}</svg>`;
+writeFileSync(`${PROD}/simbolo-acervo.svg`, simbolo(400));
+writeFileSync(`${PROD}/simbolo-acervo-pequeno.svg`, simbolo(32));
+writeFileSync(`${PUB}/favicon.svg`, simbolo(32));
+
+// 2. assinatura: símbolo à esquerda e o nome em minúscula
+const tamNome = 348, xNome = 500, xh = (RUBIK.tables.os2.sxHeight / RUBIK.unitsPerEm) * tamNome;
+const W = Math.ceil(xNome + larguraNome(tamNome) + 20);
+writeFileSync(`${PROD}/marca-acervo.svg`, svgDe(`${noQuadro(simboloConteudo(400), 400)}<path d="${nomeEmCurva(xNome, 200 + xh / 2, tamNome)}" fill="${TINTA}"/>`, W, 400));
+
+// 3. ícone: só a letra e o ponto, a máscara do ícone faz o papel do bloco
+const icone = (lado, fundo, escala = 1) => {
+  const l = lado * escala, o = (lado - l) / 2;
+  return svgDe(noQuadro(iconeConteudo(), l, o, o), lado, lado, fundo);
+};
+writeFileSync(`${PROD}/icone-app.svg`, icone(1024, "#FFFFFF"));
+await png(icone(1024, "#FFFFFF"), `${PROD}/icone-app-1024.png`, 1024);
+await png(icone(1024, "#FFFFFF"), `${PROD}/icone-play-512.png`, 512);
+await png(icone(1024, "#FFFFFF"), `${APP}/icon.png`, 1024);
+await png(icone(1024, "#FFFFFF"), `${PUB}/icone-512.png`, 512);
+await png(icone(1024, "#FFFFFF"), `${PUB}/apple-touch-icon.png`, 180);
+// Android adaptativo: o desenho fica dentro da zona segura (66% do centro)
+const frente = icone(1024, null, 0.62), fundo = svgDe("", 1024, 1024, "#FFFFFF");
+writeFileSync(`${PROD}/icone-adaptive-foreground.svg`, frente);
+writeFileSync(`${PROD}/icone-adaptive-background.svg`, fundo);
+await png(frente, `${PROD}/icone-adaptive-foreground.png`, 512);
+await png(fundo, `${PROD}/icone-adaptive-background.png`, 512);
+await png(frente, `${APP}/adaptive-icon-foreground.png`, 512);
+await png(fundo, `${APP}/adaptive-icon-background.png`, 512);
+
+// 4. peça da loja (1024 por 500), também a imagem padrão de compartilhar do site
+const INTER = carregarFonte("@fontsource/inter", "inter-latin-400-normal.woff");
+const peca = svgDe(
+  filtros + `${noQuadro(simboloConteudo(56), 56, 88, 84)}<path d="${nomeEmCurva(160, 124, 40)}" fill="${TINTA}"/>` +
+  `<path d="${textoEmCurva(RUBIK, "A papelada da vida", 88, 262, 64, -0.02)}" fill="${TINTA}"/>` +
+  `<path d="${textoEmCurva(RUBIK, "adulta, em ordem.", 88, 334, 64, -0.02)}" fill="${TINTA}"/>` +
+  `<path d="${textoEmCurva(INTER, "Guias grátis, com prazo e fonte oficial.", 88, 404, 24)}" fill="#5B5F68"/>` +
+  `<rect x="676" y="84" width="260" height="332" rx="28" fill="#F4F4F6"/>` +
+  `<svg x="696" y="140" width="220" height="220" viewBox="0 0 400 400">${desenhoSvg("calendario")[1]}</svg>`,
+  1024, 500, "#FFFFFF");
+await png(peca, `${PROD}/feature-graphic-play.png`, 1024, 500);
+await png(peca, `${PUB}/og.png`, 1024, 500);
+console.log("marca gerada");
