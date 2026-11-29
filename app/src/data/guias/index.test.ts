@@ -16,8 +16,8 @@ describe('getGuia', () => {
 });
 
 describe('integridade dos guias cadastrados', () => {
-  it('tem pelo menos os 12 guias (3 da v0.1 + 9 de 18/11/2026)', () => {
-    expect(guias.length).toBeGreaterThanOrEqual(12);
+  it('tem pelo menos os 33 guias (3 da v0.1, 9 de 18/11/2026 e 21 vindos do site em 29/11/2026)', () => {
+    expect(guias.length).toBeGreaterThanOrEqual(33);
   });
 
   it('não repete id entre guias', () => {
@@ -71,5 +71,57 @@ describe('integridade dos guias cadastrados', () => {
     expect(concluir?.prazoDiasAPartirDoEvento).toBeUndefined();
     const abrir = guia?.passos.find((p) => p.titulo === 'Abrir o inventário');
     expect(abrir?.prazoMesesAPartirDoEvento).toBe(2);
+  });
+
+  it('guia com prazo automático pergunta a data certa quando ela não é "o dia do evento"', () => {
+    for (const id of ['cnh-vencida', 'casamento-civil', 'passaporte', 'financiamento-consorcio-imovel', 'titulo-eleitor']) {
+      expect(getGuia(id)?.perguntaData).toBeTruthy();
+    }
+    expect(getGuia('cnh-vencida')?.perguntaData).toBe('Qual é a data de validade da sua CNH?');
+  });
+});
+
+// Prazo automático dos 21 guias que vieram do site (29/11/2026): só onde o
+// prazo conta mesmo da data que o app pergunta e vale pra todo mundo que usa
+// o guia. Este teste trava a escolha, passo a passo.
+describe('prazo automático dos guias vindos do site', () => {
+  const esperado: Record<string, Record<string, { dias?: number; meses?: number }>> = {
+    rescisao: { 'A empresa tem 10 dias pra pagar e entregar os documentos': { dias: 10 } },
+    'cnh-vencida': { 'Até 30 dias do vencimento, não há a infração': { dias: 30 } },
+    'auxilio-incapacidade': { 'Pedir antes de completar 30 dias de afastamento': { dias: 30 } },
+    'casamento-civil': { 'O certificado vale 90 dias': { dias: 90 } },
+    passaporte: { 'A taxa paga vale por 5 anos': { meses: 60 } },
+    'financiamento-consorcio-imovel': { 'Intimação: 15 dias pra pagar no cartório': { dias: 15 } },
+    'titulo-eleitor': { '60 dias pra justificar': { dias: 60 } },
+  };
+
+  it('cada um dos 7 guias tem exatamente os passos escolhidos com prazo automático', () => {
+    for (const [id, passos] of Object.entries(esperado)) {
+      const guia = getGuia(id)!;
+      const comPrazo = guia.passos.filter(
+        (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
+      );
+      expect(comPrazo.map((p) => p.titulo)).toEqual(Object.keys(passos));
+      for (const p of comPrazo) {
+        expect({ dias: p.prazoDiasAPartirDoEvento, meses: p.prazoMesesAPartirDoEvento }).toEqual({
+          dias: passos[p.titulo].dias,
+          meses: passos[p.titulo].meses,
+        });
+      }
+    }
+  });
+
+  it('seguro-desemprego e BPC ficam sem prazo automático: o prazo muda conforme o caso (doméstico 90, carteira 120; município pequeno 45, grande 90)', () => {
+    for (const id of ['seguro-desemprego', 'bpc-loas']) {
+      const guia = getGuia(id)!;
+      expect(guia.passos.some((p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null)).toBe(false);
+    }
+  });
+
+  it('nenhum dos 21 repete título de passo (o site acha o passo pelo título)', () => {
+    for (const guia of guias) {
+      const titulos = guia.passos.map((p) => p.titulo);
+      expect(new Set(titulos).size).toBe(titulos.length);
+    }
   });
 });

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
+const mockPlatform = { OS: 'ios' as 'ios' | 'web' };
+jest.mock('react-native', () => ({ Platform: mockPlatform }));
+
 const mockEscritas: { destino: unknown; nome: string; conteudo?: string }[] = [];
 
 class MockFileFalso {
@@ -31,9 +34,9 @@ jest.mock('expo-sharing', () => ({
   shareAsync: (...args: unknown[]) => mockShareAsync(...args),
 }));
 
-const mockListarPendenciasParaSync = jest.fn();
-jest.mock('../db', () => ({
-  listarPendenciasParaSync: () => mockListarPendenciasParaSync(),
+const mockMontarCopia = jest.fn();
+jest.mock('./copia', () => ({
+  montarCopia: (...a: unknown[]) => mockMontarCopia(...a),
 }));
 
 // Import tardio de propósito (não top-level): com import no topo, o require
@@ -55,40 +58,33 @@ const PENDENCIA = {
 };
 
 beforeEach(() => {
+  mockPlatform.OS = 'ios';
   mockEscritas.length = 0;
   mockIsAvailableAsync.mockReset();
   mockShareAsync.mockReset();
-  mockListarPendenciasParaSync.mockReset();
-  mockListarPendenciasParaSync.mockResolvedValue([PENDENCIA]);
+  mockMontarCopia.mockReset();
+  mockMontarCopia.mockResolvedValue({ formato: 'acervo-copia', versao: 2, exportadoEm: 'x', pendencias: [PENDENCIA], documentos: [] });
 });
 
 describe('exportarDados', () => {
-  it('escreve um JSON com exportadoEm e as pendências vindas do banco', async () => {
+  it('escreve a cópia completa montada por copia.ts (pendências e documentos)', async () => {
     mockIsAvailableAsync.mockResolvedValue(false);
 
     await exportarDados();
 
     expect(mockEscritas).toHaveLength(1);
     const conteudo = JSON.parse(mockEscritas[0].conteudo!);
+    expect(conteudo.formato).toBe('acervo-copia');
     expect(conteudo.pendencias).toEqual([PENDENCIA]);
-    expect(typeof conteudo.exportadoEm).toBe('string');
   });
 
-  it('salva o arquivo em Paths.cache, com nome acervo-pendencias-<algo>.json', async () => {
+  it('salva o arquivo em Paths.cache, com nome acervo-copia-<dia>.json', async () => {
     mockIsAvailableAsync.mockResolvedValue(false);
 
-    await exportarDados();
+    await exportarDados(new Date('2026-11-29T12:00:00.000Z'));
 
     expect(mockEscritas[0].destino).toBe('CACHE_DIR_FALSO');
-    expect(mockEscritas[0].nome).toMatch(/^acervo-pendencias-\d+\.json$/);
-  });
-
-  it('nunca inclui a ficha de emergência: só usa listarPendenciasParaSync', async () => {
-    mockIsAvailableAsync.mockResolvedValue(false);
-
-    await exportarDados();
-
-    expect(mockListarPendenciasParaSync).toHaveBeenCalledTimes(1);
+    expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.json');
   });
 
   it('chama Sharing.shareAsync quando a partilha está disponível (nativo)', async () => {
@@ -108,5 +104,22 @@ describe('exportarDados', () => {
     await exportarDados();
 
     expect(mockShareAsync).not.toHaveBeenCalled();
+  });
+  it('no web app baixa o arquivo pelo navegador, sem passar pelo sistema de arquivos', async () => {
+    mockPlatform.OS = 'web';
+    const cliques: string[] = [];
+    const link: any = { click: () => cliques.push(link.download), remove: () => {} };
+    (globalThis as any).document = {
+      createElement: () => link,
+      body: { appendChild: () => {} },
+    };
+
+    await exportarDados();
+
+    expect(cliques).toHaveLength(1);
+    expect(cliques[0]).toMatch(/^acervo-copia-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(link.href).toMatch(/^blob:/);
+    expect(mockEscritas).toHaveLength(0);
+    delete (globalThis as any).document;
   });
 });

@@ -71,6 +71,20 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       chave TEXT PRIMARY KEY,
       valor TEXT NOT NULL
     );
+
+    -- Arquivos dos documentos (29/11/2026): foto ou PDF guardado dentro do
+    -- próprio banco, o mesmo caminho no app de loja e no web app. Nunca entra
+    -- no sync (o sync leva só texto, DECISOES.md 22-23/11/2026).
+    CREATE TABLE IF NOT EXISTS arquivos (
+      id TEXT PRIMARY KEY,
+      no_id TEXT NOT NULL,
+      nome TEXT NOT NULL,
+      mime TEXT NOT NULL,
+      tamanho INTEGER NOT NULL,
+      conteudo BLOB NOT NULL,
+      criado_em TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_arquivos_no ON arquivos (no_id);
   `);
 
   // Coluna nova em banco que já existia antes de 25/11/2026 (detalhe da
@@ -200,6 +214,15 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
   );
   if (local && local.atualizado_em >= p.atualizado_em) return;
 
+  // A pendência pode apontar pra um nó que não veio junto (ex.: validade de
+  // documento: o documento não sincroniza). Sem o nó aqui, fica sem origem em
+  // vez de quebrar a gravação.
+  let origemNo = p.origem_no_id ?? null;
+  if (origemNo) {
+    const no = await db.getFirstAsync<{ id: string }>('SELECT id FROM nos WHERE id = ?', [origemNo]);
+    if (!no) origemNo = null;
+  }
+
   await db.runAsync(
     `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -209,7 +232,7 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
       p.descricao,
       p.data_vencimento,
       p.tipo_prazo,
-      p.origem_no_id,
+      origemNo,
       p.origem_guia_id ?? null,
       p.concluida_em,
       p.criado_em,
@@ -225,12 +248,12 @@ export interface FichaEmergenciaRow {
 }
 
 // Ajustes > Apagar todos os dados (25/11/2026). Zera pendências, ficha de
-// emergência e config; nunca mexe no pareamento de sync (desparear é ação
+// emergência, documentos e seus arquivos (29/11/2026) e config; nunca mexe no pareamento de sync (desparear é ação
 // separada, já existe em app/src/sync/clienteSync.ts).
 export async function apagarTodosOsDados(): Promise<void> {
   const db = await getDb();
   await db.execAsync(
-    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config;'
+    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config;'
   );
 }
 

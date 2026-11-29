@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Alert, Linking } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Linking } from 'react-native';
+import { alerta } from '../logic/alerta';
 import { useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados } from '../db';
+import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
 import { exportarDados } from '../logic/exportarDados';
+import { aplicarCopia } from '../logic/copia';
+import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
+import { atualizarAvisos } from '../avisos';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, fonte } from '../theme/tokens';
 
@@ -18,16 +23,39 @@ export function AjustesScreen() {
     try {
       await exportarDados();
     } catch (e) {
-      Alert.alert('Não deu pra exportar', (e as Error).message);
+      alerta('Não deu pra exportar', (e as Error).message);
     } finally {
       setExportando(false);
     }
   }
 
+  async function importar() {
+    try {
+      const texto = await escolherArquivoDeTexto();
+      if (texto == null) return;
+      const r = await aplicarCopia(texto);
+      await atualizarAvisos();
+      alerta('Cópia importada', `${r.pendencias} pendência(s) e ${r.documentos} documento(s) neste aparelho. O que já estava aqui e era mais novo ficou como estava.`);
+    } catch (e) {
+      alerta('Não deu pra importar', (e as Error).message);
+    }
+  }
+
+  async function porNoCalendario() {
+    try {
+      const quantos = await exportarCalendario();
+      if (quantos === 0) {
+        alerta('Nenhum prazo por enquanto', 'Quando você marcar um evento num guia, os prazos dele podem ir pro seu calendário.');
+      }
+    } catch (e) {
+      alerta('Não deu pra gerar o calendário', (e as Error).message);
+    }
+  }
+
   function apagarConfirmando() {
-    Alert.alert(
+    alerta(
       'Apagar todos os dados?',
-      'Todas as pendências e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
+      'Todas as pendências, os documentos e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -35,7 +63,8 @@ export function AjustesScreen() {
           style: 'destructive',
           onPress: async () => {
             await apagarTodosOsDados();
-            Alert.alert('Pronto', 'Os dados deste aparelho foram apagados.');
+            await cancelarTodosOsAvisos();
+            alerta('Pronto', 'Os dados deste aparelho foram apagados.');
           },
         },
       ]
@@ -58,8 +87,20 @@ export function AjustesScreen() {
       </View>
       <View style={styles.divisor} />
 
+      <Pressable style={styles.linha} onPress={porNoCalendario}>
+        <Text style={styles.linhaTexto}>Pôr os prazos no meu calendário</Text>
+        <Text style={styles.linhaSeta}>›</Text>
+      </Pressable>
+      <View style={styles.divisor} />
+
       <Pressable style={styles.linha} onPress={exportar} disabled={exportando}>
         <Text style={styles.linhaTexto}>{exportando ? 'Exportando…' : 'Exportar meus dados'}</Text>
+        <Text style={styles.linhaSeta}>›</Text>
+      </Pressable>
+      <View style={styles.divisor} />
+
+      <Pressable style={styles.linha} onPress={importar}>
+        <Text style={styles.linhaTexto}>Importar uma cópia</Text>
         <Text style={styles.linhaSeta}>›</Text>
       </Pressable>
       <View style={styles.divisor} />

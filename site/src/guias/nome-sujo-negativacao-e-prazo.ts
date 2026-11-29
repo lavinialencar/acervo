@@ -1,24 +1,20 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-// Conteúdo curado pelo Acervo. Este guia ainda não existe no app: todos os passos são inline e
-// seguem docs/pesquisa/guia-nome-sujo.md (consulta de 29/11/2026), só itens marcados [li na fonte]:
+// Conteúdo curado pelo Acervo. Os passos vêm de app/src/data/guias/nomeSujo.ts (fonte única desde 29/11/2026);
+// aqui fica só o que é do site (onde, selo de prazo, seções, perguntas). Os fatos seguem docs/pesquisa/guia-nome-sujo.md (consulta de 29/11/2026), só itens marcados [li na fonte]:
 // CDC (Lei 8.078/1990) arts. 42, 42-A, 43, 54-A, 71, 72, 73, 104-A e 104-C, Código Civil arts. 189, 205
 // e 206, Lei 12.414/2011 no Planalto; Súmulas 323, 359, 385, 404 e 548 do STJ no Arquivo Cidadão do
 // STJ; páginas do Registrato no Banco Central e no gov.br.
 // Sem empresa de "limpar nome", sem valor de dívida, juro ou indenização calculado.
 import type { GuiaSite } from "../data/tipos";
+import { guiaNomeSujo as app } from "../../../app/src/data/guias/nomeSujo";
 
-const D = "2026-11-29";
-const LIDO = { consultadoEm: D, status: "lido" as const };
-const CDC = (art: string) => ({ nome: `CDC (Lei 8.078/1990), ${art}`, url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm", ...LIDO });
-const STJ = (n: number) => ({ nome: `Súmula ${n} do STJ`, url: `https://arquivocidadao.stj.jus.br/index.php/sumula-${n}`, ...LIDO });
-const POSITIVO = (art: string) => ({ nome: `Lei 12.414/2011 (cadastro positivo), ${art}`, url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm", ...LIDO });
-const CC = (art: string) => ({ nome: `Código Civil, ${art}`, url: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm", ...LIDO });
 const REGISTRATO = { nome: "Registrato, no Meu BC (Banco Central)", url: "https://www.bcb.gov.br/meubc/registrato" };
 
 export const guia: GuiaSite = {
   slug: "nome-sujo-negativacao-e-prazo",
   ordem: 23,
   categoria: "consumo",
+  app,
   pergunta: "Nome sujo: quanto tempo dura e quando sai do cadastro",
   tituloSeo: "Nome sujo: quanto tempo dura, aviso e prazo pra sair",
   descricao: "Nome negativado fica no máximo 5 anos, com aviso por escrito antes. Pagou? O credor tem 5 dias úteis pra tirar. Com a lei e as súmulas do STJ.",
@@ -39,25 +35,9 @@ export const guia: GuiaSite = {
       titulo: "Quanto tempo o nome fica sujo",
       intro: "O limite é o mesmo pra qualquer cadastro de proteção ao crédito. Ele é um teto: o nome pode sair antes, com o pagamento.",
       passos: [
-        {
-          titulo: "No máximo 5 anos",
-          texto: "A lei proíbe que o cadastro guarde informação negativa de um período maior que 5 anos. O STJ confirma: a anotação pode ficar até 5 anos, no máximo. A lei e a súmula não dizem de que data esses 5 anos são contados.",
-          prazo: "até 5 anos",
-          tipoPrazo: "legal",
-          fonte: { ...CDC("art. 43, § 1º"), nome: "CDC (Lei 8.078/1990), art. 43, § 1º, e Súmula 323 do STJ" },
-        },
-        {
-          titulo: "Cobrança prescrita não pode atrapalhar seu crédito",
-          texto: "Toda dívida tem um prazo pra ser cobrada. Quando ele acaba, a lei chama isso de prescrição. Depois da prescrição, os cadastros de proteção ao crédito não podem passar nenhuma informação que impeça ou dificulte você conseguir crédito.",
-          tipoPrazo: "legal",
-          fonte: CDC("art. 43, § 5º"),
-        },
-        {
-          titulo: "O prazo de prescrição depende da dívida",
-          texto: "O Código Civil diz que prescreve em 5 anos a cobrança de dívida de valor certo que esteja num documento, público ou particular. Quando a lei não fixa um prazo menor, a regra geral é de 10 anos. A gente não conferiu o prazo de cada tipo de dívida.",
-          tipoPrazo: "legal",
-          fonte: CC("arts. 189, 205 e 206, § 5º, I"),
-        },
+        { de: "No máximo 5 anos", prazo: "até 5 anos" },
+        { de: "Cobrança prescrita não pode atrapalhar seu crédito" },
+        { de: "O prazo de prescrição depende da dívida" },
       ],
     },
     {
@@ -66,25 +46,9 @@ export const guia: GuiaSite = {
       titulo: "O aviso antes de negativar",
       intro: "Ninguém deve descobrir a anotação só na hora de pedir crédito. A lei exige um aviso antes.",
       passos: [
-        {
-          titulo: "O aviso tem que ser por escrito",
-          texto: "Se você não pediu pra ser cadastrado, a abertura do cadastro com seus dados precisa ser comunicada a você por escrito.",
-          prazo: "antes da anotação",
-          tipoPrazo: "legal",
-          fonte: CDC("art. 43, § 2º"),
-        },
-        {
-          titulo: "Quem avisa é a empresa do cadastro",
-          texto: "Pelo STJ, a obrigação de avisar é de quem mantém o cadastro de proteção ao crédito, e o aviso vem antes da anotação. O CDC e as súmulas não fixam um número de dias de antecedência.",
-          tipoPrazo: "sem_prazo",
-          fonte: STJ(359),
-        },
-        {
-          titulo: "A carta não precisa ter aviso de recebimento",
-          texto: "O STJ diz que a carta que avisa da negativação não precisa ser enviada com AR, o aviso de recebimento dos Correios.",
-          tipoPrazo: "sem_prazo",
-          fonte: STJ(404),
-        },
+        { de: "O aviso tem que ser por escrito", prazo: "antes da anotação" },
+        { de: "Quem avisa é a empresa do cadastro" },
+        { de: "A carta não precisa ter aviso de recebimento" },
       ],
     },
     {
@@ -92,13 +56,7 @@ export const guia: GuiaSite = {
       curto: "Paguei",
       titulo: "Paguei: quando o nome sai",
       passos: [
-        {
-          titulo: "O credor tem 5 dias úteis pra tirar o nome",
-          texto: "Depois que a dívida foi paga por inteiro, cabe ao credor, e não a você, tirar a anotação do cadastro de inadimplentes. O prazo é de 5 dias úteis a partir do pagamento. Essa regra vem de uma súmula do STJ, o resumo do entendimento do tribunal.",
-          prazo: "5 dias úteis",
-          tipoPrazo: "regulamento",
-          fonte: STJ(548),
-        },
+        { de: "O credor tem 5 dias úteis pra tirar o nome", prazo: "5 dias úteis" },
       ],
     },
     {
@@ -106,25 +64,9 @@ export const guia: GuiaSite = {
       curto: "Anotação errada",
       titulo: "Anotação errada ou dívida que não é sua",
       passos: [
-        {
-          titulo: "Você pode exigir a correção na hora",
-          texto: "Achou informação errada sobre você? Você pode exigir a correção imediata. Quem mantém o cadastro tem 5 dias úteis pra avisar da correção quem recebeu a informação errada.",
-          prazo: "5 dias úteis",
-          tipoPrazo: "legal",
-          fonte: CDC("art. 43, § 3º"),
-        },
-        {
-          titulo: "Não corrigir é crime",
-          texto: "Deixar de corrigir na hora uma informação que sabe, ou deveria saber, que está errada é crime previsto no Código de Defesa do Consumidor.",
-          tipoPrazo: "sem_prazo",
-          fonte: CDC("art. 73"),
-        },
-        {
-          titulo: "Anotação errada e indenização",
-          texto: "Se já existia outra anotação correta no seu nome, o STJ diz que a anotação errada não dá direito a indenização por dano moral. O direito de pedir o cancelamento da anotação errada continua.",
-          tipoPrazo: "sem_prazo",
-          fonte: STJ(385),
-        },
+        { de: "Você pode exigir a correção na hora", prazo: "5 dias úteis" },
+        { de: "Não corrigir é crime" },
+        { de: "Anotação errada e indenização" },
       ],
     },
     {
@@ -132,19 +74,8 @@ export const guia: GuiaSite = {
       curto: "Consultar",
       titulo: "Como consultar o seu nome",
       passos: [
-        {
-          titulo: "Você tem direito de ver o que o cadastro guarda",
-          texto: "A lei garante acesso a tudo o que os cadastros guardam sobre você e também à origem de cada informação. Impedir ou dificultar esse acesso é crime.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...CDC("art. 43"), nome: "CDC (Lei 8.078/1990), art. 43, caput, e art. 72" },
-        },
-        {
-          titulo: "Registrato: suas dívidas com bancos, de graça",
-          texto: "O Registrato, do Banco Central, reúne o que os bancos e financeiras informam ao BC: suas dívidas e se estão em dia ou em atraso, em quais bancos você tem ou teve conta, suas chaves Pix e cheques sem fundo. O serviço é gratuito. Pra entrar, você precisa de conta gov.br nível prata ou ouro, com verificação em duas etapas.",
-          tipoPrazo: "sem_prazo",
-          onde: REGISTRATO,
-          fonte: { nome: "Banco Central, páginas do Registrato e do relatório SCR, e serviço do gov.br", url: "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr", ...LIDO },
-        },
+        { de: "Você tem direito de ver o que o cadastro guarda" },
+        { de: "Registrato: suas dívidas com bancos, de graça", onde: REGISTRATO },
       ],
     },
     {
@@ -153,33 +84,10 @@ export const guia: GuiaSite = {
       titulo: "Cadastro positivo",
       intro: "É outro cadastro, com lei própria. Em vez das dívidas atrasadas, ele guarda o histórico das contas pagas.",
       passos: [
-        {
-          titulo: "Aberto sem você pedir, com aviso em até 30 dias",
-          texto: "A lei autoriza abrir o cadastro positivo sem pedido seu. Depois de abrir, a empresa tem até 30 dias pra te avisar, sem custo, e o aviso tem que dizer como cancelar.",
-          prazo: "até 30 dias",
-          tipoPrazo: "legal",
-          fonte: POSITIVO("art. 4º, I, e § 4º"),
-        },
-        {
-          titulo: "Cancelar ou reabrir é de graça",
-          texto: "Você pode pedir o cancelamento ou a reabertura do cadastro positivo quando quiser. O pedido é gratuito.",
-          tipoPrazo: "sem_prazo",
-          fonte: POSITIVO("art. 5º, I, e § 4º"),
-        },
-        {
-          titulo: "Consulta gratuita, entregue em até 10 dias",
-          texto: "Você pode ver de graça, sem precisar justificar, tudo o que está lá, inclusive o histórico e a nota de crédito, o score. A empresa tem até 10 dias pra entregar essas informações.",
-          prazo: "até 10 dias",
-          tipoPrazo: "legal",
-          fonte: POSITIVO("art. 5º, II, e § 3º"),
-        },
-        {
-          titulo: "Erro corrigido em até 10 dias, em todos os cadastros",
-          texto: "Informação errada pode ser contestada. A correção ou o cancelamento tem que sair em até 10 dias, em todos os bancos de dados que receberam aquela informação.",
-          prazo: "até 10 dias",
-          tipoPrazo: "legal",
-          fonte: POSITIVO("art. 5º, III"),
-        },
+        { de: "Aberto sem você pedir, com aviso em até 30 dias", prazo: "até 30 dias" },
+        { de: "Cancelar ou reabrir é de graça" },
+        { de: "Consulta gratuita, entregue em até 10 dias", prazo: "até 10 dias" },
+        { de: "Erro corrigido em até 10 dias, em todos os cadastros", prazo: "até 10 dias" },
       ],
     },
     {
@@ -187,31 +95,10 @@ export const guia: GuiaSite = {
       curto: "Cobrança",
       titulo: "Cobrança e muitas dívidas ao mesmo tempo",
       passos: [
-        {
-          titulo: "Cobrança sem ameaça nem constrangimento",
-          texto: "Quem cobra não pode expor você ao ridículo, nem constranger ou ameaçar. Usar ameaça, coação, mentira ou atrapalhar seu trabalho, descanso ou lazer pra cobrar uma dívida é crime.",
-          tipoPrazo: "sem_prazo",
-          fonte: CDC("arts. 42 e 71"),
-        },
-        {
-          titulo: "A cobrança tem que dizer quem cobra",
-          texto: "Todo documento de cobrança precisa trazer o nome, o endereço e o CPF ou CNPJ de quem forneceu o produto ou serviço.",
-          tipoPrazo: "sem_prazo",
-          fonte: CDC("art. 42-A"),
-        },
-        {
-          titulo: "Pagou um valor cobrado a mais: devolução em dobro",
-          texto: "Quem é cobrado por um valor indevido e paga tem direito a receber de volta o dobro do que pagou a mais, com correção monetária e juros. A exceção é o engano justificável de quem cobrou.",
-          tipoPrazo: "sem_prazo",
-          fonte: CDC("art. 42, parágrafo único"),
-        },
-        {
-          titulo: "Muitas dívidas: o pedido de repactuação",
-          texto: "Quando a pessoa, de boa-fé, não consegue pagar todas as dívidas de consumo sem comprometer o mínimo pra viver, a lei chama isso de superendividamento. Ela pode pedir ao juiz uma audiência com todos os credores e propor um plano de pagamento de até 5 anos. Os órgãos públicos de defesa do consumidor também podem fazer essa fase de conciliação.",
-          prazo: "plano de até 5 anos",
-          tipoPrazo: "legal",
-          fonte: { ...CDC("art. 54-A, § 1º"), nome: "CDC (Lei 8.078/1990), arts. 54-A, § 1º, 104-A e 104-C, incluídos pela Lei 14.181/2021" },
-        },
+        { de: "Cobrança sem ameaça nem constrangimento" },
+        { de: "A cobrança tem que dizer quem cobra" },
+        { de: "Pagou um valor cobrado a mais: devolução em dobro" },
+        { de: "Muitas dívidas: o pedido de repactuação", prazo: "plano de até 5 anos" },
       ],
     },
   ],

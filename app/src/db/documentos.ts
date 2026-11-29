@@ -1,0 +1,239 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+// Área Documentos (29/11/2026, pedido dela: "Sim, os dois", avisos e
+// Documentos antes da loja). Estava no recorte aprovado da v0.1
+// (docs/pesquisa/hub-vida-adulta-v1.md) e a ficha de loja já promete
+// "guarda sua papelada".
+//
+// Desenho:
+// - O documento é um nó do grafo (`nos`, tipo 'documento'), como decidido em
+//   05/10/2026. Nome, tipo, validade e observação ficam em `dados` (JSON).
+// - A foto ou o PDF fica na tabela `arquivos`, dentro do próprio banco: o
+//   mesmo caminho no app de loja e no web app, e "Apagar todos os dados"
+//   leva junto. Nunca sincroniza.
+// - Validade anotada vira pendência na Central (id `doc:<id>:validade`), com
+//   aviso 30 dias antes, 7 dias antes e no dia (app/src/avisos). Tirar a
+//   validade apaga a pendência; trocar o nome atualiza o título.
+import * as Crypto from 'expo-crypto';
+import { getDb } from './index';
+
+export const TIPOS_DOCUMENTO = [
+  'RG ou CIN',
+  'CPF',
+  'CNH',
+  'Passaporte',
+  'Título de eleitor',
+  'Certidão de nascimento',
+  'Certidão de casamento',
+  'Carteira de trabalho',
+  'Documento do carro (CRLV)',
+  'Comprovante de residência',
+  'Apólice de seguro',
+  'Contrato',
+  'Outro',
+] as const;
+
+export const MIMES_ACEITOS = ['image/jpeg', 'image/png', 'image/heic', 'image/webp', 'application/pdf'];
+export const TAMANHO_MAXIMO_BYTES = 15 * 1024 * 1024;
+
+export interface DadosDocumento {
+  nome: string;
+  tipoDocumento: string;
+  validade?: string | null; // AAAA-MM-DD
+  observacao?: string | null;
+}
+
+export interface ArquivoInfo {
+  id: string;
+  nome: string;
+  mime: string;
+  tamanho: number;
+}
+
+export interface Documento extends DadosDocumento {
+  id: string;
+  criado_em: string;
+  atualizado_em: string;
+  arquivos: ArquivoInfo[];
+}
+
+export function idPendenciaDeValidade(documentoId: string): string {
+  return `doc:${documentoId}:validade`;
+}
+
+function validarDados(d: DadosDocumento): void {
+  if (!d.nome || !d.nome.trim()) throw new Error('Dê um nome pro documento.');
+  if (d.validade != null && d.validade !== '') {
+    const ok = /^\d{4}-\d{2}-\d{2}$/.test(d.validade) && !Number.isNaN(new Date(d.validade + 'T00:00:00').getTime());
+    if (!ok) throw new Error('Data de validade inválida. Escolha pelo calendário.');
+  }
+}
+
+async function sincronizarPendenciaDeValidade(id: string, d: DadosDocumento, agora: string): Promise<void> {
+  const db = await getDb();
+  const idPendencia = idPendenciaDeValidade(id);
+  if (!d.validade) {
+    await db.runAsync('DELETE FROM pendencias WHERE id = ?', [idPendencia]);
+    return;
+  }
+  // Meia-noite local do dia da validade, igual marcarEvento faz com prazo de guia.
+  const vencimento = new Date(d.validade + 'T00:00:00').toISOString();
+  const existente = await db.getFirstAsync<{ data_vencimento: string; concluida_em: string | null; criado_em: string }>(
+    'SELECT data_vencimento, concluida_em, criado_em FROM pendencias WHERE id = ?',
+    [idPendencia]
+  );
+  // Validade nova (documento renovado) reabre a pendência; mesma validade
+  // mantém o "concluída" de quem já resolveu.
+  const concluida = existente && existente.data_vencimento === vencimento ? existente.concluida_em : null;
+  await db.runAsync(
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, 'regulamento', ?, NULL, ?, ?, ?)`,
+    [
+      idPendencia,
+      `Vence: ${d.nome.trim()}`,
+      'Data de validade que você anotou neste documento.',
+      vencimento,
+      id,
+      concluida,
+      existente?.criado_em ?? agora,
+      agora,
+    ]
+  );
+}
+
+export async function salvarDocumento(d: DadosDocumento & { id?: string }): Promise<string> {
+  validarDados(d);
+  const db = await getDb();
+  const agora = new Date().toISOString();
+  const id = d.id ?? Crypto.randomUUID();
+  const dados: DadosDocumento = {
+    nome: d.nome.trim(),
+    tipoDocumento: d.tipoDocumento,
+    validade: d.validade || null,
+    observacao: d.observacao?.trim() || null,
+  };
+  const existente = await db.getFirstAsync<{ criado_em: string }>(
+    "SELECT criado_em FROM nos WHERE id = ? AND tipo = 'documento'",
+    [id]
+  );
+  await db.runAsync(
+    `INSERT OR REPLACE INTO nos (id, tipo, dados, criado_em, atualizado_em) VALUES (?, 'documento', ?, ?, ?)`,
+    [id, JSON.stringify(dados), existente?.criado_em ?? agora, agora]
+  );
+  await sincronizarPendenciaDeValidade(id, dados, agora);
+  return id;
+}
+
+async function arquivosDe(documentoId: string): Promise<ArquivoInfo[]> {
+  const db = await getDb();
+  return db.getAllAsync<ArquivoInfo>(
+    'SELECT id, nome, mime, tamanho FROM arquivos WHERE no_id = ? ORDER BY criado_em ASC',
+    [documentoId]
+  );
+}
+
+interface NoRow {
+  id: string;
+  dados: string;
+  criado_em: string;
+  atualizado_em: string;
+}
+
+async function montar(row: NoRow): Promise<Documento> {
+  const dados = JSON.parse(row.dados) as DadosDocumento;
+  return { ...dados, id: row.id, criado_em: row.criado_em, atualizado_em: row.atualizado_em, arquivos: await arquivosDe(row.id) };
+}
+
+export async function listarDocumentos(): Promise<Documento[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<NoRow>("SELECT id, dados, criado_em, atualizado_em FROM nos WHERE tipo = 'documento'");
+  const docs = await Promise.all(rows.map(montar));
+  return docs.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+export async function buscarDocumento(id: string): Promise<Documento | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<NoRow>(
+    "SELECT id, dados, criado_em, atualizado_em FROM nos WHERE id = ? AND tipo = 'documento'",
+    [id]
+  );
+  return row ? montar(row) : null;
+}
+
+export async function anexarArquivo(
+  documentoId: string,
+  arquivo: { nome: string; mime: string; bytes: Uint8Array }
+): Promise<string> {
+  if (!MIMES_ACEITOS.includes(arquivo.mime)) {
+    throw new Error('Esse tipo de arquivo não entra. Use foto (JPG, PNG, HEIC) ou PDF.');
+  }
+  if (arquivo.bytes.length > TAMANHO_MAXIMO_BYTES) {
+    throw new Error('Arquivo grande demais (máximo de 15 MB). Tente uma foto com menos resolução.');
+  }
+  const db = await getDb();
+  const doc = await db.getFirstAsync<{ id: string }>("SELECT id FROM nos WHERE id = ? AND tipo = 'documento'", [documentoId]);
+  if (!doc) throw new Error('Documento não encontrado.');
+  const id = Crypto.randomUUID();
+  await db.runAsync(
+    'INSERT INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    [id, documentoId, arquivo.nome, arquivo.mime, arquivo.bytes.length, arquivo.bytes, new Date().toISOString()]
+  );
+  return id;
+}
+
+export async function lerArquivo(arquivoId: string): Promise<{ nome: string; mime: string; bytes: Uint8Array } | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ nome: string; mime: string; conteudo: Uint8Array }>(
+    'SELECT nome, mime, conteudo FROM arquivos WHERE id = ?',
+    [arquivoId]
+  );
+  return row ? { nome: row.nome, mime: row.mime, bytes: new Uint8Array(row.conteudo) } : null;
+}
+
+export async function removerArquivo(arquivoId: string): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('DELETE FROM arquivos WHERE id = ?', [arquivoId]);
+}
+
+export async function apagarDocumento(id: string): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [id]);
+  await db.runAsync('DELETE FROM pendencias WHERE id = ?', [idPendenciaDeValidade(id)]);
+  await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'documento'", [id]);
+}
+
+// Cópia de segurança (Ajustes > Exportar / Importar, 29/11/2026): grava um
+// documento vindo de uma cópia, com o mesmo id e as mesmas datas. Só
+// sobrescreve se a cópia for mais nova (mesma regra do sync); os arquivos do
+// documento são trocados pelos da cópia.
+export async function aplicarDocumentoDaCopia(
+  doc: DadosDocumento & { id: string; criado_em: string; atualizado_em: string },
+  arquivos: { id: string; nome: string; mime: string; bytes: Uint8Array }[]
+): Promise<boolean> {
+  validarDados(doc);
+  const db = await getDb();
+  const local = await db.getFirstAsync<{ atualizado_em: string }>(
+    "SELECT atualizado_em FROM nos WHERE id = ? AND tipo = 'documento'",
+    [doc.id]
+  );
+  if (local && local.atualizado_em >= doc.atualizado_em) return false;
+  const dados: DadosDocumento = {
+    nome: doc.nome,
+    tipoDocumento: doc.tipoDocumento,
+    validade: doc.validade ?? null,
+    observacao: doc.observacao ?? null,
+  };
+  await db.runAsync(
+    `INSERT OR REPLACE INTO nos (id, tipo, dados, criado_em, atualizado_em) VALUES (?, 'documento', ?, ?, ?)`,
+    [doc.id, JSON.stringify(dados), doc.criado_em, doc.atualizado_em]
+  );
+  await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [doc.id]);
+  for (const a of arquivos) {
+    await db.runAsync(
+      'INSERT OR REPLACE INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [a.id, doc.id, a.nome, a.mime, a.bytes.length, a.bytes, doc.atualizado_em]
+    );
+  }
+  return true;
+}

@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { alerta } from '../logic/alerta';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   estaPareado,
@@ -8,6 +9,7 @@ import {
   sincronizar,
   desparear,
 } from '../sync/clienteSync';
+import { atualizarAvisos } from '../avisos';
 import { cor, fonte, raio } from '../theme/tokens';
 
 type Modo = 'carregando' | 'nao_pareado' | 'escolher_entrar' | 'pareado';
@@ -36,7 +38,7 @@ export function SincronizacaoScreen() {
       setCodigoGerado(codigoParaCompartilhar);
       setModo('pareado');
     } catch (e) {
-      Alert.alert('Não deu', (e as Error).message);
+      alerta('Não deu', (e as Error).message);
     } finally {
       setOcupado(false);
     }
@@ -49,7 +51,7 @@ export function SincronizacaoScreen() {
       setCodigoDigitado('');
       setModo('pareado');
     } catch (e) {
-      Alert.alert('Código não funcionou', (e as Error).message);
+      alerta('Código não funcionou', (e as Error).message);
     } finally {
       setOcupado(false);
     }
@@ -59,18 +61,19 @@ export function SincronizacaoScreen() {
     setOcupado(true);
     try {
       const resultado = await sincronizar();
+      await atualizarAvisos();
       setUltimoResultado(
         `Enviado ${resultado.enviadas}, recebido ${resultado.recebidas}, agora mesmo.`
       );
     } catch (e) {
-      Alert.alert('Não sincronizou', (e as Error).message);
+      alerta('Não sincronizou', (e as Error).message);
     } finally {
       setOcupado(false);
     }
   }
 
   async function desparearConfirmando() {
-    Alert.alert('Desparear este aparelho?', 'Ele para de sincronizar até você parear de novo.', [
+    alerta('Desparear este aparelho?', 'Ele para de sincronizar até você parear de novo.', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Desparear',
