@@ -7,6 +7,7 @@ const atual = Astro.url.pathname;
     <a href="/" class="casa" aria-label="Acervo, página inicial"><Marca /></a>
     <nav aria-label="Principal">
       <a href="/guias" aria-current={atual.startsWith("/guias") ? "page" : undefined}>Guias</a>
+      <a href="/prazos" aria-current={atual === "/prazos" ? "page" : undefined}>Prazos</a>
       <a href="/app" aria-current={atual === "/app" ? "page" : undefined}>O app</a>
       <a href="/como-fazemos" aria-current={atual === "/como-fazemos" ? "page" : undefined}>Como conferimos</a>
     </nav>

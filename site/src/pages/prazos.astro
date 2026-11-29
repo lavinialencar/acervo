@@ -1,0 +1,67 @@
+---
+// Todos os prazos de todos os guias numa página só. Sai das linhas do tempo (marcos)
+// e dos passos com prazo; nada é escrito à mão aqui.
+import Base from "../layouts/Base.astro";
+import { guias } from "../guias";
+import { categoriaPorSlug, categorias } from "../data/categorias";
+import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
+
+const linhas = guias.flatMap((g) =>
+  g.secoes.flatMap((s) =>
+    s.passos.map((p) => ({ g, s, r: resolverPasso(g, p) })).filter((x) => x.r.prazo && x.r.tipoPrazo !== "sem_prazo"),
+  ),
+);
+const porCat = categorias.map((c) => ({ c, itens: linhas.filter((l) => l.g.categoria === c.slug) })).filter((x) => x.itens.length);
+const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Prazos da vida adulta no Brasil", inLanguage: "pt-BR",
+  description: "Prazos legais, de órgão e recomendações dos guias do Acervo, com a fonte de cada um.",
+  license: "https://creativecommons.org/licenses/by-sa/4.0/", url: new URL("/prazos", Astro.site).toString() }];
+---
+<Base titulo="Prazos da vida adulta: a lista com a lei de cada um · Acervo" descricao="Todos os prazos dos guias do Acervo numa página: pensão, inventário, registro de bebê, multa, Pix, MEI e mais, com o tipo de prazo e a fonte oficial." caminho="/prazos" dados={dados}>
+  <div class="miolo topo-p">
+    <h1>Prazos da vida adulta</h1>
+    <p>Os {linhas.length} prazos dos nossos guias, por assunto. Cada um diz se é lei, regra de órgão ou recomendação, e de onde saiu. Clique pra ver o passo a passo.</p>
+  </div>
+  {porCat.map(({ c, itens }) => (
+    <section class="miolo bloco" aria-labelledby={`p-${c.slug}`}>
+      <h2 id={`p-${c.slug}`}>{c.nome}</h2>
+      <div class="tabela" role="table" aria-label={`Prazos de ${c.nome}`}>
+        <div class="cab" role="row"><span role="columnheader">Prazo</span><span role="columnheader">O quê</span><span role="columnheader">Tipo</span><span role="columnheader">Fonte</span></div>
+        {itens.map(({ g, s, r }) => (
+          <div class="lin" role="row">
+            <strong class="num" role="cell">{r.prazo}</strong>
+            <span role="cell"><a href={`/guias/${g.slug}#${s.id}`}>{r.titulo}</a><em>{g.pergunta}</em></span>
+            <span role="cell"><span class={`selo ${r.tipoPrazo}`}>{rotuloPrazo[r.tipoPrazo]}</span></span>
+            <span role="cell" class="f">{r.fonte.url ? <a href={r.fonte.url} rel="noopener" target="_blank">{r.fonte.nome}</a> : r.fonte.nome}<i> · {dataBR(r.fonte.consultadoEm)}</i></span>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p class="miolo aviso">Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o que acontece se passar.</p>
+</Base>
+<style>
+.topo-p{padding-top:56px;padding-bottom:24px}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.04em}
+.topo-p p{color:var(--fraco);font-size:19px;max-width:60ch;margin:18px 0 0}
+.bloco{margin-top:56px}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;margin-bottom:16px}
+.tabela{border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+.cab,.lin{display:grid;grid-template-columns:130px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
+.cab{background:var(--fosco);font-size:13px;font-weight:700;color:var(--fraco)}
+.lin{border-top:1px solid var(--linha)}
+.lin > strong{font-size:16px;font-weight:800}
+.lin a{color:var(--tinta);font-weight:600;text-decoration:none}
+.lin a:hover{color:var(--no-escuro);text-decoration:underline}
+.lin em{display:block;font-style:normal;font-size:13.5px;color:var(--fraco);margin-top:2px}
+.f{font-size:13.5px;color:var(--fraco)}
+.f a{color:var(--fraco);font-weight:500;text-decoration:underline}
+.f i{font-style:normal;color:var(--fraco-mais)}
+.aviso{color:var(--fraco);margin-top:40px;font-size:15px}
+@media (max-width:760px){
+  .cab{display:none}
+  .lin{grid-template-columns:1fr auto;gap:4px 12px;padding:16px}
+  .lin > strong{grid-column:1}
+  .lin > span:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
+  .lin > span:nth-child(2),.lin > .f{grid-column:1/-1}
+}
+</style>

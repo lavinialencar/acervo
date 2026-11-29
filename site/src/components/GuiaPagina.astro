@@ -17,7 +17,10 @@ const cat = categoriaPorSlug(g.categoria);
 const caminho = `/guias/${g.slug}`;
 const url = new URL(caminho, Astro.site).toString();
 const secoes = g.secoes.map((s) => ({ ...s, resolvidos: s.passos.map((p) => resolverPasso(g, p)) }));
-const fontesLidas = new Set(secoes.flatMap((s) => s.resolvidos.filter((p) => p.fonte.status === "lido").map((p) => p.fonte.nome))).size;
+// Conta documentos, não citações: o mesmo link (sem âncora, sem barra final) é uma fonte só.
+const chaveFonte = (f: { nome: string; url?: string }) =>
+  f.url ? f.url.replace(/^https?:\/\/(www\.)?/, "").replace(/[#?].*$/, "").replace(/\/$/, "").toLowerCase() : f.nome.split(",")[0].trim().toLowerCase();
+const fontesLidas = new Set(secoes.flatMap((s) => s.resolvidos.filter((p) => p.fonte.status === "lido").map((p) => chaveFonte(p.fonte)))).size;
 let n = 0;
 const chips = [
   ...(g.linha ? [{ id: "linha", curto: "Linha do tempo" }] : []),
@@ -73,7 +76,7 @@ const dados = [
           <p class="resumo">{g.resumo}</p>
           <ul class="meta" role="list">
             <li><time datetime={g.conferidoEm}>Conferido na fonte em {dataBR(g.conferidoEm)}</time></li>
-            <li>{fontesLidas} {fontesLidas === 1 ? "lei lida" : "leis lidas"} na íntegra</li>
+            <li>{fontesLidas} {fontesLidas === 1 ? "fonte oficial lida" : "fontes oficiais lidas"}</li>
             <li>Grátis, sem cadastro</li>
           </ul>
         </div>

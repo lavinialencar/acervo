@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   descricao: "Registro do óbito, aviso ao INSS e ao banco, pensão por morte (90 ou 180 dias) e inventário (2 meses). Cada prazo com a lei e a data em que conferimos.",
   resumo: "Os primeiros meses depois de uma perda têm poucos prazos que importam de verdade. Aqui estão eles, em ordem, com o que levar e onde fazer.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-11-29",
   desenho: "flor",
   pressa: [
     { ancora: "primeiras-horas", titulo: "Acabou de acontecer", sub: "o registro do óbito" },
@@ -107,7 +107,8 @@ export const guia: GuiaSite = {
       intro: "É o processo que lista os bens e as dívidas e divide o que fica entre os herdeiros. Pode ser em cartório, mais rápido, ou na Justiça.",
       passos: [
         { de: "Abrir o inventário", titulo: "Abrir em até 2 meses", prazo: "até 2 meses", texto: "O inventário precisa ser aberto em até 2 meses contados do óbito. O juiz pode prorrogar." },
-        { de: "Inventário extrajudicial só sem testamento", titulo: "Cartório ou Justiça", texto: "Dá pra fazer em cartório quando todos os herdeiros são maiores e capazes, estão de acordo e não há testamento. Havendo testamento ou herdeiro incapaz, é sempre na Justiça. Nos dois casos a família precisa de advogado ou de defensor público.", onde: { nome: "e-Notariado (inventário em cartório)", url: "https://www.notariado.org.br/e-notariado/" } },
+        { de: "Inventário em cartório: a regra do CPC", titulo: "Cartório ou Justiça", texto: "Dá pra fazer em cartório quando todos os herdeiros são capazes e estão de acordo. Pela lei, testamento ou herdeiro incapaz levam pra Justiça, mas desde 2024 o CNJ permite cartório nesses casos, com condições (passo seguinte). Nos dois caminhos a família precisa de advogado ou de defensor público.", onde: { nome: "e-Notariado (inventário em cartório)", url: "https://www.notariado.org.br/e-notariado/" } },
+        { de: "Exceções do CNJ: herdeiro menor e testamento", titulo: "Herdeiro menor ou testamento: quando o cartório aceita" },
         { de: "Concluir o inventário", titulo: "Terminar nos 12 meses seguintes", prazo: "12 meses", texto: "Depois de aberto, o inventário deve terminar nos 12 meses seguintes. O juiz também pode prorrogar esse prazo." },
         { de: "ITCMD: imposto estadual, sem valor calculado aqui", titulo: "O imposto da herança é do estado", texto: "O ITCMD é cobrado pelo estado, e cada um tem sua alíquota e seu prazo, até um teto nacional fixado pelo Senado. Atrasar o inventário pode gerar multa sobre esse imposto. A gente não calcula valor: confira na Secretaria da Fazenda do estado onde está o imóvel." },
       ],
@@ -129,7 +130,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "Passou dos 90 dias? A pensão não se perde", texto: "Muita gente desiste achando que perdeu o prazo. O direito continua. O que muda é que a pensão passa a contar do dia do pedido." },
-    { titulo: "Testamento muda o caminho", texto: "Com testamento, o inventário vai pra Justiça, mesmo que todo mundo concorde. A lei não abre exceção." },
+    { titulo: "Testamento muda o caminho", texto: "Com testamento, o primeiro passo é sempre na Justiça: abrir e cumprir o testamento. Só depois, com autorização do juiz, a partilha pode ir pro cartório." },
     { titulo: "Benefício depositado depois da morte", texto: "Se a aposentadoria continuar caindo na conta, não use: pode ser cobrada de volta. Avise o INSS." },
     { titulo: "Imposto de herança não é igual em todo lugar", texto: "Alíquota e prazo do ITCMD mudam de estado pra estado. Desconfie de quem fala um valor sem saber onde estão os bens." },
   ],
@@ -138,7 +139,7 @@ export const guia: GuiaSite = {
     { p: "Até que idade o filho tem direito à pensão?", r: "O filho entra como dependente até os 21 anos, se não for emancipado. Filho inválido ou com deficiência também tem direito, sem esse limite de idade." },
     { p: "Precisa ter contribuído muitos anos pra deixar pensão?", r: "Não. A pensão por morte não tem carência. Basta que a pessoa fosse segurada do INSS no dia da morte." },
     { p: "Perdi o prazo de 90 dias. E agora?", r: "Ainda dá pra pedir. A pensão passa a ser paga a partir do dia do pedido, e as parcelas entre a morte e o pedido ficam de fora." },
-    { p: "Dá pra fazer o inventário em cartório?", r: "Dá, se todos os herdeiros forem maiores e capazes, estiverem de acordo e não houver testamento. Mesmo no cartório, é obrigatório ter advogado ou defensor público." },
+    { p: "Dá pra fazer o inventário em cartório?", r: "Dá, se todos os herdeiros forem capazes e estiverem de acordo. Desde 2024 o CNJ também permite com herdeiro menor (com o Ministério Público de acordo) e com testamento (com autorização do juiz). Mesmo no cartório, é obrigatório ter advogado ou defensor público." },
     { p: "O banco bloqueia a conta de quem morreu?", r: "Sim, quando é avisado com a certidão de óbito. O dinheiro fica parado até o inventário decidir quem recebe o quê." },
     { p: "Quanto custa o imposto da herança?", r: "Depende do estado. O ITCMD é estadual e cada estado tem sua tabela. Consulte a Secretaria da Fazenda do estado onde estão os bens." },
   ],

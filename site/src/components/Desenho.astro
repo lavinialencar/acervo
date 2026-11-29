@@ -20,6 +20,8 @@ const d: Record<string, [string, string]> = {
   calendario: ["calendário marcado", G(`<rect x="72" y="98" width="256" height="240" rx="26"/><path d="M76 172c60-4 188-4 248 0"/><path d="M138 68c-3 16 3 34 0 52"/><path d="M262 66c3 18-2 36 1 54"/>`) + G(`<path d="M108 206h24M160 205h24M212 207h24M264 205h24"/><path d="M108 246h24M160 247h24M264 247h24"/><path d="M108 288h24M160 289h24M212 288h24"/>`, 5.5, "seco-fino") + no(224, 247, 18)],
   diploma: ["diploma enrolado", G(`<path d="M80 150h220c18 0 30 14 30 30s-12 30-30 30H80"/><path d="M80 150c-16 0-28 14-28 30s12 30 28 30 28-14 28-30-12-30-28-30z"/><path d="M110 210v80h220v-80"/>`) + G(`<path d="M150 246h120M150 270h80"/>`, 5, "seco-fino") + no(300, 262, 16)],
   balanca: ["ampulheta", G(`<path d="M120 70h160M120 330h160"/><path d="M136 70c0 80 64 90 64 130s-64 50-64 130"/><path d="M264 70c0 80-64 90-64 130s64 50 64 130"/>`) + G(`<path d="M168 300c16-20 48-20 64 0"/>`, 5, "seco-fino") + no(200, 200, 10, "#E2A33B")],
+  aliancas: ["duas alianças", G(`<circle cx="160" cy="220" r="78"/><circle cx="252" cy="196" r="78"/>`) + G(`<path d="M118 168c14-16 34-24 54-24M210 142c14-14 32-20 50-18"/>`, 5, "seco-fino") + no(300, 118, 16)],
+  cartao: ["cartão de documento com foto", G(`<rect x="64" y="118" width="272" height="176" rx="22"/><rect x="92" y="150" width="76" height="96" rx="12"/>`) + G(`<path d="M192 166h112M192 198h88M192 230h104M92 270h212"/><circle cx="130" cy="186" r="16"/><path d="M106 238c6-18 42-18 48 0"/>`, 5, "seco-fino") + no(300, 154, 12, "#E2A33B")],
 };
 const [t, corpo] = d[nome] ?? d.documento;
 ---

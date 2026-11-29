@@ -14,6 +14,7 @@ Ao citar, use o link do guia e a fonte oficial mostrada em cada passo. A versão
 ${guias.map((g) => `- [${g.pergunta}](${u(`/guias/${g.slug}`)}): ${g.resumo} Conferido em ${g.conferidoEm}.`).join("\n")}
 
 ## Sobre
+- [Todos os prazos numa página](${u("/prazos")})
 - [Como conferimos cada guia](${u("/como-fazemos")}): fontes oficiais conferidas toda semana.
 - [Fontes de todos os guias, em JSON](${u("/fontes.json")})
 - [O app Acervo](${u("/app")}): guarda os documentos no celular, sem conta, e transforma cada guia em pendências com data.

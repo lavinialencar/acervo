@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Filtros from "../components/Filtros.astro";
 import Desenho from "../components/Desenho.astro";
 import ListaEspera from "../components/ListaEspera.astro";
+import ListaGuias from "../components/ListaGuias.astro";
 import { categorias } from "../data/categorias";
 import { guias } from "../guias";
 const porCat = (s: string) => guias.filter((g) => g.categoria === s);
@@ -53,6 +54,11 @@ const dados = [
       </ol>
     </section>
   )}
+
+  <section class="miolo todos" aria-labelledby="todos-t">
+    <div class="todos-cab"><h2 id="todos-t">Todos os guias</h2><a href="/prazos">Ver todos os prazos numa página</a></div>
+    <ListaGuias lista={guias} />
+  </section>
 
   <section class="miolo como" aria-labelledby="como-t">
     <h2 id="como-t">Por que confiar</h2>
@@ -108,6 +114,9 @@ h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em}
 .mini .no.pratica{box-shadow:inset 0 0 0 4px #fff;background:var(--verde)}
 .mini strong{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .mini span:last-child{font-weight:600}
+.todos{margin-top:110px}
+.todos-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
+.todos-cab a{font-weight:700}
 .como{margin-top:110px}
 .como ul{list-style:none;margin:28px 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .como h3{font-size:20px;font-weight:700;margin-bottom:8px}

@@ -25,6 +25,62 @@
         {
           "guia": "inventario-extrajudicial",
           "passo": "Ter a certidão de óbito"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Usar o sobrenome do companheiro"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Pedir no registro civil da residência"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Por procuração: só pública e de até 30 dias"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Onde pedir"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Publicação e certificado em até 5 dias"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Marcar dia, hora e lugar"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Por videoconferência"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Tirar o sobrenome do ex depois, sem juiz"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Qualquer pessoa, sem dizer o motivo"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "No cartório onde está o registro"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Em qualquer outro cartório de registro civil"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "A digital vale o mesmo que a de papel"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "A primeira certidão de nascimento e de óbito é gratuita pra todos"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Segunda via de graça pra quem declara pobreza"
         }
       ]
     },
@@ -93,7 +149,7 @@
         },
         {
           "guia": "inventario-extrajudicial",
-          "passo": "As condições: todos capazes, de acordo e sem testamento"
+          "passo": "A regra: todos capazes e de acordo"
         },
         {
           "guia": "inventario-extrajudicial",
@@ -488,6 +544,720 @@
           "passo": "Quanto tempo o INSS tem pra decidir"
         }
       ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/solicitar-a-caderneta-da-gestante",
+      "fonte": "gov.br, \"Solicitar a caderneta da gestante\"",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Pedir a Caderneta da Gestante"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11634.htm",
+      "fonte": "Lei 11.634/2007, art. 1º",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Saber antes qual maternidade fará o parto"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11108.htm",
+      "fonte": "Lei 11.108/2005, que insere o art. 19-J na Lei 8.080/1990",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Acompanhante no parto, escolhido por você"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "fonte": "ADCT, art. 10, II, \"b\"; CLT, art. 391-A",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Estabilidade: da confirmação da gravidez até 5 meses após o parto"
+        },
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Folga pra consulta, sem perder salário"
+        },
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "120 dias de licença"
+        },
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Quando a licença pode ficar maior"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm",
+      "fonte": "Lei 11.770/2008, art. 1º, §1º, I",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Mais 60 dias, se a empresa aderiu ao Empresa Cidadã"
+        },
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Nos 60 dias a mais, sem outro trabalho pago"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+      "fonte": "Lei 9.656/1998, art. 12, V",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "direitos-da-gestante-e-pre-natal",
+          "passo": "Carência pra parto: no máximo 300 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+      "fonte": "INPI, Guia Básico do Pedido de Marca",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Se faltar algo: 5 dias pra cumprir a exigência formal"
+        },
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Publicação na Revista e 60 dias pra oposição"
+        },
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Exame de mérito: 60 dias pra responder uma exigência"
+        },
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Marca aprovada: pagar a taxa de concessão"
+        },
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Pedido negado: 60 dias pra recorrer"
+        }
+      ]
+    },
+    {
+      "link": "http://www.planalto.gov.br/ccivil_03/leis/l9279.htm",
+      "fonte": "Lei 9.279/1996, art. 133, caput",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "A marca vale 10 anos"
+        },
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Renovar no último ano, ou nos 6 meses seguintes"
+        },
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "Usar ® antes do registro sair"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/inscrever-ou-atualizar-cadastro-nacional-de-pessoas-juridicas",
+      "fonte": "gov.br, Inscrever ou atualizar CNPJ",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "O CNPJ começa pelo Coletor Nacional da Redesim"
+        }
+      ]
+    },
+    {
+      "link": "http://www.planalto.gov.br/ccivil_03/leis/l8934.htm",
+      "fonte": "Lei 8.934/1994, arts. 41 e 42 (redação da Lei 13.874/2019)",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "como-registrar-marca-no-inpi",
+          "passo": "A Junta tem 2 dias úteis pra decidir a LTDA"
+        }
+      ]
+    },
+    {
+      "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+      "fonte": "Portaria MEC nº 70/2025, que altera a Portaria MEC nº 554/2019",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Dois arquivos: um PDF e um XML assinado"
+        },
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Obrigatório só no Sistema Federal de Ensino"
+        },
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Se a instituição não cumprir, a falha é dela"
+        },
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Baixar na sua instituição, não no MEC"
+        },
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Quem recebe o diploma confere pelo QR Code"
+        },
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "O diploma de papel continua valendo"
+        }
+      ]
+    },
+    {
+      "link": "https://verificadordiplomadigital.mec.gov.br/diploma",
+      "fonte": "MEC, verificador de diploma digital",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "O verificador do MEC só confere o arquivo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.cnnbrasil.com.br/educacao/apos-mudanca-do-mec-entenda-como-diploma-digital-pode-ser-solicitado/",
+      "fonte": "CNN Brasil, reportagem com relato de universidades (não é norma)",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Pedir o digital costuma anular o de papel"
+        }
+      ]
+    },
+    {
+      "link": "https://abmes.org.br/arquivos/documentos/nota-tecnica-igc-2019.pdf",
+      "fonte": "Inep, Nota Técnica nº 59/2020/CGCQES/DAES (metodologia do IGC)",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "IGC: a nota geral da instituição, de 1 a 5"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm",
+      "fonte": "Lei 10.861/2004 (Lei do Sinaes), art. 3º, §§2º e 3º",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "CI: a nota da avaliação feita na instituição"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9394.htm",
+      "fonte": "LDB (Lei 9.394/1996), art. 48, §2º; Resolução CNE/CES nº 2/2024",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Graduação de fora: revalidar numa universidade pública"
+        }
+      ]
+    },
+    {
+      "link": "https://abmes.org.br/arquivos/legislacoes/Resolucao-cne-ces-002-2024-12-19.pdf",
+      "fonte": "Resolução CNE/CES nº 2/2024",
+      "conferidoEm": "2026-11-18",
+      "usadaEm": [
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "Medicina também pede o Revalida"
+        },
+        {
+          "guia": "diploma-digital-e-consulta-no-emec",
+          "passo": "A Plataforma Carolina Bori"
+        }
+      ]
+    },
+    {
+      "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+      "fonte": "Resolução CNJ 35/2007, arts. 12-A e 12-B (incluídos pela Resolução CNJ 571/2024)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "o-que-fazer-quando-alguem-morre",
+          "passo": "Herdeiro menor ou testamento: quando o cartório aceita"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Herdeiro menor ou testamento: as exceções do CNJ"
+        },
+        {
+          "guia": "inventario-extrajudicial",
+          "passo": "Não precisa pagar o ITCMD antes da escritura"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Declarar os filhos no cartório"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Com filho menor: guarda, convivência e pensão resolvidas antes, na Justiça"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Reunir os documentos"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Escolher o tabelionato de notas"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Ir pessoalmente ou mandar um procurador"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Averbar o divórcio no cartório do casamento"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Partilha na escritura: o que é de cada um"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "A pensão combinada pode ser mudada depois"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+      "fonte": "Lei 7.998/1990, arts. 2º, I, e 3º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Ter sido dispensado sem justa causa"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Tempo de salário exigido em cada pedido"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Não ter outra renda nem benefício do INSS"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Ter MEI não tira o direito sozinho"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Primeiro pedido: 4 ou 5 parcelas"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Segundo pedido em diante: de 3 a 5 parcelas"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "15 dias de trabalho contam como um mês"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Novo emprego suspende o seguro"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Fraude ou recusa de emprego cancelam o seguro"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "fonte": "CLT, art. 484-A, § 2º, e Resolução Codefat 957/2022, art. 38",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Acordo e demissão voluntária não dão direito"
+        }
+      ]
+    },
+    {
+      "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+      "fonte": "Resolução Codefat 957/2022, art. 36",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Um novo seguro só depois de 16 meses"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Pedir do 7º ao 120º dia depois da dispensa"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Pedir pelo gov.br ou pelo app"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "A primeira parcela sai 30 dias depois do pedido"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Pedido negado: recurso em até 120 dias"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Saldo de parcelas pode ser retomado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+      "fonte": "Lei Complementar 150/2015, art. 28",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "15 meses de trabalho nos últimos 24"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Até 3 parcelas de um salário mínimo"
+        },
+        {
+          "guia": "seguro-desemprego-quem-tem-direito",
+          "passo": "Pedir de 7 a 90 dias depois da dispensa"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "fonte": "Código de Trânsito Brasileiro, art. 147, §§ 2º e 4º, e art. 159, § 10",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "10, 5 ou 3 anos, conforme a idade"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "O Detran avisa 30 dias antes"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Até 30 dias do vencimento, não há a infração"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Passou de 30 dias: infração gravíssima"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Multa em aberto trava a renovação"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Renovação automática ainda pede exame médico"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14071.htm",
+      "fonte": "Lei 14.071/2020, art. 4º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "CNH antiga vale até a data impressa"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/deliberacao2792026.pdf",
+      "fonte": "Deliberação Contran 279/2026, aprovada pela Resolução Contran 1.033/2026",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Vencimento de 5/6 a 8/12/2026: vale até 9/12/2026"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf",
+      "fonte": "Código de Trânsito Brasileiro, art. 159, III, e Resolução Contran 1.020/2025, art. 8º, § 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Vale como identidade mesmo vencida"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "Os exames da renovação"
+        },
+        {
+          "guia": "cnh-vencida-o-que-fazer",
+          "passo": "CNH vencida há anos não é cancelada por isso"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      "fonte": "Código Civil, art. 1.723",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Convivência pública, contínua e duradoura"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Quem não pode ter união estável"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Sem contrato escrito, vale a comunhão parcial"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "A partir de 16 anos, com autorização dos pais"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Impedimentos e causas suspensivas"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Os documentos que a lei pede"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "O certificado vale 90 dias"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Duas testemunhas na habilitação"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Duas ou quatro na cerimônia"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "A cerimônia é gratuita"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Casar por procuração"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Sem escolha, é comunhão parcial"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Outro regime: pacto antenupcial em escritura"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Quando a separação de bens é obrigatória"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Com habilitação antes da cerimônia"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Sem habilitação antes: registrar depois"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Dá pra se divorciar sem dividir os bens agora"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Manter ou não o sobrenome de casado"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Casamento: grátis só pra quem declara pobreza"
+        }
+      ]
+    },
+    {
+      "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+      "fonte": "Provimento CNJ 149/2023, art. 537",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Vale pra casais do mesmo sexo"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Termo declaratório no registro civil"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Registrar no Livro E"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Pela internet, no e-Notariado"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Quanto custa"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Mudar o regime depois, no registro civil"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "O regime de bens na conversão"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Ou termo de dissolução no registro civil"
+        },
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Com filho menor ou gravidez"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Pela plataforma e-Notariado, com videoconferência"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Certidão de inteiro teor tem regra própria"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Pela internet, na central dos cartórios"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Baixar a certidão digital em até 30 dias"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Precisa em papel? Qualquer cartório da central imprime"
+        },
+        {
+          "guia": "segunda-via-de-certidao",
+          "passo": "Nos pedidos do registro civil: emitida há até 90 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8935.htm",
+      "fonte": "Lei 8.935/1994, art. 8º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Escritura pública no tabelionato de notas"
+        }
+      ]
+    },
+    {
+      "link": "https://noticias.stf.jus.br/postsnoticias/separacao-de-bens-em-casamento-de-pessoas-acima-de-70-anos-nao-e-obrigatoria-decide-stf/",
+      "fonte": "STF, tese do Tema 1.236 (página oficial de notícias, 01/02/2024)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Mais de 70 anos"
+        },
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Mais de 70 anos: dá pra afastar a separação"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+      "fonte": "CPC (Lei 13.105/2015), art. 733",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "uniao-estavel-como-fazer",
+          "passo": "Escritura de dissolução, com advogado"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Os dois precisam estar de acordo"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Com gravidez, não dá em cartório"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Advogado ou defensor público é obrigatório"
+        },
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Assinar a escritura"
+        }
+      ]
+    },
+    {
+      "link": "https://atos.cnj.jus.br/atos/detalhar/1754",
+      "fonte": "Resolução CNJ 175/2013, arts. 1º e 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "casamento-civil-documentos",
+          "passo": "Casais do mesmo sexo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc66.htm",
+      "fonte": "Constituição, art. 226, § 6º, na redação da Emenda Constitucional 66/2010",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "Não existe tempo mínimo de casamento"
+        }
+      ]
+    },
+    {
+      "link": "https://www.notariado.org.br/e-notariado/",
+      "fonte": "Provimento CNJ 149/2023, art. 292, § 4º, e página do e-Notariado (Colégio Notarial do Brasil)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "divorcio-extrajudicial",
+          "passo": "O certificado digital do e-Notariado é gratuito"
+        }
+      ]
     }
   ],
   "guias": [
@@ -495,7 +1265,7 @@
       "guia": "o-que-fazer-quando-alguem-morre",
       "titulo": "O que fazer quando alguém da família morre",
       "url": "https://acervo-1ys.pages.dev/guias/o-que-fazer-quando-alguem-morre",
-      "conferidoEm": "2026-11-18",
+      "conferidoEm": "2026-11-29",
       "fontes": [
         {
           "passo": "Registrar o óbito no cartório",
@@ -599,13 +1369,23 @@
         },
         {
           "passo": "Cartório ou Justiça",
-          "sustenta": "Dá pra fazer em cartório quando todos os herdeiros são maiores e capazes, estão de acordo e não há testamento. Havendo testamento ou herdeiro incapaz, é sempre na Justiça. Nos dois casos a família precisa de advogado ou de defensor público.",
+          "sustenta": "Dá pra fazer em cartório quando todos os herdeiros são capazes e estão de acordo. Pela lei, testamento ou herdeiro incapaz levam pra Justiça, mas desde 2024 o CNJ permite cartório nesses casos, com condições (passo seguinte). Nos dois caminhos a família precisa de advogado ou de defensor público.",
           "prazo": null,
           "tipoPrazo": "legal",
           "fonte": "CPC, art. 610; Lei 11.441/2007",
           "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
           "status": "lido",
           "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Herdeiro menor ou testamento: quando o cartório aceita",
+          "sustenta": "Com herdeiro menor ou incapaz, dá pra fazer em cartório se a parte dele for paga em fração de cada bem e o Ministério Público concordar; os bens dele não podem ser vendidos nesse ato. Com testamento, dá se todos tiverem advogado, forem capazes e concordarem, e o juiz tiver autorizado na ação de abertura do testamento, com sentença definitiva. Se o testamento reconhece filho, continua sendo na Justiça.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNJ 35/2007, arts. 12-A e 12-B (incluídos pela Resolução CNJ 571/2024)",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Terminar nos 12 meses seguintes",
@@ -638,17 +1418,27 @@
       "guia": "inventario-extrajudicial",
       "titulo": "Inventário extrajudicial: documentos e passo a passo",
       "url": "https://acervo-1ys.pages.dev/guias/inventario-extrajudicial",
-      "conferidoEm": "2026-11-18",
+      "conferidoEm": "2026-11-29",
       "fontes": [
         {
-          "passo": "As condições: todos capazes, de acordo e sem testamento",
-          "sustenta": "Todos os herdeiros precisam ser maiores e capazes e estar de acordo com a partilha, e não pode haver testamento. Havendo testamento ou herdeiro menor ou incapaz, é sempre na Justiça. A lei não abre exceção.",
+          "passo": "A regra: todos capazes e de acordo",
+          "sustenta": "Pelo CPC, todos os herdeiros precisam ser capazes e estar de acordo com a partilha. A lei manda testamento e herdeiro incapaz pra Justiça, mas o CNJ abriu exceções pros dois casos, no passo seguinte.",
           "prazo": null,
           "tipoPrazo": "legal",
           "fonte": "CPC, art. 610; Lei 11.441/2007",
           "link": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
           "status": "lido",
           "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Herdeiro menor ou testamento: as exceções do CNJ",
+          "sustenta": "Com herdeiro menor ou incapaz, dá pra fazer em cartório se a parte dele for paga em fração de cada bem e o Ministério Público concordar; os bens dele não podem ser vendidos nesse ato. Com testamento, dá se todos tiverem advogado, forem capazes e concordarem, e o juiz tiver autorizado na ação de abertura do testamento, com sentença definitiva. Se o testamento reconhece filho, continua sendo na Justiça.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNJ 35/2007, arts. 12-A e 12-B (incluídos pela Resolução CNJ 571/2024)",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "Advogado ou defensor público é obrigatório",
@@ -729,6 +1519,16 @@
           "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
           "status": "lido",
           "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Não precisa pagar o ITCMD antes da escritura",
+          "sustenta": "Desde agosto de 2026, a escritura de inventário não depende de provar que o ITCMD já foi pago. As partes declaram que sabem do imposto, e se ele não foi pago o tabelião avisa o fisco do estado em 5 dias. O imposto continua devido.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNJ 35/2007, art. 15 (redação da Resolução CNJ 695/2026)",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
         },
         {
           "passo": "O imposto tem que ser progressivo",
@@ -1674,6 +2474,1633 @@
         "Prazos de 90, 45 ou 60 dias pro INSS decidir por tipo de benefício, citados por terceiros.",
         "O prazo pro INSS corrigir vínculo no CNIS. Existe um prazo de 180 dias pro INSS informar os vínculos, mas não está confirmado que seja o mesmo procedimento.",
         "Telefone 135 e atendimento presencial: horários e agendamento não reconferidos."
+      ]
+    },
+    {
+      "guia": "acidente-de-carro-o-que-fazer",
+      "titulo": "Acidente de carro: o que fazer e como acionar o seguro",
+      "url": "https://acervo-1ys.pages.dev/guias/acidente-de-carro-o-que-fazer",
+      "conferidoEm": "2026-10-05",
+      "fontes": [
+        {
+          "passo": "Primeiro, as pessoas",
+          "sustenta": "Antes de qualquer outro passo: proteger quem está envolvido e evitar que o dano aumente. A lei do seguro trata isso como dever de quem tem o seguro.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, art. 67",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Preservar o local e as provas",
+          "sustenta": "A lei pede que você preserve o local e os vestígios até a seguradora orientar, salvo o que for preciso pra conter o dano.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, art. 68",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Avisar a seguradora logo",
+          "sustenta": "A lei manda avisar prontamente, sem fixar um número de dias. Quem deixa de avisar de propósito perde a indenização. Quem deixa de avisar por descuido tem o valor reduzido. Guarde o protocolo do aviso.",
+          "prazo": "prontamente",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, art. 66",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "30 dias pra seguradora dizer se cobre",
+          "sustenta": "O prazo conta do aviso feito com todos os elementos. Se a seguradora não responder em 30 dias, perde o direito de recusar depois.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, art. 86",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Mais 30 dias pra pagar",
+          "sustenta": "Aceita a cobertura, a indenização é paga em até 30 dias. Se atrasar, a seguradora paga multa de 2% mais juros. A gente não calcula o valor.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, arts. 87 e 88",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "A recusa vem com documentos e abre 1 ano",
+          "sustenta": "A recusa tem que vir com os documentos que a fundamentam. A partir do dia em que você fica sabendo da recusa expressa, há 1 ano pra reclamar na Justiça. Esse prazo conta da recusa, não do dia do acidente.",
+          "prazo": "1 ano",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, arts. 83 e 126",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Pedir reconsideração suspende o prazo, uma vez",
+          "sustenta": "Se você pedir à seguradora que reconsidere a recusa, a contagem desse 1 ano fica suspensa. Isso vale uma única vez.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 15.040/2024, art. 127",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Exclusão de cobertura se lê de forma restrita",
+          "sustenta": "Quando a seguradora diz que o caso está fora da apólice, a lei manda interpretar as exclusões de forma restrita, e o ônus da prova é dela.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 15.040/2024, arts. 57 e 59",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "O foro é o do domicílio do segurado",
+          "sustenta": "Se o caso for à Justiça, a lei do seguro fixa o foro do domicílio do segurado, ou seja, da cidade onde mora quem tem o seguro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 15.040/2024, art. 131",
+          "link": null,
+          "status": "lido",
+          "conferidoEm": "2026-10-05"
+        }
+      ],
+      "naoVerificado": [
+        "O que o Código de Trânsito manda fazer no local de um acidente, com ou sem vítima.",
+        "Se é obrigatório fazer boletim de ocorrência em todo acidente de carro, e se dá pra registrar pela internet no seu estado.",
+        "Se existe hoje seguro obrigatório de carro: o SPVAT foi criado e depois revogado por leis complementares em sequência (LC 207/2024 e LC 211/2024), e não confirmamos o efeito disso.",
+        "Como quem foi atingido cobra do seguro do outro motorista, e de quando conta o prazo dele.",
+        "Franquia, perda total e o que acontece com o carro batido: dependem da apólice e não lemos regra oficial."
+      ]
+    },
+    {
+      "guia": "direitos-da-gestante-e-pre-natal",
+      "titulo": "Direitos da gestante: pré-natal, estabilidade e licença-maternidade",
+      "url": "https://acervo-1ys.pages.dev/guias/direitos-da-gestante-e-pre-natal",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Começar o pré-natal na UBS",
+          "sustenta": "O pré-natal faz parte do atendimento à saúde da mulher no SUS. O caminho é procurar a Unidade Básica de Saúde (UBS), o posto ou a Secretaria Municipal de Saúde mais perto. Se ainda não tem Cartão SUS, o cadastro é presencial, com os documentos abaixo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.263/1996 e orientação sobre o Cartão SUS, citadas por terceiros",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Pedir a Caderneta da Gestante",
+          "sustenta": "O pedido é feito pelo Meu SUS Digital, com conta gov.br prata ou ouro. Não é só uma entrega automática no posto: existe um pedido formal, digital ou em papel.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, \"Solicitar a caderneta da gestante\"",
+          "link": "https://www.gov.br/pt-br/servicos/solicitar-a-caderneta-da-gestante",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Saber antes qual maternidade fará o parto",
+          "sustenta": "Quem faz o pré-natal pelo SUS tem direito a saber, ainda na gravidez, qual maternidade vai fazer o parto e qual é a de referência se houver alguma intercorrência.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 11.634/2007, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11634.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Acompanhante no parto, escolhido por você",
+          "sustenta": "O SUS tem que permitir 1 acompanhante, escolhido pela própria gestante, durante todo o trabalho de parto, o parto e o pós-parto imediato.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 11.108/2005, que insere o art. 19-J na Lei 8.080/1990",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11108.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Estabilidade: da confirmação da gravidez até 5 meses após o parto",
+          "sustenta": "Nesse período, a gestante não pode ser demitida sem justa causa. Vale mesmo que a empresa não soubesse da gravidez e mesmo em contrato por prazo determinado.",
+          "prazo": "até 5 meses após o parto",
+          "tipoPrazo": "legal",
+          "fonte": "ADCT, art. 10, II, \"b\"; CLT, art. 391-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Folga pra consulta, sem perder salário",
+          "sustenta": "A gestante pode se ausentar do trabalho, sem desconto no salário, pra fazer no mínimo 6 consultas médicas durante a gravidez.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 392, §4º, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "120 dias de licença",
+          "sustenta": "São 120 dias, sem perder o emprego nem o salário. A licença começa entre 28 dias antes do parto e o dia do parto, com atestado médico. Se o parto vier antes da hora, os 120 dias continuam inteiros.",
+          "prazo": "120 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 392",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quando a licença pode ficar maior",
+          "sustenta": "Com atestado médico, o descanso antes e depois do parto pode aumentar 2 semanas cada um. Se a mãe ou o bebê ficar internado mais de 2 semanas por causa do parto, a licença pode se estender por até 120 dias depois da alta.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 392, §§ 2º e 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Mais 60 dias, se a empresa aderiu ao Empresa Cidadã",
+          "sustenta": "A licença vai a 180 dias só se a empresa participa do Programa Empresa Cidadã. O pedido tem que ser feito até o fim do primeiro mês depois do parto. Não vale automaticamente em toda empresa.",
+          "prazo": "pedir até 1 mês após o parto",
+          "tipoPrazo": "regulamento",
+          "fonte": "Lei 11.770/2008, art. 1º, §1º, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Nos 60 dias a mais, sem outro trabalho pago",
+          "sustenta": "Durante a prorrogação, a mãe não pode ter atividade remunerada. Se tiver, perde o direito aos 60 dias a mais.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Lei 11.770/2008, art. 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Carência pra parto: no máximo 300 dias",
+          "sustenta": "A lei fixa o máximo de carência que o plano pode cobrar: 300 dias pro parto a termo, 180 dias pros demais casos e 24 horas pra urgência e emergência. O contrato pode ter prazo menor, nunca maior.",
+          "prazo": "até 300 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.656/1998, art. 12, V",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "O texto literal do art. 10, II, \"b\", do ADCT, que garante a estabilidade: conferimos só pela citação dele na CLT.",
+        "Se a Rede Alyne, com 7 consultas, já substituiu em todo o país o padrão de 6 consultas da Rede Cegonha.",
+        "Se parto prematuro ou complicação da gravidez conta como urgência no plano, com carência de 24 horas: só achamos isso em terceiros.",
+        "Se a carência pra parto muda entre plano coletivo empresarial e plano individual ou familiar.",
+        "A licença maior pra mãe de bebê com síndrome ligada ao vírus Zika: apareceu na pesquisa, mas não conferimos pra quais nascimentos vale.",
+        "A regra que detalha acomodação e alimentação do acompanhante no parto.",
+        "O projeto de lei que estenderia a estabilidade a contrato temporário ou intermitente (PL 3522/2025): não é lei, e não conferimos o andamento.",
+        "A lista de documentos pra começar o pré-natal e fazer o Cartão SUS: vem de terceiros."
+      ]
+    },
+    {
+      "guia": "como-registrar-marca-no-inpi",
+      "titulo": "Como registrar marca no INPI, passo a passo",
+      "url": "https://acervo-1ys.pages.dev/guias/como-registrar-marca-no-inpi",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Pesquisar se a marca já existe",
+          "sustenta": "Antes de pedir, dá pra pesquisar na base pública do INPI se já existe marca igual ou parecida na mesma classe. Não é obrigatório. Quem orienta sobre o tema costuma chamar essa busca de etapa mais importante.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, sem norma do INPI lida",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Escolher a classe da marca",
+          "sustenta": "O Brasil segue a Classificação de Nice, com 45 classes: 34 de produto e 11 de serviço. A marca vale no país todo, mas só na classe pedida. É a classe que define em que ramo ela fica protegida.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, sem norma do INPI lida",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Fazer o pedido e pagar a taxa",
+          "sustenta": "O pedido é feito num formulário on-line do INPI, com o pagamento de uma taxa, que o INPI chama de retribuição. Guarde o comprovante. A gente não cita valor: confira no site do INPI.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, sem norma do INPI lida",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "Se faltar algo: 5 dias pra cumprir a exigência formal",
+          "sustenta": "Primeiro o INPI confere se o pedido está completo. Se faltar algo, ele publica uma exigência formal. São 5 dias pra cumprir. Sem resposta, o pedido é considerado inexistente.",
+          "prazo": "5 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "INPI, Guia Básico do Pedido de Marca",
+          "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Publicação na Revista e 60 dias pra oposição",
+          "sustenta": "O pedido é publicado na Revista da Propriedade Industrial, a RPI. A partir da publicação, outras pessoas têm 60 dias pra contestar, o que se chama oposição. Se alguém se opuser, você tem outros 60 dias pra responder.",
+          "prazo": "60 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "INPI, Guia Básico do Pedido de Marca",
+          "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Exame de mérito: 60 dias pra responder uma exigência",
+          "sustenta": "Depois o INPI analisa se a marca pode ser registrada. Se ele fizer uma exigência nessa fase, o prazo pra responder também é de 60 dias. Sem resposta, o pedido é arquivado.",
+          "prazo": "60 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "INPI, Guia Básico do Pedido de Marca",
+          "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Marca aprovada: pagar a taxa de concessão",
+          "sustenta": "Se o pedido for deferido, sai a concessão do registro. Pra ele entrar em vigor, é preciso pagar a taxa de concessão. O prazo pra esse pagamento não está na nossa pesquisa: confira no aviso do INPI.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INPI, Guia Básico do Pedido de Marca",
+          "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pedido negado: 60 dias pra recorrer",
+          "sustenta": "Se o INPI indeferir o pedido, cabe recurso em 60 dias.",
+          "prazo": "60 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "INPI, Guia Básico do Pedido de Marca",
+          "link": "https://www.gov.br/inpi/pt-br/servicos/marcas/arquivos/guia-basico/Guiabsicodemarcas.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "A marca vale 10 anos",
+          "sustenta": "O registro vale 10 anos, contados da concessão. Dá pra prorrogar por períodos iguais, sem limite de vezes.",
+          "prazo": "10 anos",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.279/1996, art. 133, caput",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9279.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Renovar no último ano, ou nos 6 meses seguintes",
+          "sustenta": "O pedido de renovação é feito durante o último ano dos 10. Se esse prazo passar, ainda dá pra pedir nos 6 meses seguintes ao vencimento, pagando uma taxa adicional.",
+          "prazo": "último ano de vigência",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.279/1996, art. 133, §§1º e 2º",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9279.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Usar ® antes do registro sair",
+          "sustenta": "Nem a lei nem as fontes que lemos obrigam a usar ® ou TM. A Lei de Propriedade Industrial não tem um artigo que torne crime usar ® sem ter o registro concedido. A leitura mais defensável, só em tese, é a de publicidade enganosa pelo Código de Defesa do Consumidor, porque o símbolo comunica uma proteção que ainda não existe. Essa aplicação ao ® não foi conferida.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.279/1996, arts. 189, 190 e 195; CDC, art. 37 §1º",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l9279.htm",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Nome na Junta e domínio não protegem a marca",
+          "sustenta": "A marca é registrada no INPI e vale no país todo, na classe pedida. O nome da empresa fica na Junta Comercial do estado e, em regra, vale só no estado. O domínio é registrado no Registro.br e protege só o endereço do site. Ter o nome aprovado na Junta não garante usar esse nome como marca.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, sem artigo de lei conferido",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "O CNPJ começa pelo Coletor Nacional da Redesim",
+          "sustenta": "O pedido de CNPJ começa pelo Documento Básico de Entrada, o DBE, gerado no Coletor Nacional da Redesim. Segundo a página oficial, todas as Juntas Comerciais estão integradas à Redesim: a própria Junta faz o cadastro no CNPJ junto com o registro da empresa. O MEI tem caminho próprio, pelo Portal do Empreendedor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, Inscrever ou atualizar CNPJ",
+          "link": "https://www.gov.br/pt-br/servicos/inscrever-ou-atualizar-cadastro-nacional-de-pessoas-juridicas",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "A Junta tem 2 dias úteis pra decidir a LTDA",
+          "sustenta": "Com o pedido completo, a Junta Comercial tem 2 dias úteis pra decidir o registro de uma sociedade limitada. Sociedade anônima e fusão ou incorporação têm prazo próprio, de 5 dias úteis. Esse prazo é só da decisão da Junta: não inclui a consulta de viabilidade, o CNPJ na Receita nem o alvará da prefeitura.",
+          "prazo": "2 dias úteis",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.934/1994, arts. 41 e 42 (redação da Lei 13.874/2019)",
+          "link": "http://www.planalto.gov.br/ccivil_03/leis/l8934.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "O tempo médio de análise de um pedido de marca hoje: não achamos um número oficial e atual do INPI.",
+        "Se a proteção da marca vale desde a data do pedido, antes do registro sair.",
+        "Se dá pra fazer o pedido sem advogado ou procurador.",
+        "O valor das taxas do INPI e se existe desconto ou isenção.",
+        "O prazo pra pagar a taxa de concessão depois que a marca é aprovada.",
+        "As regras pra registrar só o nome, só o logotipo ou os dois juntos.",
+        "O que acontece com a marca depois dos 6 meses de graça sem renovação: terceiros citam o art. 142 da Lei 9.279/1996, que não conferimos.",
+        "Se existe regra brasileira sobre o uso do símbolo TM.",
+        "A lista oficial de documentos pra abrir LTDA em cada Junta Comercial."
+      ]
+    },
+    {
+      "guia": "diploma-digital-e-consulta-no-emec",
+      "titulo": "Diploma digital: como baixar, validar e consultar o curso no e-MEC",
+      "url": "https://acervo-1ys.pages.dev/guias/diploma-digital-e-consulta-no-emec",
+      "conferidoEm": "2026-11-18",
+      "fontes": [
+        {
+          "passo": "Dois arquivos: um PDF e um XML assinado",
+          "sustenta": "O diploma digital é emitido e guardado só em meio digital. Ele tem dois arquivos: a RVDD, um PDF que é a parte visual, e um XML assinado com certificado digital ICP-Brasil e carimbo de tempo. Na Residência em Saúde, o documento é um certificado de conclusão digital.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MEC nº 70/2025, que altera a Portaria MEC nº 554/2019",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Obrigatório só no Sistema Federal de Ensino",
+          "sustenta": "A obrigação é da instituição emitir, não de quem se formou. Vale pras instituições do Sistema Federal de Ensino: as universidades federais e as particulares reguladas pelo MEC. Na graduação, desde 1º/07/2025. No mestrado, no doutorado e na Residência em Saúde, desde 2/01/2026.",
+          "prazo": "graduação: desde 1º/07/2025",
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MEC nº 70/2025, art. 14",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Se a instituição não cumprir, a falha é dela",
+          "sustenta": "Pela portaria, a instituição do Sistema Federal que não cumprir o prazo comete irregularidade administrativa e fica sujeita a penalidade, pelo art. 72 do Decreto 9.235/2017. O prazo é pra instituição emitir. Não é um prazo pra quem já se formou.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MEC nº 70/2025, art. 14",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Baixar na sua instituição, não no MEC",
+          "sustenta": "Não existe um portal único do MEC pra baixar diploma. Quem entrega é a própria instituição, numa área de acesso restrito do site dela, onde você baixa o PDF e o XML.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MEC nº 554/2019, art. 9º (redação da Portaria 70/2025)",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Quem recebe o diploma confere pelo QR Code",
+          "sustenta": "O PDF do diploma traz um QR Code e um código de validação. Eles levam ao ambiente da instituição que emitiu o diploma. A instituição também precisa ter, no próprio site, um lugar pra consultar esse código. É assim que um empregador, por exemplo, confere o diploma.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Portaria MEC nº 70/2025, que altera a Portaria MEC nº 554/2019",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O verificador do MEC só confere o arquivo",
+          "sustenta": "O MEC tem um verificador on-line, mas ele só checa se a estrutura do arquivo XML segue o padrão. Ele não confirma se o diploma é verdadeiro. Pra isso, o caminho é o link da instituição, que aparece no Cadastro e-MEC, na aba Acervo Acadêmico.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "MEC, verificador de diploma digital",
+          "link": "https://verificadordiplomadigital.mec.gov.br/diploma",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "O diploma de papel continua valendo",
+          "sustenta": "Não existe prazo nem obrigação de trocar o diploma de papel emitido antes da data de corte. A portaria não tem regra que invalide diploma já emitido. Se você nunca pedir o digital, o de papel segue valendo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portaria MEC nº 70/2025 (ausência de cláusula retroativa)",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Pedir o digital costuma anular o de papel",
+          "sustenta": "Quem quer a versão digital pede uma segunda via à própria instituição. Pelo relato de três universidades a uma reportagem (Unifesp, UFRGS e UFRJ), esse pedido normalmente anula o diploma de papel e emite o digital no lugar. Não é uma cópia a mais. Confira com a sua instituição como ela faz.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CNN Brasil, reportagem com relato de universidades (não é norma)",
+          "link": "https://www.cnnbrasil.com.br/educacao/apos-mudanca-do-mec-entenda-como-diploma-digital-pode-ser-solicitado/",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Consultar a instituição ou o curso no e-MEC",
+          "sustenta": "Segundo orientação de terceiros, no e-MEC você usa a Consulta Avançada e escolhe buscar por instituição ou por curso de graduação. Preenche nome ou sigla, estado e cidade, marca a situação Ativa e digita o código de verificação. No detalhe aparece o ato do curso: autorização, reconhecimento ou renovação de reconhecimento. Não conferimos a tela, então siga o que o site mostrar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação de terceiros, site do e-MEC não lido (bloqueio antirrobô)",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-10-05"
+        },
+        {
+          "passo": "IGC: a nota geral da instituição, de 1 a 5",
+          "sustenta": "O IGC é uma média das notas dos cursos de graduação, o CPC, e dos conceitos da Capes do mestrado e do doutorado, ponderada pelo número de matrículas. O resultado vira uma faixa de 1 a 5. Lemos a metodologia na nota técnica do Inep sobre o IGC de 2019.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Inep, Nota Técnica nº 59/2020/CGCQES/DAES (metodologia do IGC)",
+          "link": "https://abmes.org.br/arquivos/documentos/nota-tecnica-igc-2019.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "CI: a nota da avaliação feita na instituição",
+          "sustenta": "A Lei do Sinaes prevê que a instituição faça uma autoavaliação e passe por uma avaliação externa no próprio local. O resultado sai em conceitos numa escala de cinco níveis. A sigla CI e a tabela do que cada nota quer dizer não aparecem no texto da lei, e não conferimos a norma que as define.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 10.861/2004 (Lei do Sinaes), art. 3º, §§2º e 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Graduação de fora: revalidar numa universidade pública",
+          "sustenta": "O diploma de graduação de uma universidade de fora precisa ser revalidado por uma universidade pública brasileira que tenha curso equivalente. Mestrado e doutorado de fora seguem uma norma própria, mais recente.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "LDB (Lei 9.394/1996), art. 48, §2º; Resolução CNE/CES nº 2/2024",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9394.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "Medicina também pede o Revalida",
+          "sustenta": "Desde 2/01/2025, uma única resolução trata da revalidação da graduação e do reconhecimento de mestrado e doutorado feitos fora. Ela tem um capítulo só pra Medicina: além da revalidação na universidade, é preciso passar no Revalida, da Lei 13.959/2019.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNE/CES nº 2/2024",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Resolucao-cne-ces-002-2024-12-19.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        },
+        {
+          "passo": "A Plataforma Carolina Bori",
+          "sustenta": "A mesma resolução cita a Plataforma Carolina Bori: é por ela que você comprova que não tem pedido igual em outra universidade. Não conseguimos abrir a plataforma, então cadastro, documentos e custo, confira lá.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNE/CES nº 2/2024",
+          "link": "https://abmes.org.br/arquivos/legislacoes/Resolucao-cne-ces-002-2024-12-19.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-18"
+        }
+      ],
+      "naoVerificado": [
+        "O passo a passo exato da Consulta Avançada do e-MEC e se o site é público e sem login: a página bloqueou a nossa leitura com verificação antirrobô.",
+        "A tabela do que cada nota do CI quer dizer: a Lei do Sinaes fala só na escala de cinco níveis.",
+        "Se existe um trâmite oficial pra trocar diploma de papel por digital e se toda instituição aceita o pedido.",
+        "Se universidades estaduais e municipais seguem a mesma regra do diploma digital.",
+        "Cadastro, documentos e custo da Plataforma Carolina Bori: a página bloqueou a nossa leitura.",
+        "Se existe norma do CNE pra especialização (pós lato sensu) feita fora do país.",
+        "O FAQ do MEC sobre diploma digital: caiu num captcha de imagem e não foi lido."
+      ]
+    },
+    {
+      "guia": "seguro-desemprego-quem-tem-direito",
+      "titulo": "Seguro-desemprego: quem tem direito e como pedir",
+      "url": "https://acervo-1ys.pages.dev/guias/seguro-desemprego-quem-tem-direito",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Ter sido dispensado sem justa causa",
+          "sustenta": "O seguro é pra quem perdeu o emprego sem justa causa. Vale também a rescisão indireta, quando é o trabalhador que encerra o contrato por uma das faltas do empregador listadas no art. 483 da CLT. Pedido de demissão e justa causa ficam de fora.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.998/1990, arts. 2º, I, e 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Acordo e demissão voluntária não dão direito",
+          "sustenta": "Quando o contrato termina por acordo entre você e a empresa, a CLT diz que não há seguro-desemprego. A resolução do Codefat diz o mesmo pra quem aderiu a plano de demissão voluntária.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 484-A, § 2º, e Resolução Codefat 957/2022, art. 38",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Tempo de salário exigido em cada pedido",
+          "sustenta": "No primeiro pedido, é preciso ter recebido salário em pelo menos 12 dos últimos 18 meses antes da dispensa. No segundo, em 9 dos últimos 12 meses. Do terceiro em diante, em cada um dos 6 meses antes da dispensa.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 3º, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não ter outra renda nem benefício do INSS",
+          "sustenta": "Você não pode ter renda própria que dê pra manter você e a família, nem estar recebendo benefício contínuo do INSS, como aposentadoria. A lei abre exceção pro auxílio-acidente, o auxílio suplementar e o abono de permanência. A resolução do Codefat cita também a pensão por morte.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.998/1990, art. 3º, III a V, e Resolução Codefat 957/2022, art. 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ter MEI não tira o direito sozinho",
+          "sustenta": "Ter registro de MEI não prova, por si só, que você tem renda suficiente. Isso só conta se aparecer na declaração anual do MEI.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 7.998/1990, art. 3º, § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Primeiro pedido: 4 ou 5 parcelas",
+          "sustenta": "Com 12 a 23 meses de trabalho, são 4 parcelas. Com 24 meses ou mais, são 5.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 4º, § 2º, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Segundo pedido em diante: de 3 a 5 parcelas",
+          "sustenta": "No segundo pedido, são 3 parcelas com 9 a 11 meses, 4 com 12 a 23 meses e 5 com 24 meses ou mais. Do terceiro em diante, a conta é a mesma, mas as 3 parcelas valem a partir de 6 meses de trabalho. Vínculo já usado num seguro anterior não conta de novo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 4º, § 2º, II e III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "15 dias de trabalho contam como um mês",
+          "sustenta": "Na conta dos meses trabalhados, uma fração de 15 dias ou mais vale como mês inteiro.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 4º, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Um novo seguro só depois de 16 meses",
+          "sustenta": "As parcelas de um seguro valem dentro de um período de 16 meses, contado da dispensa que deu origem a ele. Um novo seguro só pode ser pedido num novo período.",
+          "prazo": "16 meses",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat 957/2022, art. 36",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir do 7º ao 120º dia depois da dispensa",
+          "sustenta": "A lei diz que o pedido pode ser feito a partir do 7º dia depois da rescisão. O último dia é o 120º, contado a partir do dia seguinte à dispensa. Esse limite está na resolução do Codefat, e o STJ decidiu em 2023 que ele é válido (Tema 1136).",
+          "prazo": "do 7º ao 120º dia",
+          "tipoPrazo": "regulamento",
+          "fonte": "Lei 7.998/1990, art. 6º, e Resolução Codefat 957/2022, art. 41",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir pelo gov.br ou pelo app",
+          "sustenta": "O pedido é feito no serviço \"Solicitar o Seguro-Desemprego\", no portal gov.br ou no app Carteira de Trabalho Digital. Quem não consegue usar o digital pode pedir numa unidade do SINE ou da Superintendência Regional do Trabalho, com documento com foto, CPF e número do NIS. O atendimento presencial pode ser agendado pela Plataforma Facilita, e a central 158 também atende. O serviço é gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução Codefat 957/2022, art. 5º, e página do serviço no gov.br",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A primeira parcela sai 30 dias depois do pedido",
+          "sustenta": "A primeira parcela é liberada 30 dias depois do pedido, e cada uma das seguintes, 30 dias depois da anterior. O dinheiro vai pra conta que você informar, que tem de estar no seu nome. Conta salário e conta conjunta não servem.",
+          "prazo": "30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat 957/2022, art. 12, e página do serviço no gov.br",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedido negado: recurso em até 120 dias",
+          "sustenta": "Se o seguro for negado, pago com valor que você contesta, suspenso ou cancelado, dá pra recorrer em até 120 dias contados da notificação. O recurso vai pelo gov.br, pelo app Carteira de Trabalho Digital ou no atendimento presencial.",
+          "prazo": "120 dias da notificação",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat 957/2022, art. 27",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "15 meses de trabalho nos últimos 24",
+          "sustenta": "O empregado doméstico dispensado sem justa causa precisa ter trabalhado como doméstico por pelo menos 15 meses nos últimos 24. Também declara que não tem outra renda suficiente nem benefício contínuo do INSS, com exceção do auxílio-acidente e da pensão por morte.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei Complementar 150/2015, art. 28",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Até 3 parcelas de um salário mínimo",
+          "sustenta": "Cada parcela é de um salário mínimo, por no máximo 3 meses.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei Complementar 150/2015, art. 26",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir de 7 a 90 dias depois da dispensa",
+          "sustenta": "O prazo do doméstico é mais curto: de 7 a 90 dias contados da dispensa. Aqui o prazo final está na própria lei.",
+          "prazo": "de 7 a 90 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei Complementar 150/2015, art. 29",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Novo emprego suspende o seguro",
+          "sustenta": "O pagamento é suspenso quando você começa num novo emprego, quando passa a receber benefício contínuo do INSS ou quando recusa sem motivo participar de ações de recolocação. Se o novo emprego vier nos primeiros 30 dias depois da dispensa, o que já foi pago tem de ser devolvido.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 7º, e Resolução Codefat 957/2022, art. 22, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Saldo de parcelas pode ser retomado",
+          "sustenta": "Se o seguro foi suspenso porque você arrumou emprego e foi dispensado de novo sem justa causa dentro do mesmo período de 16 meses, as parcelas que sobraram podem ser retomadas.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat 957/2022, art. 37",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2022/09/Resolucao-no-957-de-21-de-setembro-de-2022.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fraude ou recusa de emprego cancelam o seguro",
+          "sustenta": "O seguro é cancelado se você recusar emprego compatível com sua qualificação e seu salário anterior, se houver informação falsa ou fraude, ou por morte. Nos três primeiros casos, o direito fica suspenso por 2 anos, e em dobro se acontecer de novo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 7.998/1990, art. 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Se o prazo de 120 dias tem exceção quando a dispensa é discutida na Justiça.",
+        "O texto das resoluções do Codefat de 2025 e 2026 que alteraram a Resolução 957/2022. Lemos a 957 no Portal do FAT, e um site de legislação indica que essas mudanças foram em outros artigos, não nos usados aqui.",
+        "As regras do seguro-defeso do pescador artesanal e do seguro do trabalhador resgatado, que têm normas próprias.",
+        "A bolsa de qualificação, paga quando o contrato fica suspenso pra curso."
+      ]
+    },
+    {
+      "guia": "cnh-vencida-o-que-fazer",
+      "titulo": "CNH vencida: o que fazer e até quando pode dirigir",
+      "url": "https://acervo-1ys.pages.dev/guias/cnh-vencida-o-que-fazer",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "10, 5 ou 3 anos, conforme a idade",
+          "sustenta": "O exame médico é renovado a cada 10 anos por quem tem menos de 50 anos, a cada 5 anos por quem tem de 50 a 69, e a cada 3 anos a partir dos 70. O médico pode indicar um prazo menor se houver doença que possa piorar a capacidade de dirigir.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro, art. 147, §§ 2º e 4º, e art. 159, § 10",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "CNH antiga vale até a data impressa",
+          "sustenta": "Esses prazos vieram com a Lei 14.071/2020. A CNH emitida antes de a lei entrar em vigor manteve a validade que já tinha. Vale a data que está no documento.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 14.071/2020, art. 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14071.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O Detran avisa 30 dias antes",
+          "sustenta": "O Detran do estado tem de mandar, por meio eletrônico, um aviso de vencimento 30 dias antes da data de validade. É uma obrigação do órgão.",
+          "prazo": "30 dias antes",
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro, art. 159, § 12",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Até 30 dias do vencimento, não há a infração",
+          "sustenta": "A infração de dirigir com a CNH vencida só existe quando ela está vencida há mais de 30 dias. Esses 30 dias não renovam a carteira: ela continua vencida e precisa ser renovada.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro, art. 162, V",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Passou de 30 dias: infração gravíssima",
+          "sustenta": "É infração gravíssima, com multa de R$ 293,47 e 7 pontos. O carro fica retido até chegar outra pessoa com habilitação pra dirigir.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro, arts. 162, V, 258, I, e 259, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vencimento de 5/6 a 8/12/2026: vale até 9/12/2026",
+          "sustenta": "A CNH com vencimento entre 5 de junho e 8 de dezembro de 2026 teve a validade prorrogada até 9 de dezembro de 2026. Depois dessa data, há mais 30 dias pra renovar. Não precisa pedir nada nem tirar documento novo. A prorrogação não vale pra quem está com o direito de dirigir suspenso ou cassado.",
+          "prazo": "até 9/12/2026",
+          "tipoPrazo": "regulamento",
+          "fonte": "Deliberação Contran 279/2026, aprovada pela Resolução Contran 1.033/2026",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/deliberacao2792026.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vale como identidade mesmo vencida",
+          "sustenta": "A lei diz que a CNH equivale a documento de identidade em todo o país. A resolução do Contran completa: quando a CNH vence, ela deixa de valer só pra dirigir e continua valendo como documento oficial de identificação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código de Trânsito Brasileiro, art. 159, III, e Resolução Contran 1.020/2025, art. 8º, § 1º",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os exames da renovação",
+          "sustenta": "Todo mundo faz o exame de aptidão física e mental. Quem tem categoria C, D ou E faz também o exame toxicológico. Quem exerce atividade remunerada ao volante faz ainda a avaliação psicológica.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.020/2025, art. 92, e Código de Trânsito Brasileiro, art. 148-A",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Multa em aberto trava a renovação",
+          "sustenta": "A renovação só é feita depois de pagos os débitos que estão no seu prontuário de condutor.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro, art. 159, § 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Renovação automática ainda pede exame médico",
+          "sustenta": "Quem está no Registro Nacional Positivo de Condutores, o cadastro de quem passou 12 meses sem infração com pontos, tem a CNH renovada automaticamente no fim da validade. Desde a Lei 15.428/2026, essa renovação dispensa os outros procedimentos, mas não o exame de aptidão física e mental. Entrar no cadastro depende de autorização sua.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código de Trânsito Brasileiro, art. 268-A, caput, §§ 2º e 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "CNH vencida há anos não é cancelada por isso",
+          "sustenta": "A resolução do Contran lista os casos em que a CNH é cancelada: a pedido do condutor, por irregularidade na emissão ou por infração durante a Permissão para Dirigir. O vencimento não está entre eles. E a lista de exames da renovação não muda conforme o tempo de vencimento.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Contran 1.020/2025, arts. 7º e 92",
+          "link": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Como a renovação automática com exame médico funciona na prática: onde fazer o exame e como o resultado entra no sistema.",
+        "O canal de renovação, as taxas e o preço do exame em cada Detran.",
+        "Se alguma norma depois da Resolução Contran 1.020/2025 voltou a exigir curso ou prova pra CNH vencida há muito tempo. Não achamos.",
+        "Se haverá nova prorrogação depois da Deliberação Contran 279/2026.",
+        "Se cada lugar que pede identidade, como companhia aérea, banco ou seção eleitoral, aceita a CNH vencida na prática."
+      ]
+    },
+    {
+      "guia": "uniao-estavel-como-fazer",
+      "titulo": "União estável: como fazer no cartório",
+      "url": "https://acervo-1ys.pages.dev/guias/uniao-estavel-como-fazer",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Convivência pública, contínua e duradoura",
+          "sustenta": "O Código Civil reconhece como família a união em que a convivência do casal é pública, contínua e duradoura, com o objetivo de constituir família. O artigo não fixa tempo mínimo de convivência.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.723",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem não pode ter união estável",
+          "sustenta": "Valem os mesmos impedimentos do casamento, como parentesco próximo e pessoa casada. A exceção é a pessoa casada que já está separada de fato ou separada judicialmente: essa pode ter união estável. Quando há impedimento, a lei chama a relação de concubinato.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.723, § 1º, e 1.727",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vale pra casais do mesmo sexo",
+          "sustenta": "A norma do CNJ que regula o registro diz que ele vale pra união entre homem e mulher ou entre duas pessoas do mesmo sexo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 537",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Escritura pública no tabelionato de notas",
+          "sustenta": "O casal declara a união numa escritura pública. A escolha do tabelionato é livre, qualquer que seja o endereço do casal ou o lugar dos bens.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.935/1994, art. 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8935.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Termo declaratório no registro civil",
+          "sustenta": "Os dois declaram a união por escrito num cartório de registro civil à escolha do casal. O termo pode trazer o regime de bens escolhido e fica arquivado no cartório, que entrega uma certidão. Só pode haver um termo por casal: o cartório consulta a central nacional antes de fazer.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 538",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Registrar no Livro E",
+          "sustenta": "A escritura ou o termo podem ser registrados no Livro E do registro civil da última residência do casal. O registro é opcional, e é ele que dá efeito à união perante terceiros. No caso do termo, o registro depende de pedido dos dois. Nele entram, entre outros dados, o estado civil, o CPF e a residência de cada um, o regime de bens e o nome que passam a usar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 537 a 539, e Lei 6.015/1973, art. 94-A",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pela internet, no e-Notariado",
+          "sustenta": "A norma do CNJ manda todo tabelionato oferecer atos pela internet, no e-Notariado, com videoconferência e assinatura digital, e permite outros atos por esse sistema além dos que ela cita. A escritura de união estável não aparece pelo nome. Se o termo do registro civil pode ser feito a distância, a norma não diz.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 284, 286 e 309",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quanto custa",
+          "sustenta": "O valor é fixado por cada estado, então a gente não traz número. No termo do registro civil, enquanto o estado não tiver lei própria, a norma do CNJ fixa o valor em metade do cobrado pela habilitação de casamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 538, § 6º, e Lei 10.169/2000, art. 1º",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Usar o sobrenome do companheiro",
+          "sustenta": "Com a união registrada no registro civil, cada um pode incluir o sobrenome do outro a qualquer momento. Se a união acabar, a volta ao nome de solteiro é feita pela averbação do fim da união no registro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 57, §§ 2º e 3º-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem contrato escrito, vale a comunhão parcial",
+          "sustenta": "Se o casal não fizer contrato escrito dizendo outra coisa, aplica-se aos bens, no que couber, a comunhão parcial. Nesse regime, em regra, os bens que chegam durante a união são dos dois, com as exceções da lei.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.725 e 1.658",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mudar o regime depois, no registro civil",
+          "sustenta": "Com a união registrada, os dois podem pedir a mudança direto no registro civil, pessoalmente ou por procuração pública. O novo regime vale da averbação em diante e não volta pros bens de antes; só a comunhão universal alcança os bens que já existem. Se houver partilha de bens ou certidão positiva, é preciso advogado ou defensor público.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 547 e 548",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais de 70 anos",
+          "sustenta": "O Código Civil impõe a separação de bens no casamento de quem tem mais de 70 anos. Em 2024, o STF decidiu que, no casamento e na união estável, essa separação pode ser afastada se o casal declarar isso em escritura pública. Quem já vivia em união estável pode mudar o regime por escritura, com efeito só daí pra frente.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "STF, tese do Tema 1.236 (página oficial de notícias, 01/02/2024)",
+          "link": "https://noticias.stf.jus.br/postsnoticias/separacao-de-bens-em-casamento-de-pessoas-acima-de-70-anos-nao-e-obrigatoria-decide-stf/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir no registro civil da residência",
+          "sustenta": "O casal faz o pedido no cartório de registro civil onde mora. O processo segue o da habilitação pro casamento, mas não tem cerimônia nem autorização do juiz. A data de início da união só entra no registro se tiver passado pela certificação eletrônica do cartório.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 70-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Por procuração: só pública e de até 30 dias",
+          "sustenta": "Se um dos dois for representado no pedido, a procuração tem que ser pública e ter prazo de no máximo 30 dias.",
+          "prazo": "até 30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, art. 70-A, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O regime de bens na conversão",
+          "sustenta": "Fica o regime que o casal tinha na união, a não ser que faça pacto antenupcial. Pra trocar de regime, o pacto é exigido. Pra comunhão parcial, basta uma declaração expressa dos dois.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 550",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Escritura de dissolução, com advogado",
+          "sustenta": "Com acordo entre os dois, o fim da união pode ser feito por escritura pública no tabelionato, sem passar pelo juiz. O tabelião só faz a escritura com advogado ou defensor público acompanhando.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 733",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ou termo de dissolução no registro civil",
+          "sustenta": "O fim da união também pode ser declarado num termo no registro civil, com advogado ou defensor público. Não é preciso ter registrado a união antes pra registrar o fim.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 537, § 3º, IV, e 544",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com filho menor ou gravidez",
+          "sustenta": "O Código de Processo Civil só fala do cartório quando não há gravidez nem filho incapaz. Desde agosto de 2025, a norma do CNJ permite o cartório nesses casos, desde que guarda, visitas e pensão alimentícia dos filhos já tenham sido resolvidas na Justiça.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 537, § 6º (redação do Provimento 202/2025)",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Se precisa morar junto e se a Justiça exige algum tempo mínimo: o Código não fixa, e não lemos decisões sobre isso.",
+        "Se o termo declaratório no registro civil pode ser feito a distância.",
+        "Qual tabelionato pode fazer a escritura de união estável pelo e-Notariado.",
+        "O valor da escritura e do termo em cada estado.",
+        "A lista de documentos que cada cartório pede na prática, além dos dados que a lei manda registrar.",
+        "Herança, pensão por morte e plano de saúde do companheiro: não pesquisamos.",
+        "O acórdão do STF sobre maiores de 70 anos: lemos a tese na página do tribunal."
+      ]
+    },
+    {
+      "guia": "casamento-civil-documentos",
+      "titulo": "Casamento civil: documentos necessários e como marcar",
+      "url": "https://acervo-1ys.pages.dev/guias/casamento-civil-documentos",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "A partir de 16 anos, com autorização dos pais",
+          "sustenta": "Com 16 ou 17 anos, o casamento depende da autorização dos dois pais ou dos responsáveis, que pode ser revogada até a cerimônia. Abaixo de 16 anos, a lei não permite em nenhum caso.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.517, 1.518 e 1.520",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Impedimentos e causas suspensivas",
+          "sustenta": "Não podem casar, entre outros, parentes próximos e pessoas já casadas. Há também casos em que a lei diz que a pessoa não deve casar ainda, como o divorciado antes da partilha dos bens e o viúvo com filhos antes do inventário. Nesses dois casos, os noivos podem pedir ao juiz que a regra não se aplique, provando que ninguém sai prejudicado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.521 e 1.523",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Casais do mesmo sexo",
+          "sustenta": "O cartório não pode recusar a habilitação nem a celebração do casamento de pessoas do mesmo sexo. A norma do CNJ manda comunicar a recusa ao juiz corregedor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 175/2013, arts. 1º e 2º",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/1754",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Onde pedir",
+          "sustenta": "No cartório de registro civil do distrito onde mora um dos noivos. Desde 2022, a identificação e a entrega dos documentos podem ser feitas por meio eletrônico.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 67, caput e § 4º-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os documentos que a lei pede",
+          "sustenta": "O pedido é assinado pelos dois noivos, ou por procurador, e o Ministério Público é ouvido. A lista do Código Civil é esta:",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.525 e 1.526",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Publicação e certificado em até 5 dias",
+          "sustenta": "Com os documentos em ordem, o cartório publica a habilitação pela internet e tem até 5 dias pra dar o certificado. Em caso de urgência, os noivos podem pedir a dispensa da publicação, provando o motivo.",
+          "prazo": "até 5 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, arts. 67, § 1º, e 69",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O certificado vale 90 dias",
+          "sustenta": "A habilitação tem eficácia de 90 dias, contados do dia em que saiu o certificado. Passado esse prazo, ela perde a eficácia.",
+          "prazo": "90 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Código Civil, art. 1.532",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Duas testemunhas na habilitação",
+          "sustenta": "Duas pessoas maiores de idade, parentes ou não, declaram que conhecem os noivos e que não sabem de impedimento pro casamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.525, III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Duas ou quatro na cerimônia",
+          "sustenta": "A cerimônia é no cartório, de portas abertas, com pelo menos duas testemunhas, parentes ou não. Pode ser em outro prédio, se quem celebra concordar. A lei pede quatro testemunhas quando o casamento é em prédio particular e quando algum dos noivos não sabe ou não pode escrever.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.534",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Marcar dia, hora e lugar",
+          "sustenta": "Com o certificado, os noivos pedem o dia, a hora e o lugar, e o cartório marca. O casamento pode ser em qualquer cartório de registro civil, à escolha dos noivos, não só no da habilitação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 67, §§ 1º e 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Por videoconferência",
+          "sustenta": "A pedido dos noivos, a cerimônia pode ser feita por videoconferência, num sistema em que dê pra verificar que os dois casam por vontade livre.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 67, § 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A cerimônia é gratuita",
+          "sustenta": "A celebração do casamento civil é gratuita. Quem se declara pobre, sob as penas da lei, também não paga a habilitação, o registro e a primeira certidão. Os outros valores de cartório são fixados por cada estado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.512, e Lei 10.169/2000, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Casar por procuração",
+          "sustenta": "Um dos noivos pode ser representado por procurador, com procuração pública e poderes especiais. Ela vale por no máximo 90 dias e só pode ser revogada também por instrumento público.",
+          "prazo": "até 90 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Código Civil, art. 1.542",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem escolha, é comunhão parcial",
+          "sustenta": "Se os noivos não fizerem pacto, vale a comunhão parcial: em regra, os bens que chegam durante o casamento são dos dois, com as exceções da lei. O cartório tem o dever de explicar os regimes na habilitação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.528, 1.640 e 1.658",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Outro regime: pacto antenupcial em escritura",
+          "sustenta": "Pra qualquer outro regime, os noivos fazem um pacto antenupcial por escritura pública, num tabelionato de notas. Sem escritura, o pacto é nulo, e sem casamento depois ele não tem efeito. Pra valer perante terceiros, o pacto é registrado no Registro de Imóveis do domicílio do casal. Depois do casamento, mudar o regime depende de autorização do juiz, a pedido dos dois.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.639, 1.640, 1.653 e 1.657",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando a separação de bens é obrigatória",
+          "sustenta": "A lei impõe a separação de bens a quem casa sem respeitar uma causa suspensiva, a quem tem mais de 70 anos e a quem precisou de autorização do juiz pra casar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.641",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Mais de 70 anos: dá pra afastar a separação",
+          "sustenta": "Em 2024, o STF decidiu que a separação obrigatória de quem tem mais de 70 anos pode ser afastada, se o casal declarar isso em escritura pública. Pra quem já é casado, a mudança depende de autorização do juiz e vale só daí pra frente.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "STF, tese do Tema 1.236 (página oficial de notícias, 01/02/2024)",
+          "link": "https://noticias.stf.jus.br/postsnoticias/separacao-de-bens-em-casamento-de-pessoas-acima-de-70-anos-nao-e-obrigatoria-decide-stf/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com habilitação antes da cerimônia",
+          "sustenta": "Os noivos fazem a habilitação no cartório e pedem a certidão pra casar no religioso. O termo da cerimônia é assinado pelo celebrante, pelos noivos e por duas testemunhas. O registro é pedido em até 90 dias da cerimônia, pelo celebrante ou por qualquer interessado. Depois disso, é preciso nova habilitação.",
+          "prazo": "até 90 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Código Civil, arts. 1.515 e 1.516, § 1º, e Lei 6.015/1973, arts. 71 a 73",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem habilitação antes: registrar depois",
+          "sustenta": "O religioso feito sem a habilitação pode ganhar efeito civil a qualquer tempo, se o casal pedir o registro. Antes, o cartório faz a habilitação, com os mesmos documentos do casamento civil.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.516, § 2º, e Lei 6.015/1973, art. 74",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "RG, CPF e comprovante de residência: pedidos de costume dos cartórios, fora da lista do Código Civil.",
+        "O valor da habilitação e das certidões em cada estado.",
+        "Como cada cartório aplica o edital de 15 dias do Código Civil e o certificado em até 5 dias da lei de 2022.",
+        "Como cada cartório aplica o prazo do registro do religioso: 90 dias no Código Civil, 30 na Lei de Registros Públicos.",
+        "Se a habilitação inteira pode ser feita sem ir ao cartório: o Código fala em pedido pessoal, e a lei de 2022 permite documentos por meio eletrônico.",
+        "Regras de cada estado pra casamento fora do cartório, horário e taxa de deslocamento.",
+        "O acórdão do STF sobre maiores de 70 anos: lemos a tese na página do tribunal."
+      ]
+    },
+    {
+      "guia": "divorcio-extrajudicial",
+      "titulo": "Divórcio extrajudicial: como fazer o divórcio em cartório",
+      "url": "https://acervo-1ys.pages.dev/guias/divorcio-extrajudicial",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Não existe tempo mínimo de casamento",
+          "sustenta": "Desde 2010, a Constituição diz apenas que o casamento civil pode ser dissolvido pelo divórcio. Não é preciso estar casado há um tempo mínimo nem estar separado antes.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 226, § 6º, na redação da Emenda Constitucional 66/2010",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc66.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os dois precisam estar de acordo",
+          "sustenta": "Em cartório, só o divórcio consensual. A escritura traz o que o casal combinou, como a divisão dos bens comuns e a pensão entre os dois. Sem acordo, a lei não prevê o cartório.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), arts. 731 e 733",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com gravidez, não dá em cartório",
+          "sustenta": "A lei só permite a escritura quando não há nascituro, ou seja, quando a mulher não está grávida. No cartório, o casal declara que ela não está grávida, ou que não sabe dessa condição.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 733, e Resolução CNJ 35/2007, art. 34, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Advogado ou defensor público é obrigatório",
+          "sustenta": "O tabelião só faz a escritura com advogado ou defensor público acompanhando o casal, e o nome e o registro na OAB ficam na escritura. O cartório não pode indicar advogado. Se o casal não tem como pagar, o tabelião deve indicar a Defensoria Pública ou, onde não houver, a OAB.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 733, § 2º, e Resolução CNJ 35/2007, arts. 8º e 9º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Declarar os filhos no cartório",
+          "sustenta": "No dia da escritura, o casal declara se tem filhos em comum. Se tiver, informa os nomes, as datas de nascimento e se algum é menor ou incapaz.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, art. 34, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com filho menor: guarda, convivência e pensão resolvidas antes, na Justiça",
+          "sustenta": "Com filho menor ou incapaz, o divórcio pode ser feito em cartório desde que guarda, visitas e pensão já tenham sido resolvidas antes por decisão judicial. Isso precisa ser comprovado e fica escrito na escritura. Na dúvida sobre o interesse da criança, o tabelião leva a questão ao juiz que decidiu.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, art. 34, §§ 2º e 3º, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Reunir os documentos",
+          "sustenta": "A lista da resolução do CNJ está mais abaixo: certidão de casamento, documentos dos dois, pacto antenupcial, documentos dos filhos e dos bens, quando houver.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, art. 33, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Escolher o tabelionato de notas",
+          "sustenta": "A escolha do tabelião é livre. As regras de competência do CPC não se aplicam a esse ato. Se já existe um processo de divórcio na Justiça, dá pra pedir a suspensão por 30 dias, ou desistir dele, pra fazer em cartório.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, arts. 1º e 2º, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ir pessoalmente ou mandar um procurador",
+          "sustenta": "Não é obrigatório ir pessoalmente. Cada um pode ser representado por procurador, com procuração feita em cartório, com poderes especiais, as cláusulas essenciais do divórcio e validade de 30 dias.",
+          "prazo": "procuração vale 30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNJ 35/2007, art. 36, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Assinar a escritura",
+          "sustenta": "A escritura não depende de juiz. Ela serve pra registrar o divórcio, pra transferir imóveis e outros bens e pra fazer as transferências em banco, Detran e Junta Comercial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 733, § 1º, e Resolução CNJ 35/2007, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Averbar o divórcio no cartório do casamento",
+          "sustenta": "Com o traslado da escritura em mãos, leve-o ao Cartório de Registro Civil onde está o registro do casamento, pra averbação. Não precisa de juiz nem de Ministério Público. A própria escritura registra que o casal foi orientado a fazer isso.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, arts. 40 e 43, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dá pra se divorciar sem dividir os bens agora",
+          "sustenta": "A lei permite o divórcio sem partilha anterior dos bens. A divisão pode ficar pra depois.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.581",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Partilha na escritura: o que é de cada um",
+          "sustenta": "Se a partilha for feita na escritura, ela separa o que é só de cada um do que é do casal, conforme o regime de bens. Se um fica com mais do que a sua metade, ou recebe um bem que era só do outro, o imposto sobre a parte transferida tem que ser pago antes. A gente não calcula esse imposto.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, arts. 37 e 38, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A pensão combinada pode ser mudada depois",
+          "sustenta": "Se os dois concordarem, uma nova escritura pode corrigir as cláusulas de pensão combinadas no divórcio.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Resolução CNJ 35/2007, art. 44, com a redação da Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Manter ou não o sobrenome de casado",
+          "sustenta": "Quem se divorcia pode manter o nome de casado. A exceção é a conversão de separação judicial em divórcio, quando a sentença da separação disser o contrário. Se o nome mudar por causa do divórcio, o cartório que averba anota a mudança também na certidão de nascimento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.571, § 2º, e Resolução CNJ 35/2007, art. 41",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Tirar o sobrenome do ex depois, sem juiz",
+          "sustenta": "Depois do divórcio, dá pra pedir direto no Cartório de Registro Civil a exclusão do sobrenome do ex-cônjuge, sem autorização judicial. Pra esse pedido, a norma do CNJ considera atualizada a certidão emitida há até 90 dias.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 57, III, e Provimento CNJ 149/2023, art. 515-I, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pela plataforma e-Notariado, com videoconferência",
+          "sustenta": "Todo tabelionato de notas do país tem que oferecer atos eletrônicos. O divórcio online é feito pela plataforma e-Notariado: o tabelião conduz uma videoconferência gravada, confere a identidade e a vontade dos dois, e todos assinam digitalmente.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 284, 286, 287 e 309",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O certificado digital do e-Notariado é gratuito",
+          "sustenta": "Pra assinar, serve o certificado digital ICP-Brasil, o mesmo do Imposto de Renda, ou o certificado do e-Notariado. Esse é emitido de graça, num cartório de notas credenciado ou por videoconferência, e vale 2 anos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 292, § 4º, e página do e-Notariado (Colégio Notarial do Brasil)",
+          "link": "https://www.notariado.org.br/e-notariado/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Valor do cartório e da averbação em cada estado, e honorários de advogado.",
+        "Se um advogado só pode atender o casal: o CPC atual não diz.",
+        "Qual tabelionato pode fazer o divórcio online: a norma do CNJ fala em circunscrição territorial, mas não achamos a regra própria do divórcio.",
+        "Se a gratuidade da escritura vale também pra averbação no registro civil.",
+        "Prazo pra averbar o divórcio no registro civil.",
+        "Se o tabelionato pode pedir certidão de casamento atualizada: a resolução fala só em certidão de casamento.",
+        "Como fazer em cartório a partilha deixada pra depois do divórcio.",
+        "Qual imposto incide na partilha desigual e com que alíquota.",
+        "O site da plataforma e-notariado.org.br recusou a leitura automática; lemos a página do Colégio Notarial que o apresenta."
+      ]
+    },
+    {
+      "guia": "segunda-via-de-certidao",
+      "titulo": "Segunda via de certidão de nascimento, casamento ou óbito: como pedir",
+      "url": "https://acervo-1ys.pages.dev/guias/segunda-via-de-certidao",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Qualquer pessoa, sem dizer o motivo",
+          "sustenta": "Qualquer pessoa pode pedir a certidão de um registro sem explicar o motivo. A certidão comum, a de breve relato, sai sem pedido escrito e sem identificar quem pede. E não depende de juiz, salvo em poucos casos que a própria lei ressalva.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, arts. 17 e 18, e Provimento CNJ 149/2023, art. 113",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Certidão de inteiro teor tem regra própria",
+          "sustenta": "A de inteiro teor copia o registro inteiro e pede requerimento escrito e assinado, com firma reconhecida, assinatura digital, gov.br ou assinatura conferida com o documento. O pedido diz o motivo e o parentesco com a pessoa registrada. Se quem pede é outra pessoa e a certidão tem dado sensível, só com autorização do juiz; depois da morte da pessoa, os parentes em linha reta recebem sem juiz. A certidão de óbito não precisa de requerimento em nenhuma modalidade.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 114, 117 e 118",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No cartório onde está o registro",
+          "sustenta": "O cartório tem até 5 dias pra entregar a certidão. Ele também tem que atender pedido feito por correio, telefone ou internet, pagos os valores e a remessa.",
+          "prazo": "até 5 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 6.015/1973, art. 19, e Provimento CNJ 149/2023, art. 240",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Em qualquer outro cartório de registro civil",
+          "sustenta": "Dá pra pedir, em qualquer cartório de registro civil, a certidão eletrônica de um registro feito em outro. Nesse caso, paga-se o valor de todos os cartórios envolvidos, a não ser que o pedido seja gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 19, § 6º, e Provimento CNJ 149/2023, art. 239, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pela internet, na central dos cartórios",
+          "sustenta": "Todos os cartórios de registro civil fazem parte de uma central eletrônica, a CRC, mantida pelo operador nacional do registro civil. Por ela se acha o registro e se pede a certidão. Pagos os valores, a certidão eletrônica fica pronta em até 5 dias úteis.",
+          "prazo": "até 5 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "Provimento CNJ 149/2023, arts. 230, 231, 232 e 239",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A digital vale o mesmo que a de papel",
+          "sustenta": "A lei dá à certidão eletrônica e à impressa pelo próprio usuário a mesma validade e fé pública. A eletrônica vem em PDF ou XML, com assinatura digital e código de rastreamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 19, §§ 5º e 7º, e Provimento CNJ 149/2023, art. 239, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Baixar a certidão digital em até 30 dias",
+          "sustenta": "A certidão eletrônica fica 30 dias corridos disponível na central pra baixar. Ela não é mandada por e-mail comum.",
+          "prazo": "30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Provimento CNJ 149/2023, art. 239, § 2º",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Precisa em papel? Qualquer cartório da central imprime",
+          "sustenta": "Qualquer cartório de registro civil ligado à central pode imprimir a certidão eletrônica em papel e assinar, cobrando por isso.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 239, § 4º",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A primeira certidão de nascimento e de óbito é gratuita pra todos",
+          "sustenta": "O registro de nascimento, o de óbito e a primeira certidão de cada um não são cobrados.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 30",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Segunda via de graça pra quem declara pobreza",
+          "sustenta": "Quem é pobre não paga as outras certidões do registro civil, inclusive a segunda via. Basta a declaração da própria pessoa, no papel ou pela internet. Se ela não sabe ler, alguém assina a pedido dela, com duas testemunhas. A certidão gratuita não pode trazer nenhuma palavra que indique pobreza. Declaração falsa gera responsabilidade civil e criminal.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.015/1973, art. 30, §§ 1º a 4º, e Provimento CNJ 149/2023, art. 239, § 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Casamento: grátis só pra quem declara pobreza",
+          "sustenta": "No casamento, a regra é outra. A habilitação, o registro e a primeira certidão só são isentos pra quem declara pobreza. A segunda via segue a regra de cima.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.512, parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Nos pedidos do registro civil: emitida há até 90 dias",
+          "sustenta": "Pra mudar sobrenome no cartório e pra registrar união estável, a norma do CNJ considera atualizada a certidão emitida há, no máximo, 90 dias.",
+          "prazo": "90 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Provimento CNJ 149/2023, arts. 515-I, § 3º, e 541",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fora disso, o prazo é de quem pede",
+          "sustenta": "Não achamos lei federal nem norma do CNJ que dê um prazo de validade geral pra certidão de nascimento, casamento ou óbito. Quando um banco, órgão ou consulado pede certidão emitida há menos de tantos dias, a exigência é dele. Confira com quem está pedindo antes de tirar a nova via.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Exigência de cada órgão; não achamos norma geral",
+          "link": null,
+          "status": "orientacao",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O que o portal registrocivil.org.br cobra e como funciona por dentro: a página só abre com JavaScript e reCAPTCHA, e não foi lida.",
+        "Valor da certidão e das taxas da central em cada estado.",
+        "Se os 5 dias da Lei 6.015 são úteis ou corridos.",
+        "Prazo de entrega da certidão em papel pelo correio.",
+        "Como fazer a declaração de pobreza pela central: a instrução do operador nacional não foi lida.",
+        "Certidão de registro feito no exterior, em consulado."
       ]
     }
   ]
