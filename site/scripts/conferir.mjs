@@ -53,6 +53,9 @@ for (const arq of arquivos) {
   for (const r of rel ? [...rel.matchAll(/"([^"]+)"/g)].map((m) => m[1]) : []) {
     if (!slugs.has(r)) erro(onde, `relacionado "${r}" não é guia do site`);
   }
+  for (const m of fonte.matchAll(/\]\(\/guias\/([a-z0-9-]+)\)/g)) {
+    if (!slugs.has(m[1])) erro(onde, `link "/guias/${m[1]}" no texto não é guia do site`);
+  }
 
   const ordem = fonte.match(/ordem:\s*(\d+)/)?.[1];
   if (ordem) ordens.set(ordem, [...(ordens.get(ordem) ?? []), slug]);

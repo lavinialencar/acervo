@@ -114,7 +114,7 @@ export const guia: GuiaSite = {
     { titulo: "Consecutivos quer dizer seguidos", texto: "Na morte, no casamento e no nascimento, a CLT fala em dias consecutivos. Ela não fala em dias úteis. Só o alistamento eleitoral diz \"consecutivos ou não\"." },
     { titulo: "Quem conta na morte", texto: "A CLT lista cônjuge, ascendente, descendente, irmão e a pessoa dependente declarada na carteira de trabalho. Sogro, sogra e cunhado não aparecem nessa lista." },
     { titulo: "A ordem dos atestados é antiga", texto: "Ela está numa lei de 1949, com texto de 1956. A gente não conferiu como ela é aplicada hoje, por exemplo com atestado do SUS ou de médico particular." },
-    { titulo: "Em 2027 a regra do nascimento muda", texto: "Até 31/12/2026, são 5 dias consecutivos. A partir de 1º/01/2027, vale o período da licença-paternidade ou da licença-maternidade." },
+    { titulo: "Em 2027 a regra do nascimento muda", texto: "Até 31/12/2026, são 5 dias consecutivos. A partir de 1º/01/2027, vale o período da [licença-paternidade](/guias/licenca-paternidade-quantos-dias) ou da licença-maternidade." },
   ],
   faq: [
     { p: "Falta justificada CLT 473: quais são?", r: "Morte na família (até 2 dias seguidos), casamento (até 3), nascimento ou adoção (5), doação de sangue (1 dia a cada 12 meses), alistamento eleitoral (até 2), serviço militar, vestibular, Justiça, reunião sindical internacional, consultas da gravidez (até 6), consulta do filho de até 6 anos (1 dia por ano) e exames preventivos de câncer (até 3 dias a cada 12 meses)." },

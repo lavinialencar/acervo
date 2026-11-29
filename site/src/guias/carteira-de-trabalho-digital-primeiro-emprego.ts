@@ -138,7 +138,7 @@ export const guia: GuiaSite = {
     { p: "Carteira de trabalho digital serve como documento de identificação?", r: "Não. O Ministério do Trabalho diz que ela não é aceita pra identificação civil. Ela vale pra comprovar o vínculo de trabalho." },
     { p: "Quanto tempo a empresa tem pra assinar a carteira?", r: "A CLT dá 5 dias úteis. O Ministério do Trabalho diz que, no eSocial, a admissão é enviada antes do início do trabalho. Você vê o registro em até 48 horas." },
     { p: "Primeiro emprego: como ser jovem aprendiz?", r: "Ter de 14 a 24 anos (pessoa com deficiência não tem idade máxima) e estar inscrito num curso de aprendizagem. O contrato é escrito, dura até 2 anos e a jornada é de até 6 horas por dia." },
-    { p: "Primeiro emprego tem direito a seguro-desemprego?", r: "Só se cumprir o tempo: no primeiro pedido, salário em pelo menos 12 dos 18 meses antes da dispensa sem justa causa. As outras regras estão no guia do seguro-desemprego." },
+    { p: "Primeiro emprego tem direito a seguro-desemprego?", r: "Só se cumprir o tempo: no primeiro pedido, salário em pelo menos 12 dos 18 meses antes da dispensa sem justa causa. As outras regras estão no guia do [seguro-desemprego](/guias/seguro-desemprego-quem-tem-direito)." },
   ],
   ajuda: "Procure a Central 158 ou o formulário do Ministério do Trabalho se não conseguir usar a carteira, e o atendimento do gov.br se o problema for na conta. Se a empresa não registra o contrato, a CLT permite reclamar pessoalmente ou pelo sindicato. Procure a Defensoria Pública se não tem como pagar advogado, e um advogado ou o sindicato se o vínculo está sendo discutido. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar do seu caso.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o contrato, o ASO e os outros documentos do emprego, e avisa o que vence, como a validade de um documento.",
@@ -151,5 +151,5 @@ export const guia: GuiaSite = {
     "Se o aprendiz dispensado tem direito ao seguro-desemprego.",
     "Estágio, que tem lei própria.",
   ],
-  relacionados: ["seguro-desemprego-quem-tem-direito", "rescisao-o-que-receber-e-prazo", "fgts-quando-posso-sacar", "imposto-de-renda-quem-precisa-declarar", "perdi-meus-documentos"],
+  relacionados: ["seguro-desemprego-quem-tem-direito", "rescisao-o-que-receber-e-prazo", "fgts-quando-posso-sacar", "diploma-digital-e-consulta-no-emec", "imposto-de-renda-quem-precisa-declarar"],
 };

@@ -1,0 +1,26 @@
+name: Sugestão de guia
+description: Uma dúvida da vida adulta que o Acervo ainda não responde.
+title: "Sugestão de guia: "
+labels: ["sugestão de guia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O Acervo escreve guia sobre regra que vale no país todo e tem fonte oficial: lei, decreto ou página de órgão. Não escreva nenhum dado pessoal nem detalhe do seu caso.
+  - type: input
+    id: pergunta
+    attributes:
+      label: A dúvida, do jeito que a pessoa digita no Google
+      placeholder: "ex.: quanto tempo tenho pra transferir o carro"
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Em que momento da vida essa dúvida aparece
+      description: "ex.: quando compra um carro usado, quando alguém morre, no primeiro emprego."
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes oficiais que você conhece (se souber)
+      description: Lei, decreto ou página do órgão que trata do assunto.

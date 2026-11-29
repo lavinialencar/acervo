@@ -396,6 +396,12 @@ Pedido do coordenador do Acervo, com a fala dela ("e o que mais? bora evoluir"):
 - **Pendência de validade** ganha o card "De qual documento veio", que leva ao documento. Pendência que some enquanto a tela dela está embaixo (documento apagado) fecha sozinha, em vez de ficar uma tela em branco.
 - **Conferido no preview, em 375 px:** Central, lista vazia, guardar com validade e anexo, pendência na Central, caminho até o documento, abrir o arquivo, documento vencido e apagar até a Central vazia. Sem erro novo no console.
 - **Fica pro próximo passo:** câmera e galeria direto no app de loja (`expo-image-picker`, com o texto de permissão da Apple), a oferta da assinatura ao guardar o primeiro documento (`docs/loja/lancamento.md`), e o desenho à mão da tela vazia.
+## 29/11/2026, parte 23: links entre guias e resposta direta no topo ("e o que mais? bora evoluir")
+Sessão de SEO, depois da conferência do site no ar (51 guias, 65 páginas, tudo com dado estruturado, `llms.txt` e versão `.md`; Google e Bing ainda com 0 página no índice, IndexNow avisado das 65).
+1. **Link dentro do texto:** nenhum guia linkava outro no texto, só no "Veja também". Agora o texto das perguntas frequentes e dos cuidados (campos só do site) aceita `[trecho](/guias/slug)`; **52** links aplicados em 32 guias, na primeira menção do assunto de outro guia. A página mostra o link, o `.md` e o `llms-full.txt` levam o endereço completo e o dado estruturado leva o texto limpo. A trava do build quebra se o slug não existir.
+2. **"Veja também":** de 4 pra até 6, e com link de volta (quem cita um guia aparece nele). Antes, 5 guias não recebiam link de guia nenhum (aviso prévio, corte de energia, falta justificada, prova de vida, usucapião); agora o que recebe menos tem 2. `relacionados` ajustado em 7 guias pros que ficavam com poucos.
+3. **Resposta direta no topo (busca por IA):** 48 dos 51 resumos respondiam o título nas duas primeiras frases. Os 3 que não respondiam (nome sujo, quando alguém morre, pensão por morte) ganharam o prazo logo na primeira frase, com fatos que já estavam no guia com fonte.
+4. **Amanhã (30/11):** passo a passo em `docs/seo/ligar-contas.md`, seção "Amanhã, 30/11".
 
 ## 29/11/2026, parte 24: web app primeiro, lojas depois
 Respostas dela à lista do que é dela, pelo coordenador do Acervo.

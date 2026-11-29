@@ -152,7 +152,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "Como cancelar plano da Vivo, da Claro ou de outra operadora?", r: "A regra é da Anatel e vale igual pra todas: dá pra cancelar a qualquer hora, por qualquer canal, mesmo com conta atrasada. Com atendente vale na hora; pelo app ou site, em até 2 dias úteis. Peça o comprovante e anote o protocolo." },
-    { p: "Como cancelar assinatura de streaming?", r: "Ainda não há lei federal específica pra isso; é projeto de lei. Se contratou pelo site ou pelo app, vale o direito de arrependimento de 7 dias, pelo mesmo canal da contratação." },
+    { p: "Como cancelar assinatura de streaming?", r: "Ainda não há lei federal específica pra isso; é projeto de lei. Se contratou pelo site ou pelo app, vale o [direito de arrependimento](/guias/compra-arrependimento-e-produto-com-defeito) de 7 dias, pelo mesmo canal da contratação." },
     { p: "Como funciona o direito de arrependimento de 7 dias?", r: "Vale pra contrato fechado fora da loja, por telefone, site ou app. Você desiste sem dar motivo em até 7 dias da assinatura ou do recebimento, e o valor pago volta na hora, com correção." },
     { p: "Tem multa pra cancelar plano com fidelidade?", r: "Pode ter. A multa é proporcional ao tempo que falta e não passa do valor do benefício que você recebeu. A fidelidade dura no máximo 12 meses." },
     { p: "Posso cancelar o plano com conta atrasada?", r: "Pode. A regra da Anatel permite cancelar mesmo sem estar em dia com os pagamentos." },
