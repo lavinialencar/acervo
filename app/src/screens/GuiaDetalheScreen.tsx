@@ -68,7 +68,7 @@ export function GuiaDetalheScreen({ route }: Props) {
             </Pressable>
           ) : (
             <View>
-              <Text style={styles.marcarRotulo}>Data do evento</Text>
+              <Text style={styles.marcarRotulo}>{guia.perguntaData ?? 'Data do evento'}</Text>
               {Platform.OS === 'android' ? (
                 <Pressable style={styles.marcarInput} onPress={() => setMostrarPicker(true)}>
                   <Text style={styles.marcarInputTexto}>{dataEvento.toLocaleDateString('pt-BR')}</Text>

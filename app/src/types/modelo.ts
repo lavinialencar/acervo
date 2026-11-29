@@ -101,6 +101,10 @@ export interface Guia {
   evento: string;
   titulo: string;
   resumo: string;
+  // Pergunta do campo de data ao marcar o evento, quando a data que conta não é
+  // "o dia do evento" (ex.: "Qual é a data de validade da sua CNH?"). Veio do
+  // rótulo da linha do tempo do site em 29/11/2026. Sem ela, "Data do evento".
+  perguntaData?: string;
   passos: PassoGuia[];
   documentosProcurados: string[];
   naoVerificado: string[];
