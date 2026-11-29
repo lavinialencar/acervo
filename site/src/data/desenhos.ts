@@ -18,6 +18,10 @@ export const desenhos: Record<string, [string, string]> = {
   balanca: ["ampulheta", G(`<path d="M120 70h160M120 330h160"/><path d="M136 70c0 80 64 90 64 130s-64 50-64 130"/><path d="M264 70c0 80-64 90-64 130s64 50 64 130"/>`) + G(`<path d="M168 300c16-20 48-20 64 0"/>`, 5, "seco-fino") + no(200, 200, 10, "#E2A33B")],
   aliancas: ["duas alianças", G(`<circle cx="160" cy="220" r="78"/><circle cx="252" cy="196" r="78"/>`) + G(`<path d="M118 168c14-16 34-24 54-24M210 142c14-14 32-20 50-18"/>`, 5, "seco-fino") + no(300, 118, 16)],
   cartao: ["cartão de documento com foto", G(`<rect x="64" y="118" width="272" height="176" rx="22"/><rect x="92" y="150" width="76" height="96" rx="12"/>`) + G(`<path d="M192 166h112M192 198h88M192 230h104M92 270h212"/><circle cx="130" cy="186" r="16"/><path d="M106 238c6-18 42-18 48 0"/>`, 5, "seco-fino") + no(300, 154, 12, "#E2A33B")],
+  passaporte: ["passaporte com globo", G(`<rect x="110" y="66" width="184" height="268" rx="20"/><circle cx="202" cy="182" r="52"/>`) + G(`<path d="M150 182h104"/><path d="M202 130c-26 30-26 74 0 104M202 130c26 30 26 74 0 104"/><path d="M156 276h92M172 302h60"/>`, 5, "seco-fino") + no(268, 98, 13, "#E2A33B")],
+  urna: ["cédula entrando na urna", G(`<path d="M92 204h216l-14 136c-1 10-9 16-19 16H125c-10 0-18-6-19-16z"/><path d="M164 204l6-118h80l-6 118"/>`) + G(`<path d="M186 124h46M184 156h40"/><path d="M146 240h108"/>`, 5, "seco-fino") + no(200, 296, 16)],
+  estetoscopio: ["estetoscópio", G(`<path d="M130 72v74c0 48 30 84 70 84s70-36 70-84V72"/><path d="M200 230v42c0 30 22 50 50 50s48-20 48-46v-18"/><circle cx="298" cy="228" r="26"/>`) + G(`<path d="M114 64l30 12M286 64l-30 12"/>`, 5, "seco-fino") + no(298, 228, 11, "#1F9D6C")],
+  recibo: ["recibo com total", G(`<path d="M112 62h176v272l-22-14-22 14-22-14-22 14-22-14-22 14-22-14-22 14z"/>`) + G(`<path d="M140 116h120M140 150h88M140 184h108M140 218h66"/><path d="M140 266h120"/>`, 5, "seco-fino") + no(248, 220, 14, "#E2A33B")],
 };
 
 export const desenhoSvg = (nome: string): [string, string] => desenhos[nome] ?? desenhos.documento;

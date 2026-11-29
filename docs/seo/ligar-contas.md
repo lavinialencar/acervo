@@ -15,7 +15,7 @@ Analogia: o site é uma loja pronta numa rua que ainda não está no mapa. O Sea
 3. Abre a janela "Verificar propriedade". O primeiro método é **Arquivo HTML**, com um nome parecido com `google1a2b3c4d5e6f7g8h.html`. **Não precisa baixar:** é só mandar esse nome no chat (ou deixar a aba aberta que eu leio).
 4. Eu ponho o arquivo no site e publico. Aviso quando estiver no ar.
 5. Voltar na mesma janela e clicar **Verificar**. Sinal de que deu certo: "Propriedade verificada".
-6. No menu da esquerda, **Sitemaps**. Em "Adicionar um novo sitemap", digitar `sitemap.xml` e clicar **Enviar**. Sinal de que deu certo: status "Sucesso" e **42** páginas encontradas (o número cresce a cada leva de guias).
+6. No menu da esquerda, **Sitemaps**. Em "Adicionar um novo sitemap", digitar `sitemap.xml` e clicar **Enviar**. Sinal de que deu certo: status "Sucesso" e **49** páginas encontradas (o número cresce a cada leva de guias).
 7. No topo, a barra "Inspecionar qualquer URL": colar `https://acervo-1ys.pages.dev/` e, no resultado, clicar **Solicitar indexação**. Repetir com até 9 guias (o Google limita uns 10 pedidos por dia). Ordem sugerida, pelos guias com mais brecha na busca: o que fazer quando alguém morre, golpe do Pix, seguro-desemprego, nome sujo, perdi meus documentos, CNH vencida, direitos do inquilino, FGTS, pensão por morte (guia de quando alguém morre).
 
 **Cuidado:** o arquivo `google....html` precisa ficar no site para sempre. O Google confere de tempos em tempos; se sumir, a conta perde a verificação. Por isso ele fica em `site/public/` e todo deploy leva ele junto.

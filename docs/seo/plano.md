@@ -13,7 +13,7 @@ Dados brutos desta pesquisa em `docs/seo/dados/` (autocompletar, perguntas do Go
 | Páginas do Acervo no índice do Google | **0** | busca `site:acervo-1ys.pages.dev`, 29/11 |
 | Páginas no índice do Bing | **0** | mesma busca no Bing |
 | Nota técnica no celular (Lighthouse) | **100** desempenho, **100** SEO, **100** boas práticas, acessibilidade **96 → 100** | Lighthouse 12.6 em 4 páginas no ar e no build novo |
-| Título ou descrição duplicada, página órfã, JSON-LD inválido, imagem sem alt | **0** | varredura das 43 páginas do build |
+| Título ou descrição duplicada, página órfã, JSON-LD inválido, imagem sem alt | **0** | varredura das 50 páginas do build (35 guias, com a leva 4) |
 | Links de outros sites apontando pro Acervo | **0** conhecidos | não há menção na busca |
 
 **Leitura:** o site está pronto por dentro e invisível por fora. O que trava não é conteúdo nem código: é o Google e o Bing ainda não saberem que ele existe, e ninguém ter falado dele.
@@ -55,14 +55,14 @@ O jeito de verificar depende da decisão do domínio (seção 7, D1): com domín
 | Item | Estado | O que foi feito |
 |---|---|---|
 | Velocidade (LCP, CLS, TBT no celular) | LCP 0,8 a 1,5 s, CLS 0 a 0,04, TBT 0 ms | nada a fazer |
-| Indexabilidade (robots, noindex, canonical) | certo em todas as 43 páginas; `.md` dos guias com `noindex` de propósito | nada a fazer |
+| Indexabilidade (robots, noindex, canonical) | certo em todas as 50 páginas; `.md` dos guias com `noindex` de propósito | nada a fazer |
 | Robôs de IA | liberados e conferidos no ar | nada a fazer |
 | Contraste do cinza claro (`--fraco-mais`) | 4,1:1, abaixo do mínimo 4,5:1 | [feito] `#7A7D85` → `#6B6E76` (5,1:1) |
 | Mensagem da lista de espera | 4,49:1 | [feito] `#D5DAFF` → `#E0E4FF` (4,9:1) |
 | `lastmod` do sitemap | data escrita à mão, ia mentir na próxima leva | [feito] sai dos guias e das novidades |
 | `/prazos` | tabela feita de `div` | [feito] `<table>` de verdade (IA e Google leem tabela como tabela), mesmo visual |
 | Dataset do `/prazos` | sem autor, data nem download | [feito] criador, data, cobertura e o `fontes.json` como download (Google Dataset Search) |
-| Títulos com mais de 60 caracteres | **4** guias (aluguel, registro de nascimento, multa, golpe do Pix); 1 descrição com 163 | depois da leva 4, pra não mexer em arquivo da outra sessão |
+| Títulos com mais de 60 caracteres | **5** guias (aluguel, registro de nascimento, multa, golpe do Pix, título de eleitor); 1 descrição com 163 | junto da leva de perguntas (D4), que mexe nos mesmos arquivos |
 | Links internos | todo guia recebe de **7** a mais de 20 links; 0 órfã | nada a fazer |
 
 ## 3. Palavra-chave: o que a pessoa digita
@@ -106,7 +106,7 @@ Método, sem ferramenta paga: autocompletar do Google Brasil (semente, semente +
 Fica de fora de propósito: notícia do dia ("acidente hoje"), página por loja ou faculdade, outro país, e todo pedido de cálculo ("quanto é 40% de rescisão", "quem ganha 3 mil paga quanto de pensão").
 
 ### 3.2 O que falta cobrir: guias novos pela procura
-Mesma régua da proposta do site (sugestões únicas do autocompletar; teto perto de 250 por semente). A leva 4 (outra sessão) já cobre imposto de renda, financiamento, carteira de trabalho, licença-paternidade, passaporte, título de eleitor e plano de saúde.
+Mesma régua da proposta do site (sugestões únicas do autocompletar; teto perto de 250 por semente). A leva 4 (já no ar) cobre imposto de renda, financiamento, carteira de trabalho, licença-paternidade, passaporte, título de eleitor e plano de saúde.
 
 (ver 3.2 preenchida abaixo, quando a coleta terminar)
 
@@ -152,7 +152,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 
 **Marcos, em ordem (sem data inventada):**
 1. Primeira página no índice. Se o Search Console mostrar 0 depois de duas semanas com o sitemap enviado, inspecionar a URL e ver o motivo que o Google dá.
-2. As **42** páginas no índice (49 com a leva 4).
+2. As **49** páginas do sitemap no índice.
 3. Primeiras impressões: guia com impressão e quase nenhum clique pede título novo.
 4. Primeira citação no AI Performance do Bing.
 
@@ -165,7 +165,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 | D1 | **Domínio próprio agora?** | sim, antes de ligar as contas | **R$ 40 por ano** no registro.br [li na fonte](https://registro.br/dominio/valores/); com o domínio no Cloudflare (grátis), a verificação do Google é pelo DNS, vale pra sempre e nenhum deploy apaga; todo link e menção que vier já aponta pro endereço final; o `pages.dev` redireciona. Livres hoje: `acervodavida.com.br`, `acervoguias.com.br`, `appacervo.com.br`, `guiasacervo.com.br`, `usaacervo.com.br`. Já têm dono: `acervo.com.br`, `acervo.app.br`, `meuacervo.com.br`, `acervoapp.com.br`. O registro pede o CNPJ (Lavs) ou o CPF dela. |
 | D2 | **Abrir o repositório no GitHub?** | sim | é o primeiro link de fora e destrava TabNews e listas; o código já é GPL. Antes de abrir: varredura do histórico atrás de chave ou segredo. |
 | D3 | **Quem aparece como responsável?** | página "Quem faz o Acervo" com a empresa (Lavs Criação e Tecnologia) e um e-mail de contato; o nome dela, só se ela quiser | tema de direito e dinheiro: o Google e as IAs pesam quem responde pelo conteúdo |
-| D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | sim, depois que a leva 4 entrar no `main` | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
+| D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | sim; a leva 4 já está no `main` | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
 | D5 | **Próximos guias pela procura** (3.2) | sim, numa leva 5 | |
 | D6 | **Zenodo (DOI do `/prazos`)** | sim, depois de D1 | grátis, dado citável; a conta é dela |
 | D7 | **Contagem agregada no servidor** (visitas vindas de IA, sem cookie nem IP) | não agora | Search Console e Bing já respondem o essencial; reabrir se faltar número |
@@ -173,7 +173,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 ## 8. Ordem de execução
 1. D1 decidido → contas ligadas (seção 1) → pedir indexação dos 10 guias com mais brecha.
 2. D2 e D3 → post no TabNews.
-3. Leva 4 no `main` → leva de perguntas (D4) e os 4 títulos longos.
+3. Leva de perguntas (D4) e os 5 títulos longos (a leva 4 já está no `main`).
 4. Leva 5 de guias novos (D5).
 5. Autoridade: Zenodo, Defensorias e faculdades, imprensa com o `/prazos`.
 6. Medir quando ela pedir; o que o Search Console mostrar decide a ordem seguinte.

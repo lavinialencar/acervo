@@ -180,6 +180,11 @@ a.onde:hover{background:#DCE1FC;color:var(--no-escuro)}
   .ajuda{grid-template-columns:1fr;gap:12px;padding:26px 24px}
 }
 @media (max-width:640px){
+  /* linha do tempo no celular: o selo desce pra baixo do prazo, senão rótulo longo
+     ("60 dias, se houver oposição ou exigência") fica espremido em 4 linhas */
+  .marco .no{grid-row:1/span 4}
+  .quando{grid-column:2/4;text-wrap:balance}
+  .marco .selo{grid-column:2/4;grid-row:2;justify-self:start;align-self:start;margin:4px 0 2px}
   .abre h1{font-size:clamp(34px,10vw,44px)}
   .corpo > section,.corpo > aside{margin-top:80px}
   .passo{grid-template-columns:1fr;gap:12px;padding:22px 20px 20px}
