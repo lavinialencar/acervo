@@ -403,6 +403,13 @@ Sessão de SEO, depois da conferência do site no ar (51 guias, 65 páginas, tud
 3. **Resposta direta no topo (busca por IA):** 48 dos 51 resumos respondiam o título nas duas primeiras frases. Os 3 que não respondiam (nome sujo, quando alguém morre, pensão por morte) ganharam o prazo logo na primeira frase, com fatos que já estavam no guia com fonte.
 4. **Amanhã (30/11):** passo a passo em `docs/seo/ligar-contas.md`, seção "Amanhã, 30/11".
 
+## 29/11/2026, parte 24: web app primeiro, lojas depois
+Respostas dela à lista do que é dela, pelo coordenador do Acervo.
+- **Foco no web app** ("será focado em web app"): o Acervo estreia no navegador. D-U-N-S, contas Apple e Google, conta Expo e as chaves das lojas no RevenueCat saem da lista de agora e voltam quando o web app tiver venda. O que se perde e o que se ganha, com fonte, em `docs/loja/lancamento.md`, seção "Ordem nova".
+- **E-mail do RevenueCat confirmado** por ela ("confirmei o email"). O RevenueCat fica pras lojas.
+- **Código de ativação da Hotmart aprovado** ("sim", desenho da parte 19). Vira o jeito de cobrar na web: anual e vitalício pela Hotmart, com o afiliado de 40%.
+- **Aberto:** o mensal na web (só anual e vitalício, mensal pela Hotmart com 29% de taxa, ou mensal pela Stripe).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
