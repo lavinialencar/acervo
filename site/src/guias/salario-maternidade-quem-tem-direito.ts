@@ -162,7 +162,7 @@ export const guia: GuiaSite = {
     { titulo: "O pedido é gratuito", texto: "O serviço do gov.br diz que o pedido é gratuito e feito pela internet." },
   ],
   faq: [
-    { p: "Salário-maternidade: quem tem direito?", r: "Quem é segurada do INSS no parto, na adoção ou na guarda pra adoção: empregada, doméstica, avulsa, MEI, contribuinte individual, facultativa, segurada especial e a desempregada no período de graça. Homem que adota também." },
+    { p: "Salário-maternidade: quem tem direito?", r: "Quem é segurada do INSS no parto, na adoção ou na guarda pra adoção: empregada, doméstica, avulsa, [MEI](/guias/virei-autonomo-mei-e-carne-leao), contribuinte individual, facultativa, segurada especial e a desempregada no período de graça. Homem que adota também." },
     { p: "Salário-maternidade precisa de carência?", r: "Não. Desde 5 de abril de 2024, depois da decisão do STF na ADI 2.110, a norma do INSS não exige carência de nenhuma segurada. Continua sendo preciso ter a qualidade de segurada." },
     { p: "Salário-maternidade para desempregada: tem direito?", r: "Tem, se o parto acontece no período de graça, em geral até 12 meses depois de parar de contribuir, com extensões previstas na lei. Quem paga é o INSS, qualquer que seja o motivo da saída do emprego." },
     { p: "Salário-maternidade MEI: como pedir?", r: "A dona do MEI é contribuinte individual e pede no Meu INSS, em \"Salário-maternidade urbano\". Não precisa de carência. A empregada de um MEI também pede direto no INSS." },

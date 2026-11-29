@@ -83,7 +83,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Isento não é o mesmo que dispensado", texto: "Ter renda isenta, como a da aposentadoria com doença grave, não tira a obrigação de declarar. O que decide são os critérios do ano." },
+    { titulo: "Isento não é o mesmo que dispensado", texto: "Ter renda isenta, como a da [aposentadoria](/guias/como-dar-entrada-na-aposentadoria) com doença grave, não tira a obrigação de declarar. O que decide são os critérios do ano." },
     { titulo: "Os números mudam todo ano", texto: "Os valores de obrigação deste guia são os da declaração de 2026. A Receita publica as regras de cada ano numa instrução normativa nova." },
     { titulo: "Uma pessoa, uma declaração", texto: "A mesma pessoa não pode aparecer em duas declarações do mesmo ano, nem como titular numa e dependente noutra, salvo quando a dependência mudou no ano." },
     { titulo: "A multa sai da restituição", texto: "Se a multa por atraso não for paga no vencimento, a Receita desconta o valor da restituição." },
@@ -91,7 +91,7 @@ export const guia: GuiaSite = {
   faq: [
     { p: "Quem precisa declarar imposto de renda 2026?", r: "Na declaração de 2026, sobre 2025, era obrigado quem recebeu mais de R$ 35.584,00 em rendimentos tributáveis, ou mais de R$ 200.000,00 em isentos ou tributados só na fonte, quem tinha mais de R$ 800.000,00 em bens em 31/12/2025, quem teve ganho de capital, entre outros casos." },
     { p: "Quem precisa declarar imposto de renda em 2027?", r: "As regras de 2027 saem numa instrução normativa da Receita, que não achamos até 29/11/2026. O que já está na lei: na declaração de 2027, quem teve até R$ 60.000,00 de rendimentos tributáveis em 2026 tem uma redução que zera o imposto anual." },
-    { p: "MEI precisa declarar imposto de renda?", r: "Ser MEI ou sócio de empresa não obriga, por si só. Quem é MEI declara se cumprir um dos critérios do ano. O lucro do MEI é isento até um limite, mas pró-labore, aluguel e pagamento por serviço não são isentos." },
+    { p: "MEI precisa declarar imposto de renda?", r: "Ser [MEI](/guias/virei-autonomo-mei-e-carne-leao) ou sócio de empresa não obriga, por si só. Quem é MEI declara se cumprir um dos critérios do ano. O lucro do MEI é isento até um limite, mas pró-labore, aluguel e pagamento por serviço não são isentos." },
     { p: "Imposto de renda: quem é isento?", r: "Desde janeiro de 2026, quem recebe até R$ 5.000,00 por mês em rendimentos tributáveis tem uma redução que zera o imposto do mês. Aposentadoria e pensão de quem tem doença grave listada em lei também são isentas, com laudo oficial. Isenção não é dispensa de declarar." },
     { p: "Quem ganha mais de 5 mil paga imposto de renda?", r: "Entre R$ 5.000,01 e R$ 7.350,00 por mês, o imposto tem uma redução parcial, que diminui conforme a renda sobe. Acima de R$ 7.350,00 não há redução. A regra vale desde janeiro de 2026." },
     { p: "Quem é obrigado a declarar imposto de renda?", r: "Quem cumpre pelo menos um dos critérios da Receita pro ano, como renda tributável ou bens acima do limite. Idade não conta, e ser MEI ou sócio de empresa não obriga sozinho." },
