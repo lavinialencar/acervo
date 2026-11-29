@@ -211,8 +211,19 @@ Ramo `site-leva-4`, a partir do `main` (já com o SEO da parte 4), publicado e e
 - **Corrigido no caminho:** o commit do SEO tinha levado um atalho `app/node_modules` pro git e, ao juntar, a pasta real do app foi trocada por ele. Tirado do git (PRs 21 e 22) e dependências reinstaladas com `npm ci`.
 - **Pendente dela:** os 7 guias novos entrarem no app, somados aos 14 de antes.
 
+## 29/11/2026, parte 6: plano de crescimento orgânico, SEO e busca por IA ("o orgânico aqui precisa liderar")
+Sessão própria, ramo `site-organico`. Plano inteiro em `docs/seo/plano.md`, passo a passo das contas em `docs/seo/ligar-contas.md`, dados em `docs/seo/dados/`.
+- **Retrato:** o Google e o Bing têm **0 páginas** do Acervo no índice (`site:` vazio nos dois). O site está pronto por dentro (Lighthouse no celular 100 de desempenho, SEO e boas práticas) e invisível por fora: falta o Search Console, o Bing Webmaster e qualquer link de fora.
+- **Quem ganha hoje as 25 perguntas dos guias:** Serasa (13 vagas de top 5), Jus.com.br (11), Migalhas (8), Caixa (6), Meutudo (5). Cerca de um terço é empresa com produto por trás; das 12 páginas que ganham, 0 linkam a lei e só 2 respondem nas duas primeiras frases. As Visões gerais de IA do Google citam até blog de escritório e post de Facebook: estar no índice e responder direto já basta pra entrar na briga.
+- **Corrigido no código:** contraste do cinza claro (`--fraco-mais` 4,1:1 → 5,1:1) e da mensagem da lista de espera (acessibilidade 96 → 100); `lastmod` do sitemap deixa de ser data escrita à mão e sai dos guias e das novidades; `/prazos` vira `<table>` de verdade, mesmo visual; Dataset do `/prazos` com criador, data, cobertura e o `fontes.json` como download.
+- **Palavra-chave:** 7,7 mil buscas do autocompletar e 96 perguntas do "as pessoas também perguntam", cruzadas com o texto de cada guia; mapa por guia na seção 3.1 do plano. Maior grupo de busca sem resposta: pensão por morte (30 buscas no guia de quando alguém morre); depois, quanto custa o divórcio em cartório (24).
+- **Busca por IA:** o que tem prova é estar no índice (Google e Bing), fonte e número no texto (estudo de Princeton, até +41% de visibilidade), resposta no começo, data visível, menção de marca e quem responde pelo site. `llms.txt` e JSON-LD não têm prova de efeito: ficam, sem investir mais.
+- **Medir sem rastrear:** Search Console e Bing Webmaster (o Bing tem, desde fevereiro de 2026, o relatório AI Performance com as citações em IA por página). Leitura só quando ela pedir.
+- **Decidido por ela, mesmo dia: "Liga no pages.dev já", "depois migramos para o domínio".** Search Console verificado no `pages.dev` pelo arquivo `site/public/google2581875ec2b82496.html` (precisa ficar no site pra sempre), sitemap enviado, IndexNow com as 49 URLs (200). Publicado do ramo `site-organico` (já com a leva 4 do `main`), junto das correções da auditoria. Pedido de indexação barrado pela cota diária da conta Google; Bing esperando o login dela.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
+2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
