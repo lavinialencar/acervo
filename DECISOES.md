@@ -397,6 +397,13 @@ Pedido do coordenador do Acervo, com a fala dela ("e o que mais? bora evoluir"):
 - **Conferido no preview, em 375 px:** Central, lista vazia, guardar com validade e anexo, pendência na Central, caminho até o documento, abrir o arquivo, documento vencido e apagar até a Central vazia. Sem erro novo no console.
 - **Fica pro próximo passo:** câmera e galeria direto no app de loja (`expo-image-picker`, com o texto de permissão da Apple), a oferta da assinatura ao guardar o primeiro documento (`docs/loja/lancamento.md`), e o desenho à mão da tela vazia.
 
+## 29/11/2026, parte 23: web app primeiro, lojas depois
+Respostas dela à lista do que é dela, pelo coordenador do Acervo.
+- **Foco no web app** ("será focado em web app"): o Acervo estreia no navegador. D-U-N-S, contas Apple e Google, conta Expo e as chaves das lojas no RevenueCat saem da lista de agora e voltam quando o web app tiver venda. O que se perde e o que se ganha, com fonte, em `docs/loja/lancamento.md`, seção "Ordem nova".
+- **E-mail do RevenueCat confirmado** por ela ("confirmei o email"). O RevenueCat fica pras lojas.
+- **Código de ativação da Hotmart aprovado** ("sim", desenho da parte 19). Vira o jeito de cobrar na web: anual e vitalício pela Hotmart, com o afiliado de 40%.
+- **Aberto:** o mensal na web (só anual e vitalício, mensal pela Hotmart com 29% de taxa, ou mensal pela Stripe).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
