@@ -31,6 +31,14 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      titulo: "Criança com deficiência ligada ao vírus Zika: 20 dias",
+      tipoPrazo: "legal",
+      descricao: "No nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita ligada ao vírus Zika, a CLT amplia esses dias pra 20. A regra está em vigor desde julho de 2025.",
+      fonte: "CLT, art. 473, § 2º (Lei 15.156/2025)",
+      url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15156.htm",
+      consultadoEm: "2026-11-29",
+    },
+    {
       titulo: "Mais 15 dias, além dos 5",
       tipoPrazo: "legal",
       descricao: "Na empresa que aderiu ao programa, a licença-paternidade ganha mais 15 dias, além dos 5 da Constituição. Vale também pra quem adota ou obtém guarda judicial pra adoção de criança.",
@@ -204,5 +212,5 @@ export const guiaLicencaPaternidade: Guia = {
     },
   ],
   documentosProcurados: ["Certidão de nascimento do bebê","Na adoção: registro de adoção ou termo judicial de guarda","No Empresa Cidadã: o pedido dos 15 dias em até 2 dias úteis depois do parto","No Empresa Cidadã: comprovante de programa ou atividade sobre paternidade responsável","A partir de 2027: atestado médico com a data provável do parto, pra avisar a empresa 30 dias antes","Servidor federal: certidão ou aviso de nascimento, anexados no SouGov.br"],
-  naoVerificado: ["Como fica a licença de quem tem filho no fim de 2026 e continua de licença em 2027: a lei não diz.","Decreto que regulamente a Lei 15.371/2026: não achamos até 29/11/2026, o que não prova que não exista.","Página do INSS sobre o salário-paternidade e a carência exigida: não achamos nem lemos.","Se a contagem dos 5 dias exclui feriado ou começa no primeiro dia útil: não achamos norma sobre isso.","Se os servidores federais terão 10, 15 e 20 dias: a Lei 15.371 não altera a Lei 8.112.","Licença de servidor estadual e municipal.","Qual é o ano da meta fiscal que a lei chama de \"segundo ano\"."],
+  naoVerificado: ["Como a regra dos 20 dias pela síndrome do vírus Zika (CLT, art. 473, § 2º) convive com a lei nova a partir de 2027.","Como fica a licença de quem tem filho no fim de 2026 e continua de licença em 2027: a lei não diz.","Decreto que regulamente a Lei 15.371/2026: não achamos até 29/11/2026, o que não prova que não exista.","Página do INSS sobre o salário-paternidade e a carência exigida: não achamos nem lemos.","Se a contagem dos 5 dias exclui feriado ou começa no primeiro dia útil: não achamos norma sobre isso.","Se os servidores federais terão 10, 15 e 20 dias: a Lei 15.371 não altera a Lei 8.112.","Licença de servidor estadual e municipal.","Qual é o ano da meta fiscal que a lei chama de \"segundo ano\"."],
 };

@@ -32,7 +32,7 @@ export const guia: GuiaSite = {
     rotuloData: "Qual é a data do parto, ou a data provável?",
     nota: "O pedido de prorrogação e a estabilidade contam do parto. Os 120 dias da licença contam do dia em que ela começou, por isso o fim dela aparece sem data calculada. Nada sai do seu aparelho.",
     marcos: [
-      { quando: "de 28 dias antes até o parto", titulo: "Começar a licença-maternidade", tipoPrazo: "legal", ancora: "licenca" },
+      { quando: "28 dias antes", titulo: "Começar a licença-maternidade, a partir daqui e até o parto", tipoPrazo: "legal", ancora: "licenca" },
       { quando: "1 mês", meses: 1, titulo: "Pedir os 60 dias a mais, se a empresa aderiu ao Empresa Cidadã", tipoPrazo: "regulamento", ancora: "licenca" },
       { quando: "120 dias da licença", titulo: "Fim da licença-maternidade", tipoPrazo: "legal", ancora: "licenca" },
       { quando: "5 meses", meses: 5, titulo: "Fim da estabilidade no emprego", tipoPrazo: "legal", ancora: "trabalho" },
@@ -174,5 +174,5 @@ export const guia: GuiaSite = {
     "O projeto de lei que estenderia a estabilidade a contrato temporário ou intermitente (PL 3522/2025): não é lei, e não conferimos o andamento.",
     "A lista de documentos pra começar o pré-natal e fazer o Cartão SUS: vem de terceiros.",
   ],
-  relacionados: ["bebe-nasceu-registro-e-documentos"],
+  relacionados: ["bebe-nasceu-registro-e-documentos", "cartao-do-sus-como-tirar"],
 };

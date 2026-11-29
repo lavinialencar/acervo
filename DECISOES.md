@@ -243,6 +243,27 @@ Chat dedicado do app aberto a pedido dela ("abre o chat do app também"), trabal
 - Suíte: **141 testes** (eram 80), `tsc` limpo.
 - **Ainda abertos:** no web app, os cabeçalhos COOP/COEP no Cloudflare (o banco do navegador precisa), o manifesto pra instalar na tela de início e a publicação, que só sai com o "publica" dela. No app de loja, `ios.appleTeamId` (sai da conta Apple) e o SQLCipher (cifra do banco, decisão de 05/10/2026, antes de dado real).
 
+## 29/11/2026, parte 8: leva 5 do site e a trava do build ("Leva 5 e trava")
+PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, publicada e em PR.
+- **Escolha pelo autocompletar do Google** (mesmo script da parte 5): Bolsa Família (246 sugestões distintas), abono salarial (229), cartão do SUS (226), nova carteira de identidade (223), transferência de veículo (219), 13º salário (216), prova de vida do INSS (212), falta justificada (202). Regularizar CPF (178) ficou de reserva; conta pra menor (148) caiu de novo.
+- **8 guias novos, pesquisa lida na fonte em 29/11** (arquivo por tema em `docs/pesquisa/`): **198 passos, 198 lidos**. Site com **43 guias, 790 passos, 750 lidos, 209 links oficiais, 218 prazos**. Nenhum dos 8 está no app.
+- **Trava do build** (`site/scripts/conferir.mjs`, dentro do `npm run build` e sozinha em `npm run conferir`): lê o Markdown gerado de cada guia e quebra o build com travessão em qualquer texto (inclusive o que vem do app), frase de conselho, prazo da lei com fonte só de tribunal, desenho ou relacionado inexistente, novidade apontando pra guia inexistente e data de conferência no futuro. Avisa sem quebrar: rótulo longo na linha do tempo, título e descrição compridos, ordem repetida, passo lido sem link. Testada com um build adulterado (pegou os 3 erros plantados); no site real, 0 erro.
+- **Linha do tempo:** o campo de data só aparece quando algum marco dá pra calcular (6 guias mostravam o campo sem calcular nada); 6 rótulos longos dos guias antigos encurtados, com o "de quê" no título do marco.
+- **3 desenhos novos:** moedas, coração, sacola.
+- **Achados lidos na fonte e corrigidos:**
+  - Bolsa Família: o Decreto 13.120/2026 subiu os valores a partir de outubro de 2026 (R$ 164 por pessoa, complemento até R$ 691, primeira infância R$ 173, variável R$ 58; linha de renda segue R$ 218). A regra de proteção passou a 18 meses (Portaria MDS 1.191/2026). Calendário extraordinário de dezembro de 2026, de 10 a 14/12, pelo informe do MDS.
+  - Abono salarial: a EC 135/2024 trocou o limite de 2 salários mínimos por correção pelo INPC desde 2026, com piso de 1,5 salário mínimo; a Lei 7.998 ainda diz 2. Calendário fixo na Resolução Codefat 1.032/2025; saque de 2026 até 30/12/2026.
+  - 13º: o regulamento antigo (Decreto 57.155/1965) foi revogado pelo Decreto 10.854/2021; em 2026, 20/12 é domingo e não achamos norma sobre isso (fica em "não verificado").
+  - Contran: a Resolução 1.027/2026 revogou a 809/2020 (ATPV-e sem assinatura à mão; comunicação de venda automática com as duas assinaturas eletrônicas). Vistoria obrigatória e laudo de 30 dias pela Resolução 1.032/2026.
+  - SUS: Portaria GM/MS 12.263/2026, CPF como identificador preferencial e falta de documento não impede atendimento.
+  - Prova de vida: desde a Portaria MPS 723/2024 conta da última prova processada (a lei ainda fala no aniversário).
+  - Licença-paternidade: 20 dias pra criança com deficiência ligada ao Zika (CLT art. 473, § 2º, Lei 15.156/2025), acrescentado ao guia (e, depois do merge com a parte 7, como passo do app em `licencaPaternidade.ts`, que o site puxa com `de:`). A Lei 15.377/2026 obriga a empresa a avisar do direito de faltar pra exame preventivo de câncer.
+  - **Corrigido no app** (`perdaDocumentosGolpe.ts`): a 2ª via em São Paulo já sai como CIN e são 5 isenções (faltava erro de emissão); tirado o travessão do texto. (`mudancaEndereco.ts`): na mudança dentro da cidade, os 30 dias são pra comunicar o endereço, e o CRLV muda no próximo licenciamento (CTB art. 123, § 2º). Suíte 80/80, `tsc` limpo.
+  - **Corrigido no site:** guia do bebê com o CPF na certidão pela Lei 14.534/2023 (antes, terceiros); perdi meus documentos com as 5 isenções e o link pro guia da CIN.
+- **Bloqueios:** Caixa (laço de redirecionamento, de novo), DOU (404 em portarias do INSS e do MS; lidas em cópias oficiais do MS e páginas do INSS), Governo Digital (uma notícia pede login), Planalto pelo terminal (lido por citação literal).
+- **Publicado:** 57 URLs no sitemap, todas 200; IndexNow 200. Esse primeiro deploy saiu 5 minutos depois do deploy da sessão de SEO (parte 6) e tirou do ar o arquivo de verificação do Google; refeito com o ramo `site-organico` junto, e o arquivo voltou.
+- **Pendente dela:** os 8 guias da leva 5 entrarem no app (os 21 de antes entraram na parte 7).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

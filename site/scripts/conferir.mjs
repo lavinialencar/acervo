@@ -1,0 +1,122 @@
+// Trava do site: roda depois do `astro build` e quebra o build se um guia fere as regras
+// fixas do Acervo (DECISOES.md, 29/11/2026). Lê o Markdown gerado de cada guia
+// (dist/guias/<slug>.md, com tipo de prazo e fonte por passo) e o código-fonte dos guias.
+// Erro quebra o build; aviso só aparece. Uso: `npm run conferir` (ou dentro do `npm run build`).
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dist = process.env.CONFERIR_DIST ?? join(raiz, "dist");
+const erros = [];
+const avisos = [];
+const erro = (onde, msg) => erros.push(`${onde}: ${msg}`);
+const aviso = (onde, msg) => avisos.push(`${onde}: ${msg}`);
+
+if (!existsSync(join(dist, "guias"))) {
+  console.error("conferir: rode o build antes (dist/guias não existe)");
+  process.exit(1);
+}
+
+// 1. Travessão: nunca, em lugar nenhum do texto (regra dela).
+const TRAVESSAO = /[–—]/;
+// 2. Conselho: o site informa, não aconselha.
+const CONSELHO = [
+  /\bvocê deve\b/i, /\bvoce deve\b/i, /\bvale a pena\b/i, /\brecomendamos\b/i, /\baconselhamos\b/i,
+  /\bsugerimos\b/i, /\bo ideal é\b/i, /\bnão deixe de\b/i, /\bnão perca\b/i, /\bo melhor é\b/i,
+];
+// 3. Fonte que é tribunal nunca sustenta "prazo da lei" (súmula não é lei).
+const LEI = /\bLei\b|Lei Complementar|\bLC\b|\bCDC\b|\bCLT\b|\bCTB\b|Constituição|\bCF\b|\bADCT\b|Código|Decreto-Lei/;
+const TRIBUNAL = /súmula|\bSTJ\b|\bSTF\b|\bTST\b|\btese\b|\bADI\b|\bADPF\b|jurisprud|acórdão|tribunal/i;
+
+const hoje = new Date().toISOString().slice(0, 10);
+const srcGuias = join(raiz, "src", "guias");
+const arquivos = readdirSync(srcGuias).filter((f) => f.endsWith(".ts") && f !== "index.ts");
+const slugs = new Set(arquivos.map((f) => f.replace(/\.ts$/, "")));
+const desenhos = readFileSync(join(raiz, "src", "data", "desenhos.ts"), "utf8");
+const chavesDesenho = new Set([...desenhos.matchAll(/^\s{2}([a-z]+): \[/gm)].map((m) => m[1]));
+const ordens = new Map();
+
+for (const arq of arquivos) {
+  const slug = arq.replace(/\.ts$/, "");
+  const fonte = readFileSync(join(srcGuias, arq), "utf8");
+  const onde = `src/guias/${arq}`;
+
+  fonte.split("\n").forEach((linha, i) => {
+    if (TRAVESSAO.test(linha)) erro(`${onde}:${i + 1}`, "travessão (— ou –); use vírgula, dois-pontos ou ponto");
+  });
+
+  const desenho = fonte.match(/desenho:\s*"([^"]+)"/)?.[1];
+  if (desenho && !chavesDesenho.has(desenho)) erro(onde, `desenho "${desenho}" não existe em src/data/desenhos.ts`);
+
+  const rel = fonte.match(/relacionados:\s*\[([^\]]*)\]/)?.[1];
+  for (const r of rel ? [...rel.matchAll(/"([^"]+)"/g)].map((m) => m[1]) : []) {
+    if (!slugs.has(r)) erro(onde, `relacionado "${r}" não é guia do site`);
+  }
+
+  const ordem = fonte.match(/ordem:\s*(\d+)/)?.[1];
+  if (ordem) ordens.set(ordem, [...(ordens.get(ordem) ?? []), slug]);
+
+  const titulo = fonte.match(/tituloSeo:\s*"([^"]*)"/)?.[1] ?? "";
+  if (titulo.length > 65) aviso(onde, `tituloSeo com ${titulo.length} caracteres (alvo: até 60)`);
+  const descricao = fonte.match(/descricao:\s*"((?:[^"\\]|\\.)*)"/)?.[1] ?? "";
+  if (descricao.length > 165) aviso(onde, `descricao com ${descricao.length} caracteres (alvo: até 155)`);
+
+  // O Markdown gerado tem o texto final de cada passo, com tipo de prazo e fonte.
+  const md = join(dist, "guias", `${slug}.md`);
+  if (!existsSync(md)) { erro(onde, "o build não gerou dist/guias/" + slug + ".md"); continue; }
+  const texto = readFileSync(md, "utf8");
+  const linhas = texto.split("\n");
+
+  linhas.forEach((l, i) => {
+    if (TRAVESSAO.test(l)) erro(`${slug}.md:${i + 1}`, "travessão (— ou –) no texto final (pode vir do guia do app)");
+    for (const re of CONSELHO) if (re.test(l)) erro(`${slug}.md:${i + 1}`, `soa como conselho ("${l.match(re)[0]}"): o site informa, não aconselha`);
+  });
+
+  const conferido = texto.match(/Conferido na fonte oficial em: (\d{4}-\d{2}-\d{2})/)?.[1];
+  if (conferido && conferido > hoje) erro(onde, `conferidoEm ${conferido} está no futuro`);
+
+  // Rótulos da linha do tempo: curtos (o selo divide a linha com eles no celular).
+  for (const m of texto.matchAll(/^- \*\*(.+?)\*\*: /gm)) {
+    if (m[1].length > 24)
+      aviso(onde, `rótulo da linha do tempo longo: "${m[1]}" (${m[1].length} caracteres)`);
+  }
+
+  // Passos: bloco "### título" com "- Tipo de prazo:" e "- Fonte:".
+  let bloco = null;
+  let semLink = 0;
+  const fecha = () => {
+    if (!bloco || !bloco.tipo) return;
+    if (!bloco.fonte) erro(`${slug}.md:${bloco.linha}`, `passo "${bloco.titulo}" sem fonte`);
+    else if (/^prazo da lei/.test(bloco.tipo) && TRIBUNAL.test(bloco.fonte) && !LEI.test(bloco.fonte))
+      erro(`${slug}.md:${bloco.linha}`, `passo "${bloco.titulo}" marcado como prazo da lei com fonte só de tribunal: use "regulamento" ou "sem_prazo"`);
+    else if (/^prazo da lei/.test(bloco.tipo) && TRIBUNAL.test(bloco.fonte))
+      aviso(`${slug}.md:${bloco.linha}`, `passo "${bloco.titulo}" é prazo da lei com fonte mista (lei e tribunal): confira que a lei sustenta o prazo`);
+    else if (/lida na íntegra/.test(bloco.fonte) && !/https?:\/\//.test(bloco.fonte)) semLink++;
+  };
+  linhas.forEach((l, i) => {
+    if (l.startsWith("#")) { fecha(); bloco = l.startsWith("### ") ? { titulo: l.slice(4), linha: i + 1 } : null; return; }
+    if (!bloco) return;
+    if (l.startsWith("- Tipo de prazo: ")) bloco.tipo = l.slice(17);
+    if (l.startsWith("- Fonte: ")) bloco.fonte = l.slice(9);
+  });
+  fecha();
+  if (semLink) aviso(onde, `${semLink} passo(s) lido(s) sem link da fonte (vêm do app, que guarda só o nome da norma)`);
+}
+
+for (const [ordem, lista] of ordens) if (lista.length > 1) aviso("src/guias", `ordem ${ordem} repetida: ${lista.join(", ")}`);
+
+// Novidades e categorias: sem travessão, e todo guia citado existe.
+for (const arq of ["novidades.ts", "categorias.ts"]) {
+  const t = readFileSync(join(raiz, "src", "data", arq), "utf8");
+  t.split("\n").forEach((l, i) => { if (TRAVESSAO.test(l)) erro(`src/data/${arq}:${i + 1}`, "travessão (— ou –)"); });
+  if (arq === "novidades.ts")
+    for (const m of t.matchAll(/guias:\s*\[([^\]]*)\]/g))
+      for (const s of [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]))
+        if (!slugs.has(s)) erro(`src/data/${arq}`, `novidade cita "${s}", que não é guia do site`);
+}
+
+for (const a of avisos) console.warn("  aviso  " + a);
+for (const e of erros) console.error("  ERRO   " + e);
+console.log(`conferir: ${slugs.size} guias, ${erros.length} erro(s), ${avisos.length} aviso(s)`);
+process.exit(erros.length ? 1 : 0);

@@ -36,12 +36,12 @@ export const guia: GuiaSite = {
     rotuloData: "Quando o pedido saiu na Revista da Propriedade Industrial?",
     nota: "Só o prazo de oposição conta da publicação. Os outros dependem de uma exigência, de uma oposição, da decisão ou da concessão, por isso aparecem sem dia calculado. Nada sai do seu aparelho.",
     marcos: [
-      { quando: "5 dias, se houver exigência", titulo: "Cumprir a exigência formal, se houver", tipoPrazo: "regulamento", ancora: "exame" },
+      { quando: "5 dias", titulo: "Cumprir a exigência formal, se houver", tipoPrazo: "regulamento", ancora: "exame" },
       { quando: "60 dias", dias: 60, titulo: "Termina o prazo de oposição de terceiros", tipoPrazo: "regulamento", ancora: "exame" },
-      { quando: "60 dias, se houver oposição ou exigência", titulo: "Responder a oposição ou a exigência de mérito", tipoPrazo: "regulamento", ancora: "exame" },
+      { quando: "60 dias", titulo: "Responder a oposição ou a exigência de mérito, se houver", tipoPrazo: "regulamento", ancora: "exame" },
       { quando: "60 dias, se for negado", titulo: "Recorrer, se o pedido for negado", tipoPrazo: "regulamento", ancora: "exame" },
       { quando: "10 anos da concessão", titulo: "O registro vence: renovar no último ano", tipoPrazo: "legal", ancora: "renovacao" },
-      { quando: "6 meses depois do vencimento", titulo: "Último prazo pra renovar, com taxa adicional", tipoPrazo: "legal", ancora: "renovacao" },
+      { quando: "6 meses depois", titulo: "Último prazo pra renovar depois do vencimento, com taxa adicional", tipoPrazo: "legal", ancora: "renovacao" },
     ],
   },
   secoes: [
