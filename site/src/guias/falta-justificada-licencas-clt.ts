@@ -137,5 +137,5 @@ export const guia: GuiaSite = {
     "Como a ordem dos atestados da Lei 605/1949 é aplicada hoje.",
     "Como ficam, a partir de 2027, os 20 dias do caso do vírus Zika: a lei nova não reescreve essa regra.",
   ],
-  relacionados: ["licenca-paternidade-quantos-dias", "auxilio-por-incapacidade-pericia-inss", "direitos-da-gestante-e-pre-natal", "titulo-de-eleitor-tirar-e-regularizar", "o-que-fazer-quando-alguem-morre", "casamento-civil-documentos"],
+  relacionados: ["licenca-paternidade-quantos-dias", "fim-da-escala-6x1-o-que-muda", "auxilio-por-incapacidade-pericia-inss", "direitos-da-gestante-e-pre-natal", "titulo-de-eleitor-tirar-e-regularizar", "o-que-fazer-quando-alguem-morre", "casamento-civil-documentos"],
 };

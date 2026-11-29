@@ -156,5 +156,5 @@ export const guia: GuiaSite = {
     "Valor da multa em reais: a lei fala em BTN, índice que não existe mais, e não lemos a conversão.",
     "Outros descontos no 13º, como pensão alimentícia e empréstimo consignado.",
   ],
-  relacionados: ["rescisao-o-que-receber-e-prazo", "fgts-quando-posso-sacar", "imposto-de-renda-quem-precisa-declarar", "abono-salarial-pis-quem-tem-direito", "falta-justificada-licencas-clt", "bpc-loas-quem-tem-direito", "como-dar-entrada-na-aposentadoria"],
+  relacionados: ["rescisao-o-que-receber-e-prazo", "fim-da-escala-6x1-o-que-muda", "fgts-quando-posso-sacar", "imposto-de-renda-quem-precisa-declarar", "abono-salarial-pis-quem-tem-direito", "falta-justificada-licencas-clt", "bpc-loas-quem-tem-direito", "como-dar-entrada-na-aposentadoria"],
 };
