@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import ListaEspera from "../components/ListaEspera.astro";
 const dados = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
   operatingSystem: "Android, iOS", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
   description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." }];
@@ -14,7 +13,6 @@ const fotos = [
   <section class="miolo heroi">
     <h1>Sua papelada, em dia.</h1>
     <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido.</p>
-    <div class="espera-box"><ListaEspera origem="app" /></div>
   </section>
   <section class="miolo fotos" aria-label="Telas do app">
     {fotos.map(([f, alt]) => <figure><img src={`/app/${f}.jpg`} alt={alt} width="416" height="900" loading="lazy" decoding="async" /><figcaption>{alt}</figcaption></figure>)}

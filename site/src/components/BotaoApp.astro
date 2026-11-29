@@ -1,0 +1,11 @@
+---
+// Chamada pro app: leva pra página do app, ou abre o app no navegador quando APP_WEB_URL tiver o
+// endereço (src/data/config.ts). A lista de e-mail saiu do site (pedido dela, 29/11/2026: o app sai
+// junto com o site em público, então a chamada é pra página do app).
+import { APP_WEB_URL } from "../data/config";
+interface Props { texto?: string }
+const { texto } = Astro.props;
+const href = APP_WEB_URL || "/app";
+const rotulo = APP_WEB_URL ? "Abrir o app" : texto ?? "Conhecer o app";
+---
+<a class="botao" href={href}>{rotulo}<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
