@@ -157,7 +157,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "Página antiga ainda fala em 10 meses", texto: "As páginas de serviço do gov.br e a página do INSS da segurada especial ainda citam a carência de 10 meses. A norma do INSS em vigor diz que não se exige carência de nenhuma segurada nos pedidos desde 5 de abril de 2024." },
-    { titulo: "Sem carência, mas com qualidade de segurada", texto: "A isenção é da carência, não do vínculo com o INSS. No parto, na adoção ou na guarda, é preciso ser segurada ou ainda estar no período de graça." },
+    { titulo: "Sem carência, mas com qualidade de segurada", texto: "A isenção é da carência, não do vínculo com o INSS. No parto, na [adoção](/guias/adocao-como-adotar) ou na guarda, é preciso ser segurada ou ainda estar no período de graça." },
     { titulo: "O valor está no Meu INSS", texto: "O INSS calcula pelo cadastro de contribuições, o CNIS. A gente mostra a regra e não faz a conta de ninguém." },
     { titulo: "O pedido é gratuito", texto: "O serviço do gov.br diz que o pedido é gratuito e feito pela internet." },
   ],

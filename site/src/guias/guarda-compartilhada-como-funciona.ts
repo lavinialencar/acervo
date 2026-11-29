@@ -138,5 +138,5 @@ export const guia: GuiaSite = {
     "Se há exceção à exigência de advogado em algum juizado.",
     "Guarda de animais de estimação: fora deste guia.",
   ],
-  relacionados: ["pensao-alimenticia-como-pedir", "divorcio-extrajudicial", "uniao-estavel-como-fazer", "curatela-interdicao-como-pedir", "como-tirar-passaporte", "bebe-nasceu-registro-e-documentos"],
+  relacionados: ["pensao-alimenticia-como-pedir", "adocao-como-adotar", "divorcio-extrajudicial", "uniao-estavel-como-fazer", "curatela-interdicao-como-pedir", "como-tirar-passaporte", "bebe-nasceu-registro-e-documentos"],
 };

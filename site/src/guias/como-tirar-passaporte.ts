@@ -149,5 +149,5 @@ export const guia: GuiaSite = {
     "A autorização de viagem de criança ao exterior feita fora do passaporte, que segue outras normas.",
     "As regras do passaporte pedido no exterior, que são do Ministério das Relações Exteriores.",
   ],
-  relacionados: ["perdi-meus-documentos", "titulo-de-eleitor-tirar-e-regularizar", "golpe-do-pix-o-que-fazer", "segunda-via-de-certidao", "bebe-nasceu-registro-e-documentos"],
+  relacionados: ["perdi-meus-documentos", "alistamento-militar-prazo", "certidao-de-antecedentes-criminais", "titulo-de-eleitor-tirar-e-regularizar", "golpe-do-pix-o-que-fazer", "segunda-via-de-certidao", "bebe-nasceu-registro-e-documentos"],
 };

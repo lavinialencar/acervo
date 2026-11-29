@@ -163,5 +163,5 @@ export const guia: GuiaSite = {
     "O horário do Disque ANS: a página da ANS diz das 8h às 20h, e a cartilha de setembro de 2026 diz das 9h às 17h.",
     "Se alguma norma da ANS publicada depois de 21/10/2026 mudou os prazos deste guia.",
   ],
-  relacionados: ["como-cancelar-plano-ou-assinatura", "direitos-da-gestante-e-pre-natal", "bebe-nasceu-registro-e-documentos"],
+  relacionados: ["como-cancelar-plano-ou-assinatura", "juizado-especial-pequenas-causas", "direitos-da-gestante-e-pre-natal", "bebe-nasceu-registro-e-documentos"],
 };

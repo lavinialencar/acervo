@@ -153,7 +153,7 @@ export const guia: GuiaSite = {
     { titulo: "Mudou algo, atualiza", texto: "A renda que vale é a do cadastro. Nascimento, mudança de casa e renda nova entram no cadastro na prefeitura." },
   ],
   faq: [
-    { p: "Bolsa Família 2026: quem tem direito?", r: "A família inscrita no Cadastro Único com renda de até R$ 218 por pessoa por mês. Estar no cadastro não garante entrada na hora: o governo ajusta o número de famílias ao orçamento." },
+    { p: "Bolsa Família 2026: quem tem direito?", r: "A família inscrita no [Cadastro Único](/guias/cadastro-unico-como-fazer) com renda de até R$ 218 por pessoa por mês. Estar no cadastro não garante entrada na hora: o governo ajusta o número de famílias ao orçamento." },
     { p: "Bolsa Família: quem tem direito e qual o valor?", r: "Desde outubro de 2026, R$ 164 por pessoa, complemento pra família chegar a R$ 691, mais R$ 173 por criança de até 6 anos e R$ 58 por gestante, nutriz, criança ou adolescente de 7 a 17. O valor da sua família aparece no app Bolsa Família e no extrato." },
     { p: "Como se cadastrar no Bolsa Família?", r: "Pelo Cadastro Único, no posto de atendimento da prefeitura ou no CRAS. Vai o responsável pela família, com documento com foto, comprovante de endereço e o CPF de cada pessoa da família. É de graça." },
     { p: "Bolsa Família: como saber se fui aprovada?", r: "Quem entra recebe uma notificação no endereço do cadastro ou por outro meio do MDS. A situação do benefício aparece no app Bolsa Família. Dúvidas: Disque Social 121." },
@@ -170,5 +170,5 @@ export const guia: GuiaSite = {
     "Prazo exato pra atender a convocação do cadastro e prazo do recurso por condicionalidade: ficam em normas e calendários do MDS que não lemos.",
     "Página do Bolsa Família no site da Caixa: não abriu.",
   ],
-  relacionados: ["bpc-loas-quem-tem-direito", "bebe-nasceu-registro-e-documentos", "direitos-da-gestante-e-pre-natal", "seguro-desemprego-quem-tem-direito", "nova-carteira-de-identidade-cin"],
+  relacionados: ["bpc-loas-quem-tem-direito", "cadastro-unico-como-fazer", "bebe-nasceu-registro-e-documentos", "direitos-da-gestante-e-pre-natal", "seguro-desemprego-quem-tem-direito", "nova-carteira-de-identidade-cin"],
 };

@@ -118,7 +118,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "O prazo de 10 dias vale com aviso indenizado", texto: "O Ministério do Trabalho diz que os 10 dias corridos contam do fim do contrato, seja o [aviso prévio](/guias/aviso-previo-e-pedido-de-demissao) trabalhado ou pago sem trabalhar." },
-    { titulo: "Pediu demissão? Sem saque do FGTS", texto: "Quem pede demissão recebe saldo de salário, 13º e férias, mas não saca o FGTS, não tem a multa de 40% nem o [seguro-desemprego](/guias/seguro-desemprego-quem-tem-direito)." },
+    { titulo: "Pediu demissão? Sem saque do FGTS", texto: "Quem pede demissão recebe saldo de salário, 13º e [férias](/guias/ferias-clt-regras-e-prazos), mas não saca o FGTS, não tem a multa de 40% nem o [seguro-desemprego](/guias/seguro-desemprego-quem-tem-direito)." },
     { titulo: "Acordo tem metade da multa e nada de seguro", texto: "Na saída por acordo, a multa do [FGTS](/guias/fgts-quando-posso-sacar) e o aviso indenizado vêm pela metade, o saque é de até 80% e não há seguro-desemprego." },
     { titulo: "Saque-aniversário trava o saldo na demissão", texto: "Se você optou pelo saque-aniversário, na dispensa sem justa causa saca só a multa de 40%. O resto do saldo fica na conta." },
     { titulo: "2 anos pra cobrar na Justiça", texto: "Passados 2 anos do fim do contrato, não dá mais pra entrar com ação cobrando verba da rescisão." },
@@ -146,5 +146,5 @@ export const guia: GuiaSite = {
     "Culpa recíproca reconhecida pela Justiça: lemos só que a indenização cai pela metade e a multa do FGTS fica em 20%.",
     "Regras próprias do empregado doméstico e do trabalhador rural, e as estabilidades que impedem a dispensa, como a da gestante.",
   ],
-  relacionados: ["aviso-previo-e-pedido-de-demissao", "fgts-quando-posso-sacar", "seguro-desemprego-quem-tem-direito", "decimo-terceiro-salario-quando-cai"],
+  relacionados: ["aviso-previo-e-pedido-de-demissao", "demissao-por-justa-causa", "ferias-clt-regras-e-prazos", "fgts-quando-posso-sacar", "seguro-desemprego-quem-tem-direito", "decimo-terceiro-salario-quando-cai"],
 };

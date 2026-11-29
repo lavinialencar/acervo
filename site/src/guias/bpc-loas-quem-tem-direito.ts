@@ -134,7 +134,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "BPC não vira pensão", texto: "Quando a pessoa que recebe morre, o BPC acaba e não passa pra família. Só o valor que ficou sem receber em vida vai pros herdeiros." },
-    { titulo: "Cadastro velho pode suspender", texto: "Com o CadÚnico sem atualizar há mais de 24 meses, chega um aviso, e o prazo pra regularizar é de 45 ou 90 dias. Sem atualizar, o benefício é suspenso." },
+    { titulo: "Cadastro velho pode suspender", texto: "Com o [CadÚnico](/guias/cadastro-unico-como-fazer) sem atualizar há mais de 24 meses, chega um aviso, e o prazo pra regularizar é de 45 ou 90 dias. Sem atualizar, o benefício é suspenso." },
     { titulo: "Vale a renda maior", texto: "O INSS cruza o que foi declarado no CadÚnico com outros cadastros, e vale a informação de renda maior. A renda de todos que moram na casa entra na conta." },
     { titulo: "Trabalho remunerado suspende", texto: "Pra pessoa com deficiência, trabalho remunerado, inclusive como [MEI](/guias/virei-autonomo-mei-e-carne-leao), suspende o BPC. Aprendiz é a exceção, por até 2 anos." },
   ],
@@ -161,5 +161,5 @@ export const guia: GuiaSite = {
     "As regras do auxílio-inclusão, citado aqui só pelo nome.",
     "O prazo de resposta do pedido: a página do serviço estima até 45 dias, mas não lemos norma que fixe esse prazo.",
   ],
-  relacionados: ["bolsa-familia-quem-tem-direito", "auxilio-por-incapacidade-pericia-inss", "como-dar-entrada-na-aposentadoria", "curatela-interdicao-como-pedir"],
+  relacionados: ["bolsa-familia-quem-tem-direito", "cadastro-unico-como-fazer", "auxilio-por-incapacidade-pericia-inss", "como-dar-entrada-na-aposentadoria", "curatela-interdicao-como-pedir"],
 };

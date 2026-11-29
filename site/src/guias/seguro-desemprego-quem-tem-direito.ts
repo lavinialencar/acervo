@@ -137,5 +137,5 @@ export const guia: GuiaSite = {
     "As regras do seguro-defeso do pescador artesanal e do seguro do trabalhador resgatado, que têm normas próprias.",
     "A bolsa de qualificação, paga quando o contrato fica suspenso pra curso.",
   ],
-  relacionados: ["fgts-quando-posso-sacar", "rescisao-o-que-receber-e-prazo", "aviso-previo-e-pedido-de-demissao", "virei-autonomo-mei-e-carne-leao", "como-dar-entrada-na-aposentadoria"],
+  relacionados: ["fgts-quando-posso-sacar", "demissao-por-justa-causa", "rescisao-o-que-receber-e-prazo", "aviso-previo-e-pedido-de-demissao", "virei-autonomo-mei-e-carne-leao", "como-dar-entrada-na-aposentadoria"],
 };

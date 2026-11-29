@@ -134,5 +134,5 @@ export const guia: GuiaSite = {
     "Como é feita hoje a revisão do eleitorado com biometria.",
     "O que significa a situação \"suspenso\" no cadastro do TSE.",
   ],
-  relacionados: ["como-tirar-passaporte", "mudei-de-endereco", "perdi-meus-documentos", "segunda-via-de-certidao"],
+  relacionados: ["como-tirar-passaporte", "alistamento-militar-prazo", "mudei-de-endereco", "perdi-meus-documentos", "segunda-via-de-certidao"],
 };
