@@ -47,10 +47,10 @@ export const guiaFilho: Guia = {
       titulo: 'Licença e salário-maternidade',
       tipoPrazo: 'legal',
       descricao:
-        '120 dias (CLT art. 392). Empresa Cidadã soma 60 dias, se pedido até o fim do primeiro mês. Carência: o INSS vem dizendo que é isenta para todas as seguradas (IN 188/2025), mas o site de serviço do gov.br ainda cita 10 meses para individual, facultativa e segurada especial. Confirme no Meu INSS antes de decidir.',
-      fonte: 'CLT art. 392; IN INSS 188/2025',
-      consultadoEm: '2026-10-05',
-      naoVerificado: true,
+        '120 dias (CLT art. 392; Lei 8.213/1991, art. 71). Empresa Cidadã soma 60 dias, se pedido até o fim do primeiro mês. Carência: desde 5/4/2024, depois de o STF derrubar a exigência (ADI 2110), o salário-maternidade não exige carência de nenhuma segurada (IN PRES/INSS 128/2022, art. 195, VI); continua exigida a qualidade de segurada. A página de serviço do gov.br ainda cita 10 meses e está desatualizada.',
+      fonte: 'CLT art. 392; Lei 8.213/1991, art. 71; IN PRES/INSS 128/2022, art. 195, VI (IN 188/2025)',
+      url: 'https://portalin.inss.gov.br/in/113',
+      consultadoEm: '2026-11-29',
     },
     {
       titulo: 'Teste do pezinho',

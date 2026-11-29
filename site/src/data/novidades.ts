@@ -4,6 +4,42 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-11-29", tipo: "novo",
+    titulo: "8 guias novos: salário-maternidade, pensão por morte, usucapião e mais",
+    texto: "Salário-maternidade, pensão por morte, aviso prévio e pedido de demissão, compra com arrependimento ou defeito, curatela, guarda compartilhada, usucapião e corte de energia. São os assuntos com mais procura no Google que o site ainda não tinha, todos com a norma lida na fonte oficial.",
+    guias: ["salario-maternidade-quem-tem-direito", "pensao-por-morte-quem-tem-direito", "aviso-previo-e-pedido-de-demissao", "compra-arrependimento-e-produto-com-defeito", "curatela-interdicao-como-pedir", "guarda-compartilhada-como-funciona", "usucapiao-como-funciona", "corte-de-energia-falta-de-pagamento"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Pensão por morte: vitalícia a partir dos 45 anos, não dos 44",
+    texto: "Pra óbitos desde 2021, a duração da pensão do cônjuge segue a tabela da Portaria ME 424/2020: de 3 anos, pra quem tinha menos de 22, até a vida toda, pra quem tinha 45 ou mais. O guia de quando alguém morre e o app Acervo usavam a tabela antiga, escrita na lei, e foram corrigidos.",
+    guias: ["o-que-fazer-quando-alguem-morre", "pensao-por-morte-quem-tem-direito"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Salário-maternidade não exige carência de nenhuma segurada",
+    texto: "Desde 5 de abril de 2024, depois de o STF derrubar a exigência, o INSS não pede carência pro salário-maternidade (IN 128, art. 195, VI); continua exigida a qualidade de segurada. O guia do bebê dizia que as páginas oficiais não batiam; a página do gov.br que fala em 10 meses está desatualizada. Desde maio de 2026, quando o INSS paga direto, o prazo pra conceder é de 30 dias, e passado isso a concessão é provisória e automática (Lei 15.415/2026).",
+    guias: ["bebe-nasceu-registro-e-documentos", "salario-maternidade-quem-tem-direito"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Tarifa Social de energia: desconto de 100% até 80 kWh",
+    texto: "A Lei 15.235/2025 mudou a Tarifa Social: consumo de até 80 kWh por mês tem desconto de 100%, e acima disso não há desconto. Desde janeiro de 2026, famílias do Cadastro Único com renda entre meio e 1 salário mínimo por pessoa ficam isentas das quotas da CDE, um encargo da conta, no consumo de até 120 kWh por mês.",
+    guias: ["corte-de-energia-falta-de-pagamento"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Usucapião em cartório: regra nova do CNJ, sem ITBI e com defensor público",
+    texto: "O Provimento 65/2017 foi revogado; a usucapião em cartório segue o Código Nacional de Normas do CNJ (Provimento 149/2023). O cartório não exige o ITBI pra registrar, e o pedido pode ser feito com advogado ou defensor público.",
+    guias: ["usucapiao-como-funciona"],
+  },
+  {
+    data: "2026-11-29", tipo: "correcao",
+    titulo: "Desistir da compra: os 7 dias contam da assinatura ou do recebimento",
+    texto: "O guia de cancelar plano dizia \"o que vier depois\", o que não está no Código de Defesa do Consumidor. O prazo conta da assinatura ou do recebimento, conforme o caso; na compra pela internet, a Senacon diz que a referência é o recebimento, e o frete de volta não é pago por quem desiste.",
+    guias: ["como-cancelar-plano-ou-assinatura", "compra-arrependimento-e-produto-com-defeito"],
+  },
+  {
     data: "2026-11-29", tipo: "correcao",
     titulo: "Multa da PRF e do DNIT: a segunda instância não é o CETRAN",
     texto: "O guia dizia que todo recurso depois da JARI vai ao CETRAN. Pelo Código de Trânsito, art. 289, multa de órgão da União, como a PRF e o DNIT, vai a um colegiado especial de presidentes de JARI; o CETRAN julga a multa de órgão estadual ou municipal. Corrigido no site e no app. O guia também passou a dizer quando dá pra parcelar a multa no cartão.",
