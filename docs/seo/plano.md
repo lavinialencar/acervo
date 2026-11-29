@@ -4,6 +4,8 @@
 
 **Status: proposta, esperando o ok dela.** O que já foi feito está marcado [feito]. Decisões dela na seção 7.
 
+**29/11, 13h:** Search Console ligado e verificado no `pages.dev` (decisão dela: "Liga no pages.dev já", domínio próprio depois). Sitemap enviado. Pedido de indexação barrado pela cota diária da conta Google, volta amanhã. Bing esperando o login dela.
+
 Dados brutos desta pesquisa em `docs/seo/dados/` (autocompletar, perguntas do Google, intenções).
 
 ## 0. O retrato de hoje
@@ -52,7 +54,7 @@ Passo a passo mastigado em `docs/seo/ligar-contas.md`. Resumo:
 1. **Google Search Console:** cadastrar o site, verificar, mandar o sitemap, pedir indexação dos 10 guias com mais brecha.
 2. **Bing Webmaster Tools:** importar do Search Console. O Bing abastece o ChatGPT e o Copilot, e desde fevereiro de 2026 tem o relatório **AI Performance**, que mostra quantas vezes cada página foi citada pelas IAs da Microsoft.
 
-O jeito de verificar depende da decisão do domínio (seção 7, D1): com domínio próprio, a verificação é pelo DNS e vale pra sempre sem arquivo no site.
+[feito] Search Console verificado em 29/11 pelo arquivo `site/public/google2581875ec2b82496.html` (fica no site pra sempre; o Cloudflare responde o `.html` com redirecionamento 308 pro endereço sem extensão, e o Google aceitou assim). Quando migrar pro domínio próprio, a propriedade nova é verificada pelo DNS e o Search Console tem a ferramenta "Mudança de endereço".
 
 ## 2. Auditoria técnica
 
@@ -198,7 +200,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 
 | | Decisão | Recomendação | Por quê |
 |---|---|---|---|
-| D1 | **Domínio próprio agora?** | sim, antes de ligar as contas | **R$ 40 por ano** no registro.br [li na fonte](https://registro.br/dominio/valores/); com o domínio no Cloudflare (grátis), a verificação do Google é pelo DNS, vale pra sempre e nenhum deploy apaga; todo link e menção que vier já aponta pro endereço final; o `pages.dev` redireciona. Livres hoje: `acervodavida.com.br`, `acervoguias.com.br`, `appacervo.com.br`, `guiasacervo.com.br`, `usaacervo.com.br`. Já têm dono: `acervo.com.br`, `acervo.app.br`, `meuacervo.com.br`, `acervoapp.com.br`. O registro pede o CNPJ (Lavs) ou o CPF dela. |
+| D1 | **Domínio próprio** | decidido por ela em 29/11: depois; as contas foram ligadas no `pages.dev` | **R$ 40 por ano** no registro.br [li na fonte](https://registro.br/dominio/valores/); com o domínio no Cloudflare (grátis), a verificação do Google é pelo DNS, vale pra sempre e nenhum deploy apaga; todo link e menção que vier já aponta pro endereço final; o `pages.dev` redireciona. Livres hoje: `acervodavida.com.br`, `acervoguias.com.br`, `appacervo.com.br`, `guiasacervo.com.br`, `usaacervo.com.br`. Já têm dono: `acervo.com.br`, `acervo.app.br`, `meuacervo.com.br`, `acervoapp.com.br`. O registro pede o CNPJ (Lavs) ou o CPF dela. |
 | D2 | **Abrir o repositório no GitHub?** | sim | é o primeiro link de fora e destrava TabNews e listas; o código já é GPL. Antes de abrir: varredura do histórico atrás de chave ou segredo. |
 | D3 | **Quem aparece como responsável?** | página "Quem faz o Acervo" com a empresa (Lavs Criação e Tecnologia) e um e-mail de contato; o nome dela, só se ela quiser | tema de direito e dinheiro: o Google e as IAs pesam quem responde pelo conteúdo |
 | D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | sim; a leva 4 já está no `main` | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
@@ -207,9 +209,10 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 | D7 | **Contagem agregada no servidor** (visitas vindas de IA, sem cookie nem IP) | não agora | Search Console e Bing já respondem o essencial; reabrir se faltar número |
 
 ## 8. Ordem de execução
-1. D1 decidido → contas ligadas (seção 1) → pedir indexação dos 10 guias com mais brecha.
-2. D2 e D3 → post no TabNews.
-3. Leva de perguntas (D4) e os 5 títulos longos (a leva 4 já está no `main`).
-4. Leva 5 de guias novos (D5).
-5. Autoridade: Zenodo, Defensorias e faculdades, imprensa com o `/prazos`.
-6. Medir quando ela pedir; o que o Search Console mostrar decide a ordem seguinte.
+1. [feito] Search Console no `pages.dev` e sitemap enviado. Falta: pedir indexação dos 10 guias com mais brecha (a cota do dia estourou em 29/11) e o login dela no Bing.
+2. Migrar pro domínio próprio quando ela decidir: comprar, ligar no Cloudflare, redirecionar o `pages.dev` com 301, nova propriedade no Search Console pelo DNS e "Mudança de endereço".
+3. D2 e D3 → post no TabNews.
+4. Leva de perguntas (D4) e os 5 títulos longos (a leva 4 já está no `main`).
+5. Leva 5 de guias novos (D5).
+6. Autoridade: Zenodo, Defensorias e faculdades, imprensa com o `/prazos`.
+7. Medir quando ela pedir; o que o Search Console mostrar decide a ordem seguinte.

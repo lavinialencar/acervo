@@ -9,6 +9,11 @@ Analogia: o site é uma loja pronta numa rua que ainda não está no mapa. O Sea
 2. Ter 10 minutos: a parte dela são uns 6 cliques; no meio tem uma pausa de uns 5 minutos enquanto o arquivo de verificação vai pro ar.
 3. Ninguém precisa instalar nada nem colar código no site.
 
+## Estado em 29/11/2026
+1. [feito] Parte 1, passos 1 a 6: propriedade `https://acervo-1ys.pages.dev/` verificada pelo arquivo `google2581875ec2b82496.html`, sitemap enviado (o primeiro status foi "Não foi possível buscar", comum em propriedade nova; o arquivo abre certo pro robô do Google).
+2. Falta o passo 7 (pedir indexação): a cota diária da conta estourou em 29/11. Tentar de novo no dia seguinte.
+3. Falta a Parte 2 (Bing): entrar com a conta dela.
+
 ## Parte 1: Google Search Console
 1. Abrir https://search.google.com/search-console/welcome
 2. Na caixa da **direita**, "Prefixo do URL", colar `https://acervo-1ys.pages.dev/` e clicar **Continuar**. (A caixa da esquerda, "Domínio", não serve aqui: ela pede mexer no DNS, e o `pages.dev` não é nosso.)

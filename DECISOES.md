@@ -219,10 +219,11 @@ Sessão própria, ramo `site-organico`. Plano inteiro em `docs/seo/plano.md`, pa
 - **Palavra-chave:** 7,7 mil buscas do autocompletar e 96 perguntas do "as pessoas também perguntam", cruzadas com o texto de cada guia; mapa por guia na seção 3.1 do plano. Maior grupo de busca sem resposta: pensão por morte (30 buscas no guia de quando alguém morre); depois, quanto custa o divórcio em cartório (24).
 - **Busca por IA:** o que tem prova é estar no índice (Google e Bing), fonte e número no texto (estudo de Princeton, até +41% de visibilidade), resposta no começo, data visível, menção de marca e quem responde pelo site. `llms.txt` e JSON-LD não têm prova de efeito: ficam, sem investir mais.
 - **Medir sem rastrear:** Search Console e Bing Webmaster (o Bing tem, desde fevereiro de 2026, o relatório AI Performance com as citações em IA por página). Leitura só quando ela pedir.
+- **Decidido por ela, mesmo dia: "Liga no pages.dev já", "depois migramos para o domínio".** Search Console verificado no `pages.dev` pelo arquivo `site/public/google2581875ec2b82496.html` (precisa ficar no site pra sempre), sitemap enviado, IndexNow com as 49 URLs (200). Publicado do ramo `site-organico` (já com a leva 4 do `main`), junto das correções da auditoria. Pedido de indexação barrado pela cota diária da conta Google; Bing esperando o login dela.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
-2. **Crescimento orgânico (plano de 29/11, seção 7):** domínio próprio (R$ 40/ano no registro.br), abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
+2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
