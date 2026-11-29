@@ -10,6 +10,7 @@ import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
 import { guiaPorSlug, guias } from "../guias";
 import { coisaBoa } from "../data/momento";
+import { partes, semLinks } from "../lib/links";
 import "../styles/guia.css";
 
 interface Props { g: GuiaSite }
@@ -32,8 +33,11 @@ const chips = [
   { id: "perguntas", curto: "Perguntas" },
 ];
 const escolhidos = (g.relacionados ?? []).map(guiaPorSlug).filter(Boolean) as GuiaSite[];
-// completa com guias do mesmo assunto até 4, pra nenhum guia ficar sem caminho pro próximo
-const relacionados = [...escolhidos, ...guias.filter((x) => x.categoria === g.categoria && x.slug !== g.slug && !escolhidos.includes(x))].slice(0, 4);
+// Até 6: os escolhidos, depois os guias que apontam pra este (link de volta, pra guia novo
+// não ficar sem caminho de chegada), depois os do mesmo assunto.
+const voltam = guias.filter((x) => x.slug !== g.slug && !escolhidos.includes(x) && (x.relacionados ?? []).includes(g.slug));
+const mesmoAssunto = guias.filter((x) => x.categoria === g.categoria && x.slug !== g.slug && !escolhidos.includes(x) && !voltam.includes(x));
+const relacionados = [...escolhidos, ...voltam, ...mesmoAssunto].slice(0, 6);
 
 const dados = [
   {
@@ -70,7 +74,7 @@ const dados = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+    mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: semLinks(f.r) } })),
   },
   {
     "@context": "https://schema.org",
@@ -201,7 +205,7 @@ const dados = [
 
       <section class="cuidados" aria-labelledby="cuidados-t">
         <h2 id="cuidados-t">Cuidado com isso</h2>
-        <ul role="list">{g.cuidados.map((c) => <li><h3>{c.titulo}</h3><p>{c.texto}</p></li>)}</ul>
+        <ul role="list">{g.cuidados.map((c) => <li><h3>{c.titulo}</h3><p>{partes(c.texto).map((x) => x.slug ? <a href={`/guias/${x.slug}`}>{x.texto}</a> : x.texto)}</p></li>)}</ul>
       </section>
 
       <section id="perguntas" class="faq" aria-labelledby="perguntas-t">
@@ -210,7 +214,7 @@ const dados = [
           {g.faq.map((f) => (
             <details>
               <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
-              <p>{f.r}</p>
+              <p>{partes(f.r).map((x) => x.slug ? <a href={`/guias/${x.slug}`}>{x.texto}</a> : x.texto)}</p>
             </details>
           ))}
         </div>

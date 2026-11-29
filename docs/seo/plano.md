@@ -155,7 +155,7 @@ Na fila depois: corte de energia por falta de pagamento, alistamento militar, de
 | Estar no índice | Google: otimizar pra IA "ainda é SEO", precisa estar indexado [li na fonte](https://developers.google.com/search/docs/appearance/ai-features) | **0** páginas | contas, seção 1 |
 | Estar no índice do Bing | ChatGPT e Copilot usam o índice do Bing [terceiro](https://www.seroundtable.com/bing-powers-chatgpt-search-38345.html) | **0** | Bing Webmaster + IndexNow (já avisa a cada deploy) |
 | Fonte, número e citação no texto | estudo de Princeton (KDD 2024): a nota de visibilidade foi de 19,3 (texto comum) pra 24,6 citando fontes, 25,2 com estatística e 27,2 com citação literal, **até +41%**; pra página que estava em 5º, citar fontes subiu **115%** [li na fonte](https://arxiv.org/pdf/2311.09735) | todo passo tem a lei lida e o prazo em número | manter; é o ponto mais forte do Acervo |
-| Resposta direta no começo | **44,2%** das citações do ChatGPT saem do primeiro terço do texto [terceiro](https://searchengineland.com/chatgpt-citations-content-study-469483) | título é a pergunta, o resumo vem logo abaixo | revisar os 28 resumos: a 1ª frase responde o título? (leva de perguntas, D4) |
+| Resposta direta no começo | **44,2%** das citações do ChatGPT saem do primeiro terço do texto [terceiro](https://searchengineland.com/chatgpt-citations-content-study-469483) | título é a pergunta, o resumo vem logo abaixo | [feito] 29/11: 48 de 51 já respondiam nas 2 primeiras frases; os 3 que não respondiam (nome sujo, quando alguém morre, pensão por morte) foram reescritos |
 | Data visível e conteúdo novo | citações de IA são **25,7%** mais novas que o resultado comum [terceiro](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/) | "Conferido na fonte em" no topo, `/novidades` | quando a conferência semanal das fontes (tarefa que já existe, segunda 8h, só lê e avisa) confirmar que nada mudou, subir a data "conferido em" do guia |
 | Menção da marca na web | correlação **0,664** com aparecer nas Visões gerais de IA, mais que link (**0,326**); correlação, não causa [terceiro](https://ahrefs.com/blog/ai-overview-brand-correlation/) | **0** | seção 5 |
 | Quem é responsável (tema de dinheiro e direito) | diretriz dos avaliadores do Google: confiança é o fator central e o avaliador procura quem responde pelo site [li na fonte](https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf) | só "Acervo", sem página de quem faz | D3 |
@@ -203,8 +203,8 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 | D1 | **Domínio próprio** | decidido por ela em 29/11: depois; as contas foram ligadas no `pages.dev` | **R$ 40 por ano** no registro.br [li na fonte](https://registro.br/dominio/valores/); com o domínio no Cloudflare (grátis), a verificação do Google é pelo DNS, vale pra sempre e nenhum deploy apaga; todo link e menção que vier já aponta pro endereço final; o `pages.dev` redireciona. Livres hoje: `acervodavida.com.br`, `acervoguias.com.br`, `appacervo.com.br`, `guiasacervo.com.br`, `usaacervo.com.br`. Já têm dono: `acervo.com.br`, `acervo.app.br`, `meuacervo.com.br`, `acervoapp.com.br`. O registro pede o CNPJ (Lavs) ou o CPF dela. |
 | D2 | **Abrir o repositório no GitHub** | [feito] em 29/11, https://github.com/lavinialencar/acervo, com histórico limpo | é o primeiro link de fora e destrava TabNews e listas; o código já é GPL. Antes de abrir: varredura do histórico atrás de chave ou segredo. |
 | D3 | **Quem aparece como responsável?** | página "Quem faz o Acervo" com a empresa (Lavs Criação e Tecnologia) e um e-mail de contato; o nome dela, só se ela quiser | tema de direito e dinheiro: o Google e as IAs pesam quem responde pelo conteúdo |
-| D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | sim; a leva 4 já está no `main` | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
-| D5 | **Próximos guias pela procura** (3.2) | sim, numa leva 5 | |
+| D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | [feito] 29/11: 117 perguntas em 28 guias | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
+| D5 | **Próximos guias pela procura** (3.2) | [feito] os 7 da lista 3.2 estão no ar (51 guias em 29/11) | |
 | D6 | **Zenodo (DOI do `/prazos`)** | sim, depois de D1 | grátis, dado citável; a conta é dela |
 | D7 | **Contagem agregada no servidor** (visitas vindas de IA, sem cookie nem IP) | não agora | Search Console e Bing já respondem o essencial; reabrir se faltar número |
 
@@ -212,7 +212,8 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 1. [feito] Search Console no `pages.dev` e sitemap enviado. Bing ligado. Falta: pedir indexação dos 10 guias com mais brecha (a cota do dia estourou em 29/11) e ver o sitemap do Google sair de "Não foi possível buscar".
 2. Migrar pro domínio próprio quando ela decidir: comprar, ligar no Cloudflare, redirecionar o `pages.dev` com 301, nova propriedade no Search Console pelo DNS e "Mudança de endereço".
 3. D2 e D3 → post no TabNews.
-4. Leva de perguntas (D4) e os 5 títulos longos (a leva 4 já está no `main`).
-5. Leva 5 de guias novos (D5).
+4. [feito] Leva de perguntas (D4) e os 5 títulos longos.
+5. [feito] Guias novos pela procura (D5).
+5.1. [feito] 29/11: links entre guias dentro do texto (52) e "Veja também" com link de volta; nenhum guia fica sem link de chegada. Detalhe no DECISOES, parte 22.
 6. Autoridade: Zenodo, Defensorias e faculdades, imprensa com o `/prazos`.
 7. Medir quando ela pedir; o que o Search Console mostrar decide a ordem seguinte.

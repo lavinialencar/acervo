@@ -3,6 +3,7 @@
 import type { GuiaSite } from "../data/tipos";
 import { resolverPasso, rotuloPrazo } from "../data/tipos";
 import { categoriaPorSlug } from "../data/categorias";
+import { comLinksAbsolutos } from "./links";
 
 export function guiaEmMarkdown(g: GuiaSite, site: URL | undefined): string {
   const u = (p: string) => new URL(p, site).toString();
@@ -32,8 +33,8 @@ export function guiaEmMarkdown(g: GuiaSite, site: URL | undefined): string {
     });
   });
   L.push(`## ${g.checklist.titulo}`, "", ...g.checklist.itens.map((i) => `- ${i}`), "");
-  L.push("## Cuidados", "", ...g.cuidados.map((c) => `- **${c.titulo}.** ${c.texto}`), "");
-  L.push("## Perguntas frequentes", "", ...g.faq.flatMap((f) => [`### ${f.p}`, "", f.r, ""]));
+  L.push("## Cuidados", "", ...g.cuidados.map((c) => `- **${c.titulo}.** ${comLinksAbsolutos(c.texto, u("/").replace(/\/$/, ""))}`), "");
+  L.push("## Perguntas frequentes", "", ...g.faq.flatMap((f) => [`### ${f.p}`, "", comLinksAbsolutos(f.r, u("/").replace(/\/$/, "")), ""]));
   L.push("## Quando procurar ajuda", "", g.ajuda, "");
   if (g.naoVerificado?.length) L.push("## O que ainda não foi conferido", "", ...g.naoVerificado.map((x) => `- ${x}`), "");
   return L.join("\n");

@@ -129,7 +129,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "Prova de vida INSS: como fazer?", r: "Na maioria dos casos, o INSS faz sozinho, cruzando dados. Se você receber aviso, dá pra fazer no banco onde recebe, com documento oficial com foto, ou no site ou no aplicativo Meu INSS, por biometria facial." },
-    { p: "Prova de vida INSS: quem precisa fazer em 2026?", r: "Todo benefício ativo de longa duração, como aposentadoria, pensão e auxílio por incapacidade com mais de um ano. A pessoa precisa agir quando o INSS não a encontra nos dados e avisa, pelo WhatsApp do Governo do Brasil ou pelo banco." },
+    { p: "Prova de vida INSS: quem precisa fazer em 2026?", r: "Todo benefício ativo de longa duração, como aposentadoria, pensão e [auxílio por incapacidade](/guias/auxilio-por-incapacidade-pericia-inss) com mais de um ano. A pessoa precisa agir quando o INSS não a encontra nos dados e avisa, pelo WhatsApp do Governo do Brasil ou pelo banco." },
     { p: "Prova de vida INSS: como saber se preciso fazer?", r: "No Meu INSS, no serviço Prova de Vida, aparece a data da última prova de vida se a situação estiver regularizada. Também dá pra perguntar no 135, de segunda a sábado, das 7h às 22h." },
     { p: "Prova de vida INSS: como fazer pelo celular?", r: "Pelo aplicativo ou pelo site Meu INSS, por biometria facial. Não precisa ir a uma agência do INSS." },
     { p: "Prova de vida INSS para quem mora no exterior: como fazer?", r: "Uma vez por ano: atestado de vida no consulado, ou formulário do INSS assinado na frente de notário e apostilado, entre outras formas. O documento vale 90 dias e vai pelo Meu INSS ou pelos Correios, nunca por e-mail." },

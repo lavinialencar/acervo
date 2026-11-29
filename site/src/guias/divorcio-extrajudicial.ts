@@ -105,7 +105,7 @@ export const guia: GuiaSite = {
     { titulo: "A escritura de divórcio não é sigilosa", texto: "A resolução do CNJ diz que não há sigilo na escritura de divórcio. Se for preciso mostrar só uma parte, o casal pode pedir ao tabelião uma certidão por quesitos, só com os bens e obrigações que quiser mostrar." },
     { titulo: "O tabelião pode recusar", texto: "Se houver sinal de que um dos dois sai prejudicado, ou dúvida sobre a vontade de algum deles, o tabelião pode se negar a fazer a escritura, explicando por escrito." },
     { titulo: "Sem averbação, o registro não muda", texto: "Assinar a escritura não basta pro registro do casamento: o traslado precisa ser levado ao Cartório de Registro Civil onde o casamento foi registrado." },
-    { titulo: "União estável segue as mesmas regras", texto: "O fim de uma união estável de comum acordo também pode ser feito por escritura, com as mesmas regras do divórcio, no que couber." },
+    { titulo: "União estável segue as mesmas regras", texto: "O fim de uma [união estável](/guias/uniao-estavel-como-fazer) de comum acordo também pode ser feito por escritura, com as mesmas regras do divórcio, no que couber." },
   ],
   faq: [
     { p: "Divórcio extrajudicial com filho menor pode?", r: "Pode, desde 2024, se guarda, visitas e pensão do filho menor ou incapaz já tiverem sido resolvidas antes na Justiça. Isso é comprovado e fica escrito na escritura." },
