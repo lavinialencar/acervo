@@ -1,19 +1,13 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-// Conteúdo curado pelo Acervo. Guia só do site, todo passo inline. Os fatos vêm de
+// Conteúdo curado pelo Acervo. Os passos vêm de app/src/data/guias/licencaPaternidade.ts (fonte única desde 29/11/2026);
+// aqui fica só o que é do site (onde, selo de prazo, seções, perguntas). Os fatos vêm de
 // docs/pesquisa/guia-licenca-paternidade.md (normas lidas na fonte oficial em 29/11/2026: Lei 15.371/2026,
 // Lei 11.770/2008, CLT art. 473 pela Lei 14.457/2022, Lei 8.112/1990 e Decreto 8.737/2016 no Planalto;
 // ADCT art. 10 no texto atualizado da Câmara dos Deputados; tutorial do SouGov no gov.br).
 // O valor do salário-paternidade não é calculado aqui, de propósito. O que a pesquisa marcou como não verificado ficou em naoVerificado.
 import type { GuiaSite } from "../data/tipos";
+import { guiaLicencaPaternidade as app } from "../../../app/src/data/guias/licencaPaternidade";
 
-const D = "2026-11-29";
-const L15371 = (art: string) => ({ nome: `Lei 15.371/2026, ${art}`, url: "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm", consultadoEm: D, status: "lido" as const });
-const L11770 = (art: string) => ({ nome: `Lei 11.770/2008, ${art}`, url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm", consultadoEm: D, status: "lido" as const });
-const ADCT = { nome: "Constituição, ADCT, art. 10, § 1º", url: "https://www2.camara.leg.br/legin/fed/conadc/1988/constituicao.adct-1988-5-outubro-1988-322234-normaatualizada-pl.html", consultadoEm: D, status: "lido" as const };
-const CLT473 = { nome: "CLT, art. 473, caput (Decreto-Lei 229/1967) e III (Lei 14.457/2022)", url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm", consultadoEm: D, status: "lido" as const };
-const L8112 = { nome: "Lei 8.112/1990, art. 208", url: "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm", consultadoEm: D, status: "lido" as const };
-const DEC = (art: string) => ({ nome: `Decreto 8.737/2016, ${art}`, url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8737.htm", consultadoEm: D, status: "lido" as const });
-const SOUGOV = { nome: "Ministério da Gestão, tutorial \"Como solicitar licença paternidade\" (SouGov)", url: "https://www.gov.br/servicoscompartilhados/pt-br/servicos/catalogo-de-servicos/tutorial-como-solicitar-licenca-paternidade.pdf", consultadoEm: D, status: "lido" as const };
 const RH = { nome: "Setor de pessoal ou RH da empresa" };
 const SOUGOV_ONDE = { nome: "SouGov.br (site ou app), menu Solicitações", url: "https://sougov.sigepe.gov.br/sougov" };
 
@@ -21,6 +15,7 @@ export const guia: GuiaSite = {
   slug: "licenca-paternidade-quantos-dias",
   ordem: 32,
   categoria: "familia",
+  app,
   pergunta: "Licença-paternidade: quantos dias, em 2026 e a partir de 2027",
   tituloSeo: "Licença-paternidade: quantos dias em 2026 e 2027",
   descricao: "Até 31/12/2026, 5 dias. Pela Lei 15.371: 10 dias em 2027, 15 em 2028 e 20 em 2029, se a meta fiscal for cumprida. Empresa Cidadã soma 15 dias.",
@@ -52,20 +47,8 @@ export const guia: GuiaSite = {
       titulo: "Hoje: 5 dias, até 31/12/2026",
       intro: "Enquanto a lei nova não começa a valer, vale a regra da Constituição, com a contagem da CLT.",
       passos: [
-        {
-          titulo: "São 5 dias, pela Constituição",
-          texto: "A Constituição diz que a licença-paternidade é fixada em lei. Até essa lei existir, uma regra provisória dela fixa o prazo em cinco dias. Essa regra vale até 31/12/2026.",
-          prazo: "5 dias",
-          tipoPrazo: "legal",
-          fonte: ADCT,
-        },
-        {
-          titulo: "Na CLT, 5 dias consecutivos",
-          texto: "Pro empregado com carteira, a CLT diz que ele pode faltar sem prejuízo do salário por 5 dias consecutivos, em caso de nascimento de filho, adoção ou guarda compartilhada. Consecutivos quer dizer seguidos. A lei não fala em dias úteis.",
-          prazo: "5 dias seguidos",
-          tipoPrazo: "legal",
-          fonte: CLT473,
-        },
+        { de: "São 5 dias, pela Constituição", prazo: "5 dias" },
+        { de: "Na CLT, 5 dias consecutivos", prazo: "5 dias seguidos" },
       ],
     },
     {
@@ -74,35 +57,10 @@ export const guia: GuiaSite = {
       titulo: "Empresa Cidadã: mais 15 dias",
       intro: "O Empresa Cidadã é um programa ao qual a empresa adere se quiser. O RH da empresa sabe dizer se ela aderiu.",
       passos: [
-        {
-          titulo: "Mais 15 dias, além dos 5",
-          texto: "Na empresa que aderiu ao programa, a licença-paternidade ganha mais 15 dias, além dos 5 da Constituição. Vale também pra quem adota ou obtém guarda judicial pra adoção de criança.",
-          prazo: "+15 dias",
-          tipoPrazo: "legal",
-          onde: RH,
-          fonte: L11770("art. 1º, II e § 2º"),
-        },
-        {
-          titulo: "Pedir em até 2 dias úteis depois do parto",
-          texto: "Os 15 dias são garantidos se você pedir no prazo de 2 dias úteis depois do parto e comprovar que participou de programa ou atividade de orientação sobre paternidade responsável.",
-          prazo: "2 dias úteis após o parto",
-          tipoPrazo: "legal",
-          onde: RH,
-          documentos: ["Comprovante de participação em programa ou atividade de orientação sobre paternidade responsável"],
-          fonte: L11770("art. 1º, § 1º, II"),
-        },
-        {
-          titulo: "Durante a prorrogação, sem outro trabalho pago",
-          texto: "Nos 15 dias extras, você não pode ter nenhuma atividade remunerada, e a criança fica sob seus cuidados. Quem descumpre perde o direito à prorrogação.",
-          tipoPrazo: "sem_prazo",
-          fonte: L11770("art. 4º"),
-        },
-        {
-          titulo: "Em 2027, os 15 dias continuam",
-          texto: "A lei nova reescreve a regra do programa: os 15 dias passam a ser somados ao período obrigatório fixado em lei, e não mais aos 5 dias. A lei nova não mexe no prazo de 2 dias úteis pra pedir.",
-          tipoPrazo: "legal",
-          fonte: L15371("art. 10"),
-        },
+        { de: "Mais 15 dias, além dos 5", onde: RH, prazo: "+15 dias" },
+        { de: "Pedir em até 2 dias úteis depois do parto", onde: RH, prazo: "2 dias úteis após o parto" },
+        { de: "Durante a prorrogação, sem outro trabalho pago" },
+        { de: "Em 2027, os 15 dias continuam" },
       ],
     },
     {
@@ -111,43 +69,12 @@ export const guia: GuiaSite = {
       titulo: "O que muda a partir de 1º/01/2027",
       intro: "A Lei 15.371 foi assinada em 31/03/2026 e começa a valer em 1º de janeiro de 2027. Ela vale pro empregado com carteira e cria o salário-paternidade na Previdência.",
       passos: [
-        {
-          titulo: "10 dias em 2027, 15 em 2028 e 20 em 2029",
-          texto: "A duração total da licença passa a ser de 10 dias a partir de 1º/01/2027, de 15 dias a partir de 1º/01/2028 e de 20 dias a partir de 1º/01/2029.",
-          prazo: "10, 15 ou 20 dias",
-          tipoPrazo: "legal",
-          fonte: L15371("arts. 11 e 14"),
-        },
-        {
-          titulo: "Os 20 dias dependem da meta fiscal",
-          texto: "Os 20 dias só valem se for cumprida a meta fiscal da lei de diretrizes orçamentárias que a própria lei aponta. Se não for, os 20 dias só começam no segundo ano seguinte àquele em que a meta for cumprida.",
-          tipoPrazo: "legal",
-          fonte: L15371("art. 11, §§ 1º e 2º"),
-        },
-        {
-          titulo: "Vale pra nascimento, adoção e guarda pra adoção",
-          texto: "A licença é do empregado, no nascimento de filho, na adoção ou na guarda judicial pra adoção de criança ou adolescente, sem perder o emprego nem o salário. Também vale no parto antecipado e quando a mãe morre.",
-          tipoPrazo: "sem_prazo",
-          fonte: L15371("art. 2º, caput e § 6º"),
-        },
-        {
-          titulo: "Conta do dia do nascimento",
-          texto: "A licença conta da data do nascimento, da adoção ou da guarda. Se a mãe ou o bebê ficar internado por causa do parto, a licença é prorrogada pelo tempo da internação e volta a correr na última alta.",
-          tipoPrazo: "legal",
-          fonte: { ...L15371("art. 2º, § 1º"), nome: "Lei 15.371/2026, art. 2º, § 1º, e CLT, art. 392, § 8º (redação da Lei 15.371)" },
-        },
-        {
-          titulo: "Criança com deficiência: mais 1/3",
-          texto: "No nascimento ou na adoção de criança ou adolescente com deficiência, o período da licença aumenta 1/3.",
-          tipoPrazo: "legal",
-          fonte: L15371("art. 12"),
-        },
-        {
-          titulo: "Sem a mãe no registro, vale a licença-maternidade",
-          texto: "Quando a mãe não consta no registro de nascimento, ou quando só o pai adota ou obtém a guarda pra adoção, a licença-paternidade fica igual à licença-maternidade, na duração e na estabilidade.",
-          tipoPrazo: "legal",
-          fonte: { ...L15371("art. 6º"), nome: "CLT, art. 392-D (redação da Lei 15.371/2026)" },
-        },
+        { de: "10 dias em 2027, 15 em 2028 e 20 em 2029", prazo: "10, 15 ou 20 dias" },
+        { de: "Os 20 dias dependem da meta fiscal" },
+        { de: "Vale pra nascimento, adoção e guarda pra adoção" },
+        { de: "Conta do dia do nascimento" },
+        { de: "Criança com deficiência: mais 1/3" },
+        { de: "Sem a mãe no registro, vale a licença-maternidade" },
       ],
     },
     {
@@ -155,41 +82,11 @@ export const guia: GuiaSite = {
       curto: "Aviso e estabilidade",
       titulo: "Aviso à empresa e estabilidade (a partir de 2027)",
       passos: [
-        {
-          titulo: "Avisar a empresa 30 dias antes",
-          texto: "Você comunica à empresa o período da licença com pelo menos 30 dias de antecedência, junto com atestado médico da data provável do parto. Na adoção, vai a certidão da Vara da Infância com a previsão do termo de guarda. Depois, você entrega a certidão de nascimento ou o termo de guarda.",
-          prazo: "30 dias antes",
-          tipoPrazo: "legal",
-          onde: RH,
-          documentos: ["Atestado médico com a data provável do parto", "Na adoção: certidão da Vara da Infância e da Juventude", "Depois: certidão de nascimento ou termo judicial de guarda"],
-          fonte: L15371("art. 3º"),
-        },
-        {
-          titulo: "Parto antes da hora: afastamento na hora",
-          texto: "Se o parto for antecipado, o afastamento é imediato. Você avisa a empresa o quanto antes e entrega o documento depois.",
-          tipoPrazo: "legal",
-          fonte: L15371("art. 3º, § 2º"),
-        },
-        {
-          titulo: "Sem dispensa até 1 mês depois da licença",
-          texto: "A empresa não pode dispensar sem justa causa do início da licença até 1 mês depois do fim dela. Se o contrato for encerrado depois do aviso e antes de a licença começar, impedindo a licença, a lei manda indenizar em dobro esse período.",
-          prazo: "até 1 mês após o fim",
-          tipoPrazo: "legal",
-          fonte: L15371("art. 4º"),
-        },
-        {
-          titulo: "Férias logo depois da licença",
-          texto: "Você pode emendar as férias no fim da licença, se avisar com pelo menos 30 dias antes da data esperada do parto ou do termo de guarda. No parto antecipado, esse aviso é dispensado.",
-          prazo: "30 dias antes",
-          tipoPrazo: "legal",
-          fonte: { ...L15371("art. 6º"), nome: "CLT, art. 134, §§ 4º e 5º (redação da Lei 15.371/2026)" },
-        },
-        {
-          titulo: "Na licença, sem trabalho pago e cuidando da criança",
-          texto: "Durante o afastamento, você não pode ter atividade remunerada e participa dos cuidados e da convivência com a criança. A lei prevê suspender ou negar a licença em caso de violência doméstica ou abandono, nos termos de um regulamento.",
-          tipoPrazo: "sem_prazo",
-          fonte: L15371("art. 2º, §§ 2º e 3º"),
-        },
+        { de: "Avisar a empresa 30 dias antes", onde: RH, prazo: "30 dias antes" },
+        { de: "Parto antes da hora: afastamento na hora" },
+        { de: "Sem dispensa até 1 mês depois da licença", prazo: "até 1 mês após o fim" },
+        { de: "Férias logo depois da licença", prazo: "30 dias antes" },
+        { de: "Na licença, sem trabalho pago e cuidando da criança" },
       ],
     },
     {
@@ -198,25 +95,9 @@ export const guia: GuiaSite = {
       titulo: "Quem paga: o salário-paternidade (a partir de 2027)",
       intro: "A lei nova cria o salário-paternidade na Previdência Social. A gente não calcula o valor.",
       passos: [
-        {
-          titulo: "Empregado com carteira: a empresa paga",
-          texto: "Pro empregado, o salário-paternidade é igual à remuneração integral, proporcional aos dias. A empresa paga e depois é reembolsada, nos termos de um regulamento.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L15371("art. 8º"), nome: "Lei 8.213/1991, art. 73-D (incluído pela Lei 15.371/2026)" },
-        },
-        {
-          titulo: "Doméstico, avulso e outros segurados: a Previdência paga",
-          texto: "Pro empregado doméstico, o avulso, o empregado de MEI e os demais segurados, como o contribuinte individual e o facultativo, a Previdência paga direto.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L15371("art. 8º"), nome: "Lei 8.213/1991, arts. 73-D, § 3º, e 73-E (incluídos pela Lei 15.371/2026)" },
-        },
-        {
-          titulo: "Pago com a certidão e com o afastamento",
-          texto: "O pagamento depende da certidão de nascimento, do termo de adoção ou do termo de guarda, nos termos de um regulamento, e de você se afastar do trabalho. Pode ser recebido junto com o salário-maternidade pela mesma criança.",
-          tipoPrazo: "sem_prazo",
-          documentos: ["Certidão de nascimento, termo de adoção ou termo de guarda judicial"],
-          fonte: { ...L15371("art. 8º"), nome: "Lei 8.213/1991, arts. 73-A, 73-C e 73-F (incluídos pela Lei 15.371/2026)" },
-        },
+        { de: "Empregado com carteira: a empresa paga" },
+        { de: "Doméstico, avulso e outros segurados: a Previdência paga" },
+        { de: "Pago com a certidão e com o afastamento" },
       ],
     },
     {
@@ -225,28 +106,9 @@ export const guia: GuiaSite = {
       titulo: "Servidor público federal",
       intro: "Servidor federal segue a Lei 8.112. A lei nova não altera a Lei 8.112. Servidor estadual e municipal segue o estatuto do seu ente, que a gente não conferiu.",
       passos: [
-        {
-          titulo: "5 dias consecutivos",
-          texto: "Pelo nascimento ou pela adoção de filho, o servidor federal tem licença-paternidade de 5 dias consecutivos.",
-          prazo: "5 dias seguidos",
-          tipoPrazo: "legal",
-          fonte: L8112,
-        },
-        {
-          titulo: "Mais 15 dias, pedidos em 2 dias úteis",
-          texto: "A prorrogação de 15 dias é dada ao servidor que pedir no prazo de 2 dias úteis depois do nascimento ou da adoção. Ela começa no dia seguinte ao fim dos 5 dias. Na adoção, vale pra criança de até 12 anos incompletos. Durante a prorrogação, sem atividade remunerada.",
-          prazo: "2 dias úteis após o nascimento",
-          tipoPrazo: "regulamento",
-          fonte: DEC("arts. 2º e 3º"),
-        },
-        {
-          titulo: "O pedido é no SouGov",
-          texto: "No SouGov.br, em Solicitações, \"Licença Gestante / Paternidade / Adotante\", você informa a data do nascimento e o app já marca a prorrogação de 15 dias. Anexe a certidão de nascimento ou o aviso de nascimento.",
-          tipoPrazo: "sem_prazo",
-          onde: SOUGOV_ONDE,
-          documentos: ["Certidão de nascimento ou aviso de nascimento"],
-          fonte: SOUGOV,
-        },
+        { de: "5 dias consecutivos", prazo: "5 dias seguidos" },
+        { de: "Mais 15 dias, pedidos em 2 dias úteis", prazo: "2 dias úteis após o nascimento" },
+        { de: "O pedido é no SouGov", onde: SOUGOV_ONDE },
       ],
     },
   ],
