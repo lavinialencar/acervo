@@ -150,6 +150,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Cabeçalho do site | símbolo de 30 px e "acervo" | `papel` |
 | Tela do app | sem símbolo solto; o + é a marca em ação | `papel` |
 | Imagem de compartilhar (1200 por 630) | símbolo e nome no topo, título em Rubik, linha do tempo reta, desenho; sem faixa azul (o azul fica no nó) | `papel` |
+| Início do site | símbolo no cabeçalho; topo com 3 guias reais em abas, cada um com a linha do tempo reta (horizontal a partir de 1.100 px, vertical abaixo), a fonte lida e um botão; momentos por categoria com até 4 guias no computador e abre e fecha no celular (contorno, sem círculo cheio); um passo de verdade anotado com linha reta e nó azul | `papel`; cartões em `fosco` |
 | Mídia kit | página de marca com a linha do tempo como espinha (estrutura escolhida por ela entre três, travada; um tema só, claro, de propósito) | `papel` |
 
 **Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 16).

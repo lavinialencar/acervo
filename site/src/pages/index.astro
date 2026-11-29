@@ -104,7 +104,7 @@ const dados = [
           <div class="cat-lista">
             <ul role="list">
               {porCat(c.slug).map((g) => <li><a href={`/guias/${g.slug}`}>{g.pergunta}</a></li>)}
-              {porCat(c.slug).length > 4 && <li class="c-todos"><a href={`/categoria/${c.slug}`}>Ver os {porCat(c.slug).length} guias de {c.nome}<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>}
+              {porCat(c.slug).length > 4 && <li class="c-todos"><a href={`/categoria/${c.slug}`}>Ver os {porCat(c.slug).length} guias de {c.nome}</a></li>}
             </ul>
           </div>
         </details>
@@ -278,8 +278,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .grade-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));column-gap:36px;row-gap:44px;margin:36px 0 44px}
 .cat{border-top:1px solid var(--tinta);padding-top:18px}
 .cat li:nth-child(n+5):not(.c-todos){display:none}
-.c-todos a{display:flex!important;align-items:center;justify-content:space-between;gap:8px;color:var(--no-escuro)!important;font-weight:600!important}
-.c-todos svg{width:18px;height:18px;flex:none}
+.cat li.c-todos a{font-weight:600;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:.22em}
+.cat li.c-todos a:hover{color:var(--tinta);text-decoration-color:var(--tinta)}
 .cat summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;cursor:default}
 .cat summary::-webkit-details-marker{display:none}
 .c-q{width:52px;height:52px;border-radius:12px}
@@ -346,7 +346,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .topo-h{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:64px}
   .topo-txt h1{max-width:12ch}
   .demo{padding:4px 18px 20px}
-  .grade-cats{columns:1;margin-top:24px}
+  .grade-cats{display:block;margin-top:24px}
   .cat{margin:0 0 10px;border:1px solid var(--linha);border-radius:16px;padding:10px 12px}
   .cat summary{cursor:pointer;grid-template-columns:48px minmax(0,1fr) 32px}
   .c-q{width:48px;height:48px}
