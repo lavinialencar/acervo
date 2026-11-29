@@ -223,7 +223,7 @@ Chat dedicado do app aberto a pedido dela ("abre o chat do app também"), trabal
   - **Prazo automático só em 7**, onde o prazo conta mesmo da data que o app pergunta e vale pra todo mundo que usa o guia: rescisão (10 dias pra empresa pagar), CNH vencida (30 dias), auxílio por incapacidade (pedir até o 30º dia), casamento (certificado vale 90 dias), passaporte (taxa vale 5 anos), financiamento (15 dias da intimação) e título de eleitor (60 dias pra justificar). Seguro-desemprego e BPC ficam sem prazo automático porque o prazo muda conforme o caso (doméstico 90, carteira 120; município pequeno 45, grande 90); prazo em dias úteis também fica de fora (o modelo conta dias corridos).
   - O guia ganhou `perguntaData` (a pergunta da data ao marcar, ex.: "Qual é a data de validade da sua CNH?"), vinda do rótulo da linha do tempo do site.
   - Texto de loja atualizado pra 33 guias.
-- Suíte: **129 testes** (eram 80), `tsc` limpo.
+- Suíte: **130 testes** (eram 80), `tsc` limpo.
 - **Achados pro web app, ainda abertos:** no navegador o `Alert` do React Native não aparece (confirmação de apagar, "pendências criadas" e erros somem) e o seletor de data não aparece (marcar evento usa sempre a data de hoje); o banco do navegador precisa dos cabeçalhos COOP/COEP no Cloudflare; falta "Importar cópia" pra fechar o ciclo do backup. Pro app de loja: falta `ios.appleTeamId` (sai da conta Apple) e o SQLCipher (cifra do banco, decisão de 05/10/2026, antes de dado real).
 
 ## Decisões abertas
