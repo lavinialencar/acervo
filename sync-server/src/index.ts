@@ -76,7 +76,7 @@ async function pareamentoIniciar(request: Request, env: Env): Promise<Response> 
 
   const existente = await env.DB.prepare('SELECT id FROM households WHERE id = ?').bind(householdId).first();
   if (existente) {
-    return Response.json({ erro: 'Este código já tem uma casa, gere um código novo.' }, { status: 409 });
+    return Response.json({ erro: 'Este código já está em uso. Gere um código novo.' }, { status: 409 });
   }
 
   const agora = new Date().toISOString();
@@ -305,7 +305,7 @@ async function bloqueioPorPagamento(env: Env, householdId: string): Promise<Resp
     );
   }
   return Response.json(
-    { erro: 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos da casa.', codigo: 'sem_acesso' },
+    { erro: 'A sincronização é paga: assinatura ou vitalício, pra todos os aparelhos do seu Acervo.', codigo: 'sem_acesso' },
     { status: 402 }
   );
 }
