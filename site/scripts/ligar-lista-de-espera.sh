@@ -2,7 +2,8 @@
 # Liga a lista de espera do site do Acervo, num passo só, conferindo cada chave antes de gravar.
 # Rodar no Terminal, dentro de ~/Developer/acervo/site:   bash scripts/ligar-lista-de-espera.sh
 # Antes, criar no navegador (passo a passo em site/README.md, "Lista de espera"):
-#   1. Cloudflare > Turnstile > Add widget (hostname acervo-1ys.pages.dev): chave pública e chave secreta.
+#   1. Cloudflare > Turnstile > Add widget, com os dois hostnames, acervodocs.com e acervo-1ys.pages.dev
+#      (este pras prévias de cada deploy): chave pública e chave secreta.
 #   2. Brevo: a lista de contatos (número da lista) e o modelo de e-mail de confirmação (número do modelo).
 # Nada é gravado se alguma conferência falhar. As chaves secretas não aparecem na tela.
 set -euo pipefail
