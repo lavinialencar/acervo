@@ -4,6 +4,12 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Fim da escala 6x1: 2 dias de repouso a partir de dezembro de 2026",
+    texto: "A Emenda Constitucional 141, publicada em 16/10/2026, trocou o repouso semanal de 1 dia por 2 dias e baixa a jornada normal de 44 para 40 horas por semana, sem redução de salário. O repouso de 2 dias e o limite de 42 horas valem 2 meses depois da publicação; as 40 horas chegam 1 ano depois disso. Guia novo, com cada artigo da emenda.",
+    guias: ["fim-da-escala-6x1-o-que-muda", "ferias-clt-regras-e-prazos"],
+  },
+  {
     data: "2026-11-29", tipo: "novo",
     titulo: "8 guias novos: férias, justa causa, Cadastro Único, adoção e mais",
     texto: "Alistamento militar, certidão de antecedentes criminais, demissão por justa causa, férias CLT, revisão da aposentadoria, Cadastro Único, Juizado Especial (pequenas causas) e adoção. São os assuntos com mais procura no Google que o site ainda não tinha, todos com a norma lida na fonte oficial.",

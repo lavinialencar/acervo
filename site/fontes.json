@@ -2298,6 +2298,26 @@
         {
           "guia": "aviso-previo-e-pedido-de-demissao",
           "passo": "No mínimo 30 dias, pela Constituição"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Repouso semanal de 2 dias, um de preferência no domingo"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Jornada de até 8 horas por dia e 40 por semana"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Empregada e empregado doméstico também têm"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Escala com compensação, só por acordo ou convenção"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Regimes diferentes, só por lei"
         }
       ]
     },
@@ -7017,6 +7037,49 @@
         {
           "guia": "adocao-como-adotar",
           "passo": "Salário-maternidade pago pelo INSS"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+      "fonte": "Emenda Constitucional 141/2026, art. 2º e parágrafo único",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "O salário não pode cair, nem o piso"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Quem já trabalha até 40 horas não tem a jornada reduzida"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Desde 16/10/2026: a regra do salário"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "2 meses depois: 2 dias de repouso"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "2 meses depois: jornada de até 42 horas"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "1 ano depois disso: jornada de até 40 horas"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Convenção ou acordo coletivo contrário perde efeito"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "Diploma e salário alto: sem controle de jornada, com os 2 dias"
+        },
+        {
+          "guia": "fim-da-escala-6x1-o-que-muda",
+          "passo": "MEI e pequenas empresas: transição por lei complementar"
         }
       ]
     }
@@ -20981,6 +21044,162 @@
         "Norma específica sobre adoção por casal do mesmo sexo: não lemos.",
         "Se os 15 dias pra propor a ação valem em todo caso de adoção: a regra está no artigo da entrega voluntária, e o CNJ a repete pra todos.",
         "De quando contam os 120 dias da habilitação: a lei não diz."
+      ]
+    },
+    {
+      "guia": "fim-da-escala-6x1-o-que-muda",
+      "titulo": "Fim da escala 6x1: o que muda e quando começa a valer",
+      "url": "https://acervo-1ys.pages.dev/guias/fim-da-escala-6x1-o-que-muda",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Repouso semanal de 2 dias, um de preferência no domingo",
+          "sustenta": "Antes, a Constituição garantia um repouso semanal remunerado, de preferência no domingo. Agora são 2 dias de repouso semanal remunerado, um deles de preferência no domingo.",
+          "prazo": "dezembro de 2026",
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, art. 7º, XV, na redação da Emenda Constitucional 141/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Jornada de até 8 horas por dia e 40 por semana",
+          "sustenta": "O limite da jornada normal passou de 8 horas por dia e 44 por semana para 8 horas por dia e 40 por semana. A compensação de horários e a redução da jornada por acordo ou convenção coletiva continuam permitidas. As 40 horas chegam em etapas.",
+          "prazo": "em etapas",
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, art. 7º, XIII, na redação da Emenda Constitucional 141/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O salário não pode cair, nem o piso",
+          "sustenta": "A jornada menor e os 2 dias de repouso valem pros contratos de trabalho que já existem e entram sem qualquer redução de salário. A regra vale também pro piso salarial da categoria.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Emenda Constitucional 141/2026, art. 2º e parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem já trabalha até 40 horas não tem a jornada reduzida",
+          "sustenta": "A emenda não reduz na mesma proporção a jornada de quem já tem 40 horas por semana ou menos. O repouso de 2 dias vale pra essa pessoa também.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Emenda Constitucional 141/2026, art. 4º, e Constituição, art. 7º, XV",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empregada e empregado doméstico também têm",
+          "sustenta": "A lista de direitos dos trabalhadores domésticos, no § 1º do art. 7º, inclui o inciso XIII, da jornada, e o XV, do repouso semanal.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 7º, § 1º, na redação da Emenda Constitucional 141/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desde 16/10/2026: a regra do salário",
+          "sustenta": "A emenda foi publicada no Diário Oficial de 16/10/2026, em edição extra, e vale desde então, com duas esperas: o repouso de 2 dias, que começa 2 meses depois, e as horas, que caem em etapas. A proibição de reduzir o salário já vale.",
+          "prazo": "desde 16/10/2026",
+          "tipoPrazo": "legal",
+          "fonte": "Emenda Constitucional 141/2026, art. 10, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "2 meses depois: 2 dias de repouso",
+          "sustenta": "O repouso semanal de 2 dias vale depois de passados 2 meses da publicação, em dezembro de 2026.",
+          "prazo": "dezembro de 2026",
+          "tipoPrazo": "legal",
+          "fonte": "Emenda Constitucional 141/2026, art. 10, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "2 meses depois: jornada de até 42 horas",
+          "sustenta": "A redução para 40 horas é feita aos poucos. Na primeira etapa, 2 meses depois da publicação, a jornada normal não pode passar de 42 horas por semana.",
+          "prazo": "dezembro de 2026",
+          "tipoPrazo": "legal",
+          "fonte": "Emenda Constitucional 141/2026, art. 6º, caput e I",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "1 ano depois disso: jornada de até 40 horas",
+          "sustenta": "Na segunda etapa, 1 ano depois do fim do prazo da primeira, a jornada normal não pode passar de 40 horas por semana.",
+          "prazo": "dezembro de 2027",
+          "tipoPrazo": "legal",
+          "fonte": "Emenda Constitucional 141/2026, art. 6º, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Convenção ou acordo coletivo contrário perde efeito",
+          "sustenta": "Passados 2 meses da publicação, as cláusulas de convenção e de acordo coletivo sobre duração do trabalho e repouso semanal que não combinam com a emenda ficam sem efeito.",
+          "prazo": "dezembro de 2026",
+          "tipoPrazo": "legal",
+          "fonte": "Emenda Constitucional 141/2026, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Escala com compensação, só por acordo ou convenção",
+          "sustenta": "Acordo ou convenção coletiva pode, como exceção, montar um regime de compensação que garanta, na média, 2 dias de repouso por semana dentro do mês, com pelo menos 1 dia de folga em cada semana de trabalho. Ou seja: com acordo coletivo, pode haver semana com 1 dia de folga, se o mês fechar a média de 2.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 7º, § 2º, na redação da Emenda Constitucional 141/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Regimes diferentes, só por lei",
+          "sustenta": "Uma lei pode dizer em que casos a jornada e o repouso seguem regimes diferentes, respeitando os limites dos incisos XIII, XIV e XV do art. 7º.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Constituição, art. 7º, § 3º, na redação da Emenda Constitucional 141/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Diploma e salário alto: sem controle de jornada, com os 2 dias",
+          "sustenta": "Pra quem tem diploma de nível superior e ganha por mês 2,5 vezes o teto dos benefícios do INSS ou mais, as regras de duração e controle de jornada não se aplicam, a não ser que a empresa queira ou que acordo ou convenção coletiva preveja. O repouso de 2 dias e a regra da compensação continuam valendo. Isso não vale pra empregado público.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Emenda Constitucional 141/2026, art. 8º, caput e § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "MEI e pequenas empresas: transição por lei complementar",
+          "sustenta": "A emenda deixa uma lei complementar criar medidas de transição pro microempreendedor individual, a microempresa e a empresa de pequeno porte, ligadas à manutenção do emprego.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Emenda Constitucional 141/2026, art. 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O dia exato em que terminam os 2 meses e o 1 ano: a emenda conta da publicação e não escreve o dia.",
+        "Se já existe a lei complementar do art. 5º, com medidas de transição pra MEI, microempresa e empresa de pequeno porte.",
+        "Lei nova que mude a CLT (arts. 58, 59-A e 67) pra combinar com a emenda: não achamos até 29/11/2026.",
+        "Como fica a escala 12x36 da CLT (art. 59-A): a emenda não cita.",
+        "Como fica a proibição de começar as férias nos 2 dias antes do repouso semanal (CLT, art. 134, § 3º).",
+        "Contratos de empresas com o poder público (art. 9º da emenda): não detalhamos."
       ]
     }
   ]
