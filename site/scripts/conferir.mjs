@@ -2,7 +2,7 @@
 // fixas do Acervo (DECISOES.md, 29/11/2026). Lê o Markdown gerado de cada guia
 // (dist/guias/<slug>.md, com tipo de prazo e fonte por passo) e o código-fonte dos guias.
 // Erro quebra o build; aviso só aparece. Uso: `npm run conferir` (ou dentro do `npm run build`).
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -128,7 +128,39 @@ for (const arq of ["novidades.ts", "categorias.ts"]) {
         if (!slugs.has(s)) erro(`src/data/${arq}`, `novidade cita "${s}", que não é guia do site`);
 }
 
+// Todas as páginas do build: link interno e âncora que não levam a lugar nenhum, e o básico de cada página
+// (idioma, título, descrição, um <h1> só, imagem com alt). Arquivo de verificação do Google não é página.
+const paginas = [];
+const anda = (d) => { for (const f of readdirSync(d, { withFileTypes: true })) { const p = join(d, f.name); if (f.isDirectory()) anda(p); else if (f.name.endsWith(".html") && !/^google[0-9a-f]+\.html$/.test(f.name)) paginas.push(p); } };
+anda(dist);
+const idsDe = new Map(paginas.map((p) => [p, new Set([...readFileSync(p, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+const destino = (u) => {
+  const c = u.split("#")[0].split("?")[0];
+  return [join(dist, c), join(dist, c + ".html"), join(dist, c, "index.html")].find((x) => existsSync(x) && statSync(x).isFile()) || null;
+};
+let links = 0;
+for (const p of paginas) {
+  const h = readFileSync(p, "utf8");
+  const pag = "/" + p.slice(dist.length + 1).replace(/\.html$/, "").replace(/(^|\/)index$/, "");
+  if (!/<html[^>]*\slang="pt-BR"/.test(h)) erro(pag, 'página sem lang="pt-BR"');
+  if (!/<title>[^<]+<\/title>/.test(h)) erro(pag, "página sem <title>");
+  if (!/<meta name="description" content="[^"]{20,}"/.test(h)) erro(pag, "página sem descrição");
+  const h1 = (h.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) erro(pag, `${h1} títulos <h1> (o certo é 1)`);
+  for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) erro(pag, "imagem sem alt");
+  for (const m of h.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    const u = m[1];
+    if (u.startsWith("#")) { if (u.length > 1 && !idsDe.get(p).has(decodeURIComponent(u.slice(1)))) erro(pag, `âncora quebrada ${u}`); continue; }
+    if (!u.startsWith("/") || u.startsWith("//")) continue;
+    links++;
+    const a = destino(u);
+    if (!a) { erro(pag, `link interno quebrado ${u}`); continue; }
+    const hash = u.split("#")[1];
+    if (hash && idsDe.has(a) && !idsDe.get(a).has(decodeURIComponent(hash))) erro(pag, `âncora quebrada ${u}`);
+  }
+}
+
 for (const a of avisos) console.warn("  aviso  " + a);
 for (const e of erros) console.error("  ERRO   " + e);
-console.log(`conferir: ${slugs.size} guias, ${erros.length} erro(s), ${avisos.length} aviso(s)`);
+console.log(`conferir: ${slugs.size} guias, ${paginas.length} páginas, ${links} links internos, ${erros.length} erro(s), ${avisos.length} aviso(s)`);
 process.exit(erros.length ? 1 : 0);

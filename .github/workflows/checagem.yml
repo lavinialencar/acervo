@@ -56,4 +56,6 @@ jobs:
         run: npm ci --no-audit --no-fund
         working-directory: app
       - run: npm ci --no-audit --no-fund
+      - name: Testes da lista de espera
+        run: npm test
       - run: npm run build

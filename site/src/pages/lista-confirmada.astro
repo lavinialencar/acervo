@@ -1,0 +1,13 @@
+---
+// Pra onde o Brevo manda a pessoa depois que ela clica no link de confirmação da lista de espera
+// (redirectionUrl em functions/api/espera.js). Fora do índice e do sitemap.
+import Base from "../layouts/Base.astro";
+---
+<Base titulo="E-mail confirmado · Acervo" descricao="Seu e-mail está na lista de espera do app Acervo." caminho="/lista-confirmada" semIndex>
+  <div class="miolo t">
+    <h1>Pronto, você está na lista.</h1>
+    <p>Quando o Acervo chegar na App Store e no Google Play, você recebe um e-mail. Enquanto isso, os guias estão todos abertos aqui.</p>
+    <a class="botao" href="/guias">Ver os guias</a>
+  </div>
+</Base>
+<style>.t{padding:96px 24px}h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.04em;max-width:16ch}p{color:var(--fraco);font-size:19px;margin:18px 0 26px;max-width:52ch}</style>
