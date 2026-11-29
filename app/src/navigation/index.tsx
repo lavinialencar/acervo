@@ -4,7 +4,7 @@ import { NavigationContainer, createNavigationContainerRef } from '@react-naviga
 import * as Notifications from 'expo-notifications';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Ionicons } from '@expo/vector-icons';
+import { IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
 import { CentralScreen } from '../screens/CentralScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
 import { GuiaDetalheScreen } from '../screens/GuiaDetalheScreen';
@@ -20,11 +20,13 @@ const Tab = createBottomTabNavigator<TabParamList>();
 
 type NomeAba = keyof TabParamList;
 
-const ICONE: Record<NomeAba, { ativo: keyof typeof Ionicons.glyphMap; inativo: keyof typeof Ionicons.glyphMap }> = {
-  Central: { ativo: 'home', inativo: 'home-outline' },
-  Guias: { ativo: 'list', inativo: 'list-outline' },
-  FichaEmergencia: { ativo: 'medkit', inativo: 'medkit-outline' },
-  Ajustes: { ativo: 'settings', inativo: 'settings-outline' },
+// Ícones com traço à mão (DESIGN.md V2, seção 7): 26 px, ativa em azul,
+// inativa em cinza. O desenho é o mesmo nos dois estados; muda só a cor.
+const ICONE: Record<NomeAba, typeof IconeCentral> = {
+  Central: IconeCentral,
+  Guias: IconeGuias,
+  FichaEmergencia: IconeFicha,
+  Ajustes: IconeAjustes,
 };
 
 const ROTULO: Record<NomeAba, string> = {
@@ -53,9 +55,9 @@ function Abas() {
           paddingBottom: 10,
           paddingTop: 6,
         },
-        tabBarIcon: ({ focused, color }) => {
-          const nomes = ICONE[route.name as NomeAba];
-          return <Ionicons name={focused ? nomes.ativo : nomes.inativo} size={22} color={color} />;
+        tabBarIcon: ({ color }) => {
+          const Icone = ICONE[route.name as NomeAba];
+          return <Icone corTraco={color} tamanho={26} />;
         },
       })}
     >

@@ -4,6 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { listarPendencias, PendenciaRow } from '../db';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
+import { IconeMais } from '../components/Icones';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
@@ -94,15 +95,15 @@ export function CentralScreen() {
       />
 
       {/* O + é a marca em ação (DESIGN.md V2, seções 7 e 9): marcar o que
-          aconteceu. Azul cheio, sem sombra, o único botão cheio da tela. */}
+          aconteceu. Azul cheio, sem sombra, o único botão cheio da tela, com o
+          + desenhado à mão em branco. */}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Marcar algo que aconteceu"
         style={({ pressed }) => [styles.mais, pressed && { backgroundColor: cor.noEscuro }]}
         onPress={() => navigation.navigate('Guias')}
       >
-        <View style={styles.maisHorizontal} />
-        <View style={styles.maisVertical} />
+        <IconeMais corTraco={cor.papel} tamanho={30} />
       </Pressable>
     </View>
   );
@@ -160,6 +161,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  maisHorizontal: { position: 'absolute', width: 22, height: 2.5, borderRadius: 2, backgroundColor: cor.papel },
-  maisVertical: { position: 'absolute', width: 2.5, height: 22, borderRadius: 2, backgroundColor: cor.papel },
 });
