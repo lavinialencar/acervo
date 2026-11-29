@@ -43,14 +43,14 @@ function Abas() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: cor.no,
-        tabBarInactiveTintColor: cor.textoFracoMais,
-        tabBarLabelStyle: { fontFamily: fonte.semiNegrito, fontSize: 10.5, marginTop: -2 },
+        tabBarInactiveTintColor: cor.fraco,
+        tabBarLabelStyle: { fontFamily: fonte.semiNegrito, fontSize: 11, lineHeight: 15, flexShrink: 0 },
         tabBarStyle: {
           backgroundColor: cor.papel,
           borderTopColor: cor.linha,
           borderTopWidth: 1,
-          height: 58,
-          paddingBottom: 6,
+          height: 64,
+          paddingBottom: 10,
           paddingTop: 6,
         },
         tabBarIcon: ({ focused, color }) => {
@@ -93,7 +93,13 @@ export function Navegacao() {
 
   return (
     <NavigationContainer ref={navegacaoRef}>
-      <Stack.Navigator>
+      <Stack.Navigator
+        screenOptions={{
+          headerTitleStyle: { fontFamily: fonte.semiNegrito, fontSize: 16, color: cor.tinta },
+          headerTintColor: cor.tinta,
+          contentStyle: { backgroundColor: cor.papel },
+        }}
+      >
         <Stack.Screen name="Abas" component={Abas} options={{ headerShown: false }} />
         <Stack.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} options={{ title: '' }} />
         <Stack.Screen

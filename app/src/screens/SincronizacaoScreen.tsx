@@ -10,7 +10,7 @@ import {
   desparear,
 } from '../sync/clienteSync';
 import { atualizarAvisos } from '../avisos';
-import { cor, fonte, raio } from '../theme/tokens';
+import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 type Modo = 'carregando' | 'nao_pareado' | 'escolher_entrar' | 'pareado';
 
@@ -161,44 +161,21 @@ export function SincronizacaoScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel, padding: 20, paddingTop: 32 },
-  titulo: { fontSize: 22, fontFamily: fonte.extraNegrito, color: cor.tinta, letterSpacing: -0.2 },
-  explicacao: { fontSize: 13, color: cor.textoFraco, marginTop: 8, marginBottom: 24, lineHeight: 19 },
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 32 },
+  titulo: tituloDeTela,
+  explicacao: { fontSize: 14, color: cor.fraco, marginTop: 8, marginBottom: 24, lineHeight: 20 },
   bloco: { gap: 12 },
-  rotulo: { fontSize: 12, color: cor.textoFraco },
-  input: {
-    borderWidth: 1,
-    borderColor: cor.linha,
-    borderRadius: raio.pequeno,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: cor.tinta,
-    backgroundColor: cor.papelFosco,
-  },
-  botaoPrimario: {
-    backgroundColor: cor.tinta,
-    borderRadius: raio.pequeno,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  botaoPrimarioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 14 },
-  botaoSecundario: {
-    backgroundColor: cor.papelFoscoForte,
-    borderRadius: raio.pequeno,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  botaoSecundarioTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  input: { borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
+  botaoPrimario: botaoPadrao,
+  botaoPrimarioTexto: botaoPadraoTexto,
+  botaoSecundario: { minHeight: 48, borderRadius: raio.botao, borderWidth: 1, borderColor: cor.linha, backgroundColor: cor.papel, alignItems: 'center', justifyContent: 'center' },
+  botaoSecundarioTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 15 },
   botaoPerigo: { paddingVertical: 14, alignItems: 'center' },
-  botaoPerigoTexto: { color: '#B9801E', fontFamily: fonte.semiNegrito, fontSize: 13 },
-  cartaoCodigo: {
-    backgroundColor: cor.tinta,
-    borderRadius: raio.card,
-    padding: 16,
-  },
-  cartaoCodigoRotulo: { color: '#9DA0A8', fontSize: 11, marginBottom: 8 },
-  cartaoCodigoTexto: { color: cor.papel, fontSize: 16, fontFamily: fonte.negrito, letterSpacing: 0.5 },
-  cartaoCodigoAviso: { color: '#9DA0A8', fontSize: 11, marginTop: 10 },
-  resultado: { fontSize: 12.5, color: cor.textoFraco, textAlign: 'center' },
+  botaoPerigoTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  cartaoCodigo: { backgroundColor: cor.fosco, borderRadius: raio.card, padding: 16 },
+  cartaoCodigoRotulo: { color: cor.fraco, fontSize: 11, fontFamily: fonte.negrito, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 },
+  cartaoCodigoTexto: { color: cor.tinta, fontSize: 18, fontFamily: fonte.negrito, letterSpacing: 0.5, fontVariant: ['tabular-nums'] },
+  cartaoCodigoAviso: { color: cor.fraco, fontSize: 12, marginTop: 10, lineHeight: 17 },
+  resultado: { fontSize: 13, color: cor.fraco, textAlign: 'center' },
 });

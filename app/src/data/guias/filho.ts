@@ -11,10 +11,10 @@ export const guiaFilho: Guia = {
   evento: 'filho',
   titulo: 'Filho: do parto ao primeiro ano',
   resumo:
-    'Documentos e prazos do nascimento ao primeiro ano: registro, plano de saude, licenca, vacinas e beneficios.',
+    'Documentos e prazos do nascimento ao primeiro ano: registro, plano de saúde, licença, vacinas e benefícios.',
   passos: [
     {
-      titulo: 'Licenca paternidade',
+      titulo: 'Licença-paternidade',
       tipoPrazo: 'legal',
       descricao:
         'Hoje (até 31/12/2026): 5 dias consecutivos (CLT art. 473, III; ADCT art. 10, parágrafo 1º). A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028, 20 em 2029. Os 20 dependem de meta fiscal; se ela não for cumprida, só valem a partir do segundo ano seguinte ao do cumprimento (art. 11). Empresa Cidadã soma 15 dias, se a empresa aderiu e o empregado pedir em até 2 dias úteis depois do parto, comprovando participação em orientação sobre paternidade responsável (Lei 11.770/2008, art. 1º).',

@@ -34,7 +34,9 @@ export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<n
     await criarPendencia({
       id: `${guia.id}-${passo.titulo}`.replace(/\s+/g, '-').toLowerCase(),
       titulo: passo.titulo,
-      descricao: `Guia "${guia.titulo}" · ${passo.fonte}`,
+      // Só a fonte (DESIGN.md V2, seção 7, card de prazo); o guia de origem
+      // fica em origem_guia_id e aparece no detalhe da pendência.
+      descricao: passo.fonte,
       data_vencimento: vencimento.toISOString(),
       tipo_prazo: passo.tipoPrazo,
       origem_no_id: null,

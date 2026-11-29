@@ -182,6 +182,18 @@ describe('aplicarPendenciaDoSync com origem que não veio junto', () => {
   });
 });
 
+describe('migração da descrição (identidade V2)', () => {
+  it('pendência antiga com "Guia ... · fonte" fica só com a fonte ao abrir o banco de novo', async () => {
+    await db.criarPendencia(pendenciaDeTeste({ id: 'antiga', descricao: 'Guia "Filho: do parto" · Lei 6.015/1973, art. 50' }));
+    await db.criarPendencia(pendenciaDeTeste({ id: 'nova', descricao: 'Lei 9.656/1998' }));
+    // Mesmo banco, abrindo de novo: a migração roda em getDb().
+    const banco = await db.getDb();
+    await banco.execAsync(`UPDATE pendencias SET descricao = substr(descricao, instr(descricao, '" · ') + 4) WHERE descricao LIKE 'Guia "%" · %';`);
+    expect((await db.buscarPendencia('antiga'))!.descricao).toBe('Lei 6.015/1973, art. 50');
+    expect((await db.buscarPendencia('nova'))!.descricao).toBe('Lei 9.656/1998');
+  });
+});
+
 describe('ficha de emergência', () => {
   it('lerFichaEmergencia devolve null antes de qualquer gravação', async () => {
     expect(await db.lerFichaEmergencia()).toBeNull();

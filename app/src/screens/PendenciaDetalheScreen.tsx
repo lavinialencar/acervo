@@ -9,7 +9,8 @@ import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
 import { RootStackParamList } from '../navigation/types';
-import { cor, fonte, raio } from '../theme/tokens';
+import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { semViuva } from '../logic/texto';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PendenciaDetalhe'>;
 
@@ -72,9 +73,12 @@ export function PendenciaDetalheScreen({ route }: Props) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>{pendencia.titulo}</Text>
+      <Text style={styles.titulo}>{semViuva(pendencia.titulo)}</Text>
       <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />
       <Text style={styles.data}>vence em {formatarData(pendencia.data_vencimento)}</Text>
+
+      {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
+      {pendencia.descricao ? <Text style={styles.descricao}>{pendencia.descricao}</Text> : null}
 
       {guia ? (
         <Pressable
@@ -82,10 +86,8 @@ export function PendenciaDetalheScreen({ route }: Props) {
           onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: guia.id })}
         >
           <Text style={styles.cartaoGuiaRotulo}>De qual guia veio</Text>
-          <Text style={styles.cartaoGuiaTexto}>{guia.titulo} ›</Text>
+          <Text style={styles.cartaoGuiaTexto}>{semViuva(guia.titulo)}</Text>
         </Pressable>
-      ) : pendencia.descricao ? (
-        <Text style={styles.descricao}>{pendencia.descricao}</Text>
       ) : null}
 
       <View style={{ flex: 1 }} />
@@ -108,30 +110,17 @@ function formatarData(iso: string): string {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel, padding: 20, paddingTop: 24, gap: 8 },
-  titulo: { fontSize: 22, fontFamily: fonte.extraNegrito, color: cor.tinta, letterSpacing: -0.2 },
-  data: { fontSize: 13, color: cor.textoFraco, marginTop: 2 },
-  descricao: { fontSize: 13, color: cor.textoFraco, marginTop: 12, lineHeight: 19 },
-  cartaoGuia: {
-    marginTop: 16,
-    backgroundColor: cor.papelFosco,
-    borderRadius: raio.card,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    padding: 14,
-  },
-  cartaoGuiaRotulo: { fontSize: 11, color: cor.textoFraco, marginBottom: 4 },
-  cartaoGuiaTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  botaoCheio: { backgroundColor: cor.tinta, borderRadius: raio.pequeno, paddingVertical: 14, alignItems: 'center' },
-  botaoChetoTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 15 },
-  botaoFundoFraco: {
-    backgroundColor: cor.papelFoscoForte,
-    borderRadius: raio.pequeno,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  botaoFundoFracoTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 24, gap: 8 },
+  titulo: { ...tituloDeTela, fontSize: 24, lineHeight: 28 },
+  data: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 4, fontVariant: ['tabular-nums'] },
+  descricao: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
+  cartaoGuia: { marginTop: 16, backgroundColor: cor.card, borderRadius: raio.card, borderWidth: 1, borderColor: cor.linha, padding: 14 },
+  cartaoGuiaRotulo: { fontSize: 11, fontFamily: fonte.negrito, letterSpacing: 1.2, textTransform: 'uppercase', color: cor.fraco, marginBottom: 6 },
+  cartaoGuiaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.no },
+  botaoCheio: botaoPadrao,
+  botaoChetoTexto: botaoPadraoTexto,
+  botaoFundoFraco: { minHeight: 48, borderRadius: raio.botao, borderWidth: 1, borderColor: cor.linha, backgroundColor: cor.papel, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
+  botaoFundoFracoTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 15 },
   botaoPerigo: { paddingVertical: 14, alignItems: 'center' },
-  botaoPerigoTexto: { color: '#B9801E', fontFamily: fonte.semiNegrito, fontSize: 13 },
+  botaoPerigoTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },
 });

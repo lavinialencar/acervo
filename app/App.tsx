@@ -13,12 +13,13 @@ import {
   Inter_700Bold,
   Inter_800ExtraBold,
 } from '@expo-google-fonts/inter';
+import { Rubik_600SemiBold } from '@expo-google-fonts/rubik';
 import { Navegacao } from './src/navigation';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { lerConfig, salvarConfig } from './src/db';
 import { cor, fonte } from './src/theme/tokens';
 
-// Base de toda fonte do app: Inter regular, como manda o DESIGN.md seção 3.
+// Base de toda fonte do app: Inter regular (DESIGN.md seção 3); título em Rubik 600.
 // Peso maior (semi-negrito, negrito, extra-negrito) sobrescreve por estilo.
 (Text as any).defaultProps = (Text as any).defaultProps || {};
 (Text as any).defaultProps.style = [{ fontFamily: fonte.regular }, (Text as any).defaultProps.style];
@@ -44,6 +45,7 @@ export default function App() {
     Inter_600SemiBold,
     Inter_700Bold,
     Inter_800ExtraBold,
+    Rubik_600SemiBold, // título (DESIGN.md V2, seção 3)
   });
   const [abertura, setAbertura] = useState<Abertura>('carregando');
 

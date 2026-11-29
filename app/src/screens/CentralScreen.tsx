@@ -5,7 +5,8 @@ import { listarPendencias, PendenciaRow } from '../db';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
 import { NavegacaoAba } from '../navigation/types';
-import { cor, fonte, raio } from '../theme/tokens';
+import { cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { semViuva } from '../logic/texto';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
@@ -48,7 +49,7 @@ export function CentralScreen() {
 
       <View style={styles.atalhos}>
         <Pressable
-          style={[styles.atalho, styles.atalhoPrimario]}
+          style={({ pressed }) => [styles.atalho, styles.atalhoPrimario, pressed && styles.atalhoPrimarioApertado]}
           onPress={() => navigation.navigate('Guias')}
         >
           <Text style={styles.atalhoTextoPrimario}>Guias por evento</Text>
@@ -79,16 +80,30 @@ export function CentralScreen() {
             style={styles.cartao}
             onPress={() => navigation.navigate('PendenciaDetalhe', { id: item.id })}
           >
-            <View style={styles.cartaoPonto} />
+            <View style={[styles.cartaoPonto, { backgroundColor: corNoPrazo[item.tipo_prazo] }]} />
             <View style={styles.cartaoTexto}>
-              <Text style={styles.cartaoTitulo}>{item.titulo}</Text>
-              {item.descricao ? <Text style={styles.cartaoDescricao}>{item.descricao}</Text> : null}
-              <Text style={styles.cartaoData}>vence em {formatarData(item.data_vencimento)}</Text>
+              <Text style={styles.cartaoTitulo}>{semViuva(item.titulo)}</Text>
+              {item.descricao ? <Text style={styles.cartaoFonte}>{item.descricao}</Text> : null}
+              <View style={styles.cartaoRodape}>
+                <Text style={styles.cartaoData}>vence em {formatarData(item.data_vencimento)}</Text>
+                <BadgeTipoPrazo tipo={item.tipo_prazo} />
+              </View>
             </View>
-            <BadgeTipoPrazo tipo={item.tipo_prazo} />
           </Pressable>
         )}
       />
+
+      {/* O + é a marca em ação (DESIGN.md V2, seções 7 e 9): marcar o que
+          aconteceu. Azul cheio, sem sombra, o único botão cheio da tela. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Marcar algo que aconteceu"
+        style={({ pressed }) => [styles.mais, pressed && { backgroundColor: cor.noEscuro }]}
+        onPress={() => navigation.navigate('Guias')}
+      >
+        <View style={styles.maisHorizontal} />
+        <View style={styles.maisVertical} />
+      </Pressable>
     </View>
   );
 }
@@ -101,35 +116,50 @@ function formatarData(iso: string): string {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 4 },
-  titulo: { fontSize: 28, fontFamily: fonte.extraNegrito, letterSpacing: -0.3, color: cor.tinta },
-  subtitulo: { fontSize: 14, color: cor.textoFraco, marginTop: 4 },
-  atalhos: { flexDirection: 'row', gap: 10, paddingHorizontal: 24, paddingTop: 18, paddingBottom: 6 },
+  titulo: tituloDeTela,
+  subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6 },
+  atalhos: { flexDirection: 'row', gap: 10, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 8 },
   atalho: { flex: 1, borderRadius: raio.card, padding: 16, minHeight: 72, justifyContent: 'flex-end' },
-  atalhoPrimario: { backgroundColor: cor.no },
-  atalhoSecundario: { backgroundColor: cor.papelFoscoForte },
-  atalhoTextoPrimario: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  atalhoPrimario: { backgroundColor: cor.papel, borderWidth: 1.5, borderColor: cor.no },
+  atalhoPrimarioApertado: { backgroundColor: cor.noClaro },
+  atalhoSecundario: { backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
+  atalhoTextoPrimario: { color: cor.no, fontFamily: fonte.semiNegrito, fontSize: 14 },
   atalhoTextoSecundario: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
-  lista: { paddingTop: 8, paddingBottom: 24 },
-  listaVazia: { flexGrow: 1, justifyContent: 'center' },
+  lista: { paddingTop: 8, paddingBottom: 104 },
+  listaVazia: { flexGrow: 1, justifyContent: 'center', paddingBottom: 80 },
   vazio: { alignItems: 'center', padding: 32 },
   vazioTexto: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  vazioSubtexto: { fontSize: 13, color: cor.textoFraco, marginTop: 6, textAlign: 'center' },
+  vazioSubtexto: { fontSize: 14, color: cor.fraco, marginTop: 6, textAlign: 'center', lineHeight: 20 },
   cartao: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 12,
-    padding: 14,
+    paddingVertical: 14,
     paddingHorizontal: 16,
     marginHorizontal: 16,
     marginVertical: 6,
     borderRadius: raio.card,
-    backgroundColor: cor.papelFosco,
+    backgroundColor: cor.card,
     borderWidth: 1,
     borderColor: cor.linha,
   },
-  cartaoPonto: { width: 10, height: 10, borderRadius: 5, backgroundColor: cor.no, marginTop: 5 },
+  cartaoPonto: { width: 10, height: 10, borderRadius: 5, marginTop: 5 },
   cartaoTexto: { flex: 1 },
-  cartaoTitulo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  cartaoDescricao: { fontSize: 12.5, color: cor.textoFracoMais, marginTop: 2 },
-  cartaoData: { fontSize: 12.5, color: cor.textoFracoMais, marginTop: 4 },
+  cartaoTitulo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 20 },
+  cartaoFonte: { fontSize: 13, color: cor.fraco, marginTop: 3, lineHeight: 18 },
+  cartaoRodape: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
+  cartaoData: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
+  mais: {
+    position: 'absolute',
+    right: 24,
+    bottom: 24,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: cor.no,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  maisHorizontal: { position: 'absolute', width: 22, height: 2.5, borderRadius: 2, backgroundColor: cor.papel },
+  maisVertical: { position: 'absolute', width: 2.5, height: 22, borderRadius: 2, backgroundColor: cor.papel },
 });

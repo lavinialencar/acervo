@@ -193,7 +193,7 @@ describe('marcarEvento', () => {
     expect(criarPendenciaMock.mock.calls[0][0].id).toBe(criarPendenciaMock.mock.calls[1][0].id);
   });
 
-  it('cita o título do guia e a fonte do passo na descrição da pendência', async () => {
+  it('a descrição da pendência é só a fonte do passo (DESIGN.md V2: o card mostra só a fonte)', async () => {
     const guia = guiaDeTeste({
       titulo: 'Guia Tal',
       passos: [
@@ -210,6 +210,6 @@ describe('marcarEvento', () => {
 
     await marcarEvento(guia, '2026-01-10');
 
-    expect(criarPendenciaMock.mock.calls[0][0].descricao).toBe('Guia "Guia Tal" · Lei X, art. Y');
+    expect(criarPendenciaMock.mock.calls[0][0].descricao).toBe('Lei X, art. Y');
   });
 });

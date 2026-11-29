@@ -4,7 +4,8 @@ import { useNavigation } from '@react-navigation/native';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
-import { cor, fonte, raio } from '../theme/tokens';
+import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { semViuva } from '../logic/texto';
 
 // Decisão de 05/10/2026: motor de guias com os 3 que já têm pesquisa com
 // fonte na v0.1: filho, sinistro e multa. "Guia sem fonte é pior que guia nenhum."
@@ -37,7 +38,7 @@ export function GuiasScreen() {
     <View style={styles.container}>
       <View style={styles.cabecalho}>
         <Text style={styles.titulo}>Guias por evento</Text>
-        <Text style={styles.subtitulo}>Marque o que aconteceu, veja os passos e os prazos</Text>
+        <Text style={styles.subtitulo}>O que fazer e em que prazo, por evento.</Text>
       </View>
 
       <TextInput
@@ -88,7 +89,7 @@ export function GuiasScreen() {
               style={styles.cartao}
               onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: item.id })}
             >
-              <Text style={styles.cartaoTitulo}>{item.titulo}</Text>
+              <Text style={styles.cartaoTitulo}>{semViuva(item.titulo)}</Text>
               <Text style={styles.cartaoResumo}>{item.resumo}</Text>
               <Text style={styles.cartaoPassos}>{item.passos.length} passos</Text>
             </Pressable>
@@ -101,45 +102,19 @@ export function GuiasScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  cabecalho: { padding: 20, paddingTop: 24, paddingBottom: 8 },
-  titulo: { fontSize: 24, fontFamily: fonte.extraNegrito, letterSpacing: -0.2, color: cor.tinta },
-  subtitulo: { fontSize: 13, color: cor.textoFraco, marginTop: 4 },
-  busca: {
-    marginHorizontal: 16,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    borderRadius: raio.pequeno,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    fontSize: 14,
-    color: cor.tinta,
-    backgroundColor: cor.papelFosco,
-  },
-  cartao: {
-    padding: 16,
-    marginHorizontal: 16,
-    marginVertical: 6,
-    borderRadius: raio.card,
-    backgroundColor: cor.papelFosco,
-    borderWidth: 1,
-    borderColor: cor.linha,
-  },
-  cartaoTitulo: { fontSize: 17, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  cartaoResumo: { fontSize: 13, color: cor.textoFraco, marginTop: 4 },
-  cartaoPassos: { fontSize: 12, color: cor.textoFracoMais, marginTop: 8 },
+  cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 10 },
+  titulo: tituloDeTela,
+  subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6 },
+  busca: { marginHorizontal: 16, marginBottom: 8, borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
+  cartao: { padding: 16, marginHorizontal: 16, marginVertical: 6, borderRadius: raio.card, backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
+  cartaoTitulo: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },
+  cartaoResumo: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
+  cartaoPassos: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, marginTop: 8 },
   vazio: { paddingHorizontal: 16, gap: 10 },
-  vazioCartao: {
-    backgroundColor: cor.papelFosco,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    borderRadius: raio.card,
-    padding: 16,
-    gap: 6,
-  },
+  vazioCartao: { backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha, borderRadius: raio.card, padding: 16, gap: 6 },
   vazioTitulo: { fontSize: 14.5, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  vazioTexto: { fontSize: 12.5, color: cor.textoFraco, lineHeight: 18 },
-  pedidoConfirmado: { fontSize: 13, color: cor.noConfirmado, textAlign: 'center', paddingVertical: 8 },
-  botaoCheio: { backgroundColor: cor.tinta, borderRadius: raio.pequeno, paddingVertical: 13, alignItems: 'center' },
-  botaoChetoTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  vazioTexto: { fontSize: 14, color: cor.fraco, lineHeight: 20 },
+  pedidoConfirmado: { fontSize: 14, color: cor.verdeTexto, textAlign: 'center', paddingVertical: 8 },
+  botaoCheio: botaoPadrao,
+  botaoChetoTexto: botaoPadraoTexto,
 });
