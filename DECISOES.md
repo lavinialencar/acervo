@@ -315,7 +315,14 @@ PR 26 (leva 5) juntado ao `main` com o "s" dela. Leva 6 no ramo `site-leva-6`, c
 - **Prazo automático só no abono** (recurso em até 120 dias do fim do calendário, a data que o guia pergunta). Sem prazo automático porque o prazo muda conforme o caso: Bolsa Família (2 ou 18 meses, conforme a renda), CIN (5 ou 10 anos, conforme a idade), transferência de veículo (30 dias pra quem compra, 60 pra quem vende); o 13º tem datas fixas do ano. Teste trava a escolha.
 - Texto de loja atualizado pra 41 guias.
 
-## 29/11/2026, parte 15: identidade V2 e mídia kit final ("discutir profundamente identidade")
+## 29/11/2026, parte 15: os 8 guias da leva 6 no app
+- **Ok dela:** "Sim, leva". Aviso prévio e pedido de demissão, compra (arrependimento e defeito), corte de energia, curatela, guarda compartilhada, pensão por morte, salário-maternidade e usucapião: **260 passos**, um arquivo por guia em `app/src/data/guias/`. App com **49 guias**.
+- Site puxa esses passos com `de:`. Conferido: site construído depois da troca **idêntico** ao de antes (66 páginas, 0 diferença), trava de conferência com 0 erro.
+- **Título repetido resolvido:** o guia de aviso prévio tinha 2 passos "Por escrito: orientação do Ministério do Trabalho" com textos diferentes (pedido de demissão e acordo). No app viraram "... (pedido de demissão)" e "... (acordo)"; no site o título que aparece continua o original (`titulo` no passo).
+- **Nenhum prazo automático na leva 6:** compra (7, 30 ou 90 dias conforme o produto e onde comprou), pensão por morte (90 ou 180 dias conforme quem pede; o guia antigo "Faleceu um familiar" já gera essas pendências), energia e maternidade (as datas são de proteção ou de fim de benefício, não de ação), curatela e usucapião (prazos contados de atos do processo). Teste trava a escolha.
+- Texto de loja com 49 guias.
+
+## 29/11/2026, parte 16: identidade V2 e mídia kit final ("discutir profundamente identidade")
 Sessão de identidade do produto inteiro (app e site), uma pergunta por vez, com pesquisa de referência real (`docs/pesquisa/identidade-v2.md`). Tudo registrado no `DESIGN.md` V2, com o que foi testado e descartado. Produto e público em `PRODUCT.md` (resumo confirmado por ela).
 - **Momento de quem usa:** chega no susto, pela busca (site), e fica na rotina, pelo app.
 - **Personalidade:** calmo e preciso. Mais contido no luto, um pouco mais de cor no bebê.
