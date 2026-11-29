@@ -98,7 +98,7 @@ export const guia: GuiaSite = {
           texto: "São 120 dias. Na empresa que aderiu ao programa Empresa Cidadã, somam-se mais 60, se pedidos até o fim do primeiro mês. O salário-maternidade não exige carência de nenhuma segurada desde 5/4/2024, depois de o STF derrubar a exigência; continua exigida a qualidade de segurada. A página de serviço do gov.br ainda fala em 10 meses e está desatualizada.",
         },
         {
-          de: "Licenca paternidade",
+          de: "Licença-paternidade",
           titulo: "Licença-paternidade: 5 dias até o fim de 2026",
           texto: "Até 31/12/2026 são 5 dias seguidos. A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias, pedidos em até 2 dias úteis depois do parto. O guia da licença-paternidade tem o resto da lei nova.",
         },

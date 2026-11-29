@@ -95,6 +95,13 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
   } catch {
     // coluna já existe, segue o jogo
   }
+
+  // Identidade V2 (29/11/2026): o card da Central mostra só a fonte. Pendência
+  // criada antes guardava 'Guia "Nome" · fonte' na descrição; fica só a fonte.
+  await db.execAsync(
+    `UPDATE pendencias SET descricao = substr(descricao, instr(descricao, '" · ') + 4)
+     WHERE descricao LIKE 'Guia "%" · %';`
+  );
 }
 
 // Guias > "ainda não temos esse guia" (25/11/2026): guarda o pedido local,

@@ -9,7 +9,7 @@ import { aplicarCopia } from '../logic/copia';
 import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
 import { NavegacaoAba } from '../navigation/types';
-import { cor, fonte } from '../theme/tokens';
+import { cor, fonte, tituloDeTela } from '../theme/tokens';
 
 // Mapa de navegação, 24/11/2026: "hoje é só a aba Sync; não tem tema, sobre
 // o app, exportar dado". Essa tela vira o hub de config; Sincronização
@@ -83,7 +83,7 @@ export function AjustesScreen() {
 
       <View style={styles.linha}>
         <Text style={[styles.linhaTexto, { color: cor.textoFraco }]}>Tema</Text>
-        <Text style={styles.linhaValor}>Automático · em breve</Text>
+        <Text style={styles.linhaValor}>Automático, em breve</Text>
       </View>
       <View style={styles.divisor} />
 
@@ -115,7 +115,7 @@ export function AjustesScreen() {
       <View style={styles.divisor} />
 
       <Pressable style={styles.linha} onPress={apagarConfirmando}>
-        <Text style={[styles.linhaTexto, { color: '#B9801E' }]}>Apagar todos os dados</Text>
+        <Text style={[styles.linhaTexto, { color: cor.ambarTexto }]}>Apagar todos os dados</Text>
         <Text style={styles.linhaSeta}>›</Text>
       </Pressable>
 
@@ -126,12 +126,12 @@ export function AjustesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel, padding: 20, paddingTop: 56 },
-  titulo: { fontSize: 24, fontFamily: fonte.extraNegrito, color: cor.tinta, letterSpacing: -0.2, marginBottom: 16 },
-  linha: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14 },
-  linhaTexto: { fontSize: 14.5, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  linhaValor: { fontSize: 12.5, color: cor.textoFraco },
-  linhaSeta: { fontSize: 14, color: cor.textoFracoMais },
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 56 },
+  titulo: { ...tituloDeTela, marginBottom: 16 },
+  linha: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 52 },
+  linhaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  linhaValor: { fontSize: 13, color: cor.fraco },
+  linhaSeta: { fontSize: 18, color: cor.fraco },
   divisor: { height: 1, backgroundColor: cor.linha },
-  rodape: { fontSize: 12, color: cor.textoFracoMais, textAlign: 'center', paddingBottom: 8 },
+  rodape: { fontSize: 12, color: cor.fraco, textAlign: 'center', paddingBottom: 8 },
 });

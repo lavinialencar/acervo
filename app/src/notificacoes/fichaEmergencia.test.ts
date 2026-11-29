@@ -65,7 +65,7 @@ describe('mostrarNotificacaoFichaEmergencia', () => {
     });
 
     const corpo = mockScheduleNotificationAsync.mock.calls[0][0].content.body;
-    expect(corpo).toBe('Tipo sanguíneo: O+\nAlergias: dipirona\nContato: Fulana · 91999999999');
+    expect(corpo).toBe('Tipo sanguíneo: O+\nAlergias: dipirona\nContato: Fulana, 91999999999');
   });
 
   it('sem nenhum campo preenchido, mostra um convite genérico em vez de corpo vazio', async () => {
@@ -77,7 +77,7 @@ describe('mostrarNotificacaoFichaEmergencia', () => {
   it('sem nome, o título diz "sem nome" em vez de ficar com buraco', async () => {
     await mostrarNotificacaoFichaEmergencia({ tipoSanguineo: 'A-' });
 
-    expect(mockScheduleNotificationAsync.mock.calls[0][0].content.title).toBe('Ficha de emergência · sem nome');
+    expect(mockScheduleNotificationAsync.mock.calls[0][0].content.title).toBe('Ficha de emergência');
   });
 
   it('a notificação é fixa (sticky) e sem som', async () => {
