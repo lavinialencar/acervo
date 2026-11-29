@@ -264,15 +264,6 @@ PR 23 (leva 4) juntado ao `main` com o "s" dela. Leva 5 no ramo `site-leva-5`, p
 - **Publicado:** 57 URLs no sitemap, todas 200; IndexNow 200. Esse primeiro deploy saiu 5 minutos depois do deploy da sessão de SEO (parte 6) e tirou do ar o arquivo de verificação do Google; refeito com o ramo `site-organico` junto, e o arquivo voltou.
 - **Pendente dela:** os 8 guias da leva 5 entrarem no app (os 21 de antes entraram na parte 7).
 
-## 29/11/2026, leva de perguntas frequentes e 3 correções (SEO)
-Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-perguntas`, PR 30, publicado e conferido no ar.
-- **117 perguntas novas em 28 guias**, saídas do autocompletar e do "as pessoas também perguntam" do Google (plano de SEO, seção 3.1). 5 agentes pesquisaram; cada resposta tem a fonte oficial lida em 29/11 e o trecho literal em `docs/pesquisa/perguntas/<slug>.md`, com o que ficou de fora e o motivo. Na revisão: 1 pergunta tirada (voto do inquilino, vigência não lida), 2 ajustadas (condição do pedágio de 50%, EC 103 art. 17; atribuição da nota do INSS). 5 títulos com mais de 60 caracteres encurtados.
-- **Corrigido, achado pela pesquisa e conferido na fonte:**
-  - Multa (app e site): recurso de multa de órgão da União (PRF, DNIT) vai a colegiado especial de presidentes de JARI, não ao CETRAN (CTB art. 289, I e II). O passo do app virou "Recurso à segunda instância". Parcelar no cartão: Resolução Contran 918/2022 (facultativo pro órgão; fora as multas em dívida ativa; o SNE não parcela).
-  - Marca no INPI (site): a concessão sai sozinha, sem taxa, pros pedidos deferidos a partir da RPI 2.842, de 24/06/2025 (notícia do INPI; códigos 372 e 373 em R$ 0,00 na Portaria INPI/PR 10/2025). Pedido sem advogado (Lei 9.279, art. 216; procurador só pra quem mora no exterior, art. 217).
-  - Gestante (app e site): "mesmo que a empresa não soubesse" passa a aparecer como entendimento do STF (Tema 497). "Mesmo em contrato por prazo determinado" saiu e foi pro naoVerificado: não lemos as decisões.
-- **Conferido:** app com `tsc` limpo e 141/141 testes; build do site com a trava sem erro; IndexNow com as 57 URLs (200).
-
 ## 29/11/2026, parte 9: cobrança do sync na estreia
 - **Decisão dela: a cobrança entra na estreia** ("Quero na estreia"), contra a recomendação de deixar pra 1.1 (o app não tinha código de cobrança nenhum). Informado uma vez, decidido.
 - **Servidor** (`sync-server/`): migration `0002_acesso.sql` (tabela `acessos`: mensal com fim, vitalício e cortesia sem fim), PUT e GET `/sync` só pra casa com acesso (402 com mensagem clara, 503 se a fonte de pagamento estiver fora do ar e não houver nada guardado, nunca "não pagou" por falha de rede), `GET /acesso` pro app saber o estado. Conferência positiva vale 6 horas; vitalício e cortesia não reconferem. Variável `COBRANCA`: "ligada" só no servidor oficial; quem hospeda o próprio servidor sincroniza de graça (AGPL). A fonte de pagamento entra por uma interface (`FonteDePagamento`), ainda sem nenhuma ligada.
@@ -289,7 +280,16 @@ Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-p
 - **Formulários das lojas:** respostas prontas em `docs/loja/formularios-lojas.md`, com o que precisa ser conferido na hora marcado.
 - **Passo dela, pode ser hoje:** RevenueCat em modo de teste (Test Store), passo a passo em `docs/loja/lancamento.md`. Com ele dá pra testar a compra inteira no web app antes de qualquer conta de loja.
 
-## 29/11/2026, parte 11: leva 6 do site, linhas retas e checagem no GitHub ("Leva 6 e checagem")
+## 29/11/2026, parte 11: leva de perguntas frequentes e 3 correções (SEO)
+Aprovada por ela ("Sim, começa"; depois "Sim, corrige e publica"). Ramo `site-perguntas`, PR 30, publicado e conferido no ar.
+- **117 perguntas novas em 28 guias**, saídas do autocompletar e do "as pessoas também perguntam" do Google (plano de SEO, seção 3.1). 5 agentes pesquisaram; cada resposta tem a fonte oficial lida em 29/11 e o trecho literal em `docs/pesquisa/perguntas/<slug>.md`, com o que ficou de fora e o motivo. Na revisão: 1 pergunta tirada (voto do inquilino, vigência não lida), 2 ajustadas (condição do pedágio de 50%, EC 103 art. 17; atribuição da nota do INSS). 5 títulos com mais de 60 caracteres encurtados.
+- **Corrigido, achado pela pesquisa e conferido na fonte:**
+  - Multa (app e site): recurso de multa de órgão da União (PRF, DNIT) vai a colegiado especial de presidentes de JARI, não ao CETRAN (CTB art. 289, I e II). O passo do app virou "Recurso à segunda instância". Parcelar no cartão: Resolução Contran 918/2022 (facultativo pro órgão; fora as multas em dívida ativa; o SNE não parcela).
+  - Marca no INPI (site): a concessão sai sozinha, sem taxa, pros pedidos deferidos a partir da RPI 2.842, de 24/06/2025 (notícia do INPI; códigos 372 e 373 em R$ 0,00 na Portaria INPI/PR 10/2025). Pedido sem advogado (Lei 9.279, art. 216; procurador só pra quem mora no exterior, art. 217).
+  - Gestante (app e site): "mesmo que a empresa não soubesse" passa a aparecer como entendimento do STF (Tema 497). "Mesmo em contrato por prazo determinado" saiu e foi pro naoVerificado: não lemos as decisões.
+- **Conferido:** app com `tsc` limpo e 141/141 testes; build do site com a trava sem erro; IndexNow com as 57 URLs (200).
+
+## 29/11/2026, parte 12: leva 6 do site, linhas retas e checagem no GitHub ("Leva 6 e checagem")
 PR 26 (leva 5) juntado ao `main` com o "s" dela. Leva 6 no ramo `site-leva-6`, com o `site-perguntas` (SEO) e o `main` juntos, publicada e no PR 29.
 - **8 guias novos pela procura do plano de SEO** (`docs/seo/plano.md`, 3.2): salário-maternidade (288 sugestões), usucapião (278), curatela (273), aviso prévio e pedido de demissão (262 e 254), guarda compartilhada (251), corte de energia (245), compra com arrependimento ou defeito (221 e 221) e pensão por morte. **260 passos, 260 lidos.** Site com **51 guias, 1.050 passos, 1.011 lidos, 249 links oficiais**. Nenhum dos 8 está no app.
 - **Linhas retas (regra dela, "Só as linhas"):** linha e nós da linha do tempo sem o filtro de tremida; o filtro `traco` saiu de `Filtros.astro`. Os desenhos das ilustrações continuam à mão. A trava quebra o build se um estilo de interface usar filtro de tremida. `DESIGN.md`, seção 8, atualizado.
