@@ -9,11 +9,13 @@
 - **Subtítulo (App Store, até 30 caracteres):** Multas, leis e certidões (25/30). Escolhido pra não repetir palavra que já está no título ("prazos", "documentos"), maximizando termo novo indexado pela busca.
 - **Categoria sugerida:** Produtividade (App Store) / Produtividade (Google Play)
 
-## Preço (decisão de 22/11/2026)
+## Preço (decisão de 29/11/2026, revisando a de 22/11)
 
-- **Assinatura de sincronização:** R$10/mês.
-- **Acesso vitalício (pagamento único, sincronização pra sempre):** R$149.
-- O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga, nos dois modelos. Vitalício pensado pra ser a opção mais vantajosa de cara (equivale a ~15 meses de assinatura), puxando a maioria pra lá, sem tirar quem preferir mensal.
+- **Assinatura mensal de sincronização:** R$ 12,97.
+- **Assinatura anual:** R$ 129 (12 meses no mensal dão R$ 155,64; quem assina o ano economiza uns 17%).
+- **Vitalício (pagamento único, sincronização pra sempre):** R$ 297 (2,3 anos do anual).
+- O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga. Por que mudou: a pesquisa de preço de 29/11 (pesquisa interna) achou plano anual em todo concorrente da App Store do Brasil, mensal de R$ 7,90 a R$ 15,99 e vitalício até R$ 149,90. Ela escolheu ter o anual e subir o vitalício pra casa dos R$ 300, pra ele não esvaziar a assinatura; o mensal subiu pra R$ 12,97 pra o anual valer a pena (com R$ 10, 12 meses davam R$ 120, menos que o anual).
+- **Antes (22/11/2026):** R$ 10/mês e R$ 149 vitalício, sem anual.
 
 ## Descrição curta (Google Play, até 80 caracteres)
 
