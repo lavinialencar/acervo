@@ -336,9 +336,15 @@ Sessão de identidade do produto inteiro (app e site), uma pergunta por vez, com
 - **Revisão de acabamento** (revisor da `impeccable`): 8 correções pedidas; 7 aplicadas. A oitava pedia tirar o rótulo de categoria e data de cima do título do guia; ficou, porque ela aprovou o rótulo nessa posição.
 - **Nada mudou no código do app nem do site.** A aplicação da V2 está em `DESIGN.md`, seção 11, como pendência.
 
+## 29/11/2026, repositório aberto ("abre o repositório no GitHub", "Limpa e abre", "Sim, faz assim")
+- **https://github.com/lavinialencar/acervo é público.** Antes de abrir, o histórico inteiro foi varrido: 0 segredo (gitleaks e busca pelas chaves dos serviços do projeto), 0 CPF, 0 e-mail pessoal.
+- **Histórico limpo antes de abrir:** os commits passaram pro nome dela, sem linha de co-autoria; 9 pesquisas internas (monetização e as `hub-vida-adulta*.md`) e as frases pessoais deste arquivo saíram de todas as versões (guardadas no Br[AI]n). O site e o app não mudaram: testes, tipos e build passaram na versão limpa.
+- **Repositório novo, o antigo virou `lavinialencar/acervo-privado`** (privado, com o histórico completo e os PRs antigos). Motivo: num repositório reescrito, as páginas de PR antigas continuam mostrando os commits velhos (documentação do GitHub). **Os números de PR citados acima deste registro se referem ao `acervo-privado`;** no repositório público a contagem recomeça (o PR 35 antigo virou o #1).
+- **Regra daqui pra frente:** nenhum checkout feito antes de 29/11 empurra nada pro repositório público; toda sessão clona de novo. Empurrar ramo do histórico velho faria o conteúdo apagado voltar em público.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
-2. **Crescimento orgânico (plano de 29/11, seção 7):** abrir o repositório, quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
+2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
