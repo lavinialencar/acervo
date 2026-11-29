@@ -11,7 +11,7 @@ export const guia: GuiaSite = {
   categoria: "carro-e-transito",
   app,
   pergunta: "Como recorrer de multa de trânsito",
-  tituloSeo: "Como recorrer de multa de trânsito: prazos e passo a passo",
+  tituloSeo: "Como recorrer de multa de trânsito e os prazos",
   descricao: "Defesa prévia e indicação do condutor (30 dias da notificação), recurso à JARI sem pagar antes e ao CETRAN em 30 dias. Com a lei de cada prazo.",
   resumo: "A multa passa por duas notificações e até duas instâncias de recurso. Cada etapa tem um prazo, e quase todos estão escritos na própria notificação. Aqui está a ordem, com a lei de cada um.",
   publicadoEm: "2026-11-29",

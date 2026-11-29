@@ -5,6 +5,12 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 export const novidades: Novidade[] = [
   {
     data: "2026-11-29", tipo: "novo",
+    titulo: "109 perguntas novas em 26 guias",
+    texto: "As perguntas que mais se buscam no Google e que os guias ainda não respondiam, cada uma com a lei ou a página oficial lida no dia: o 13º da pensão por morte, quem paga as dívidas de quem morreu, os dias de folga no trabalho, se o BPC corta o Bolsa Família, como saber se a contestação do Pix foi aprovada, se o nome sujo impede tirar CNH ou passaporte, e mais.",
+    guias: ["acidente-de-carro-o-que-fazer", "aluguel-direitos-do-inquilino", "auxilio-por-incapacidade-pericia-inss", "bebe-nasceu-registro-e-documentos", "bpc-loas-quem-tem-direito", "casamento-civil-documentos", "cnh-vencida-o-que-fazer", "como-cancelar-plano-ou-assinatura", "como-dar-entrada-na-aposentadoria", "como-fazer-testamento", "diploma-digital-e-consulta-no-emec", "direitos-da-gestante-e-pre-natal", "divorcio-extrajudicial", "fgts-quando-posso-sacar", "golpe-do-pix-o-que-fazer", "inventario-extrajudicial", "mudei-de-endereco", "nome-sujo-negativacao-e-prazo", "o-que-fazer-quando-alguem-morre", "pensao-alimenticia-como-pedir", "perdi-meus-documentos", "rescisao-o-que-receber-e-prazo", "segunda-via-de-certidao", "seguro-desemprego-quem-tem-direito", "uniao-estavel-como-fazer", "virei-autonomo-mei-e-carne-leao"],
+  },
+  {
+    data: "2026-11-29", tipo: "novo",
     titulo: "8 guias novos: 13º, abono, Bolsa Família, identidade e mais",
     texto: "13º salário (quando cai cada parcela), abono salarial do PIS, faltas justificadas pela CLT, prova de vida do INSS, nova carteira de identidade (CIN), cartão do SUS, Bolsa Família e transferência de veículo. Temas escolhidos pelo que as pessoas mais digitam no Google, todos com a norma lida na fonte oficial.",
     guias: ["decimo-terceiro-salario-quando-cai", "abono-salarial-pis-quem-tem-direito", "falta-justificada-licencas-clt", "prova-de-vida-inss", "nova-carteira-de-identidade-cin", "cartao-do-sus-como-tirar", "bolsa-familia-quem-tem-direito", "transferencia-de-veiculo-prazo"],
