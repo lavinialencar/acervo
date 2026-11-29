@@ -214,6 +214,6 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 3. D2 e D3 → post no TabNews.
 4. [feito] Leva de perguntas (D4) e os 5 títulos longos.
 5. [feito] Guias novos pela procura (D5).
-5.1. [feito] 29/11: links entre guias dentro do texto (52) e "Veja também" com link de volta; nenhum guia fica sem link de chegada. Detalhe no DECISOES, parte 22.
+5.1. [feito] 29/11: links entre guias dentro do texto (52) e "Veja também" com link de volta; nenhum guia fica sem link de chegada. Detalhe no DECISOES, parte 23.
 6. Autoridade: Zenodo, Defensorias e faculdades, imprensa com o `/prazos`.
 7. Medir quando ela pedir; o que o Search Console mostrar decide a ordem seguinte.
