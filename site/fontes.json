@@ -330,6 +330,46 @@
         {
           "guia": "como-cancelar-plano-ou-assinatura",
           "passo": "Desistir em até 7 dias"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "No máximo 5 anos"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Cobrança prescrita não pode atrapalhar seu crédito"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "O aviso tem que ser por escrito"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Você pode exigir a correção na hora"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Não corrigir é crime"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Você tem direito de ver o que o cadastro guarda"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Cobrança sem ameaça nem constrangimento"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "A cobrança tem que dizer quem cobra"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Pagou um valor cobrado a mais: devolução em dobro"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Muitas dívidas: o pedido de repactuação"
         }
       ]
     },
@@ -844,6 +884,10 @@
         {
           "guia": "divorcio-extrajudicial",
           "passo": "A pensão combinada pode ser mudada depois"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Inventário em cartório com testamento, desde 2024"
         }
       ]
     },
@@ -898,6 +942,74 @@
         {
           "guia": "seguro-desemprego-quem-tem-direito",
           "passo": "Acordo e demissão voluntária não dão direito"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Dispensa sem justa causa"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Pedido de demissão"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Justa causa"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Acordo entre você e a empresa"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Rescisão indireta: quando a falta é da empresa"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Fim do contrato de experiência ou com data marcada"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "A empresa tem 10 dias pra pagar e entregar os documentos"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Pagou atrasado: multa a seu favor"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Como o pagamento pode ser feito"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Homologação no sindicato não é mais obrigatória"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Aviso não dado pela empresa vira pagamento"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Aviso trabalhado: 2 horas a menos por dia ou 7 dias livres"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Quem pede demissão também avisa"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Termo de rescisão com cada parcela separada"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Baixa na carteira e aviso aos órgãos"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Acordo com a empresa: até 80%"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "O saque depende de a empresa informar a saída"
         }
       ]
     },
@@ -1103,6 +1215,74 @@
         {
           "guia": "segunda-via-de-certidao",
           "passo": "Casamento: grátis só pra quem declara pobreza"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "O prazo de prescrição depende da dívida"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Maior de 16 anos, com discernimento"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Com herdeiros necessários, só metade entra no testamento"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Cada pessoa faz o seu e pode mudar quando quiser"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Público: feito pelo tabelião, no cartório"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Cerrado: escrito pela pessoa e aprovado pelo tabelião"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Particular: escrito pela própria pessoa, sem cartório"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Particular sem testemunhas: só em caso excepcional"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Duas ou três testemunhas, conforme a forma"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Testemunha não pode ser herdeira no testamento"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Contestar a validade: 5 anos"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Parentes, cônjuges e companheiros"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Avós podem ser chamados a completar"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Necessidade de quem pede, possibilidade de quem paga"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Revisão: aumentar, diminuir ou acabar"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Quando o dever de pagar acaba pela lei"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Pensão atrasada: 2 anos pra cobrar cada parcela"
         }
       ]
     },
@@ -1170,6 +1350,22 @@
         {
           "guia": "segunda-via-de-certidao",
           "passo": "Nos pedidos do registro civil: emitida há até 90 dias"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "O Registro Central de Testamentos"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Pedir a informação com a certidão de óbito"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "A certidão do testamento"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "No inventário em cartório, a consulta é obrigatória"
         }
       ]
     },
@@ -1223,6 +1419,34 @@
         {
           "guia": "divorcio-extrajudicial",
           "passo": "Assinar a escritura"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Abrir e cumprir o testamento na Justiça"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Na cidade de quem vai receber"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "3 dias pra pagar, provar ou justificar"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Protesto e prisão de 1 a 3 meses"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "A prisão vale pelas 3 últimas parcelas"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Desconto direto no salário"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Atraso de propósito pode virar caso criminal"
         }
       ]
     },
@@ -1256,6 +1480,727 @@
         {
           "guia": "divorcio-extrajudicial",
           "passo": "O certificado digital do e-Notariado é gratuito"
+        },
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "Testamento online, pelo e-Notariado"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/proteja/duvidas-frequentes",
+      "fonte": "Ministério do Trabalho e Emprego, perguntas frequentes (gov.br)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Saldo de salário entra em qualquer saída"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Rescisão indireta é reconhecida na Justiça"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "fonte": "Constituição, art. 7º, XXIX, e CLT, art. 11",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "2 anos pra entrar na Justiça do Trabalho"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+      "fonte": "Lei 12.506/2011, art. 1º, e Constituição, art. 7º, XXI",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "De 30 a 90 dias, conforme o tempo de casa"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+      "fonte": "Lei 8.036/1990, art. 18, e CLT, art. 484-A",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Multa de 40% sobre o FGTS"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Sacar o FGTS"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Demissão sem justa causa, inclusive a indireta"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Fim do contrato com data marcada"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Empresa fechou ou o patrão morreu"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Saque-rescisão é o padrão"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Saque-aniversário: uma parte do saldo todo ano"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Demitido no saque-aniversário: só a multa"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Voltar ao saque-rescisão leva 25 meses"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Câncer, HIV, estágio terminal e doença rara"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Órtese ou prótese pra pessoa com deficiência"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Comprar a casa própria"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Pagar parcelas ou quitar o financiamento"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Quando não dá pra usar na moradia"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Aposentadoria ou 70 anos"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Morte do trabalhador"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "3 anos fora do FGTS ou saldo abaixo de R$ 80"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Desastre natural: até 90 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://portalfat.mte.gov.br/wp-content/uploads/2024/01/Resolucao-no-957-de-21-de-setembro-de-2022-Revisao-do-SD.pdf",
+      "fonte": "Lei 7.998/1990, arts. 2º e 6º; Resolução Codefat 957/2022, art. 41; CLT, art. 484-A, § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Seguro-desemprego: do 7º ao 120º dia"
+        },
+        {
+          "guia": "rescisao-o-que-receber-e-prazo",
+          "passo": "Requerimento do seguro-desemprego"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/sacar-o-fgts",
+      "fonte": "gov.br, Sacar o FGTS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Ver o saldo e pedir pelo app FGTS"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "O dinheiro cai em até 5 dias úteis"
+        }
+      ]
+    },
+    {
+      "link": "https://www.fgts.gov.br/Paginas/subpaginas/saque-dispensa.aspx",
+      "fonte": "Portal do FGTS, Saque Dispensa Sem Justa Causa",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Sem app: agência da Caixa ou lotérica"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm",
+      "fonte": "Decreto 99.684/1990, art. 15, e Lei 8.036/1990, art. 20",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Pedido de demissão e justa causa não liberam"
+        }
+      ]
+    },
+    {
+      "link": "https://www.fgts.gov.br/Paginas/trabalhador/saque/saque-aniversario.aspx",
+      "fonte": "Portal do FGTS, Saque-Aniversário, e Lei 8.036/1990, art. 20-D, §§ 3º a 5º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "Empréstimo com o saque-aniversário trava o saldo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.fgts.gov.br/Paginas/subpaginas/saque-por-doencas-graves.aspx",
+      "fonte": "Portal do FGTS, Saque por Doenças Graves",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "A lista do FGTS é maior que a da lei"
+        },
+        {
+          "guia": "fgts-quando-posso-sacar",
+          "passo": "O que levar no pedido por doença"
+        }
+      ]
+    },
+    {
+      "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-359",
+      "fonte": "Súmula 359 do STJ",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Quem avisa é a empresa do cadastro"
+        }
+      ]
+    },
+    {
+      "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-404",
+      "fonte": "Súmula 404 do STJ",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "A carta não precisa ter aviso de recebimento"
+        }
+      ]
+    },
+    {
+      "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-548",
+      "fonte": "Súmula 548 do STJ",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "O credor tem 5 dias úteis pra tirar o nome"
+        }
+      ]
+    },
+    {
+      "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-385",
+      "fonte": "Súmula 385 do STJ",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Anotação errada e indenização"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr",
+      "fonte": "Banco Central, páginas do Registrato e do relatório SCR, e serviço do gov.br",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Registrato: suas dívidas com bancos, de graça"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm",
+      "fonte": "Lei 12.414/2011 (cadastro positivo), art. 4º, I, e § 4º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Aberto sem você pedir, com aviso em até 30 dias"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Cancelar ou reabrir é de graça"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Consulta gratuita, entregue em até 10 dias"
+        },
+        {
+          "guia": "nome-sujo-negativacao-e-prazo",
+          "passo": "Erro corrigido em até 10 dias, em todos os cadastros"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+      "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 37 e art. 43, II",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Só uma garantia por contrato"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Caução em dinheiro: no máximo 3 aluguéis"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "A garantia vale até a entrega do imóvel"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Sem garantia, o aluguel pode ser cobrado adiantado"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Devolver antes do fim: multa proporcional"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Transferido pelo emprego: sem multa, com aviso de 30 dias"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Contrato por prazo indeterminado: aviso por escrito de 30 dias"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Contrato de 30 meses ou mais"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Contrato de menos de 30 meses"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Condomínio do dia a dia: o inquilino"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Obras e fundo de reserva: o dono"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Impostos e taxas do imóvel: o dono, se o contrato não mudar"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Taxa da imobiliária e da análise de cadastro: o dono"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Luz, água, gás, telefone e seguro-fiança: o inquilino"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Recibo com cada valor"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Valor livre, com limites"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Revisão na Justiça depois de 3 anos"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Descrição do estado do imóvel na entrada"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Devolver como recebeu, menos o desgaste normal"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Vistoria do dono: com dia e hora combinados"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Reparo urgente que demora: desconto ou saída"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Despejo só pela Justiça"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Falta de pagamento: 15 dias pra pagar tudo e evitar o despejo"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Contrato sem garantia: ordem de sair em 15 dias"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Depois da sentença: 30 dias, ou 15, pra sair"
+        },
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Morte na família adia o despejo por 30 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10192.htm",
+      "fonte": "Lei 10.192/2001, art. 2º, caput e § 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "aluguel-direitos-do-inquilino",
+          "passo": "Reajuste no máximo uma vez por ano"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+      "fonte": "Lei 8.213/1991, art. 59, e Decreto 3.048/1999, art. 71",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Ficar mais de 15 dias sem poder trabalhar"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Ser segurado do INSS"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Carência: 12 contribuições"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Quando não precisa de carência"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Empregado: a empresa paga os 15 primeiros dias"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Do 16º dia em diante, paga o INSS"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Pedir antes de completar 30 dias de afastamento"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Atestmed: até quantos dias"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "O benefício já vem com data de fim"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "O INSS pode chamar pra nova avaliação"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Benefício cortado depois de reavaliação"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm",
+      "fonte": "Decreto 3.048/1999, art. 75, § 3º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Afastou de novo pela mesma doença"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Sem recuperação pra atividade de sempre"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-por-incapacidade-temporaria-auxilio-doenca",
+      "fonte": "gov.br, Solicitar Auxílio por Incapacidade Temporária",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Pedir pelo Meu INSS"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
+      "fonte": "INSS, página do auxílio, e gov.br, página do serviço",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "O que o atestado precisa ter"
+        },
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Quando há perícia presencial"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/solicitar-pericia-de-prorrogacao-e-transformacao-de-especie",
+      "fonte": "gov.br, pedido de prorrogação, e Decreto 3.048/1999, art. 78, § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Pedir prorrogação nos últimos 15 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/apresentar-recurso-ordinario-inicial",
+      "fonte": "gov.br, Apresentar Recurso Ordinário, e Decreto 3.048/1999, art. 78, § 7º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "auxilio-por-incapacidade-pericia-inss",
+          "passo": "Recorrer em até 30 dias"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Recorrer em até 30 dias"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+      "fonte": "Lei 8.742/1993 (LOAS), art. 20, e Decreto 6.214/2007, art. 8º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Idoso com 65 anos ou mais"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Pessoa com deficiência"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Renda de até 1/4 do salário mínimo por pessoa"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Quem entra na família"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "O que fica fora da conta"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "A lei abre espaço pra um limite maior"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Estar no CadÚnico, com o cadastro atualizado"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Registro biométrico"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Avaliação médica e avaliação social"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Avaliação também no pedido pela Justiça"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Não se soma a outro benefício"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Revisão a cada 2 anos"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Manter o CadÚnico em dia"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Começou a trabalhar"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Quando o BPC acaba"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm",
+      "fonte": "Lei 12.764/2012, art. 1º, § 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Autismo conta como deficiência"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc-loas",
+      "fonte": "Página do INSS, Decreto 6.214/2007, art. 18, e Lei 8.742/1993, art. 20, § 5º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Não precisa ter contribuído"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6214.htm",
+      "fonte": "Decreto 6.214/2007, art. 7º, e páginas do serviço no gov.br",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Brasileiro, ou português que mora no Brasil"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "O INSS confere a renda em outros cadastros"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Não paga 13º"
+        },
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Não deixa pensão por morte"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso",
+      "fonte": "gov.br, serviços do BPC ao idoso e à pessoa com deficiência, e página do INSS",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "bpc-loas-quem-tem-direito",
+          "passo": "Pedir pelo Meu INSS"
+        }
+      ]
+    },
+    {
+      "link": "https://www.notariado.org.br/familia/testamento-publico/",
+      "fonte": "Página do Colégio Notarial do Brasil sobre testamento público",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "como-fazer-testamento",
+          "passo": "No cartório, advogado não é obrigatório"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm",
+      "fonte": "Lei de Alimentos (Lei 5.478/1968), arts. 1º e 2º, e Lei Complementar 80/1994, art. 1º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Com advogado, com a Defensoria ou pessoalmente"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "O que contar e provar no pedido"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Pensão provisória logo no começo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.tjsp.jus.br/UtilidadePublica/UtilidadePublica/PensaoAlimenticia",
+      "fonte": "Orientação do Tribunal de Justiça de São Paulo (vale pra SP)",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Os documentos, no exemplo de São Paulo"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm",
+      "fonte": "Lei Complementar 80/1994, art. 4º, II e § 4º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Acordo feito com a Defensoria"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11804.htm",
+      "fonte": "Lei 11.804/2008 (alimentos gravídicos), art. 2º",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "O que os alimentos gravídicos cobrem"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "O juiz decide com indícios da paternidade"
+        },
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Depois do nascimento, vira pensão da criança"
+        }
+      ]
+    },
+    {
+      "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-358",
+      "fonte": "Súmula 358 do STJ",
+      "conferidoEm": "2026-11-29",
+      "usadaEm": [
+        {
+          "guia": "pensao-alimenticia-como-pedir",
+          "passo": "Fazer 18 anos não acaba a pensão sozinho"
         }
       ]
     }
@@ -4101,6 +5046,1894 @@
         "Prazo de entrega da certidão em papel pelo correio.",
         "Como fazer a declaração de pobreza pela central: a instrução do operador nacional não foi lida.",
         "Certidão de registro feito no exterior, em consulado."
+      ]
+    },
+    {
+      "guia": "rescisao-o-que-receber-e-prazo",
+      "titulo": "Rescisão de contrato CLT: o que eu recebo e qual o prazo",
+      "url": "https://acervo-1ys.pages.dev/guias/rescisao-o-que-receber-e-prazo",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Saldo de salário entra em qualquer saída",
+          "sustenta": "É o pagamento dos dias trabalhados no mês da saída que ainda não foram pagos. Segundo o Ministério do Trabalho, ele entra em todos os tipos de saída, até na justa causa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, perguntas frequentes (gov.br)",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/proteja/duvidas-frequentes",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Dispensa sem justa causa",
+          "sustenta": "É a lista mais completa: saldo de salário, aviso prévio (trabalhado ou pago), 13º proporcional, férias vencidas e proporcionais com o terço a mais e a multa de 40% sobre os depósitos do FGTS. Você também pode sacar o FGTS e, se cumprir as regras, pedir o seguro-desemprego.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, arts. 146, 147 e 487; Lei 4.090/1962, art. 3º; Lei 8.036/1990, arts. 18 e 20",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedido de demissão",
+          "sustenta": "Entram saldo de salário, 13º proporcional e férias vencidas e proporcionais, com o terço a mais. Mesmo quem sai antes de completar 12 meses recebe férias proporcionais: o TST reafirmou isso em 2025, no julgamento do Tema 236. Não há multa do FGTS, saque do FGTS nem seguro-desemprego.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, arts. 146 e 147; Decreto 10.854/2021, art. 82; TST, Tema 236; Ministério do Trabalho, perguntas frequentes",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Justa causa",
+          "sustenta": "Entram só o saldo de salário e as férias vencidas, com o terço a mais. Ficam de fora aviso prévio, 13º proporcional, férias proporcionais, multa e saque do FGTS e seguro-desemprego. As faltas que permitem a justa causa estão listadas no art. 482 da CLT, como improbidade, desídia, embriaguez habitual ou em serviço, indisciplina e abandono de emprego.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, arts. 146 e 482; Decreto 10.854/2021, art. 82; Decreto 99.684/1990, art. 15; Ministério do Trabalho, perguntas frequentes",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Acordo entre você e a empresa",
+          "sustenta": "Desde 2017 a CLT permite encerrar o contrato por acordo. O aviso prévio, se for pago sem trabalhar, e a multa do FGTS vêm pela metade. As outras verbas vêm inteiras. Você saca até 80% do FGTS e não tem seguro-desemprego.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 484-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Rescisão indireta: quando a falta é da empresa",
+          "sustenta": "Você pode considerar o contrato encerrado quando a empresa comete uma das faltas do art. 483 da CLT: exigir serviço acima das suas forças, proibido por lei ou fora do contrato; tratar você com rigor excessivo; expor você a perigo; não cumprir o contrato; ofender você ou sua família; ou reduzir o trabalho por peça a ponto de baixar o salário. Nesse caso a lei garante aviso prévio, e o FGTS pode ser sacado com a multa de 40%.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, arts. 483 e 487, § 4º; Lei 8.036/1990, art. 20, I; Decreto 99.684/1990, art. 9º, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Rescisão indireta é reconhecida na Justiça",
+          "sustenta": "O Ministério do Trabalho explica que a rescisão indireta precisa de uma ação na Justiça do Trabalho. Se a Justiça confirmar, você tem os mesmos direitos da dispensa sem justa causa. Quando a falta é descumprir o contrato ou reduzir o trabalho por peça, a CLT deixa você continuar ou não no emprego até a decisão final.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, perguntas frequentes (gov.br), e CLT, art. 483, § 3º",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/proteja/duvidas-frequentes",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fim do contrato de experiência ou com data marcada",
+          "sustenta": "Quando o contrato com data para acabar chega ao fim, entram saldo de salário, férias proporcionais e 13º proporcional, e o FGTS pode ser sacado. Não há aviso prévio nem multa de 40%. Se a empresa encerra antes da data, sem justa causa, paga como indenização metade da remuneração que você receberia até o fim do contrato, e também a multa do FGTS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, arts. 147 e 479; Lei 8.036/1990, art. 20, IX; Decreto 99.684/1990, art. 14; Ministério do Trabalho, perguntas frequentes",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A empresa tem 10 dias pra pagar e entregar os documentos",
+          "sustenta": "O pagamento das verbas do termo de rescisão e a entrega dos documentos que provam que a empresa comunicou a saída aos órgãos têm de acontecer em até 10 dias contados do fim do contrato. O Ministério do Trabalho diz que são 10 dias corridos, com aviso prévio trabalhado ou indenizado.",
+          "prazo": "até 10 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 477, § 6º, e Ministério do Trabalho, perguntas frequentes",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pagou atrasado: multa a seu favor",
+          "sustenta": "Se a empresa passa do prazo, a lei prevê uma multa a seu favor no valor do seu salário, além de uma multa administrativa. A multa a seu favor não vale quando foi você quem causou o atraso, e isso precisa ser provado.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 477, § 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Como o pagamento pode ser feito",
+          "sustenta": "Em dinheiro, depósito bancário ou cheque visado, como vocês combinarem. Se o trabalhador não sabe ler, só em dinheiro ou depósito. Os descontos na rescisão não podem passar do valor de um mês de remuneração.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 477, §§ 4º e 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Homologação no sindicato não é mais obrigatória",
+          "sustenta": "Até 2017, a rescisão de quem tinha mais de um ano de casa só valia com assistência do sindicato ou do Ministério do Trabalho. A reforma trabalhista revogou essa regra. O Ministério do Trabalho lembra que, na dúvida, você pode consultar o sindicato.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 477, § 1º, revogado pela Lei 13.467/2017, e Ministério do Trabalho, perguntas frequentes",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "2 anos pra entrar na Justiça do Trabalho",
+          "sustenta": "Se ficou faltando alguma verba, a ação na Justiça do Trabalho tem de ser aberta em até 2 anos depois do fim do contrato. Ela pode cobrar o que é devido dos últimos 5 anos.",
+          "prazo": "2 anos",
+          "tipoPrazo": "legal",
+          "fonte": "Constituição, art. 7º, XXIX, e CLT, art. 11",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "De 30 a 90 dias, conforme o tempo de casa",
+          "sustenta": "Quem tem até 1 ano na mesma empresa tem 30 dias de aviso. A cada ano a mais, somam-se 3 dias, até 60 dias a mais. O total chega a no máximo 90 dias.",
+          "prazo": "30 a 90 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 12.506/2011, art. 1º, e Constituição, art. 7º, XXI",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Aviso não dado pela empresa vira pagamento",
+          "sustenta": "Se a empresa dispensa sem dar o aviso, ela paga os salários do período do aviso, e esse tempo conta como tempo de serviço.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 487, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Aviso trabalhado: 2 horas a menos por dia ou 7 dias livres",
+          "sustenta": "Quando é a empresa que dispensa, você trabalha 2 horas a menos por dia durante o aviso, sem desconto no salário. Ou, se preferir, trabalha o horário normal e falta 7 dias corridos no aviso de 30 dias.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 488",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem pede demissão também avisa",
+          "sustenta": "Ao pedir demissão, você avisa a empresa com antecedência: 8 dias, se recebe por semana ou em prazo menor; 30 dias, se recebe por quinzena ou por mês, ou se tem mais de 12 meses na empresa. Se não der o aviso, a empresa pode descontar os dias do aviso na rescisão.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 487, I, II e § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Multa de 40% sobre o FGTS",
+          "sustenta": "Na dispensa sem justa causa, inclusive na rescisão indireta, a empresa deposita na sua conta do FGTS 40% de tudo o que foi depositado durante o contrato, com correção e juros. Ela também deposita o FGTS do mês da saída e do mês anterior, se ainda não tiver depositado. No acordo, a multa é pela metade.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 18, e CLT, art. 484-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sacar o FGTS",
+          "sustenta": "O saque vale na dispensa sem justa causa, na rescisão indireta, no acordo (até 80%) e no fim do contrato com data marcada. Quem optou pelo saque-aniversário e é dispensado saca só a multa, não o saldo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, arts. 20, I, I-A e IX, e 20-D, § 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Seguro-desemprego: do 7º ao 120º dia",
+          "sustenta": "O seguro é pra quem foi dispensado sem justa causa, inclusive por rescisão indireta, e cumpre o tempo de trabalho exigido. Pode ser pedido do 7º ao 120º dia depois da dispensa. Acordo e pedido de demissão não dão direito.",
+          "prazo": "do 7º ao 120º dia",
+          "tipoPrazo": "regulamento",
+          "fonte": "Lei 7.998/1990, arts. 2º e 6º; Resolução Codefat 957/2022, art. 41; CLT, art. 484-A, § 2º",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2024/01/Resolucao-no-957-de-21-de-setembro-de-2022-Revisao-do-SD.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Termo de rescisão com cada parcela separada",
+          "sustenta": "Qualquer que seja o tipo de saída, o termo de rescisão tem de dizer o que é cada parcela e o valor de cada uma. A quitação que você assina vale só pras parcelas que estão escritas ali.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CLT, art. 477, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Baixa na carteira e aviso aos órgãos",
+          "sustenta": "A empresa anota a saída na Carteira de Trabalho e comunica a dispensa aos órgãos do governo. Essa anotação serve pra você pedir o seguro-desemprego e sacar o FGTS, desde que a comunicação tenha sido feita.",
+          "prazo": "até 10 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 477, caput e §§ 6º e 10",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Requerimento do seguro-desemprego",
+          "sustenta": "Na dispensa sem justa causa, depois de mandar seus dados pro governo, a empresa tem de entregar o formulário de requerimento do seguro-desemprego.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução Codefat 957/2022, art. 40, § 3º",
+          "link": "https://portalfat.mte.gov.br/wp-content/uploads/2024/01/Resolucao-no-957-de-21-de-setembro-de-2022-Revisao-do-SD.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Se o aviso prévio proporcional, de até 90 dias, também vale quando é o trabalhador quem pede demissão.",
+        "O prazo atual pra empresa depositar o FGTS da rescisão e a multa no FGTS Digital.",
+        "A página do Ministério do Trabalho fala em multa de um salário mínimo pelo atraso, e a CLT fala no valor do salário do empregado. O guia segue a CLT.",
+        "Regras da convenção coletiva da sua categoria, que podem dar aviso maior ou pedir homologação.",
+        "Culpa recíproca reconhecida pela Justiça: lemos só que a indenização cai pela metade e a multa do FGTS fica em 20%.",
+        "Regras próprias do empregado doméstico e do trabalhador rural, e as estabilidades que impedem a dispensa, como a da gestante."
+      ]
+    },
+    {
+      "guia": "fgts-quando-posso-sacar",
+      "titulo": "FGTS: quando posso sacar",
+      "url": "https://acervo-1ys.pages.dev/guias/fgts-quando-posso-sacar",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Ver o saldo e pedir pelo app FGTS",
+          "sustenta": "No app FGTS você vê o saldo, atualiza seus dados e pede o saque sem ir à agência. Basta indicar uma conta no seu nome, da Caixa ou de outro banco, e mandar os documentos pelo próprio app. O serviço é gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, Sacar o FGTS",
+          "link": "https://www.gov.br/pt-br/servicos/sacar-o-fgts",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O dinheiro cai em até 5 dias úteis",
+          "sustenta": "Com o saque liberado, a documentação em ordem e uma conta indicada no app, o valor entra na conta em até 5 dias úteis.",
+          "prazo": "até 5 dias úteis",
+          "tipoPrazo": "pratica",
+          "fonte": "gov.br, Sacar o FGTS, e Portal do FGTS",
+          "link": "https://www.gov.br/pt-br/servicos/sacar-o-fgts",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem app: agência da Caixa ou lotérica",
+          "sustenta": "Se você não indicar uma conta no app, o valor fica livre pra saque numa agência da Caixa ou numa lotérica. Quando a liberação não sai sozinha, o pedido é feito na agência, com os documentos. O atendimento por telefone é o 0800 726 0207.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portal do FGTS, Saque Dispensa Sem Justa Causa",
+          "link": "https://www.fgts.gov.br/Paginas/subpaginas/saque-dispensa.aspx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Demissão sem justa causa, inclusive a indireta",
+          "sustenta": "Libera o saldo da conta daquele contrato e a multa de 40% depositada pela empresa. Vale também na rescisão indireta, quando a falta grave é da empresa, e na culpa recíproca ou força maior.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Acordo com a empresa: até 80%",
+          "sustenta": "Quando o contrato termina por acordo entre você e a empresa, dá pra sacar até 80% dos depósitos.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 484-A, § 1º, e Lei 8.036/1990, art. 20, I-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fim do contrato com data marcada",
+          "sustenta": "O fim normal do contrato a prazo, como o de experiência ou o de trabalhador temporário, também libera o saque.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, IX",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empresa fechou ou o patrão morreu",
+          "sustenta": "Libera o saque quando a empresa fecha, fecha a filial ou parte das atividades, ou quando morre o empregador individual, se isso encerrar o seu contrato. A empresa comprova por declaração escrita, ou vale decisão da Justiça.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedido de demissão e justa causa não liberam",
+          "sustenta": "Nesses casos o FGTS fica na conta. Ele só sai por outro motivo da lei, como a aposentadoria ou a compra da casa própria.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 99.684/1990, art. 15, e Lei 8.036/1990, art. 20",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O saque depende de a empresa informar a saída",
+          "sustenta": "A empresa tem até 10 dias, contados do fim do contrato, pra comunicar a saída aos órgãos e pagar a rescisão. A anotação da saída na Carteira de Trabalho serve pra sacar o FGTS depois que essa comunicação é feita.",
+          "prazo": "até 10 dias",
+          "tipoPrazo": "legal",
+          "fonte": "CLT, art. 477, §§ 6º e 10",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Saque-rescisão é o padrão",
+          "sustenta": "Nele, quem é demitido sem justa causa saca o saldo inteiro da conta e a multa. Você só sai dele se pedir.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, arts. 20-A e 20-B, e Portal do FGTS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Saque-aniversário: uma parte do saldo todo ano",
+          "sustenta": "Quem opta recebe, todo ano, uma parte do saldo no mês do aniversário. A primeira opção vale na hora. O valor é uma porcentagem do saldo mais uma parcela fixa, por uma tabela da lei que o governo pode mudar até 30 de junho de cada ano. A gente não calcula esse valor. O saque pode ser feito até o último dia útil do segundo mês depois do aniversário.",
+          "prazo": "até o fim do 2º mês após o aniversário",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, arts. 20, XX e § 24, 20-C e 20-D",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Demitido no saque-aniversário: só a multa",
+          "sustenta": "Quem está no saque-aniversário e é demitido sem justa causa saca só a multa de 40%. O resto do saldo fica na conta e só sai nos saques-aniversário seguintes ou por outro motivo da lei, como aposentadoria, doença grave ou casa própria.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, arts. 20-A, § 2º, II, e 20-D, § 7º, e Portal do FGTS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Voltar ao saque-rescisão leva 25 meses",
+          "sustenta": "Dá pra pedir a volta pelo app FGTS ou numa agência da Caixa, mas ela só vale no primeiro dia do 25º mês depois do pedido. Até lá, se você for demitido, recebe só a multa. O pedido pode ser cancelado antes de valer.",
+          "prazo": "25º mês após o pedido",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20-C, § 1º, e Portal do FGTS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empréstimo com o saque-aniversário trava o saldo",
+          "sustenta": "A lei permite dar os saques-aniversário futuros como garantia de empréstimo num banco. Com o empréstimo, parte do saldo fica bloqueada e não dá pra voltar ao saque-rescisão. Desde novembro de 2025, esse empréstimo só pode ser feito 90 dias depois da opção pelo saque-aniversário.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Portal do FGTS, Saque-Aniversário, e Lei 8.036/1990, art. 20-D, §§ 3º a 5º",
+          "link": "https://www.fgts.gov.br/Paginas/trabalhador/saque/saque-aniversario.aspx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Câncer, HIV, estágio terminal e doença rara",
+          "sustenta": "A lei libera o saque quando você ou um dependente tem câncer, HIV, está em estágio terminal por doença grave ou tem doença rara reconhecida pelo Ministério da Saúde.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, XI, XIII, XIV e XXII",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A lista do FGTS é maior que a da lei",
+          "sustenta": "A página oficial do FGTS aceita outras doenças graves, como cardiopatia grave, cegueira, Parkinson, hanseníase, lúpus, nefropatia grave, tuberculose ativa e paralisia irreversível, além de microcefalia e autismo nível 3 em dependente. Confira a lista completa na página.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portal do FGTS, Saque por Doenças Graves",
+          "link": "https://www.fgts.gov.br/Paginas/subpaginas/saque-por-doencas-graves.aspx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que levar no pedido por doença",
+          "sustenta": "O pedido é feito no app FGTS, em \"Meus Saques\" e \"Outras Situações de Saques\", ou numa agência da Caixa. A doença é confirmada pela Perícia Médica Federal, que analisa o relatório e os exames.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Portal do FGTS, Saque por Doenças Graves",
+          "link": "https://www.fgts.gov.br/Paginas/subpaginas/saque-por-doencas-graves.aspx",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Órtese ou prótese pra pessoa com deficiência",
+          "sustenta": "O trabalhador com deficiência que precisa, com prescrição médica, de órtese ou prótese pode sacar. Vão pedir laudo que ateste a deficiência e a prescrição.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, XVIII, e Decreto 99.684/1990, art. 36, IX",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Comprar a casa própria",
+          "sustenta": "Dá pra usar o FGTS no preço da moradia própria se você tem pelo menos 3 anos de trabalho com FGTS, somando empresas, e a compra cabe nas condições do Sistema Financeiro da Habitação. O FGTS só pode ser usado pra comprar um único imóvel.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, VII e § 3º, e Portal do FGTS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pagar parcelas ou quitar o financiamento",
+          "sustenta": "No financiamento do Sistema Financeiro da Habitação, o FGTS pode pagar parte das prestações, com 3 anos de trabalho com FGTS, uso por pelo menos 12 meses e até 80% de cada prestação. Também pode amortizar ou quitar o saldo devedor, com intervalo de pelo menos 2 anos entre um uso e outro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, V e VI",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando não dá pra usar na moradia",
+          "sustenta": "Não dá quando você já é dono de imóvel na cidade onde mora, ou já tem contrato de promessa de compra de um imóvel lá, ou quando já tem um financiamento do Sistema Financeiro da Habitação em qualquer lugar do país.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, § 17",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Aposentadoria ou 70 anos",
+          "sustenta": "A aposentadoria concedida pelo INSS libera o saque. Também libera quem tem 70 anos ou mais.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, III e XV",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Morte do trabalhador",
+          "sustenta": "O saldo é pago aos dependentes habilitados no INSS, pela mesma regra da pensão por morte. Se não houver dependentes, vai pros herdeiros indicados em alvará judicial, sem precisar de inventário.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, IV",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "3 anos fora do FGTS ou saldo abaixo de R$ 80",
+          "sustenta": "Quem fica 3 anos seguidos fora do regime do FGTS pode sacar. E a conta com saldo abaixo de R$ 80, sem depósito nem saque há pelo menos 1 ano, pode ser sacada a qualquer momento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.036/1990, art. 20, VIII e XXI",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desastre natural: até 90 dias",
+          "sustenta": "Quem mora em área atingida de cidade em situação de emergência ou calamidade pública reconhecida pelo governo federal pode sacar. O pedido vai até 90 dias depois da publicação desse reconhecimento, e o valor máximo é fixado em regulamento.",
+          "prazo": "até 90 dias do reconhecimento",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.036/1990, art. 20, XVI",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O texto da resolução de 2025 do Conselho Curador sobre o empréstimo do saque-aniversário. Lemos só o resumo no Portal do FGTS.",
+        "O texto da medida provisória de dezembro de 2025 e se ela virou lei.",
+        "A norma que amplia a lista de doenças graves aceitas pelo FGTS além das citadas na lei.",
+        "As páginas de FGTS no site da Caixa, que não abriram na nossa leitura.",
+        "O prazo atual pra empresa depositar o FGTS da rescisão e a multa.",
+        "O que acontece com o saque-aniversário que não é retirado no prazo."
+      ]
+    },
+    {
+      "guia": "nome-sujo-negativacao-e-prazo",
+      "titulo": "Nome sujo: quanto tempo dura e quando sai do cadastro",
+      "url": "https://acervo-1ys.pages.dev/guias/nome-sujo-negativacao-e-prazo",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "No máximo 5 anos",
+          "sustenta": "A lei proíbe que o cadastro guarde informação negativa de um período maior que 5 anos. O STJ confirma: a anotação pode ficar até 5 anos, no máximo. A lei e a súmula não dizem de que data esses 5 anos são contados.",
+          "prazo": "até 5 anos",
+          "tipoPrazo": "legal",
+          "fonte": "CDC (Lei 8.078/1990), art. 43, § 1º, e Súmula 323 do STJ",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cobrança prescrita não pode atrapalhar seu crédito",
+          "sustenta": "Toda dívida tem um prazo pra ser cobrada. Quando ele acaba, a lei chama isso de prescrição. Depois da prescrição, os cadastros de proteção ao crédito não podem passar nenhuma informação que impeça ou dificulte você conseguir crédito.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CDC (Lei 8.078/1990), art. 43, § 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O prazo de prescrição depende da dívida",
+          "sustenta": "O Código Civil diz que prescreve em 5 anos a cobrança de dívida de valor certo que esteja num documento, público ou particular. Quando a lei não fixa um prazo menor, a regra geral é de 10 anos. A gente não conferiu o prazo de cada tipo de dívida.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Código Civil, arts. 189, 205 e 206, § 5º, I",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O aviso tem que ser por escrito",
+          "sustenta": "Se você não pediu pra ser cadastrado, a abertura do cadastro com seus dados precisa ser comunicada a você por escrito.",
+          "prazo": "antes da anotação",
+          "tipoPrazo": "legal",
+          "fonte": "CDC (Lei 8.078/1990), art. 43, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem avisa é a empresa do cadastro",
+          "sustenta": "Pelo STJ, a obrigação de avisar é de quem mantém o cadastro de proteção ao crédito, e o aviso vem antes da anotação. O CDC e as súmulas não fixam um número de dias de antecedência.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Súmula 359 do STJ",
+          "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-359",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A carta não precisa ter aviso de recebimento",
+          "sustenta": "O STJ diz que a carta que avisa da negativação não precisa ser enviada com AR, o aviso de recebimento dos Correios.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Súmula 404 do STJ",
+          "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-404",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O credor tem 5 dias úteis pra tirar o nome",
+          "sustenta": "Depois que a dívida foi paga por inteiro, cabe ao credor, e não a você, tirar a anotação do cadastro de inadimplentes. O prazo é de 5 dias úteis a partir do pagamento. Essa regra vem de uma súmula do STJ, o resumo do entendimento do tribunal.",
+          "prazo": "5 dias úteis",
+          "tipoPrazo": "regulamento",
+          "fonte": "Súmula 548 do STJ",
+          "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-548",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Você pode exigir a correção na hora",
+          "sustenta": "Achou informação errada sobre você? Você pode exigir a correção imediata. Quem mantém o cadastro tem 5 dias úteis pra avisar da correção quem recebeu a informação errada.",
+          "prazo": "5 dias úteis",
+          "tipoPrazo": "legal",
+          "fonte": "CDC (Lei 8.078/1990), art. 43, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não corrigir é crime",
+          "sustenta": "Deixar de corrigir na hora uma informação que sabe, ou deveria saber, que está errada é crime previsto no Código de Defesa do Consumidor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CDC (Lei 8.078/1990), art. 73",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Anotação errada e indenização",
+          "sustenta": "Se já existia outra anotação correta no seu nome, o STJ diz que a anotação errada não dá direito a indenização por dano moral. O direito de pedir o cancelamento da anotação errada continua.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Súmula 385 do STJ",
+          "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-385",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Você tem direito de ver o que o cadastro guarda",
+          "sustenta": "A lei garante acesso a tudo o que os cadastros guardam sobre você e também à origem de cada informação. Impedir ou dificultar esse acesso é crime.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CDC (Lei 8.078/1990), art. 43, caput, e art. 72",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Registrato: suas dívidas com bancos, de graça",
+          "sustenta": "O Registrato, do Banco Central, reúne o que os bancos e financeiras informam ao BC: suas dívidas e se estão em dia ou em atraso, em quais bancos você tem ou teve conta, suas chaves Pix e cheques sem fundo. O serviço é gratuito. Pra entrar, você precisa de conta gov.br nível prata ou ouro, com verificação em duas etapas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Banco Central, páginas do Registrato e do relatório SCR, e serviço do gov.br",
+          "link": "https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Aberto sem você pedir, com aviso em até 30 dias",
+          "sustenta": "A lei autoriza abrir o cadastro positivo sem pedido seu. Depois de abrir, a empresa tem até 30 dias pra te avisar, sem custo, e o aviso tem que dizer como cancelar.",
+          "prazo": "até 30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 12.414/2011 (cadastro positivo), art. 4º, I, e § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cancelar ou reabrir é de graça",
+          "sustenta": "Você pode pedir o cancelamento ou a reabertura do cadastro positivo quando quiser. O pedido é gratuito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 12.414/2011 (cadastro positivo), art. 5º, I, e § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Consulta gratuita, entregue em até 10 dias",
+          "sustenta": "Você pode ver de graça, sem precisar justificar, tudo o que está lá, inclusive o histórico e a nota de crédito, o score. A empresa tem até 10 dias pra entregar essas informações.",
+          "prazo": "até 10 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 12.414/2011 (cadastro positivo), art. 5º, II, e § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Erro corrigido em até 10 dias, em todos os cadastros",
+          "sustenta": "Informação errada pode ser contestada. A correção ou o cancelamento tem que sair em até 10 dias, em todos os bancos de dados que receberam aquela informação.",
+          "prazo": "até 10 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 12.414/2011 (cadastro positivo), art. 5º, III",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cobrança sem ameaça nem constrangimento",
+          "sustenta": "Quem cobra não pode expor você ao ridículo, nem constranger ou ameaçar. Usar ameaça, coação, mentira ou atrapalhar seu trabalho, descanso ou lazer pra cobrar uma dívida é crime.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CDC (Lei 8.078/1990), arts. 42 e 71",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A cobrança tem que dizer quem cobra",
+          "sustenta": "Todo documento de cobrança precisa trazer o nome, o endereço e o CPF ou CNPJ de quem forneceu o produto ou serviço.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CDC (Lei 8.078/1990), art. 42-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pagou um valor cobrado a mais: devolução em dobro",
+          "sustenta": "Quem é cobrado por um valor indevido e paga tem direito a receber de volta o dobro do que pagou a mais, com correção monetária e juros. A exceção é o engano justificável de quem cobrou.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CDC (Lei 8.078/1990), art. 42, parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Muitas dívidas: o pedido de repactuação",
+          "sustenta": "Quando a pessoa, de boa-fé, não consegue pagar todas as dívidas de consumo sem comprometer o mínimo pra viver, a lei chama isso de superendividamento. Ela pode pedir ao juiz uma audiência com todos os credores e propor um plano de pagamento de até 5 anos. Os órgãos públicos de defesa do consumidor também podem fazer essa fase de conciliação.",
+          "prazo": "plano de até 5 anos",
+          "tipoPrazo": "legal",
+          "fonte": "CDC (Lei 8.078/1990), arts. 54-A, § 1º, 104-A e 104-C, incluídos pela Lei 14.181/2021",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "De que data se contam os 5 anos do cadastro negativo: a lei e a Súmula 323 não dizem.",
+        "Quantos dias antes da anotação o aviso precisa chegar: o CDC e as súmulas lidas não fixam número de dias.",
+        "Se a consulta ao cadastro negativo nas empresas privadas tem que ser gratuita: o CDC garante o acesso, mas não achamos a palavra gratuito.",
+        "O prazo de prescrição de cada tipo de dívida, como cartão, conta de consumo, cheque e empréstimo.",
+        "Se a dívida prescrita pode continuar sendo cobrada fora da Justiça, por carta, telefone ou plataforma de negociação.",
+        "Se acordo parcelado obriga a tirar o nome antes do pagamento total: a Súmula 548 fala em pagamento integral.",
+        "Se banco pode recusar abrir conta pra quem está negativado: não achamos norma do Banco Central sobre isso.",
+        "Lista oficial e atual das empresas que mantêm cadastro de proteção ao crédito: as fontes que achamos divergem.",
+        "A página de pesquisa de súmulas do STJ recusou a leitura automática (403); lemos as súmulas no Arquivo Cidadão do STJ."
+      ]
+    },
+    {
+      "guia": "aluguel-direitos-do-inquilino",
+      "titulo": "Aluguel: quais são os direitos do inquilino",
+      "url": "https://acervo-1ys.pages.dev/guias/aluguel-direitos-do-inquilino",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Só uma garantia por contrato",
+          "sustenta": "As garantias da lei são caução, fiador, seguro-fiança e cessão de cotas de fundo de investimento. Pedir mais de uma no mesmo contrato é proibido: a exigência é nula, e exigir duas é contravenção penal.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 37 e art. 43, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Caução em dinheiro: no máximo 3 aluguéis",
+          "sustenta": "A caução em dinheiro não pode passar do valor de 3 meses de aluguel. Ela fica depositada em caderneta de poupança, e o rendimento é do inquilino quando o dinheiro é levantado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 38, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A garantia vale até a entrega do imóvel",
+          "sustenta": "Se o contrato não disser outra coisa, a garantia continua valendo até o imóvel ser devolvido, mesmo que o contrato passe a ser por prazo indeterminado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 39",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem garantia, o aluguel pode ser cobrado adiantado",
+          "sustenta": "Com garantia, o dono não pode cobrar o aluguel adiantado, e fazer isso é contravenção penal. Sem nenhuma garantia, ele pode exigir o aluguel e os encargos até o 6º dia útil do mês que vai começar. A locação por temporada tem regra própria.",
+          "prazo": "até o 6º dia útil",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), arts. 20, 42 e 43, III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Devolver antes do fim: multa proporcional",
+          "sustenta": "Durante o prazo do contrato, o dono não pode pedir o imóvel de volta. O inquilino pode devolver, pagando a multa do contrato, proporcional ao tempo de contrato já cumprido. Se o contrato não fixa multa, quem decide é o juiz. A gente não calcula o valor.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Transferido pelo emprego: sem multa, com aviso de 30 dias",
+          "sustenta": "Não há multa quando a devolução é porque o empregador, privado ou público, transferiu você pra trabalhar em outro lugar, diferente daquele onde o contrato começou. Pra isso, avise o dono por escrito com pelo menos 30 dias de antecedência.",
+          "prazo": "30 dias antes",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 4º, parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contrato por prazo indeterminado: aviso por escrito de 30 dias",
+          "sustenta": "Quando o contrato está por prazo indeterminado, o inquilino pode encerrar avisando o dono por escrito com pelo menos 30 dias de antecedência. Sem o aviso, o dono pode cobrar um mês de aluguel e encargos.",
+          "prazo": "30 dias antes",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contrato de 30 meses ou mais",
+          "sustenta": "Contrato escrito de 30 meses ou mais termina no fim do prazo, sem precisar de aviso. Se o inquilino continua no imóvel por mais de 30 dias sem o dono se opor, o contrato segue por prazo indeterminado, com as mesmas cláusulas. Aí o dono pode encerrar a qualquer tempo, dando 30 dias pra desocupar.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 46",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contrato de menos de 30 meses",
+          "sustenta": "Contrato de menos de 30 meses, escrito ou verbal, se renova sozinho por prazo indeterminado quando o prazo acaba. Depois disso, o dono só pode retomar o imóvel nos casos que a lei lista. Um deles é quando a locação passa de 5 anos seguidos.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 47",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Condomínio do dia a dia: o inquilino",
+          "sustenta": "O inquilino paga as despesas ordinárias de condomínio, as da administração do prédio: salários dos funcionários, água, luz e limpeza das áreas comuns, manutenção de elevador e pequenos reparos. Ele pode exigir, a qualquer tempo, a prova de que essas despesas foram previstas no orçamento e divididas mês a mês.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 23, XII, §§ 1º e 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Obras e fundo de reserva: o dono",
+          "sustenta": "O dono paga as despesas extraordinárias de condomínio, as que não são da manutenção de rotina: reforma da estrutura do prédio, pintura da fachada, obras pra repor a habitabilidade, instalação de equipamento de segurança, de incêndio, de interfone ou de lazer, decoração e paisagismo das áreas comuns e a formação do fundo de reserva.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 22, X e parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Impostos e taxas do imóvel: o dono, se o contrato não mudar",
+          "sustenta": "Os impostos e taxas do imóvel, como o IPTU, e o seguro complementar contra fogo são do dono, a não ser que o contrato diga expressamente que o inquilino paga.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 22, VIII",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Taxa da imobiliária e da análise de cadastro: o dono",
+          "sustenta": "A taxa de administração da imobiliária e a de intermediação são do dono. A lei inclui aí o custo de checar a ficha de quem quer alugar e do fiador.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 22, VII",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Luz, água, gás, telefone e seguro-fiança: o inquilino",
+          "sustenta": "O inquilino paga o consumo de luz, gás, água e esgoto, o telefone e, se essa for a garantia, o seguro-fiança.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 23, VIII e XI",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Recibo com cada valor",
+          "sustenta": "O dono tem que dar recibo que mostre cada valor pago, sem recibo genérico. E, quando o inquilino pedir, tem que mostrar os comprovantes das despesas que está cobrando.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 22, VI e IX",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Reajuste no máximo uma vez por ano",
+          "sustenta": "Cláusula de reajuste com prazo menor que um ano é nula. O reajuste por índice de preços é permitido nos contratos de um ano ou mais.",
+          "prazo": "a cada 12 meses, no mínimo",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 10.192/2001, art. 2º, caput e § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10192.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Valor livre, com limites",
+          "sustenta": "O valor do aluguel é combinado livremente, mas não pode ser em moeda estrangeira nem atrelado ao câmbio ou ao salário mínimo. Dono e inquilino podem, de comum acordo, mudar o valor ou a cláusula de reajuste.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), arts. 17 e 18",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Revisão na Justiça depois de 3 anos",
+          "sustenta": "Sem acordo, depois de 3 anos de contrato ou do último acordo de valor, dono ou inquilino podem pedir ao juiz a revisão do aluguel, pra ajustar ao preço de mercado.",
+          "prazo": "depois de 3 anos",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 19",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Descrição do estado do imóvel na entrada",
+          "sustenta": "O inquilino pode pedir ao dono, na entrega do imóvel, uma descrição detalhada do estado dele, com os defeitos que já existem.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 22, V",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Devolver como recebeu, menos o desgaste normal",
+          "sustenta": "No fim da locação, o inquilino devolve o imóvel no estado em que recebeu. O desgaste do uso normal não conta.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 23, III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Vistoria do dono: com dia e hora combinados",
+          "sustenta": "O dono, ou quem ele mandar, pode vistoriar o imóvel, desde que dia e hora sejam combinados antes. Se o imóvel estiver à venda, o inquilino também precisa permitir visitas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 23, IX",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Reparo urgente que demora: desconto ou saída",
+          "sustenta": "Reparo urgente que cabe ao dono tem que ser aceito pelo inquilino. Se durar mais de 10 dias, o inquilino tem direito a desconto no aluguel, proporcional aos dias a mais. Se passar de 30 dias, ele pode encerrar o contrato.",
+          "prazo": "10 e 30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 26",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Despejo só pela Justiça",
+          "sustenta": "Seja qual for o motivo do fim da locação, o dono pede o imóvel de volta por ação de despejo. A lei permite desfazer a locação por acordo, por infração da lei ou do contrato, por falta de pagamento do aluguel e encargos e pra reparos urgentes exigidos pelo poder público.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), arts. 5º e 9º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Falta de pagamento: 15 dias pra pagar tudo e evitar o despejo",
+          "sustenta": "Na ação por falta de pagamento, o inquilino ou o fiador podem evitar o despejo depositando em juízo, em 15 dias contados da citação, tudo o que deve: os aluguéis que vencerem até o depósito, as multas do contrato, os juros, as custas e os honorários do advogado do dono, de 10% se o contrato não disser outro valor. Isso não vale se o inquilino já usou essa saída nos 24 meses antes da ação.",
+          "prazo": "15 dias da citação",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 62, II e parágrafo único",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contrato sem garantia: ordem de sair em 15 dias",
+          "sustenta": "Se o contrato não tem garantia e o aluguel atrasa, o juiz pode mandar desocupar em 15 dias, logo no começo da ação e sem ouvir o inquilino antes, se o dono depositar caução de 3 aluguéis. Dentro desses 15 dias, o inquilino evita a saída depositando em juízo tudo o que deve.",
+          "prazo": "15 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 59, § 1º, IX, e § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Depois da sentença: 30 dias, ou 15, pra sair",
+          "sustenta": "Com a ação julgada a favor do dono, o mandado de despejo dá 30 dias pra sair por conta própria. O prazo cai pra 15 dias quando o despejo é por um dos motivos do art. 9º, como a falta de pagamento, ou quando passaram mais de 4 meses entre a citação e a sentença.",
+          "prazo": "30 ou 15 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 63",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Morte na família adia o despejo por 30 dias",
+          "sustenta": "O despejo não pode ser executado até o 30º dia depois da morte do cônjuge, de pais ou avós, de filhos ou netos, ou de irmão de qualquer pessoa que mora no imóvel.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.245/1991 (Lei do Inquilinato), art. 65, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Prazo pra devolver a caução em dinheiro no fim do contrato: não achamos na lei.",
+        "Se é obrigatório fazer vistoria escrita na entrada e na saída: não achamos na lei.",
+        "Qual índice de reajuste vale quando o contrato não diz.",
+        "Se os prazos da ação de despejo, como os 15 dias pra pagar, contam em dias corridos ou em dias úteis.",
+        "Os outros casos em que o dono pode retomar o contrato de menos de 30 meses, como uso próprio e obras: lemos só a regra dos 5 anos.",
+        "Regras da locação por temporada e da locação comercial: fora deste guia.",
+        "Leis estaduais e municipais e decisões de tribunal sobre aluguel: não lemos nenhuma."
+      ]
+    },
+    {
+      "guia": "auxilio-por-incapacidade-pericia-inss",
+      "titulo": "Auxílio-doença: quem tem direito e como funciona a perícia do INSS",
+      "url": "https://acervo-1ys.pages.dev/guias/auxilio-por-incapacidade-pericia-inss",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Ficar mais de 15 dias sem poder trabalhar",
+          "sustenta": "O auxílio é pago a quem fica incapacitado pro seu trabalho ou pra sua atividade habitual por mais de 15 dias seguidos. A lei ainda usa o nome auxílio-doença; o INSS hoje chama de auxílio por incapacidade temporária.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, art. 59, e Decreto 3.048/1999, art. 71",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Ser segurado do INSS",
+          "sustenta": "É preciso ter qualidade de segurado do INSS. Quem já tinha a doença ou a lesão quando começou a contribuir não tem direito, a não ser que a incapacidade venha da piora ou do avanço dela.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, art. 59, § 1º, e página do INSS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Carência: 12 contribuições",
+          "sustenta": "Em regra, a carência é de 12 contribuições mensais. Quem perdeu a condição de segurado e voltou a contribuir precisa de metade disso, contada a partir da volta: 6 contribuições.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, arts. 25, I, e 27-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando não precisa de carência",
+          "sustenta": "Não há carência em acidente de qualquer tipo, em doença profissional ou do trabalho e nas doenças de uma lista oficial do governo, como tuberculose ativa, neoplasia maligna e cardiopatia grave. A lista completa está na página do INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.213/1991, art. 26, II, e página do INSS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Empregado: a empresa paga os 15 primeiros dias",
+          "sustenta": "Nos primeiros 15 dias seguidos de afastamento por doença, a empresa paga o salário integral. Se ela tem serviço médico próprio ou conveniado, é ele que faz o exame e abona essas faltas, e só manda pra perícia do INSS quando a incapacidade passa de 15 dias.",
+          "prazo": "15 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, §§ 3º e 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Do 16º dia em diante, paga o INSS",
+          "sustenta": "Pro empregado, o benefício é devido a partir do 16º dia de afastamento. Pros demais segurados, como o autônomo que contribui por conta própria, é devido desde o início da incapacidade, se o afastamento passar de 15 dias. Enquanto recebe, o empregado é considerado licenciado pela empresa.",
+          "prazo": "16º dia",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, arts. 60 e 63, e Decreto 3.048/1999, art. 72",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Afastou de novo pela mesma doença",
+          "sustenta": "Se o novo benefício pela mesma doença for pedido em até 60 dias depois que o anterior acabou, a empresa não precisa pagar de novo os 15 primeiros dias.",
+          "prazo": "60 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "Decreto 3.048/1999, art. 75, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir pelo Meu INSS",
+          "sustenta": "Entre no Meu INSS com CPF e senha do gov.br, pesquise \"Benefício por incapacidade\" e escolha \"Pedir Novo Benefício\". Se o sistema estiver fora do ar, ligue 135. O serviço é gratuito, e o andamento aparece em \"Consultar Pedidos\".",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, Solicitar Auxílio por Incapacidade Temporária",
+          "link": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-por-incapacidade-temporaria-auxilio-doenca",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir antes de completar 30 dias de afastamento",
+          "sustenta": "Se você pedir quando já está afastado há mais de 30 dias, o benefício passa a contar da data do pedido, e não do começo do afastamento. O direito continua; os dias anteriores ao pedido é que deixam de ser pagos.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, § 1º, e Decreto 3.048/1999, art. 72, III",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que o atestado precisa ter",
+          "sustenta": "Pra análise pelo Atestmed, o INSS pede que o atestado tenha: sua identificação, o CID ou a descrição da doença, a data em que foi emitido, o tempo estimado de repouso ou afastamento, e a assinatura e a identificação do profissional, com o número de registro (CRM, CRO ou RMS). A assinatura pode ser eletrônica. O documento tem de estar legível e sem rasuras.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, página do auxílio, e gov.br, página do serviço",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Atestmed: até quantos dias",
+          "sustenta": "A lei limita a 30 dias o benefício dado só pela análise do atestado, e deixa o governo ampliar esse limite por um tempo determinado. Em novembro de 2026, a página do INSS informa que, pelo Atestmed, o benefício dura até 90 dias. Acima do limite, a lei exige perícia, presencial ou por telemedicina.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, §§ 11-F a 11-I, e página do INSS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando há perícia presencial",
+          "sustenta": "Segundo o INSS, a perícia presencial é exigida só em algumas situações previstas em lei. Mesmo no pedido pela internet, você pode ser chamado pra perícia durante a análise. Pra quem está internado, acamado ou com dificuldade séria de locomoção, a lei garante perícia no hospital ou em casa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, página do auxílio, e Lei 8.213/1991, art. 101, § 5º",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O benefício já vem com data de fim",
+          "sustenta": "Sempre que possível, a concessão já diz quanto tempo o benefício vai durar. Sem essa data, ele acaba 120 dias depois da concessão, a não ser que você peça prorrogação. A comunicação da concessão traz as informações pra pedir.",
+          "prazo": "120 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, §§ 8º e 9º, e Decreto 3.048/1999, art. 78",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir prorrogação nos últimos 15 dias",
+          "sustenta": "Se você ainda está incapaz, a prorrogação é pedida nos últimos 15 dias antes do fim do benefício, pelo Meu INSS, em \"Benefício por Incapacidade\", ou pelo 135. É gratuito. Durante a análise, você pode ser chamado pra perícia.",
+          "prazo": "últimos 15 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "gov.br, pedido de prorrogação, e Decreto 3.048/1999, art. 78, § 2º",
+          "link": "https://www.gov.br/pt-br/servicos/solicitar-pericia-de-prorrogacao-e-transformacao-de-especie",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O INSS pode chamar pra nova avaliação",
+          "sustenta": "Quem recebe o benefício pode ser convocado a qualquer momento pra uma nova avaliação. Quem não comparece ao exame pode ter o benefício suspenso. Pessoas com aids, Alzheimer, Parkinson ou esclerose lateral amiotrófica são dispensadas dessa reavaliação.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, §§ 10 e 15, e art. 101",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Sem recuperação pra atividade de sempre",
+          "sustenta": "Se a perícia concluir que você não vai se recuperar pra sua atividade habitual, o caminho é a reabilitação profissional pra outra atividade, e o benefício continua até você ser considerado reabilitado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 3.048/1999, art. 79",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Recorrer em até 30 dias",
+          "sustenta": "O recurso contra a decisão do INSS, inclusive a da perícia, é feito em até 30 dias contados do dia em que você ficou sabendo do resultado. Ele vai pra Junta de Recursos, a primeira instância do Conselho de Recursos da Previdência Social. No Meu INSS, procure \"Recurso ordinário\". É gratuito.",
+          "prazo": "30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "gov.br, Apresentar Recurso Ordinário, e Decreto 3.048/1999, art. 78, § 7º",
+          "link": "https://www.gov.br/pt-br/servicos/apresentar-recurso-ordinario-inicial",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Benefício cortado depois de reavaliação",
+          "sustenta": "Se o benefício foi cortado depois de uma convocação pra reavaliação, a lei também dá até 30 dias pra recorrer ao Conselho de Recursos. Se precisar de análise médica, ela é feita por outro perito, diferente do que negou.",
+          "prazo": "30 dias",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, art. 60, § 11",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "O texto das portarias do Atestmed de 2026 (Portarias Conjuntas MPS/INSS 13, 14, 43 e 54). Usamos a lei e a página do INSS; a ampliação pra 90 dias e o pedido de reanálise depois de uma negativa só conferimos por notícia e por terceiros.",
+        "Se o limite de 90 dias do Atestmed é somado entre pedidos diferentes e até quando a ampliação vale.",
+        "Se o empregado doméstico segue a regra dos 15 primeiros dias pagos pelo empregador.",
+        "Uma lista oficial do que levar no dia da perícia presencial.",
+        "O que acontece com quem falta à perícia marcada no primeiro pedido.",
+        "O valor do benefício: a regra está na lei, mas o guia não calcula valor."
+      ]
+    },
+    {
+      "guia": "bpc-loas-quem-tem-direito",
+      "titulo": "BPC/LOAS: quem tem direito e como pedir",
+      "url": "https://acervo-1ys.pages.dev/guias/bpc-loas-quem-tem-direito",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Idoso com 65 anos ou mais",
+          "sustenta": "Tem direito quem tem 65 anos ou mais e vive numa família com renda dentro do limite da lei. Pro idoso, a lei pede idade e renda.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, e Decreto 6.214/2007, art. 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pessoa com deficiência",
+          "sustenta": "Vale pra pessoa com impedimento de longo prazo, físico, mental, intelectual ou sensorial, que, diante das barreiras do dia a dia, pode impedir a participação na sociedade em igualdade com os outros. Longo prazo, pela lei, é o que produz efeitos por pelo menos 2 anos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, §§ 2º e 10",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Autismo conta como deficiência",
+          "sustenta": "Pela Lei 12.764/2012, a pessoa com transtorno do espectro autista é considerada pessoa com deficiência pra todos os efeitos legais. O BPC continua dependendo da renda da família e da avaliação do INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 12.764/2012, art. 1º, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não precisa ter contribuído",
+          "sustenta": "O BPC não exige contribuição ao INSS. Também não depende de interdição na Justiça, e morar numa instituição de longa permanência não tira o direito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Página do INSS, Decreto 6.214/2007, art. 18, e Lei 8.742/1993, art. 20, § 5º",
+          "link": "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc-loas",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Brasileiro, ou português que mora no Brasil",
+          "sustenta": "Pode pedir o brasileiro nato ou naturalizado e a pessoa de nacionalidade portuguesa, com residência no Brasil.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 6.214/2007, art. 7º, e páginas do serviço no gov.br",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6214.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Renda de até 1/4 do salário mínimo por pessoa",
+          "sustenta": "Tem direito quem vive numa família com renda mensal por pessoa igual ou menor que 1/4 do salário mínimo. É a redação que está na lei desde 2021, dada pela Lei 14.176.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, § 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quem entra na família",
+          "sustenta": "Entram na conta você, cônjuge ou companheiro, pais (ou, na falta de um deles, madrasta ou padrasto), irmãos solteiros, filhos e enteados solteiros e menores tutelados, desde que morem na mesma casa. A renda é a soma do que todos eles ganham por mês, sem descontos que a lei não preveja.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, §§ 1º e 3º-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que fica fora da conta",
+          "sustenta": "Não entram a renda de estágio e de aprendizagem, nem auxílio ou indenização por rompimento de barragem. O BPC ou o benefício do INSS de até um salário mínimo pago a outro idoso ou pessoa com deficiência da mesma família também fica fora, quando um segundo idoso ou pessoa com deficiência pede o BPC. Mais de uma pessoa da mesma família pode receber.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, §§ 9º, 14 e 15",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A lei abre espaço pra um limite maior",
+          "sustenta": "A lei permite que o regulamento amplie o limite até meio salário mínimo por pessoa, olhando o grau da deficiência, a dependência de outra pessoa pras atividades do dia a dia e os gastos com saúde, fraldas, alimentos especiais e remédios que o SUS não dá. Não conferimos se essa ampliação já está em uso.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, § 11-A, e art. 20-B",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O INSS confere a renda em outros cadastros",
+          "sustenta": "A renda é declarada na inscrição do CadÚnico. O INSS cruza com outros cadastros, e vale a informação que mostrar a renda maior.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 6.214/2007, art. 13",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6214.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Estar no CadÚnico, com o cadastro atualizado",
+          "sustenta": "A inscrição no CPF e no Cadastro Único é requisito pra receber e pra continuar recebendo, e tem de existir antes do pedido. O cadastro, feito no CRAS, deve estar atualizado há menos de 2 anos e ter o CPF de todas as pessoas da família.",
+          "prazo": "atualizado há menos de 2 anos",
+          "tipoPrazo": "regulamento",
+          "fonte": "Lei 8.742/1993, art. 20, § 12, Decreto 6.214/2007, art. 15, e páginas do serviço no gov.br",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Registro biométrico",
+          "sustenta": "O INSS solicita o registro biométrico de quem pede, nos cadastros da Carteira de Identidade Nacional, do título de eleitor ou da CNH. Se a pessoa não puder fazer, o registro passa a ser obrigatório pro responsável legal.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, §§ 12-A e 12-B",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir pelo Meu INSS",
+          "sustenta": "No Meu INSS, procure \"Benefício assistencial ao idoso\" ou \"Benefício assistencial à pessoa com deficiência\". Se o sistema estiver fora do ar, ligue 135, que também agenda atendimento presencial. É gratuito, e a resposta aparece em \"Consultar Pedidos\".",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "gov.br, serviços do BPC ao idoso e à pessoa com deficiência, e página do INSS",
+          "link": "https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Avaliação médica e avaliação social",
+          "sustenta": "A deficiência e o grau do impedimento são avaliados por um perito médico federal e pelo serviço social do INSS. As duas olham aspectos biopsicossociais, e a social considera fatores do ambiente, sociais e pessoais. A lei manda registrar o código da CID no sistema, com sigilo. Segundo o INSS, a pessoa é avisada antes quando precisar de atendimento presencial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993, art. 20, § 6º, e art. 40-B, Decreto 6.214/2007, art. 16, e página do INSS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Avaliação também no pedido pela Justiça",
+          "sustenta": "Desde a Lei 15.077/2024, o BPC da pessoa com deficiência fica sujeito a avaliação tanto no pedido ao INSS quanto quando é concedido pela Justiça.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 20, § 2º-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não paga 13º",
+          "sustenta": "O BPC não dá direito ao abono anual, o 13º, e não tem desconto de contribuição.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 6.214/2007, art. 22, e páginas do serviço no gov.br",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6214.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não deixa pensão por morte",
+          "sustenta": "O BPC é pessoal e não vira pensão pra família quando a pessoa morre. O valor que ela tinha a receber e não recebeu em vida é pago aos herdeiros.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Decreto 6.214/2007, art. 23",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6214.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Não se soma a outro benefício",
+          "sustenta": "Quem recebe o BPC não pode receber junto outro benefício da seguridade social ou de outro regime, e o regulamento inclui aí o seguro-desemprego. A lei abre exceção pra assistência médica, pra pensão especial de natureza indenizatória e pra algumas transferências de renda.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993, art. 20, § 4º, e Decreto 6.214/2007, arts. 8º e 9º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Revisão a cada 2 anos",
+          "sustenta": "A lei manda rever o BPC a cada 2 anos, pra ver se as condições continuam. Quem tem impedimento permanente, irreversível ou irrecuperável fica dispensado da perícia periódica, salvo suspeita fundamentada de fraude ou erro.",
+          "prazo": "a cada 2 anos",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 21, caput e § 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Manter o CadÚnico em dia",
+          "sustenta": "Quem recebe e está fora do CadÚnico, ou com o cadastro sem atualizar há mais de 24 meses, é avisado pelo banco ou por outro canal. Tem 45 dias pra regularizar, em município de pequeno porte, ou 90 dias, em município com mais de 50 mil habitantes, contados do aviso. Sem ciência do aviso, o pagamento é bloqueado 30 dias depois do envio. Dá pra atualizar até o fim do prazo da suspensão sem perder pagamento.",
+          "prazo": "45 ou 90 dias do aviso",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 21-B",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Começou a trabalhar",
+          "sustenta": "Se a pessoa com deficiência passa a ter trabalho remunerado, inclusive como MEI, o BPC é suspenso, e ela pode pedir o auxílio-inclusão. Quando o trabalho acaba, pode pedir a volta do BPC sem nova perícia. Contrato de aprendiz não suspende: dá pra receber o salário e o BPC juntos por até 2 anos.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.742/1993, art. 21-A, e página do INSS",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando o BPC acaba",
+          "sustenta": "O pagamento acaba quando as condições deixam de existir ou com a morte da pessoa, e o benefício é cancelado se houver irregularidade. Se o BPC da pessoa com deficiência acabar, ela pode pedir de novo quando voltar a cumprir os requisitos. Desenvolver capacidades e fazer atividades não remuneradas de habilitação e reabilitação não suspende o benefício.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 8.742/1993 (LOAS), art. 21, §§ 1º a 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Recorrer em até 30 dias",
+          "sustenta": "Dá pra contestar a decisão do INSS em até 30 dias depois de saber do resultado. O recurso vai pra Junta de Recursos, a primeira instância do Conselho de Recursos da Previdência Social. No Meu INSS, procure \"Recurso ordinário\". É gratuito.",
+          "prazo": "30 dias",
+          "tipoPrazo": "regulamento",
+          "fonte": "gov.br, Apresentar Recurso Ordinário (Inicial)",
+          "link": "https://www.gov.br/pt-br/servicos/apresentar-recurso-ordinario-inicial",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Se a ampliação do limite de renda até meio salário mínimo, prevista no art. 20-B da Lei 8.742/1993, já está regulamentada e em uso.",
+        "Uma lista oficial dos documentos médicos pra avaliação da deficiência.",
+        "Se a avaliação médica do BPC pode ser feita por telemedicina ou só por documentos (art. 40-B, § 2º): a vigência desse trecho não ficou clara na leitura.",
+        "As exceções ao CadÚnico previstas em ato do governo federal, citadas no regulamento.",
+        "As regras do auxílio-inclusão, citado aqui só pelo nome.",
+        "O prazo de resposta do pedido: a página do serviço estima até 45 dias, mas não lemos norma que fixe esse prazo."
+      ]
+    },
+    {
+      "guia": "como-fazer-testamento",
+      "titulo": "Como fazer testamento",
+      "url": "https://acervo-1ys.pages.dev/guias/como-fazer-testamento",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Maior de 16 anos, com discernimento",
+          "sustenta": "Pode fazer testamento quem é maior de 16 anos e está com pleno discernimento no momento de fazer. Segundo o Colégio Notarial do Brasil, não há limite de idade.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.860, e página do Colégio Notarial do Brasil sobre testamento público",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com herdeiros necessários, só metade entra no testamento",
+          "sustenta": "Descendentes (filhos, netos), ascendentes (pais, avós) e o cônjuge são herdeiros necessários. Se a pessoa tem algum deles, metade da herança é deles por lei. Essa metade se chama legítima e não pode entrar no testamento. O testamento só dispõe da outra metade.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.789, 1.845, 1.846 e 1.857, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cada pessoa faz o seu e pode mudar quando quiser",
+          "sustenta": "O testamento é um ato pessoal, e a lei proíbe o testamento conjuntivo. Ele pode ser mudado a qualquer tempo. A revogação pode ser total ou parcial e é feita do mesmo modo e na mesma forma em que se faz um testamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.858, 1.863, 1.969 e 1.970",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Público: feito pelo tabelião, no cartório",
+          "sustenta": "O tabelião escreve no livro de notas o que a pessoa declara, e ela pode levar anotações. Depois ele lê o testamento em voz alta pra pessoa e pra duas testemunhas, todos juntos. Em seguida, a pessoa, as testemunhas e o tabelião assinam. Quem é cego só pode fazer testamento desta forma.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.864 e 1.867",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Cerrado: escrito pela pessoa e aprovado pelo tabelião",
+          "sustenta": "A pessoa escreve o testamento, ou outra pessoa escreve a pedido dela, e ela assina. Depois entrega ao tabelião, na frente de duas testemunhas, e declara que aquele é o seu testamento. O tabelião faz na hora o auto de aprovação, lê, e todos assinam. O testamento é fechado e devolvido à pessoa. Quem não sabe ou não pode ler não pode usar esta forma.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.868, 1.872 e 1.874",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Particular: escrito pela própria pessoa, sem cartório",
+          "sustenta": "Pode ser escrito à mão ou digitado. A pessoa lê o testamento na frente de pelo menos três testemunhas e assina, e as testemunhas também assinam. Se for digitado, não pode ter rasura nem espaço em branco. Depois da morte, ele é levado à Justiça, com os herdeiros chamados.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.876 e 1.877",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Particular sem testemunhas: só em caso excepcional",
+          "sustenta": "Em circunstância excepcional, que precisa estar declarada no próprio papel, o testamento escrito à mão e assinado pela pessoa, sem testemunhas, pode ser confirmado. Quem decide é o juiz.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.879",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Duas ou três testemunhas, conforme a forma",
+          "sustenta": "O testamento público e o cerrado pedem duas testemunhas. O particular pede pelo menos três.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.864, 1.868 e 1.876",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Testemunha não pode ser herdeira no testamento",
+          "sustenta": "A lei proíbe nomear as testemunhas do testamento como herdeiras ou como legatárias. Ou seja, quem assina como testemunha não pode ser nomeado naquele testamento pra receber herança ou legado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.801, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No cartório, advogado não é obrigatório",
+          "sustenta": "Segundo o Colégio Notarial do Brasil, o testamento público pode ser pedido direto ao tabelião. A pessoa pode ir com advogado, se quiser.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Página do Colégio Notarial do Brasil sobre testamento público",
+          "link": "https://www.notariado.org.br/familia/testamento-publico/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Testamento online, pelo e-Notariado",
+          "sustenta": "O Colégio Notarial lista o testamento entre os atos que dá pra fazer pela internet, na plataforma e-Notariado. O tabelião conduz uma videoconferência gravada e a assinatura é digital, com certificado ICP-Brasil ou com o certificado do e-Notariado, que é gratuito e vale 2 anos. Todo tabelionato de notas tem que oferecer atos eletrônicos. A norma do CNJ não traz uma regra própria pro testamento online.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Página do e-Notariado (Colégio Notarial do Brasil) e Provimento CNJ 149/2023, arts. 284, 286, 287, 299 e 300",
+          "link": "https://www.notariado.org.br/e-notariado/",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O Registro Central de Testamentos",
+          "sustenta": "Dentro da CENSEC, o Registro Central de Testamentos On-Line serve pra pesquisar testamentos públicos e aprovações de testamento cerrado feitos no país, pelo menos desde 1º de janeiro de 2000. Os cartórios mandam essa informação a cada 15 dias. A norma não fala de testamento particular, que é feito sem cartório.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, arts. 264, 265 e 267",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pedir a informação com a certidão de óbito",
+          "sustenta": "Depois da morte, quem tem interesse pode pedir a informação de que existe ou não testamento, apresentando a certidão de óbito. A resposta sai em até 48 horas. Pode haver valor a pagar, conforme a lei do estado onde a pessoa morreu. Quando o pedido vem do juiz, do Ministério Público ou da Defensoria Pública, é gratuito.",
+          "prazo": "resposta em até 48 horas",
+          "tipoPrazo": "regulamento",
+          "fonte": "Provimento CNJ 149/2023, arts. 268 e 269",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A certidão do testamento",
+          "sustenta": "Enquanto a pessoa está viva, só ela pode pedir a certidão do próprio testamento, a não ser por ordem do juiz. Depois da morte, a certidão pode ser dada a quem apresentar a certidão de óbito.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 110",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No inventário em cartório, a consulta é obrigatória",
+          "sustenta": "Pra fazer inventário, partilha ou divórcio em cartório, a consulta ao Registro Central de Testamentos é obrigatória.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Provimento CNJ 149/2023, art. 441, II",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/5243",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Abrir e cumprir o testamento na Justiça",
+          "sustenta": "O testamento cerrado é levado ao juiz, que o abre e manda registrar e cumprir. No público, qualquer interessado com o traslado ou a certidão pede ao juiz que mande cumprir. O particular é publicado em juízo, com os herdeiros chamados, e o juiz o confirma se os requisitos da lei estiverem presentes.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), arts. 735 a 737, e Código Civil, arts. 1.875 e 1.877",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Inventário em cartório com testamento, desde 2024",
+          "sustenta": "Desde 2024, o inventário pode ser feito em cartório mesmo com testamento, se todos tiverem advogado, forem capazes e estiverem de acordo, e se o juiz tiver autorizado na ação de abertura e cumprimento do testamento, em sentença definitiva. A certidão do testamento vai junto com o pedido. Se o testamento reconhece um filho ou traz outra declaração irrevogável, o inventário fica na Justiça.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "Resolução CNJ 35/2007, art. 12-B, incluído pela Resolução 571/2024",
+          "link": "https://atos.cnj.jus.br/atos/detalhar/179",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Contestar a validade: 5 anos",
+          "sustenta": "O direito de contestar a validade do testamento acaba em 5 anos, contados da data em que ele foi registrado.",
+          "prazo": "5 anos do registro",
+          "tipoPrazo": "legal",
+          "fonte": "Código Civil, art. 1.859",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Valor do testamento no cartório em cada estado, e o valor da informação da CENSEC, que depende da lei estadual.",
+        "A lista de documentos do Colégio Notarial: é um arquivo pra baixar e não abrimos.",
+        "O site Busca Testamento, do Colégio Notarial: só carrega com JavaScript e não lemos o passo a passo nem o custo.",
+        "Se o companheiro de união estável é herdeiro necessário: o art. 1.845 fala em cônjuge, e não lemos a decisão do STF sobre o tema.",
+        "Se a regra geral de quem não pode ser testemunha (Código Civil, art. 228) vale pra testemunha do testamento.",
+        "Uma regra própria do testamento eletrônico: o Provimento CNJ 149/2023 não traz; só a página do Colégio Notarial lista o testamento entre os atos online.",
+        "Prazo e custo da ação de abertura e cumprimento do testamento na Justiça.",
+        "Testamentos especiais (marítimo, aeronáutico e militar) e codicilo.",
+        "O nome \"testamento vital\" não aparece na resolução do CFM; a ligação com as diretivas antecipadas vem de um estudo da Consultoria do Senado."
+      ]
+    },
+    {
+      "guia": "pensao-alimenticia-como-pedir",
+      "titulo": "Pensão alimentícia: como pedir",
+      "url": "https://acervo-1ys.pages.dev/guias/pensao-alimenticia-como-pedir",
+      "conferidoEm": "2026-11-29",
+      "fontes": [
+        {
+          "passo": "Parentes, cônjuges e companheiros",
+          "sustenta": "Parentes, cônjuges e companheiros podem pedir alimentos uns aos outros. Entre pais e filhos o dever vale nos dois sentidos. Quando o pedido é do filho, até os 16 anos ele é representado pelo pai ou pela mãe e, depois dessa idade, é assistido por eles.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.694, 1.696 e 1.634, VII",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Avós podem ser chamados a completar",
+          "sustenta": "A obrigação cai primeiro nos parentes mais próximos em grau. Se quem deve em primeiro lugar não consegue pagar tudo, os parentes do grau seguinte, como os avós, podem ser chamados a completar. Quando há mais de uma pessoa obrigada, cada uma paga na proporção dos seus recursos. Faltando ascendentes, a obrigação passa aos descendentes.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.696, 1.697 e 1.698",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Necessidade de quem pede, possibilidade de quem paga",
+          "sustenta": "A pensão é fixada na proporção das necessidades de quem pede e dos recursos de quem paga. Ela é devida quando quem pede não tem bens suficientes nem consegue se manter pelo próprio trabalho, e quem paga consegue pagar sem faltar o necessário pro próprio sustento. Depois de fixada, é atualizada por índice oficial.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.694, § 1º, 1.695 e 1.710",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Na cidade de quem vai receber",
+          "sustenta": "O pedido é feito no fórum da cidade onde mora quem vai receber a pensão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 53, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Com advogado, com a Defensoria ou pessoalmente",
+          "sustenta": "Quem pede pode ir ao juiz pessoalmente ou por advogado. Se for pessoalmente, sem advogado, o juiz indica quem vai acompanhar o pedido. A Defensoria Pública atende de graça quem não pode pagar. E quem não pode pagar as custas do processo sem prejudicar o próprio sustento tem a gratuidade só de declarar isso ao juiz.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei de Alimentos (Lei 5.478/1968), arts. 1º e 2º, e Lei Complementar 80/1994, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que contar e provar no pedido",
+          "sustenta": "Quem pede conta as suas necessidades e prova só o parentesco, ou a obrigação de quem deve pagar. Também informa o nome e o sobrenome de quem vai pagar, onde mora ou trabalha, a profissão, a naturalidade e quanto ganha, mais ou menos, ou os recursos que tem.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei de Alimentos (Lei 5.478/1968), art. 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Os documentos, no exemplo de São Paulo",
+          "sustenta": "O Tribunal de Justiça de São Paulo pede, pra pensão de filho menor de 18: identidade, CPF e comprovante de residência do pai ou da mãe que está com a criança, e certidão de nascimento ou RG dos filhos. Pra pensão de cônjuge: certidão de casamento, RG, CPF e comprovante de residência. Outros estados podem pedir algo diferente.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Orientação do Tribunal de Justiça de São Paulo (vale pra SP)",
+          "link": "https://www.tjsp.jus.br/UtilidadePublica/UtilidadePublica/PensaoAlimenticia",
+          "status": "orientacao",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pensão provisória logo no começo",
+          "sustenta": "Ao receber o pedido, o juiz já fixa alimentos provisórios, a não ser que quem pede diga que não precisa. A pensão fixada vale desde a data em que quem vai pagar foi citado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei de Alimentos (Lei 5.478/1968), arts. 4º e 13, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Acordo feito com a Defensoria",
+          "sustenta": "A Defensoria também busca o acordo entre as partes. O acordo referendado pelo defensor público vale como título executivo extrajudicial: é um documento que já pode ser cobrado na Justiça.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei Complementar 80/1994, art. 4º, II e § 4º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O que os alimentos gravídicos cobrem",
+          "sustenta": "Cobrem as despesas a mais da gravidez, da concepção ao parto: alimentação especial, assistência médica e psicológica, exames, internações, parto, remédios e outros cuidados que o médico indicar, além de outras que o juiz considerar. O futuro pai paga a parte dele, e a grávida também contribui, na proporção dos recursos de cada um.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.804/2008 (alimentos gravídicos), art. 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11804.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "O juiz decide com indícios da paternidade",
+          "sustenta": "Convencido de que há indícios da paternidade, o juiz fixa os alimentos gravídicos, pesando as necessidades de quem pede e as possibilidades de quem vai pagar. Depois de citado, o futuro pai tem 5 dias pra responder.",
+          "prazo": "5 dias pra resposta do réu",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 11.804/2008 (alimentos gravídicos), arts. 6º e 7º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11804.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Depois do nascimento, vira pensão da criança",
+          "sustenta": "Os alimentos gravídicos duram até o nascimento. Se o bebê nasce com vida, eles viram pensão alimentícia da criança, até que um dos dois peça revisão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 11.804/2008 (alimentos gravídicos), art. 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11804.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Fazer 18 anos não acaba a pensão sozinho",
+          "sustenta": "O cancelamento da pensão do filho que fez 18 anos depende de decisão do juiz, com o filho podendo se manifestar. Pode ser no mesmo processo da pensão. Nas leis que lemos não há uma idade final fixa.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Súmula 358 do STJ",
+          "link": "https://arquivocidadao.stj.jus.br/index.php/sumula-358",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Revisão: aumentar, diminuir ou acabar",
+          "sustenta": "Se mudar a situação financeira de quem paga ou de quem recebe, o interessado pode pedir ao juiz pra aumentar, diminuir ou acabar com a pensão. A decisão sobre pensão pode ser revista a qualquer tempo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, art. 1.699, e Lei de Alimentos (Lei 5.478/1968), art. 15",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Quando o dever de pagar acaba pela lei",
+          "sustenta": "O dever de pagar acaba se quem recebe se casa, entra em união estável ou em concubinato, ou tem procedimento indigno com quem paga. Já o novo casamento de quem paga não acaba a pensão fixada na sentença de divórcio.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Código Civil, arts. 1.708 e 1.709",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "3 dias pra pagar, provar ou justificar",
+          "sustenta": "A pedido de quem recebe, o juiz manda intimar pessoalmente quem deve. Ele tem 3 dias pra pagar, provar que já pagou ou justificar por que não consegue. Só um fato que torne o pagamento absolutamente impossível justifica o atraso.",
+          "prazo": "3 dias da intimação",
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 528, caput e § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Protesto e prisão de 1 a 3 meses",
+          "sustenta": "Se não pagar nem justificar, ou se a justificativa não for aceita, o juiz manda protestar a decisão e decreta a prisão, de 1 a 3 meses, em regime fechado e separado dos presos comuns. Cumprir a prisão não apaga a dívida. Se pagar, o juiz suspende a ordem de prisão.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 528, §§ 1º e 3º a 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "A prisão vale pelas 3 últimas parcelas",
+          "sustenta": "A prisão pode ser pedida pela dívida de até 3 parcelas anteriores ao pedido de cobrança e das que vencerem durante o processo. Quem recebe também pode escolher a cobrança comum, com penhora, e nesse caso não há prisão.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "CPC (Lei 13.105/2015), art. 528, §§ 7º e 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Desconto direto no salário",
+          "sustenta": "Se quem deve é servidor público, militar, diretor ou gerente de empresa, ou empregado com carteira assinada, quem recebe pode pedir o desconto da pensão direto na folha de pagamento.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 529",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Atraso de propósito pode virar caso criminal",
+          "sustenta": "Se o juiz vê que quem deve está adiando de propósito, ele avisa o Ministério Público sobre indícios do crime de abandono material.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CPC (Lei 13.105/2015), art. 532",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "Pensão atrasada: 2 anos pra cobrar cada parcela",
+          "sustenta": "A cobrança de cada parcela atrasada prescreve em 2 anos, contados do dia em que ela venceu. Entre pais e filhos, esse prazo não corre enquanto durar o poder familiar.",
+          "prazo": "2 anos de cada parcela",
+          "tipoPrazo": "legal",
+          "fonte": "Código Civil, arts. 206, § 2º, e 197, II",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "status": "lido",
+          "conferidoEm": "2026-11-29"
+        }
+      ],
+      "naoVerificado": [
+        "Percentual do salário: não está nas leis que lemos, e a gente não calcula valor de pensão.",
+        "Idade-limite pra filho estudante, como 24 anos: é tema de jurisprudência que não lemos.",
+        "Como cobrar o acordo feito na Defensoria ou em cartório: os artigos do CPC sobre isso não abriram na fonte oficial.",
+        "Limite de desconto em folha pra pagar dívida atrasada junto com a parcela.",
+        "Lista de documentos de cada Defensoria e tribunal fora de São Paulo.",
+        "Pensão entre ex-cônjuges depois do divórcio e pensão pra pessoa idosa.",
+        "Investigação de paternidade quando o nome do pai não está na certidão.",
+        "Súmula 596 do STJ, sobre a obrigação dos avós: não lemos; o guia usa só o Código Civil.",
+        "O portal de súmulas do STJ recusou a leitura automática; lemos a Súmula 358 no Arquivo Cidadão do STJ."
       ]
     }
   ]

@@ -171,6 +171,19 @@ Ela deu autonomia pra seguir no app depois disso. Continuei sozinho, sem comitar
 - **Publicado e no GitHub:** leva 2 no ar em acervo-1ys.pages.dev (33 URLs, IndexNow 200). Tudo de 25 a 29/11 está no ramo `site-guias`, PR lavinialencar/acervo#19, pra ela revisar de uma vez e juntar ao `main`.
 - **Pendente:** os passos de sinistro no app (Lei 15.040/2024) não têm link da lei; o Planalto não responde pelo terminal daqui, e o link não entra de memória.
 
+## 29/11/2026, parte 3: leva 3 do site ("vai evoluindo o site SEM PENA")
+PR 19 juntado ao `main` com o "sim" dela. Leva 3 no mesmo ramo `site-guias`, publicada e em PR novo pra revisão de uma vez.
+- **8 guias novos, pesquisa lida na fonte em 29/11** (arquivo por tema em `docs/pesquisa/`): rescisão, FGTS, nome sujo, aluguel (inquilino), auxílio por incapacidade e perícia do INSS, BPC/LOAS, testamento, pensão alimentícia. Site com **28 guias, 427 passos, 389 lidos na fonte, 102 links oficiais, 118 prazos** em `/prazos`. Nenhum desses 8 está no app (entrar no app pede o ok dela).
+- **Imagem de compartilhamento por guia** (`/og/<slug>.png`, 1200x630): título, desenho, mini linha do tempo e data de conferência, texto em vetor com a Inter (opentype.js + sharp), sem depender de fonte instalada.
+- **Botão "Mandar pra alguém no WhatsApp"** no topo de cada guia.
+- **`/novidades` e RSS `/novidades.xml`:** toda correção e guia novo, com data. É a parte visível do "site vivo".
+- **Relacionados automáticos:** cada guia completa até 4 links com guias do mesmo assunto.
+- **Inter servida pelo próprio site** (`@fontsource/inter`), sem Google Fonts: mais rápido e sem chamada a terceiro.
+- **Páginas de texto alinhadas à esquerda** com o topo (O que mudou, Como conferimos, Privacidade), não mais coluna estreita centralizada (gosto dela já registrado).
+- **Selo da Súmula 548 do STJ** (5 dias úteis pra tirar o nome) trocado de "prazo da lei" pra "regra do órgão": súmula não é lei.
+- **Achados dos agentes, registrados nos guias:** a Lei 15.265/2025 limita o auxílio pelo Atestmed a 30 dias, e o INSS informa até 90 (o guia mostra os dois); a página de perguntas do MTE diz que a multa por atraso da rescisão é 1 salário mínimo, mas a CLT art. 477 § 8º diz "salário" do empregado (o guia segue a CLT).
+- **Limites de leitura:** o Planalto recusa conexão direta pelo terminal; os agentes leram por citação literal e conferiram com a cópia local. O CPC só abre até o art. 737 por esse caminho.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 

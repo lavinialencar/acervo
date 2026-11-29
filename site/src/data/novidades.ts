@@ -4,6 +4,18 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-11-29", tipo: "novo",
+    titulo: "8 guias novos: trabalho, dinheiro, casa e família",
+    texto: "Rescisão (o que receber e o prazo de 10 dias), FGTS (quando dá pra sacar), nome sujo (5 anos e 5 dias úteis pra limpar depois de pagar), aluguel (direitos do inquilino), auxílio por incapacidade e perícia do INSS, BPC/LOAS, testamento e pensão alimentícia. Todos com a lei lida na fonte oficial.",
+    guias: ["rescisao-o-que-receber-e-prazo", "fgts-quando-posso-sacar", "nome-sujo-negativacao-e-prazo", "aluguel-direitos-do-inquilino", "auxilio-por-incapacidade-pericia-inss", "bpc-loas-quem-tem-direito", "como-fazer-testamento", "pensao-alimenticia-como-pedir"],
+  },
+  {
+    data: "2026-11-29", tipo: "prazo",
+    titulo: "Auxílio pelo Atestmed: a lei fala em 30 dias, o INSS informa até 90",
+    texto: "A Lei 15.265/2025 limitou o auxílio por incapacidade concedido só pelo atestado (Atestmed) a 30 dias e permitiu ao governo ampliar por tempo determinado. A página do INSS hoje informa até 90 dias. O guia mostra as duas, cada uma com a fonte.",
+    guias: ["auxilio-por-incapacidade-pericia-inss"],
+  },
+  {
     data: "2026-11-29", tipo: "correcao",
     titulo: "Inventário em cartório com herdeiro menor e com testamento",
     texto: "Uma resolução do CNJ de 2024 passou a permitir inventário em cartório quando há herdeiro menor (com o Ministério Público de acordo) ou testamento (com autorização do juiz). E desde agosto de 2026 o cartório não exige mais o imposto da herança pago antes da escritura. Os guias diziam \"sempre na Justiça\" e foram corrigidos.",
@@ -23,7 +35,7 @@ export const novidades: Novidade[] = [
   },
   {
     data: "2026-11-29", tipo: "novo",
-    titulo: "20 guias no ar",
+    titulo: "Os primeiros 20 guias no ar",
     texto: "Morte na família, inventário, bebê, documentos perdidos, golpe do Pix, multa, mudança, cancelar plano, autônomo e MEI, aposentadoria, acidente de carro, gestante, marca no INPI, diploma digital, seguro-desemprego, CNH vencida, união estável, casamento, divórcio e segunda via de certidão.",
   },
 ];

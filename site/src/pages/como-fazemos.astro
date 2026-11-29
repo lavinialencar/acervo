@@ -21,7 +21,8 @@ import Base from "../layouts/Base.astro";
   </div>
 </Base>
 <style>
-.texto{max-width:780px;padding-top:56px}
+.texto > *{max-width:780px}
+.texto{padding-top:56px}
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.04em}
 .lead{font-size:20px;color:var(--fraco);margin:20px 0 40px;line-height:1.5}
 .regras{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:30px}
