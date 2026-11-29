@@ -1,24 +1,13 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-// Conteúdo curado pelo Acervo. Guia só do site, todo passo inline. Os fatos vêm de
+// Conteúdo curado pelo Acervo. Os passos vêm de app/src/data/guias/provaDeVida.ts (fonte única desde 29/11/2026);
+// aqui fica só o que é do site (onde, selo de prazo, seções, perguntas). Os fatos vêm de
 // docs/pesquisa/guia-prova-de-vida.md (lidos na fonte oficial em 29/11/2026: Lei 8.212/1991, art. 69, e
 // Lei 14.199/2021 no Planalto; páginas do INSS, da Secom e do Governo Digital no gov.br, de 2024 a 2026).
 // As portarias da prova de vida não foram lidas: o Diário Oficial bloqueou. O guia usa a lei e o que o INSS
 // publicou sobre elas, e o resto ficou em naoVerificado. Nenhum valor é calculado aqui.
 import type { GuiaSite } from "../data/tipos";
+import { guiaProvaDeVida as app } from "../../../app/src/data/guias/provaDeVida";
 
-const D = "2026-11-29";
-const P = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
-const LEI = (inc: string) => P(`Lei 8.212/1991, art. 69, § 8º${inc} (redação da Lei 14.199/2021)`, "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm");
-const FAQ = P("INSS, Prova de Vida: confira Perguntas & Respostas (atualizada em 01/10/2026)", "https://www.gov.br/inss/pt-br/assuntos/prova-de-vida-confira-as-perguntas-respostas-sobre-o-procedimento");
-const NAOSUSP = P("INSS, Prova de vida não foi suspensa (atualizada em 28/10/2026)", "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-nao-foi-suspensa-e-obrigatoria-e-por-cruzamento-de-dados");
-const NOVA = P("INSS, Confira como é a nova prova de vida (atualizada em 26/10/2026)", "https://www.gov.br/inss/pt-br/noticias/inss-regulamenta-nova-prova-de-vida");
-const CRUZ = P("INSS, Prova de vida do INSS é feita por cruzamento de dados (atualizada em 26/10/2026)", "https://www.gov.br/inss/pt-br/noticias/prova-de-vida-do-inss-e-feita-por-cruzamento-de-dados");
-const URNAS = P("INSS, Comparecimento às urnas vale como Prova de Vida (18/09/2026)", "https://www.gov.br/inss/pt-br/assuntos/noticias/comparecimento-as-urnas-vale-como-prova-de-vida-automatica-no-inss");
-const TURNO2 = P("INSS, Voto no segundo turno também vale como Prova de Vida (19/10/2026)", "https://www.gov.br/inss/pt-br/assuntos/noticias/voto-no-segundo-turno-tambem-vale-como-prova-de-vida-no-inss");
-const EXT = P("INSS, Comprovação de Vida de quem mora no exterior (atualizada em 29/01/2026)", "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior");
-const SMS = P("INSS, INSS não envia SMS com número de telefone para prova de vida (atualizada em 28/10/2026)", "https://www.gov.br/inss/pt-br/noticias/beneficiarios-e-servidores-do-inss-estao-recebendo-sms-de-prova-de-vida-e-golpe");
-const CASA = P("INSS, Alerta de golpe: INSS não está fazendo prova de vida em casa (atualizada em 28/10/2026)", "https://www.gov.br/inss/pt-br/noticias/alerta-de-golpe-inss-nao-esta-fazendo-prova-de-vida-em-casa");
-const SECOM = P("Secom, INSS suspende bloqueio do benefício por falta de prova de vida por seis meses (17/01/2025)", "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/inss-suspende-bloqueio-do-beneficio-por-falta-de-prova-de-vida-por-seis-meses");
 const MEU_INSS = { nome: "Meu INSS (site ou aplicativo), serviço Prova de Vida, ou telefone 135", url: "https://meu.inss.gov.br" };
 const BANCO = { nome: "Agência do banco onde você recebe o benefício" };
 
@@ -26,6 +15,7 @@ export const guia: GuiaSite = {
   slug: "prova-de-vida-inss",
   ordem: 39,
   categoria: "trabalho-e-renda",
+  app,
   pergunta: "Prova de vida do INSS: como fazer e quem precisa fazer em 2026",
   tituloSeo: "Prova de vida do INSS: como fazer e como consultar",
   descricao: "O INSS faz a prova de vida cruzando dados. Quem recebe aviso faz no banco ou no Meu INSS, por biometria. No exterior, atestado de 90 dias. Os golpes.",
@@ -46,44 +36,12 @@ export const guia: GuiaSite = {
       titulo: "Como funciona hoje: o INSS cruza os dados",
       intro: "A prova de vida é a confirmação, uma vez por ano, de que quem recebe o benefício está vivo. Desde 2023, quem faz essa checagem é o próprio INSS.",
       passos: [
-        {
-          titulo: "A lei manda comprovar todo ano",
-          texto: "A lei diz que quem recebe benefício faz a comprovação de vida uma vez por ano, no mês do aniversário do titular, de preferência por biometria ou por outro meio que o INSS definir.",
-          prazo: "1 vez por ano",
-          tipoPrazo: "legal",
-          fonte: LEI(""),
-        },
-        {
-          titulo: "O INSS faz sozinho, cruzando dados",
-          texto: "O INSS diz que a prova de vida é feita automaticamente, cruzando bases do governo. Quem não é encontrado nessas bases recebe aviso pra fazer a comprovação.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
-        {
-          titulo: "Ir ao banco deixou de ser obrigação",
-          texto: "Desde janeiro de 2023, o INSS diz que é ele quem cruza os dados, e que ir ao banco ou ao INSS pra comprovar que está vivo não é mais obrigatório. Quem quiser ainda pode fazer no banco ou pelo Meu INSS.",
-          tipoPrazo: "sem_prazo",
-          fonte: NAOSUSP,
-        },
-        {
-          titulo: "O que conta como prova de vida",
-          texto: "Entre os registros que o INSS usa: entrar no Meu INSS com o selo ouro, fazer empréstimo consignado com biometria, receber o benefício com biometria, atualizar o CadÚnico quando você é o responsável pela família, ir a uma agência do INSS por vontade própria e fazer perícia médica, presencial ou por telemedicina.",
-          tipoPrazo: "sem_prazo",
-          fonte: NAOSUSP,
-        },
-        {
-          titulo: "Votar nas eleições de 2026 contou",
-          texto: "O TSE manda ao INSS quem votou. Aposentados, pensionistas e quem recebe o BPC que votaram no primeiro ou no segundo turno de 2026 podem ter tido a prova de vida atualizada sozinha. Isso não tem relação com liberação de empréstimo consignado.",
-          tipoPrazo: "sem_prazo",
-          fonte: TURNO2,
-        },
-        {
-          titulo: "Conta da última prova de vida, por 10 meses",
-          texto: "O INSS diz que, desde uma portaria de março de 2024, o marco não é mais o mês do aniversário: a contagem parte da última prova de vida processada, e o INSS tem 10 meses a partir dela pra achar um novo registro seu. A lei ainda fala no mês do aniversário.",
-          prazo: "10 meses",
-          tipoPrazo: "regulamento",
-          fonte: NAOSUSP,
-        },
+        { de: "A lei manda comprovar todo ano", prazo: "1 vez por ano" },
+        { de: "O INSS faz sozinho, cruzando dados" },
+        { de: "Ir ao banco deixou de ser obrigação" },
+        { de: "O que conta como prova de vida" },
+        { de: "Votar nas eleições de 2026 contou" },
+        { de: "Conta da última prova de vida, por 10 meses", prazo: "10 meses" },
       ],
     },
     {
@@ -91,24 +49,9 @@ export const guia: GuiaSite = {
       curto: "Quem precisa",
       titulo: "Quem precisa",
       passos: [
-        {
-          titulo: "Benefícios de longa duração",
-          texto: "Precisa de prova de vida todo benefício ativo de longa duração do INSS, como aposentadoria, pensão e auxílio por incapacidade temporária com mais de um ano.",
-          tipoPrazo: "sem_prazo",
-          fonte: NOVA,
-        },
-        {
-          titulo: "Quem não precisa",
-          texto: "Não precisa o benefício curto, de menos de um ano, nem o concedido há menos de um ano. Exemplos do INSS: salário-maternidade, auxílio por incapacidade temporária de menos de um ano e seguro-defeso.",
-          tipoPrazo: "sem_prazo",
-          fonte: NOVA,
-        },
-        {
-          titulo: "Servidor federal aposentado: outro sistema",
-          texto: "Servidor público federal aposentado e pensionista da União fazem a prova de vida no SouGov.br, no aplicativo gov.br ou no banco, no mês do aniversário. Esse caso não é do INSS.",
-          tipoPrazo: "sem_prazo",
-          fonte: CRUZ,
-        },
+        { de: "Benefícios de longa duração" },
+        { de: "Quem não precisa" },
+        { de: "Servidor federal aposentado: outro sistema" },
       ],
     },
     {
@@ -117,45 +60,12 @@ export const guia: GuiaSite = {
       titulo: "Recebi o aviso: como fazer a prova de vida",
       intro: "O INSS só chama quem não foi encontrado em nenhuma fonte de dados.",
       passos: [
-        {
-          titulo: "Só é chamado quem não aparece nos dados",
-          texto: "Quem não votou continua no cruzamento de dados. O INSS diz que só convoca o beneficiário quando não acha nenhuma fonte que confirme que ele está vivo.",
-          tipoPrazo: "sem_prazo",
-          fonte: URNAS,
-        },
-        {
-          titulo: "O aviso vem pelo WhatsApp do Governo do Brasil e pelo banco",
-          texto: "Quem não foi encontrado recebe mensagem de WhatsApp do Governo do Brasil, com o selo azul de conta verificada, e a mesma mensagem na Caixa Postal do aplicativo gov.br. O banco que paga o benefício também avisa, pelo aplicativo do banco ou no extrato.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
-        {
-          titulo: "No banco, com documento com foto",
-          texto: "Dá pra fazer na agência do banco onde você recebe o benefício, com um documento oficial com foto. Não precisa ir a uma agência do INSS.",
-          tipoPrazo: "sem_prazo",
-          onde: BANCO,
-          documentos: ["Documento oficial com foto"],
-          fonte: FAQ,
-        },
-        {
-          titulo: "Pelo celular, no Meu INSS, com biometria facial",
-          texto: "Dá pra fazer também pelo site ou pelo aplicativo Meu INSS, por biometria facial.",
-          tipoPrazo: "sem_prazo",
-          onde: MEU_INSS,
-          fonte: FAQ,
-        },
-        {
-          titulo: "Procurador ou representante pode fazer",
-          texto: "A lei permite que a prova de vida seja feita por representante legal ou por procurador, desde que cadastrado no INSS.",
-          tipoPrazo: "sem_prazo",
-          fonte: LEI(", II"),
-        },
-        {
-          titulo: "80 anos ou mais, ou dificuldade de locomoção",
-          texto: "Pra quem tem 80 anos ou mais ou dificuldade de locomoção, a lei manda oferecer meios alternativos, inclusive atendimento em casa quando necessário. O banco tem de ajudar a evitar a ida à agência e, se a pessoa for, dar a ela preferência máxima no atendimento.",
-          tipoPrazo: "sem_prazo",
-          fonte: LEI(", IV e IV-A"),
-        },
+        { de: "Só é chamado quem não aparece nos dados" },
+        { de: "O aviso vem pelo WhatsApp do Governo do Brasil e pelo banco" },
+        { de: "No banco, com documento com foto", onde: BANCO },
+        { de: "Pelo celular, no Meu INSS, com biometria facial", onde: MEU_INSS },
+        { de: "Procurador ou representante pode fazer" },
+        { de: "80 anos ou mais, ou dificuldade de locomoção" },
       ],
     },
     {
@@ -163,13 +73,7 @@ export const guia: GuiaSite = {
       curto: "Já fiz?",
       titulo: "Como saber se a prova de vida já foi feita",
       passos: [
-        {
-          titulo: "No Meu INSS aparece a data da última",
-          texto: "No Meu INSS, no serviço Prova de Vida, aparece a data da última prova de vida, se a situação estiver regularizada. Também dá pra perguntar no 135, de segunda a sábado, das 7h às 22h.",
-          tipoPrazo: "sem_prazo",
-          onde: MEU_INSS,
-          fonte: FAQ,
-        },
+        { de: "No Meu INSS aparece a data da última", onde: MEU_INSS },
       ],
     },
     {
@@ -178,19 +82,8 @@ export const guia: GuiaSite = {
       titulo: "O que acontece se a prova de vida não for feita",
       intro: "A gente não conseguiu ler no Diário Oficial a portaria que vale hoje. Abaixo, a lei e o que o governo publicou.",
       passos: [
-        {
-          titulo: "A lei permite bloquear o pagamento",
-          texto: "A lei diz que o INSS pode bloquear o pagamento do benefício até a prova de vida ser feita, e que o banco pode liberar o pagamento automaticamente depois.",
-          tipoPrazo: "sem_prazo",
-          fonte: LEI(", V"),
-        },
-        {
-          titulo: "Em 2025, o bloqueio foi suspenso por 6 meses",
-          texto: "Uma portaria do Ministério da Previdência de janeiro de 2025 suspendeu o bloqueio por falta de prova de vida por 6 meses, a partir de 1º/01/2025, com possibilidade de prorrogar por mais 6. A gente não achou o que vale em novembro de 2026.",
-          prazo: "6 meses",
-          tipoPrazo: "regulamento",
-          fonte: SECOM,
-        },
+        { de: "A lei permite bloquear o pagamento" },
+        { de: "Em 2025, o bloqueio foi suspenso por 6 meses", prazo: "6 meses" },
       ],
     },
     {
@@ -199,34 +92,10 @@ export const guia: GuiaSite = {
       titulo: "Quem mora no exterior",
       intro: "Pra quem mora fora do Brasil, o INSS pede a comprovação uma vez por ano, no mês do aniversário, pra evitar o bloqueio do pagamento e a suspensão do benefício.",
       passos: [
-        {
-          titulo: "Atestado de vida no consulado",
-          texto: "Uma das formas é pedir o Atestado de Vida no posto consular brasileiro mais próximo.",
-          tipoPrazo: "regulamento",
-          onde: { nome: "Consulado ou embaixada do Brasil no país onde você mora" },
-          fonte: EXT,
-        },
-        {
-          titulo: "Formulário do INSS, com notário e apostila",
-          texto: "Em país da Convenção da Haia, dá pra usar o formulário do INSS, assinado na frente de um notário público local e apostilado no país. Também valem o atestado de notário ou de órgão municipal, como as Juntas de Freguesia, se apostilado, e o atestado do Organismo de Ligação do país que tem acordo com o Brasil.",
-          tipoPrazo: "regulamento",
-          onde: { nome: "INSS, formulários de acordos internacionais", url: "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/formularios" },
-          fonte: EXT,
-        },
-        {
-          titulo: "O documento vale 90 dias",
-          texto: "O atestado ou o formulário vale 90 dias, contados da assinatura do documento do Organismo de Ligação, da legalização no consulado ou da apostila. A apostila tem de sair em até 30 dias depois do reconhecimento da firma pelo notário ou da data do documento do órgão municipal.",
-          prazo: "90 dias",
-          tipoPrazo: "regulamento",
-          fonte: EXT,
-        },
-        {
-          titulo: "Envio pelo Meu INSS ou pelos Correios",
-          texto: "O documento vai uma vez por ano pelo Meu INSS, no serviço \"Acordo Internacional - Solicitar Atualização de Atestado de Vida\", ou pelos Correios, pra Agência de Previdência Social de Acordos Internacionais da sua região. O INSS avisa: não envie por e-mail. Em país sem acordo de Previdência com o Brasil, o envio é pra Coordenação-Geral de Pagamento de Benefícios, em Brasília, no endereço da página do INSS.",
-          tipoPrazo: "regulamento",
-          onde: { nome: "Meu INSS, Acordo Internacional - Solicitar Atualização de Atestado de Vida", url: "https://meu.inss.gov.br" },
-          fonte: EXT,
-        },
+        { de: "Atestado de vida no consulado", onde: { nome: "Consulado ou embaixada do Brasil no país onde você mora" } },
+        { de: "Formulário do INSS, com notário e apostila", onde: { nome: "INSS, formulários de acordos internacionais", url: "https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/formularios" } },
+        { de: "O documento vale 90 dias", prazo: "90 dias" },
+        { de: "Envio pelo Meu INSS ou pelos Correios", onde: { nome: "Meu INSS, Acordo Internacional - Solicitar Atualização de Atestado de Vida", url: "https://meu.inss.gov.br" } },
       ],
     },
     {
@@ -234,37 +103,11 @@ export const guia: GuiaSite = {
       curto: "Golpe",
       titulo: "Golpe: o que o INSS não faz",
       passos: [
-        {
-          titulo: "A mensagem verdadeira não pede dado nem manda link",
-          texto: "A mensagem do Governo do Brasil só avisa que falta a prova de vida. O INSS diz que ela nunca pede CPF, endereço ou outro dado, nem manda link pra regularizar. Ela só pergunta se você quer continuar recebendo informações do programa.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
-        {
-          titulo: "O INSS não liga nem vai à sua casa pra isso",
-          texto: "O INSS diz que não liga nem vai à casa de ninguém pra tratar da prova de vida e pedir dados pessoais ou qualquer pagamento.",
-          tipoPrazo: "sem_prazo",
-          fonte: FAQ,
-        },
-        {
-          titulo: "SMS com número de telefone é golpe",
-          texto: "O INSS avisa que é golpe o SMS \"PREVIDÊNCIA SOCIAL: Seu teste de vida se encontra pendente\", com um número pra ligar, e também o falso servidor com crachá que vai à casa fazer prova de vida. Na dúvida, o INSS orienta anotar o nome completo e a matrícula da pessoa e ligar de graça no 135.",
-          tipoPrazo: "sem_prazo",
-          fonte: SMS,
-        },
-        {
-          titulo: "Não precisa comprar nada do banco",
-          texto: "O INSS diz que ninguém precisa comprar produto ou serviço do banco pra provar que está vivo.",
-          tipoPrazo: "sem_prazo",
-          fonte: CRUZ,
-        },
-        {
-          titulo: "Visita de falso servidor: onde denunciar",
-          texto: "Os falsos servidores costumam pedir fotos, dados e documentos. O INSS orienta não atender nem entregar nada, e denunciar no Fala.BR ou no 135. A polícia também pode ser chamada.",
-          tipoPrazo: "sem_prazo",
-          onde: { nome: "Fala.BR ou telefone 135", url: "https://gov.br/falabr" },
-          fonte: CASA,
-        },
+        { de: "A mensagem verdadeira não pede dado nem manda link" },
+        { de: "O INSS não liga nem vai à sua casa pra isso" },
+        { de: "SMS com número de telefone é golpe" },
+        { de: "Não precisa comprar nada do banco" },
+        { de: "Visita de falso servidor: onde denunciar", onde: { nome: "Fala.BR ou telefone 135", url: "https://gov.br/falabr" } },
       ],
     },
   ],
