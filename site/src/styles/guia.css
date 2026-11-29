@@ -175,6 +175,9 @@ a.onde:hover{background:#DCE1FC;color:var(--no-escuro)}
 .nv ul{margin:0 0 10px;padding-left:20px;color:var(--fraco);font-size:15.5px;max-width:var(--medida)}
 .nv p{font-size:15px;margin:0}
 .lic{font-size:14px;color:var(--fraco);max-width:var(--medida);margin:0}
+/* endereço da página: desce inteiro pra linha de baixo e, se não couber, quebra em linhas do mesmo tamanho (nada de "tem-direito." sozinho) */
+.lic-url{display:inline-block;text-wrap:balance}
+.lic a{white-space:nowrap} /* "CC BY-SA 4.0" não parte no hífen */
 .rel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .rel a{display:block;padding:10px 16px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600;color:var(--tinta)}
 .rel a:hover{border-color:var(--no);color:var(--no-escuro)}
