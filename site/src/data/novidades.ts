@@ -4,6 +4,11 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-11-29", tipo: "novo",
+    titulo: "O Acervo agora fica em acervodocs.com",
+    texto: "O site ganhou endereço próprio. Quem entrar pelo endereço antigo cai direto no novo, e o endereço de cada guia continua o mesmo, só com o domínio novo na frente. Junto veio a busca no topo de todas as páginas.",
+  },
+  {
     data: "2026-11-29", tipo: "prazo",
     titulo: "Fim da escala 6x1: 2 dias de repouso a partir de dezembro de 2026",
     texto: "A Emenda Constitucional 141, publicada em 16/10/2026, trocou o repouso semanal de 1 dia por 2 dias e baixa a jornada normal de 44 para 40 horas por semana, sem redução de salário. O repouso de 2 dias e o limite de 42 horas valem 2 meses depois da publicação; as 40 horas chegam 1 ano depois disso. Guia novo, com cada artigo da emenda.",
