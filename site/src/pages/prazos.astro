@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import { guias } from "../guias";
 import { categoriaPorSlug, categorias } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
+import { ZENODO } from "../data/config";
 
 const linhas = guias.flatMap((g) =>
   g.secoes.flatMap((s) =>
@@ -13,14 +14,21 @@ const linhas = guias.flatMap((g) =>
 );
 const porCat = categorias.map((c) => ({ c, itens: linhas.filter((l) => l.g.categoria === c.slug) })).filter((x) => x.itens.length);
 const atualizado = guias.map((g) => (g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm)).reduce((a, b) => (b > a ? b : a), "");
+// A cópia no Zenodo: o DOI liga esta página ao depósito (Google Dataset Search, Scholar e IAs juntam os dois).
+const doiUrl = `https://doi.org/${ZENODO.doi}`;
+const ano = ZENODO.data.slice(0, 4);
 // Dataset completo pro Google Dataset Search e pra quem quer citar o número: quem fez, quando mudou e onde baixar.
 const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Prazos da vida adulta no Brasil", inLanguage: "pt-BR",
+  identifier: doiUrl, sameAs: `https://zenodo.org/records/${ZENODO.conceito}`,
   description: `${linhas.length} prazos de burocracia da vida adulta no Brasil (${porCat.map((x) => x.c.nome.toLowerCase()).join(", ")}), cada um com o tipo (lei, regra de órgão ou recomendação), a fonte oficial e a data em que foi lido. Mantido pelo Acervo.`,
   license: "https://creativecommons.org/licenses/by-sa/4.0/", url: new URL("/prazos", Astro.site).toString(),
   isAccessibleForFree: true, dateModified: atualizado, spatialCoverage: { "@type": "Country", name: "Brasil" },
   keywords: ["prazos", "burocracia", "direitos", "Brasil", ...categorias.map((c) => c.nome)],
   creator: { "@id": `${Astro.site?.toString()}#acervo`, "@type": "Organization", name: "Acervo", url: Astro.site?.toString() },
-  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/fontes.json", Astro.site).toString() }] }];
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "text/csv", name: "prazos.csv", contentUrl: `https://zenodo.org/records/${ZENODO.versao}/files/prazos.csv?download=1` },
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/fontes.json", Astro.site).toString() },
+  ] }];
 ---
 <Base titulo="Prazos da vida adulta: a lista com a lei de cada um · Acervo" descricao="Todos os prazos dos guias do Acervo numa página: pensão, inventário, registro de bebê, multa, Pix, MEI e mais, com o tipo de prazo e a fonte oficial." caminho="/prazos" dados={dados}>
   <div class="miolo topo-p">
@@ -48,6 +56,12 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     </section>
   ))}
   <p class="miolo aviso">Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o que acontece se passar.</p>
+  <section class="miolo citar" aria-labelledby="p-citar">
+    <h2 id="p-citar">Baixar e citar</h2>
+    <p>Uma cópia desta lista em planilha (CSV), com todos os passos dos guias e as fontes, fica guardada no Zenodo, o repositório de dados abertos do CERN. A cópia é de {dataBR(ZENODO.data)}; a versão sempre atualizada é esta página.</p>
+    <p class="doi">DOI, o endereço permanente pra citar: <a href={doiUrl}>{ZENODO.doi}</a>. Licença <sem-quebra>CC BY-SA 4.0</sem-quebra>.</p>
+    <p class="ref">Acervo ({ano}). <cite>{ZENODO.titulo}</cite>. Zenodo. <a href={doiUrl}>{doiUrl}</a></p>
+  </section>
 </Base>
 <style>
 .topo-p{padding-top:56px;padding-bottom:24px}
@@ -69,6 +83,12 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;margi
 .f a{color:var(--fraco);font-weight:500;text-decoration:underline}
 .f i{font-style:normal;color:var(--fraco-mais)}
 .aviso{color:var(--fraco);margin-top:40px;font-size:15px}
+.citar{margin-top:56px}
+.citar p{color:var(--fraco);font-size:16px;max-width:68ch;margin:0}
+.citar a{color:var(--tinta);font-weight:600}
+.citar .doi{margin-top:12px}
+.citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--fosco);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
+.citar .ref a{font-weight:500}
 @media (max-width:760px){
   .cab{display:none}
   .lin{grid-template-columns:1fr auto;gap:4px 12px;padding:16px}
