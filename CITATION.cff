@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Para citar os dados de prazos do Acervo, use a referência abaixo, com o DOI do Zenodo."
+title: "Acervo"
+type: software
+authors:
+  - name: "Acervo"
+    website: "https://acervodocs.com"
+abstract: >-
+  App grátis e local que guarda documentos e avisa o que vence, junto com um site
+  de guias abertos sobre a burocracia da vida adulta no Brasil. Cada prazo traz a
+  lei ou a norma oficial de onde saiu, o tipo do prazo e a data em que a fonte foi lida.
+repository-code: "https://github.com/lavinialencar/acervo"
+url: "https://acervodocs.com"
+license: GPL-3.0-only
+keywords:
+  - burocracia
+  - prazos
+  - Brasil
+  - legislação brasileira
+  - direitos
+  - dados abertos
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24671107"
+    description: "Prazos e passos dos guias em CSV, no Zenodo (todas as versões)"
+preferred-citation:
+  type: data
+  title: "Prazos da vida adulta no Brasil, com a fonte oficial de cada um (Acervo)"
+  authors:
+    - name: "Acervo"
+  doi: "10.5281/zenodo.24671107"
+  url: "https://doi.org/10.5281/zenodo.24671107"
+  publisher:
+    name: "Zenodo"
+  year: 2026
+  license: CC-BY-SA-4.0
+  languages:
+    - por

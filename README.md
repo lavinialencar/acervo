@@ -1,6 +1,7 @@
 # Acervo
 
 [![Checagem](https://github.com/lavinialencar/acervo/actions/workflows/checagem.yml/badge.svg)](https://github.com/lavinialencar/acervo/actions/workflows/checagem.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24671107.svg)](https://doi.org/10.5281/zenodo.24671107)
 
 **A papelada da vida adulta no Brasil, em ordem.** O Acervo é um app grátis e local que guarda seus documentos e avisa o que vence. A cada coisa que acontece na vida (filho, mudança, multa, morte na família), ele mostra o que fazer, em que prazo e com quais documentos. Junto vem um site de guias abertos, com a lei ou a norma oficial de cada prazo e a data em que ela foi conferida.
 
@@ -30,6 +31,7 @@
 **Dados abertos do site:**
 - [`/fontes.json`](https://acervodocs.com/fontes.json): todas as fontes de cada guia.
 - [`/prazos`](https://acervodocs.com/prazos): os prazos numa tabela só.
+- [Zenodo](https://doi.org/10.5281/zenodo.24671107): os prazos e todos os passos em CSV, com DOI pra citar. O "Cite this repository" daqui usa o mesmo DOI.
 - Versão `.md`: cada guia em texto puro, no mesmo endereço terminado em `.md`.
 - [`/llms.txt`](https://acervodocs.com/llms.txt): o resumo do site pra IAs.
 
