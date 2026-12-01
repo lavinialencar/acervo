@@ -2,11 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Desenho from "../components/Desenho.astro";
 import BotaoApp from "../components/BotaoApp.astro";
-import { categorias } from "../data/categorias";
+import Momentos from "../components/Momentos.astro";
 import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
 import { guias, guiaPorSlug } from "../guias";
 
-const porCat = (s: string) => guias.filter((g) => g.categoria === s);
 const visto = `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
@@ -55,18 +54,7 @@ const dados = [
       <h2 id="momentos-t">Escolha o momento</h2>
       <a class="botao" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
     </div>
-    <div class="grade-cats">
-      {categorias.filter((c) => porCat(c.slug).length).map((c) => (
-        <a class="cat" href={`/categoria/${c.slug}`}>
-          <span class="quadro c-q" aria-hidden="true"><Desenho nome={c.desenho} /></span>
-          <span class="c-txt"><span class="c-n">{c.nome}</span><span class="c-num num">{porCat(c.slug).length} {porCat(c.slug).length === 1 ? "guia" : "guias"}</span></span>
-        </a>
-      ))}
-      <a class="cat cat-prazos" href="/prazos">
-        <span class="quadro c-q" aria-hidden="true"><Desenho nome="calendario" /></span>
-        <span class="c-txt"><span class="c-n">Todos os prazos</span><span class="c-num">numa página só, com a lei</span></span>
-      </a>
-    </div>
+    <div class="m-cats"><Momentos /></div>
   </section>
 
   <section class="miolo prova" aria-labelledby="prova-t">
@@ -167,16 +155,7 @@ const dados = [
 .momentos{padding-top:8px}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
 .sec-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.grade-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 0}
-.cat{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border:1px solid var(--linha);border-radius:16px;background:var(--papel);color:var(--tinta);text-decoration:none;transition:border-color .15s,background .15s}
-.cat:hover{border-color:var(--no);background:var(--fosco)}
-.cat:hover .c-n{color:var(--no-escuro)}
-.cat-prazos{border:1.5px solid var(--no)}
-.c-q{width:64px;height:64px;border-radius:12px;background:var(--fosco-forte)}
-.c-q :global(svg){width:84%}
-.c-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.c-n{font-family:var(--ft);font-weight:600;font-size:19px;letter-spacing:-.015em;line-height:1.15;text-wrap:balance;transition:color .15s}
-.c-num{font-size:14px;font-weight:600;color:var(--fraco)}
+.m-cats{margin-top:28px}
 
 /* por que confiar: um passo de verdade, com o que cada parte quer dizer */
 .prova{margin-top:120px}
@@ -235,7 +214,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-busca{margin-top:24px}
   .h-desenho{height:200px;border-radius:20px}
   .h-desenho :global(svg){width:170px}
-  .grade-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
   .prova{margin-top:96px}
   .prova-cab{grid-template-columns:1fr;gap:16px;margin-bottom:24px}
   .prova-grade{grid-template-columns:1fr;gap:16px}
@@ -244,10 +222,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px;margin-top:96px}
 }
 @media (max-width:620px){
-  .grade-cats{grid-template-columns:1fr;gap:8px}
-  .cat{grid-template-columns:48px minmax(0,1fr);padding:10px 12px}
-  .c-q{width:48px;height:48px}
-  .c-n{font-size:17px}
   .anat{padding:20px 14px 18px}
   .anat-grade{grid-template-columns:1fr}
   .a-cel{padding:10px 18px 4px}

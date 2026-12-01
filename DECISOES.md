@@ -489,6 +489,13 @@ Sessão do site, com as peças da identidade de lançamento (https://claude.ai/a
 3. **Cada guia** segue com a imagem própria (`/og/<guia>.png`), com os prazos dele.
 4. **Ficou de fora, pelas regras do próprio lançamento:** os prints de loja 01 a 03 na página do app (o 01 tem o azul cheio de fundo, que a regra 2 deixa fora do site, e os três usam as telas do mockup, não as do app). A frase de lançamento "Os prazos da vida adulta, com a lei de cada um." fica como opção pra ela; o texto da página do app não mudou.
 
+## 01/12/2026, parte 35: os momentos em toda página ("o agrupamento de guia só existe na home... como será a navegação disso?")
+Sessão do site. Referências conferidas nos sites no ar em 01/12: GOV.UK (um menu no cabeçalho, em toda página, com 16 assuntos), Citizens Advice (9 assuntos à vista no cabeçalho), NHS (6 atalhos no cabeçalho).
+1. **Menu Guias no cabeçalho, em toda página** (modelo do GOV.UK): abre os cartões dos 7 momentos, "Todos os prazos" e "Ver os 60 guias". É um `<details>` (abre sem JavaScript); com ele, fecha com Esc, clique fora ou ao escolher. No celular, o link "Prazos" sai do cabeçalho, porque está no menu.
+2. **Os cartões de momento viraram um componente só** (`Momentos.astro`), usado no início e no menu.
+3. **"Todos os guias" agrupado por momento:** atalhos pros grupos no topo, cada grupo com o desenho, o nome e quantos guias; o filtro esconde o grupo que fica vazio. O rótulo de categoria sai dos cartões nos grupos e na página do momento, porque o grupo já diz qual é.
+4. **Títulos no Rubik 600** nas páginas que ainda declaravam peso 800 (Todos os guias, momento, Prazos, Novidades, Como conferimos, Privacidade); o global.css já forçava o 600, agora o código bate.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

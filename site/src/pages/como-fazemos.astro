@@ -23,13 +23,13 @@ import Base from "../layouts/Base.astro";
 <style>
 .texto > *{max-width:780px}
 .texto{padding-top:56px}
-h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.04em}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
 .lead{font-size:20px;color:var(--fraco);margin:20px 0 40px;line-height:1.5}
 .regras{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:30px}
 .regras li{counter-increment:r;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 18px}
-.regras li::before{content:counter(r);grid-row:span 2;width:42px;height:42px;border-radius:50%;background:var(--no);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.regras li::before{content:counter(r);grid-row:span 2;width:42px;height:42px;border-radius:50%;background:var(--no);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
 .regras h2{font-size:22px;font-weight:700}
 .regras p{margin:6px 0 0;color:#33363D;line-height:1.65}
-.h2b{font-size:24px;font-weight:800;margin:56px 0 12px}
+.h2b{font-size:24px;font-weight:600;margin:56px 0 12px}
 p{color:#33363D;line-height:1.65}
 </style>
