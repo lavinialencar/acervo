@@ -6,6 +6,7 @@ import { guias } from "../guias";
 import { categoriaPorSlug, categorias } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
 import { ZENODO } from "../data/config";
+import { comMarca } from "../data/titulo";
 
 const linhas = guias.flatMap((g) =>
   g.secoes.flatMap((s) =>
@@ -30,7 +31,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/fontes.json", Astro.site).toString() },
   ] }];
 ---
-<Base titulo="Prazos da vida adulta: a lista com a lei de cada um · Acervo" descricao="Todos os prazos dos guias do Acervo numa página: pensão, inventário, registro de bebê, multa, Pix, MEI e mais, com o tipo de prazo e a fonte oficial." caminho="/prazos" dados={dados}>
+<Base titulo={comMarca("Prazos da vida adulta: a lista com a lei de cada um")} descricao="Todos os prazos dos guias do Acervo numa página: pensão, inventário, registro de bebê, multa, Pix, MEI e mais, com o tipo de prazo e a fonte oficial." caminho="/prazos" dados={dados}>
   <div class="miolo topo-p">
     <h1>Prazos da vida adulta</h1>
     <p>Os {linhas.length} prazos dos nossos guias, por assunto. Cada um diz se é lei, regra de órgão ou recomendação, e de onde saiu. Clique pra ver o passo a passo.</p>

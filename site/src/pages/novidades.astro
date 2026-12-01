@@ -3,9 +3,10 @@ import Base from "../layouts/Base.astro";
 import { novidades } from "../data/novidades";
 import { guiaPorSlug } from "../guias";
 import { dataBR } from "../data/tipos";
+import { comMarca } from "../data/titulo";
 const rot = { correcao: "Correção", novo: "Guia novo", prazo: "Prazo que mudou" };
 ---
-<Base titulo="O que mudou nos guias · Acervo" descricao="Toda correção e todo guia novo do Acervo, com data. As fontes oficiais são conferidas toda semana." caminho="/novidades">
+<Base titulo={comMarca("O que mudou nos guias")} descricao="Toda correção e todo guia novo do Acervo, com data. As fontes oficiais são conferidas toda semana." caminho="/novidades">
   <div class="miolo texto">
     <h1>O que mudou</h1>
     <p class="lead">Lei muda, resolução muda, a gente erra. Toda semana as fontes oficiais dos guias são abertas de novo, e tudo o que mudou fica aqui, com data. <a href="/novidades.xml">Assinar por RSS</a>.</p>
