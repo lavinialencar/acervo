@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados } from '../db';
 import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
 import { exportarDados } from '../logic/exportarDados';
+import { textoCopiaImportada, textoCopiaPronta } from '../logic/resumoCopia';
 import { aplicarCopia } from '../logic/copia';
 import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
@@ -21,7 +22,8 @@ export function AjustesScreen() {
   async function exportar() {
     setExportando(true);
     try {
-      await exportarDados();
+      const resumo = await exportarDados();
+      alerta('Cópia pronta', textoCopiaPronta(resumo));
     } catch (e) {
       alerta('Não deu pra exportar', (e as Error).message);
     } finally {
@@ -35,7 +37,7 @@ export function AjustesScreen() {
       if (texto == null) return;
       const r = await aplicarCopia(texto);
       await atualizarAvisos();
-      alerta('Cópia importada', `${r.pendencias} pendência(s) e ${r.documentos} documento(s) neste aparelho. O que já estava aqui e era mais novo ficou como estava.`);
+      alerta('Cópia importada', textoCopiaImportada({ prazos: r.pendencias, documentos: r.documentos }));
     } catch (e) {
       alerta('Não deu pra importar', (e as Error).message);
     }

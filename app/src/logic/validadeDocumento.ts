@@ -62,3 +62,18 @@ export function formatarTamanho(bytes: number): string {
 export function rotuloArquivo(mime: string): string {
   return mime === 'application/pdf' ? 'PDF' : 'Foto';
 }
+
+// Ordem da lista de Documentos (auditoria de 30/11/2026, P07; igual nas três
+// direções visuais): o que vence primeiro no topo, vencido incluído, e os sem
+// validade no fim, pelo nome. Data ISO (AAAA-MM-DD) ordena como texto.
+export function ordenarPorVencimento<T extends { nome: string; validade?: string | null }>(docs: T[]): T[] {
+  const temData = (d: T) => (d.validade && lerDataIso(d.validade) ? d.validade : null);
+  return [...docs].sort((a, b) => {
+    const va = temData(a);
+    const vb = temData(b);
+    if (va && vb && va !== vb) return va < vb ? -1 : 1;
+    if (va && !vb) return -1;
+    if (!va && vb) return 1;
+    return a.nome.localeCompare(b.nome, 'pt-BR');
+  });
+}

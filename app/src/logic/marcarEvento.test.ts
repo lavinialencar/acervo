@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { marcarEvento } from './marcarEvento';
+import { contarPrazos, marcarEvento, rotuloCriarPrazos } from './marcarEvento';
+import { getGuia } from '../data/guias';
 import { criarPendencia } from '../db';
 import { Guia } from '../types/modelo';
 
@@ -211,5 +212,21 @@ describe('marcarEvento', () => {
     await marcarEvento(guia, '2026-01-10');
 
     expect(criarPendenciaMock.mock.calls[0][0].descricao).toBe('Lei X, art. Y');
+  });
+});
+
+describe('botão de marcar o evento diz o que faz (auditoria de 30/11/2026, P20)', () => {
+  it('conta só os passos com prazo, os mesmos que viram pendência', () => {
+    const filho = getGuia('filho')!;
+    const comPrazo = filho.passos.filter(
+      (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
+    ).length;
+    expect(contarPrazos(filho)).toBe(comPrazo);
+    expect(contarPrazos(filho)).toBe(3);
+  });
+
+  it('"Criar os 3 prazos", no singular quando é um só', () => {
+    expect(rotuloCriarPrazos(3)).toBe('Criar os 3 prazos');
+    expect(rotuloCriarPrazos(1)).toBe('Criar o prazo');
   });
 });

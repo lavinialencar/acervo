@@ -14,6 +14,20 @@ import { criarPendencia } from '../db';
 // DECISOES.md): marcar o mesmo guia de novo sempre sobrescreve a marcação
 // anterior (criarPendencia faz INSERT OR REPLACE), em vez de deixar um
 // segundo conjunto de pendências esquecido na Central com a data errada.
+// Quantos prazos com data o guia cria ao marcar o evento: os mesmos passos
+// que marcarEvento transforma em pendência.
+export function contarPrazos(guia: Guia): number {
+  return guia.passos.filter(
+    (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
+  ).length;
+}
+
+// Botão que diz o que acontece (auditoria de 30/11/2026, P20; texto igual nas
+// três direções visuais): "Criar os 3 prazos", em vez de "Confirmar".
+export function rotuloCriarPrazos(quantidade: number): string {
+  return quantidade === 1 ? 'Criar o prazo' : `Criar os ${quantidade} prazos`;
+}
+
 export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<number> {
   const dataEvento = new Date(dataEventoISO + 'T00:00:00');
   if (Number.isNaN(dataEvento.getTime())) {

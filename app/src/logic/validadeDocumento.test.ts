@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { formatarTamanho, paraDataIso, rotuloArquivo, situacaoValidade } from './validadeDocumento';
+import { formatarTamanho, ordenarPorVencimento, paraDataIso, rotuloArquivo, situacaoValidade } from './validadeDocumento';
 
 const hoje = new Date(2026, 10, 29, 15, 30); // 29/11/2026, de tarde
 
@@ -54,5 +54,35 @@ describe('rotuloArquivo', () => {
 describe('paraDataIso', () => {
   it('usa o dia local', () => {
     expect(paraDataIso(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
+  });
+});
+
+describe('ordenarPorVencimento (auditoria de 30/11/2026, P07)', () => {
+  it('o que vence primeiro no topo, vencido incluído, e sem validade no fim pelo nome', () => {
+    const docs = [
+      { nome: 'RG', validade: null },
+      { nome: 'Passaporte', validade: '2031-03-02' },
+      { nome: 'CNH', validade: '2026-11-20' },
+      { nome: 'Certidão', validade: undefined },
+      { nome: 'Carteira do plano', validade: '2026-12-16' },
+      { nome: 'Antigo', validade: 'data-torta' },
+    ];
+    expect(ordenarPorVencimento(docs).map((d) => d.nome)).toEqual([
+      'CNH',
+      'Carteira do plano',
+      'Passaporte',
+      'Antigo',
+      'Certidão',
+      'RG',
+    ]);
+  });
+
+  it('mesma validade desempata pelo nome e não mexe na lista original', () => {
+    const docs = [
+      { nome: 'B', validade: '2027-01-01' },
+      { nome: 'A', validade: '2027-01-01' },
+    ];
+    expect(ordenarPorVencimento(docs).map((d) => d.nome)).toEqual(['A', 'B']);
+    expect(docs[0].nome).toBe('B');
   });
 });

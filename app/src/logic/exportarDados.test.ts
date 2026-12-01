@@ -87,6 +87,30 @@ describe('exportarDados', () => {
     expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.json');
   });
 
+  it('o dia do nome do arquivo é o local, mesmo às 23h30, quando em UTC já é amanhã', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+
+    await exportarDados(new Date(2026, 10, 29, 23, 30));
+
+    expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.json');
+  });
+
+  it('devolve o que entrou na cópia, pra tela dizer em números', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+    mockMontarCopia.mockResolvedValue({
+      formato: 'acervo-copia',
+      versao: 2,
+      exportadoEm: 'x',
+      pendencias: [PENDENCIA, { ...PENDENCIA, id: 'p2' }],
+      documentos: [
+        { id: 'd1', nome: 'RG', arquivos: [{ id: 'a1' }, { id: 'a2' }] },
+        { id: 'd2', nome: 'CNH', arquivos: [] },
+      ],
+    });
+
+    await expect(exportarDados()).resolves.toEqual({ prazos: 2, documentos: 2, arquivos: 2 });
+  });
+
   it('chama Sharing.shareAsync quando a partilha está disponível (nativo)', async () => {
     mockIsAvailableAsync.mockResolvedValue(true);
 
