@@ -12,9 +12,11 @@ export const cor = {
   linha: '#E4E4E8', // borda de card, divisor
   fraco: '#5B5F68', // legenda, fonte do prazo, aba inativa
   fracoMais: '#7A7D85', // SÓ forma (ícone): reprova como texto (4,1:1)
+  // Azul de 01/12/2026 (DESIGN.md seção 2): mesmo matiz, menos saturado.
+  // Era #3A4DE8, #2433B8 e #E9ECFD.
   no: '#4051B5', // marca: ponto do símbolo, contorno de botão, ícone ativo, o +
-  noEscuro: '#2D3980', // texto sobre noClaro, botão apertado
-  noClaro: '#ECEEF8', // fundo de botão apertado, desenho de guia de coisa boa
+  noEscuro: '#2D3980', // texto sobre noClaro, aba ativa, botão apertado
+  noClaro: '#ECEEF8', // pílula da aba ativa, botão apertado, desenho de guia de coisa boa
   verde: '#1F9D6C', // nó de recomendação, documento conferido (só forma)
   verdeClaro: '#E4F5EE',
   verdeTexto: '#13714D',
@@ -49,6 +51,21 @@ export const corNoPrazo = {
   pratica: '#1F9D6C',
   sem_prazo: '#7A7D85',
 } as const;
+
+// Cartão de documento pela família (DESIGN.md seção 2, regra 6, 01/12/2026):
+// tons claros e sólidos, texto em tinta, apoio em tinta2 (nunca fraco) e o
+// nó na cor forte da família. Os outros ficam em papel com contorno.
+export const corFamiliaDocumento = {
+  identidade: { fundo: '#C8D2EA', no: '#5B6478', contorno: null },
+  transito: { fundo: '#EADEC8', no: '#8A5A0B', contorno: null },
+  viagem: { fundo: '#EAD1C8', no: '#9A5B44', contorno: null },
+  registro: { fundo: '#C8EAD2', no: '#5A7562', contorno: null },
+  outros: { fundo: '#FFFFFF', no: '#7A7D85', contorno: '#E4E4E8' },
+} as const;
+
+// Resumo do próximo prazo na Central (DESIGN.md seção 7): a cor da
+// identidade nos cartões, com texto em tinta.
+export const corResumoCentral = '#C8D2EA';
 
 export const raio = {
   botao: 12,
@@ -87,10 +104,10 @@ export const botaoPadrao = {
   minHeight: 48,
   borderRadius: 12,
   borderWidth: 1.5,
-  borderColor: '#4051B5',
+  borderColor: cor.no,
   backgroundColor: '#FFFFFF',
   alignItems: 'center' as const,
   justifyContent: 'center' as const,
   paddingHorizontal: 18,
 };
-export const botaoPadraoTexto = { color: '#4051B5', fontFamily: 'Inter_600SemiBold', fontSize: 15 };
+export const botaoPadraoTexto = { color: cor.no, fontFamily: 'Inter_600SemiBold', fontSize: 15 };

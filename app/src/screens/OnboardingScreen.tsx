@@ -1,76 +1,87 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { Simbolo } from '../components/Simbolo';
+import { Desenho } from '../components/Desenhos';
+import { NomeDesenho } from '../components/desenhosGerados';
+import { semViuva } from '../logic/texto';
 import { botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
 
 // Primeira abertura (mapa de navegação, 24/11/2026: "hoje cai direto numa
 // Central vazia, sem explicar nada"). 3 passos, sem conta, sem permissão
-// pedida aqui — só explica o que o app faz antes de mostrar a Central vazia.
-const PASSOS = [
+// pedida aqui; só explica o que o app faz antes de mostrar a Central vazia.
+// Desde 01/12/2026, a primeira entrada da camada "Cartões com Traço"
+// (DESIGN.md seção 7, M5): desenho grande em cima, título em Rubik 600 30
+// alinhado à esquerda, uma frase, os pontos de progresso, o botão de contorno
+// e "Pular". A primeira tela usa o texto da tela final aprovada.
+const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
+  {
+    titulo: 'Os prazos da vida adulta, com a lei de cada um.',
+    texto: 'Marque o que aconteceu. O Acervo mostra o que fazer, até quando e onde está escrito.',
+    desenho: 'calendario',
+  },
   {
     titulo: 'Prazo com fonte, não achismo.',
     texto: 'Cada passo vem de lei, decreto ou site oficial, com data de conferência.',
+    desenho: 'documento',
   },
   {
-    titulo: 'Sua papelada, sempre à mão.',
-    texto: 'Marque o que aconteceu e o Acervo calcula os prazos e organiza na sua central.',
-  },
-  {
-    titulo: 'Tudo fica\nneste aparelho.',
+    titulo: 'Tudo fica neste aparelho.',
     texto: 'Nada vai pra nuvem por padrão. Sincronizar entre aparelhos é opcional e pago.',
+    desenho: 'celular',
   },
 ];
 
 export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   const [passo, setPasso] = useState(0);
   const ultimo = passo === PASSOS.length - 1;
+  const atual = PASSOS[passo];
 
   return (
     <View style={styles.container}>
       <View style={styles.conteudo}>
-        {passo === 0 ? (
-          <View style={styles.simbolo}>
-            <Simbolo tamanho={88} />
-          </View>
-        ) : null}
-        <Text style={styles.titulo}>{PASSOS[passo].titulo}</Text>
-        <Text style={styles.texto}>{PASSOS[passo].texto}</Text>
-        <View style={styles.pontos}>
+        <View style={styles.desenho}>
+          <Desenho nome={atual.desenho} tamanho={200} />
+        </View>
+        <Text style={styles.titulo}>{semViuva(atual.titulo)}</Text>
+        <Text style={styles.texto}>{semViuva(atual.texto)}</Text>
+      </View>
+
+      <View style={styles.rodape}>
+        <View style={styles.pontos} accessibilityLabel={`Tela ${passo + 1} de ${PASSOS.length}`}>
           {PASSOS.map((_, i) => (
             <View key={i} style={[styles.ponto, i === passo && styles.pontoAtivo]} />
           ))}
         </View>
-      </View>
-
-      <View style={styles.rodape}>
         <Pressable
-          style={({ pressed }) => [styles.botaoCheio, pressed && { backgroundColor: cor.noClaro }]}
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.botao, pressed && { backgroundColor: cor.noClaro }]}
           onPress={() => (ultimo ? onConcluir() : setPasso((p) => p + 1))}
         >
-          <Text style={styles.botaoChetoTexto}>{ultimo ? 'Começar' : 'Avançar'}</Text>
+          <Text style={styles.botaoTexto}>{ultimo ? 'Começar' : 'Continuar'}</Text>
         </Pressable>
         {!ultimo ? (
-          <Pressable style={styles.botaoFraco} onPress={onConcluir}>
-            <Text style={styles.botaoFracoTexto}>Pular</Text>
+          <Pressable accessibilityRole="button" style={styles.pular} onPress={onConcluir}>
+            <Text style={styles.pularTexto}>Pular</Text>
           </Pressable>
-        ) : null}
+        ) : (
+          <View style={styles.pular} />
+        )}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 28, paddingTop: 100, paddingBottom: 40 },
-  conteudo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  simbolo: { marginBottom: 12 },
-  titulo: { fontSize: 27, lineHeight: 31, fontFamily: fonte.titulo, color: cor.tinta, textAlign: 'center', letterSpacing: -0.4, maxWidth: 270 },
-  texto: { fontSize: 15, color: cor.fraco, textAlign: 'center', lineHeight: 22, maxWidth: 300 },
-  pontos: { flexDirection: 'row', gap: 6, marginTop: 10 },
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 56, paddingBottom: 32 },
+  conteudo: { flex: 1, justifyContent: 'center', gap: 14 },
+  desenho: { marginLeft: -10, marginBottom: 6 },
+  titulo: { fontSize: 30, lineHeight: 33, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5 },
+  texto: { fontSize: 16, lineHeight: 24, fontFamily: fonte.regular, color: cor.tinta2, maxWidth: 340 },
+  rodape: { gap: 12 },
+  pontos: { flexDirection: 'row', gap: 6, marginBottom: 6 },
   ponto: { width: 6, height: 6, borderRadius: 3, backgroundColor: cor.linha },
-  pontoAtivo: { backgroundColor: cor.no },
-  rodape: { gap: 10 },
-  botaoCheio: botaoPadrao,
-  botaoChetoTexto: botaoPadraoTexto,
-  botaoFraco: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
-  botaoFracoTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  pontoAtivo: { width: 18, backgroundColor: cor.no },
+  botao: botaoPadrao,
+  botaoTexto: botaoPadraoTexto,
+  pular: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
+  pularTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
 });

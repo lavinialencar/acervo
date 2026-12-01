@@ -142,3 +142,33 @@ export function buscarGuias(indexados: Indexado[], texto: string): Guia[] {
     .sort((a, b) => b.pontos - a.pontos || a.ordem - b.ordem)
     .map((p) => p.item.guia);
 }
+
+// Busca sem resultado (DESIGN.md seção 7, X4): "O mais perto do que você
+// escreveu". Conta os pedaços de 3 letras que a busca divide com as palavras
+// de cada guia; fica o guia que divide mais, se dividir pelo menos 3.
+function tresLetras(palavra: string): string[] {
+  const out: string[] = [];
+  for (let i = 0; i + 3 <= palavra.length; i++) out.push(palavra.slice(i, i + 3));
+  return out;
+}
+
+export function guiaMaisPerto(indexados: Indexado[], texto: string): Guia | null {
+  const pedacos = new Set(
+    palavras(texto)
+      .filter((t) => !PALAVRAS_DE_LIGACAO.has(t))
+      .flatMap(tresLetras)
+  );
+  if (pedacos.size === 0) return null;
+  let melhor: Guia | null = null;
+  let pontos = 0;
+  for (const item of indexados) {
+    const doGuia = new Set(item.todas.flatMap(tresLetras));
+    let comum = 0;
+    for (const p of pedacos) if (doGuia.has(p)) comum++;
+    if (comum > pontos) {
+      pontos = comum;
+      melhor = item.guia;
+    }
+  }
+  return pontos >= 3 ? melhor : null;
+}

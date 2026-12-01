@@ -1,34 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useMemo, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
+import { DesenhoDocumento } from '../components/Desenhos';
+import { TelaVazia } from '../components/TelaVazia';
 import { RootStackParamList } from '../navigation/types';
-import { situacaoValidade, TomValidade } from '../logic/validadeDocumento';
+import { validadeNoCartao } from '../logic/validadeDocumento';
+import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
 import { semViuva } from '../logic/texto';
-import { cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { cor, corFamiliaDocumento, fonte, raio, tituloDeTela } from '../theme/tokens';
 
-// Área Documentos (29/11/2026, pedido dela: avisos e Documentos antes da
-// loja; o título da loja virou "Documentos e Prazos"). Lista do que está
-// guardado, com a validade dita em palavra. O nó segue a ponte do DESIGN.md:
-// verde é documento em dia, âmbar é o que pede atenção, cinza é sem validade.
-const COR_DO_NO: Record<TomValidade | 'sem', string> = {
-  neutro: cor.verde,
-  atencao: cor.ambar,
-  vencido: cor.ambar,
-  sem: cor.fracoMais,
-};
+// Documentos como carteira (DESIGN.md seções 2 e 7, camada de telas de
+// 30/11/2026 e cartão de 01/12/2026). Cada documento é um cartão de cor
+// sólida clara pela família (identidade, trânsito, viagem, registro civil;
+// os outros em papel com contorno), empilhado com 92 px à vista de cada um,
+// em ordem do que vence primeiro. Na faixa à vista: o tipo, o nome e a
+// validade em palavra. Texto em tinta e apoio em tinta2, nunca em fraco.
+const ALTURA_CARTAO = 196;
+const FAIXA_A_VISTA = 92;
 
 export function DocumentosScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [documentos, setDocumentos] = useState<Documento[]>([]);
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
+  const [busca, setBusca] = useState('');
 
   const carregar = useCallback(async () => {
     setErro(false);
@@ -47,68 +49,89 @@ export function DocumentosScreen() {
     }, [carregar])
   );
 
+  const achados = useMemo(() => buscarDocumentos(documentos, busca), [documentos, busca]);
+
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
   return (
     <View style={estilos.container}>
       <FlatList
-        data={documentos}
+        data={achados}
         keyExtractor={(d) => d.id}
         contentContainerStyle={estilos.lista}
+        keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={estilos.cabecalho}>
             <Text style={estilos.titulo}>Seus documentos.</Text>
             <Text style={estilos.subtitulo}>{semViuva('Foto, PDF e validade, guardados só neste aparelho.')}</Text>
+            {documentos.length > 0 ? (
+              <TextInput
+                accessibilityLabel="Buscar documento"
+                style={estilos.busca}
+                value={busca}
+                onChangeText={setBusca}
+                placeholder="buscar documento"
+                placeholderTextColor={cor.fraco}
+                autoCorrect={false}
+              />
+            ) : null}
           </View>
         }
         ListEmptyComponent={
-          carregado ? (
-            <View style={estilos.vazio}>
-              <Text style={estilos.vazioTexto}>Nenhum documento guardado.</Text>
-              <Text style={estilos.vazioSubtexto}>
-                {semViuva('Toque no + pra guardar a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes.')}
-              </Text>
-            </View>
-          ) : undefined
+          !carregado ? undefined : documentos.length > 0 ? (
+            <Text style={estilos.semAchado}>Nenhum documento com esse nome.</Text>
+          ) : (
+            <TelaVazia
+              desenho="caixaAberta"
+              titulo="Nenhum documento guardado ainda."
+              frase="Guarde a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes."
+              acao="Guardar o primeiro"
+              aoTocar={() => navigation.navigate('Documento', {})}
+            />
+          )
         }
-        renderItem={({ item }) => {
-          const situacao = situacaoValidade(item.validade);
-          const tom = situacao?.tom ?? 'sem';
+        renderItem={({ item, index }) => {
+          const familia = corFamiliaDocumento[familiaDoDocumento(item.tipoDocumento)];
+          const validade = validadeNoCartao(item.validade);
           const qtd = item.arquivos.length;
+          const tipo = item.tipoDocumento && item.tipoDocumento !== 'Outro' ? item.tipoDocumento : 'Documento';
           return (
             <Pressable
               accessibilityRole="button"
-              style={({ pressed }) => [estilos.cartao, pressed && estilos.cartaoApertado]}
+              accessibilityLabel={`${item.nome}, ${tipo}, ${validade}`}
+              style={({ pressed }) => [
+                estilos.cartao,
+                { backgroundColor: familia.fundo },
+                familia.contorno ? { borderWidth: 1, borderColor: familia.contorno } : null,
+                index > 0 && estilos.cartaoEmpilhado,
+                pressed && estilos.cartaoApertado,
+              ]}
               onPress={() => navigation.navigate('Documento', { id: item.id })}
             >
-              <View style={[estilos.no, { backgroundColor: COR_DO_NO[tom] }]} />
-              <View style={estilos.cartaoTexto}>
-                <Text style={estilos.cartaoTitulo}>{semViuva(item.nome)}</Text>
-                {item.tipoDocumento && item.tipoDocumento !== item.nome && item.tipoDocumento !== 'Outro' ? (
-                  <Text style={estilos.cartaoTipo}>{item.tipoDocumento}</Text>
-                ) : null}
-                <View style={estilos.cartaoRodape}>
-                  {situacao ? (
-                    tom === 'neutro' ? (
-                      <Text style={estilos.validade}>{situacao.texto}</Text>
-                    ) : (
-                      <View style={estilos.selo}>
-                        <Text style={estilos.seloTexto}>{situacao.texto}</Text>
-                      </View>
-                    )
-                  ) : (
-                    <Text style={estilos.validade}>sem validade</Text>
-                  )}
-                  <Text style={estilos.anexos}>{qtd === 0 ? 'sem arquivo' : qtd === 1 ? '1 arquivo' : `${qtd} arquivos`}</Text>
+              <View style={estilos.faixa}>
+                <View style={estilos.faixaTexto}>
+                  <Text style={estilos.tipo} numberOfLines={1}>
+                    {tipo.toUpperCase()}
+                  </Text>
+                  <Text style={estilos.nome} numberOfLines={2}>
+                    {semViuva(item.nome)}
+                  </Text>
                 </View>
+                <Text style={estilos.validade}>{validade}</Text>
+              </View>
+              <View style={estilos.rodape}>
+                <Text style={estilos.anexos}>
+                  {qtd === 0 ? 'sem arquivo' : qtd === 1 ? '1 arquivo' : `${qtd} arquivos`}
+                </Text>
+                <DesenhoDocumento corTraco={cor.tinta} corNo={familia.no} tamanho={76} />
               </View>
             </Pressable>
           );
         }}
       />
 
-      {/* O + desta tela guarda um documento novo (DESIGN.md V2, seção 7: um
-          por tela, o único botão cheio). */}
+      {/* O + desta tela guarda um documento novo (DESIGN.md seção 7: um por
+          tela, o único botão cheio). */}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Guardar documento"
@@ -124,35 +147,47 @@ export function DocumentosScreen() {
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   lista: { paddingBottom: 104, flexGrow: 1 },
-  cabecalho: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 12 },
+  cabecalho: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16 },
   titulo: tituloDeTela,
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, lineHeight: 20 },
-  vazio: { alignItems: 'center', paddingHorizontal: 32, paddingTop: 96 },
-  vazioTexto: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  vazioSubtexto: { fontSize: 14, color: cor.fraco, marginTop: 6, textAlign: 'center', lineHeight: 20 },
-  cartao: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    marginHorizontal: 16,
-    marginVertical: 6,
-    borderRadius: raio.card,
-    backgroundColor: cor.card,
+  busca: {
+    marginTop: 16,
     borderWidth: 1,
     borderColor: cor.linha,
+    borderRadius: raio.botao,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 15,
+    fontFamily: fonte.regular,
+    color: cor.tinta,
+    backgroundColor: cor.papel,
   },
-  cartaoApertado: { backgroundColor: cor.fosco },
-  no: { width: 10, height: 10, borderRadius: 5, marginTop: 5 },
-  cartaoTexto: { flex: 1 },
-  cartaoTitulo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 20 },
-  cartaoTipo: { fontSize: 13, color: cor.fraco, marginTop: 2, lineHeight: 18 },
-  cartaoRodape: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8, flexWrap: 'wrap' },
-  validade: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, fontVariant: ['tabular-nums'] },
-  selo: { backgroundColor: cor.ambarClaro, borderRadius: raio.selo, paddingHorizontal: 8, paddingVertical: 3 },
-  seloTexto: { fontSize: 11, fontFamily: fonte.negrito, color: cor.ambarTexto, fontVariant: ['tabular-nums'] },
-  anexos: { fontSize: 12, color: cor.fraco },
+  semAchado: { fontSize: 14, color: cor.fraco, paddingHorizontal: 24, paddingTop: 8 },
+  cartao: {
+    height: ALTURA_CARTAO,
+    marginHorizontal: 16,
+    borderRadius: raio.bloco,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+  },
+  // Empilhado como carteira: cada cartão cobre o anterior e deixa à vista
+  // só a faixa de cima dele.
+  cartaoEmpilhado: { marginTop: FAIXA_A_VISTA - ALTURA_CARTAO },
+  cartaoApertado: { opacity: 0.92 },
+  faixa: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, minHeight: FAIXA_A_VISTA - 28 },
+  faixaTexto: { flex: 1 },
+  tipo: { fontSize: 10.5, fontFamily: fonte.negrito, letterSpacing: 1.1, color: cor.tinta2 },
+  nome: { fontSize: 17, fontFamily: fonte.negrito, color: cor.tinta, marginTop: 4, lineHeight: 22 },
+  validade: {
+    fontSize: 13,
+    fontFamily: fonte.semiNegrito,
+    color: cor.tinta,
+    paddingTop: 4,
+    fontVariant: ['tabular-nums'],
+  },
+  rodape: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  anexos: { fontSize: 12.5, fontFamily: fonte.medio, color: cor.tinta2, paddingBottom: 6 },
   mais: {
     position: 'absolute',
     right: 24,

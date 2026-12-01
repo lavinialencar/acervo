@@ -236,17 +236,17 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] App: a 4ª aba segue "Ajustes" (decisão de 24/11/2026).
 
 **Pendências (aplicar a camada de telas de 30/11/2026, prancha https://claude.ai/artifact/8Wa8QPo6HYmLHJ4265AsMf):**
-- [ ] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram".
+- [x] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram" (01/12/2026: `app/src/screens/CentralScreen.tsx`, conta em `app/src/logic/central.ts`; data por extenso acima do título "Central", como na tela final; ano junto do mês quando o dia é de outro ano).
 - [ ] App, guia (M2): um cartão por passo, prazo em número grande, progresso e dia do evento no topo.
-- [ ] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca.
-- [ ] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno.
-- [ ] App e site: trocar o azul pelos tokens novos (`#4051B5`, `#2D3980`, `#ECEEF8`); o site gera de novo símbolo, ícones e imagem de compartilhar pelo `site/src/lib/marca.ts`.
-- [ ] App, base (X1 a X4): folha do + com a grade, data em três campos com atalhos, Ajustes que explicam, busca que acha palavra solta e sem acento.
-- [ ] App: aba ativa com pílula `no-claro`, coração com linha de batimento na aba Ficha, barra visível nas telas de dentro, respiro de 96 px embaixo da lista.
+- [x] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca (01/12/2026: `app/src/screens/DocumentosScreen.tsx`, família em `app/src/logic/familiaDocumento.ts`, cores em `corFamiliaDocumento`).
+- [x] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno (01/12/2026: `app/src/components/TelaVazia.tsx` na Central e em Documentos, `OnboardingScreen.tsx`; busca sem resultado com a lupa e o guia mais perto em `GuiasScreen.tsx`; desenhos do site com a tremida dentro do traço, gerados por `app/scripts/gerar-desenhos.mjs`).
+- [x] App e site: trocar o azul pelos tokens novos (`#4051B5`, `#2D3980`, `#ECEEF8`); o site gera de novo símbolo, ícones e imagem de compartilhar pelo `site/src/lib/marca.ts`. Site e ícone do app no PR do site de 01/12/2026; tokens do app em `app/src/theme/tokens.ts`, no mesmo dia.
+- [x] App, base (X1 a X4): folha do + com a grade, data em três campos com atalhos, Ajustes que explicam, busca que acha palavra solta e sem acento (01/12/2026: `OQueAconteceuScreen.tsx`, `MarcarEventoScreen.tsx` com a prévia dos prazos, `AjustesScreen.tsx` com a data da última cópia; a busca desde o PR #27, com a tela sem resultado no PR das telas vazias). Na grade, multa e golpe, que não têm prazo com data, abrem o guia ("Ver o guia") em vez de "Marcar".
+- [x] App: aba ativa com pílula `no-claro`, coração com linha de batimento na aba Ficha, barra visível nas telas de dentro (cada aba com a própria pilha, `app/src/navigation/index.tsx`), respiro de 96 px embaixo da lista (já eram 104).
 - [ ] Site, início (M6): título, desenho grande, busca e momentos com desenho pequeno.
 - [ ] Site, guia (M7): prazos em cartões com o tempo em número grande no lugar da linha do tempo horizontal.
 - [ ] Site: a mesma busca da base (X4) no painel de busca.
-- [ ] Decidir com ela: onde entram os atalhos "Guias por evento" e "Documentos" na Central nova (a prancha M1 não mostra).
+- [x] Onde entram os atalhos "Guias por evento" e "Documentos" na Central nova: logo abaixo do título, como na V2 (tela final aprovada em 01/12/2026, escolha padrão confirmada pela sessão de identidade).
 
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".
