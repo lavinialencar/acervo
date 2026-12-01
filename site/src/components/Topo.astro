@@ -1,13 +1,30 @@
 ---
+// Cabeçalho de toda página. "Guias" abre o menu dos momentos (modelo do GOV.UK: um menu no cabeçalho
+// com todos os assuntos, em toda página), pra ninguém depender do início pra escolher por onde começar.
+// Sem JavaScript, o <details> abre e fecha sozinho; com ele, fecha com Esc, clique fora ou ao escolher.
 import Marca from "./Marca.astro";
 import Busca from "./Busca.astro";
+import Momentos from "./Momentos.astro";
+import { guias } from "../guias";
 const atual = Astro.url.pathname;
+const emGuias = atual.startsWith("/guias") || atual.startsWith("/categoria");
 ---
 <header class="topo nao-imprime">
   <div class="miolo in">
     <a href="/" class="casa" aria-label="Acervo, página inicial"><Marca /></a>
     <nav aria-label="Principal">
-      <a href="/guias" aria-current={atual.startsWith("/guias") ? "page" : undefined}>Guias</a>
+      <details class="menu-g" data-menu-guias>
+        <summary class={emGuias ? "atual" : undefined}>Guias<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4c2 1.9 3.9 3.9 5.9 5.9 1.9-2.1 3.8-4 5.8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="painel-g">
+          <div class="miolo pg-in">
+            <div class="pg-cab">
+              <p class="pg-t">Escolha o momento</p>
+              <a class="botao" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <Momentos />
+          </div>
+        </div>
+      </details>
       <a href="/prazos" aria-current={atual === "/prazos" ? "page" : undefined}>Prazos</a>
       <a href="/app" aria-current={atual === "/app" ? "page" : undefined}>O app</a>
       <a href="/como-fazemos" aria-current={atual === "/como-fazemos" ? "page" : undefined}>Como conferimos</a>
@@ -15,16 +32,40 @@ const atual = Astro.url.pathname;
     <Busca />
   </div>
 </header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu-guias]");
+  if (menu) {
+    const fecha = () => { if (menu.open) menu.open = false; };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { fecha(); menu.querySelector("summary")?.focus(); } });
+    document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target as Node)) fecha(); });
+    menu.querySelectorAll(".painel-g a").forEach((a) => a.addEventListener("click", fecha));
+    // a busca do cabeçalho abre por cima: o menu fecha antes
+    document.querySelector("[data-busca-abre]")?.addEventListener("click", fecha);
+  }
+</script>
 <style>
-.topo{border-bottom:1px solid var(--linha);background:var(--papel)}
+.topo{position:relative;z-index:30;border-bottom:1px solid var(--linha);background:var(--papel)}
 .in{display:flex;align-items:center;gap:16px;height:68px}
 .casa{margin-right:auto}
 .casa{text-decoration:none}
-nav{display:flex;gap:4px}
-nav a{color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;transition:background .15s,color .15s}
-nav a:hover{background:var(--fosco-forte);color:var(--tinta)}
-nav a[aria-current]{color:var(--no-escuro);background:var(--no-claro)}
-@media (max-width:860px){nav a[href="/como-fazemos"]{display:none}}
-@media (max-width:560px){.in{gap:6px} nav{gap:0} nav a{padding:8px 8px;font-size:14.5px}}
-@media (max-width:380px){nav a[href="/prazos"]{display:none}}
+nav{display:flex;align-items:center;gap:4px}
+nav > a,summary{color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
+nav > a:hover,summary:hover{background:var(--fosco-forte);color:var(--tinta)}
+nav > a[aria-current],summary.atual{color:var(--no-escuro);background:var(--no-claro)}
+summary{list-style:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;transition:transform .2s ease}
+.menu-g[open] summary{color:var(--no-escuro);background:var(--no-claro)}
+.menu-g[open] summary svg{transform:rotate(180deg)}
+summary:focus-visible{outline:2px solid var(--no);outline-offset:2px}
+/* o painel abre embaixo do cabeçalho, na largura da página, por cima do conteúdo (sem sombra: borda) */
+.painel-g{position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--linha);max-height:calc(100dvh - 68px);overflow:auto;overscroll-behavior:contain}
+.pg-in{padding-block:24px 28px}
+.pg-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.pg-t{margin:0;font-family:var(--ft);font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--tinta)}
+.pg-cab .botao svg{width:20px;height:20px}
+@media (max-width:860px){nav > a[href="/como-fazemos"]{display:none}}
+@media (max-width:560px){.in{gap:6px} nav{gap:0} nav > a,summary{padding:8px 8px;font-size:14.5px}.pg-cab{flex-direction:column;align-items:stretch}.pg-cab .botao{justify-content:space-between}}
+/* no celular, "Prazos" sai do cabeçalho: ele está no menu Guias, como "Todos os prazos" */
+@media (max-width:560px){nav > a[href="/prazos"]{display:none}}
 </style>

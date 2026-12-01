@@ -2,14 +2,14 @@
 import type { GuiaSite } from "../data/tipos";
 import { categoriaPorSlug } from "../data/categorias";
 import { dataBR } from "../data/tipos";
-interface Props { lista: GuiaSite[] }
-const { lista } = Astro.props;
+interface Props { lista: GuiaSite[]; semCategoria?: boolean }
+const { lista, semCategoria = false } = Astro.props;
 ---
 <ul class="lg" role="list">
   {lista.map((g) => (
     <li data-busca={`${g.pergunta} ${g.resumo} ${g.faq.map((f) => f.p).join(" ")} ${categoriaPorSlug(g.categoria).nome}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")}>
       <a href={`/guias/${g.slug}`}>
-        <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>
+        {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
         <span class="lg-t">{g.pergunta}</span>
         <span class="lg-r">{g.resumo}</span>
         <span class="lg-d">Conferido em {dataBR(g.conferidoEm)}</span>
@@ -22,7 +22,7 @@ const { lista } = Astro.props;
 .lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px 26px;border:1px solid var(--linha);border-radius:20px;text-decoration:none;color:var(--tinta);transition:border-color .2s, background .2s}
 .lg a:hover{border-color:var(--no);background:var(--fosco)}
 .lg-c{font-size:13.5px;font-weight:700;color:var(--no-escuro)}
-.lg-t{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+.lg-t{font-family:var(--ft);font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
 .lg-r{color:var(--fraco);font-size:15.5px;line-height:1.5}
 .lg-d{margin-top:auto;padding-top:8px;font-size:13px;color:var(--fraco-mais)}
 @media (max-width:760px){.lg{grid-template-columns:1fr}}

@@ -4,17 +4,32 @@ import ListaGuias from "../../components/ListaGuias.astro";
 import { guias } from "../../guias";
 import { categorias } from "../../data/categorias";
 import { comMarca } from "../../data/titulo";
+import Desenho from "../../components/Desenho.astro";
+const grupos = categorias.map((c) => ({ ...c, lista: guias.filter((g) => g.categoria === c.slug) })).filter((c) => c.lista.length);
 const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guias da vida adulta", inLanguage: "pt-BR",
   hasPart: guias.map((g) => ({ "@type": "Article", headline: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }];
 ---
 <Base titulo={comMarca("Todos os guias da vida adulta")} descricao="Guias com passo a passo, prazo e fonte oficial: morte na família, filho, multa, golpe do Pix, MEI, aposentadoria, mudança e mais." caminho="/guias" dados={dados}>
   <div class="miolo topo-g">
     <h1>Todos os guias</h1>
+    <p class="sub">Os {guias.length} guias, separados pelo momento da vida. Cada um com o passo a passo, o prazo e a lei de cada regra.</p>
     <label for="filtro" class="vis">Filtrar guias</label>
     <input id="filtro" type="search" placeholder="Filtrar: pensão, multa, documento..." autocomplete="off" />
-    <nav class="cs" aria-label="Assuntos"><ul role="list">{categorias.map((c) => <li><a href={`/categoria/${c.slug}`}>{c.nome}</a></li>)}</ul></nav>
+    <nav class="ir" aria-label="Ir pro momento"><ul role="list">{grupos.map((c) => <li><a href={`#${c.slug}`}>{c.nome} <span class="num">{c.lista.length}</span></a></li>)}</ul></nav>
   </div>
-  <div class="miolo"><ListaGuias lista={guias} /><p class="nada" hidden>Ainda não temos esse guia. Os próximos estão sendo conferidos na fonte.</p></div>
+  <div class="miolo grupos">
+    {grupos.map((c) => (
+      <section class="grupo" id={c.slug} aria-labelledby={`${c.slug}-t`} data-grupo>
+        <div class="g-cab">
+          <span class="quadro g-q" aria-hidden="true"><Desenho nome={c.desenho} /></span>
+          <h2 id={`${c.slug}-t`}>{c.nome}</h2>
+          <span class="g-num num">{c.lista.length} {c.lista.length === 1 ? "guia" : "guias"}</span>
+        </div>
+        <ListaGuias lista={c.lista} semCategoria />
+      </section>
+    ))}
+    <p class="nada" hidden>Ainda não temos esse guia. Os próximos estão sendo conferidos na fonte.</p>
+  </div>
   <script>
     const campo = document.getElementById("filtro") as HTMLInputElement;
     const itens = [...document.querySelectorAll<HTMLElement>(".lg li")];
@@ -25,6 +40,8 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
       let n = 0;
       itens.forEach((li) => { const ok = termos.every((t) => li.dataset.busca!.includes(t)); li.hidden = !ok; if (ok) n++; });
       nada.hidden = n > 0;
+      // grupo sem nenhum guia que bate com o filtro some inteiro, com o título
+      document.querySelectorAll<HTMLElement>("[data-grupo]").forEach((g) => { g.hidden = !g.querySelector(".lg li:not([hidden])"); });
     };
     const q = new URLSearchParams(location.search).get("q");
     if (q) campo.value = q;
@@ -34,12 +51,23 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
 </Base>
 <style>
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.topo-g{padding-top:56px;padding-bottom:36px}
-h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.04em}
-#filtro{display:block;width:100%;max-width:560px;margin:26px 0 20px;font:inherit;font-size:17px;padding:14px 18px;border:1.5px solid #CFD1D8;border-radius:14px}
+.topo-g{padding-top:56px;padding-bottom:28px}
+h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
+.sub{color:var(--tinta-2);font-size:clamp(17px,1.6vw,19px);line-height:1.5;max-width:56ch;margin:16px 0 0}
+#filtro{display:block;width:100%;max-width:560px;margin:26px 0 18px;font:inherit;font-size:17px;padding:14px 18px;border:1.5px solid #CFD1D8;border-radius:14px}
 #filtro:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
-.cs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.cs a{display:block;padding:7px 14px;border-radius:999px;background:var(--fosco-forte);text-decoration:none;color:var(--tinta);font-weight:600;font-size:14.5px}
-.cs a:hover{background:var(--no-claro);color:var(--no-escuro)}
+/* atalhos pros grupos da própria página: contorno, sem pílula cheia */
+.ir ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ir a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;transition:border-color .15s,color .15s}
+.ir a:hover{border-color:var(--no);color:var(--no-escuro)}
+.ir .num{color:var(--fraco);font-weight:600}
+.grupos{display:flex;flex-direction:column;gap:64px;padding-bottom:32px}
+.grupo{scroll-margin-top:16px}
+.grupo[hidden]{display:none}
+.g-cab{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.g-q{width:56px;height:56px;border-radius:12px;background:var(--fosco-forte)}
+.g-q :global(svg){width:84%}
+.g-cab h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1}
+.g-num{font-size:15px;font-weight:600;color:var(--fraco)}
 .nada{color:var(--fraco);font-size:17px;margin-top:24px}
 </style>
