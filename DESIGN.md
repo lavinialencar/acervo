@@ -17,6 +17,20 @@
 | Ilustração à mão só no site (exceção da seção 8) | Traço à mão em todo o produto: ícones, desenho de guia, telas sem conteúdo |
 | Borda `linha` `#ECECEF` / `#EDEDEF` | `linha` `#E4E4E8` |
 
+**Camada de telas, 30/11/2026: "Cartões com Traço".** As telas do app e as páginas do site, uma identidade só. Saiu de um painel de 69 telas reais de apps que ela respondeu com números (https://claude.ai/artifact/8xUicPkJAip3q8fycvxtLs), de três direções desenhadas a partir deles (https://claude.ai/artifact/XcrhmtgMzmaskedoBiayGL) e da escolha dela: "curti o B demais e misturaria com o A". Prancha da mistura: https://claude.ai/artifact/8Wa8QPo6HYmLHJ4265AsMf. Pesquisa, boas práticas com fonte e a conferência do app de 29/11: `docs/pesquisa/ux-app-e-site.md`.
+
+**O que a camada de telas substitui:**
+
+| Antes (29/11/2026) | Depois (30/11/2026) |
+|---|---|
+| Card de prazo da Central: nó de 10 px, passo e "vence em 24/11/2026", mesmo quando a data já passou | Dia na Central: o número do dia grande, o passo e o selo; o que passou diz "passou há 6 dias" |
+| Central em lista única por data | Central em grupos: passou do prazo, esta semana, mais pra frente, com o resumo do próximo prazo no topo |
+| Guia no app: todos os passos abertos, sem número, sem progresso | Guia em cartões, um por passo, com o prazo em número grande, "1 de 8 feitos" e o passo de agora em contorno azul |
+| Documentos em lista de cards cinza, em ordem de nome | Documentos como carteira: cartão de cor cheia por família, em ordem do que vence |
+| Linha do tempo horizontal com nós no guia do site | Cada prazo num cartão com o tempo em número grande, na ordem do tempo |
+| Aba ativa só muda de cor; aba Ficha com um + num círculo | Aba ativa com fundo `no-claro`; aba Ficha com um coração |
+| Data num campo só (o do navegador) | Data em três campos (dia, mês, ano) com atalhos Hoje e Ontem |
+
 ## 1. Direção
 
 **O traço é a vida, o nó é o Acervo.** O desenho à mão mostra a vida do jeito que ela chega (o vaso de flor, o sapatinho, o calendário). A linha reta e o ponto azul mostram o Acervo pondo cada coisa no lugar. É a frase que resolve qualquer dúvida de peça nova.
@@ -50,11 +64,20 @@
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
 **Regras de cor.**
-1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no + e no contorno das ações. Nunca pinta card ou fundo inteiro.
+1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no + e no contorno das ações. Nunca pinta card ou fundo inteiro, **com duas exceções desde 30/11/2026: o cartão de documento e o resumo do próximo prazo na Central** (seção 7). Fora desses dois, a regra segue.
 2. **Verde e âmbar dizem o tipo do passo** e nunca viram botão.
 3. **Dose por momento.** A única variável é o fundo do desenho: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
-5. **Nada preto em botão ou pílula** (regra dela de 24/11/2026). Preto só em texto, linha e contorno.
+5. **Nada preto em botão ou pílula** (regra dela de 24/11/2026). Preto só em texto, linha, contorno e, desde 30/11/2026, no fundo do cartão de documento de identidade.
+6. **A cor do cartão de documento diz a família do documento** (30/11/2026). Não se mistura com a cor do tipo de prazo, que continua só no selo e no nó.
+
+| Família | Fundo | Texto | Contraste |
+|---|---|---|---|
+| Identidade (RG, CIN, CPF, título de eleitor) | `tinta` | `papel` | 17,9:1 |
+| Trânsito (CNH, documento do carro) | `ambar` | `tinta` | 8,1:1 |
+| Viagem (passaporte) | `no-escuro` | `papel` | 9,4:1 |
+| Registro civil (certidões) | `verde-texto` | `papel` | 6,0:1 |
+| Os outros (carteira de trabalho, comprovante, apólice, contrato, outro) | `card` com contorno `linha` | `tinta` | 17,2:1 |
 
 **Contraste (WCAG 2.1, conferido em 29/11/2026).**
 
@@ -125,21 +148,35 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 ## 7. Componentes
 
 - **Botão padrão:** altura 48, raio 12, contorno 1,5 px `no`, fundo `papel`, texto `no` Inter 600 15 px. Hover: fundo `no-claro`, texto `no-escuro`. Foco: anel `no` de 2 px a 3 px de distância. Ícone opcional à direita (seta), desenhado à mão.
-- **Botão +:** círculo de 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio.**
-- **Cards de atalho (Central):** "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada.
-- **Card de prazo:** nó de 10 px à esquerda (cor do tipo), passo em Inter 600 15 px, **só a fonte** embaixo (ex.: "Lei 6.015, art. 50"), data em Inter 600 12 px tabular com o selo ao lado da data.
+- **Botão +:** círculo de 56 a 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio.** Abre a folha "O que aconteceu?" (Grade do +). A lista embaixo dele tem respiro de pelo menos 96 px no fim, pra ele nunca cobrir o último cartão.
+- **Cards de atalho (Central):** "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada. Na Central nova o lugar deles ainda está aberto (seção 11).
+- **Resumo da Central** (30/11/2026): cartão `no` cheio, raio 20, texto `papel`. Rótulo "Próximo prazo da lei", o passo em Inter 700 17 px, os dias que faltam em Rubik 600 48 px tabular e a fonte embaixo. Um por tela, só na Central.
+- **Dia na Central** (30/11/2026, substitui o card de prazo): à esquerda o número do dia em Rubik 600 30 px tabular e o dia da semana embaixo em Inter 600 12 px `fraco`; à direita o passo em Inter 600 15 px e o selo. Grupos com rótulo: "Passou do prazo", "Esta semana", "Mais pra frente". O que passou diz "Passou há 6 dias" em `tinta` 600, nunca "vence em" com data passada, e sem vermelho.
 - **Selo de prazo:** os 4 tipos da seção 2, raio 6, Inter 700 11 a 12 px.
-- **Linha do tempo:** o tempo ("24 horas", "Primeiros dias", "2 meses") numa linha própria **acima** da linha, em Inter 700 (20 px no site, 12 px no app); linha reta de 2 px `tinta`; nós de 18 px (lei em `tinta`, recomendação em `verde`); o passo e a fonte **embaixo**, com respiro. Legenda "Prazo da lei" e "Recomendação" no topo. No app a linha é vertical.
+- **Passo do guia no app** (30/11/2026): um cartão por passo, fundo `card`, contorno `linha`, raio 16. À esquerda o prazo em Rubik 600 26 px num bloco `fosco` ("15 dias", "5º dia"); à direita o passo, a data e os dias que faltam, o selo e a fonte. O passo de agora tem contorno `no` de 1,5 e bloco `no-claro`; o feito fica a 60%. No topo, "1 de 8 feitos", o dia do evento ("Dia 11 do bebê") e uma barra de 6 px (`no` sobre `fosco`).
+- **Prazo no guia do site** (30/11/2026, substitui a linha do tempo horizontal): cada prazo num cartão `card` raio 20, lado a lado na ordem do tempo, com o tempo em Rubik 600 56 px ("24 horas", "2 meses", "90 dias"), o passo em Inter 700 18 px, o selo e a fonte. Embaixo, a frase da fonte oficial.
+- **Linha do tempo** (até 29/11/2026, fica pro que não virou cartão): o tempo numa linha própria acima da linha, em Inter 700; linha reta de 2 px `tinta`; nós de 18 px (lei em `tinta`, recomendação em `verde`); o passo e a fonte embaixo.
+- **Cartão de documento** (30/11/2026): cor cheia pela família (seção 2, regra 6), raio 20, altura 196, empilhado como carteira com 92 px entre um e outro. Na faixa de cima, que fica à vista na pilha: o tipo (rótulo Inter 700 10,5 px), o nome em Inter 700 17 px e a validade em palavra à direita ("Venceu em 20/11", "Vence em 15 dias", "Até 02/03/2031", "Sem validade"). O desenho do documento em traço da cor do texto, no canto de baixo. Ordem: o que vence primeiro em cima. Busca no topo da tela.
+- **Grade do +** (30/11/2026): folha "O que aconteceu?" com duas colunas de cartões (contorno `linha`, raio 16). Cada um tem o desenho de 44 px, o nome ("Bebê nasceu"), uma frase de uma linha ("Registro e licença") e o botão "Marcar" de contorno, altura 30. Embaixo, uma linha "Guardar um documento".
+- **Data em três campos** (30/11/2026): dia, mês e ano (64, 64 e 96 px), contorno `tinta` 1,5, teclado numérico, exemplo embaixo ("19 11 2026"). Atalhos em cima: Hoje, Ontem, Outro dia. Antes de confirmar, a prévia dos prazos que vão entrar; o botão diz o resultado ("Criar os 3 prazos"), nunca "Confirmar".
+- **Linha de ajuste** (30/11/2026): título em Inter 600 14,5 px e uma frase do que acontece em `fraco`. "Apagar todos os dados" diz quantos itens saem e pede a cópia antes. No topo de Ajustes, um cartão `fosco` com o desenho do celular lembra da cópia ("A última foi há 12 dias") com um botão pequeno de contorno.
+- **Busca** (30/11/2026): acha palavra solta, sem acento e pelo jeito de falar ("casei", "bebê", "nasceu", "separação"). Sem resultado: o desenho da lupa, "Nenhum guia com essas palavras.", o guia mais perto em contorno `no` e o botão "Pedir esse guia".
+- **Tela vazia** (30/11/2026): desenho grande (cerca de 190 px), título em Rubik 600 20 px, uma frase do que vai aparecer ali e um botão de contorno com a ação ("Guardar o primeiro").
+- **Primeira entrada** (30/11/2026): desenho grande em cima, título em Rubik 600 30 px alinhado à esquerda, uma frase, os pontos de progresso, o botão "Começar" de contorno e "Pular". Até 3 telas.
 - **Fonte oficial:** ícone de visto em `verde` à mão e a frase "Quem dita o prazo é a lei ou o órgão. O Acervo só reúne, com o link de cada um."
 - **Ir direto aos prazos:** botão padrão com seta pra baixo, no topo do guia.
 - **Chamada pro app:** bloco `fosco` raio 20, desenho num quadro `papel`, título Inter 700 20 px, uma frase e um botão padrão. Nunca link solto de texto; oferece o app sem pressionar.
-- **Barra de abas do app:** Central, Guias, Ficha, Sync; ícones à mão de 26 px; ativa em `no`, inativa com ícone e rótulo em `fraco`.
+- **Barra de abas do app:** Central, Guias, Ficha, Ajustes; ícones à mão de 22 a 26 px. Ativa com o ícone sobre uma pílula `no-claro` de 52 por 30 e rótulo `no-escuro` (forma, não só cor); inativa com ícone e rótulo em `fraco`. A aba Ficha usa um coração, nunca um +, pra não se confundir com o botão de criar (30/11/2026). A barra fica visível nas telas de dentro (guia, pendência, Documentos).
 
 ## 8. Ilustração e imagem
 
 **Traço seco à mão em todo o produto** (site e app): desenho de cada guia, ícones, telas sem conteúdo, primeira abertura e erro. Técnica dos guias da Cafuaçu, em `site/src/components/Filtros.astro`: `seco` (traço 8,5, deslocamento 4,5, grão 0,55) e `seco-fino` (traço 5, deslocamento 3, grão 0,48) numa grade de 400; ícones com o filtro `ico` (deslocamento 1,3 numa grade de 24).
 
 **Um nó por desenho, sempre:** azul na maioria; verde quando o desenho é de documento conferido; âmbar em evento. Objeto do dia a dia (flor, sapatinho, casa, calendário, documento, celular, alianças), **nunca gente, nunca mascote, nunca foto de banco.** Fundo do desenho conforme a dose por momento (seção 2).
+
+**Onde o traço entra nas telas (30/11/2026, regra da mistura "Cartões com Traço"): cartão onde tem dado, traço à mão onde a tela está vazia ou onde a pessoa chega.** Entra desenho grande na primeira entrada, nas telas vazias, na busca sem resultado e no início do site. Entra desenho pequeno na grade do +, no cartão do topo de Ajustes, no cartão de documento e nos momentos do site. Central, guia e Documentos com dado mostram cartão, sem desenho grande.
+
+**Desenho pequeno (até 96 px):** o traço fica mais grosso (cerca de 1,7 px na tela) e sai o grão; fica só a tremida (deslocamento 3,5, sem `feComposite` de grão). Com o grão, o traço some em tamanho de ícone.
 
 ## 9. Aplicações
 
@@ -149,6 +186,12 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Favicon e tamanhos até 32 px | "a." no bloco, contorno grosso | `papel` |
 | Cabeçalho do site | símbolo de 30 px e "acervo" | `papel` |
 | Tela do app | sem símbolo solto; o + é a marca em ação | `papel` |
+| Central do app (30/11/2026) | resumo do próximo prazo em `no` cheio; dias com o número grande, em grupos | `papel` |
+| Guia no app (30/11/2026) | um cartão por passo, prazo em número grande, progresso no topo | `papel` |
+| Documentos (30/11/2026) | cartões de cor cheia pela família, empilhados como carteira | `papel` |
+| Telas vazias, busca sem resultado e primeira entrada do app (30/11/2026) | desenho grande, título em Rubik, uma frase e um botão de contorno | `papel` |
+| Guia do site (30/11/2026) | cada prazo num cartão com o tempo em número grande, na ordem do tempo | `papel`; cartões em `card` |
+| Início do site (30/11/2026) | título à esquerda, desenho grande à direita, busca e momentos com desenho pequeno | `papel`; quadro do desenho em `fosco` |
 | Imagem de compartilhar (1200 por 630) | símbolo e nome no topo, título em Rubik, linha do tempo reta, desenho; sem faixa azul (o azul fica no nó) | `papel` |
 | Início do site | símbolo no cabeçalho; topo com 3 guias reais em abas, cada um com a linha do tempo reta (horizontal a partir de 1.100 px, vertical abaixo), a fonte lida e um botão; momentos por categoria com até 4 guias no computador e abre e fecha no celular (contorno, sem círculo cheio); um passo de verdade anotado com linha reta e nó azul | `papel`; cartões em `fosco` |
 | Mídia kit | página de marca com a linha do tempo como espinha (estrutura escolhida por ela entre três, travada; um tema só, claro, de propósito) | `papel` |
@@ -192,6 +235,18 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] App: o título do guia "Faleceu um familiar" ainda usa "faleceu" (texto de guia, decisão dela).
 - [ ] App: a 4ª aba segue "Ajustes" (decisão de 24/11/2026).
 
+**Pendências (aplicar a camada de telas de 30/11/2026, prancha https://claude.ai/artifact/8Wa8QPo6HYmLHJ4265AsMf):**
+- [ ] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos, "passou há N dias" no lugar de "vence em" com data passada.
+- [ ] App, guia (M2): um cartão por passo, prazo em número grande, progresso e dia do evento no topo.
+- [ ] App, Documentos (M3): cartões por família em cor cheia, empilhados, em ordem do que vence, com busca.
+- [ ] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno.
+- [ ] App, base (X1 a X4): folha do + com a grade, data em três campos com atalhos, Ajustes que explicam, busca que acha palavra solta e sem acento.
+- [ ] App: aba ativa com pílula `no-claro`, coração na aba Ficha, barra visível nas telas de dentro, respiro de 96 px embaixo da lista.
+- [ ] Site, início (M6): título, desenho grande, busca e momentos com desenho pequeno.
+- [ ] Site, guia (M7): prazos em cartões com o tempo em número grande no lugar da linha do tempo horizontal.
+- [ ] Site: a mesma busca da base (X4) no painel de busca.
+- [ ] Decidir com ela: onde entram os atalhos "Guias por evento" e "Documentos" na Central nova (a prancha M1 não mostra).
+
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".
 - **Grafo de 5 nós como símbolo** (Direção D, 19/11/2026), em três versões testadas em 29/11: geométrico; linhas à mão com 4 cores; linhas à mão com um nó azul só. Motivo: a autora quis algo mais humano, e a pesquisa mostrou que grafo de nós é o desenho padrão de "rede" (Neo4j, Cardano, marcas de IA e blockchain).
@@ -204,3 +259,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - **Vermelho no prazo da lei** (29/11): é cor de alarme.
 - **Ponto médio como separador** (29/11): lido como cara de IA.
 - **Botão flutuante preto** (V1): vetado pela regra de botão sem preto (24/11).
+- **Direção C, Tinta** (30/11/2026): fundo escuro na entrada, na câmera do documento e na linha do tempo, desenho branco, azul claro novo `#8B96FF` e botão de contorno branco. Não escolhida.
+- **Cartões de cor cheia na home do site** (B6, 30/11/2026): a home ficou com o traço, porque é onde a pessoa chega.
+- **Central com a semana numa faixa e guia com desenho em cada passo** (A1 e A2, 30/11/2026): no lugar entraram os cartões do B.
+- **Gente no desenho e serifa no título** (30/11/2026): dois destaques dela (48 e 58) desenham gente e cinco (01, 33, 58, 59, 61) usam serifa; ela não abriu as regras, então seguem "nunca gente" e Rubik.
