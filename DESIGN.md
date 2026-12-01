@@ -192,9 +192,8 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Documentos (30/11/2026) | cartões de cor cheia pela família, empilhados como carteira | `papel` |
 | Telas vazias, busca sem resultado e primeira entrada do app (30/11/2026) | desenho grande, título em Rubik, uma frase e um botão de contorno | `papel` |
 | Guia do site (30/11/2026) | cada prazo num cartão com o tempo em número grande, na ordem do tempo | `papel`; cartões em `card` |
-| Início do site (30/11/2026) | título à esquerda, desenho grande à direita, busca e momentos com desenho pequeno | `papel`; quadro do desenho em `fosco` |
+| Início do site (30/11/2026) | título à esquerda, desenho grande à direita, busca e momentos com desenho pequeno; sem as 3 guias em abas do topo antigo, que não estão na tela aprovada (M6) | `papel`; quadro do desenho em `fosco` |
 | Imagem de compartilhar (1200 por 630) | símbolo e nome no topo, título em Rubik, linha do tempo reta, desenho; sem faixa azul (o azul fica no nó) | `papel` |
-| Início do site | símbolo no cabeçalho; topo com 3 guias reais em abas, cada um com a linha do tempo reta (horizontal a partir de 1.100 px, vertical abaixo), a fonte lida e um botão; momentos por categoria com até 4 guias no computador e abre e fecha no celular (contorno, sem círculo cheio); um passo de verdade anotado com linha reta e nó azul | `papel`; cartões em `fosco` |
 | Mídia kit | página de marca com a linha do tempo como espinha (estrutura escolhida por ela entre três, travada; um tema só, claro, de propósito) | `papel` |
 
 **Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 16).
