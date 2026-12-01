@@ -58,14 +58,13 @@ const dados = [
   </section>
 
   <section class="miolo prova" aria-labelledby="prova-t">
-    <div class="prova-cab">
-      <h2 id="prova-t">Por que confiar</h2>
-      <dl class="prova-n">
-        <div><dt>guias</dt><dd class="num">{guias.length}</dd></div>
-        <div><dt>passos</dt><dd class="num">{milhar(nPassos)}</dd></div>
-        <div><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
-      </dl>
-    </div>
+    <h2 id="prova-t">Por que confiar</h2>
+    <dl class="prova-n">
+      <div><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
+      <div><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
+      <div><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
+      <div><dt>anúncios ou links de afiliado</dt><dd class="num">0</dd></div>
+    </dl>
     <p class="prova-nota">Os outros {milhar(nPassos - nLidos)} passos avisam, no próprio guia, que são orientação.</p>
     <div class="prova-grade">
 
@@ -164,17 +163,18 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 /* por que confiar: um passo de verdade, com o que cada parte quer dizer */
 .prova{margin-top:120px}
-/* por que confiar: o título e os três números na mesma linha, a nota embaixo, depois a prova */
-.prova-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px}
+/* por que confiar: o título e, embaixo, a fila de números do Freela (número grande, legenda embaixo,
+   fio reto em cima e entre as colunas), depois a nota e a prova */
+.prova-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding-top:28px;border-top:1px solid var(--linha)}
+.prova-n div{display:flex;flex-direction:column;gap:10px;padding:6px 24px}
+.prova-n div:first-child{padding-left:0}
+.prova-n div + div{border-left:1px solid var(--linha)}
+.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:600;font-size:clamp(52px,6.4vw,92px);line-height:.85;letter-spacing:-.04em;color:var(--tinta)}
+.prova-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4;max-width:24ch}
+.prova-nota{margin:24px 0 28px;color:var(--fraco);font-size:15px}
 .prova-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
 .prova-lado{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:6px 26px 24px}
 .prova-lado .botao{margin-top:auto;align-self:flex-start}
-.prova-n{display:flex;align-items:flex-start;gap:40px;margin:0 0 6px}
-.prova-n div{display:flex;flex-direction:column;gap:4px}
-.prova-n dd{order:-1}
-.prova-n dd{margin:0;font-family:var(--ft);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--tinta)}
-.prova-n dt{font-size:14px;font-weight:600;color:var(--fraco);max-width:16ch;line-height:1.35}
-.prova-nota{margin:16px 0 28px;color:var(--tinta-2);font-size:16px}
 .promessas{list-style:none;margin:0 0 22px;padding:0}
 .promessas li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:16px;padding:18px 0}
 .promessas li + li{border-top:1px solid var(--linha)}
@@ -226,10 +226,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-desenho{height:200px;border-radius:20px}
   .h-desenho :global(svg){width:170px}
   .prova{margin-top:96px}
-  .prova-cab{gap:20px}
-  .prova-n{gap:24px}
-  .prova-n dd{font-size:32px}
-  .prova-nota{margin:12px 0 22px}
+  .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
+  .prova-n div{padding:4px 16px}
+  .prova-n div:nth-child(odd){padding-left:0;border-left:0}
+  .prova-n dd{font-size:52px}
+  .prova-nota{margin:20px 0 22px}
   .prova-grade{grid-template-columns:1fr;gap:16px}
   .prova-lado{padding:4px 20px 20px}
   .sec-cab .botao{width:100%;justify-content:space-between}
