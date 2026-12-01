@@ -3,10 +3,11 @@ import Base from "../../layouts/Base.astro";
 import ListaGuias from "../../components/ListaGuias.astro";
 import { guias } from "../../guias";
 import { categorias } from "../../data/categorias";
+import { comMarca } from "../../data/titulo";
 const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guias da vida adulta", inLanguage: "pt-BR",
   hasPart: guias.map((g) => ({ "@type": "Article", headline: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }];
 ---
-<Base titulo="Todos os guias da vida adulta · Acervo" descricao="Guias com passo a passo, prazo e fonte oficial: morte na família, filho, multa, golpe do Pix, MEI, aposentadoria, mudança e mais." caminho="/guias" dados={dados}>
+<Base titulo={comMarca("Todos os guias da vida adulta")} descricao="Guias com passo a passo, prazo e fonte oficial: morte na família, filho, multa, golpe do Pix, MEI, aposentadoria, mudança e mais." caminho="/guias" dados={dados}>
   <div class="miolo topo-g">
     <h1>Todos os guias</h1>
     <label for="filtro" class="vis">Filtrar guias</label>

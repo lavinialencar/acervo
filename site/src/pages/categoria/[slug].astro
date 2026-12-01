@@ -5,13 +5,14 @@ import Desenho from "../../components/Desenho.astro";
 import ListaGuias from "../../components/ListaGuias.astro";
 import { categorias } from "../../data/categorias";
 import { guias } from "../../guias";
+import { comMarca } from "../../data/titulo";
 export function getStaticPaths() { return categorias.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props;
 const lista = guias.filter((g) => g.categoria === c.slug);
 const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "ItemList", name: `Guias de ${c.nome}`, inLanguage: "pt-BR",
   itemListElement: lista.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }] : [];
 ---
-<Base titulo={`${c.nome}: guias com prazo e fonte oficial · Acervo`} descricao={`${c.frase} Guias grátis do Acervo, com passo a passo, prazo e a lei de cada regra.`} caminho={`/categoria/${c.slug}`} semIndex={lista.length === 0} dados={dados}>
+<Base titulo={comMarca(`${c.nome}: guias com prazo e fonte oficial`)} descricao={`${c.frase} Guias grátis do Acervo, com passo a passo, prazo e a lei de cada regra.`} caminho={`/categoria/${c.slug}`} semIndex={lista.length === 0} dados={dados}>
   <Filtros />
   <div class="miolo cab">
     <div>

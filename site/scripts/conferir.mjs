@@ -61,7 +61,7 @@ for (const arq of arquivos) {
   if (ordem) ordens.set(ordem, [...(ordens.get(ordem) ?? []), slug]);
 
   const titulo = fonte.match(/tituloSeo:\s*"([^"]*)"/)?.[1] ?? "";
-  if (titulo.length > 65) aviso(onde, `tituloSeo com ${titulo.length} caracteres (alvo: até 60)`);
+  if (titulo.length > 60) erro(onde, `tituloSeo com ${titulo.length} caracteres, o máximo é 60 (acima de 51 o título sai sem "| Acervo")`);
   const descricao = fonte.match(/descricao:\s*"((?:[^"\\]|\\.)*)"/)?.[1] ?? "";
   if (descricao.length > 165) aviso(onde, `descricao com ${descricao.length} caracteres (alvo: até 155)`);
 
@@ -147,6 +147,11 @@ for (const p of paginas) {
   const pag = "/" + p.slice(dist.length + 1).replace(/\.html$/, "").replace(/(^|\/)index$/, "");
   if (!/<html[^>]*\slang="pt-BR"/.test(h)) erro(pag, 'página sem lang="pt-BR"');
   if (!/<title>[^<]+<\/title>/.test(h)) erro(pag, "página sem <title>");
+  // Título: no máximo 60 caracteres e nunca ponto médio (·) como separador (regra dela, 29/11/2026).
+  const titulo = (h.match(/<title>([^<]*)<\/title>/)?.[1] ?? "")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  if (titulo.includes("·")) erro(pag, `título com ponto médio (·): "${titulo}"; monte com comMarca() de src/data/titulo.ts`);
+  if (titulo.length > 60) erro(pag, `título com ${titulo.length} caracteres, o máximo é 60: "${titulo}"`);
   if (!/<meta name="description" content="[^"]{20,}"/.test(h)) erro(pag, "página sem descrição");
   const h1 = (h.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) erro(pag, `${h1} títulos <h1> (o certo é 1)`);

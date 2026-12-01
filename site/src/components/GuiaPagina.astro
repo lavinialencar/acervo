@@ -10,6 +10,7 @@ import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
 import { guiaPorSlug, guias } from "../guias";
 import { coisaBoa } from "../data/momento";
+import { comMarca } from "../data/titulo";
 import { partes, semLinks } from "../lib/links";
 import "../styles/guia.css";
 
@@ -87,7 +88,7 @@ const dados = [
   },
 ];
 ---
-<Base titulo={`${g.tituloSeo} · Acervo`} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
+<Base titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
   <Filtros />
   <article class="guia" data-guia={g.slug}>
     <header class="miolo abre">

@@ -184,7 +184,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [x] Site: selo e nó de "prazo da lei" em tinta com contorno, sem o vermelho `#B3261E`.
 - [x] Site: linha do tempo com o tempo numa linha própria acima, linha reta de 2 px pelo centro dos nós; botão "Ir direto aos prazos"; frase da fonte oficial; fundo do desenho `no-claro` nos guias de coisa boa (`site/src/data/momento.ts`).
 - [x] Imagem de compartilhar (`site/src/lib/og.ts`): título em Rubik, símbolo novo, nó da lei em tinta, sem faixa azul; o marco "logo" do guia de morte virou "Primeiros dias".
-- [x] Site: ponto médio fora do texto (fonte do passo, tabela de prazos, versão em Markdown). Fica de fora o separador do título da aba ("· Acervo"), que é do SEO.
+- [x] Site: sem ponto médio no texto (fonte do passo, tabela de prazos, versão em Markdown) nem no título da aba. O título é "Assunto | Acervo" quando cabe em 60 caracteres; se passar, fica só o assunto, e a marca segue no `og:site_name` e no `WebSite` do dado estruturado. Hífen com espaços também não entra. A trava `site/scripts/conferir.mjs` quebra o build se aparecer ponto médio ou título acima de 60.
 - [x] Categoria "Perda e luto" virou "Morte e luto" só no nome; o endereço `/categoria/perda-e-luto` ficou igual.
 - [x] Linha reta e sem tremida na interface do site (feito na leva 6, `DECISOES.md` parte 13).
 - [x] App: código da V2 no PR lavinialencar/acervo#2 (`DECISOES.md` parte 20): Rubik 600 nos títulos, + em `no` sem sombra, card "Guias por evento" e botões com contorno, selo e ponto da lei em tinta, cards da Central só com a fonte, legenda "Prazo da lei" e "Recomendação" acima da linha do tempo, ponto médio fora; ícones à mão na barra de abas e no +.
