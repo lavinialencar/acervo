@@ -27,7 +27,7 @@ export const guia: GuiaSite = {
     { ancora: "tipos", titulo: "O que eu recebo", sub: "a lista em cada tipo de saída" },
     { ancora: "prazo", titulo: "A empresa não pagou", sub: "o prazo de 10 dias e a multa" },
     { ancora: "aviso", titulo: "Aviso prévio", sub: "de 30 a 90 dias" },
-    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos desde o fim do contrato" },
+    { ancora: "linha", titulo: "Prazos", sub: "os prazos desde o fim do contrato" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir do último dia do contrato",
