@@ -172,14 +172,14 @@ export function CentralScreen() {
         }}
       />
 
-      {/* O + é a marca em ação (DESIGN.md seções 7 e 9): marcar o que
-          aconteceu. Azul cheio, sem sombra, o único botão cheio da tela, com o
-          + desenhado à mão em branco. */}
+      {/* O + é a marca em ação (DESIGN.md seções 7 e 9): abre a grade "O que
+          aconteceu?" (X1). Azul cheio, sem sombra, o único botão cheio da
+          tela, com o + desenhado à mão em branco. */}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Marcar algo que aconteceu"
         style={({ pressed }) => [styles.mais, pressed && { backgroundColor: cor.noEscuro }]}
-        onPress={() => navigation.navigate('Guias')}
+        onPress={() => navigation.navigate('OQueAconteceu')}
       >
         <IconeMais corTraco={cor.papel} tamanho={30} />
       </Pressable>

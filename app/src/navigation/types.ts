@@ -18,6 +18,9 @@ export type RootStackParamList = {
   Sincronizacao: undefined;
   Documentos: undefined;
   Documento: { id?: string };
+  // Folha do + e a data em três campos (DESIGN.md seção 7, X1 e X2).
+  OQueAconteceu: undefined;
+  MarcarEvento: { guiaId: string };
 };
 
 export type TabParamList = {

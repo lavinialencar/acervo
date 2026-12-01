@@ -14,6 +14,8 @@ import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
 import { PendenciaDetalheScreen } from '../screens/PendenciaDetalheScreen';
 import { DocumentosScreen } from '../screens/DocumentosScreen';
 import { DocumentoScreen } from '../screens/DocumentoScreen';
+import { OQueAconteceuScreen } from '../screens/OQueAconteceuScreen';
+import { MarcarEventoScreen } from '../screens/MarcarEventoScreen';
 import { RootStackParamList, TabParamList } from './types';
 import { cor, fonte } from '../theme/tokens';
 
@@ -64,6 +66,8 @@ function AbaCentral() {
       <PilhaCentral.Screen name="Documentos" component={DocumentosScreen} />
       <PilhaCentral.Screen name="Documento" component={DocumentoScreen} />
       <PilhaCentral.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
+      <PilhaCentral.Screen name="OQueAconteceu" component={OQueAconteceuScreen} />
+      <PilhaCentral.Screen name="MarcarEvento" component={MarcarEventoScreen} />
     </PilhaCentral.Navigator>
   );
 }
@@ -73,6 +77,7 @@ function AbaGuias() {
     <PilhaGuias.Navigator screenOptions={opcoesDaPilha}>
       <PilhaGuias.Screen name="GuiasInicio" component={GuiasScreen} options={semCabecalho} />
       <PilhaGuias.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
+      <PilhaGuias.Screen name="MarcarEvento" component={MarcarEventoScreen} />
     </PilhaGuias.Navigator>
   );
 }
