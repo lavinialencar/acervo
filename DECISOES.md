@@ -512,8 +512,8 @@ Sessão do site. A página de prazos ganhou o mesmo filtro de Todos os guias: o 
 
 ## 01/12/2026, parte 39: nenhuma palavra sozinha na última linha
 Sessão do site, conferência pedida pelo coordenador depois da publicação de 01/12 ("0 linha órfã e 0 estouro a 390 e 360 px"). O `text-wrap: pretty` da parte 29 não segurou: no ar, o Chrome deixava palavra sozinha na última linha em célula da tabela de prazos, no rodapé ("Documentos e / golpe"), em parágrafo de passo e no botão. A trava da montagem (`scripts/colar.mjs`) passou a colar as duas últimas palavras de todo bloco de texto, não só quando a última tem hífen: o espaço antes da última palavra vira espaço não separável.
-1. **Limites:** a última palavra até 14 letras e o par até 22 caracteres (24 com hífen), pra caber na célula estreita; endereço e bloco de até 2 palavras ficam como estão.
-2. **Classe `cola`:** o elemento inline que a folha de estilo põe em linha própria (o título e o guia na célula de prazos, o prazo do passo, o título do cartão do celular, os links de Novidades) leva a classe, e o `.botao` também conta como bloco.
+1. **Limites:** a última palavra até 14 letras; o par até 22 caracteres na célula de tabela (24 com hífen), pra caber na coluna estreita, e até 28 fora dela; endereço e bloco de até 2 palavras ficam como estão.
+2. **Classe `cola`:** o elemento inline que a folha de estilo põe em linha própria (o título e o guia na célula de prazos, o prazo do passo, a norma lida, o título do cartão do celular, os links de Novidades) leva a classe; o `.botao`, o "Onde fazer" (`.onde`) e a data da fonte (`.f-data`) também contam como bloco.
 3. **Conferido** nas 75 páginas a 390 e 360 px, com a medida da linha de verdade de cada caixa (a palavra sozinha que ocupa menos de 45% da linha mais larga).
 
 ## Decisões abertas
