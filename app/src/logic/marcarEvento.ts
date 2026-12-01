@@ -28,35 +28,56 @@ export function rotuloCriarPrazos(quantidade: number): string {
   return quantidade === 1 ? 'Criar o prazo' : `Criar os ${quantidade} prazos`;
 }
 
-export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<number> {
+export interface PrazoDoEvento {
+  id: string;
+  titulo: string;
+  fonte: string;
+  tipoPrazo: Guia['passos'][number]['tipoPrazo'];
+  vencimentoIso: string;
+}
+
+// Os prazos com data que o evento gera, sem gravar nada: a prévia da tela de
+// marcar (DESIGN.md seção 7, data em três campos: "Vão entrar 3 prazos com
+// data") e o próprio marcarEvento usam a mesma conta.
+export function prazosDoEvento(guia: Guia, dataEventoISO: string): PrazoDoEvento[] {
   const dataEvento = new Date(dataEventoISO + 'T00:00:00');
   if (Number.isNaN(dataEvento.getTime())) {
     throw new Error('Data do evento inválida. Use o formato AAAA-MM-DD.');
   }
-
-  let geradas = 0;
+  const prazos: PrazoDoEvento[] = [];
   for (const passo of guia.passos) {
     if (passo.prazoDiasAPartirDoEvento == null && passo.prazoMesesAPartirDoEvento == null) continue;
-
     const vencimento = new Date(dataEvento);
     if (passo.prazoDiasAPartirDoEvento != null) {
       vencimento.setDate(vencimento.getDate() + passo.prazoDiasAPartirDoEvento);
     } else if (passo.prazoMesesAPartirDoEvento != null) {
       vencimento.setMonth(vencimento.getMonth() + passo.prazoMesesAPartirDoEvento);
     }
-
-    await criarPendencia({
+    prazos.push({
       id: `${guia.id}-${passo.titulo}`.replace(/\s+/g, '-').toLowerCase(),
       titulo: passo.titulo,
+      fonte: passo.fonte,
+      tipoPrazo: passo.tipoPrazo,
+      vencimentoIso: vencimento.toISOString(),
+    });
+  }
+  return prazos;
+}
+
+export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<number> {
+  const prazos = prazosDoEvento(guia, dataEventoISO);
+  for (const prazo of prazos) {
+    await criarPendencia({
+      id: prazo.id,
+      titulo: prazo.titulo,
       // Só a fonte (DESIGN.md V2, seção 7, card de prazo); o guia de origem
       // fica em origem_guia_id e aparece no detalhe da pendência.
-      descricao: passo.fonte,
-      data_vencimento: vencimento.toISOString(),
-      tipo_prazo: passo.tipoPrazo,
+      descricao: prazo.fonte,
+      data_vencimento: prazo.vencimentoIso,
+      tipo_prazo: prazo.tipoPrazo,
       origem_no_id: null,
       origem_guia_id: guia.id,
     });
-    geradas++;
   }
-  return geradas;
+  return prazos.length;
 }

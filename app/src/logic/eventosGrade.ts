@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+import type { Guia } from '../types/modelo';
+import type { NomeDesenho } from '../components/desenhosGerados';
+import { contarPrazos } from './marcarEvento';
+
+// A grade do + (DESIGN.md seção 7, X1, tela final aprovada em 01/12/2026):
+// "O que aconteceu?", com os seis momentos mais comuns, cada um com o desenho
+// pequeno, o nome e uma frase. A pergunta da data fica aqui quando o guia não
+// traz a dele (perguntaData).
+export interface EventoDaGrade {
+  guiaId: string;
+  nome: string;
+  frase: string;
+  desenho: NomeDesenho;
+  pergunta?: string;
+}
+
+export const EVENTOS_DA_GRADE: EventoDaGrade[] = [
+  { guiaId: 'filho', nome: 'Bebê nasceu', frase: 'Registro e licença', desenho: 'sapatinho', pergunta: 'Quando o bebê nasceu?' },
+  { guiaId: 'pensao-morte-inventario', nome: 'Alguém morreu', frase: 'Óbito e pensão', desenho: 'flor', pergunta: 'Em que dia foi a morte?' },
+  { guiaId: 'multa', nome: 'Recebi uma multa', frase: 'Defesa e recurso', desenho: 'carro' },
+  { guiaId: 'perda-documentos-golpe', nome: 'Caí num golpe', frase: 'Banco e Pix', desenho: 'celular' },
+  { guiaId: 'mudanca-endereco', nome: 'Mudei de casa', frase: 'Endereço nos órgãos', desenho: 'casa', pergunta: 'Quando foi a mudança?' },
+  { guiaId: 'rescisao', nome: 'Saí do emprego', frase: 'Rescisão e FGTS', desenho: 'pasta' },
+];
+
+const DA_GRADE = new Map(EVENTOS_DA_GRADE.map((e) => [e.guiaId, e]));
+
+export function perguntaDaData(guia: Guia): string {
+  return guia.perguntaData ?? DA_GRADE.get(guia.id)?.pergunta ?? 'Quando aconteceu?';
+}
+
+export function nomeDoEvento(guia: Guia): string {
+  return DA_GRADE.get(guia.id)?.nome ?? guia.titulo;
+}
+
+// Guia sem prazo com data (multa, golpe) não tem data pra marcar: o botão
+// do cartão abre o guia em vez de prometer prazo que não existe.
+export function acaoDoEvento(guia: Guia): 'Marcar' | 'Ver o guia' {
+  return contarPrazos(guia) > 0 ? 'Marcar' : 'Ver o guia';
+}

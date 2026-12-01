@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+import { diasAte } from './prazo';
+
+// Data em três campos (DESIGN.md seção 7, X2, 30/11/2026): dia, mês e ano
+// digitados, com atalhos Hoje e Ontem. Substitui o campo de data do
+// navegador, que mudava de formato conforme o aparelho (auditoria, P21).
+
+export type ResultadoData = { iso: string; erro?: undefined } | { iso?: undefined; erro: string };
+
+const doisDigitos = (n: number) => String(n).padStart(2, '0');
+
+export function isoDeData(d: Date): string {
+  return `${d.getFullYear()}-${doisDigitos(d.getMonth() + 1)}-${doisDigitos(d.getDate())}`;
+}
+
+export function camposDeData(d: Date): { dia: string; mes: string; ano: string } {
+  return { dia: doisDigitos(d.getDate()), mes: doisDigitos(d.getMonth() + 1), ano: String(d.getFullYear()) };
+}
+
+// Lê os três campos. Erro em frase curta, que diz o que arrumar.
+export function lerTresCampos(
+  dia: string,
+  mes: string,
+  ano: string,
+  { podeSerFutura = false, hoje = new Date() }: { podeSerFutura?: boolean; hoje?: Date } = {}
+): ResultadoData {
+  const d = Number(dia), m = Number(mes), a = Number(ano);
+  if (!dia.trim() || !mes.trim() || !ano.trim()) return { erro: 'Preencha dia, mês e ano.' };
+  if (!Number.isInteger(d) || d < 1 || d > 31) return { erro: 'O dia vai de 1 a 31.' };
+  if (!Number.isInteger(m) || m < 1 || m > 12) return { erro: 'O mês vai de 1 a 12.' };
+  if (!/^\d{4}$/.test(ano.trim()) || a < 1900 || a > 2100) return { erro: 'Escreva o ano com 4 números, como 2026.' };
+  const data = new Date(a, m - 1, d);
+  if (data.getFullYear() !== a || data.getMonth() !== m - 1 || data.getDate() !== d) {
+    return { erro: 'Esse dia não existe nesse mês.' };
+  }
+  const iso = isoDeData(data);
+  if (!podeSerFutura && diasAte(new Date(a, m - 1, d, 12).toISOString(), hoje) > 0) {
+    return { erro: 'A data não pode ser depois de hoje.' };
+  }
+  return { iso };
+}
+
+// Como cada prazo aparece na prévia: "até 04/12", "hoje", "passou há 6 dias".
+export function textoNaPrevia(vencimentoIso: string, hoje: Date = new Date()): string {
+  const dias = diasAte(vencimentoIso, hoje);
+  const v = new Date(vencimentoIso);
+  const curta = `${doisDigitos(v.getDate())}/${doisDigitos(v.getMonth() + 1)}`;
+  const data = v.getFullYear() === hoje.getFullYear() ? curta : `${curta}/${v.getFullYear()}`;
+  if (dias < -1) return `passou há ${-dias} dias`;
+  if (dias === -1) return 'passou ontem';
+  if (dias === 0) return 'hoje';
+  return `até ${data}`;
+}

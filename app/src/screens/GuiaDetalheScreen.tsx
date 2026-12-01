@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Linking, Pressable, Platform } from 'react-native';
-import { alerta } from '../logic/alerta';
-import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import React from 'react';
+import { View, Text, ScrollView, StyleSheet, Linking, Pressable } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
-import { contarPrazos, marcarEvento, rotuloCriarPrazos } from '../logic/marcarEvento';
-import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { TipoPrazo } from '../types/modelo';
@@ -18,10 +14,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 export function GuiaDetalheScreen({ route }: Props) {
   const guia = getGuia(route.params.guiaId);
   const navigation = useNavigation<NavegacaoAba>();
-  const [marcando, setMarcando] = useState(false);
-  const [dataEvento, setDataEvento] = useState<Date>(new Date());
-  const [mostrarPicker, setMostrarPicker] = useState(Platform.OS === 'ios');
-
   if (!guia) {
     return (
       <View style={styles.container}>
@@ -30,105 +22,26 @@ export function GuiaDetalheScreen({ route }: Props) {
     );
   }
 
-  // Quando a data que conta não é "o dia do evento" (ex.: validade da CNH),
-  // ela pode estar no futuro; nos outros guias, o evento já aconteceu.
-  const dataPodeSerFutura = guia.perguntaData != null;
   const temPassoComPrazo = guia.passos.some(
     (p) => p.prazoDiasAPartirDoEvento != null || p.prazoMesesAPartirDoEvento != null
   );
-
-  function aoMudarData(_evento: DateTimePickerEvent, novaData?: Date) {
-    setMostrarPicker(Platform.OS === 'ios');
-    if (novaData) setDataEvento(novaData);
-  }
-
-  async function confirmarMarcacao() {
-    const dataIso = paraDataIso(dataEvento);
-    try {
-      const quantidade = await marcarEvento(guia!, dataIso);
-      setMarcando(false);
-      // Permissão de aviso só agora, quando acabou de nascer prazo com data.
-      await pedirPermissaoAvisos();
-      await atualizarAvisos();
-      alerta(
-        'Pendências criadas',
-        `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${dataEvento.toLocaleDateString('pt-BR')}.`,
-        [{ text: 'Ver central', onPress: () => navigation.navigate('Central', { screen: 'CentralInicio' }) }]
-      );
-    } catch (e) {
-      alerta('Data inválida', 'Escolha uma data pelo calendário.');
-    }
-  }
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
       <Text style={styles.titulo}>{semViuva(guia.titulo)}</Text>
       <Text style={styles.resumo}>{guia.resumo}</Text>
 
+      {/* Marcar o que aconteceu abre a tela da data em três campos, com a
+          prévia dos prazos (DESIGN.md seção 7, X2, 01/12/2026). */}
       {temPassoComPrazo ? (
         <View style={styles.marcarBloco}>
-          {!marcando ? (
-            <Pressable
-              style={({ pressed }) => [styles.botaoMarcar, pressed && styles.botaoApertado]}
-              onPress={() => setMarcando(true)}
-            >
-              <Text style={styles.botaoMarcarTexto}>Marcar que isso aconteceu</Text>
-            </Pressable>
-          ) : (
-            <View>
-              <Text style={styles.marcarRotulo}>{guia.perguntaData ?? 'Data do evento'}</Text>
-              {Platform.OS === 'web' ? (
-                // No navegador o seletor nativo do React Native não aparece
-                // (29/11/2026): usa o campo de data do próprio navegador.
-                <input
-                  type="date"
-                  aria-label={guia.perguntaData ?? 'Data do evento'}
-                  value={paraDataIso(dataEvento)}
-                  max={dataPodeSerFutura ? undefined : paraDataIso(new Date())}
-                  onChange={(e) => {
-                    const d = new Date(e.currentTarget.value + 'T00:00:00');
-                    if (!Number.isNaN(d.getTime())) setDataEvento(d);
-                  }}
-                  style={{
-                    fontFamily: 'inherit',
-                    fontSize: 15,
-                    padding: 12,
-                    borderRadius: 12,
-                    border: `1px solid ${cor.linha}`,
-                    color: cor.tinta,
-                    backgroundColor: cor.papel,
-                    marginBottom: 12,
-                  }}
-                />
-              ) : null}
-              {Platform.OS === 'android' ? (
-                <Pressable style={styles.marcarInput} onPress={() => setMostrarPicker(true)}>
-                  <Text style={styles.marcarInputTexto}>{dataEvento.toLocaleDateString('pt-BR')}</Text>
-                </Pressable>
-              ) : null}
-              {mostrarPicker ? (
-                <DateTimePicker
-                  value={dataEvento}
-                  mode="date"
-                  display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                  maximumDate={dataPodeSerFutura ? undefined : new Date()}
-                  locale="pt-BR"
-                  onChange={aoMudarData}
-                />
-              ) : null}
-              <View style={styles.marcarBotoes}>
-                <Pressable style={styles.botaoMarcarSecundario} onPress={() => setMarcando(false)}>
-                  <Text style={styles.botaoMarcarSecundarioTexto}>Cancelar</Text>
-                </Pressable>
-                <Pressable
-                  style={({ pressed }) => [styles.botaoMarcar, { flex: 1 }, pressed && styles.botaoApertado]}
-                  onPress={confirmarMarcacao}
-                >
-                  <Text style={styles.botaoMarcarTexto}>{rotuloCriarPrazos(contarPrazos(guia))}</Text>
-                </Pressable>
-              </View>
-            </View>
-          )}
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.botaoMarcar, pressed && styles.botaoApertado]}
+            onPress={() => navigation.navigate('MarcarEvento', { guiaId: guia.id })}
+          >
+            <Text style={styles.botaoMarcarTexto}>Marcar que isso aconteceu</Text>
+          </Pressable>
         </View>
       ) : null}
 
@@ -233,13 +146,6 @@ function quandoDoPasso(passo: { prazoDiasAPartirDoEvento?: number; prazoMesesAPa
 function formatarData(iso: string): string {
   const d = new Date(iso);
   return d.toLocaleDateString('pt-BR');
-}
-
-function paraDataIso(data: Date): string {
-  const ano = data.getFullYear();
-  const mes = String(data.getMonth() + 1).padStart(2, '0');
-  const dia = String(data.getDate()).padStart(2, '0');
-  return `${ano}-${mes}-${dia}`;
 }
 
 const styles = StyleSheet.create({
