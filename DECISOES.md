@@ -496,6 +496,11 @@ Sessão do site. Referências conferidas nos sites no ar em 01/12: GOV.UK (um me
 3. **"Todos os guias" agrupado por momento:** atalhos pros grupos no topo, cada grupo com o desenho, o nome e quantos guias; o filtro esconde o grupo que fica vazio. O rótulo de categoria sai dos cartões nos grupos e na página do momento, porque o grupo já diz qual é.
 4. **Títulos no Rubik 600** nas páginas que ainda declaravam peso 800 (Todos os guias, momento, Prazos, Novidades, Como conferimos, Privacidade); o global.css já forçava o 600, agora o código bate.
 
+## 01/12/2026, parte 36: fim do guia na largura toda e "Por que confiar" reorganizado
+Sessão do site, com as capturas dela.
+1. **Fim do guia** ("por que isso não vai até o final da página?"): "O que ainda não conferimos" e a licença perderam o limite de 68 caracteres e vão até o fim da coluna, como o rodapé.
+2. **"Por que confiar" no início** ("alocar melhor os elementos"): a frase solta virou três números na linha do título (guias, passos, passos com a lei ou a página oficial lida), alinhados pelo topo, e uma nota embaixo com os que são orientação. A linha do passo anotado que não tinha nota ganhou a sua ("O passo e o que fazer, numa frase só."), sem o vazio no canto. Até 1100 px a prova e as promessas ficam uma embaixo da outra, pra a coluna das anotações não apertar.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
