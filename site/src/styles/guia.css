@@ -171,9 +171,10 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 /* pé do guia */
 .pe-guia{margin-top:96px;padding-top:40px;border-top:1px solid var(--linha);display:grid;gap:28px}
 .nv h2,.rel h2{font-size:18px;letter-spacing:-.01em;margin-bottom:10px}
-.nv ul{margin:0 0 10px;padding-left:20px;color:var(--fraco);font-size:15.5px;max-width:var(--medida)}
+/* fim do guia na largura toda da página (pedido dela, 01/12/2026: "por que isso não vai até o final da página?") */
+.nv ul{margin:0 0 10px;padding-left:20px;color:var(--fraco);font-size:15.5px}
 .nv p{font-size:15px;margin:0}
-.lic{font-size:14px;color:var(--fraco);max-width:var(--medida);margin:0}
+.lic{font-size:14px;color:var(--fraco);margin:0}
 /* endereço da página: desce inteiro pra linha de baixo e, se não couber, quebra em linhas do mesmo tamanho (nada de "tem-direito." sozinho) */
 .lic-url{display:inline-block;text-wrap:balance}
 .lic a{white-space:nowrap} /* "CC BY-SA 4.0" não parte no hífen */

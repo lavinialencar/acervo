@@ -60,8 +60,13 @@ const dados = [
   <section class="miolo prova" aria-labelledby="prova-t">
     <div class="prova-cab">
       <h2 id="prova-t">Por que confiar</h2>
-      <p class="prova-n">Hoje são <strong class="num">{guias.length}</strong> guias e <strong class="num">{milhar(nPassos)}</strong> passos. Em <strong class="num">{milhar(nLidos)}</strong> deles a gente abriu a lei ou a página oficial e leu. Os outros avisam que são orientação.</p>
+      <dl class="prova-n">
+        <div><dt>guias</dt><dd class="num">{guias.length}</dd></div>
+        <div><dt>passos</dt><dd class="num">{milhar(nPassos)}</dd></div>
+        <div><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
+      </dl>
     </div>
+    <p class="prova-nota">Os outros {milhar(nPassos - nLidos)} passos avisam, no próprio guia, que são orientação.</p>
     <div class="prova-grade">
 
     {exemplo && bebe && (
@@ -71,7 +76,7 @@ const dados = [
             <p class="a-tit">{exemplo.titulo}</p>
             <p class="a-txt">{primeiraFrase(exemplo.texto)}</p>
           </div>
-          <div class="a-nota a-vazia"></div>
+          <p class="a-nota">O passo e o que fazer, numa frase só.</p>
           <div class="a-cel"><span class={`selo ${exemplo.tipoPrazo}`}>{rotuloPrazo[exemplo.tipoPrazo]}{exemplo.prazo ? ` (${exemplo.prazo})` : ""}</span></div>
           <p class="a-nota">O peso do prazo: lei, regra do órgão ou recomendação.</p>
           <div class="a-cel a-fonte"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={visto} /><span>Lemos a fonte: {exemplo.fonte.url ? <a href={exemplo.fonte.url} rel="noopener" target="_blank">{exemplo.fonte.nome}</a> : exemplo.fonte.nome}</span></div>
@@ -159,12 +164,17 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 /* por que confiar: um passo de verdade, com o que cada parte quer dizer */
 .prova{margin-top:120px}
-.prova-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:32px}
+/* por que confiar: o título e os três números na mesma linha, a nota embaixo, depois a prova */
+.prova-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px}
 .prova-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
 .prova-lado{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:6px 26px 24px}
 .prova-lado .botao{margin-top:auto;align-self:flex-start}
-.prova-n{font-size:18px;color:var(--tinta-2);margin:0 0 4px;max-width:44ch;line-height:1.55}
-.prova-n strong{color:var(--tinta);font-weight:700}
+.prova-n{display:flex;align-items:flex-start;gap:40px;margin:0 0 6px}
+.prova-n div{display:flex;flex-direction:column;gap:4px}
+.prova-n dd{order:-1}
+.prova-n dd{margin:0;font-family:var(--ft);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--tinta)}
+.prova-n dt{font-size:14px;font-weight:600;color:var(--fraco);max-width:16ch;line-height:1.35}
+.prova-nota{margin:16px 0 28px;color:var(--tinta-2);font-size:16px}
 .promessas{list-style:none;margin:0 0 22px;padding:0}
 .promessas li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:16px;padding:18px 0}
 .promessas li + li{border-top:1px solid var(--linha)}
@@ -205,8 +215,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 @media (min-width:900px) and (max-width:1180px){
   .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
 }
-@media (max-width:1080px){
-  .anat-grade{grid-template-columns:minmax(0,1fr) 160px}
+@media (max-width:1100px){
+  /* a prova e as promessas uma embaixo da outra: a coluna das anotações não aperta */
+  .prova-grade{grid-template-columns:1fr}
 }
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
@@ -215,7 +226,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-desenho{height:200px;border-radius:20px}
   .h-desenho :global(svg){width:170px}
   .prova{margin-top:96px}
-  .prova-cab{grid-template-columns:1fr;gap:16px;margin-bottom:24px}
+  .prova-cab{gap:20px}
+  .prova-n{gap:24px}
+  .prova-n dd{font-size:32px}
+  .prova-nota{margin:12px 0 22px}
   .prova-grade{grid-template-columns:1fr;gap:16px}
   .prova-lado{padding:4px 20px 20px}
   .sec-cab .botao{width:100%;justify-content:space-between}
@@ -228,7 +242,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .a-nota{background:var(--papel);border-left:1px solid var(--linha);border-right:1px solid var(--linha);padding:0 18px 10px 38px;font-size:14px;color:var(--fraco)}
   .a-nota::before{display:none}
   .a-nota::after{left:20px;top:5px}
-  .a-vazia{display:none}
   .a-fim{border-bottom:0;border-radius:0;padding-bottom:4px}
   .anat-grade > .a-nota:last-child{border-bottom:1px solid var(--linha);border-radius:0 0 16px 16px;padding-bottom:20px}
 }
