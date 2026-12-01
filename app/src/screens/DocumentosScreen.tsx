@@ -9,6 +9,7 @@ import { Documento, listarDocumentos } from '../db/documentos';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
 import { DesenhoDocumento } from '../components/Desenhos';
+import { TelaVazia } from '../components/TelaVazia';
 import { RootStackParamList } from '../navigation/types';
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
@@ -80,12 +81,13 @@ export function DocumentosScreen() {
           !carregado ? undefined : documentos.length > 0 ? (
             <Text style={estilos.semAchado}>Nenhum documento com esse nome.</Text>
           ) : (
-            <View style={estilos.vazio}>
-              <Text style={estilos.vazioTexto}>Nenhum documento guardado.</Text>
-              <Text style={estilos.vazioSubtexto}>
-                {semViuva('Toque no + pra guardar a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes.')}
-              </Text>
-            </View>
+            <TelaVazia
+              desenho="caixaAberta"
+              titulo="Nenhum documento guardado ainda."
+              frase="Guarde a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes."
+              acao="Guardar o primeiro"
+              aoTocar={() => navigation.navigate('Documento', {})}
+            />
           )
         }
         renderItem={({ item, index }) => {
@@ -161,9 +163,6 @@ const estilos = StyleSheet.create({
     backgroundColor: cor.papel,
   },
   semAchado: { fontSize: 14, color: cor.fraco, paddingHorizontal: 24, paddingTop: 8 },
-  vazio: { alignItems: 'center', paddingHorizontal: 32, paddingTop: 96 },
-  vazioTexto: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  vazioSubtexto: { fontSize: 14, color: cor.fraco, marginTop: 6, textAlign: 'center', lineHeight: 20 },
   cartao: {
     height: ALTURA_CARTAO,
     marginHorizontal: 16,

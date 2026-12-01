@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import { guias } from '../data/guias';
-import { buscarGuias, prepararBusca, semAcento, TERMOS_POR_GUIA } from './buscaGuias';
+import { buscarGuias, guiaMaisPerto, prepararBusca, semAcento, TERMOS_POR_GUIA } from './buscaGuias';
 
 const indexados = prepararBusca(guias);
 const ids = (texto: string) => buscarGuias(indexados, texto).map((g) => g.id);
@@ -83,3 +83,16 @@ describe('lista de palavras por guia', () => {
     expect(semAcento('Separação ÓBITO 13º')).toBe('separacao obito 13');
   });
 });
+
+describe('guiaMaisPerto (busca sem resultado, X4)', () => {
+  it('acha o guia mais perto quando a palavra vem escrita torta', () => {
+    expect(ids('aposentaduria')).toEqual([]);
+    expect(guiaMaisPerto(indexados, 'aposentaduria')?.id).toBe('aposentadoria');
+  });
+
+  it('não inventa vizinho pra coisa sem relação', () => {
+    expect(guiaMaisPerto(indexados, 'xyzw')).toBeNull();
+    expect(guiaMaisPerto(indexados, '')).toBeNull();
+  });
+});
+
