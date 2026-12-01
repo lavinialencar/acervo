@@ -15,6 +15,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
   resumo: "Quando o plano nega ou demora, as regras são da ANS e valem pra qualquer operadora: a negativa tem de vir por escrito, com o motivo, e há prazo máximo pra responder e pra atender. Se não resolver com o plano, a reclamação na ANS abre a NIP.",
   passos: [
     {
+      id: "numero-de-protocolo-logo-no-comeco-do-atendimento",
       titulo: "Número de protocolo logo no começo do atendimento",
       tipoPrazo: "regulamento",
       descricao: "Todo pedido feito ao plano, por telefone, app, site ou balcão, recebe um número de protocolo como primeira ação do atendimento. Também vale quando é o médico ou o hospital que faz o pedido em seu nome. O pedido do procedimento tem de vir de um profissional de saúde habilitado.",
@@ -24,6 +25,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-negativa-vem-por-escrito-com-o-motivo",
       titulo: "A negativa vem por escrito, com o motivo",
       tipoPrazo: "regulamento",
       descricao: "Se o plano negar, ele tem de colocar a negativa por escrito e explicar o motivo em linguagem clara, dizendo qual cláusula do contrato ou qual norma justifica. Isso acontece mesmo que você não peça, dentro do prazo de resposta, num formato que dê pra imprimir ou baixar.",
@@ -33,6 +35,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-reanalise-na-ouvidoria-do-plano",
       titulo: "Pedir reanálise na Ouvidoria do plano",
       tipoPrazo: "regulamento",
       descricao: "Você pode pedir que a Ouvidoria da operadora reveja a negativa. A própria negativa tem de dizer isso e listar os canais da Ouvidoria. A resposta sai em até 7 dias úteis do pedido, e o plano não pode exigir formalidades pra aceitar o pedido.",
@@ -41,6 +44,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-a-gravacao-e-os-registros-do-atendimento",
       titulo: "Pedir a gravação e os registros do atendimento",
       tipoPrazo: "regulamento",
       descricao: "Você tem acesso, sem pagar nada, às gravações e aos registros dos seus atendimentos, em até 72 horas do pedido. O plano guarda a gravação por 90 dias e os demais registros por 2 anos, ou por 5 anos se você reclamar nesse período.",
@@ -49,6 +53,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-5-dias-uteis-na-maioria-dos-pedidos",
       titulo: "Até 5 dias úteis na maioria dos pedidos",
       tipoPrazo: "regulamento",
       descricao: "Urgência e emergência têm resposta imediata. Nos outros pedidos, se o plano não responder na hora, tem até 5 dias úteis a partir do pedido. Se o prazo pra realizar o atendimento for menor que isso, a resposta tem de sair dentro dele.",
@@ -57,6 +62,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-10-dias-uteis-em-cirurgia-eletiva-e-alta-complexidade",
       titulo: "Até 10 dias úteis em cirurgia eletiva e alta complexidade",
       tipoPrazo: "regulamento",
       descricao: "Pra procedimento de alta complexidade e internação eletiva, aquela que é marcada com antecedência, o plano tem até 10 dias úteis a partir do pedido pra responder.",
@@ -65,6 +71,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "em-analise-nao-vale-como-resposta",
       titulo: "\"Em análise\" não vale como resposta",
       tipoPrazo: "regulamento",
       descricao: "A norma não aceita resposta genérica como \"em análise\", \"em processamento\" ou \"em auditoria\". Se falta algo de logística pra marcar o procedimento, o plano tem de explicar o que é. E você pode consultar o andamento do pedido a qualquer momento, inclusive por um canal virtual.",
@@ -73,6 +80,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mensalidade-reajuste-e-contrato-7-dias-uteis",
       titulo: "Mensalidade, reajuste e contrato: 7 dias úteis",
       tipoPrazo: "regulamento",
       descricao: "Pedido que não é de cobertura, como dúvida de mensalidade, reajuste ou cláusula do contrato, tem resposta em até 7 dias úteis do registro.",
@@ -81,6 +89,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "consultas-7-ou-14-dias-uteis",
       titulo: "Consultas: 7 ou 14 dias úteis",
       tipoPrazo: "regulamento",
       descricao: "Consulta básica (pediatria, clínica médica, cirurgia geral, ginecologia e obstetrícia): até 7 dias úteis. Consulta nas demais especialidades médicas: até 14 dias úteis. Consulta com dentista: até 7 dias úteis. Sessão com fonoaudiólogo, nutricionista, psicólogo, terapeuta ocupacional, fisioterapeuta ou enfermeiro obstetra: até 10 dias úteis. A consulta de retorno fica a critério do profissional.",
@@ -89,6 +98,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "exames-3-ou-10-dias-uteis",
       titulo: "Exames: 3 ou 10 dias úteis",
       tipoPrazo: "regulamento",
       descricao: "Exame de laboratório de análises clínicas: até 3 dias úteis. Demais exames e terapias sem internação: até 10 dias úteis. Atendimento em hospital-dia: até 10 dias úteis. Tratamento contra o câncer com remédio oral, radioterapia ou hemoterapia: até 10 dias úteis.",
@@ -97,6 +107,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cirurgia-eletiva-e-alta-complexidade-21-dias-uteis",
       titulo: "Cirurgia eletiva e alta complexidade: 21 dias úteis",
       tipoPrazo: "regulamento",
       descricao: "Procedimento de alta complexidade e internação eletiva têm de acontecer em até 21 dias úteis. Urgência e emergência são imediatas.",
@@ -105,6 +116,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-prazo-vale-pra-rede-nao-pra-um-medico-especifico",
       titulo: "O prazo vale pra rede, não pra um médico específico",
       tipoPrazo: "regulamento",
       descricao: "O plano cumpre o prazo oferecendo qualquer profissional ou estabelecimento da rede habilitado na sua cidade. Se você quer um médico específico, o prazo não vale pra agenda dele.",
@@ -113,6 +125,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-conseguiu-marcar-protocolo-e-data",
       titulo: "Não conseguiu marcar: protocolo e data",
       tipoPrazo: "regulamento",
       descricao: "A orientação da ANS é tentar com a rede e, sem conseguir marcar no prazo, ligar pro plano e pedir uma alternativa, anotando o número de protocolo e a data desse contato. O plano é obrigado a fornecer o protocolo. Se ele não garantir o atendimento, a reclamação na ANS é feita com esse número.",
@@ -121,6 +134,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-vaga-na-rede-atendimento-fora-da-rede-ou-na-cidade",
       titulo: "Sem vaga na rede: atendimento fora da rede ou na cidade vizinha",
       tipoPrazo: "regulamento",
       descricao: "Se o plano tem prestador na sua cidade, mas ele não está disponível no prazo, o plano tem de garantir o atendimento com um prestador fora da rede na mesma cidade ou com um prestador, da rede ou não, nas cidades vizinhas. Fora da rede, quem paga o prestador é o plano. Vale também pra urgência e emergência, sem autorização prévia.",
@@ -129,6 +143,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-existe-o-servico-na-cidade-vizinhas-regiao-e-transporte",
       titulo: "Não existe o serviço na cidade: vizinhas, região e transporte",
       tipoPrazo: "regulamento",
       descricao: "Se não existe nenhum prestador do serviço na sua cidade, o plano tem de garantir o atendimento nas cidades vizinhas ou na região de saúde. Em alguns casos, o plano também garante o transporte de ida e volta. Quando o rol garante acompanhante, o transporte se estende a ele, pra menores de 18 anos, maiores de 60 e pessoas com deficiência.",
@@ -137,6 +152,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pagou-do-bolso-reembolso-integral-em-ate-30-dias",
       titulo: "Pagou do bolso: reembolso integral em até 30 dias",
       tipoPrazo: "regulamento",
       descricao: "Se o plano não garantiu o atendimento dessas formas e você teve de pagar, ele reembolsa o valor integral, inclusive o transporte, em até 30 dias do pedido de reembolso. Em plano com livre escolha de prestadores, o reembolso segue os limites do contrato, e a coparticipação pode ser descontada.",
@@ -146,6 +162,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "conferir-se-o-procedimento-esta-no-rol",
       titulo: "Conferir se o procedimento está no rol",
       tipoPrazo: "sem_prazo",
       descricao: "O rol vale pros planos contratados a partir de 1999 e pros antigos que foram adaptados à Lei dos Planos de Saúde. A cobertura muda conforme o plano seja ambulatorial, hospitalar com ou sem obstetrícia, referência ou odontológico. A ANS tem um buscador pra conferir se o procedimento está na lista.",
@@ -154,6 +171,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fora-do-rol-o-que-diz-a-lei",
       titulo: "Fora do rol: o que diz a lei",
       tipoPrazo: "legal",
       descricao: "Desde 2022, a lei diz que o plano tem de autorizar tratamento prescrito pelo médico ou dentista que não está no rol quando existe comprovação de eficácia baseada em evidências científicas e plano terapêutico, ou quando há recomendação da Conitec ou de um órgão internacional de avaliação de tecnologias em saúde.",
@@ -162,6 +180,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fora-do-rol-o-que-o-stf-decidiu-em-2025",
       titulo: "Fora do rol: o que o STF decidiu em 2025",
       tipoPrazo: "sem_prazo",
       descricao: "Em 18/09/2025, no julgamento da ADI 7265, o STF entendeu que a cobertura fora do rol só é obrigatória quando cinco critérios são cumpridos juntos: prescrição pelo médico ou dentista; o tratamento não ter sido negado expressamente pela ANS nem estar em análise pra entrar no rol; não haver alternativa adequada no rol; comprovação científica de eficácia e segurança; e registro na Anvisa. Isso é entendimento do tribunal, não prazo da lei.",
@@ -170,6 +189,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-a-lei-chama-de-urgencia-e-de-emergencia",
       titulo: "O que a lei chama de urgência e de emergência",
       tipoPrazo: "legal",
       descricao: "Emergência é o caso com risco imediato de vida ou de lesão irreparável, com declaração do médico. Urgência é o caso que vem de acidente pessoal ou de complicação na gravidez. A cobertura dos dois é obrigatória.",
@@ -179,6 +199,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "carencia-maxima-de-24-horas",
       titulo: "Carência máxima de 24 horas",
       tipoPrazo: "legal",
       descricao: "Pra urgência e emergência, a carência é de no máximo 24 horas depois da contratação. Pra parto a termo, de no máximo 300 dias, e pros demais casos, de no máximo 180 dias. O contrato pode ter prazo menor, nunca maior.",
@@ -187,6 +208,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "resposta-imediata-e-telefone-24-horas",
       titulo: "Resposta imediata e telefone 24 horas",
       tipoPrazo: "regulamento",
       descricao: "Pedido de urgência e emergência tem de ser respondido na hora. Toda operadora mantém canal telefônico de orientação 24 horas, todos os dias, pros casos de urgência e emergência.",
@@ -195,6 +217,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "atendido-fora-da-rede-na-urgencia-reembolso",
       titulo: "Atendido fora da rede na urgência: reembolso",
       tipoPrazo: "legal",
       descricao: "Se na urgência ou emergência não deu pra usar a rede do plano, a lei prevê reembolso das despesas, nos limites do contrato e pela tabela do plano, pago em até 30 dias depois da entrega dos documentos.",
@@ -204,6 +227,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "primeiro-o-plano-depois-a-ans",
       titulo: "Primeiro o plano, depois a ANS",
       tipoPrazo: "sem_prazo",
       descricao: "A ANS orienta reclamar antes com a operadora e anotar o número de protocolo. Desde maio de 2026, a norma diz que a ANS estimula a apresentação do protocolo, mas a falta dele não impede o registro da reclamação. Sem protocolo, a ANS pergunta dados como a data e a hora do contato com o plano.",
@@ -212,6 +236,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-registrar-a-reclamacao",
       titulo: "Onde registrar a reclamação",
       tipoPrazo: "sem_prazo",
       descricao: "Pelo Disque ANS, 0800 701 9656, de segunda a sexta, exceto feriados nacionais. Pela internet, no Fale Conosco do site da ANS, com login gov.br nível prata ou ouro. Ou nos núcleos da ANS, com agendamento. Pessoas com deficiência auditiva têm o 0800 021 2105. Não é preciso juntar documentos pra abrir: o relato basta.",
@@ -220,6 +245,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-plano-tem-5-dias-uteis-em-problema-de-cobertura",
       titulo: "O plano tem 5 dias úteis em problema de cobertura",
       tipoPrazo: "regulamento",
       descricao: "Depois de notificada, a operadora tem até 5 dias úteis pra resolver na NIP assistencial e até 10 dias úteis na não assistencial, contados a partir do primeiro dia útil seguinte à notificação. Ela também tem 10 dias úteis pra responder à ANS. Esses prazos correm ao mesmo tempo, não se somam.",
@@ -228,6 +254,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "responder-a-ans-em-10-dias-se-resolveu-ou-nao",
       titulo: "Responder à ANS em 10 dias se resolveu ou não",
       tipoPrazo: "regulamento",
       descricao: "Terminado o prazo da operadora, a ANS manda um formulário por e-mail, e o link fica aberto por 10 dias. Se você não responder, a reclamação é considerada resolvida. A qualquer momento dá pra voltar e dizer que não foi resolvida, e ela é reaberta. Também dá pra responder pelo Disque ANS.",
@@ -236,6 +263,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "acompanhar-a-reclamacao",
       titulo: "Acompanhar a reclamação",
       tipoPrazo: "sem_prazo",
       descricao: "Durante a NIP, o andamento aparece na Área do Solicitante, no site da ANS, ou no Disque ANS. Depois que a NIP termina, só dá pra consultar pelo Disque ANS ou nos núcleos da ANS.",
@@ -244,6 +272,7 @@ export const guiaPlanoSaudeNegativa: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "se-nao-resolver-na-nip",
       titulo: "Se não resolver na NIP",
       tipoPrazo: "sem_prazo",
       descricao: "A reclamação que continua sem solução pode entrar numa amostra que a ANS analisa depois, e a ANS pode aplicar advertência ou multa. A própria ANS avisa que a multa não obriga a operadora a resolver o problema.",

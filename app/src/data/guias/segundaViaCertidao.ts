@@ -15,6 +15,7 @@ export const guiaSegundaViaCertidao: Guia = {
   resumo: "A segunda via sai no cartório onde está o registro, em qualquer outro cartório de registro civil ou pela internet. Aqui está quem pode pedir, quanto tempo leva, quando é de graça e o que quer dizer certidão atualizada.",
   passos: [
     {
+      id: "qualquer-pessoa-sem-dizer-o-motivo",
       titulo: "Qualquer pessoa, sem dizer o motivo",
       tipoPrazo: "sem_prazo",
       descricao: "Qualquer pessoa pode pedir a certidão de um registro sem explicar o motivo. A certidão comum, a de breve relato, sai sem pedido escrito e sem identificar quem pede. E não depende de juiz, salvo em poucos casos que a própria lei ressalva.",
@@ -23,6 +24,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "certidao-de-inteiro-teor-tem-regra-propria",
       titulo: "Certidão de inteiro teor tem regra própria",
       tipoPrazo: "sem_prazo",
       descricao: "A de inteiro teor copia o registro inteiro e pede requerimento escrito e assinado, com firma reconhecida, assinatura digital, gov.br ou assinatura conferida com o documento. O pedido diz o motivo e o parentesco com a pessoa registrada. Se quem pede é outra pessoa e a certidão tem dado sensível, só com autorização do juiz; depois da morte da pessoa, os parentes em linha reta recebem sem juiz. A certidão de óbito não precisa de requerimento em nenhuma modalidade.",
@@ -31,6 +33,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-cartorio-onde-esta-o-registro",
       titulo: "No cartório onde está o registro",
       tipoPrazo: "legal",
       descricao: "O cartório tem até 5 dias pra entregar a certidão. Ele também tem que atender pedido feito por correio, telefone ou internet, pagos os valores e a remessa.",
@@ -39,6 +42,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "em-qualquer-outro-cartorio-de-registro-civil",
       titulo: "Em qualquer outro cartório de registro civil",
       tipoPrazo: "sem_prazo",
       descricao: "Dá pra pedir, em qualquer cartório de registro civil, a certidão eletrônica de um registro feito em outro. Nesse caso, paga-se o valor de todos os cartórios envolvidos, a não ser que o pedido seja gratuito.",
@@ -47,6 +51,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pela-internet-na-central-dos-cartorios",
       titulo: "Pela internet, na central dos cartórios",
       tipoPrazo: "regulamento",
       descricao: "Todos os cartórios de registro civil fazem parte de uma central eletrônica, a CRC, mantida pelo operador nacional do registro civil. Por ela se acha o registro e se pede a certidão. Pagos os valores, a certidão eletrônica fica pronta em até 5 dias úteis.",
@@ -55,6 +60,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-digital-vale-o-mesmo-que-a-de-papel",
       titulo: "A digital vale o mesmo que a de papel",
       tipoPrazo: "sem_prazo",
       descricao: "A lei dá à certidão eletrônica e à impressa pelo próprio usuário a mesma validade e fé pública. A eletrônica vem em PDF ou XML, com assinatura digital e código de rastreamento.",
@@ -63,6 +69,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "baixar-a-certidao-digital-em-ate-30-dias",
       titulo: "Baixar a certidão digital em até 30 dias",
       tipoPrazo: "regulamento",
       descricao: "A certidão eletrônica fica 30 dias corridos disponível na central pra baixar. Ela não é mandada por e-mail comum.",
@@ -71,6 +78,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "precisa-em-papel-qualquer-cartorio-da-central-imprime",
       titulo: "Precisa em papel? Qualquer cartório da central imprime",
       tipoPrazo: "sem_prazo",
       descricao: "Qualquer cartório de registro civil ligado à central pode imprimir a certidão eletrônica em papel e assinar, cobrando por isso.",
@@ -79,6 +87,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-primeira-certidao-de-nascimento-e-de-obito-e-gratuita-pra",
       titulo: "A primeira certidão de nascimento e de óbito é gratuita pra todos",
       tipoPrazo: "sem_prazo",
       descricao: "O registro de nascimento, o de óbito e a primeira certidão de cada um não são cobrados.",
@@ -87,6 +96,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "segunda-via-de-graca-pra-quem-declara-pobreza",
       titulo: "Segunda via de graça pra quem declara pobreza",
       tipoPrazo: "sem_prazo",
       descricao: "Quem é pobre não paga as outras certidões do registro civil, inclusive a segunda via. Basta a declaração da própria pessoa, no papel ou pela internet. Se ela não sabe ler, alguém assina a pedido dela, com duas testemunhas. A certidão gratuita não pode trazer nenhuma palavra que indique pobreza. Declaração falsa gera responsabilidade civil e criminal.",
@@ -95,6 +105,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "casamento-gratis-so-pra-quem-declara-pobreza",
       titulo: "Casamento: grátis só pra quem declara pobreza",
       tipoPrazo: "sem_prazo",
       descricao: "No casamento, a regra é outra. A habilitação, o registro e a primeira certidão só são isentos pra quem declara pobreza. A segunda via segue a regra de cima.",
@@ -103,6 +114,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nos-pedidos-do-registro-civil-emitida-ha-ate-90-dias",
       titulo: "Nos pedidos do registro civil: emitida há até 90 dias",
       tipoPrazo: "regulamento",
       descricao: "Pra mudar sobrenome no cartório e pra registrar união estável, a norma do CNJ considera atualizada a certidão emitida há, no máximo, 90 dias.",
@@ -111,6 +123,7 @@ export const guiaSegundaViaCertidao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fora-disso-o-prazo-e-de-quem-pede",
       titulo: "Fora disso, o prazo é de quem pede",
       tipoPrazo: "pratica",
       descricao: "Não achamos lei federal nem norma do CNJ que dê um prazo de validade geral pra certidão de nascimento, casamento ou óbito. Quando um banco, órgão ou consulado pede certidão emitida há menos de tantos dias, a exigência é dele. Confira com quem está pedindo antes de tirar a nova via.",

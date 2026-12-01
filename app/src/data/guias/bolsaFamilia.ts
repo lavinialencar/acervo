@@ -15,6 +15,7 @@ export const guiaBolsaFamilia: Guia = {
   resumo: "Tem direito a família inscrita no Cadastro Único com renda de até R$ 218 por pessoa por mês. Os valores foram corrigidos por decreto e valem desde outubro de 2026. O valor da sua família aparece no app Bolsa Família e no extrato: a gente não faz essa conta.",
   passos: [
     {
+      id: "cadastro-unico-e-renda-de-ate-r-218-por-pessoa",
       titulo: "Cadastro Único e renda de até R$ 218 por pessoa",
       tipoPrazo: "sem_prazo",
       descricao: "A lei diz que tem direito a família inscrita no Cadastro Único com renda por pessoa de até R$ 218 por mês. Esse limite é de 2023 e não mudou com a correção dos valores em 2026.",
@@ -23,6 +24,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "renda-por-pessoa-a-da-casa-dividida-por-quem-mora-nela",
       titulo: "Renda por pessoa: a da casa dividida por quem mora nela",
       tipoPrazo: "sem_prazo",
       descricao: "Família, pra lei, é uma ou mais pessoas que moram na mesma casa e dividem a renda ou as despesas. A renda por pessoa é a soma do que todos ganham dividida pelo número de pessoas. A gente não faz essa conta: quem faz é o cadastro.",
@@ -31,6 +33,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-fica-fora-da-renda-e-o-bpc-que-entra",
       titulo: "O que fica fora da renda, e o BPC que entra",
       tipoPrazo: "sem_prazo",
       descricao: "Não entram na conta benefícios eventuais, temporários ou sazonais do governo, indenizações por dano material ou moral e outros programas de transferência de renda. O BPC de qualquer pessoa da família entra na conta.",
@@ -39,6 +42,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "estar-no-cadastro-nao-e-entrada-na-hora",
       titulo: "Estar no cadastro não é entrada na hora",
       tipoPrazo: "sem_prazo",
       descricao: "A lei manda o governo ajustar o número de famílias ao orçamento. Pela portaria do MDS, a entrada depende também da estimativa de famílias pobres da cidade e, no caso de quem mora sozinho, de um limite municipal. Cadastro com dado inconsistente não entra enquanto o erro não for corrigido.",
@@ -47,6 +51,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "entrevista-em-casa-antes-de-entrar",
       titulo: "Entrevista em casa antes de entrar",
       tipoPrazo: "regulamento",
       descricao: "Quem mora sozinho só entra no Bolsa Família depois de fazer a inscrição ou a atualização do cadastro por entrevista no próprio domicílio.",
@@ -55,6 +60,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-nao-precisa-da-entrevista-em-casa",
       titulo: "Quem não precisa da entrevista em casa",
       tipoPrazo: "regulamento",
       descricao: "A exigência não vale pra quem mora em área de violência, em lugar de difícil acesso, em cidade em calamidade ou emergência, em domicílio coletivo, pra quem está em programa de proteção ou medida protetiva, nem pros grupos prioritários da portaria.",
@@ -63,6 +69,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cada-cidade-tem-um-limite-de-familias-de-uma-pessoa",
       titulo: "Cada cidade tem um limite de famílias de uma pessoa",
       tipoPrazo: "sem_prazo",
       descricao: "A lei manda cada cidade respeitar um teto de famílias de uma pessoa só. A portaria fixa esse teto em 16% das famílias atendidas no município. Batido o teto, novas famílias de uma pessoa não entram ali, salvo exceções como pessoa em situação de rua, indígena, quilombola, catador de reciclável e quem fez o cadastro por entrevista em casa.",
@@ -71,6 +78,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ir-ao-posto-do-cadastro-unico-da-sua-cidade",
       titulo: "Ir ao posto do Cadastro Único da sua cidade",
       tipoPrazo: "sem_prazo",
       descricao: "O cadastro é de graça e feito pessoalmente, num posto de atendimento da cidade onde a família mora. Se você não sabe onde fica, procure o CRAS ou o setor do Bolsa Família. A entrevista leva cerca de uma hora. Pode se cadastrar a família com renda de até meio salário mínimo por pessoa.",
@@ -79,6 +87,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vai-o-responsavel-pela-familia",
       titulo: "Vai o responsável pela família",
       tipoPrazo: "sem_prazo",
       descricao: "Não precisa ir todo mundo. Vai uma pessoa da família que mora na casa, com pelo menos 16 anos, de preferência mulher. Ela responde pela família toda e precisa ter os dados de todos.",
@@ -87,6 +96,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-documentos",
       titulo: "Os documentos",
       tipoPrazo: "sem_prazo",
       descricao: "Desde dezembro de 2025, o CPF é obrigatório pra todas as pessoas da família, não só pro responsável. O responsável leva também um documento com foto e um comprovante de endereço; sem comprovante, vale uma declaração de onde mora. Quem ainda não tem CPF é encaminhado pela prefeitura pra tirar o documento.",
@@ -96,6 +106,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "atualizar-a-cada-2-anos-ou-quando-algo-mudar",
       titulo: "Atualizar a cada 2 anos, ou quando algo mudar",
       tipoPrazo: "regulamento",
       descricao: "O cadastro tem de ser atualizado ou confirmado a cada 2 anos, contados da inclusão ou da última atualização. A página do serviço pede atualizar também quando muda algo: nascimento, morte, mudança de casa ou de cidade, escola das crianças, renda.",
@@ -104,6 +115,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cadastro-velho-convocacao-e-risco-de-bloqueio",
       titulo: "Cadastro velho: convocação e risco de bloqueio",
       tipoPrazo: "regulamento",
       descricao: "Todo mês o MDS convoca quem recebe o Bolsa Família e está com o cadastro há mais de 24 meses sem atualizar. A convocação aparece no extrato de pagamento. Quem é convocado e não se apresenta à prefeitura no prazo pode ter o benefício bloqueado ou cancelado.",
@@ -112,6 +124,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "r-164-por-pessoa",
       titulo: "R$ 164 por pessoa",
       tipoPrazo: "sem_prazo",
       descricao: "É o Benefício de Renda de Cidadania, pago por pessoa da família. Era R$ 142 na lei de 2023.",
@@ -120,6 +133,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "complemento-ate-r-691-por-familia",
       titulo: "Complemento até R$ 691 por família",
       tipoPrazo: "sem_prazo",
       descricao: "É o Benefício Complementar. Se a soma dos R$ 164 por pessoa fica abaixo de R$ 691, a família recebe a diferença. Era R$ 600 na lei de 2023. Uma página do MDS ainda fala em R$ 600 nesse trecho; o decreto diz R$ 691.",
@@ -128,6 +142,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-r-173-por-crianca-de-ate-6-anos",
       titulo: "Mais R$ 173 por criança de até 6 anos",
       tipoPrazo: "sem_prazo",
       descricao: "É o Benefício Primeira Infância, pago por criança de 0 a 7 anos incompletos. Era R$ 150 na lei de 2023.",
@@ -136,6 +151,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-r-58-por-gestante-nutriz-crianca-ou-adolescente",
       titulo: "Mais R$ 58 por gestante, nutriz, criança ou adolescente",
       tipoPrazo: "sem_prazo",
       descricao: "É o Benefício Variável Familiar, pago por gestante, por nutriz e por criança ou adolescente de 7 a 18 anos incompletos. Era R$ 50 na lei de 2023. O da gestante acaba depois da nona parcela. O da nutriz vale pra família com bebê que ainda não fez 7 meses e acaba depois da sexta parcela.",
@@ -144,6 +160,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "correcao-a-cada-no-maximo-24-meses-sem-baixar",
       titulo: "Correção a cada no máximo 24 meses, sem baixar",
       tipoPrazo: "legal",
       descricao: "A lei deixa o governo mudar os valores e a linha de pobreza por decreto. A correção pode ser feita a cada intervalo de no máximo 24 meses, e os valores não podem ser reduzidos.",
@@ -152,6 +169,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-r-706-por-pessoa-50-por-ate-18-meses",
       titulo: "Até R$ 706 por pessoa: 50% por até 18 meses",
       tipoPrazo: "regulamento",
       descricao: "A família cuja renda passa de R$ 218, mas fica em até R$ 706 por pessoa, continua no programa por até 18 meses, contados da atualização do cadastro, recebendo 50% do valor. Se a renda voltar a até R$ 218 por pessoa, o valor volta a ser integral.",
@@ -160,6 +178,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aposentadoria-pensao-ou-bpc-idoso-2-meses",
       titulo: "Aposentadoria, pensão ou BPC idoso: 2 meses",
       tipoPrazo: "regulamento",
       descricao: "Se a renda da família tem pensão por morte, aposentadoria, benefício previdenciário pago pelo setor público ou BPC de idoso, o prazo é de 2 meses, contados da atualização do cadastro. Família com pessoa com deficiência que recebe BPC fica na regra dos 18 meses.",
@@ -168,6 +187,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-entrou-ate-junho-de-2025-ate-24-meses",
       titulo: "Quem entrou até junho de 2025: até 24 meses",
       tipoPrazo: "regulamento",
       descricao: "A família que já estava na regra de proteção até junho de 2025 fica até 24 meses, contados da atualização do cadastro, com renda de até R$ 759 por pessoa, recebendo 50%.",
@@ -176,6 +196,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-limite-da-lei-meio-salario-minimo-e-24-meses",
       titulo: "O limite da lei: meio salário mínimo e 24 meses",
       tipoPrazo: "legal",
       descricao: "A lei fixa o máximo: renda de meio salário mínimo por pessoa, sem contar o Bolsa Família, e 24 meses. O governo pode baixar o teto de renda e o prazo, mas não passar desse máximo.",
@@ -184,6 +205,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-renda-caiu-de-novo-retorno-garantido-em-ate-3-anos",
       titulo: "A renda caiu de novo: retorno garantido em até 3 anos",
       tipoPrazo: "regulamento",
       descricao: "Quem saiu pelo fim da regra de proteção, ou pediu pra sair, e volta a ter renda de até R$ 218 por pessoa tem prioridade pra voltar por até 3 anos depois do cancelamento. A família atualiza o cadastro na prefeitura, e a prefeitura pede a reversão. Quem saiu por outro motivo pode ter o cancelamento revertido em até 6 meses.",
@@ -192,6 +214,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "frequencia-escolar-de-60-ou-75",
       titulo: "Frequência escolar de 60% ou 75%",
       tipoPrazo: "sem_prazo",
       descricao: "Criança de 4 e 5 anos: frequência escolar de pelo menos 60%. De 6 a 17 anos, enquanto não terminou a educação básica: pelo menos 75%. O decreto fala em frequência mensal.",
@@ -200,6 +223,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vacinas-peso-e-altura-e-pre-natal",
       titulo: "Vacinas, peso e altura, e pré-natal",
       tipoPrazo: "sem_prazo",
       descricao: "Vacinas em dia pelo calendário nacional, acompanhamento do estado nutricional de quem tem até 7 anos incompletos e pré-natal da gestante. No atendimento de saúde, o MDS orienta avisar que é do Bolsa Família e informar o NIS ou o CPF.",
@@ -208,6 +232,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "descumpriu-os-efeitos-vem-aos-poucos",
       titulo: "Descumpriu: os efeitos vêm aos poucos",
       tipoPrazo: "regulamento",
       descricao: "O decreto diz que os efeitos são graduais, pelo histórico da família. O MDS descreve a ordem: alerta no extrato, sem mudar o valor; bloqueio por um mês, com saque no mês seguinte; suspensão por dois meses; e, se continuar, cancelamento. Força maior, falta do serviço e motivo de saúde registrados não contam.",
@@ -216,6 +241,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "da-pra-recorrer-na-prefeitura",
       titulo: "Dá pra recorrer na prefeitura",
       tipoPrazo: "regulamento",
       descricao: "O efeito pode ser revisto por recurso. O responsável familiar apresenta a justificativa e os documentos no setor do Bolsa Família da cidade, dentro do prazo do calendário de condicionalidades. Aceito o recurso, as parcelas devidas podem ser pagas depois.",
@@ -224,6 +250,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-aviso-de-que-entrou",
       titulo: "O aviso de que entrou",
       tipoPrazo: "sem_prazo",
       descricao: "Quando a família entra, o governo emite uma notificação da concessão, enviada ao endereço do Cadastro Único ou por outro meio do MDS. Também é aberta uma conta na Caixa em nome do responsável familiar e emitido o cartão.",
@@ -232,6 +259,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-app-bolsa-familia-e-o-caixa-tem",
       titulo: "O app Bolsa Família e o CAIXA Tem",
       tipoPrazo: "sem_prazo",
       descricao: "No app Bolsa Família você vê a situação do benefício, o valor das parcelas e o calendário. O app CAIXA Tem movimenta a conta e mostra o extrato, onde vêm as mensagens do programa.",
@@ -240,6 +268,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-recebe-e-como",
       titulo: "Quem recebe e como",
       tipoPrazo: "sem_prazo",
       descricao: "O pagamento é mensal, ao responsável familiar do cadastro, de preferência a mulher. Sem conta, a Caixa abre uma poupança social digital, sem custo. O MDS diz que é seu direito receber o valor integral, sem pagar taxa extra.",
@@ -248,6 +277,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "telefones-121-do-mds-e-111-da-caixa",
       titulo: "Telefones: 121 do MDS e 111 da Caixa",
       tipoPrazo: "sem_prazo",
       descricao: "Dúvida sobre o programa: Disque Social 121, do MDS. Dúvida sobre pagamento e serviços da Caixa: Central 111.",
@@ -256,6 +286,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dezembro-de-2026-dias-10-11-e-14",
       titulo: "Dezembro de 2026: dias 10, 11 e 14",
       tipoPrazo: "regulamento",
       descricao: "Por um calendário extraordinário do MDS pra outubro, novembro e dezembro de 2026, por causa do risco do El Niño, em dezembro recebe quem tem NIS final 1 no dia 10, final 2 no dia 11 e finais 3 a 0 no dia 14. Em cidade com emergência ou calamidade reconhecida, as famílias abrangidas recebem no primeiro dia.",
@@ -264,6 +295,7 @@ export const guiaBolsaFamilia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fora-disso-ultimos-10-dias-uteis-do-mes",
       titulo: "Fora disso: últimos 10 dias úteis do mês",
       tipoPrazo: "regulamento",
       descricao: "Na regra geral, o pagamento sai nos últimos 10 dias úteis de cada mês, pelo último número do NIS do responsável familiar. O dia pode mudar de um mês pro outro. O calendário está no app Bolsa Família, no CAIXA Tem, no CRAS e nas agências da Caixa.",

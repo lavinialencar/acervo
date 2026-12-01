@@ -16,6 +16,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
   resumo: 'RG, CNH, Pix e cartão: os prazos reais de cada situação, sem prometer isenção que não existe.',
   passos: [
     {
+      id: 'boletim-de-ocorrencia',
       titulo: 'Boletim de Ocorrência',
       tipoPrazo: 'sem_prazo',
       descricao: 'Não existe lei federal fixando prazo pra registrar o B.O. de perda ou furto. O recomendado é fazer o quanto antes; o B.O. online tem a mesma validade do presencial.',
@@ -23,6 +24,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: '2-via-de-rg-em-sao-paulo',
       titulo: '2ª via de RG em São Paulo',
       tipoPrazo: 'regulamento',
       descricao: 'Em São Paulo, a 2ª via já sai como Carteira de Identidade Nacional (CIN). Taxa de R$ 66,72 (ou R$ 57,63 só a emissão), pronta em até 26 dias úteis. A isenção da taxa é só por idade, desemprego, hipossuficiência, erro de emissão ou catástrofe natural; não existe isenção por B.O. de furto ou roubo no Poupatempo.',
@@ -31,6 +33,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-29',
     },
     {
+      id: 'isencao-de-taxa-por-desastre-natural-rg-e-cnh',
       titulo: 'Isenção de taxa por desastre natural (RG e CNH)',
       tipoPrazo: 'legal',
       descricao: 'Em São Paulo, quem teve a moradia afetada por catástrofe decretada tem 60 dias, a contar do fim do estado de calamidade, pra pedir isenção de taxa de 2ª via de RG e CNH. Não cobre perda ou roubo comum.',
@@ -39,6 +42,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'devolucao-de-pix-sem-precisar-provar-fraude',
       titulo: 'Devolução de Pix, sem precisar provar fraude',
       tipoPrazo: 'regulamento',
       descricao: 'Em até 90 dias corridos da transação, quem recebeu pode devolver o valor por vontade própria, sem precisar que ninguém prove fraude.',
@@ -47,6 +51,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'med-recuperar-valor-de-golpe-no-pix',
       titulo: 'MED: recuperar valor de golpe no Pix',
       tipoPrazo: 'regulamento',
       descricao: 'A transação contestada precisa ter no máximo 80 dias, contando da transação original ou de uma devolução anterior. O MED cobre fraude e golpe, mesmo que você mesma tenha autorizado por senha ou biometria; não cobre arrependimento de compra nem erro de valor.',
@@ -55,6 +60,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'prazos-do-banco-dentro-do-med',
       titulo: 'Prazos do banco dentro do MED',
       tipoPrazo: 'regulamento',
       descricao: 'O banco de quem recebeu analisa a notificação em até 7 dias corridos. Se confirmar fraude, o banco de quem pagou inicia a devolução em até 72 horas, e quem recebeu efetiva em até 6 horas na maioria dos casos.',
@@ -63,6 +69,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'bloqueio-cautelar-do-valor',
       titulo: 'Bloqueio cautelar do valor',
       tipoPrazo: 'regulamento',
       descricao: 'O banco de quem recebeu pode bloquear o valor suspeito por até 72 horas, pra investigar com mais calma se é fraude mesmo.',
@@ -71,6 +78,7 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'reclamacao-formal-no-rdr-do-banco-central',
       titulo: 'Reclamação formal no RDR do Banco Central',
       tipoPrazo: 'regulamento',
       descricao: 'Se o banco não resolver, você pode registrar no RDR em até 45 dias corridos do fato. A instituição responde em até 10 dias úteis.',

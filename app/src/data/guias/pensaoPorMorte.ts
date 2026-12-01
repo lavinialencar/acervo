@@ -15,6 +15,7 @@ export const guiaPensaoPorMorte: Guia = {
   resumo: "É o benefício do INSS pra quem dependia de quem morreu. Não exige carência, mas a pessoa precisava ser segurada no dia da morte. A lei diz quem tem direito e em que ordem, o prazo pra pedir e quanto tempo dura pro cônjuge. O valor aparece no Meu INSS: a gente não faz essa conta.",
   passos: [
     {
+      id: "1-classe-conjuge-companheiro-e-filhos",
       titulo: "1ª classe: cônjuge, companheiro e filhos",
       tipoPrazo: "sem_prazo",
       descricao: "Cônjuge, companheira ou companheiro, inclusive de mesmo sexo, e filho não emancipado menor de 21 anos, ou inválido, ou com deficiência intelectual, mental ou grave. Pra essa classe, a dependência econômica é presumida: não precisa provar.",
@@ -23,6 +24,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "2-classe-os-pais-se-nao-houver-ninguem-da-1",
       titulo: "2ª classe: os pais, se não houver ninguém da 1ª",
       tipoPrazo: "sem_prazo",
       descricao: "Os pais só entram se não houver cônjuge, companheiro nem filho com direito. Eles precisam provar que dependiam economicamente de quem morreu.",
@@ -31,6 +33,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "3-classe-irmaos-se-nao-houver-pais",
       titulo: "3ª classe: irmãos, se não houver pais",
       tipoPrazo: "sem_prazo",
       descricao: "Irmão não emancipado menor de 21 anos, ou inválido, ou com deficiência intelectual, mental ou grave. Também precisa provar a dependência econômica.",
@@ -39,6 +42,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "enteado-menor-tutelado-e-menor-sob-guarda",
       titulo: "Enteado, menor tutelado e menor sob guarda",
       tipoPrazo: "sem_prazo",
       descricao: "Desde março de 2025, a lei equipara a filho o enteado, o menor sob tutela e o menor sob guarda judicial, com declaração do segurado e se eles não tiverem como se sustentar. A Emenda Constitucional 103, de 2019, fala só em enteado e menor tutelado, com dependência econômica comprovada, e a página do INSS repete isso. Não achamos norma do INSS dizendo como aplica a lei de 2025 ao menor sob guarda.",
@@ -47,6 +51,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ex-conjuge-que-recebia-pensao-alimenticia",
       titulo: "Ex-cônjuge que recebia pensão alimentícia",
       tipoPrazo: "sem_prazo",
       descricao: "O ex-cônjuge, divorciado ou separado, que recebia pensão alimentícia entra junto com a 1ª classe, em igualdade. Pela norma do INSS, ajuda financeira de qualquer forma conta como pensão alimentícia. Se a pensão alimentícia era temporária, fixada pela Justiça, a pensão por morte vai só até o fim do prazo que faltava.",
@@ -55,6 +60,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-perde-o-direito",
       titulo: "Quem perde o direito",
       tipoPrazo: "sem_prazo",
       descricao: "Perde quem foi condenado, com decisão definitiva, por homicídio doloso ou tentativa contra a pessoa que morreu, salvo absolutamente incapaz e inimputável. Perde também o cônjuge ou companheiro se a Justiça comprovar simulação ou fraude no casamento ou na união, ou que eles foram formalizados só pra gerar o benefício.",
@@ -63,6 +69,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-exige-carencia",
       titulo: "Não exige carência",
       tipoPrazo: "sem_prazo",
       descricao: "Não existe número mínimo de contribuições pra deixar pensão por morte.",
@@ -71,6 +78,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "precisava-ser-segurada-no-dia-da-morte",
       titulo: "Precisava ser segurada no dia da morte",
       tipoPrazo: "sem_prazo",
       descricao: "A pensão é devida aos dependentes de quem, no dia da morte, era segurado do INSS, estava no período de graça, que é o tempo em que a qualidade de segurado continua mesmo sem contribuir, ou recebia benefício ou já tinha direito a um.",
@@ -79,6 +87,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ja-tinha-direito-a-se-aposentar",
       titulo: "Já tinha direito a se aposentar",
       tipoPrazo: "regulamento",
       descricao: "Pela norma do INSS, há pensão mesmo se a pessoa tinha perdido a qualidade de segurado, quando já tinha cumprido todos os requisitos de uma aposentadoria até a morte, ou quando a perícia reconhece que ela tinha direito à aposentadoria por incapacidade permanente dentro do período de graça.",
@@ -87,6 +96,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vale-a-lei-da-data-da-morte",
       titulo: "Vale a lei da data da morte",
       tipoPrazo: "regulamento",
       descricao: "A regra aplicada é a que estava em vigor no dia do óbito, qualquer que seja a data do pedido.",
@@ -95,6 +105,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-90-dias-a-pensao-conta-do-dia-do-obito",
       titulo: "Até 90 dias: a pensão conta do dia do óbito",
       tipoPrazo: "legal",
       descricao: "Pedindo em até 90 dias do óbito, a pensão é paga desde o dia da morte. Vale pra todos os dependentes, menos o filho com menos de 16 anos. Pela norma do INSS, o dependente inválido ou com deficiência é tratado como maior de 16 nesse prazo.",
@@ -103,6 +114,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "filho-menor-de-16-ate-180-dias",
       titulo: "Filho menor de 16: até 180 dias",
       tipoPrazo: "legal",
       descricao: "Pro filho com menos de 16 anos, o prazo é de 180 dias do óbito pra pensão ser paga desde o dia da morte.",
@@ -111,6 +123,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "depois-do-prazo-conta-do-dia-do-pedido",
       titulo: "Depois do prazo: conta do dia do pedido",
       tipoPrazo: "legal",
       descricao: "Passado o prazo, a pensão é paga a partir do dia do pedido. O direito continua; ficam de fora só as parcelas entre o óbito e o pedido.",
@@ -119,6 +132,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "filho-que-nasce-depois-da-morte",
       titulo: "Filho que nasce depois da morte",
       tipoPrazo: "regulamento",
       descricao: "Pela norma do INSS, de agosto de 2026, o filho nascido depois do óbito tem direito à pensão a partir do nascimento, seguindo a regra dos prazos acima pro pagamento. A norma não diz se os 180 dias contam do óbito ou do nascimento.",
@@ -127,6 +141,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "outro-dependente-aparece-depois",
       titulo: "Outro dependente aparece depois",
       tipoPrazo: "sem_prazo",
       descricao: "O INSS não espera todos os possíveis dependentes pra conceder. Quem se habilita depois só recebe a partir da habilitação. Quem pede na Justiça o reconhecimento como dependente pode pedir a habilitação provisória, só pra reservar a parte; ela só é paga depois da decisão definitiva, salvo decisão judicial em contrário.",
@@ -135,6 +150,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "morte-presumida-e-desaparecimento",
       titulo: "Morte presumida e desaparecimento",
       tipoPrazo: "legal",
       descricao: "Com a morte presumida declarada pelo juiz depois de 6 meses de ausência, a pensão é provisória e conta da decisão. Em acidente, desastre ou catástrofe, com prova do desaparecimento, não precisa esperar a declaração nem os 6 meses. Se a pessoa reaparecer, a pensão para, sem devolução do que foi pago, salvo má-fé.",
@@ -143,6 +159,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "filho-e-irmao-ate-os-21-anos",
       titulo: "Filho e irmão: até os 21 anos",
       tipoPrazo: "legal",
       descricao: "A parte do filho, de quem é equiparado a filho e do irmão acaba aos 21 anos, salvo se for inválido ou tiver deficiência intelectual, mental ou grave: aí dura enquanto durar a condição. Trabalhar, inclusive como MEI, não corta a parte do dependente com deficiência intelectual, mental ou grave.",
@@ -151,6 +168,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "conjuge-4-meses-se-faltavam-18-contribuicoes-ou-2-anos-de",
       titulo: "Cônjuge: 4 meses, se faltavam 18 contribuições ou 2 anos de união",
       tipoPrazo: "legal",
       descricao: "A pensão do cônjuge ou companheiro dura 4 meses se a pessoa morreu sem ter 18 contribuições mensais, ou se o casamento ou a união tinha começado menos de 2 anos antes do óbito. Contribuições a regime próprio, de servidor, entram nas 18. Pela norma do INSS, se a pessoa já era aposentada, salvo por incapacidade permanente, as 18 contribuições não são conferidas.",
@@ -159,6 +177,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "morte-por-acidente-vale-a-tabela-pela-idade",
       titulo: "Morte por acidente: vale a tabela pela idade",
       tipoPrazo: "legal",
       descricao: "Se a morte foi por acidente de qualquer natureza, ou por doença profissional ou do trabalho, vale a tabela pela idade, mesmo sem as 18 contribuições e sem os 2 anos de união.",
@@ -167,6 +186,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-tabela-pela-idade-pra-obitos-desde-2021",
       titulo: "A tabela pela idade, pra óbitos desde 2021",
       tipoPrazo: "regulamento",
       descricao: "Com 18 contribuições e 2 anos de casamento ou união, a duração depende da idade do cônjuge no dia do óbito. Pra óbitos desde 1º de janeiro de 2021: menos de 22 anos, 3 anos; de 22 a 27, 6 anos; de 28 a 30, 10 anos; de 31 a 41, 15 anos; de 42 a 44, 20 anos; 45 anos ou mais, vitalícia. A contagem começa no dia do óbito.",
@@ -175,6 +195,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "obito-ate-31-12-2020-a-tabela-antiga-da-lei",
       titulo: "Óbito até 31/12/2020: a tabela antiga da lei",
       tipoPrazo: "legal",
       descricao: "Pra óbitos de 1º/03/2015 a 31/12/2020, vale a tabela escrita na lei: menos de 21 anos, 3 anos; de 21 a 26, 6 anos; de 27 a 29, 10 anos; de 30 a 40, 15 anos; de 41 a 43, 20 anos; 44 ou mais, vitalícia. A lei deixa o governo subir essas idades por ato do ministro, depois de pelo menos 3 anos e se a expectativa de vida aumentar; foi o que fez a portaria de 2020.",
@@ -183,6 +204,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "conjuge-invalido-ou-com-deficiencia",
       titulo: "Cônjuge inválido ou com deficiência",
       tipoPrazo: "legal",
       descricao: "Pro cônjuge ou companheiro inválido ou com deficiência, a pensão dura enquanto durar a invalidez ou a deficiência, respeitados os prazos mínimos dos 4 meses e da tabela.",
@@ -191,6 +213,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "casar-de-novo",
       titulo: "Casar de novo",
       tipoPrazo: "sem_prazo",
       descricao: "A lei e a norma do INSS listam quando a pensão acaba: morte do pensionista, 21 anos pro filho e o irmão, fim da invalidez ou da deficiência, fim do prazo do cônjuge ou da pensão alimentícia temporária, adoção do filho e perda do direito. Novo casamento ou nova união não está nessa lista. Se o novo cônjuge também morrer, a lei não deixa receber duas pensões de cônjuge do INSS: há o direito de optar pela mais vantajosa.",
@@ -199,6 +222,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cota-familiar-de-50-mais-10-pontos-por-dependente",
       titulo: "Cota familiar de 50%, mais 10 pontos por dependente",
       tipoPrazo: "sem_prazo",
       descricao: "A pensão é uma cota familiar de 50% do valor da aposentadoria que a pessoa recebia, ou da que teria se fosse aposentada por incapacidade permanente na data do óbito, mais 10 pontos percentuais por dependente, até 100%. O total é dividido em partes iguais entre os dependentes.",
@@ -207,6 +231,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-cota-que-acaba-nao-passa-pros-outros",
       titulo: "A cota que acaba não passa pros outros",
       tipoPrazo: "sem_prazo",
       descricao: "Quando um dependente perde a qualidade, a cota dele acaba e não vai pros demais. A exceção: com 5 dependentes ou mais restantes, a pensão fica em 100%. Pra óbitos até 13/11/2019, as cotas que acabavam passavam pros outros dependentes.",
@@ -215,6 +240,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-dependente-invalido-ou-com-deficiencia-100",
       titulo: "Com dependente inválido ou com deficiência: 100%",
       tipoPrazo: "sem_prazo",
       descricao: "Havendo dependente inválido ou com deficiência intelectual, mental ou grave, a pensão é de 100% da aposentadoria, até o teto do INSS; acima do teto, vale a regra dos 50% mais 10 pontos. Quando não houver mais esse dependente, o valor é recalculado pela regra dos 50% mais 10 pontos.",
@@ -223,6 +249,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-fica-abaixo-de-um-salario-minimo",
       titulo: "Não fica abaixo de um salário mínimo",
       tipoPrazo: "sem_prazo",
       descricao: "A página do INSS diz que o valor da pensão por morte não é inferior a um salário mínimo.",
@@ -231,6 +258,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-stf-manteve-essa-regra",
       titulo: "O STF manteve essa regra",
       tipoPrazo: "sem_prazo",
       descricao: "Em junho de 2023, o STF declarou constitucional a regra dos 50% mais 10 pontos, no julgamento da ADI 7051. É uma decisão de tribunal; a regra continua escrita na Emenda.",
@@ -239,6 +267,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tem-13",
       titulo: "Tem 13º",
       tipoPrazo: "sem_prazo",
       descricao: "Quem recebe pensão por morte tem direito ao abono anual, o 13º do INSS, com base no valor de dezembro.",
@@ -247,6 +276,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "duas-pensoes-de-conjuge-no-mesmo-regime-nao",
       titulo: "Duas pensões de cônjuge no mesmo regime: não",
       tipoPrazo: "sem_prazo",
       descricao: "Não dá pra receber mais de uma pensão deixada por cônjuge ou companheiro no mesmo regime de previdência. A lei garante o direito de optar pela mais vantajosa.",
@@ -255,6 +285,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pensao-com-aposentadoria-pode-com-reducao-no-outro-beneficio",
       titulo: "Pensão com aposentadoria: pode, com redução no outro benefício",
       tipoPrazo: "sem_prazo",
       descricao: "A pensão deixada por cônjuge pode ser recebida junto com uma aposentadoria, do INSS ou de regime próprio, ou com a pensão de outro regime. Recebe-se o valor inteiro do benefício mais vantajoso e uma parte de cada um dos outros, por faixas: 60% do que passar de 1 salário mínimo até 2; 40% do que passar de 2 até 3; 20% do que passar de 3 até 4; e 10% do que passar de 4. A gente não faz essa conta.",
@@ -263,6 +294,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "direito-de-antes-da-reforma-de-2019",
       titulo: "Direito de antes da reforma de 2019",
       tipoPrazo: "sem_prazo",
       descricao: "Essas restrições não valem se o direito aos dois benefícios foi adquirido antes da Emenda entrar em vigor, em 13/11/2019.",
@@ -271,6 +303,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pensao-do-conjuge-com-pensao-de-filho-pode",
       titulo: "Pensão do cônjuge com pensão de filho: pode",
       tipoPrazo: "sem_prazo",
       descricao: "A página do INSS diz que a pensão de companheiro ou cônjuge pode ser recebida junto com a pensão por morte de filho.",
@@ -279,6 +312,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pensao-com-seguro-desemprego-pode",
       titulo: "Pensão com seguro-desemprego: pode",
       tipoPrazo: "sem_prazo",
       descricao: "A lei proíbe juntar seguro-desemprego com benefício contínuo do INSS, mas abre exceção pra pensão por morte e auxílio-acidente.",
@@ -287,6 +321,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "companheiro-tem-o-mesmo-lugar-do-conjuge",
       titulo: "Companheiro tem o mesmo lugar do cônjuge",
       tipoPrazo: "sem_prazo",
       descricao: "Companheiro ou companheira é quem vivia em união estável com a pessoa, sem ser casado com ela. Fica na 1ª classe, com dependência presumida. Se a pessoa era casada com outra e esse cônjuge estava ausente, o companheiro não fica de fora: recebe a partir da habilitação, provando a dependência econômica.",
@@ -295,6 +330,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "prova-em-documento-nao-so-testemunha",
       titulo: "Prova em documento, não só testemunha",
       tipoPrazo: "legal",
       descricao: "A lei exige início de prova material da época, produzida até 24 meses antes do óbito. Só testemunha não basta, salvo força maior ou caso fortuito. Pela norma do INSS, são duas provas, e pelo menos uma tem de ser desses 24 meses; se houver só uma, o resto pode ser suprido por justificação administrativa no INSS.",
@@ -303,6 +339,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pra-tabela-pela-idade-prova-de-2-anos-de-uniao",
       titulo: "Pra tabela pela idade, prova de 2 anos de união",
       tipoPrazo: "legal",
       descricao: "Quando a duração depende dos 2 anos de união, é preciso também início de prova material de que a união existia pelo menos 2 anos antes do óbito.",
@@ -311,6 +348,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-documentos-que-servem-de-prova",
       titulo: "Os documentos que servem de prova",
       tipoPrazo: "regulamento",
       descricao: "O regulamento pede no mínimo dois documentos e dá exemplos. Outros também servem, se mostrarem o fato.",
@@ -320,6 +358,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "uniao-de-mesmo-sexo",
       titulo: "União de mesmo sexo",
       tipoPrazo: "sem_prazo",
       descricao: "A página do INSS diz que a pensão é garantida ao companheiro ou companheira do mesmo sexo, pra óbitos desde 5 de abril de 1991, atendidas as demais condições.",
@@ -328,6 +367,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-meu-inss-pela-internet",
       titulo: "No Meu INSS, pela internet",
       tipoPrazo: "sem_prazo",
       descricao: "No Meu INSS, procure \"Pensão por morte urbana\" e siga as orientações. O pedido é feito todo pela internet e é gratuito. Se o sistema estiver fora do ar, ligue 135. A resposta aparece em \"Consultar pedidos\".",
@@ -337,6 +377,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "segurado-especial-trabalhador-rural-e-pescador-artesanal",
       titulo: "Segurado especial: trabalhador rural e pescador artesanal",
       tipoPrazo: "sem_prazo",
       descricao: "Pro segurado especial, a página do INSS troca as 18 contribuições por 18 meses de atividade rural, de pesca ou extrativista. A tabela de idades é a mesma.",
@@ -345,6 +386,7 @@ export const guiaPensaoPorMorte: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "certidao-de-que-ninguem-recebe-pensao",
       titulo: "Certidão de que ninguém recebe pensão",
       tipoPrazo: "sem_prazo",
       descricao: "Quem precisa provar que nenhum dependente recebe pensão pela morte daquela pessoa pede, no Meu INSS, a certidão de inexistência de dependentes habilitados.",

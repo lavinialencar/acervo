@@ -13,6 +13,7 @@ export const guiaMudancaEndereco: Guia = {
   resumo: 'Quem precisa saber que você mudou, com que prazo, e o que a lei realmente exige.',
   passos: [
     {
+      id: 'atualizar-o-crlv-mesmo-municipio',
       titulo: 'Atualizar o CRLV, mesmo município',
       tipoPrazo: 'legal',
       descricao:
@@ -23,6 +24,7 @@ export const guiaMudancaEndereco: Guia = {
       prazoDiasAPartirDoEvento: 30,
     },
     {
+      id: 'atualizar-o-crlv-mudanca-de-municipio',
       titulo: 'Atualizar o CRLV, mudança de município',
       tipoPrazo: 'legal',
       descricao:
@@ -32,6 +34,7 @@ export const guiaMudancaEndereco: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'risco-de-multa-por-cadastro-desatualizado',
       titulo: 'Risco de multa por cadastro desatualizado',
       tipoPrazo: 'legal',
       descricao:
@@ -41,6 +44,7 @@ export const guiaMudancaEndereco: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'notificacao-vale-mesmo-com-endereco-velho',
       titulo: 'Notificação vale mesmo com endereço velho',
       tipoPrazo: 'legal',
       descricao:
@@ -50,6 +54,7 @@ export const guiaMudancaEndereco: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'transferir-o-titulo-de-eleitor',
       titulo: 'Transferir o título de eleitor',
       tipoPrazo: 'legal',
       descricao:
@@ -60,6 +65,7 @@ export const guiaMudancaEndereco: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'correios-nao-reenviam-sua-correspondencia',
       titulo: 'Correios não reenviam sua correspondência',
       tipoPrazo: 'sem_prazo',
       descricao:

@@ -3,6 +3,7 @@
 
 import { Guia } from '../types/modelo';
 import { criarPendencia } from '../db';
+import { idPendenciaDoPasso } from './passoFeito';
 
 // Núcleo do "motor de guias por evento" (docs/pesquisa/hub-vida-adulta-v1.md,
 // "Telas da v1", item 3): marcar quando o evento aconteceu gera, sozinho, as
@@ -54,7 +55,9 @@ export function prazosDoEvento(guia: Guia, dataEventoISO: string): PrazoDoEvento
       vencimento.setMonth(vencimento.getMonth() + passo.prazoMesesAPartirDoEvento);
     }
     prazos.push({
-      id: `${guia.id}-${passo.titulo}`.replace(/\s+/g, '-').toLowerCase(),
+      // Desde 01/12/2026 o id vem do id fixo do passo (guia:<guia>:<passo>),
+      // não do título: é a mesma chave do "feito" do guia.
+      id: idPendenciaDoPasso(guia.id, passo.id),
       titulo: passo.titulo,
       fonte: passo.fonte,
       tipoPrazo: passo.tipoPrazo,

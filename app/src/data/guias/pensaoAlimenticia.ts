@@ -15,6 +15,7 @@ export const guiaPensaoAlimenticia: Guia = {
   resumo: "Pensão alimentícia é pedida na Justiça, e quem não pode pagar advogado tem a Defensoria Pública. Aqui estão quem pode pedir, o que levar, como o valor é decidido, a pensão na gravidez, até quando ela vale e o que acontece quando não é paga.",
   passos: [
     {
+      id: "parentes-conjuges-e-companheiros",
       titulo: "Parentes, cônjuges e companheiros",
       tipoPrazo: "sem_prazo",
       descricao: "Parentes, cônjuges e companheiros podem pedir alimentos uns aos outros. Entre pais e filhos o dever vale nos dois sentidos. Quando o pedido é do filho, até os 16 anos ele é representado pelo pai ou pela mãe e, depois dessa idade, é assistido por eles.",
@@ -23,6 +24,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "avos-podem-ser-chamados-a-completar",
       titulo: "Avós podem ser chamados a completar",
       tipoPrazo: "sem_prazo",
       descricao: "A obrigação cai primeiro nos parentes mais próximos em grau. Se quem deve em primeiro lugar não consegue pagar tudo, os parentes do grau seguinte, como os avós, podem ser chamados a completar. Quando há mais de uma pessoa obrigada, cada uma paga na proporção dos seus recursos. Faltando ascendentes, a obrigação passa aos descendentes.",
@@ -31,6 +33,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "necessidade-de-quem-pede-possibilidade-de-quem-paga",
       titulo: "Necessidade de quem pede, possibilidade de quem paga",
       tipoPrazo: "sem_prazo",
       descricao: "A pensão é fixada na proporção das necessidades de quem pede e dos recursos de quem paga. Ela é devida quando quem pede não tem bens suficientes nem consegue se manter pelo próprio trabalho, e quem paga consegue pagar sem faltar o necessário pro próprio sustento. Depois de fixada, é atualizada por índice oficial.",
@@ -39,6 +42,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-cidade-de-quem-vai-receber",
       titulo: "Na cidade de quem vai receber",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido é feito no fórum da cidade onde mora quem vai receber a pensão.",
@@ -47,6 +51,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-advogado-com-a-defensoria-ou-pessoalmente",
       titulo: "Com advogado, com a Defensoria ou pessoalmente",
       tipoPrazo: "sem_prazo",
       descricao: "Quem pede pode ir ao juiz pessoalmente ou por advogado. Se for pessoalmente, sem advogado, o juiz indica quem vai acompanhar o pedido. A Defensoria Pública atende de graça quem não pode pagar. E quem não pode pagar as custas do processo sem prejudicar o próprio sustento tem a gratuidade só de declarar isso ao juiz.",
@@ -55,6 +60,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-contar-e-provar-no-pedido",
       titulo: "O que contar e provar no pedido",
       tipoPrazo: "sem_prazo",
       descricao: "Quem pede conta as suas necessidades e prova só o parentesco, ou a obrigação de quem deve pagar. Também informa o nome e o sobrenome de quem vai pagar, onde mora ou trabalha, a profissão, a naturalidade e quanto ganha, mais ou menos, ou os recursos que tem.",
@@ -63,6 +69,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-documentos-no-exemplo-de-sao-paulo",
       titulo: "Os documentos, no exemplo de São Paulo",
       tipoPrazo: "sem_prazo",
       descricao: "O Tribunal de Justiça de São Paulo pede, pra pensão de filho menor de 18: identidade, CPF e comprovante de residência do pai ou da mãe que está com a criança, e certidão de nascimento ou RG dos filhos. Pra pensão de cônjuge: certidão de casamento, RG, CPF e comprovante de residência. Outros estados podem pedir algo diferente.",
@@ -72,6 +79,7 @@ export const guiaPensaoAlimenticia: Guia = {
       naoVerificado: true,
     },
     {
+      id: "pensao-provisoria-logo-no-comeco",
       titulo: "Pensão provisória logo no começo",
       tipoPrazo: "sem_prazo",
       descricao: "Ao receber o pedido, o juiz já fixa alimentos provisórios, a não ser que quem pede diga que não precisa. A pensão fixada vale desde a data em que quem vai pagar foi citado.",
@@ -80,6 +88,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "acordo-feito-com-a-defensoria",
       titulo: "Acordo feito com a Defensoria",
       tipoPrazo: "sem_prazo",
       descricao: "A Defensoria também busca o acordo entre as partes. O acordo referendado pelo defensor público vale como título executivo extrajudicial: é um documento que já pode ser cobrado na Justiça.",
@@ -88,6 +97,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-os-alimentos-gravidicos-cobrem",
       titulo: "O que os alimentos gravídicos cobrem",
       tipoPrazo: "sem_prazo",
       descricao: "Cobrem as despesas a mais da gravidez, da concepção ao parto: alimentação especial, assistência médica e psicológica, exames, internações, parto, remédios e outros cuidados que o médico indicar, além de outras que o juiz considerar. O futuro pai paga a parte dele, e a grávida também contribui, na proporção dos recursos de cada um.",
@@ -96,6 +106,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-juiz-decide-com-indicios-da-paternidade",
       titulo: "O juiz decide com indícios da paternidade",
       tipoPrazo: "legal",
       descricao: "Convencido de que há indícios da paternidade, o juiz fixa os alimentos gravídicos, pesando as necessidades de quem pede e as possibilidades de quem vai pagar. Depois de citado, o futuro pai tem 5 dias pra responder.",
@@ -104,6 +115,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "depois-do-nascimento-vira-pensao-da-crianca",
       titulo: "Depois do nascimento, vira pensão da criança",
       tipoPrazo: "sem_prazo",
       descricao: "Os alimentos gravídicos duram até o nascimento. Se o bebê nasce com vida, eles viram pensão alimentícia da criança, até que um dos dois peça revisão.",
@@ -112,6 +124,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fazer-18-anos-nao-acaba-a-pensao-sozinho",
       titulo: "Fazer 18 anos não acaba a pensão sozinho",
       tipoPrazo: "sem_prazo",
       descricao: "O cancelamento da pensão do filho que fez 18 anos depende de decisão do juiz, com o filho podendo se manifestar. Pode ser no mesmo processo da pensão. Nas leis que lemos não há uma idade final fixa.",
@@ -120,6 +133,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "revisao-aumentar-diminuir-ou-acabar",
       titulo: "Revisão: aumentar, diminuir ou acabar",
       tipoPrazo: "sem_prazo",
       descricao: "Se mudar a situação financeira de quem paga ou de quem recebe, o interessado pode pedir ao juiz pra aumentar, diminuir ou acabar com a pensão. A decisão sobre pensão pode ser revista a qualquer tempo.",
@@ -128,6 +142,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-o-dever-de-pagar-acaba-pela-lei",
       titulo: "Quando o dever de pagar acaba pela lei",
       tipoPrazo: "sem_prazo",
       descricao: "O dever de pagar acaba se quem recebe se casa, entra em união estável ou em concubinato, ou tem procedimento indigno com quem paga. Já o novo casamento de quem paga não acaba a pensão fixada na sentença de divórcio.",
@@ -136,6 +151,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "3-dias-pra-pagar-provar-ou-justificar",
       titulo: "3 dias pra pagar, provar ou justificar",
       tipoPrazo: "legal",
       descricao: "A pedido de quem recebe, o juiz manda intimar pessoalmente quem deve. Ele tem 3 dias pra pagar, provar que já pagou ou justificar por que não consegue. Só um fato que torne o pagamento absolutamente impossível justifica o atraso.",
@@ -144,6 +160,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "protesto-e-prisao-de-1-a-3-meses",
       titulo: "Protesto e prisão de 1 a 3 meses",
       tipoPrazo: "legal",
       descricao: "Se não pagar nem justificar, ou se a justificativa não for aceita, o juiz manda protestar a decisão e decreta a prisão, de 1 a 3 meses, em regime fechado e separado dos presos comuns. Cumprir a prisão não apaga a dívida. Se pagar, o juiz suspende a ordem de prisão.",
@@ -152,6 +169,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-prisao-vale-pelas-3-ultimas-parcelas",
       titulo: "A prisão vale pelas 3 últimas parcelas",
       tipoPrazo: "legal",
       descricao: "A prisão pode ser pedida pela dívida de até 3 parcelas anteriores ao pedido de cobrança e das que vencerem durante o processo. Quem recebe também pode escolher a cobrança comum, com penhora, e nesse caso não há prisão.",
@@ -160,6 +178,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "desconto-direto-no-salario",
       titulo: "Desconto direto no salário",
       tipoPrazo: "sem_prazo",
       descricao: "Se quem deve é servidor público, militar, diretor ou gerente de empresa, ou empregado com carteira assinada, quem recebe pode pedir o desconto da pensão direto na folha de pagamento.",
@@ -168,6 +187,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "atraso-de-proposito-pode-virar-caso-criminal",
       titulo: "Atraso de propósito pode virar caso criminal",
       tipoPrazo: "sem_prazo",
       descricao: "Se o juiz vê que quem deve está adiando de propósito, ele avisa o Ministério Público sobre indícios do crime de abandono material.",
@@ -176,6 +196,7 @@ export const guiaPensaoAlimenticia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pensao-atrasada-2-anos-pra-cobrar-cada-parcela",
       titulo: "Pensão atrasada: 2 anos pra cobrar cada parcela",
       tipoPrazo: "legal",
       descricao: "A cobrança de cada parcela atrasada prescreve em 2 anos, contados do dia em que ela venceu. Entre pais e filhos, esse prazo não corre enquanto durar o poder familiar.",

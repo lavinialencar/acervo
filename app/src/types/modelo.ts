@@ -75,6 +75,11 @@ export interface OrgaoOficial extends No {
 // Passo de um guia por evento. Cada passo é uma Regra em espírito,
 // por isso carrega os mesmos campos de proveniência.
 export interface PassoGuia {
+  // Chave fixa do passo (01/12/2026): é por ela que o app guarda o "feito" e
+  // monta o id da pendência. Saiu do título daquele dia e não muda mais,
+  // mesmo que o título mude. Passo novo precisa de id único no guia (o teste
+  // de app/src/data/guias confere).
+  id: string;
   titulo: string;
   tipoPrazo: TipoPrazo;
   descricao: string;

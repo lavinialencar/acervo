@@ -15,6 +15,7 @@ export const guiaNomeSujo: Guia = {
   resumo: "Nome sujo é a dívida em atraso anotada num cadastro de proteção ao crédito. A lei põe um limite de tempo, exige aviso antes da anotação e dá prazo pra ela sair depois do pagamento. Aqui estão as regras, cada uma com a fonte.",
   passos: [
     {
+      id: "no-maximo-5-anos",
       titulo: "No máximo 5 anos",
       tipoPrazo: "legal",
       descricao: "A lei proíbe que o cadastro guarde informação negativa de um período maior que 5 anos. O STJ confirma: a anotação pode ficar até 5 anos, no máximo. A lei e a súmula não dizem de que data esses 5 anos são contados.",
@@ -23,6 +24,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cobranca-prescrita-nao-pode-atrapalhar-seu-credito",
       titulo: "Cobrança prescrita não pode atrapalhar seu crédito",
       tipoPrazo: "legal",
       descricao: "Toda dívida tem um prazo pra ser cobrada. Quando ele acaba, a lei chama isso de prescrição. Depois da prescrição, os cadastros de proteção ao crédito não podem passar nenhuma informação que impeça ou dificulte você conseguir crédito.",
@@ -31,6 +33,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-prazo-de-prescricao-depende-da-divida",
       titulo: "O prazo de prescrição depende da dívida",
       tipoPrazo: "legal",
       descricao: "O Código Civil diz que prescreve em 5 anos a cobrança de dívida de valor certo que esteja num documento, público ou particular. Quando a lei não fixa um prazo menor, a regra geral é de 10 anos. A gente não conferiu o prazo de cada tipo de dívida.",
@@ -39,6 +42,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-aviso-tem-que-ser-por-escrito",
       titulo: "O aviso tem que ser por escrito",
       tipoPrazo: "legal",
       descricao: "Se você não pediu pra ser cadastrado, a abertura do cadastro com seus dados precisa ser comunicada a você por escrito.",
@@ -47,6 +51,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-avisa-e-a-empresa-do-cadastro",
       titulo: "Quem avisa é a empresa do cadastro",
       tipoPrazo: "sem_prazo",
       descricao: "Pelo STJ, a obrigação de avisar é de quem mantém o cadastro de proteção ao crédito, e o aviso vem antes da anotação. O CDC e as súmulas não fixam um número de dias de antecedência.",
@@ -55,6 +60,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-carta-nao-precisa-ter-aviso-de-recebimento",
       titulo: "A carta não precisa ter aviso de recebimento",
       tipoPrazo: "sem_prazo",
       descricao: "O STJ diz que a carta que avisa da negativação não precisa ser enviada com AR, o aviso de recebimento dos Correios.",
@@ -63,6 +69,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-credor-tem-5-dias-uteis-pra-tirar-o-nome",
       titulo: "O credor tem 5 dias úteis pra tirar o nome",
       tipoPrazo: "regulamento",
       descricao: "Depois que a dívida foi paga por inteiro, cabe ao credor, e não a você, tirar a anotação do cadastro de inadimplentes. O prazo é de 5 dias úteis a partir do pagamento. Essa regra vem de uma súmula do STJ, o resumo do entendimento do tribunal.",
@@ -71,6 +78,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "voce-pode-exigir-a-correcao-na-hora",
       titulo: "Você pode exigir a correção na hora",
       tipoPrazo: "legal",
       descricao: "Achou informação errada sobre você? Você pode exigir a correção imediata. Quem mantém o cadastro tem 5 dias úteis pra avisar da correção quem recebeu a informação errada.",
@@ -79,6 +87,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-corrigir-e-crime",
       titulo: "Não corrigir é crime",
       tipoPrazo: "sem_prazo",
       descricao: "Deixar de corrigir na hora uma informação que sabe, ou deveria saber, que está errada é crime previsto no Código de Defesa do Consumidor.",
@@ -87,6 +96,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "anotacao-errada-e-indenizacao",
       titulo: "Anotação errada e indenização",
       tipoPrazo: "sem_prazo",
       descricao: "Se já existia outra anotação correta no seu nome, o STJ diz que a anotação errada não dá direito a indenização por dano moral. O direito de pedir o cancelamento da anotação errada continua.",
@@ -95,6 +105,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "voce-tem-direito-de-ver-o-que-o-cadastro-guarda",
       titulo: "Você tem direito de ver o que o cadastro guarda",
       tipoPrazo: "sem_prazo",
       descricao: "A lei garante acesso a tudo o que os cadastros guardam sobre você e também à origem de cada informação. Impedir ou dificultar esse acesso é crime.",
@@ -103,6 +114,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "registrato-suas-dividas-com-bancos-de-graca",
       titulo: "Registrato: suas dívidas com bancos, de graça",
       tipoPrazo: "sem_prazo",
       descricao: "O Registrato, do Banco Central, reúne o que os bancos e financeiras informam ao BC: suas dívidas e se estão em dia ou em atraso, em quais bancos você tem ou teve conta, suas chaves Pix e cheques sem fundo. O serviço é gratuito. Pra entrar, você precisa de conta gov.br nível prata ou ouro, com verificação em duas etapas.",
@@ -111,6 +123,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aberto-sem-voce-pedir-com-aviso-em-ate-30-dias",
       titulo: "Aberto sem você pedir, com aviso em até 30 dias",
       tipoPrazo: "legal",
       descricao: "A lei autoriza abrir o cadastro positivo sem pedido seu. Depois de abrir, a empresa tem até 30 dias pra te avisar, sem custo, e o aviso tem que dizer como cancelar.",
@@ -119,6 +132,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cancelar-ou-reabrir-e-de-graca",
       titulo: "Cancelar ou reabrir é de graça",
       tipoPrazo: "sem_prazo",
       descricao: "Você pode pedir o cancelamento ou a reabertura do cadastro positivo quando quiser. O pedido é gratuito.",
@@ -127,6 +141,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "consulta-gratuita-entregue-em-ate-10-dias",
       titulo: "Consulta gratuita, entregue em até 10 dias",
       tipoPrazo: "legal",
       descricao: "Você pode ver de graça, sem precisar justificar, tudo o que está lá, inclusive o histórico e a nota de crédito, o score. A empresa tem até 10 dias pra entregar essas informações.",
@@ -135,6 +150,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "erro-corrigido-em-ate-10-dias-em-todos-os-cadastros",
       titulo: "Erro corrigido em até 10 dias, em todos os cadastros",
       tipoPrazo: "legal",
       descricao: "Informação errada pode ser contestada. A correção ou o cancelamento tem que sair em até 10 dias, em todos os bancos de dados que receberam aquela informação.",
@@ -143,6 +159,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cobranca-sem-ameaca-nem-constrangimento",
       titulo: "Cobrança sem ameaça nem constrangimento",
       tipoPrazo: "sem_prazo",
       descricao: "Quem cobra não pode expor você ao ridículo, nem constranger ou ameaçar. Usar ameaça, coação, mentira ou atrapalhar seu trabalho, descanso ou lazer pra cobrar uma dívida é crime.",
@@ -151,6 +168,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-cobranca-tem-que-dizer-quem-cobra",
       titulo: "A cobrança tem que dizer quem cobra",
       tipoPrazo: "sem_prazo",
       descricao: "Todo documento de cobrança precisa trazer o nome, o endereço e o CPF ou CNPJ de quem forneceu o produto ou serviço.",
@@ -159,6 +177,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pagou-um-valor-cobrado-a-mais-devolucao-em-dobro",
       titulo: "Pagou um valor cobrado a mais: devolução em dobro",
       tipoPrazo: "sem_prazo",
       descricao: "Quem é cobrado por um valor indevido e paga tem direito a receber de volta o dobro do que pagou a mais, com correção monetária e juros. A exceção é o engano justificável de quem cobrou.",
@@ -167,6 +186,7 @@ export const guiaNomeSujo: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "muitas-dividas-o-pedido-de-repactuacao",
       titulo: "Muitas dívidas: o pedido de repactuação",
       tipoPrazo: "legal",
       descricao: "Quando a pessoa, de boa-fé, não consegue pagar todas as dívidas de consumo sem comprometer o mínimo pra viver, a lei chama isso de superendividamento. Ela pode pedir ao juiz uma audiência com todos os credores e propor um plano de pagamento de até 5 anos. Os órgãos públicos de defesa do consumidor também podem fazer essa fase de conciliação.",

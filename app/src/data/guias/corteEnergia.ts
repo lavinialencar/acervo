@@ -15,6 +15,7 @@ export const guiaCorteEnergia: Guia = {
   resumo: "Pela regra da ANEEL, a distribuidora só corta a luz por conta atrasada depois de avisar com pelo menos 15 dias, em dia útil, das 8h às 18h. A lei proíbe começar o corte na sexta, no fim de semana, em feriado e na véspera. Passados 90 dias do vencimento, o corte por aquela conta não pode mais ser feito. Paga a conta, a religação normal tem prazo de 24 horas na cidade e 48 no campo.",
   passos: [
     {
+      id: "aviso-com-pelo-menos-15-dias-de-antecedencia",
       titulo: "Aviso com pelo menos 15 dias de antecedência",
       tipoPrazo: "regulamento",
       descricao: "Por falta de pagamento da conta, a distribuidora só pode cortar a energia depois de notificar você com pelo menos 15 dias de antecedência.",
@@ -23,6 +24,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-aviso-diz-a-partir-de-que-dia-pode-cortar",
       titulo: "O aviso diz a partir de que dia pode cortar",
       tipoPrazo: "sem_prazo",
       descricao: "A notificação tem de dizer o dia a partir do qual o corte pode ser feito. A lei também manda avisar antes que o serviço será desligado por falta de pagamento e a partir de que dia, com o desligamento em horário comercial.",
@@ -31,6 +33,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-carta-ou-em-destaque-na-conta",
       titulo: "Por carta ou em destaque na conta",
       tipoPrazo: "regulamento",
       descricao: "A distribuidora escolhe como avisar: por documento escrito, específico e com entrega comprovada, ou impresso em destaque na própria conta de luz.",
@@ -39,6 +42,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-aviso-a-religacao-nao-e-cobrada",
       titulo: "Sem aviso, a religação não é cobrada",
       tipoPrazo: "sem_prazo",
       descricao: "A lei diz que a taxa de religação não é devida se a distribuidora não fez a notificação prévia, e que isso gera multa pra concessionária, conforme regulamento.",
@@ -47,6 +51,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "corte-na-hora-so-em-emergencia",
       titulo: "Corte na hora só em emergência",
       tipoPrazo: "regulamento",
       descricao: "Na falta de pagamento, o aviso vem antes. O corte imediato fica pra situação de emergência, quando há risco iminente de dano a pessoas, bens ou à rede, e a distribuidora tem de informar o motivo por escrito.",
@@ -55,6 +60,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mostrou-o-comprovante-pra-equipe-o-corte-nao-pode-ser-feito",
       titulo: "Mostrou o comprovante pra equipe: o corte não pode ser feito",
       tipoPrazo: "regulamento",
       descricao: "Se você apresenta o comprovante de pagamento da dívida à equipe que veio cortar, o corte não pode ser feito.",
@@ -63,6 +69,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-cortou-depois-do-aviso-alerta-nas-contas-seguintes",
       titulo: "Não cortou depois do aviso: alerta nas contas seguintes",
       tipoPrazo: "regulamento",
       descricao: "Se a distribuidora avisou e não cortou, ela tem de pôr em destaque nas contas seguintes que o corte ainda pode acontecer, dentro do prazo de 90 dias.",
@@ -71,6 +78,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "so-em-dia-util-das-8h-as-18h",
       titulo: "Só em dia útil, das 8h às 18h",
       tipoPrazo: "regulamento",
       descricao: "O corte por falta de pagamento só pode ser feito das 8h às 18h. O contrato de adesão que vem na resolução fala em dias úteis.",
@@ -79,6 +87,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nunca-na-sexta-no-fim-de-semana-em-feriado-ou-na-vespera",
       titulo: "Nunca na sexta, no fim de semana, em feriado ou na véspera",
       tipoPrazo: "legal",
       descricao: "A lei proíbe começar o corte por falta de pagamento na sexta-feira, no sábado, no domingo, em feriado ou no dia anterior a feriado. A resolução da ANEEL diz o mesmo.",
@@ -87,6 +96,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "passados-90-dias-da-conta-vencida-nao-pode-cortar-por-ela",
       titulo: "Passados 90 dias da conta vencida, não pode cortar por ela",
       tipoPrazo: "regulamento",
       descricao: "O corte por uma conta não paga é proibido depois de 90 dias, contados da data da conta vencida. Só pode passar disso se a distribuidora provar que foi impedida por ordem judicial ou outro motivo justificável; nesse caso, a contagem para durante o impedimento.",
@@ -95,6 +105,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "conta-antiga-pode-ser-cobrada-por-ate-60-meses",
       titulo: "Conta antiga pode ser cobrada por até 60 meses",
       tipoPrazo: "regulamento",
       descricao: "A distribuidora pode cobrar uma conta em atraso por até 60 meses. Cobrar não é o mesmo que cortar: o corte por aquela conta segue o limite de 90 dias.",
@@ -103,6 +114,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "multa-e-juros-do-atraso-tem-teto",
       titulo: "Multa e juros do atraso têm teto",
       tipoPrazo: "regulamento",
       descricao: "No atraso, a distribuidora pode cobrar multa de até 2%, correção pelo IPCA e juros de 1% ao mês, proporcionais aos dias. Conta que vence em sábado, domingo ou feriado e é paga no primeiro dia útil seguinte não está atrasada. A gente não faz essa conta.",
@@ -111,6 +123,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "religacao-normal-24-horas-na-cidade-48-no-campo",
       titulo: "Religação normal: 24 horas na cidade, 48 no campo",
       tipoPrazo: "regulamento",
       descricao: "Depois do pagamento, a distribuidora tem até 24 horas pra religar em área urbana e até 48 horas em área rural, contadas sem interrupção.",
@@ -119,6 +132,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-prazo-conta-de-quando-o-pagamento-e-informado",
       titulo: "O prazo conta de quando o pagamento é informado",
       tipoPrazo: "regulamento",
       descricao: "A contagem começa com a comunicação do pagamento, com a baixa da dívida no sistema da distribuidora ou com o seu pedido, se isso acontecer em dia útil, das 8h às 18h. Fora disso, começa às 8h do dia útil seguinte. Se o pagamento não aparecer no sistema, você mostra o comprovante.",
@@ -127,6 +141,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "de-urgencia-4-horas-na-cidade-8-no-campo-onde-existir",
       titulo: "De urgência: 4 horas na cidade, 8 no campo, onde existir",
       tipoPrazo: "regulamento",
       descricao: "A religação de urgência é opcional pra distribuidora. Onde ela oferece, o prazo é de 4 horas em área urbana e 8 horas em área rural.",
@@ -135,6 +150,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-religacao-e-cobrada-e-fora-do-prazo-muda",
       titulo: "A religação é cobrada, e fora do prazo muda",
       tipoPrazo: "regulamento",
       descricao: "A religação normal e a de urgência são cobradas pelos valores aprovados pela ANEEL pra cada distribuidora. Se passar do prazo, a distribuidora credita uma compensação; na normal fora do prazo, não cobra a religação; na de urgência fora do prazo, cobra o valor da normal se ainda estiver dentro do prazo desta.",
@@ -143,6 +159,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "religar-por-conta-propria-leva-a-novo-corte",
       titulo: "Religar por conta própria leva a novo corte",
       tipoPrazo: "regulamento",
       descricao: "Religar a energia sem a distribuidora leva a novo corte imediato e pode gerar cobrança do custo administrativo de inspeção.",
@@ -151,6 +168,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-o-corte-e-indevido",
       titulo: "Quando o corte é indevido",
       tipoPrazo: "regulamento",
       descricao: "O corte é indevido se a conta foi paga até a data limite que estava no aviso, ou se a distribuidora não seguiu as regras da resolução, como o aviso, os dias e os horários.",
@@ -159,6 +177,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "religacao-em-4-horas-sem-cobranca",
       titulo: "Religação em 4 horas, sem cobrança",
       tipoPrazo: "regulamento",
       descricao: "No corte indevido, a distribuidora tem 4 horas pra religar, contadas de quando ela constata ou de quando você avisa, em qualquer dia e horário. Ela não pode cobrar a religação e tem de creditar uma compensação na conta. A gente não calcula esse valor.",
@@ -167,6 +186,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-distribuidora-faz-o-cadastro-de-imediato",
       titulo: "A distribuidora faz o cadastro de imediato",
       tipoPrazo: "regulamento",
       descricao: "A distribuidora tem de cadastrar de imediato a pessoa da casa que usa equipamento de autonomia limitada, vital pra preservar a vida e dependente de energia elétrica.",
@@ -175,6 +195,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "casa-cadastrada-aviso-escrito-com-entrega-comprovada",
       titulo: "Casa cadastrada: aviso escrito, com entrega comprovada",
       tipoPrazo: "regulamento",
       descricao: "Se a casa está cadastrada, o aviso de corte não pode vir só impresso na conta: tem de ser escrito, específico e com entrega comprovada. Não achamos lei federal que proíba o corte por falta de pagamento nesse caso.",
@@ -183,6 +204,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tarifa-social-com-renda-de-ate-3-salarios-minimos",
       titulo: "Tarifa Social com renda de até 3 salários mínimos",
       tipoPrazo: "sem_prazo",
       descricao: "Também tem direito à Tarifa Social a família do Cadastro Único com renda mensal de até 3 salários mínimos em que alguém tem doença cujo tratamento exige o uso contínuo de aparelho que funciona com energia elétrica, nos termos do regulamento.",
@@ -191,6 +213,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-tem-direito-a-tarifa-social",
       titulo: "Quem tem direito à Tarifa Social",
       tipoPrazo: "sem_prazo",
       descricao: "Tem direito a casa de família inscrita no Cadastro Único com renda de até meio salário mínimo por pessoa, ou a casa onde mora alguém que recebe o BPC. Vale pra uma casa só por família.",
@@ -199,6 +222,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "100-de-desconto-ate-80-kwh-por-mes",
       titulo: "100% de desconto até 80 kWh por mês",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Lei 15.235/2025, publicada em 09/10/2025, a Tarifa Social dá desconto de 100% na parte do consumo de até 80 kWh por mês, e nenhum desconto no que passar disso. Indígenas e quilombolas do Cadastro Único que se encaixam na regra também têm 100% até 80 kWh. O valor da sua conta está na fatura: a gente não faz essa conta.",
@@ -207,6 +231,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "renda-de-meio-a-1-salario-minimo-por-pessoa-isencao-da-cde",
       titulo: "Renda de meio a 1 salário mínimo por pessoa: isenção da CDE",
       tipoPrazo: "sem_prazo",
       descricao: "Desde 01/01/2026, a família do Cadastro Único com renda por pessoa acima de meio e até 1 salário mínimo fica isenta, numa casa só, das quotas anuais da CDE (Conta de Desenvolvimento Energético) no consumo de até 120 kWh por mês.",
@@ -215,6 +240,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-inclusao-e-automatica-pelo-cadastro-unico",
       titulo: "A inclusão é automática pelo Cadastro Único",
       tipoPrazo: "sem_prazo",
       descricao: "O governo e as distribuidoras têm de cruzar o Cadastro Único e incluir automaticamente como beneficiário quem se encaixa nos critérios.",
@@ -223,6 +249,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mudou-de-casa-informar-o-endereco-novo",
       titulo: "Mudou de casa: informar o endereço novo",
       tipoPrazo: "sem_prazo",
       descricao: "Quem tem a Tarifa Social e muda de casa tem de informar o endereço novo à distribuidora, sob pena de perder o benefício.",
@@ -231,6 +258,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "baixa-renda-corte-so-30-dias-depois-do-vencimento",
       titulo: "Baixa renda: corte só 30 dias depois do vencimento",
       tipoPrazo: "regulamento",
       descricao: "Na casa com Tarifa Social, entre o vencimento da conta e o corte tem de haver pelo menos 30 dias.",
@@ -239,6 +267,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "baixa-renda-parcelamento-obrigatorio-se-voce-pedir",
       titulo: "Baixa renda: parcelamento obrigatório, se você pedir",
       tipoPrazo: "regulamento",
       descricao: "Na casa com Tarifa Social, a distribuidora é obrigada a parcelar, se você pedir, a dívida que ainda não foi parcelada antes, em pelo menos 3 parcelas, na conta de luz ou por outro meio que você pedir. Pros outros consumidores, parcelar é escolha da distribuidora. Quem parcela pode antecipar, com redução proporcional dos juros.",
@@ -247,6 +276,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "divida-de-outra-pessoa-nao-trava-ligacao-troca-de-nome-nem",
       titulo: "Dívida de outra pessoa não trava ligação, troca de nome nem religação",
       tipoPrazo: "regulamento",
       descricao: "Ao pedir ligação nova, troca de titular ou religação, a distribuidora não pode exigir que você pague dívida que é de outra pessoa, nem fazer você assinar termo assumindo essa dívida, como confissão de dívida, nem passar a dívida de outra pessoa pro seu nome no sistema. O contrato de adesão da ANEEL diz que você responde só pelas dívidas da sua unidade ou ligadas a você.",
@@ -255,6 +285,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-excecao-empresa-que-compra-o-comercio",
       titulo: "A exceção: empresa que compra o comércio",
       tipoPrazo: "regulamento",
       descricao: "A regra não vale quando a distribuidora prova que uma empresa comprou o comércio ou o estabelecimento e continuou a mesma atividade, com o mesmo nome ou outro.",
@@ -263,6 +294,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-pode-ser-cobrado-divida-sua",
       titulo: "O que pode ser cobrado: dívida sua",
       tipoPrazo: "regulamento",
       descricao: "Na ligação nova ou na troca de titular, a distribuidora pode exigir dívida que seja do novo titular. Na religação, pode exigir dívida do titular daquela unidade. Se cobrar o que a regra proíbe, tem de devolver em dobro, com correção e juros.",
@@ -271,6 +303,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pra-passar-a-conta-pro-seu-nome",
       titulo: "Pra passar a conta pro seu nome",
       tipoPrazo: "regulamento",
       descricao: "A ANEEL lista o que a distribuidora pede pra trocar o nome na conta de luz.",
@@ -280,6 +313,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "primeiro-na-distribuidora-com-protocolo",
       titulo: "Primeiro na distribuidora, com protocolo",
       tipoPrazo: "regulamento",
       descricao: "A distribuidora tem de resolver a reclamação em até 5 dias úteis, contados do protocolo, ou em até 10 dias úteis quando precisa de visita técnica. Se negar, tem de explicar por escrito as razões e dizer que você pode reclamar na Ouvidoria.",
@@ -288,6 +322,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "depois-na-ouvidoria-da-distribuidora",
       titulo: "Depois, na Ouvidoria da distribuidora",
       tipoPrazo: "regulamento",
       descricao: "Se o prazo venceu ou você discorda da solução, dá pra reclamar na Ouvidoria da distribuidora, que atende por telefone gratuito pelo menos das 8h às 18h, em dias úteis. Ela tem até 10 dias úteis pra dizer o que fez e avisar que, se a discordância continuar, você pode procurar a agência estadual ou a ANEEL.",
@@ -296,6 +331,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-ultimo-na-agencia-estadual-ou-na-aneel",
       titulo: "Por último, na agência estadual ou na ANEEL",
       tipoPrazo: "regulamento",
       descricao: "Sem Ouvidoria na distribuidora, com o prazo dela vencido ou se você discorda da resposta, a reclamação vai pra agência estadual conveniada ou, onde não houver, pra ANEEL. A página da ANEEL pra reclamar da distribuidora leva ao Consumidor.gov.br.",
@@ -304,6 +340,7 @@ export const guiaCorteEnergia: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reclamou-de-cobranca-de-diferenca-sem-corte-por-ela-ate-a",
       titulo: "Reclamou de cobrança de diferença: sem corte por ela até a resposta",
       tipoPrazo: "regulamento",
       descricao: "Se você reclamou de uma cobrança de diferença de faturamento apurada pela distribuidora até a data limite do aviso de corte, ela não pode cortar por essa dívida nem exigir o pagamento dela pra fazer serviço até a Ouvidoria responder. As outras contas continuam devidas.",

@@ -85,6 +85,18 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       criado_em TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_arquivos_no ON arquivos (no_id);
+
+    -- Passo feito no guia (01/12/2026, decisão B do coordenador): só pro
+    -- passo SEM prazo com data. Passo com prazo vive na pendência (concluída
+    -- = feito), nunca nos dois lugares. Desmarcar deixa feito_em nulo, com
+    -- atualizado_em novo, pra o sync saber que desmarcou.
+    CREATE TABLE IF NOT EXISTS passos_feitos (
+      guia_id TEXT NOT NULL,
+      passo_id TEXT NOT NULL,
+      feito_em TEXT,
+      atualizado_em TEXT NOT NULL,
+      PRIMARY KEY (guia_id, passo_id)
+    );
   `);
 
   // Coluna nova em banco que já existia antes de 25/11/2026 (detalhe da
@@ -195,6 +207,13 @@ export async function concluirPendencia(id: string): Promise<void> {
   ]);
 }
 
+// Desmarcar um passo feito que tem prazo reabre a pendência dele.
+export async function reabrirPendencia(id: string): Promise<void> {
+  const db = await getDb();
+  const agora = new Date().toISOString();
+  await db.runAsync(`UPDATE pendencias SET concluida_em = NULL, atualizado_em = ? WHERE id = ?`, [agora, id]);
+}
+
 export async function adiarPendencia(id: string, novaDataIso: string): Promise<void> {
   const db = await getDb();
   const agora = new Date().toISOString();
@@ -260,7 +279,7 @@ export interface FichaEmergenciaRow {
 export async function apagarTodosOsDados(): Promise<void> {
   const db = await getDb();
   await db.execAsync(
-    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config;'
+    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config; DELETE FROM passos_feitos;'
   );
 }
 
@@ -280,3 +299,46 @@ export async function salvarFichaEmergencia(ativa: boolean, dados: Record<string
     [ativa ? 1 : 0, JSON.stringify(dados), new Date().toISOString()]
   );
 }
+
+// Passos feitos sem prazo (tabela passos_feitos). Ver app/src/logic/passoFeito.ts
+// pra regra de qual lugar guarda cada passo.
+export interface PassoFeitoRow {
+  guia_id: string;
+  passo_id: string;
+  feito_em: string | null;
+  atualizado_em: string;
+}
+
+export async function listarPassosFeitos(guiaId?: string): Promise<PassoFeitoRow[]> {
+  const db = await getDb();
+  return guiaId
+    ? db.getAllAsync<PassoFeitoRow>('SELECT * FROM passos_feitos WHERE guia_id = ?', [guiaId])
+    : db.getAllAsync<PassoFeitoRow>('SELECT * FROM passos_feitos');
+}
+
+export async function gravarPassoFeito(guiaId: string, passoId: string, feito: boolean, agora: Date = new Date()): Promise<void> {
+  const db = await getDb();
+  const iso = agora.toISOString();
+  await db.runAsync(
+    `INSERT OR REPLACE INTO passos_feitos (guia_id, passo_id, feito_em, atualizado_em) VALUES (?, ?, ?, ?)`,
+    [guiaId, passoId, feito ? iso : null, iso]
+  );
+}
+
+// Vindo da cópia ou do sync: só grava se for mais novo que o daqui
+// (last-write-wins por atualizado_em, como a pendência).
+export async function aplicarPassoFeitoDeFora(r: PassoFeitoRow): Promise<boolean> {
+  if (!r?.guia_id || !r.passo_id || !r.atualizado_em) return false;
+  const db = await getDb();
+  const local = await db.getFirstAsync<{ atualizado_em: string }>(
+    'SELECT atualizado_em FROM passos_feitos WHERE guia_id = ? AND passo_id = ?',
+    [r.guia_id, r.passo_id]
+  );
+  if (local && local.atualizado_em >= r.atualizado_em) return false;
+  await db.runAsync(
+    `INSERT OR REPLACE INTO passos_feitos (guia_id, passo_id, feito_em, atualizado_em) VALUES (?, ?, ?, ?)`,
+    [r.guia_id, r.passo_id, r.feito_em ?? null, r.atualizado_em]
+  );
+  return true;
+}
+

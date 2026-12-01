@@ -16,6 +16,7 @@ export const guiaTituloEleitor: Guia = {
   perguntaData: "Qual foi o dia do turno em que você faltou?",
   passos: [
     {
+      id: "quem-e-obrigado-e-quem-pode-tirar",
       titulo: "Quem é obrigado e quem pode tirar",
       tipoPrazo: "sem_prazo",
       descricao: "Tirar o título e votar são obrigatórios a partir dos 18 anos. São facultativos pra quem tem 16 ou 17 anos, pra quem tem mais de 70 e pra quem não é alfabetizado. Estrangeiros não podem tirar título, nem os conscritos durante o serviço militar obrigatório.",
@@ -24,6 +25,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-multa-se-pedir-a-tempo-depois-dos-19-anos",
       titulo: "Sem multa se pedir a tempo depois dos 19 anos",
       tipoPrazo: "legal",
       descricao: "Quem nasceu brasileiro e não tira o título até os 19 anos fica sujeito a multa. O naturalizado tem 1 ano depois de receber a nacionalidade. A lei dispensa a multa de quem pede a inscrição até o 101º dia antes da primeira eleição depois de completar 19 anos.",
@@ -32,6 +34,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-documento-que-a-lei-pede",
       titulo: "O documento que a lei pede",
       tipoPrazo: "sem_prazo",
       descricao: "A lei de 1985 diz que o pedido de inscrição vai com um destes documentos: carteira de identidade, certificado de quitação do serviço militar, carteira de conselho profissional, certidão do registro civil que mostre a idade, instrumento público que mostre a idade mínima de 18 anos e a qualificação, ou documento que mostre a nacionalidade brasileira. A lista que a Justiça Eleitoral pede hoje está em resolução do TSE, que não conseguimos abrir.",
@@ -40,6 +43,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-cadastro-fecha-150-dias-antes-da-eleicao",
       titulo: "O cadastro fecha 150 dias antes da eleição",
       tipoPrazo: "legal",
       descricao: "Nenhum pedido de título novo ou de transferência é recebido nos 150 dias antes de uma eleição.",
@@ -48,6 +52,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-pedir-autoatendimento-eleitoral-ou-cartorio",
       titulo: "Onde pedir: Autoatendimento Eleitoral ou cartório",
       tipoPrazo: "sem_prazo",
       descricao: "Segundo a Agência Brasil, o primeiro título é pedido pelo Autoatendimento Eleitoral, no portal do TSE, ou num cartório eleitoral. Pela internet, você escolhe o serviço, preenche o requerimento e anexa os documentos. Em alguns casos, a Justiça Eleitoral pede que a pessoa vá ao cartório. O cadastro ficou fechado desde 7 de maio de 2026, por causa da eleição, e reabriu em 3 de novembro de 2026. Não conseguimos abrir as páginas do TSE pra confirmar.",
@@ -57,6 +62,7 @@ export const guiaTituloEleitor: Guia = {
       naoVerificado: true,
     },
     {
+      id: "60-dias-pra-justificar",
       titulo: "60 dias pra justificar",
       tipoPrazo: "legal",
       descricao: "A Lei 6.091/1974 dá 60 dias pra quem faltou por estar fora do seu domicílio eleitoral justificar a falta ao juiz eleitoral da sua zona. O Código Eleitoral, de 1965, fala em 30 dias depois da eleição.",
@@ -66,6 +72,7 @@ export const guiaTituloEleitor: Guia = {
       prazoDiasAPartirDoEvento: 60,
     },
     {
+      id: "estava-no-exterior-30-dias-depois-de-voltar",
       titulo: "Estava no exterior: 30 dias depois de voltar",
       tipoPrazo: "legal",
       descricao: "Quem estava fora do país no dia da eleição tem 30 dias, contados da volta ao Brasil, pra justificar.",
@@ -74,6 +81,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "como-justificar-e-pagar-a-multa",
       titulo: "Como justificar e pagar a multa",
       tipoPrazo: "sem_prazo",
       descricao: "Segundo a Agência Senado e a Agência Brasil, depois da eleição a justificativa é feita pelo app e-Título, pelo Autoatendimento Eleitoral nos sites da Justiça Eleitoral ou no cartório eleitoral, com documento que comprove o motivo da falta, como atestado médico ou comprovante de viagem. Quem decide se aceita é o juiz eleitoral. O prazo divulgado é de 60 dias depois de cada turno, e cada turno tem a sua justificativa. Pra eleição de 2026, as duas agências informam, citando o TSE, os prazos de 3 de dezembro de 2026 pro 1º turno e 8 de janeiro de 2027 pro 2º. A multa pode ser paga pelos mesmos canais.",
@@ -84,6 +92,7 @@ export const guiaTituloEleitor: Guia = {
       naoVerificado: true,
     },
     {
+      id: "nao-justificou-multa-aplicada-pelo-juiz",
       titulo: "Não justificou: multa aplicada pelo juiz",
       tipoPrazo: "sem_prazo",
       descricao: "Quem não vota e não justifica fica sujeito a multa, aplicada pelo juiz eleitoral. O Código Eleitoral, de 1965, fala em 3% a 10% sobre o salário mínimo da região. Não lemos a norma do TSE que diz o valor cobrado hoje, por isso o guia não traz número.",
@@ -92,6 +101,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-voce-nao-consegue-fazer",
       titulo: "O que você não consegue fazer",
       tipoPrazo: "sem_prazo",
       descricao: "Sem prova de que votou, justificou ou pagou a multa da última eleição, a lei impede: fazer inscrição ou tomar posse em concurso público; receber o salário de cargo ou emprego público referente ao segundo mês depois da eleição; participar de concorrência pública do governo; tirar passaporte ou carteira de identidade; renovar matrícula em escola ou faculdade oficial ou fiscalizada pelo governo; e qualquer ato que exija quitação do serviço militar ou do Imposto de Renda. Quem tem 18 anos ou mais e não tirou o título fica com os mesmos impedimentos.",
@@ -100,6 +110,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "emprestimo-em-banco-publico-saiu-da-lista",
       titulo: "Empréstimo em banco público saiu da lista",
       tipoPrazo: "sem_prazo",
       descricao: "Até 2023, a lista também impedia pegar empréstimo em banco do governo, como as caixas econômicas, e fazer contrato com essas entidades. Esse item foi revogado pela Lei 14.690/2023.",
@@ -108,6 +119,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-exterior-o-passaporte-nao-trava",
       titulo: "No exterior, o passaporte não trava",
       tipoPrazo: "sem_prazo",
       descricao: "O impedimento do passaporte não vale pro eleitor no exterior que pede passaporte novo pra se identificar e voltar ao Brasil.",
@@ -116,6 +128,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-a-certidao-de-quitacao-mostra",
       titulo: "O que a certidão de quitação mostra",
       tipoPrazo: "sem_prazo",
       descricao: "A certidão de quitação eleitoral cobre só isto: estar em pleno gozo dos direitos políticos, ter votado regularmente, ter atendido às convocações da Justiça Eleitoral pra trabalhar na eleição, não ter multa eleitoral definitiva sem pagar e ter apresentado contas de campanha eleitoral.",
@@ -124,6 +137,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-tirar-a-certidao",
       titulo: "Onde tirar a certidão",
       tipoPrazo: "sem_prazo",
       descricao: "A Polícia Federal orienta consultar a situação eleitoral no site do TSE e salvar a certidão emitida lá. Ela aceita como prova o comprovante de votação, de justificativa ou de multa paga, e o título ou e-Título emitido depois da última eleição. Sem nada disso, a orientação da PF é procurar um cartório eleitoral. Não encontramos o serviço da certidão no portal gov.br.",
@@ -132,6 +146,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "3-eleicoes-seguidas-sem-votar-nem-justificar",
       titulo: "3 eleições seguidas sem votar nem justificar",
       tipoPrazo: "legal",
       descricao: "A inscrição é cancelada quando a pessoa não vota em 3 eleições seguidas e não paga a multa nem justifica em até 6 meses, contados da última dessas eleições.",
@@ -140,6 +155,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-foi-a-revisao-do-eleitorado",
       titulo: "Não foi à revisão do eleitorado",
       tipoPrazo: "sem_prazo",
       descricao: "Quando o Tribunal Regional Eleitoral manda revisar o eleitorado de uma zona ou cidade, o título de quem não se apresenta à revisão é cancelado de ofício, diz o Código Eleitoral. Não conseguimos abrir as páginas do TSE sobre a revisão com biometria pra confirmar como ela é feita hoje.",
@@ -148,6 +164,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "outras-causas-de-cancelamento",
       titulo: "Outras causas de cancelamento",
       tipoPrazo: "sem_prazo",
       descricao: "A lei também cancela o título por suspensão ou perda dos direitos políticos, por inscrição em duplicidade, por morte do eleitor e, desde março de 2026, por prisão provisória, incluída pela Lei 15.358/2026.",
@@ -156,6 +173,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "titulo-suspenso-e-direitos-politicos",
       titulo: "Título suspenso e direitos políticos",
       tipoPrazo: "sem_prazo",
       descricao: "A Constituição só admite perder ou ter suspensos os direitos políticos em 5 casos: cancelamento da naturalização por sentença definitiva, incapacidade civil absoluta, condenação criminal definitiva enquanto durarem os efeitos, recusa de cumprir obrigação imposta a todos e improbidade administrativa. Não conseguimos abrir as páginas do TSE que explicam a situação \"suspenso\" no cadastro.",
@@ -164,6 +182,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-regularizar",
       titulo: "Onde regularizar",
       tipoPrazo: "sem_prazo",
       descricao: "Segundo a Agência Brasil, a regularização da situação eleitoral é pedida pelo Autoatendimento Eleitoral, no portal do TSE, ou nos cartórios eleitorais, e em alguns casos a Justiça Eleitoral pede comparecimento. O serviço voltou em 3 de novembro de 2026, com a reabertura do cadastro. A Agência Senado informa que, na conta das 3 eleições, cada turno vale como uma eleição.",
@@ -173,6 +192,7 @@ export const guiaTituloEleitor: Guia = {
       naoVerificado: true,
     },
     {
+      id: "segunda-via-ate-10-dias-antes-da-eleicao",
       titulo: "Segunda via até 10 dias antes da eleição",
       tipoPrazo: "legal",
       descricao: "Se você perdeu o título, a segunda via é pedida ao juiz eleitoral do seu domicílio até 10 dias antes da eleição.",
@@ -181,6 +201,7 @@ export const guiaTituloEleitor: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-e-titulo-no-celular",
       titulo: "O e-Título no celular",
       tipoPrazo: "sem_prazo",
       descricao: "O e-Título é a versão digital do título, num aplicativo da Justiça Eleitoral. A Polícia Federal aceita o e-Título como prova no pedido de passaporte. Segundo a Agência Brasil, o app serve pra consultar a situação eleitoral e, no dia da eleição, pra justificar por geolocalização, só pra títulos em situação regular ou suspensa.",

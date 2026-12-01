@@ -16,6 +16,7 @@ export const guiaAuxilioIncapacidade: Guia = {
   perguntaData: "Qual foi o primeiro dia de afastamento?",
   passos: [
     {
+      id: "ficar-mais-de-15-dias-sem-poder-trabalhar",
       titulo: "Ficar mais de 15 dias sem poder trabalhar",
       tipoPrazo: "sem_prazo",
       descricao: "O auxílio é pago a quem fica incapacitado pro seu trabalho ou pra sua atividade habitual por mais de 15 dias seguidos. A lei ainda usa o nome auxílio-doença; o INSS hoje chama de auxílio por incapacidade temporária.",
@@ -24,6 +25,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ser-segurado-do-inss",
       titulo: "Ser segurado do INSS",
       tipoPrazo: "sem_prazo",
       descricao: "É preciso ter qualidade de segurado do INSS. Quem já tinha a doença ou a lesão quando começou a contribuir não tem direito, a não ser que a incapacidade venha da piora ou do avanço dela.",
@@ -32,6 +34,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "carencia-12-contribuicoes",
       titulo: "Carência: 12 contribuições",
       tipoPrazo: "legal",
       descricao: "Em regra, a carência é de 12 contribuições mensais. Quem perdeu a condição de segurado e voltou a contribuir precisa de metade disso, contada a partir da volta: 6 contribuições.",
@@ -40,6 +43,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-nao-precisa-de-carencia",
       titulo: "Quando não precisa de carência",
       tipoPrazo: "sem_prazo",
       descricao: "Não há carência em acidente de qualquer tipo, em doença profissional ou do trabalho e nas doenças de uma lista oficial do governo, como tuberculose ativa, neoplasia maligna e cardiopatia grave. A lista completa está na página do INSS.",
@@ -48,6 +52,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empregado-a-empresa-paga-os-15-primeiros-dias",
       titulo: "Empregado: a empresa paga os 15 primeiros dias",
       tipoPrazo: "legal",
       descricao: "Nos primeiros 15 dias seguidos de afastamento por doença, a empresa paga o salário integral. Se ela tem serviço médico próprio ou conveniado, é ele que faz o exame e abona essas faltas, e só manda pra perícia do INSS quando a incapacidade passa de 15 dias.",
@@ -56,6 +61,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "do-16-dia-em-diante-paga-o-inss",
       titulo: "Do 16º dia em diante, paga o INSS",
       tipoPrazo: "legal",
       descricao: "Pro empregado, o benefício é devido a partir do 16º dia de afastamento. Pros demais segurados, como o autônomo que contribui por conta própria, é devido desde o início da incapacidade, se o afastamento passar de 15 dias. Enquanto recebe, o empregado é considerado licenciado pela empresa.",
@@ -64,6 +70,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "afastou-de-novo-pela-mesma-doenca",
       titulo: "Afastou de novo pela mesma doença",
       tipoPrazo: "regulamento",
       descricao: "Se o novo benefício pela mesma doença for pedido em até 60 dias depois que o anterior acabou, a empresa não precisa pagar de novo os 15 primeiros dias.",
@@ -72,6 +79,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-pelo-meu-inss",
       titulo: "Pedir pelo Meu INSS",
       tipoPrazo: "sem_prazo",
       descricao: "Entre no Meu INSS com CPF e senha do gov.br, pesquise \"Benefício por incapacidade\" e escolha \"Pedir Novo Benefício\". Se o sistema estiver fora do ar, ligue 135. O serviço é gratuito, e o andamento aparece em \"Consultar Pedidos\".",
@@ -81,6 +89,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-antes-de-completar-30-dias-de-afastamento",
       titulo: "Pedir antes de completar 30 dias de afastamento",
       tipoPrazo: "legal",
       descricao: "Se você pedir quando já está afastado há mais de 30 dias, o benefício passa a contar da data do pedido, e não do começo do afastamento. O direito continua; os dias anteriores ao pedido é que deixam de ser pagos.",
@@ -90,6 +99,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       prazoDiasAPartirDoEvento: 30,
     },
     {
+      id: "o-que-o-atestado-precisa-ter",
       titulo: "O que o atestado precisa ter",
       tipoPrazo: "regulamento",
       descricao: "Pra análise pelo Atestmed, o INSS pede que o atestado tenha: sua identificação, o CID ou a descrição da doença, a data em que foi emitido, o tempo estimado de repouso ou afastamento, e a assinatura e a identificação do profissional, com o número de registro (CRM, CRO ou RMS). A assinatura pode ser eletrônica. O documento tem de estar legível e sem rasuras.",
@@ -98,6 +108,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "atestmed-ate-quantos-dias",
       titulo: "Atestmed: até quantos dias",
       tipoPrazo: "legal",
       descricao: "A lei limita a 30 dias o benefício dado só pela análise do atestado, e deixa o governo ampliar esse limite por um tempo determinado. Em novembro de 2026, a página do INSS informa que, pelo Atestmed, o benefício dura até 90 dias. Acima do limite, a lei exige perícia, presencial ou por telemedicina.",
@@ -106,6 +117,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-ha-pericia-presencial",
       titulo: "Quando há perícia presencial",
       tipoPrazo: "sem_prazo",
       descricao: "Segundo o INSS, a perícia presencial é exigida só em algumas situações previstas em lei. Mesmo no pedido pela internet, você pode ser chamado pra perícia durante a análise. Pra quem está internado, acamado ou com dificuldade séria de locomoção, a lei garante perícia no hospital ou em casa.",
@@ -114,6 +126,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-beneficio-ja-vem-com-data-de-fim",
       titulo: "O benefício já vem com data de fim",
       tipoPrazo: "legal",
       descricao: "Sempre que possível, a concessão já diz quanto tempo o benefício vai durar. Sem essa data, ele acaba 120 dias depois da concessão, a não ser que você peça prorrogação. A comunicação da concessão traz as informações pra pedir.",
@@ -122,6 +135,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-prorrogacao-nos-ultimos-15-dias",
       titulo: "Pedir prorrogação nos últimos 15 dias",
       tipoPrazo: "regulamento",
       descricao: "Se você ainda está incapaz, a prorrogação é pedida nos últimos 15 dias antes do fim do benefício, pelo Meu INSS, em \"Benefício por Incapacidade\", ou pelo 135. É gratuito. Durante a análise, você pode ser chamado pra perícia.",
@@ -131,6 +145,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-inss-pode-chamar-pra-nova-avaliacao",
       titulo: "O INSS pode chamar pra nova avaliação",
       tipoPrazo: "legal",
       descricao: "Quem recebe o benefício pode ser convocado a qualquer momento pra uma nova avaliação. Quem não comparece ao exame pode ter o benefício suspenso. Pessoas com aids, Alzheimer, Parkinson ou esclerose lateral amiotrófica são dispensadas dessa reavaliação.",
@@ -139,6 +154,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-recuperacao-pra-atividade-de-sempre",
       titulo: "Sem recuperação pra atividade de sempre",
       tipoPrazo: "sem_prazo",
       descricao: "Se a perícia concluir que você não vai se recuperar pra sua atividade habitual, o caminho é a reabilitação profissional pra outra atividade, e o benefício continua até você ser considerado reabilitado.",
@@ -147,6 +163,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "recorrer-em-ate-30-dias",
       titulo: "Recorrer em até 30 dias",
       tipoPrazo: "regulamento",
       descricao: "O recurso contra a decisão do INSS, inclusive a da perícia, é feito em até 30 dias contados do dia em que você ficou sabendo do resultado. Ele vai pra Junta de Recursos, a primeira instância do Conselho de Recursos da Previdência Social. No Meu INSS, procure \"Recurso ordinário\". É gratuito.",
@@ -156,6 +173,7 @@ export const guiaAuxilioIncapacidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "beneficio-cortado-depois-de-reavaliacao",
       titulo: "Benefício cortado depois de reavaliação",
       tipoPrazo: "legal",
       descricao: "Se o benefício foi cortado depois de uma convocação pra reavaliação, a lei também dá até 30 dias pra recorrer ao Conselho de Recursos. Se precisar de análise médica, ela é feita por outro perito, diferente do que negou.",

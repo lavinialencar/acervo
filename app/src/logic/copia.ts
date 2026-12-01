@@ -7,12 +7,21 @@
 // de loja. Leva pendências e documentos com a foto ou o PDF. A ficha de
 // emergência fica de fora de propósito ("nunca sai deste aparelho",
 // DECISOES.md 05/10/2026), mesmo sendo a própria pessoa exportando.
-import { aplicarPendenciaDoSync, listarPendenciasParaSync, PendenciaRow } from '../db';
+import {
+  aplicarPassoFeitoDeFora,
+  aplicarPendenciaDoSync,
+  listarPassosFeitos,
+  listarPendenciasParaSync,
+  PassoFeitoRow,
+  PendenciaRow,
+} from '../db';
 import { aplicarDocumentoDaCopia, lerArquivo, listarDocumentos } from '../db/documentos';
 import { base64ParaBytes, bytesParaBase64 } from './base64';
 
 export const FORMATO_COPIA = 'acervo-copia';
-export const VERSAO_COPIA = 2;
+// Versão 3 (01/12/2026): leva também os passos feitos sem prazo do guia
+// (tabela passos_feitos). Lê as versões 1 e 2.
+export const VERSAO_COPIA = 3;
 
 export interface ArquivoNaCopia {
   id: string;
@@ -38,6 +47,7 @@ export interface Copia {
   exportadoEm: string;
   pendencias: PendenciaRow[];
   documentos: DocumentoNaCopia[];
+  passosFeitos: PassoFeitoRow[];
 }
 
 export async function montarCopia(agora: Date = new Date()): Promise<Copia> {
@@ -65,12 +75,14 @@ export async function montarCopia(agora: Date = new Date()): Promise<Copia> {
     exportadoEm: agora.toISOString(),
     pendencias: await listarPendenciasParaSync(),
     documentos,
+    passosFeitos: await listarPassosFeitos(),
   };
 }
 
 export interface ResultadoImportacao {
   pendencias: number;
   documentos: number;
+  passosFeitos: number;
 }
 
 // Aceita a cópia atual e a antiga (só pendências, de antes de 29/11/2026).
@@ -107,5 +119,10 @@ export async function aplicarCopia(texto: string): Promise<ResultadoImportacao> 
     await aplicarPendenciaDoSync(p);
     pendencias++;
   }
-  return { pendencias, documentos };
+  // Passos feitos sem prazo: só a cópia versão 3 traz.
+  let passosFeitos = 0;
+  for (const r of (Array.isArray(dados.passosFeitos) ? dados.passosFeitos : []) as PassoFeitoRow[]) {
+    if (await aplicarPassoFeitoDeFora(r)) passosFeitos++;
+  }
+  return { pendencias, documentos, passosFeitos };
 }

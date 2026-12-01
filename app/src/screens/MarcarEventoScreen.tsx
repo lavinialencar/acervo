@@ -77,6 +77,9 @@ export function MarcarEventoScreen({ route }: Props) {
       // Permissão de aviso só agora, quando acabou de nascer prazo com data.
       await pedirPermissaoAvisos();
       await atualizarAvisos();
+      // Fecha esta tela antes de ir pra Central, pra aba de onde veio (o
+      // guia) não voltar parada na data.
+      if (navigation.canGoBack()) navigation.goBack();
       navigation.navigate('Central', { screen: 'CentralInicio' });
     } finally {
       setSalvando(false);

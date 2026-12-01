@@ -15,6 +15,7 @@ export const guiaAvisoPrevio: Guia = {
   resumo: "Quem quer encerrar o contrato sem justo motivo avisa a outra parte. Pela lei, o aviso é de 30 dias pra quem tem até 1 ano de empresa, mais 3 dias por ano de serviço, até 90 no total. Se é você quem pede demissão e não avisa, a empresa pode descontar. A gente mostra a regra e não calcula os seus dias.",
   passos: [
     {
+      id: "no-minimo-30-dias-pela-constituicao",
       titulo: "No mínimo 30 dias, pela Constituição",
       tipoPrazo: "legal",
       descricao: "A Constituição garante aviso prévio proporcional ao tempo de serviço, de no mínimo 30 dias, nos termos da lei.",
@@ -23,6 +24,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-1-ano-de-empresa-30-dias",
       titulo: "Até 1 ano de empresa: 30 dias",
       tipoPrazo: "legal",
       descricao: "A Lei 12.506/2011 diz que o aviso prévio é de 30 dias pra quem tem até 1 ano de serviço na mesma empresa.",
@@ -31,6 +33,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-3-dias-por-ano-de-casa-ate-90-no-total",
       titulo: "Mais 3 dias por ano de casa, até 90 no total",
       tipoPrazo: "legal",
       descricao: "A cada ano de serviço na mesma empresa, o aviso ganha 3 dias, até 60 dias a mais, num total de até 90 dias. A gente não conta os seus dias. O Ministério do Trabalho publica uma tabela por anos completos de serviço, de 30 a 90 dias, e diz que ela se aplica quando não há norma coletiva da categoria sobre isso.",
@@ -39,6 +42,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-recebe-por-semana-o-texto-antigo-fala-em-8-dias",
       titulo: "Quem recebe por semana: o texto antigo fala em 8 dias",
       tipoPrazo: "legal",
       descricao: "A CLT, num texto de 1951, diz que o aviso é de 8 dias se o pagamento é por semana ou tempo menor, e de 30 dias se é por quinzena ou mês, ou se a pessoa tem mais de 12 meses de empresa. A Constituição de 1988 fala em no mínimo 30 dias, e o texto atualizado da CLT na Câmara põe ao lado dos 8 dias uma nota que remete à Constituição. A gente não interpretou como as duas regras convivem.",
@@ -47,6 +51,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aviso-indenizado-a-empresa-paga-o-periodo",
       titulo: "Aviso indenizado: a empresa paga o período",
       tipoPrazo: "legal",
       descricao: "Se a empresa dispensa sem dar o aviso, você tem direito aos salários do prazo do aviso. Esse período sempre conta como tempo de serviço.",
@@ -55,6 +60,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "horas-extras-habituais-entram-no-aviso-indenizado",
       titulo: "Horas extras habituais entram no aviso indenizado",
       tipoPrazo: "sem_prazo",
       descricao: "O valor das horas extras que você fazia de forma habitual faz parte do aviso prévio indenizado.",
@@ -63,6 +69,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reajuste-da-categoria-durante-o-aviso-vale-pra-voce",
       titulo: "Reajuste da categoria durante o aviso vale pra você",
       tipoPrazo: "sem_prazo",
       descricao: "Se sai um reajuste coletivo de salário durante o aviso, ele beneficia quem foi avisado da dispensa, mesmo que já tenha recebido antes os salários do aviso.",
@@ -71,6 +78,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aviso-trabalhado-2-horas-a-menos-por-dia",
       titulo: "Aviso trabalhado: 2 horas a menos por dia",
       tipoPrazo: "legal",
       descricao: "Quando é a empresa que encerra o contrato, sua jornada durante o aviso diminui 2 horas por dia, sem desconto no salário.",
@@ -79,6 +87,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ou-7-dias-corridos-de-folga-a-escolha-e-sua",
       titulo: "Ou 7 dias corridos de folga: a escolha é sua",
       tipoPrazo: "legal",
       descricao: "A CLT deixa o empregado trabalhar o horário normal, sem as 2 horas a menos, e faltar 7 dias corridos sem desconto no aviso de 30 dias. No aviso de 8 dias, a folga é de 1 dia.",
@@ -87,6 +96,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "as-2-horas-nao-podem-virar-hora-extra-paga",
       titulo: "As 2 horas não podem virar hora extra paga",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Súmula 230 do TST, é ilegal trocar as horas que a jornada perde no aviso pelo pagamento delas. É entendimento do tribunal, não texto de lei.",
@@ -95,6 +105,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pediu-pra-nao-cumprir-o-aviso",
       titulo: "Pediu pra não cumprir o aviso?",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Súmula 276 do TST, o empregado não pode abrir mão do direito ao aviso prévio. Se ele pede pra não cumprir, a empresa continua tendo de pagar o valor do aviso, a não ser que fique comprovado que ele conseguiu outro emprego. É entendimento do tribunal.",
@@ -103,6 +114,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-aviso-tem-deposito-de-fgts",
       titulo: "O aviso tem depósito de FGTS",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Súmula 305 do TST, o pagamento do período de aviso prévio, trabalhado ou não, tem depósito de FGTS.",
@@ -111,6 +123,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "rescisao-indireta-tambem-tem-aviso",
       titulo: "Rescisão indireta também tem aviso",
       tipoPrazo: "legal",
       descricao: "Quando o contrato termina por falta grave da empresa, a chamada rescisão indireta, a CLT diz que o aviso prévio é devido. O que mais entra nesse caso está no guia da rescisão.",
@@ -119,6 +132,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-pede-demissao-tambem-da-o-aviso",
       titulo: "Quem pede demissão também dá o aviso",
       tipoPrazo: "legal",
       descricao: "A regra do aviso vale pra qualquer parte que queira encerrar o contrato sem justo motivo, inclusive o empregado. Pela CLT, são 8 dias se você recebe por semana ou tempo menor, e 30 dias se recebe por quinzena ou mês, ou se tem mais de 12 meses de empresa.",
@@ -127,6 +141,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-o-aviso-a-empresa-pode-descontar",
       titulo: "Sem o aviso, a empresa pode descontar",
       tipoPrazo: "legal",
       descricao: "Se você sai sem dar o aviso, a empresa tem o direito de descontar os salários correspondentes ao prazo do aviso.",
@@ -135,6 +150,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-pedido-de-demissao-nao-ha-reducao-de-jornada",
       titulo: "No pedido de demissão não há redução de jornada",
       tipoPrazo: "sem_prazo",
       descricao: "A redução de 2 horas por dia, ou os 7 dias de folga, vale quando é a empresa que encerra o contrato. O Ministério do Trabalho diz que ela não é devida no pedido de demissão.",
@@ -143,6 +159,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-escrito-orientacao-do-ministerio-do-trabalho-pedido-de",
       titulo: "Por escrito: orientação do Ministério do Trabalho (pedido de demissão)",
       tipoPrazo: "pratica",
       descricao: "A CLT não diz a forma do pedido de demissão. O Ministério do Trabalho orienta fazer o pedido por escrito.",
@@ -151,6 +168,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-voce-recebe-esta-no-guia-da-rescisao",
       titulo: "O que você recebe está no guia da rescisão",
       tipoPrazo: "sem_prazo",
       descricao: "Pelo Ministério do Trabalho, quem pede demissão não tem a multa rescisória do FGTS, o saque do FGTS nem o seguro-desemprego. O que entra na rescisão, verba por verba, e o prazo de pagamento estão no guia da rescisão.",
@@ -159,6 +177,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mudou-de-ideia-a-outra-parte-aceita-ou-nao",
       titulo: "Mudou de ideia: a outra parte aceita ou não",
       tipoPrazo: "legal",
       descricao: "Quem deu o aviso pode voltar atrás antes do fim do prazo, e a outra parte decide se aceita. Se aceita, ou se o trabalho continua depois do fim do aviso, o contrato segue como se o aviso não tivesse sido dado.",
@@ -167,6 +186,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "metade-do-aviso-se-for-indenizado",
       titulo: "Metade do aviso, se for indenizado",
       tipoPrazo: "legal",
       descricao: "No acordo, o aviso prévio indenizado é pago pela metade. A metade também vale pra indenização sobre o saldo do FGTS. As outras verbas são pagas por inteiro.",
@@ -175,6 +195,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "saque-de-ate-80-do-fgts-e-sem-seguro-desemprego",
       titulo: "Saque de até 80% do FGTS e sem seguro-desemprego",
       tipoPrazo: "legal",
       descricao: "O acordo libera o saque do FGTS limitado a 80% dos depósitos e não dá direito ao seguro-desemprego.",
@@ -183,6 +204,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-escrito-orientacao-do-ministerio-do-trabalho-acordo",
       titulo: "Por escrito: orientação do Ministério do Trabalho (acordo)",
       tipoPrazo: "pratica",
       descricao: "O Ministério do Trabalho orienta formalizar o acordo por escrito, pra não haver dúvida sobre datas e aviso prévio.",
@@ -191,6 +213,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "como-se-contam-os-dias",
       titulo: "Como se contam os dias",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Súmula 380 do TST, a contagem do aviso segue a regra do Código Civil: exclui o dia do começo e inclui o do vencimento. É entendimento do tribunal.",
@@ -199,6 +222,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-contrato-termina-no-fim-do-aviso",
       titulo: "O contrato termina no fim do aviso",
       tipoPrazo: "legal",
       descricao: "Dado o aviso, a rescisão só vale depois que o prazo acaba.",
@@ -207,6 +231,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "falta-grave-no-aviso",
       titulo: "Falta grave no aviso",
       tipoPrazo: "legal",
       descricao: "O empregado que, durante o aviso, comete uma das faltas que a lei considera justa causa perde o direito ao resto do prazo.",
@@ -215,6 +240,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "gravidez-confirmada-durante-o-aviso",
       titulo: "Gravidez confirmada durante o aviso",
       tipoPrazo: "sem_prazo",
       descricao: "A confirmação da gravidez durante o contrato, mesmo no prazo do aviso, trabalhado ou indenizado, garante à empregada a estabilidade da gestante. O prazo dessa estabilidade está no guia dos direitos da gestante.",
@@ -223,6 +249,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-data-de-saida-na-carteira",
       titulo: "A data de saída na carteira",
       tipoPrazo: "sem_prazo",
       descricao: "Pela OJ 82 do TST, a data de saída anotada na carteira de trabalho é a do fim do prazo do aviso, mesmo quando ele é indenizado. É entendimento do tribunal.",
@@ -231,6 +258,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-rescisao-sai-em-ate-10-dias-do-fim-do-contrato",
       titulo: "A rescisão sai em até 10 dias do fim do contrato",
       tipoPrazo: "legal",
       descricao: "A empresa paga a rescisão e entrega os documentos em até 10 dias, contados do fim do contrato. O Ministério do Trabalho diz que são 10 dias corridos, qualquer que seja o tipo de aviso. O resto está no guia da rescisão.",
@@ -239,6 +267,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-maximo-90-dias",
       titulo: "No máximo 90 dias",
       tipoPrazo: "legal",
       descricao: "O contrato de experiência não pode passar de 90 dias.",
@@ -247,6 +276,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sair-antes-do-fim-a-clt-fala-em-indenizar-a-empresa",
       titulo: "Sair antes do fim: a CLT fala em indenizar a empresa",
       tipoPrazo: "sem_prazo",
       descricao: "No contrato com prazo, o empregado que sai antes do fim sem justa causa fica obrigado a indenizar a empresa pelos prejuízos que isso causar. A CLT diz que essa indenização não pode passar da que o empregado teria em condições idênticas.",
@@ -255,6 +285,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-empresa-dispensa-antes-metade-do-que-faltava",
       titulo: "A empresa dispensa antes: metade do que faltava",
       tipoPrazo: "sem_prazo",
       descricao: "No contrato com prazo, a empresa que dispensa sem justa causa antes do fim paga, como indenização, metade da remuneração que o empregado teria até o fim do contrato.",
@@ -263,6 +294,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-clausula-de-saida-antecipada-vale-a-regra-do-aviso",
       titulo: "Com cláusula de saída antecipada, vale a regra do aviso",
       tipoPrazo: "sem_prazo",
       descricao: "Se o contrato tem cláusula que deixa qualquer lado encerrar antes do fim, e ela é usada, valem as regras do contrato sem prazo. A Súmula 163 do TST diz que, nesse caso, cabe aviso prévio no contrato de experiência.",
@@ -271,6 +303,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "30-dias-mais-3-por-ano-devidos-ao-empregado",
       titulo: "30 dias, mais 3 por ano, devidos ao empregado",
       tipoPrazo: "legal",
       descricao: "O aviso é de 30 dias pra quem tem até 1 ano com o mesmo empregador. A lei diz que, no aviso devido ao empregado, entram mais 3 dias por ano de serviço, até 60 a mais, num total de até 90 dias.",
@@ -279,6 +312,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-aviso-de-nenhum-dos-lados",
       titulo: "Sem aviso de nenhum dos lados",
       tipoPrazo: "legal",
       descricao: "Se o empregador não dá o aviso, paga os salários do prazo, que contam como tempo de serviço. Se o empregado não dá o aviso, o empregador pode descontar os salários do prazo.",
@@ -287,6 +321,7 @@ export const guiaAvisoPrevio: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "2-horas-a-menos-ou-7-dias-corridos",
       titulo: "2 horas a menos ou 7 dias corridos",
       tipoPrazo: "legal",
       descricao: "Quando o empregador encerra o contrato, a jornada no aviso diminui 2 horas por dia, sem desconto. O empregado pode trabalhar o horário normal e faltar 7 dias corridos no lugar.",

@@ -16,6 +16,7 @@ export const guiaRendaAutonomo: Guia = {
   resumo: 'Carnê-leão, INSS, nota fiscal e declaração de IR pra quem passou a ter renda de autônomo.',
   passos: [
     {
+      id: 'carne-leao-prazo-de-recolhimento',
       titulo: 'Carnê-leão, prazo de recolhimento',
       tipoPrazo: 'legal',
       descricao: 'Quem recebe de pessoa física ou do exterior, sem retenção na fonte, paga o carnê-leão até o último dia útil do mês seguinte ao recebimento.',
@@ -24,6 +25,7 @@ export const guiaRendaAutonomo: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'isencao-de-carne-leao-ate-r-5-000-por-mes',
       titulo: 'Isenção de carnê-leão até R$ 5.000 por mês',
       tipoPrazo: 'legal',
       descricao: 'Rendimento tributável mensal até R$ 5.000,00 não paga imposto. Entre R$ 5.000,01 e R$ 7.350,00 tem redução parcial. Vale desde janeiro de 2026.',
@@ -32,6 +34,7 @@ export const guiaRendaAutonomo: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'multa-por-atraso-no-carne-leao',
       titulo: 'Multa por atraso no carnê-leão',
       tipoPrazo: 'legal',
       descricao: 'Multa isolada de 50% sobre o valor que deixou de ser recolhido no mês, mesmo sem imposto a pagar na declaração anual.',
@@ -40,6 +43,7 @@ export const guiaRendaAutonomo: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'limite-de-faturamento-do-mei',
       titulo: 'Limite de faturamento do MEI',
       tipoPrazo: 'legal',
       descricao: 'R$ 81.000,00 por ano-calendário, sem poder ser sócio de outra empresa e com no máximo 1 empregado. O app não diz se MEI é melhor que autônomo pessoa física, só descreve.',
@@ -48,6 +52,7 @@ export const guiaRendaAutonomo: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'contribuicao-ao-inss-dia-15',
       titulo: 'Contribuição ao INSS, dia 15',
       tipoPrazo: 'legal',
       descricao: 'Como contribuinte individual, o autônomo recolhe a própria contribuição até o dia 15 do mês seguinte. Sem contribuir, não conta tempo nem tem direito a benefício.',
@@ -56,6 +61,7 @@ export const guiaRendaAutonomo: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'nota-fiscal-e-regra-do-seu-municipio',
       titulo: 'Nota fiscal é regra do seu município',
       tipoPrazo: 'regulamento',
       descricao: 'Não existe lei federal única obrigando autônomo pessoa física a emitir nota. Quem cadastra e autoriza a emissão é a prefeitura, varia de cidade pra cidade.',
@@ -64,6 +70,7 @@ export const guiaRendaAutonomo: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'declaracao-anual-de-ir',
       titulo: 'Declaração anual de IR',
       tipoPrazo: 'legal',
       descricao: 'Obrigatória pra quem teve rendimento tributável acima de R$ 35.584,00 no ano (renda de autônomo entra nessa conta), ou se encaixa em outros critérios de bens, ganho de capital ou bolsa. Prazo de 23/03 a 29/05/2026.',
