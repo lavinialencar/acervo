@@ -60,6 +60,56 @@ function sumario() {
   };
   window.addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive: true });
   atualizar();
+  barraComoCabecalho(() => abrir(false));
+}
+
+// Guias e Buscar na barra presa: o Guias abre o mesmo menu dos momentos do cabeçalho, preso logo
+// embaixo da barra; o Buscar abre a mesma busca. Sem JavaScript os dois seguem como links.
+function barraComoCabecalho(fechaSecoes: () => void) {
+  const raiz = document.documentElement;
+  const nav = document.querySelector<HTMLElement>(".sumario");
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu-guias]");
+  const painel = document.getElementById("menu-momentos");
+  const guiasBt = document.querySelector<HTMLAnchorElement>("[data-sum-guias]");
+  const buscaBt = document.querySelector<HTMLAnchorElement>("[data-sum-busca]");
+  if (guiasBt && menu && painel && nav) {
+    guiasBt.setAttribute("role", "button");
+    guiasBt.setAttribute("aria-haspopup", "true");
+    guiasBt.setAttribute("aria-controls", "menu-momentos");
+    guiasBt.setAttribute("aria-expanded", "false");
+    let yAbriu = 0;
+    const pintar = () => {
+      const daBarra = menu.open && raiz.classList.contains("menu-da-barra");
+      guiasBt.setAttribute("aria-expanded", String(daBarra));
+      if (!menu.open) { raiz.classList.remove("menu-da-barra"); painel.style.removeProperty("top"); painel.style.removeProperty("max-height"); }
+    };
+    menu.addEventListener("toggle", pintar);
+    guiasBt.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // o clique fora do cabeçalho fecharia o menu na mesma hora
+      fechaSecoes();
+      const abre = !(menu.open && raiz.classList.contains("menu-da-barra"));
+      if (abre) {
+        const fim = Math.max(0, Math.round(nav.getBoundingClientRect().bottom));
+        painel.style.top = `${fim}px`;
+        painel.style.maxHeight = `calc(100dvh - ${fim}px)`;
+        raiz.classList.add("menu-da-barra");
+        yAbriu = window.scrollY;
+        menu.open = true;
+        painel.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      } else menu.open = false;
+      pintar();
+    });
+    // rolar a página com o menu aberto pela barra fecha o menu (ele ficaria solto da barra)
+    window.addEventListener("scroll", () => { if (menu.open && raiz.classList.contains("menu-da-barra") && Math.abs(window.scrollY - yAbriu) > 24) menu.open = false; }, { passive: true });
+  }
+  buscaBt?.addEventListener("click", (e) => {
+    if (!document.querySelector("[data-busca-painel]")) return; // sem a busca, segue o link
+    e.preventDefault();
+    fechaSecoes();
+    if (menu?.open) menu.open = false;
+    document.dispatchEvent(new CustomEvent("acervo:buscar", { detail: "" }));
+  });
 }
 
 function calculadora(slug: string) {
