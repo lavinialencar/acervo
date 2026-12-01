@@ -280,6 +280,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
 .appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 
+/* entre 900 e 1180 px a coluna do título estreita: os 4 atalhos em 2 por 2, nenhum sozinho */
+@media (min-width:900px) and (max-width:1180px){
+  .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
+}
 @media (max-width:1080px){
   .anat-grade{grid-template-columns:minmax(0,1fr) 160px}
 }

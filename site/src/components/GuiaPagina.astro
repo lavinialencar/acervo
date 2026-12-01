@@ -40,10 +40,12 @@ const partirQuando = (q: string) => {
   return m ? { pre: m[1]?.trim(), num: m[2], uni: (m[3] ?? "").trim() } : { pre: undefined, num: undefined, uni: undefined };
 };
 // A lei embaixo de cada cartão só quando não há dúvida, sempre entre os passos da seção do marco com
-// o mesmo tipo de prazo: (1) todos citam a mesma fonte; (2) só uma fonte entre os passos cujo prazo é
-// o do cartão ("até 90 dias" e "90 dias") ou que têm o número do cartão e dividem uma palavra de peso
-// com o título; (3) um passo só divide 2 palavras de peso com o título do cartão. Na dúvida o cartão
-// fica sem a linha da lei (o link leva ao passo, onde a fonte está). Lei errada num prazo, nunca.
+// o mesmo tipo de prazo e uma fonte só no fim de cada regra, nesta ordem: (1) todos os passos; (2) os
+// passos com o prazo igual ao do cartão ("até 90 dias" e "90 dias"; sem número no prazo, só com duas
+// palavras de peso em comum com o título); (3) todos os passos com o número do cartão no prazo, se um
+// deles divide uma palavra de peso com o título; (4) um passo só divide 2 palavras de peso com o
+// título, e o prazo dele não fala de outro número. Na dúvida o cartão fica sem a linha da lei (o link
+// leva ao passo, onde a fonte está). Lei errada num prazo, nunca.
 const sem = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const vazias = new Set(["para", "pela", "pelo", "como", "quando", "depois", "antes", "desde", "sobre", "entre", "mais", "menos", "cada", "outro", "outra", "esse", "essa", "este", "esta", "seus", "suas", "pedir", "fazer", "dias", "meses", "anos", "prazo"]);
 const palavras = (t: string) => new Set(sem(t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !vazias.has(w)));
@@ -52,16 +54,19 @@ const semAte = (t: string) => sem(t).replace(/^ate\s+/, "").trim();
 const passoDoMarco = (m: { ancora: string; tipoPrazo: string; quando: string; titulo: string }) => {
   const mesmos = secoes.find((x) => x.id === m.ancora)?.resolvidos.filter((p) => p.tipoPrazo === m.tipoPrazo) ?? [];
   if (!mesmos.length) return undefined;
-  const todos = unica(mesmos);
-  if (todos) return todos;
   const alvo = palavras(m.titulo);
   const divide = (t: string) => [...palavras(t)].filter((w) => alvo.has(w)).length;
   const num = m.quando.match(/\d+/)?.[0];
-  const peloPrazo = num ? mesmos.filter((p) => new RegExp(`(^|\\D)${num}(\\D|$)`).test(p.prazo ?? "") && (semAte(p.prazo ?? "") === semAte(m.quando) || divide(p.titulo) >= 1)) : [];
-  const porPrazo = unica(peloPrazo);
-  if (porPrazo) return porPrazo;
-  const notas = mesmos.map((p) => ({ p, n: divide(p.titulo) })).sort((a, b) => b.n - a.n);
-  return notas[0].n >= 2 && (notas.length === 1 || notas[1].n < notas[0].n) ? notas[0].p : undefined;
+  const temNum = (t?: string) => !!num && new RegExp(`(^|\\D)${num}(\\D|$)`).test(t ?? "");
+  const outroNum = (t?: string) => !!num && /\d/.test(t ?? "") && !temNum(t);
+  const comNum = mesmos.filter((p) => temNum(p.prazo));
+  return unica(mesmos)
+    ?? unica(mesmos.filter((p) => p.prazo && semAte(p.prazo) === semAte(m.quando) && (!!num || divide(p.titulo) >= 2)))
+    ?? (comNum.some((p) => divide(p.titulo) >= 1) ? unica(comNum) : undefined)
+    ?? (() => {
+      const notas = mesmos.filter((p) => !outroNum(p.prazo)).map((p) => ({ p, n: divide(p.titulo) })).sort((a, b) => b.n - a.n);
+      return notas.length && notas[0].n >= 2 && (notas.length === 1 || notas[1].n < notas[0].n) ? notas[0].p : undefined;
+    })();
 };
 const marcos = (g.linha?.marcos ?? []).map((m) => {
   const passo = passoDoMarco(m);
