@@ -507,6 +507,9 @@ Sessão do site. A referência é a fila de números do caso do Freela (lavinial
 2. **No início**, "Por que confiar" ganhou a mesma fila: guias, passos, passos com a lei lida e 0 anúncio ou link de afiliado.
 3. **Analytics:** o site não tem nenhum script de análise, de propósito; a página de privacidade promete "não usa cookie, ferramenta de análise nem anúncio".
 
+## 01/12/2026, parte 38: filtro na página de prazos ("sabe o filtro que tem no guias? poderia ter no prazo")
+Sessão do site. A página de prazos ganhou o mesmo filtro de Todos os guias: o campo procura no prazo, no passo, no guia, no tipo e na lei, sem acento ("pensao" acha "pensão"); toda palavra tem de aparecer na linha; o momento sem linha some, e sem nenhuma aparece a frase de vazio. Em cima, os atalhos dos 7 momentos com quantos prazos cada um tem, e `?q=` no endereço já abre filtrado. Conferido: 349 linhas sem filtro, 11 com "pensao", 7 com `?q=multa`.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
