@@ -55,11 +55,12 @@ export const IconeGuias = desenho([
   'M11.9 6.3C12.4 10.7 11.7 15.0 12.2 19.5',
 ]);
 
-// Ficha: círculo com a cruz de socorro.
+// Ficha: coração com a linha de batimento (DESIGN.md seção 7, 30/11/2026).
+// Nunca o + num círculo, que se confundia com o botão de criar, e nunca o
+// coração sozinho, que se lê como "favoritos".
 export const IconeFicha = desenho([
-  'M20.3 11.6C20.8 16.8 16.6 20.7 11.9 20.6C7.1 20.5 3.2 16.4 3.4 11.9C3.7 7.0 7.6 3.2 12.2 3.4C16.9 3.6 20.0 7.4 20.6 12.5',
-  'M12.2 7.9C11.8 10.7 12.3 13.4 11.9 16.1',
-  'M7.9 12.2C10.6 11.8 13.4 12.3 16.1 11.8',
+  'M12.0 20.1C9.0 18.0 5.8 15.6 4.2 12.7C2.5 9.6 3.7 5.5 7.3 5.0C9.3 4.7 11.0 5.9 12.1 7.7C13.1 5.8 14.9 4.6 17.0 5.0C20.5 5.6 21.4 9.8 19.7 12.8C18.1 15.6 15.0 17.9 12.0 20.1Z',
+  'M5.6 12.2C6.5 12.4 7.4 12.0 8.3 12.2L9.7 9.7L11.7 14.7L13.3 10.7L14.4 12.3C15.6 12.0 16.9 12.4 18.2 12.1',
 ]);
 
 // Sync: duas setas em volta. A aba de hoje chama Ajustes (decisão de
