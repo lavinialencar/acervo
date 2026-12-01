@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+// Família de cada tipo de documento, pra cor do cartão na carteira
+// (DESIGN.md seção 2, regra 6, 01/12/2026). Tipo que não está aqui, inclusive
+// "Outro" e documento antigo sem tipo, cai em "outros".
+
+import { semAcento } from './buscaGuias';
+
+export type FamiliaDocumento = 'identidade' | 'transito' | 'viagem' | 'registro' | 'outros';
+
+const FAMILIA_DO_TIPO: Record<string, FamiliaDocumento> = {
+  'RG ou CIN': 'identidade',
+  CPF: 'identidade',
+  'Título de eleitor': 'identidade',
+  CNH: 'transito',
+  'Documento do carro (CRLV)': 'transito',
+  Passaporte: 'viagem',
+  'Certidão de nascimento': 'registro',
+  'Certidão de casamento': 'registro',
+};
+
+export function familiaDoDocumento(tipo: string | null | undefined): FamiliaDocumento {
+  return (tipo && FAMILIA_DO_TIPO[tipo]) || 'outros';
+}
+
+// Busca no topo da carteira (DESIGN.md seção 7): pelo nome e pelo tipo, sem
+// acento e pelo começo de cada palavra ("cert" acha "Certidão de casamento").
+export function buscarDocumentos<T extends { nome: string; tipoDocumento?: string | null }>(
+  docs: T[],
+  texto: string
+): T[] {
+  const termos = semAcento(texto).split(/[^a-z0-9]+/).filter(Boolean);
+  if (termos.length === 0) return docs;
+  return docs.filter((d) => {
+    const palavras = semAcento(`${d.nome} ${d.tipoDocumento ?? ''}`).split(/[^a-z0-9]+/).filter(Boolean);
+    return termos.every((t) => palavras.some((p) => p.startsWith(t)));
+  });
+}

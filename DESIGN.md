@@ -238,7 +238,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 **Pendências (aplicar a camada de telas de 30/11/2026, prancha https://claude.ai/artifact/8Wa8QPo6HYmLHJ4265AsMf):**
 - [ ] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram".
 - [ ] App, guia (M2): um cartão por passo, prazo em número grande, progresso e dia do evento no topo.
-- [ ] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca.
+- [x] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca (01/12/2026: `app/src/screens/DocumentosScreen.tsx`, família em `app/src/logic/familiaDocumento.ts`, cores em `corFamiliaDocumento`).
 - [ ] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno.
 - [x] App e site: trocar o azul pelos tokens novos (`#4051B5`, `#2D3980`, `#ECEEF8`); o site gera de novo símbolo, ícones e imagem de compartilhar pelo `site/src/lib/marca.ts`. Site e ícone do app no PR do site de 01/12/2026; tokens do app em `app/src/theme/tokens.ts`, no mesmo dia.
 - [ ] App, base (X1 a X4): folha do + com a grade, data em três campos com atalhos, Ajustes que explicam, busca que acha palavra solta e sem acento.
