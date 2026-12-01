@@ -10,6 +10,7 @@ import { guiaPorSlug, guias } from "../guias";
 import { comMarca } from "../data/titulo";
 import { partes, semLinks } from "../lib/links";
 import { simboloConteudo } from "../lib/marca";
+import { realce } from "../lib/realce";
 import "../styles/guia.css";
 
 interface Props { g: GuiaSite }
@@ -232,7 +233,7 @@ const dados = [
                     <h3>{p.titulo}</h3>
                     <span class="p-prazo">{p.prazo && <strong class="num cola">{p.prazo}</strong>}<span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span></span>
                   </div>
-                  <p>{p.texto}</p>
+                  <p>{realce(p.texto).map((x) => x.b ? <b>{x.texto}</b> : x.texto)}</p>
                   {p.documentos && p.documentos.length > 0 && (
                     <div class="p-docs"><h4>Leve</h4><ul>{p.documentos.map((d) => <li>{d}</li>)}</ul></div>
                   )}
@@ -269,7 +270,7 @@ const dados = [
 
       <section class="cuidados" aria-labelledby="cuidados-t">
         <h2 id="cuidados-t">Cuidado com isso</h2>
-        <ul role="list">{g.cuidados.map((c) => <li><h3>{c.titulo}</h3><p>{partes(c.texto).map((x) => x.slug ? <a href={`/guias/${x.slug}`}>{x.texto}</a> : x.texto)}</p></li>)}</ul>
+        <ul role="list">{g.cuidados.map((c) => <li><h3>{c.titulo}</h3><p>{partes(c.texto).map((x) => x.slug ? <a href={`/guias/${x.slug}`}>{x.texto}</a> : realce(x.texto).map((y) => y.b ? <b>{y.texto}</b> : y.texto))}</p></li>)}</ul>
       </section>
 
       <section id="perguntas" class="faq" aria-labelledby="perguntas-t">
@@ -278,7 +279,7 @@ const dados = [
           {g.faq.map((f) => (
             <details>
               <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
-              <p>{partes(f.r).map((x) => x.slug ? <a href={`/guias/${x.slug}`}>{x.texto}</a> : x.texto)}</p>
+              <p>{partes(f.r).map((x) => x.slug ? <a href={`/guias/${x.slug}`}>{x.texto}</a> : realce(x.texto).map((y) => y.b ? <b>{y.texto}</b> : y.texto))}</p>
             </details>
           ))}
         </div>

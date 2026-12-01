@@ -529,6 +529,15 @@ Sessão do site, com o print dela no celular. O cabeçalho do site não fica pre
 2. **Guias** abre o mesmo menu dos momentos do cabeçalho, preso logo embaixo da barra; Esc fecha e devolve o foco ao botão da barra, rolar a página fecha. **Buscar** abre a mesma busca. Sem JavaScript, os dois são links pra lista de guias.
 3. **No celular**, "Neste guia" fica pequeno em cima da seção, o Buscar mostra só a lupa e o Guias perde a seta. A barra de progresso continua embaixo.
 
+## 01/12/2026, parte 42: leitura no site todo ("por que o texto quebra antes de chegar no final?", "isso vale em todo o site", "poderia usar negrito pra palavra-chave")
+Sessão do site, com os prints dela.
+1. **Texto até o fim:** saem 30 limites de largura de texto (em ch e em px) de títulos e parágrafos no guia, no início, no app, em Como conferimos, Prazos, Todos os guias, momento, Novidades, Privacidade e rodapé. Cada bloco vai até o fim do seu espaço. Ficam só as larguras de objeto (celular desenhado, cartões de exemplo, campo de busca) e as duas frases centralizadas embaixo de desenho (página de erro e busca sem resultado).
+2. **Negrito no que se procura:** nos guias, o prazo, a data, o dinheiro e a porcentagem do texto do passo, dos cuidados e das perguntas saem em negrito na montagem (`src/lib/realce.ts`), sem mexer no texto do guia, que é o mesmo do app. Nas páginas escritas pelo site (início, app, Como conferimos), a palavra-chave de cada parágrafo vai em negrito à mão. A Privacidade, texto legal, fica como está.
+3. **Como conferimos:** as cinco regras ganham o marcador desenhado do Freela (parte 40).
+4. **"O que vão te pedir"** ("espaço livre demais embaixo do botão de imprimir"): título, frase e botão numa faixa em cima, e a lista na largura toda em 2 colunas; no celular, 1 coluna.
+5. **"Por que confiar", fila de números:** "1.313" e "1.274" encostavam a partir de 1280 px. O número cresce com a largura da fila, não da tela, e cabe na coluna com folga de 360 a 1920 px.
+6. **"Tudo o que o app faz":** a caixa cinza de fundo volta ("pode voltar aquele banner de fundo, ficava melhor mesmo"); desfaz o item 4 da parte 40.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

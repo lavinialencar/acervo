@@ -36,7 +36,7 @@ const dados = [
   <section class="miolo topo-h">
     <div class="topo-txt">
       <h1>A papelada da vida adulta, em ordem.</h1>
-      <p>Guias grátis pra quando a vida acontece: o que fazer, até quando e o que levar. Cada prazo traz a lei de onde saiu e a data em que a gente conferiu.</p>
+      <p>Guias grátis pra quando a vida acontece: <b>o que fazer, até quando e o que levar</b>. Cada prazo traz a lei de onde saiu e a data em que a gente conferiu.</p>
       <form class="h-busca" action="/guias" method="get" role="search">
         <label class="vis" for="h-q">O que aconteceu?</label>
         <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lupa} />
@@ -88,9 +88,9 @@ const dados = [
     )}
       <div class="prova-lado">
         <ul class="promessas" role="list">
-          <li><h3>A lei, não o achismo</h3><p>Todo prazo mostra a norma e a data em que a gente abriu e leu. O que não deu pra conferir aparece escrito.</p></li>
-          <li><h3>Sem nada pra vender</h3><p>Nenhum guia empurra advogado, crédito ou seguro. Não tem afiliado nem anúncio.</p></li>
-          <li><h3>Organiza, não aconselha</h3><p>A gente mostra o caminho e aponta o órgão oficial. Seu caso continua sendo seu.</p></li>
+          <li><h3>A lei, não o achismo</h3><p>Todo prazo mostra <b>a norma e a data</b> em que a gente abriu e leu. O que não deu pra conferir aparece escrito.</p></li>
+          <li><h3>Sem nada pra vender</h3><p>Nenhum guia empurra advogado, crédito ou seguro. <b>Não tem afiliado nem anúncio.</b></p></li>
+          <li><h3>Organiza, não aconselha</h3><p>A gente mostra o caminho e aponta o órgão oficial. <b>Seu caso continua sendo seu.</b></p></li>
         </ul>
         <a class="botao" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </div>
@@ -101,7 +101,7 @@ const dados = [
     <div class="appb-txt">
       <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
       <h2 id="appb-t">E depois do guia, o Acervo</h2>
-      <p>O app guarda seus documentos no celular, sem conta e sem nuvem, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
+      <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
       <BotaoApp />
     </div>
     <ul class="appb-lista" role="list">
@@ -140,8 +140,8 @@ const dados = [
 <style>
 /* topo (M6): título, busca e atalhos à esquerda, o desenho grande à direita num quadro fosco */
 .topo-h{padding-top:64px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02;max-width:11ch}
-.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);max-width:44ch;margin:20px 0 0;line-height:1.5}
+.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5}
 .botao svg{width:20px;height:20px;flex:none}
 .h-busca{display:flex;align-items:center;gap:10px;max-width:520px;margin-top:32px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
 .h-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
@@ -165,12 +165,13 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .prova{margin-top:120px}
 /* por que confiar: o título e, embaixo, a fila de números do Freela (número grande, legenda embaixo,
    fio reto em cima e entre as colunas), depois a nota e a prova */
-.prova-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding-top:28px;border-top:1px solid var(--linha)}
+.prova-n{container-type:inline-size;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding-top:28px;border-top:1px solid var(--linha)}
 .prova-n div{display:flex;flex-direction:column;gap:10px;padding:6px 24px}
 .prova-n div:first-child{padding-left:0}
 .prova-n div + div{border-left:1px solid var(--linha)}
-.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:600;font-size:clamp(52px,6.4vw,92px);line-height:.85;letter-spacing:-.04em;color:var(--tinta)}
-.prova-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4;max-width:24ch}
+/* o número cresce com a largura da fila, não da tela: "1.313" ocupa 2,7 vezes a fonte e cabe na coluna com folga */
+.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:600;font-size:clamp(44px,calc(9.2cqi - 22px),80px);line-height:.85;letter-spacing:-.04em;color:var(--tinta)}
+.prova-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
 .prova-nota{margin:24px 0 28px;color:var(--fraco);font-size:15px}
 .prova-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
 .prova-lado{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:6px 26px 24px}
@@ -203,7 +204,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .appb{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px;background:var(--fosco-forte);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .appb-q{width:88px;height:88px;border-radius:18px;background:var(--papel);margin-bottom:22px}
 .appb-q :global(svg){width:84%}
-.appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px;max-width:44ch}
+.appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px}
 .appb-lista{list-style:none;margin:0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:18px}
 .appb-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:16px 0}
 .appb-lista li + li{border-top:1px solid var(--linha)}
@@ -221,7 +222,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 }
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
-  .topo-txt h1{max-width:12ch}
+  .topo-txt h1{}
   .h-busca{margin-top:24px}
   .h-desenho{height:200px;border-radius:20px}
   .h-desenho :global(svg){width:170px}
@@ -229,7 +230,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
   .prova-n div{padding:4px 16px}
   .prova-n div:nth-child(odd){padding-left:0;border-left:0}
-  .prova-n dd{font-size:52px}
+  .prova-n dd{font-size:clamp(40px,calc(18.5cqi - 16px),52px)}
   .prova-nota{margin:20px 0 22px}
   .prova-grade{grid-template-columns:1fr;gap:16px}
   .prova-lado{padding:4px 20px 20px}
