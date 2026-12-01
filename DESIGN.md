@@ -237,7 +237,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] App: a 4ª aba segue "Ajustes" (decisão de 24/11/2026).
 
 **Pendências (aplicar a camada de telas de 30/11/2026, prancha https://claude.ai/artifact/8Wa8QPo6HYmLHJ4265AsMf):**
-- [ ] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram".
+- [x] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram" (01/12/2026: `app/src/screens/CentralScreen.tsx`, conta em `app/src/logic/central.ts`; data por extenso acima do título "Central", como na tela final; ano junto do mês quando o dia é de outro ano).
 - [ ] App, guia (M2): um cartão por passo, prazo em número grande, progresso e dia do evento no topo.
 - [x] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca (01/12/2026: `app/src/screens/DocumentosScreen.tsx`, família em `app/src/logic/familiaDocumento.ts`, cores em `corFamiliaDocumento`).
 - [ ] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno.
@@ -247,7 +247,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] Site, início (M6): título, desenho grande, busca e momentos com desenho pequeno.
 - [ ] Site, guia (M7): prazos em cartões com o tempo em número grande no lugar da linha do tempo horizontal.
 - [ ] Site: a mesma busca da base (X4) no painel de busca.
-- [ ] Decidir com ela: onde entram os atalhos "Guias por evento" e "Documentos" na Central nova (a prancha M1 não mostra).
+- [x] Onde entram os atalhos "Guias por evento" e "Documentos" na Central nova: logo abaixo do título, como na V2 (tela final aprovada em 01/12/2026, escolha padrão confirmada pela sessão de identidade).
 
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".
