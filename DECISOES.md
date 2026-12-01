@@ -523,6 +523,12 @@ Sessão do site, com o print dela da lista do Freela. A referência é a `ol.cap
 3. **"Como funciona" do app** ("que sobra na direita é esta?", "é melhor colocar no centro do texto"): cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3, o texto ocupa a coluna inteira; a composição fecha simétrica no miolo a 1280, 1440 e 1920 px. No celular a lista fica vertical, com o marcador à esquerda e a linha reta entre os centros.
 4. **"Tudo o que o app faz"** ("por que 2 banners aqui?"): uma moldura só. Sai a caixa cinza de fora, fica o objeto do app (o cartão, a lista, a carteira) sozinho.
 
+## 01/12/2026, parte 41: a barra "Neste guia" vira o cabeçalho enxuto ("coloque a logo do acervo aqui e botão de busca, etc")
+Sessão do site, com o print dela no celular. O cabeçalho do site não fica preso; a barra do guia é a única presa, então ao rolar ela faz as vezes dele, sem duas barras empilhadas.
+1. **Numa linha:** o símbolo "a." (leva ao início), um fio reto, "Neste guia" com a seção atual e a seta das seções, "Guias" e "Buscar". Toque de 44 px em tudo; a 360 px a seção cabe inteira ("Quem tem direito").
+2. **Guias** abre o mesmo menu dos momentos do cabeçalho, preso logo embaixo da barra; Esc fecha e devolve o foco ao botão da barra, rolar a página fecha. **Buscar** abre a mesma busca. Sem JavaScript, os dois são links pra lista de guias.
+3. **No celular**, "Neste guia" fica pequeno em cima da seção, o Buscar mostra só a lupa e o Guias perde a seta. A barra de progresso continua embaixo.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

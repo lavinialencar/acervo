@@ -9,6 +9,7 @@ import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos
 import { guiaPorSlug, guias } from "../guias";
 import { comMarca } from "../data/titulo";
 import { partes, semLinks } from "../lib/links";
+import { simboloConteudo } from "../lib/marca";
 import "../styles/guia.css";
 
 interface Props { g: GuiaSite }
@@ -155,14 +156,22 @@ const dados = [
       <p class="fonte-oficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time>. Quem dita o prazo é a lei ou o órgão; o Acervo só reúne, com o link de cada um. Grátis, sem cadastro.</span></p>
     </header>
 
+    {/* Barra presa ao rolar: vira o cabeçalho enxuto do site (pedido dela, 01/12/2026): o símbolo
+        leva ao início, "Neste guia" abre as seções, Guias abre os momentos do cabeçalho e Buscar abre
+        a busca. Sem JavaScript, Guias e Buscar são links pra lista de guias. */}
     <nav class="sumario nao-imprime" aria-label="Neste guia">
       <div class="miolo sum-in">
-        <button type="button" class="sum-bt" aria-expanded="false" aria-controls="sum-lista">
-          <span class="sum-rot">Neste guia</span>
-          <span class="sum-atual" data-sum-atual>{chips[0]?.curto}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4c2 1.9 3.9 3.9 5.9 5.9 1.9-2.1 3.8-4 5.8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <ol id="sum-lista" class="chips sum-lista" hidden>{chips.map((c) => <li><a href={`#${c.id}`} data-alvo={c.id}>{c.curto}</a></li>)}</ol>
+        <a href="/" class="sum-casa" aria-label="Acervo, página inicial"><svg width="30" height="30" viewBox="0 0 400 400" aria-hidden="true" set:html={simboloConteudo(30)} /></a>
+        <div class="sum-sec">
+          <button type="button" class="sum-bt" aria-expanded="false" aria-controls="sum-lista">
+            <span class="sum-rot">Neste guia</span>
+            <span class="sum-atual" data-sum-atual>{chips[0]?.curto}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4c2 1.9 3.9 3.9 5.9 5.9 1.9-2.1 3.8-4 5.8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ol id="sum-lista" class="chips sum-lista" hidden>{chips.map((c) => <li><a href={`#${c.id}`} data-alvo={c.id}>{c.curto}</a></li>)}</ol>
+        </div>
+        <a href="/guias" class="sum-acao sum-guias" data-sum-guias>Guias<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4c2 1.9 3.9 3.9 5.9 5.9 1.9-2.1 3.8-4 5.8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/guias" class="sum-acao sum-busca" data-sum-busca aria-label="Buscar nos guias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="sum-busca-t" aria-hidden="true">Buscar</span></a>
       </div>
       <div class="progresso" aria-hidden="true"><i></i></div>
     </nav>
