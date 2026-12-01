@@ -3,13 +3,10 @@
 // título com a pergunta da busca, "com pressa?", prazos em cartões com calculadora (M7, 01/12/2026),
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
 import Base from "../layouts/Base.astro";
-import Filtros from "./Filtros.astro";
-import Desenho from "./Desenho.astro";
 import BotaoApp from "./BotaoApp.astro";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
 import { guiaPorSlug, guias } from "../guias";
-import { coisaBoa } from "../data/momento";
 import { comMarca } from "../data/titulo";
 import { partes, semLinks } from "../lib/links";
 import "../styles/guia.css";
@@ -130,7 +127,6 @@ const dados = [
 ];
 ---
 <Base titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
-  <Filtros />
   <article class="guia" data-guia={g.slug}>
     <header class="miolo abre">
       <nav class="trilha nao-imprime" aria-label="Você está em">
@@ -145,15 +141,14 @@ const dados = [
             <a class="zap" href={`https://wa.me/?text=${encodeURIComponent(`${g.pergunta}: prazos e passo a passo, com a fonte oficial. ${url}`)}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>Mandar pra alguém no WhatsApp</a>
           </div>
         </div>
-        <div class={`quadro desenho-abre${coisaBoa.has(g.slug) ? " bom" : ""}`} aria-hidden="true"><Desenho nome={g.desenho} /></div>
-      </div>
-      <div class="confianca">
-        <p class="fonte-oficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fonte oficial em cada passo.</b> Quem dita o prazo é a lei ou o órgão. O Acervo só reúne, com o link de cada um.</span></p>
-        <dl class="meta">
-          <div><dt>Conferido na fonte em</dt><dd><time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time></dd></div>
-          <div><dt>Fontes oficiais lidas</dt><dd>{fontesLidas}</dd></div>
-          <div><dt>Pra usar</dt><dd>Grátis, sem cadastro</dd></div>
-        </dl>
+        <aside class="confianca" aria-label="Como este guia foi conferido">
+          <p class="fonte-oficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fonte oficial em cada passo.</b> Quem dita o prazo é a lei ou o órgão. O Acervo só reúne, com o link de cada um.</span></p>
+          <dl class="meta">
+            <div><dt>Conferido na fonte em</dt><dd><time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time></dd></div>
+            <div><dt>Fontes oficiais lidas</dt><dd>{fontesLidas}</dd></div>
+            <div><dt>Pra usar</dt><dd>Grátis, sem cadastro</dd></div>
+          </dl>
+        </aside>
       </div>
     </header>
 

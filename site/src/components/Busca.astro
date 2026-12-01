@@ -3,6 +3,7 @@
 // Botão no cabeçalho, atalho Ctrl/Cmd+K ou "/", e um painel com os resultados enquanto digita.
 // Sem JavaScript, o botão é um link pra lista de guias, que tem a mesma busca.
 import { guias } from "../guias";
+import Desenho from "./Desenho.astro";
 const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 ---
 <a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog">
@@ -21,7 +22,11 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
   <ul id="busca-lista" class="busca-lista" role="listbox" data-busca-lista>
     {sugestoes.map((g) => <li role="option"><a href={`/guias/${g.s}`}>{g.t}</a></li>)}
   </ul>
-  <p class="busca-vazio" data-busca-vazio hidden>Ainda não temos guia pra isso. <a href="/guias">Ver todos os guias</a></p>
+  <div class="busca-vazio" data-busca-vazio hidden>
+    <span class="bv-ds" aria-hidden="true"><Desenho nome="lupa" /></span>
+    <p><b>Nenhum guia com essas palavras.</b> Tente outra, como multa, pensão ou RG.</p>
+    <a class="botao" href="/guias">Ver todos os guias</a>
+  </div>
 </dialog>
 <script>
   import { preparar, buscar } from "../lib/busca.js";
@@ -123,8 +128,13 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 .busca-lista :global(li a strong){font-weight:600}
 .busca-lista :global(li a span){font-size:13.5px;color:var(--fraco)}
 .busca-lista :global(li[aria-selected=true] a),.busca-lista :global(li a:hover){background:var(--no-claro);color:var(--no-escuro)}
-.busca-vazio{margin:18px;color:var(--fraco)}
-.busca-vazio a{color:var(--no-escuro);font-weight:600}
+/* busca sem resultado (DESIGN.md, Busca): o desenho da lupa, a frase e um botão, nunca a tela em branco */
+.busca-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 20px 24px}
+.busca-vazio[hidden]{display:none}
+.bv-ds{display:grid;place-items:center;width:112px;height:112px;border-radius:20px;background:var(--fosco-forte)}
+.bv-ds :global(svg){width:84%}
+.busca-vazio p{margin:0;color:var(--tinta-2);font-size:15px;line-height:1.5;max-width:40ch}
+.busca-vazio b{display:block;font-family:var(--ft);font-weight:600;font-size:19px;color:var(--tinta);margin-bottom:2px}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:760px){.busca-kbd{display:none}}
 @media (max-width:560px){.busca-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.busca-abre{padding:0 10px}.busca-painel{margin-top:12px}}

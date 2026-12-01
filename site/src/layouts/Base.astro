@@ -8,6 +8,7 @@ import "@fontsource/inter/latin-800.css";
 import "@fontsource/rubik/latin-600.css";
 import "../styles/global.css";
 import Topo from "../components/Topo.astro";
+import Filtros from "../components/Filtros.astro";
 import Rodape from "../components/Rodape.astro";
 interface Props {
   titulo: string;
@@ -59,6 +60,7 @@ const og = new URL(imagem, Astro.site).toString();
   <slot name="head" />
 </head>
 <body>
+  <Filtros />
   <a class="pular" href="#conteudo">Pular pro conteúdo</a>
   <Topo />
   <main id="conteudo" tabindex="-1"><slot /></main>
