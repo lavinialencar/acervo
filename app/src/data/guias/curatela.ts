@@ -15,6 +15,7 @@ export const guiaCuratela: Guia = {
   resumo: "Curatela é a decisão do juiz que nomeia um curador pra cuidar dos atos de patrimônio e de negócios de um adulto, nos casos da lei, como quem não consegue exprimir a vontade. O pedido se chama interdição e é feito na Justiça, com advogado ou Defensoria Pública. A curatela não alcança o voto, o casamento, a saúde nem o próprio corpo da pessoa.",
   passos: [
     {
+      id: "interdicao-e-o-processo-curatela-e-o-resultado",
       titulo: "Interdição é o processo, curatela é o resultado",
       tipoPrazo: "sem_prazo",
       descricao: "O Código de Processo Civil chama o processo de interdição. No fim, se o juiz decretar a curatela, ele nomeia um curador e fixa os limites dela. Tutela é outra coisa: vale pra filho menor de idade quando os pais morrem, são julgados ausentes ou perdem o poder familiar.",
@@ -23,6 +24,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-pode-ficar-sob-curatela",
       titulo: "Quem pode ficar sob curatela",
       tipoPrazo: "sem_prazo",
       descricao: "O Código Civil lista três casos: quem, por causa passageira ou permanente, não consegue exprimir a vontade; os ébrios habituais e os viciados em tóxico; e os pródigos. A lei usa essas palavras e não fala em idade.",
@@ -31,6 +33,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "deficiencia-nao-tira-a-capacidade",
       titulo: "Deficiência não tira a capacidade",
       tipoPrazo: "sem_prazo",
       descricao: "O Estatuto da Pessoa com Deficiência diz que a deficiência não afeta a plena capacidade civil, inclusive pra casar e ter união estável. A curatela de pessoa com deficiência só vem quando necessária: é medida extraordinária, proporcional ao caso, e dura o menor tempo possível.",
@@ -39,6 +42,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "so-patrimonio-e-negocios",
       titulo: "Só patrimônio e negócios",
       tipoPrazo: "sem_prazo",
       descricao: "Pelo Estatuto, a curatela afeta só os atos ligados a direitos de natureza patrimonial e negocial. A sentença tem de trazer as razões da curatela e os limites dela.",
@@ -47,6 +51,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "voto-casamento-saude-e-corpo-ficam-com-a-pessoa",
       titulo: "Voto, casamento, saúde e corpo ficam com a pessoa",
       tipoPrazo: "sem_prazo",
       descricao: "A curatela não alcança o direito ao próprio corpo, à sexualidade, ao casamento, à privacidade, à educação, à saúde, ao trabalho e ao voto.",
@@ -55,6 +60,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "documento-oficial-nao-depende-de-curatela",
       titulo: "Documento oficial não depende de curatela",
       tipoPrazo: "sem_prazo",
       descricao: "Pra emitir documento oficial, não pode ser exigido que a pessoa com deficiência esteja sob curatela.",
@@ -63,6 +69,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "imovel-so-se-vende-com-o-juiz",
       titulo: "Imóvel só se vende com o juiz",
       tipoPrazo: "sem_prazo",
       descricao: "O Código Civil manda aplicar à curatela as regras da tutela. Nessas regras, imóvel só é vendido quando há vantagem manifesta, com avaliação e aprovação do juiz.",
@@ -71,6 +78,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-curatela-do-prodigo",
       titulo: "Na curatela do pródigo",
       tipoPrazo: "sem_prazo",
       descricao: "O pródigo sob curatela só fica impedido de, sem o curador, emprestar, fazer acordo, dar quitação, vender ou transferir bens, hipotecar, entrar ou responder na Justiça e praticar atos que não sejam de simples administração.",
@@ -79,6 +87,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "procuracao-acaba-com-a-interdicao",
       titulo: "Procuração acaba com a interdição",
       tipoPrazo: "sem_prazo",
       descricao: "Procuração é dada pela própria pessoa. O Código Civil diz que as pessoas capazes podem dar procuração por instrumento particular, e que o mandato acaba com a morte ou com a interdição de quem deu ou de quem recebeu os poderes.",
@@ -87,6 +96,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "conjuge-companheiro-parentes-ou-tutores",
       titulo: "Cônjuge, companheiro, parentes ou tutores",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido pode ser feito pelo cônjuge ou companheiro, pelos parentes ou tutores, pelo representante da entidade onde a pessoa está abrigada ou pelo Ministério Público. Quem pede prova o vínculo com documentos junto do pedido.",
@@ -96,6 +106,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-ministerio-publico-so-em-doenca-mental-grave",
       titulo: "O Ministério Público, só em doença mental grave",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério Público só faz o pedido em caso de doença mental grave, e só se as pessoas da lista não existirem, não pedirem ou forem incapazes.",
@@ -104,6 +115,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-precisa-ser-todo-mundo-junto",
       titulo: "Não precisa ser todo mundo junto",
       tipoPrazo: "sem_prazo",
       descricao: "O CPC lista quem pode pedir e não exige que todos os parentes peçam juntos nem que concordem. Durante o processo, o juiz pode ouvir parentes e pessoas próximas.",
@@ -112,6 +124,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "advogado-ou-defensoria-publica",
       titulo: "Advogado ou Defensoria Pública",
       tipoPrazo: "sem_prazo",
       descricao: "Na Justiça, a parte é representada por advogado. A Defensoria Pública orienta e defende de graça quem precisa. Quem não tem como pagar as custas e os honorários pode pedir a gratuidade da justiça, e a declaração da pessoa física se presume verdadeira.",
@@ -120,6 +133,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-pedido-os-fatos-e-desde-quando",
       titulo: "O pedido: os fatos e desde quando",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido conta os fatos que mostram que a pessoa não consegue administrar os bens e, se for o caso, praticar atos da vida civil, e o momento em que isso apareceu.",
@@ -128,6 +142,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-laudo-medico",
       titulo: "O laudo médico",
       tipoPrazo: "sem_prazo",
       descricao: "Quem pede junta um laudo médico. Se não conseguir, informa ao juiz que não foi possível.",
@@ -137,6 +152,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-entrevista-com-o-juiz",
       titulo: "A entrevista com o juiz",
       tipoPrazo: "sem_prazo",
       descricao: "A pessoa é chamada pra uma entrevista com o juiz, que pergunta sobre a vida, os negócios, os bens, as vontades, as preferências e os laços de família e de afeto dela. Se ela não pode se deslocar, o juiz a ouve onde ela estiver. Pode haver especialista junto e recursos de tecnologia que ajudem a pessoa a se expressar.",
@@ -145,6 +161,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "15-dias-uteis-pra-pessoa-contestar",
       titulo: "15 dias úteis pra pessoa contestar",
       tipoPrazo: "legal",
       descricao: "Depois da entrevista, a pessoa tem 15 dias pra contestar o pedido, e no processo esse prazo conta só dias úteis. Ela pode ter advogado; se não tiver, o juiz nomeia um curador especial. O Ministério Público acompanha o processo.",
@@ -153,6 +170,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-pericia",
       titulo: "A perícia",
       tipoPrazo: "sem_prazo",
       descricao: "Depois, o juiz manda fazer uma perícia sobre a capacidade da pessoa, que pode ser feita por uma equipe de várias áreas. O laudo indica, se for o caso, pra quais atos a curatela é necessária.",
@@ -161,6 +179,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-sentenca",
       titulo: "A sentença",
       tipoPrazo: "sem_prazo",
       descricao: "Com o laudo e as outras provas, o juiz decide. Se decretar a curatela, nomeia o curador e fixa os limites dela, levando em conta as vontades e as preferências da pessoa. A sentença é inscrita no registro civil das pessoas naturais e publicada, com os atos que a pessoa pode praticar sozinha, quando a curatela não é total.",
@@ -169,6 +188,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "curador-provisorio-pra-atos-determinados",
       titulo: "Curador provisório pra atos determinados",
       tipoPrazo: "sem_prazo",
       descricao: "Com urgência justificada, o juiz pode nomear um curador provisório pra atos determinados, antes da sentença. O Estatuto também prevê essa nomeação em casos de relevância e urgência, ouvido o Ministério Público.",
@@ -177,6 +197,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-ordem-do-codigo-civil",
       titulo: "A ordem do Código Civil",
       tipoPrazo: "sem_prazo",
       descricao: "O cônjuge ou companheiro, se não estiver separado, é o curador. Na falta dele, o pai ou a mãe; na falta destes, o descendente mais apto, e os mais próximos vêm antes. Sem nenhum deles, o juiz escolhe. O CPC manda dar a curatela a quem melhor atenda aos interesses da pessoa.",
@@ -185,6 +206,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pode-ser-mais-de-um-curador",
       titulo: "Pode ser mais de um curador",
       tipoPrazo: "sem_prazo",
       descricao: "Pra pessoa com deficiência, o juiz pode estabelecer curatela compartilhada entre mais de uma pessoa. Se a pessoa vive em instituição, o juiz dá preferência a quem tem vínculo de família, de afeto ou de comunidade com ela.",
@@ -193,6 +215,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "compromisso-em-5-dias",
       titulo: "Compromisso em 5 dias",
       tipoPrazo: "legal",
       descricao: "O curador nomeado é intimado a prestar compromisso em 5 dias, contados da nomeação. O compromisso é assinado em termo. Depois dele, o curador assume a administração dos bens.",
@@ -201,6 +224,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "recusar-o-encargo-tambem-5-dias",
       titulo: "Recusar o encargo: também 5 dias",
       tipoPrazo: "legal",
       descricao: "Quem nomeado não pode ser curador apresenta a escusa ao juiz em 5 dias, contados da intimação pra prestar compromisso ou, se já está no encargo, do dia em que surgiu o motivo. Passado o prazo, perde o direito de alegar.",
@@ -209,6 +233,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "apoio-e-convivencia",
       titulo: "Apoio e convivência",
       tipoPrazo: "sem_prazo",
       descricao: "O curador deve buscar tratamento e apoio pra que a pessoa conquiste autonomia. A lei também garante apoio pra preservar a convivência familiar e comunitária, evitando o recolhimento em instituição que afaste a pessoa desse convívio.",
@@ -217,6 +242,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "beneficio-do-inss",
       titulo: "Benefício do INSS",
       tipoPrazo: "sem_prazo",
       descricao: "A lei da Previdência diz que o benefício de quem é civilmente incapaz é pago ao cônjuge, pai, mãe, tutor ou curador. E que, no pedido de benefício de pessoa com deficiência, o INSS não exige o termo de curatela, conforme regulamento.",
@@ -225,6 +251,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contas-ao-juiz-todo-ano",
       titulo: "Contas ao juiz todo ano",
       tipoPrazo: "legal",
       descricao: "Pelo Estatuto da Pessoa com Deficiência, o curador presta contas ao juiz todo ano, com o balanço do ano. O cônjuge casado em comunhão universal não é obrigado, salvo se o juiz mandar. Quando a curatela acaba, a prestação de contas é indispensável.",
@@ -233,6 +260,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "remocao-e-suspensao-do-curador",
       titulo: "Remoção e suspensão do curador",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério Público, ou quem tenha interesse legítimo, pode pedir a remoção do curador nos casos da lei. Em caso de extrema gravidade, o juiz pode suspender o curador e nomear um substituto provisório.",
@@ -241,6 +269,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "levantamento-quando-a-causa-acaba",
       titulo: "Levantamento: quando a causa acaba",
       tipoPrazo: "sem_prazo",
       descricao: "A curatela é levantada quando acaba a causa que levou a ela. O pedido pode ser feito pela própria pessoa, pelo curador ou pelo Ministério Público. O juiz manda fazer exame e marca audiência. O levantamento pode ser parcial, se a pessoa mostra que consegue praticar alguns atos.",
@@ -249,6 +278,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-pessoa-escolhe-2-apoiadores",
       titulo: "A pessoa escolhe 2 apoiadores",
       tipoPrazo: "sem_prazo",
       descricao: "Na tomada de decisão apoiada, a pessoa com deficiência escolhe pelo menos 2 pessoas idôneas e de confiança, com quem tem vínculo, pra apoiá-la nas decisões da vida civil. Quem pede é a própria pessoa, indicando os apoiadores.",
@@ -257,6 +287,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-termo-e-o-juiz",
       titulo: "O termo e o juiz",
       tipoPrazo: "sem_prazo",
       descricao: "A pessoa e os apoiadores apresentam um termo com os limites do apoio, os compromissos dos apoiadores e o prazo do acordo. Antes de decidir, o juiz, com equipe de várias áreas e depois de ouvir o Ministério Público, ouve pessoalmente a pessoa e os apoiadores.",
@@ -265,6 +296,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-decisao-continua-sendo-dela",
       titulo: "A decisão continua sendo dela",
       tipoPrazo: "sem_prazo",
       descricao: "A decisão da pessoa apoiada vale perante terceiros, sem restrições, dentro dos limites do apoio. Quem negocia com ela pode pedir que os apoiadores assinem junto. Em negócio com risco ou prejuízo relevante, se a pessoa e um apoiador discordam, o juiz decide.",
@@ -273,6 +305,7 @@ export const guiaCuratela: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "da-pra-encerrar-o-acordo",
       titulo: "Dá pra encerrar o acordo",
       tipoPrazo: "sem_prazo",
       descricao: "A pessoa pode pedir o fim do acordo a qualquer momento. O apoiador pode pedir pra sair, e o juiz decide. Apoiador negligente ou que faça pressão indevida pode ser denunciado ao Ministério Público ou ao juiz, e trocado.",

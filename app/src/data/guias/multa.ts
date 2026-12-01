@@ -13,6 +13,7 @@ export const guiaMulta: Guia = {
   resumo: 'O processo da multa de trânsito, passo a passo, com os prazos de defesa e recurso.',
   passos: [
     {
+      id: 'notificacao-da-autuacao-na',
       titulo: 'Notificação da Autuação (NA)',
       tipoPrazo: 'legal',
       descricao:
@@ -21,6 +22,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'indicar-o-condutor',
       titulo: 'Indicar o condutor',
       tipoPrazo: 'legal',
       descricao:
@@ -29,6 +31,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'defesa-previa',
       titulo: 'Defesa prévia',
       tipoPrazo: 'legal',
       descricao: 'Mesmo prazo da NA (mínimo 30 dias). Não é exigido documento do órgão autuador para apresentar a defesa.',
@@ -36,6 +39,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'notificacao-da-penalidade-np',
       titulo: 'Notificação da Penalidade (NP)',
       tipoPrazo: 'legal',
       descricao:
@@ -44,6 +48,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'valor-a-pagar',
       titulo: 'Valor a pagar',
       tipoPrazo: 'legal',
       descricao:
@@ -52,6 +57,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'recurso-a-jari',
       titulo: 'Recurso à JARI',
       tipoPrazo: 'legal',
       descricao:
@@ -60,6 +66,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'recurso-a-segunda-instancia',
       titulo: 'Recurso à segunda instância',
       tipoPrazo: 'legal',
       descricao:
@@ -68,6 +75,7 @@ export const guiaMulta: Guia = {
       consultadoEm: '2026-11-29',
     },
     {
+      id: 'pontuacao-na-cnh',
       titulo: 'Pontuação na CNH',
       tipoPrazo: 'legal',
       descricao:

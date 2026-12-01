@@ -15,6 +15,7 @@ export const guiaDecimoTerceiro: Guia = {
   resumo: "O 13º é pago em duas partes: a primeira entre fevereiro e novembro e o restante até 20 de dezembro. O imposto de renda e o INSS só aparecem na segunda. Tem direito todo empregado com carteira, inclusive o doméstico. Aposentado e pensionista do INSS recebem o abono anual, que em 2026 foi pago em abril e maio.",
   passos: [
     {
+      id: "todo-empregado-com-carteira",
       titulo: "Todo empregado com carteira",
       tipoPrazo: "sem_prazo",
       descricao: "A Constituição garante o 13º salário aos trabalhadores urbanos e rurais, com base na remuneração integral ou no valor da aposentadoria. A lei do 13º diz que ele é pago a todo empregado, pelo empregador, além do salário.",
@@ -23,6 +24,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empregado-domestico-tambem",
       titulo: "Empregado doméstico também",
       tipoPrazo: "sem_prazo",
       descricao: "A Constituição garante o 13º ao trabalhador doméstico. A lei do trabalho doméstico manda aplicar a ele as duas leis do 13º, que trazem as parcelas e os prazos deste guia.",
@@ -31,6 +33,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "falta-justificada-nao-diminui-o-13",
       titulo: "Falta justificada não diminui o 13º",
       tipoPrazo: "sem_prazo",
       descricao: "As faltas previstas em lei e as faltas justificadas não são descontadas na conta dos meses do 13º.",
@@ -39,6 +42,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "1-parcela-entre-fevereiro-e-novembro",
       titulo: "1ª parcela: entre fevereiro e novembro",
       tipoPrazo: "legal",
       descricao: "Entre fevereiro e novembro de cada ano, a empresa paga, de uma vez, metade do salário que você recebeu no mês anterior, como adiantamento do 13º. A empresa escolhe o mês e não precisa pagar todo mundo no mesmo mês.",
@@ -47,6 +51,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quer-a-1-parcela-nas-ferias-peca-em-janeiro",
       titulo: "Quer a 1ª parcela nas férias? Peça em janeiro",
       tipoPrazo: "legal",
       descricao: "O adiantamento é pago junto com as suas férias sempre que você pedir isso no mês de janeiro do mesmo ano.",
@@ -55,6 +60,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "2-parcela-ate-20-de-dezembro",
       titulo: "2ª parcela: até 20 de dezembro",
       tipoPrazo: "legal",
       descricao: "O 13º é pago até o dia 20 de dezembro de cada ano. Desse valor, a empresa desconta o adiantamento que já pagou.",
@@ -63,6 +69,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-ganha-comissao-ou-salario-variavel",
       titulo: "Quem ganha comissão ou salário variável",
       tipoPrazo: "regulamento",
       descricao: "Pra quem recebe parte variável, a empresa calcula o 13º com o que foi pago até novembro e revê a conta até 10 de janeiro do ano seguinte, já com dezembro. Se sobrar diferença, ela paga; se pagou a mais, compensa.",
@@ -71,6 +78,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "1-12-por-mes-trabalhado-no-ano",
       titulo: "1/12 por mês trabalhado no ano",
       tipoPrazo: "sem_prazo",
       descricao: "O 13º corresponde a 1/12 da remuneração de dezembro por mês trabalhado no ano. Se você trabalhou 15 dias ou mais num mês, esse mês conta inteiro.",
@@ -79,6 +87,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "entrou-no-meio-do-ano",
       titulo: "Entrou no meio do ano",
       tipoPrazo: "sem_prazo",
       descricao: "Quem foi contratado durante o ano, ou não ficou à disposição da empresa todos os meses, recebe de adiantamento metade de 1/12 da remuneração por mês trabalhado, contando o mês com mais de 15 dias.",
@@ -87,6 +96,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "imposto-de-renda-nada-na-1-parcela",
       titulo: "Imposto de renda: nada na 1ª parcela",
       tipoPrazo: "sem_prazo",
       descricao: "Não há retenção de imposto de renda no adiantamento. O imposto é cobrado sobre o valor inteiro do 13º, no mês em que ele é quitado, só na fonte e separado dos outros rendimentos.",
@@ -95,6 +105,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "inss-cobrado-na-ultima-parcela-sobre-o-total",
       titulo: "INSS: cobrado na última parcela, sobre o total",
       tipoPrazo: "sem_prazo",
       descricao: "O 13º entra na contribuição ao INSS. Ela é devida quando a última parcela é paga, ou na rescisão, e incide sobre o valor bruto do 13º, sem abater o adiantamento, numa conta separada do salário. Por isso o INSS e o imposto aparecem na 2ª parcela.",
@@ -103,6 +114,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "desde-2026-a-reducao-do-imposto-vale-no-13",
       titulo: "Desde 2026, a redução do imposto vale no 13º",
       tipoPrazo: "legal",
       descricao: "A Lei 15.270 criou, a partir de janeiro de 2026, uma redução do imposto de renda mensal e mandou aplicá-la também no imposto do 13º. Na tabela da lei, pra rendimento tributável de até R$ 5.000,00, a redução faz o imposto devido ser zero.",
@@ -111,6 +123,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-fgts-tambem-e-depositado-sobre-o-13",
       titulo: "O FGTS também é depositado sobre o 13º",
       tipoPrazo: "legal",
       descricao: "Até o dia 20 de cada mês, a empresa deposita no FGTS 8% do que pagou ou devia no mês anterior, e a lei inclui o 13º nessa conta.",
@@ -119,6 +132,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dispensa-sem-justa-causa-13-proporcional",
       titulo: "Dispensa sem justa causa: 13º proporcional",
       tipoPrazo: "sem_prazo",
       descricao: "Na dispensa sem justa causa, você recebe o 13º proporcional aos meses trabalhados no ano, calculado sobre a remuneração do mês da rescisão.",
@@ -127,6 +141,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedido-de-demissao-e-fim-de-contrato-tambem",
       titulo: "Pedido de demissão e fim de contrato também",
       tipoPrazo: "sem_prazo",
       descricao: "O decreto que regulamenta o 13º manda pagar o proporcional em qualquer fim de contrato, menos na demissão por justa causa. A lei cita também o fim do contrato com prazo, inclusive o de safra, e a saída por aposentadoria, mesmo antes de dezembro.",
@@ -135,6 +150,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-adiantamento-ja-pago-e-descontado",
       titulo: "O adiantamento já pago é descontado",
       tipoPrazo: "sem_prazo",
       descricao: "Se o contrato acaba antes de dezembro, a empresa pode descontar o adiantamento do 13º que você vai receber e, se não bastar, de outro valor trabalhista que ela te deve.",
@@ -143,6 +159,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-recebe-beneficio-do-inss-tem-o-abono-anual",
       titulo: "Quem recebe benefício do INSS tem o abono anual",
       tipoPrazo: "sem_prazo",
       descricao: "Tem abono anual quem recebeu no ano aposentadoria, pensão por morte, auxílio por incapacidade temporária (que a lei chama de auxílio-doença), auxílio-acidente ou auxílio-reclusão. Ele segue a regra do 13º dos trabalhadores e tem como base o benefício de dezembro.",
@@ -151,6 +168,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-regra-com-os-beneficios-de-agosto-e-de-novembro",
       titulo: "A regra: com os benefícios de agosto e de novembro",
       tipoPrazo: "regulamento",
       descricao: "O regulamento da Previdência manda pagar o abono em duas parcelas: a primeira, de até metade do benefício, junto com o benefício de agosto; a segunda, com a diferença, junto com o de novembro.",
@@ -159,6 +177,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "em-2026-foi-antecipado-pra-abril-e-maio",
       titulo: "Em 2026, foi antecipado pra abril e maio",
       tipoPrazo: "regulamento",
       descricao: "Um decreto de março de 2026 antecipou o abono deste ano: a primeira parcela, de 50% do benefício de abril, saiu junto com ele, e a segunda, com a diferença, junto com o benefício de maio. Quem tem o benefício com data pra acabar antes de 31/12/2026 recebe o valor proporcional.",
@@ -167,6 +186,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-ver-o-valor-extrato-do-meu-inss",
       titulo: "Onde ver o valor: extrato do Meu INSS",
       tipoPrazo: "sem_prazo",
       descricao: "O extrato de pagamento mostra os valores, a data e o banco de cada depósito. No app ou no site Meu INSS, procure \"Extrato de pagamento\" em \"Do que você precisa?\". Precisa de conta gov.br. Se o sistema estiver fora, o telefone é o 135, de segunda a sábado, das 7h às 22h.",
@@ -175,6 +195,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "bpc-nao-tem-13",
       titulo: "BPC não tem 13º",
       tipoPrazo: "sem_prazo",
       descricao: "O Benefício de Prestação Continuada (BPC/Loas) não dá direito ao abono anual.",
@@ -183,6 +204,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-lei-preve-multa-por-trabalhador",
       titulo: "A lei prevê multa por trabalhador",
       tipoPrazo: "sem_prazo",
       descricao: "Descumprir a lei do 13º gera multa pra empresa, contada por trabalhador prejudicado e dobrada se ela repetir. A gente não dá o valor em reais.",
@@ -191,6 +213,7 @@ export const guiaDecimoTerceiro: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "denuncia-no-ministerio-do-trabalho",
       titulo: "Denúncia no Ministério do Trabalho",
       tipoPrazo: "sem_prazo",
       descricao: "A denúncia trabalhista é feita pelo gov.br, com login e CPF. Ela é sigilosa: seus dados não são divulgados. Mas não pode ser anônima. Não precisa ir a uma agência, e é gratuita.",

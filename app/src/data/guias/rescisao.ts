@@ -16,6 +16,7 @@ export const guiaRescisao: Guia = {
   perguntaData: "Qual foi o último dia do contrato?",
   passos: [
     {
+      id: "saldo-de-salario-entra-em-qualquer-saida",
       titulo: "Saldo de salário entra em qualquer saída",
       tipoPrazo: "sem_prazo",
       descricao: "É o pagamento dos dias trabalhados no mês da saída que ainda não foram pagos. Segundo o Ministério do Trabalho, ele entra em todos os tipos de saída, até na justa causa.",
@@ -24,6 +25,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dispensa-sem-justa-causa",
       titulo: "Dispensa sem justa causa",
       tipoPrazo: "sem_prazo",
       descricao: "É a lista mais completa: saldo de salário, aviso prévio (trabalhado ou pago), 13º proporcional, férias vencidas e proporcionais com o terço a mais e a multa de 40% sobre os depósitos do FGTS. Você também pode sacar o FGTS e, se cumprir as regras, pedir o seguro-desemprego.",
@@ -32,6 +34,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedido-de-demissao",
       titulo: "Pedido de demissão",
       tipoPrazo: "sem_prazo",
       descricao: "Entram saldo de salário, 13º proporcional e férias vencidas e proporcionais, com o terço a mais. Mesmo quem sai antes de completar 12 meses recebe férias proporcionais: o TST reafirmou isso em 2025, no julgamento do Tema 236. Não há multa do FGTS, saque do FGTS nem seguro-desemprego.",
@@ -40,6 +43,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "justa-causa",
       titulo: "Justa causa",
       tipoPrazo: "sem_prazo",
       descricao: "Entram só o saldo de salário e as férias vencidas, com o terço a mais. Ficam de fora aviso prévio, 13º proporcional, férias proporcionais, multa e saque do FGTS e seguro-desemprego. As faltas que permitem a justa causa estão listadas no art. 482 da CLT, como improbidade, desídia, embriaguez habitual ou em serviço, indisciplina e abandono de emprego.",
@@ -48,6 +52,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "acordo-entre-voce-e-a-empresa",
       titulo: "Acordo entre você e a empresa",
       tipoPrazo: "sem_prazo",
       descricao: "Desde 2017 a CLT permite encerrar o contrato por acordo. O aviso prévio, se for pago sem trabalhar, e a multa do FGTS vêm pela metade. As outras verbas vêm inteiras. Você saca até 80% do FGTS e não tem seguro-desemprego.",
@@ -56,6 +61,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "rescisao-indireta-quando-a-falta-e-da-empresa",
       titulo: "Rescisão indireta: quando a falta é da empresa",
       tipoPrazo: "sem_prazo",
       descricao: "Você pode considerar o contrato encerrado quando a empresa comete uma das faltas do art. 483 da CLT: exigir serviço acima das suas forças, proibido por lei ou fora do contrato; tratar você com rigor excessivo; expor você a perigo; não cumprir o contrato; ofender você ou sua família; ou reduzir o trabalho por peça a ponto de baixar o salário. Nesse caso a lei garante aviso prévio, e o FGTS pode ser sacado com a multa de 40%.",
@@ -64,6 +70,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "rescisao-indireta-e-reconhecida-na-justica",
       titulo: "Rescisão indireta é reconhecida na Justiça",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho explica que a rescisão indireta precisa de uma ação na Justiça do Trabalho. Se a Justiça confirmar, você tem os mesmos direitos da dispensa sem justa causa. Quando a falta é descumprir o contrato ou reduzir o trabalho por peça, a CLT deixa você continuar ou não no emprego até a decisão final.",
@@ -72,6 +79,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fim-do-contrato-de-experiencia-ou-com-data-marcada",
       titulo: "Fim do contrato de experiência ou com data marcada",
       tipoPrazo: "sem_prazo",
       descricao: "Quando o contrato com data para acabar chega ao fim, entram saldo de salário, férias proporcionais e 13º proporcional, e o FGTS pode ser sacado. Não há aviso prévio nem multa de 40%. Se a empresa encerra antes da data, sem justa causa, paga como indenização metade da remuneração que você receberia até o fim do contrato, e também a multa do FGTS.",
@@ -80,6 +88,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-empresa-tem-10-dias-pra-pagar-e-entregar-os-documentos",
       titulo: "A empresa tem 10 dias pra pagar e entregar os documentos",
       tipoPrazo: "legal",
       descricao: "O pagamento das verbas do termo de rescisão e a entrega dos documentos que provam que a empresa comunicou a saída aos órgãos têm de acontecer em até 10 dias contados do fim do contrato. O Ministério do Trabalho diz que são 10 dias corridos, com aviso prévio trabalhado ou indenizado.",
@@ -89,6 +98,7 @@ export const guiaRescisao: Guia = {
       prazoDiasAPartirDoEvento: 10,
     },
     {
+      id: "pagou-atrasado-multa-a-seu-favor",
       titulo: "Pagou atrasado: multa a seu favor",
       tipoPrazo: "legal",
       descricao: "Se a empresa passa do prazo, a lei prevê uma multa a seu favor no valor do seu salário, além de uma multa administrativa. A multa a seu favor não vale quando foi você quem causou o atraso, e isso precisa ser provado.",
@@ -97,6 +107,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "como-o-pagamento-pode-ser-feito",
       titulo: "Como o pagamento pode ser feito",
       tipoPrazo: "sem_prazo",
       descricao: "Em dinheiro, depósito bancário ou cheque visado, como vocês combinarem. Se o trabalhador não sabe ler, só em dinheiro ou depósito. Os descontos na rescisão não podem passar do valor de um mês de remuneração.",
@@ -105,6 +116,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "homologacao-no-sindicato-nao-e-mais-obrigatoria",
       titulo: "Homologação no sindicato não é mais obrigatória",
       tipoPrazo: "sem_prazo",
       descricao: "Até 2017, a rescisão de quem tinha mais de um ano de casa só valia com assistência do sindicato ou do Ministério do Trabalho. A reforma trabalhista revogou essa regra. O Ministério do Trabalho lembra que, na dúvida, você pode consultar o sindicato.",
@@ -113,6 +125,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "2-anos-pra-entrar-na-justica-do-trabalho",
       titulo: "2 anos pra entrar na Justiça do Trabalho",
       tipoPrazo: "legal",
       descricao: "Se ficou faltando alguma verba, a ação na Justiça do Trabalho tem de ser aberta em até 2 anos depois do fim do contrato. Ela pode cobrar o que é devido dos últimos 5 anos.",
@@ -121,6 +134,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "de-30-a-90-dias-conforme-o-tempo-de-casa",
       titulo: "De 30 a 90 dias, conforme o tempo de casa",
       tipoPrazo: "legal",
       descricao: "Quem tem até 1 ano na mesma empresa tem 30 dias de aviso. A cada ano a mais, somam-se 3 dias, até 60 dias a mais. O total chega a no máximo 90 dias.",
@@ -129,6 +143,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aviso-nao-dado-pela-empresa-vira-pagamento",
       titulo: "Aviso não dado pela empresa vira pagamento",
       tipoPrazo: "legal",
       descricao: "Se a empresa dispensa sem dar o aviso, ela paga os salários do período do aviso, e esse tempo conta como tempo de serviço.",
@@ -137,6 +152,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aviso-trabalhado-2-horas-a-menos-por-dia-ou-7-dias-livres",
       titulo: "Aviso trabalhado: 2 horas a menos por dia ou 7 dias livres",
       tipoPrazo: "legal",
       descricao: "Quando é a empresa que dispensa, você trabalha 2 horas a menos por dia durante o aviso, sem desconto no salário. Ou, se preferir, trabalha o horário normal e falta 7 dias corridos no aviso de 30 dias.",
@@ -145,6 +161,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-pede-demissao-tambem-avisa",
       titulo: "Quem pede demissão também avisa",
       tipoPrazo: "legal",
       descricao: "Ao pedir demissão, você avisa a empresa com antecedência: 8 dias, se recebe por semana ou em prazo menor; 30 dias, se recebe por quinzena ou por mês, ou se tem mais de 12 meses na empresa. Se não der o aviso, a empresa pode descontar os dias do aviso na rescisão.",
@@ -153,6 +170,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "multa-de-40-sobre-o-fgts",
       titulo: "Multa de 40% sobre o FGTS",
       tipoPrazo: "legal",
       descricao: "Na dispensa sem justa causa, inclusive na rescisão indireta, a empresa deposita na sua conta do FGTS 40% de tudo o que foi depositado durante o contrato, com correção e juros. Ela também deposita o FGTS do mês da saída e do mês anterior, se ainda não tiver depositado. No acordo, a multa é pela metade.",
@@ -161,6 +179,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sacar-o-fgts",
       titulo: "Sacar o FGTS",
       tipoPrazo: "legal",
       descricao: "O saque vale na dispensa sem justa causa, na rescisão indireta, no acordo (até 80%) e no fim do contrato com data marcada. Quem optou pelo saque-aniversário e é dispensado saca só a multa, não o saldo.",
@@ -169,6 +188,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "seguro-desemprego-do-7-ao-120-dia",
       titulo: "Seguro-desemprego: do 7º ao 120º dia",
       tipoPrazo: "regulamento",
       descricao: "O seguro é pra quem foi dispensado sem justa causa, inclusive por rescisão indireta, e cumpre o tempo de trabalho exigido. Pode ser pedido do 7º ao 120º dia depois da dispensa. Acordo e pedido de demissão não dão direito.",
@@ -177,6 +197,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "termo-de-rescisao-com-cada-parcela-separada",
       titulo: "Termo de rescisão com cada parcela separada",
       tipoPrazo: "sem_prazo",
       descricao: "Qualquer que seja o tipo de saída, o termo de rescisão tem de dizer o que é cada parcela e o valor de cada uma. A quitação que você assina vale só pras parcelas que estão escritas ali.",
@@ -185,6 +206,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "baixa-na-carteira-e-aviso-aos-orgaos",
       titulo: "Baixa na carteira e aviso aos órgãos",
       tipoPrazo: "legal",
       descricao: "A empresa anota a saída na Carteira de Trabalho e comunica a dispensa aos órgãos do governo. Essa anotação serve pra você pedir o seguro-desemprego e sacar o FGTS, desde que a comunicação tenha sido feita.",
@@ -193,6 +215,7 @@ export const guiaRescisao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "requerimento-do-seguro-desemprego",
       titulo: "Requerimento do seguro-desemprego",
       tipoPrazo: "regulamento",
       descricao: "Na dispensa sem justa causa, depois de mandar seus dados pro governo, a empresa tem de entregar o formulário de requerimento do seguro-desemprego.",

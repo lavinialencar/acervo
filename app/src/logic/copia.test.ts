@@ -39,7 +39,7 @@ describe('cópia de segurança', () => {
     const b = carregar();
     const r = await b.copia.aplicarCopia(texto);
 
-    expect(r).toEqual({ pendencias: 2, documentos: 1 }); // registro e "Vence: CNH"
+    expect(r).toEqual({ pendencias: 2, documentos: 1, passosFeitos: 0 }); // registro e "Vence: CNH"
     const doc = await b.docs.buscarDocumento(idDoc);
     expect(doc).toMatchObject({ nome: 'CNH', validade: '2027-03-10' });
     const foto = await b.docs.lerArquivo(doc!.arquivos[0].id);
@@ -88,7 +88,31 @@ describe('cópia de segurança', () => {
         },
       ],
     };
-    expect(await b.copia.aplicarCopia(JSON.stringify(antiga))).toEqual({ pendencias: 1, documentos: 0 });
+    expect(await b.copia.aplicarCopia(JSON.stringify(antiga))).toEqual({ pendencias: 1, documentos: 0, passosFeitos: 0 });
+  });
+
+  it('aceita a cópia versão 2, sem passos feitos', async () => {
+    const b = carregar();
+    const v2 = { formato: 'acervo-copia', versao: 2, exportadoEm: '2026-11-30T10:00:00.000Z', pendencias: [], documentos: [] };
+    expect(await b.copia.aplicarCopia(JSON.stringify(v2))).toEqual({ pendencias: 0, documentos: 0, passosFeitos: 0 });
+  });
+
+  it('versão 3: os passos feitos vão e voltam, inclusive o desmarcado (01/12/2026)', async () => {
+    const a = carregar();
+    await a.db.gravarPassoFeito('filho', 'licenca-paternidade', true, new Date('2026-11-21T10:00:00.000Z'));
+    await a.db.gravarPassoFeito('filho', 'vacinas', false, new Date('2026-11-22T10:00:00.000Z'));
+    const copia = await a.copia.montarCopia();
+    expect(copia.versao).toBe(3);
+    const texto = JSON.stringify(copia);
+
+    const b = carregar();
+    expect(await b.copia.aplicarCopia(texto)).toEqual({ pendencias: 0, documentos: 0, passosFeitos: 2 });
+    const feitos = await b.db.listarPassosFeitos('filho');
+    expect(feitos.find((r) => r.passo_id === 'licenca-paternidade')?.feito_em).toBe('2026-11-21T10:00:00.000Z');
+    expect(feitos.find((r) => r.passo_id === 'vacinas')?.feito_em).toBeNull();
+
+    // A mesma cópia de novo não muda nada: o daqui já é igual ou mais novo.
+    expect((await b.copia.aplicarCopia(texto)).passosFeitos).toBe(0);
   });
 
   it('arquivo que não é cópia do Acervo dá mensagem clara', async () => {

@@ -16,6 +16,7 @@ export const guiaPreNatal: Guia = {
   resumo: 'O que a lei garante na gravidez: estabilidade, licença, consulta e carência de plano, sem calcular nada.',
   passos: [
     {
+      id: 'estabilidade-no-emprego',
       titulo: 'Estabilidade no emprego',
       tipoPrazo: 'legal',
       descricao:
@@ -26,6 +27,7 @@ export const guiaPreNatal: Guia = {
       naoVerificado: true,
     },
     {
+      id: 'licenca-maternidade',
       titulo: 'Licença-maternidade',
       tipoPrazo: 'legal',
       descricao:
@@ -35,6 +37,7 @@ export const guiaPreNatal: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'prorrogacao-pra-180-dias',
       titulo: 'Prorrogação pra 180 dias',
       tipoPrazo: 'regulamento',
       descricao:
@@ -44,6 +47,7 @@ export const guiaPreNatal: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'dispensa-pra-consulta-e-exame',
       titulo: 'Dispensa pra consulta e exame',
       tipoPrazo: 'legal',
       descricao: 'Dispensa do trabalho, sem perder salário, pra no mínimo 6 consultas médicas durante a gravidez.',
@@ -52,6 +56,7 @@ export const guiaPreNatal: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'carencia-do-plano-de-saude-pra-parto',
       titulo: 'Carência do plano de saúde pra parto',
       tipoPrazo: 'legal',
       descricao:
@@ -61,6 +66,7 @@ export const guiaPreNatal: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'direito-a-duas-maternidades-de-referencia',
       titulo: 'Direito a duas maternidades de referência',
       tipoPrazo: 'legal',
       descricao:
@@ -70,6 +76,7 @@ export const guiaPreNatal: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'direito-a-acompanhante-no-parto',
       titulo: 'Direito a acompanhante no parto',
       tipoPrazo: 'legal',
       descricao: 'O SUS é obrigado a permitir 1 acompanhante, escolhido pela própria gestante, durante todo o trabalho de parto, o parto e o pós-parto imediato.',
@@ -78,6 +85,7 @@ export const guiaPreNatal: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'caderneta-da-gestante',
       titulo: 'Caderneta da Gestante',
       tipoPrazo: 'sem_prazo',
       descricao:

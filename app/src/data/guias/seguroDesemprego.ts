@@ -15,6 +15,7 @@ export const guiaSeguroDesemprego: Guia = {
   resumo: "O seguro-desemprego é pra quem foi dispensado sem justa causa e não tem outra renda. O tempo de trabalho exigido muda conforme seja o primeiro, o segundo ou o terceiro pedido, e o prazo pra pedir conta da data da dispensa.",
   passos: [
     {
+      id: "ter-sido-dispensado-sem-justa-causa",
       titulo: "Ter sido dispensado sem justa causa",
       tipoPrazo: "sem_prazo",
       descricao: "O seguro é pra quem perdeu o emprego sem justa causa. Vale também a rescisão indireta, quando é o trabalhador que encerra o contrato por uma das faltas do empregador listadas no art. 483 da CLT. Pedido de demissão e justa causa ficam de fora.",
@@ -23,6 +24,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "acordo-e-demissao-voluntaria-nao-dao-direito",
       titulo: "Acordo e demissão voluntária não dão direito",
       tipoPrazo: "sem_prazo",
       descricao: "Quando o contrato termina por acordo entre você e a empresa, a CLT diz que não há seguro-desemprego. A resolução do Codefat diz o mesmo pra quem aderiu a plano de demissão voluntária.",
@@ -31,6 +33,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tempo-de-salario-exigido-em-cada-pedido",
       titulo: "Tempo de salário exigido em cada pedido",
       tipoPrazo: "legal",
       descricao: "No primeiro pedido, é preciso ter recebido salário em pelo menos 12 dos últimos 18 meses antes da dispensa. No segundo, em 9 dos últimos 12 meses. Do terceiro em diante, em cada um dos 6 meses antes da dispensa.",
@@ -39,6 +42,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-ter-outra-renda-nem-beneficio-do-inss",
       titulo: "Não ter outra renda nem benefício do INSS",
       tipoPrazo: "sem_prazo",
       descricao: "Você não pode ter renda própria que dê pra manter você e a família, nem estar recebendo benefício contínuo do INSS, como aposentadoria. A lei abre exceção pro auxílio-acidente, o auxílio suplementar e o abono de permanência. A resolução do Codefat cita também a pensão por morte.",
@@ -47,6 +51,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ter-mei-nao-tira-o-direito-sozinho",
       titulo: "Ter MEI não tira o direito sozinho",
       tipoPrazo: "sem_prazo",
       descricao: "Ter registro de MEI não prova, por si só, que você tem renda suficiente. Isso só conta se aparecer na declaração anual do MEI.",
@@ -55,6 +60,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "primeiro-pedido-4-ou-5-parcelas",
       titulo: "Primeiro pedido: 4 ou 5 parcelas",
       tipoPrazo: "legal",
       descricao: "Com 12 a 23 meses de trabalho, são 4 parcelas. Com 24 meses ou mais, são 5.",
@@ -63,6 +69,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "segundo-pedido-em-diante-de-3-a-5-parcelas",
       titulo: "Segundo pedido em diante: de 3 a 5 parcelas",
       tipoPrazo: "legal",
       descricao: "No segundo pedido, são 3 parcelas com 9 a 11 meses, 4 com 12 a 23 meses e 5 com 24 meses ou mais. Do terceiro em diante, a conta é a mesma, mas as 3 parcelas valem a partir de 6 meses de trabalho. Vínculo já usado num seguro anterior não conta de novo.",
@@ -71,6 +78,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "15-dias-de-trabalho-contam-como-um-mes",
       titulo: "15 dias de trabalho contam como um mês",
       tipoPrazo: "legal",
       descricao: "Na conta dos meses trabalhados, uma fração de 15 dias ou mais vale como mês inteiro.",
@@ -79,6 +87,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "um-novo-seguro-so-depois-de-16-meses",
       titulo: "Um novo seguro só depois de 16 meses",
       tipoPrazo: "regulamento",
       descricao: "As parcelas de um seguro valem dentro de um período de 16 meses, contado da dispensa que deu origem a ele. Um novo seguro só pode ser pedido num novo período.",
@@ -87,6 +96,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-do-7-ao-120-dia-depois-da-dispensa",
       titulo: "Pedir do 7º ao 120º dia depois da dispensa",
       tipoPrazo: "regulamento",
       descricao: "A lei diz que o pedido pode ser feito a partir do 7º dia depois da rescisão. O último dia é o 120º, contado a partir do dia seguinte à dispensa. Esse limite está na resolução do Codefat, e o STJ decidiu em 2023 que ele é válido (Tema 1136).",
@@ -95,6 +105,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-pelo-gov-br-ou-pelo-app",
       titulo: "Pedir pelo gov.br ou pelo app",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido é feito no serviço \"Solicitar o Seguro-Desemprego\", no portal gov.br ou no app Carteira de Trabalho Digital. Quem não consegue usar o digital pode pedir numa unidade do SINE ou da Superintendência Regional do Trabalho, com documento com foto, CPF e número do NIS. O atendimento presencial pode ser agendado pela Plataforma Facilita, e a central 158 também atende. O serviço é gratuito.",
@@ -104,6 +115,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-primeira-parcela-sai-30-dias-depois-do-pedido",
       titulo: "A primeira parcela sai 30 dias depois do pedido",
       tipoPrazo: "regulamento",
       descricao: "A primeira parcela é liberada 30 dias depois do pedido, e cada uma das seguintes, 30 dias depois da anterior. O dinheiro vai pra conta que você informar, que tem de estar no seu nome. Conta salário e conta conjunta não servem.",
@@ -112,6 +124,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedido-negado-recurso-em-ate-120-dias",
       titulo: "Pedido negado: recurso em até 120 dias",
       tipoPrazo: "regulamento",
       descricao: "Se o seguro for negado, pago com valor que você contesta, suspenso ou cancelado, dá pra recorrer em até 120 dias contados da notificação. O recurso vai pelo gov.br, pelo app Carteira de Trabalho Digital ou no atendimento presencial.",
@@ -120,6 +133,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "15-meses-de-trabalho-nos-ultimos-24",
       titulo: "15 meses de trabalho nos últimos 24",
       tipoPrazo: "legal",
       descricao: "O empregado doméstico dispensado sem justa causa precisa ter trabalhado como doméstico por pelo menos 15 meses nos últimos 24. Também declara que não tem outra renda suficiente nem benefício contínuo do INSS, com exceção do auxílio-acidente e da pensão por morte.",
@@ -128,6 +142,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-3-parcelas-de-um-salario-minimo",
       titulo: "Até 3 parcelas de um salário mínimo",
       tipoPrazo: "legal",
       descricao: "Cada parcela é de um salário mínimo, por no máximo 3 meses.",
@@ -136,6 +151,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-de-7-a-90-dias-depois-da-dispensa",
       titulo: "Pedir de 7 a 90 dias depois da dispensa",
       tipoPrazo: "legal",
       descricao: "O prazo do doméstico é mais curto: de 7 a 90 dias contados da dispensa. Aqui o prazo final está na própria lei.",
@@ -144,6 +160,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "novo-emprego-suspende-o-seguro",
       titulo: "Novo emprego suspende o seguro",
       tipoPrazo: "legal",
       descricao: "O pagamento é suspenso quando você começa num novo emprego, quando passa a receber benefício contínuo do INSS ou quando recusa sem motivo participar de ações de recolocação. Se o novo emprego vier nos primeiros 30 dias depois da dispensa, o que já foi pago tem de ser devolvido.",
@@ -152,6 +169,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "saldo-de-parcelas-pode-ser-retomado",
       titulo: "Saldo de parcelas pode ser retomado",
       tipoPrazo: "regulamento",
       descricao: "Se o seguro foi suspenso porque você arrumou emprego e foi dispensado de novo sem justa causa dentro do mesmo período de 16 meses, as parcelas que sobraram podem ser retomadas.",
@@ -160,6 +178,7 @@ export const guiaSeguroDesemprego: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fraude-ou-recusa-de-emprego-cancelam-o-seguro",
       titulo: "Fraude ou recusa de emprego cancelam o seguro",
       tipoPrazo: "legal",
       descricao: "O seguro é cancelado se você recusar emprego compatível com sua qualificação e seu salário anterior, se houver informação falsa ou fraude, ou por morte. Nos três primeiros casos, o direito fica suspenso por 2 anos, e em dobro se acontecer de novo.",

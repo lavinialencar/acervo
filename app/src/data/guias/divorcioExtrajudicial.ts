@@ -15,6 +15,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
   resumo: "Quando o casal está de acordo, o divórcio pode ser feito em cartório, sem juiz e sem tempo mínimo de casamento. Aqui estão as condições, o que levar, como ficam os bens e o nome, e como fazer pela internet.",
   passos: [
     {
+      id: "nao-existe-tempo-minimo-de-casamento",
       titulo: "Não existe tempo mínimo de casamento",
       tipoPrazo: "sem_prazo",
       descricao: "Desde 2010, a Constituição diz apenas que o casamento civil pode ser dissolvido pelo divórcio. Não é preciso estar casado há um tempo mínimo nem estar separado antes.",
@@ -23,6 +24,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-dois-precisam-estar-de-acordo",
       titulo: "Os dois precisam estar de acordo",
       tipoPrazo: "sem_prazo",
       descricao: "Em cartório, só o divórcio consensual. A escritura traz o que o casal combinou, como a divisão dos bens comuns e a pensão entre os dois. Sem acordo, a lei não prevê o cartório.",
@@ -31,6 +33,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-gravidez-nao-da-em-cartorio",
       titulo: "Com gravidez, não dá em cartório",
       tipoPrazo: "sem_prazo",
       descricao: "A lei só permite a escritura quando não há nascituro, ou seja, quando a mulher não está grávida. No cartório, o casal declara que ela não está grávida, ou que não sabe dessa condição.",
@@ -39,6 +42,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "advogado-ou-defensor-publico-e-obrigatorio",
       titulo: "Advogado ou defensor público é obrigatório",
       tipoPrazo: "sem_prazo",
       descricao: "O tabelião só faz a escritura com advogado ou defensor público acompanhando o casal, e o nome e o registro na OAB ficam na escritura. O cartório não pode indicar advogado. Se o casal não tem como pagar, o tabelião deve indicar a Defensoria Pública ou, onde não houver, a OAB.",
@@ -47,6 +51,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "declarar-os-filhos-no-cartorio",
       titulo: "Declarar os filhos no cartório",
       tipoPrazo: "sem_prazo",
       descricao: "No dia da escritura, o casal declara se tem filhos em comum. Se tiver, informa os nomes, as datas de nascimento e se algum é menor ou incapaz.",
@@ -55,6 +60,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-filho-menor-guarda-convivencia-e-pensao-resolvidas",
       titulo: "Com filho menor: guarda, convivência e pensão resolvidas antes, na Justiça",
       tipoPrazo: "sem_prazo",
       descricao: "Com filho menor ou incapaz, o divórcio pode ser feito em cartório desde que guarda, visitas e pensão já tenham sido resolvidas antes por decisão judicial. Isso precisa ser comprovado e fica escrito na escritura. Na dúvida sobre o interesse da criança, o tabelião leva a questão ao juiz que decidiu.",
@@ -63,6 +69,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reunir-os-documentos",
       titulo: "Reunir os documentos",
       tipoPrazo: "sem_prazo",
       descricao: "A lista da resolução do CNJ está mais abaixo: certidão de casamento, documentos dos dois, pacto antenupcial, documentos dos filhos e dos bens, quando houver.",
@@ -71,6 +78,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "escolher-o-tabelionato-de-notas",
       titulo: "Escolher o tabelionato de notas",
       tipoPrazo: "sem_prazo",
       descricao: "A escolha do tabelião é livre. As regras de competência do CPC não se aplicam a esse ato. Se já existe um processo de divórcio na Justiça, dá pra pedir a suspensão por 30 dias, ou desistir dele, pra fazer em cartório.",
@@ -79,6 +87,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ir-pessoalmente-ou-mandar-um-procurador",
       titulo: "Ir pessoalmente ou mandar um procurador",
       tipoPrazo: "regulamento",
       descricao: "Não é obrigatório ir pessoalmente. Cada um pode ser representado por procurador, com procuração feita em cartório, com poderes especiais, as cláusulas essenciais do divórcio e validade de 30 dias.",
@@ -87,6 +96,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "assinar-a-escritura",
       titulo: "Assinar a escritura",
       tipoPrazo: "sem_prazo",
       descricao: "A escritura não depende de juiz. Ela serve pra registrar o divórcio, pra transferir imóveis e outros bens e pra fazer as transferências em banco, Detran e Junta Comercial.",
@@ -95,6 +105,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "averbar-o-divorcio-no-cartorio-do-casamento",
       titulo: "Averbar o divórcio no cartório do casamento",
       tipoPrazo: "sem_prazo",
       descricao: "Com o traslado da escritura em mãos, leve-o ao Cartório de Registro Civil onde está o registro do casamento, pra averbação. Não precisa de juiz nem de Ministério Público. A própria escritura registra que o casal foi orientado a fazer isso.",
@@ -103,6 +114,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "da-pra-se-divorciar-sem-dividir-os-bens-agora",
       titulo: "Dá pra se divorciar sem dividir os bens agora",
       tipoPrazo: "sem_prazo",
       descricao: "A lei permite o divórcio sem partilha anterior dos bens. A divisão pode ficar pra depois.",
@@ -111,6 +123,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "partilha-na-escritura-o-que-e-de-cada-um",
       titulo: "Partilha na escritura: o que é de cada um",
       tipoPrazo: "sem_prazo",
       descricao: "Se a partilha for feita na escritura, ela separa o que é só de cada um do que é do casal, conforme o regime de bens. Se um fica com mais do que a sua metade, ou recebe um bem que era só do outro, o imposto sobre a parte transferida tem que ser pago antes. A gente não calcula esse imposto.",
@@ -119,6 +132,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-pensao-combinada-pode-ser-mudada-depois",
       titulo: "A pensão combinada pode ser mudada depois",
       tipoPrazo: "sem_prazo",
       descricao: "Se os dois concordarem, uma nova escritura pode corrigir as cláusulas de pensão combinadas no divórcio.",
@@ -127,6 +141,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "manter-ou-nao-o-sobrenome-de-casado",
       titulo: "Manter ou não o sobrenome de casado",
       tipoPrazo: "sem_prazo",
       descricao: "Quem se divorcia pode manter o nome de casado. A exceção é a conversão de separação judicial em divórcio, quando a sentença da separação disser o contrário. Se o nome mudar por causa do divórcio, o cartório que averba anota a mudança também na certidão de nascimento.",
@@ -135,6 +150,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tirar-o-sobrenome-do-ex-depois-sem-juiz",
       titulo: "Tirar o sobrenome do ex depois, sem juiz",
       tipoPrazo: "sem_prazo",
       descricao: "Depois do divórcio, dá pra pedir direto no Cartório de Registro Civil a exclusão do sobrenome do ex-cônjuge, sem autorização judicial. Pra esse pedido, a norma do CNJ considera atualizada a certidão emitida há até 90 dias.",
@@ -143,6 +159,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pela-plataforma-e-notariado-com-videoconferencia",
       titulo: "Pela plataforma e-Notariado, com videoconferência",
       tipoPrazo: "sem_prazo",
       descricao: "Todo tabelionato de notas do país tem que oferecer atos eletrônicos. O divórcio online é feito pela plataforma e-Notariado: o tabelião conduz uma videoconferência gravada, confere a identidade e a vontade dos dois, e todos assinam digitalmente.",
@@ -151,6 +168,7 @@ export const guiaDivorcioExtrajudicial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-certificado-digital-do-e-notariado-e-gratuito",
       titulo: "O certificado digital do e-Notariado é gratuito",
       tipoPrazo: "sem_prazo",
       descricao: "Pra assinar, serve o certificado digital ICP-Brasil, o mesmo do Imposto de Renda, ou o certificado do e-Notariado. Esse é emitido de graça, num cartório de notas credenciado ou por videoconferência, e vale 2 anos.",

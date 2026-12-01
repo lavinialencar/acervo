@@ -15,6 +15,7 @@ export const guiaGuardaCompartilhada: Guia = {
   resumo: "Na guarda compartilhada, pai e mãe que não moram juntos dividem a responsabilidade pelos filhos e o tempo de convívio, de forma equilibrada. Quando os dois não chegam a um acordo e ambos estão aptos, a lei manda aplicar a guarda compartilhada, salvo se um não quiser a guarda ou houver risco de violência doméstica ou familiar. A pensão é outro assunto.",
   passos: [
     {
+      id: "responsabilidade-dos-dois",
       titulo: "Responsabilidade dos dois",
       tipoPrazo: "sem_prazo",
       descricao: "A lei diz que a guarda é unilateral ou compartilhada. Compartilhada é a responsabilização conjunta e o exercício de direitos e deveres do pai e da mãe que não vivem sob o mesmo teto, sobre os filhos comuns. Unilateral é a dada a um só dos pais, ou a alguém que o substitua.",
@@ -23,6 +24,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-separacao-nao-muda-a-relacao-com-os-filhos",
       titulo: "A separação não muda a relação com os filhos",
       tipoPrazo: "sem_prazo",
       descricao: "Separação, divórcio e fim da união estável não mudam a relação entre pais e filhos, a não ser quanto a ter os filhos em sua companhia. O poder familiar é dos dois, seja qual for a situação do casal, e inclui dirigir a criação e a educação dos filhos.",
@@ -31,6 +33,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vale-pra-filho-maior-incapaz",
       titulo: "Vale pra filho maior incapaz",
       tipoPrazo: "sem_prazo",
       descricao: "As regras de guarda e de pensão dos filhos menores valem também pros filhos maiores incapazes.",
@@ -39,6 +42,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-acordo-a-lei-manda-compartilhar",
       titulo: "Sem acordo, a lei manda compartilhar",
       tipoPrazo: "sem_prazo",
       descricao: "Se a mãe e o pai não chegam a um acordo sobre a guarda e os dois estão aptos a exercer o poder familiar, a guarda compartilhada é aplicada.",
@@ -47,6 +51,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-um-dos-dois-nao-quer-a-guarda",
       titulo: "Quando um dos dois não quer a guarda",
       tipoPrazo: "sem_prazo",
       descricao: "Ela não é aplicada se um dos pais declarar ao juiz que não deseja a guarda da criança ou do adolescente.",
@@ -55,6 +60,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-ha-risco-de-violencia-domestica",
       titulo: "Quando há risco de violência doméstica",
       tipoPrazo: "legal",
       descricao: "Desde 31 de outubro de 2023, ela também não é aplicada quando há elementos que mostrem a probabilidade de risco de violência doméstica ou familiar. Nas ações de guarda, antes da audiência de mediação e conciliação, o juiz pergunta às partes e ao Ministério Público se há esse risco e dá 5 dias pra apresentar provas ou indícios.",
@@ -63,6 +69,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "medida-protetiva-e-visitas",
       titulo: "Medida protetiva e visitas",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Lei Maria da Penha, constatada violência doméstica e familiar contra a mulher, o juiz pode, de imediato, restringir ou suspender as visitas do agressor aos dependentes menores, ouvida a equipe de atendimento multidisciplinar, e fixar alimentos provisórios.",
@@ -71,6 +78,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "motivos-graves",
       titulo: "Motivos graves",
       tipoPrazo: "sem_prazo",
       descricao: "Havendo motivos graves, o juiz pode, a bem dos filhos, regular a situação deles de um jeito diferente do previsto nesses artigos.",
@@ -79,6 +87,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "guarda-com-outra-pessoa-e-a-visita-dos-avos",
       titulo: "Guarda com outra pessoa, e a visita dos avós",
       tipoPrazo: "sem_prazo",
       descricao: "Se o juiz verificar que o filho não deve ficar com o pai nem com a mãe, dá a guarda a outra pessoa, considerando de preferência o parentesco e os laços de afinidade e de afeto. Os avós têm direito de visita, a critério do juiz.",
@@ -87,6 +96,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tempo-dividido-de-forma-equilibrada",
       titulo: "Tempo dividido de forma equilibrada",
       tipoPrazo: "sem_prazo",
       descricao: "Na guarda compartilhada, o tempo de convívio com os filhos é dividido de forma equilibrada com a mãe e com o pai, sempre de acordo com as condições de fato e os interesses dos filhos. A lei não diz que é metade pra cada um nem fixa dias da semana.",
@@ -95,6 +105,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-juiz-pode-ouvir-uma-equipe",
       titulo: "O juiz pode ouvir uma equipe",
       tipoPrazo: "sem_prazo",
       descricao: "Pra fixar as tarefas de cada um e os períodos de convivência, o juiz pode se basear em orientação técnica ou de equipe interdisciplinar, que busca a divisão equilibrada do tempo com o pai e com a mãe.",
@@ -103,6 +114,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-cidade-base-de-moradia",
       titulo: "A cidade-base de moradia",
       tipoPrazo: "sem_prazo",
       descricao: "A cidade considerada base de moradia dos filhos é a que melhor atender aos interesses deles. Os artigos sobre guarda não usam as expressões guarda alternada nem lar de referência.",
@@ -111,6 +123,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "descumprir-pode-reduzir-direitos",
       titulo: "Descumprir pode reduzir direitos",
       tipoPrazo: "sem_prazo",
       descricao: "Mudar sem autorização, ou descumprir sem motivo, uma cláusula da guarda unilateral ou compartilhada pode reduzir as prerrogativas de quem fez isso.",
@@ -119,6 +132,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-acordo-ou-decidida-pelo-juiz",
       titulo: "Por acordo ou decidida pelo juiz",
       tipoPrazo: "sem_prazo",
       descricao: "A guarda pode ser pedida em acordo pelos dois, ou por qualquer um deles, numa ação própria, de divórcio, de separação, de fim de união estável ou em medida cautelar. Ou é decretada pelo juiz, pelas necessidades do filho ou pelo tempo de convívio com cada um.",
@@ -127,6 +141,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "audiencia-de-conciliacao-com-advogado",
       titulo: "Audiência de conciliação, com advogado",
       tipoPrazo: "sem_prazo",
       descricao: "Nas ações de família, o CPC manda buscar a solução por acordo. O juiz marca uma audiência de mediação e conciliação, e as partes vão com advogado ou defensor público. Na audiência, o juiz explica o que é a guarda compartilhada, os direitos e deveres parecidos dos dois e as sanções por descumprir.",
@@ -135,6 +150,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "decisao-provisoria",
       titulo: "Decisão provisória",
       tipoPrazo: "sem_prazo",
       descricao: "Mesmo provisória, a decisão sobre guarda vem de preferência depois de ouvir os dois perante o juiz, salvo se a proteção dos filhos exigir uma decisão urgente sem ouvir a outra parte.",
@@ -143,6 +159,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-cartorio-so-com-tudo-ja-decidido-na-justica",
       titulo: "No cartório, só com tudo já decidido na Justiça",
       tipoPrazo: "regulamento",
       descricao: "O divórcio em cartório só acontece sem filho incapaz ou, desde 2024, com guarda, visitas e pensão do filho menor ou incapaz já resolvidas antes na Justiça. Os detalhes estão no guia do divórcio extrajudicial.",
@@ -151,6 +168,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "escola-hospital-e-outros-estabelecimentos-informam-os-dois",
       titulo: "Escola, hospital e outros estabelecimentos informam os dois",
       tipoPrazo: "sem_prazo",
       descricao: "Qualquer estabelecimento, público ou privado, é obrigado a dar informações sobre os filhos a qualquer dos pais. A lei, de 2014, prevê multa de R$ 200 a R$ 500 por dia se o pedido não for atendido.",
@@ -159,6 +177,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-guarda-unilateral-quem-nao-tem-a-guarda-acompanha",
       titulo: "Na guarda unilateral, quem não tem a guarda acompanha",
       tipoPrazo: "sem_prazo",
       descricao: "Na guarda unilateral, quem não tem a guarda é obrigado a supervisionar os interesses dos filhos e pode sempre pedir informações e prestação de contas sobre saúde física e psicológica e educação. Também pode visitar e ter os filhos em sua companhia, como combinado ou fixado pelo juiz.",
@@ -167,6 +186,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mudar-de-cidade-consentimento-dos-dois",
       titulo: "Mudar de cidade: consentimento dos dois",
       tipoPrazo: "sem_prazo",
       descricao: "Faz parte do poder familiar, que é dos dois, dar ou negar consentimento pro filho mudar a residência permanente pra outro município. A cidade-base de moradia é a que melhor atender aos interesses dos filhos.",
@@ -175,6 +195,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "viagem-ao-exterior",
       titulo: "Viagem ao exterior",
       tipoPrazo: "sem_prazo",
       descricao: "Também é dos dois o consentimento pra viajar ao exterior. Pelo ECA, a autorização do juiz é dispensada quando a criança ou o adolescente viaja com os dois pais, ou com um deles e a autorização expressa do outro, em documento com firma reconhecida.",
@@ -183,6 +204,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "viagem-dentro-do-brasil",
       titulo: "Viagem dentro do Brasil",
       tipoPrazo: "regulamento",
       descricao: "O ECA exige autorização judicial pra criança ou adolescente menor de 16 anos que viaja pra fora da comarca onde mora desacompanhado dos pais ou responsáveis, com exceções. Pela resolução do CNJ, pra viajar sozinho ou com outro adulto, não precisa de juiz se qualquer dos pais autorizar por escritura pública ou documento com firma reconhecida. Se a autorização não disser o prazo, ela vale 2 anos.",
@@ -191,6 +213,7 @@ export const guiaGuardaCompartilhada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pensao-e-outro-assunto",
       titulo: "Pensão é outro assunto",
       tipoPrazo: "sem_prazo",
       descricao: "Os artigos do Código Civil sobre guarda não dizem que a guarda compartilhada dispensa a pensão. A regra da pensão está em outro artigo: os pais separados contribuem pra manutenção dos filhos na proporção dos seus recursos. Como pedir e até quando estão no guia da pensão alimentícia.",

@@ -15,6 +15,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
   resumo: "Na compra fora da loja, como pela internet ou por telefone, o Código de Defesa do Consumidor dá 7 dias pra desistir, sem dar motivo. Se o produto veio com defeito, o prazo pra reclamar é de 30 dias, no não durável, ou 90, no durável. O fornecedor tem até 30 dias pra consertar, e depois a escolha é sua.",
   passos: [
     {
+      id: "7-dias-pra-desistir",
       titulo: "7 dias pra desistir",
       tipoPrazo: "legal",
       descricao: "O CDC deixa você desistir do contrato em até 7 dias, contados da assinatura ou do recebimento do produto ou serviço, quando a compra acontece fora do estabelecimento comercial, especialmente por telefone ou em domicílio. O decreto do comércio eletrônico aplica esse direito às compras pela internet. Na compra de produto pela internet, a Senacon diz que a referência é o recebimento.",
@@ -23,6 +24,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-dar-motivo-mesmo-sem-defeito",
       titulo: "Sem dar motivo, mesmo sem defeito",
       tipoPrazo: "sem_prazo",
       descricao: "A Senacon diz que não é preciso justificar e que o direito vale mesmo se o produto não tem defeito. Você pode abrir a embalagem e examinar o produto; isso, por si só, não acaba com o direito. A mesma cartilha orienta preservar o item e os acessórios e não usar o produto além do necessário pra avaliar.",
@@ -31,6 +33,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-dinheiro-volta-na-hora-com-correcao",
       titulo: "O dinheiro volta na hora, com correção",
       tipoPrazo: "legal",
       descricao: "Se você desiste, o que pagou, a qualquer título, durante o prazo é devolvido de imediato e com correção monetária.",
@@ -39,6 +42,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "frete-de-ida-devolvido-sem-pagar-o-de-volta",
       titulo: "Frete de ida devolvido, sem pagar o de volta",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Senacon, na devolução da compra inteira, você recebe de volta o valor do produto e do frete de envio e não paga o frete de retorno. Você também não é obrigado a aceitar crédito pra compra futura no lugar do reembolso.",
@@ -47,6 +51,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "como-desistir-pelo-mesmo-canal-da-compra",
       titulo: "Como desistir: pelo mesmo canal da compra",
       tipoPrazo: "regulamento",
       descricao: "Na compra pela internet, a loja tem de mostrar com clareza como desistir. Você pode usar a mesma ferramenta em que comprou, sem perder outros meios. A loja tem de mandar na hora a confirmação de que recebeu a desistência.",
@@ -55,6 +60,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-cartao-quem-avisa-o-banco-e-a-loja",
       titulo: "No cartão, quem avisa o banco é a loja",
       tipoPrazo: "regulamento",
       descricao: "A loja comunica na hora o banco ou a administradora do cartão, pra compra não entrar na fatura ou pra ser estornada, se já entrou. A desistência desfaz também os contratos acessórios, sem custo pra você.",
@@ -63,6 +69,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "loja-fisica-o-cdc-nao-da-os-7-dias",
       titulo: "Loja física: o CDC não dá os 7 dias",
       tipoPrazo: "sem_prazo",
       descricao: "A Senacon diz que o direito de arrependimento não vale pra compra feita em loja física. Uma página do Ministério da Justiça diz que a troca sem defeito não está prevista no CDC e que a loja não é obrigada a ter política de troca. Algumas lojas têm política própria.",
@@ -71,6 +78,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "30-dias-produto-ou-servico-nao-duravel",
       titulo: "30 dias: produto ou serviço não durável",
       tipoPrazo: "legal",
       descricao: "Pra defeito aparente ou fácil de ver, o direito de reclamar acaba em 30 dias no produto não durável e no serviço não durável. A Senacon dá como exemplo de não durável os alimentos.",
@@ -79,6 +87,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "90-dias-produto-ou-servico-duravel",
       titulo: "90 dias: produto ou serviço durável",
       tipoPrazo: "legal",
       descricao: "No produto durável e no serviço durável, o prazo é de 90 dias. A Senacon dá como exemplo eletrodomésticos, eletrônicos e móveis.",
@@ -87,6 +96,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "defeito-aparente-conta-da-entrega",
       titulo: "Defeito aparente: conta da entrega",
       tipoPrazo: "legal",
       descricao: "O prazo começa na entrega efetiva do produto ou no fim da execução do serviço.",
@@ -95,6 +105,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "defeito-oculto-conta-de-quando-aparece",
       titulo: "Defeito oculto: conta de quando aparece",
       tipoPrazo: "legal",
       descricao: "Se o defeito estava escondido e só apareceu depois, o prazo começa no momento em que ele fica evidente.",
@@ -103,6 +114,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reclamar-com-o-fornecedor-segura-o-prazo",
       titulo: "Reclamar com o fornecedor segura o prazo",
       tipoPrazo: "legal",
       descricao: "A reclamação que você comprovadamente faz ao fornecedor impede o prazo de acabar até a resposta negativa, que tem de ser clara. A Senacon orienta registrar a reclamação e guardar o comprovante.",
@@ -111,6 +123,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-responde-quem-fabrica-e-quem-vende",
       titulo: "Quem responde: quem fabrica e quem vende",
       tipoPrazo: "sem_prazo",
       descricao: "O CDC diz que os fornecedores do produto respondem solidariamente, ou seja, juntos, pelo defeito. Fornecedor, na lei, inclui quem produz, monta, importa, distribui ou vende.",
@@ -119,6 +132,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-fornecedor-tem-ate-30-dias-pra-consertar",
       titulo: "O fornecedor tem até 30 dias pra consertar",
       tipoPrazo: "legal",
       descricao: "O defeito tem de ser resolvido em no máximo 30 dias. A Senacon orienta pedir comprovante com a data e a descrição do problema quando o produto vai pro conserto.",
@@ -127,6 +141,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-consertou-troca-dinheiro-de-volta-ou-desconto",
       titulo: "Não consertou: troca, dinheiro de volta ou desconto",
       tipoPrazo: "sem_prazo",
       descricao: "Passados os 30 dias sem solução, você escolhe: a troca por outro produto da mesma espécie, em perfeitas condições; a devolução imediata do valor pago, com correção, sem prejuízo de perdas e danos; ou o abatimento proporcional do preço.",
@@ -135,6 +150,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-prazo-so-muda-por-acordo-de-7-a-180-dias",
       titulo: "O prazo só muda por acordo: de 7 a 180 dias",
       tipoPrazo: "legal",
       descricao: "A loja e você podem combinar um prazo menor ou maior que 30 dias, nunca abaixo de 7 nem acima de 180. Em contrato de adesão, essa cláusula tem de ser combinada em separado, com a sua concordância expressa.",
@@ -143,6 +159,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "produto-essencial-ou-defeito-grave-escolha-na-hora",
       titulo: "Produto essencial ou defeito grave: escolha na hora",
       tipoPrazo: "sem_prazo",
       descricao: "Você pode fazer a escolha sem esperar o conserto quando, pela extensão do defeito, trocar as peças puder comprometer a qualidade ou as características do produto, diminuir o valor dele, ou quando se tratar de produto essencial.",
@@ -151,6 +168,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-ha-o-mesmo-produto-pra-troca",
       titulo: "Não há o mesmo produto pra troca",
       tipoPrazo: "sem_prazo",
       descricao: "Se você escolheu a troca e ela não é possível, pode haver troca por outro de espécie, marca ou modelo diferente, pagando ou recebendo a diferença de preço. As outras duas escolhas continuam valendo.",
@@ -159,6 +177,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "defeito-nos-7-dias-da-compra-pela-internet",
       titulo: "Defeito nos 7 dias da compra pela internet",
       tipoPrazo: "sem_prazo",
       descricao: "A Senacon diz que, na compra fora da loja, se o problema aparece nos 7 dias depois do recebimento, você pode usar o direito de arrependimento, sem esperar o conserto.",
@@ -167,6 +186,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "servico-com-defeito-refazer-devolver-ou-abater",
       titulo: "Serviço com defeito: refazer, devolver ou abater",
       tipoPrazo: "sem_prazo",
       descricao: "Se o defeito é num serviço, você escolhe entre refazer o serviço sem custo, quando cabível, a devolução imediata do valor pago, com correção, ou o abatimento proporcional do preço.",
@@ -175,6 +195,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-garantia-da-lei-nao-depende-de-papel",
       titulo: "A garantia da lei não depende de papel",
       tipoPrazo: "sem_prazo",
       descricao: "A garantia legal de que o produto ou serviço funciona como deve não depende de termo escrito, e o contrato não pode tirar essa responsabilidade do fornecedor.",
@@ -183,6 +204,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-garantia-do-fabricante-complementa-a-da-lei",
       titulo: "A garantia do fabricante complementa a da lei",
       tipoPrazo: "sem_prazo",
       descricao: "A garantia contratual, a que vem no termo da loja ou do fabricante, é complementar à legal. A Senacon diz que, sem ela, os direitos do CDC continuam valendo.",
@@ -191,6 +213,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-o-termo-de-garantia-tem-de-dizer",
       titulo: "O que o termo de garantia tem de dizer",
       tipoPrazo: "sem_prazo",
       descricao: "O termo tem de explicar em que consiste a garantia, a forma, o prazo e o lugar pra usar, e o que fica por conta do consumidor. Ele é entregue preenchido no ato da compra, com o manual de instrução, de instalação e de uso.",
@@ -200,6 +223,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-compra-pela-internet-a-loja-responde-em-ate-5-dias",
       titulo: "Na compra pela internet, a loja responde em até 5 dias",
       tipoPrazo: "regulamento",
       descricao: "No comércio eletrônico, a loja tem de manter atendimento eletrônico pra dúvida, reclamação, suspensão ou cancelamento, e responder ao consumidor em até 5 dias.",
@@ -208,6 +232,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "consumidor-gov-br-a-empresa-responde-em-ate-10-dias",
       titulo: "consumidor.gov.br: a empresa responde em até 10 dias",
       tipoPrazo: "regulamento",
       descricao: "É um serviço público e gratuito, mantido pelo Estado e monitorado pela Senacon. A empresa tem até 10 dias pra responder, e você tem até 20 dias pra avaliar a resposta. Só dá pra reclamar de empresa cadastrada no site, e precisa de conta gov.br nível prata ou ouro. Ele não substitui os órgãos de defesa do consumidor, como o Procon.",
@@ -216,6 +241,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "procon-da-sua-cidade-ou-do-estado",
       titulo: "Procon da sua cidade ou do estado",
       tipoPrazo: "sem_prazo",
       descricao: "Os Procons estão nos estados e em muitos municípios. Pela Senacon, eles dão orientação gratuita, recebem reclamações, ajudam a buscar solução com a empresa e fiscalizam. Como registrar e quais documentos levar, cada Procon informa nos seus canais oficiais.",
@@ -224,6 +250,7 @@ export const guiaCompraArrependimentoDefeito: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "juizado-especial-civel-sem-advogado-ate-20-salarios-minimos",
       titulo: "Juizado Especial Cível: sem advogado até 20 salários mínimos",
       tipoPrazo: "sem_prazo",
       descricao: "O Juizado Especial Cível julga causas de até 40 salários mínimos. Até 20 salários mínimos, você pode ir pessoalmente, com ou sem advogado; acima disso, o advogado é obrigatório.",

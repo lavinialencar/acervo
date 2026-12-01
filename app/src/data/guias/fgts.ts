@@ -15,6 +15,7 @@ export const guiaFgts: Guia = {
   resumo: "O FGTS só sai da conta nos casos que a lei lista, como demissão sem justa causa, aposentadoria, casa própria e doença grave. Antes de tudo, veja se você está no saque-rescisão ou no saque-aniversário: isso muda o que você recebe se for demitido.",
   passos: [
     {
+      id: "ver-o-saldo-e-pedir-pelo-app-fgts",
       titulo: "Ver o saldo e pedir pelo app FGTS",
       tipoPrazo: "sem_prazo",
       descricao: "No app FGTS você vê o saldo, atualiza seus dados e pede o saque sem ir à agência. Basta indicar uma conta no seu nome, da Caixa ou de outro banco, e mandar os documentos pelo próprio app. O serviço é gratuito.",
@@ -24,6 +25,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-dinheiro-cai-em-ate-5-dias-uteis",
       titulo: "O dinheiro cai em até 5 dias úteis",
       tipoPrazo: "pratica",
       descricao: "Com o saque liberado, a documentação em ordem e uma conta indicada no app, o valor entra na conta em até 5 dias úteis.",
@@ -32,6 +34,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-app-agencia-da-caixa-ou-loterica",
       titulo: "Sem app: agência da Caixa ou lotérica",
       tipoPrazo: "sem_prazo",
       descricao: "Se você não indicar uma conta no app, o valor fica livre pra saque numa agência da Caixa ou numa lotérica. Quando a liberação não sai sozinha, o pedido é feito na agência, com os documentos. O atendimento por telefone é o 0800 726 0207.",
@@ -40,6 +43,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "demissao-sem-justa-causa-inclusive-a-indireta",
       titulo: "Demissão sem justa causa, inclusive a indireta",
       tipoPrazo: "legal",
       descricao: "Libera o saldo da conta daquele contrato e a multa de 40% depositada pela empresa. Vale também na rescisão indireta, quando a falta grave é da empresa, e na culpa recíproca ou força maior.",
@@ -48,6 +52,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "acordo-com-a-empresa-ate-80",
       titulo: "Acordo com a empresa: até 80%",
       tipoPrazo: "legal",
       descricao: "Quando o contrato termina por acordo entre você e a empresa, dá pra sacar até 80% dos depósitos.",
@@ -56,6 +61,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fim-do-contrato-com-data-marcada",
       titulo: "Fim do contrato com data marcada",
       tipoPrazo: "legal",
       descricao: "O fim normal do contrato a prazo, como o de experiência ou o de trabalhador temporário, também libera o saque.",
@@ -64,6 +70,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empresa-fechou-ou-o-patrao-morreu",
       titulo: "Empresa fechou ou o patrão morreu",
       tipoPrazo: "legal",
       descricao: "Libera o saque quando a empresa fecha, fecha a filial ou parte das atividades, ou quando morre o empregador individual, se isso encerrar o seu contrato. A empresa comprova por declaração escrita, ou vale decisão da Justiça.",
@@ -72,6 +79,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedido-de-demissao-e-justa-causa-nao-liberam",
       titulo: "Pedido de demissão e justa causa não liberam",
       tipoPrazo: "sem_prazo",
       descricao: "Nesses casos o FGTS fica na conta. Ele só sai por outro motivo da lei, como a aposentadoria ou a compra da casa própria.",
@@ -80,6 +88,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-saque-depende-de-a-empresa-informar-a-saida",
       titulo: "O saque depende de a empresa informar a saída",
       tipoPrazo: "legal",
       descricao: "A empresa tem até 10 dias, contados do fim do contrato, pra comunicar a saída aos órgãos e pagar a rescisão. A anotação da saída na Carteira de Trabalho serve pra sacar o FGTS depois que essa comunicação é feita.",
@@ -88,6 +97,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "saque-rescisao-e-o-padrao",
       titulo: "Saque-rescisão é o padrão",
       tipoPrazo: "sem_prazo",
       descricao: "Nele, quem é demitido sem justa causa saca o saldo inteiro da conta e a multa. Você só sai dele se pedir.",
@@ -96,6 +106,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "saque-aniversario-uma-parte-do-saldo-todo-ano",
       titulo: "Saque-aniversário: uma parte do saldo todo ano",
       tipoPrazo: "legal",
       descricao: "Quem opta recebe, todo ano, uma parte do saldo no mês do aniversário. A primeira opção vale na hora. O valor é uma porcentagem do saldo mais uma parcela fixa, por uma tabela da lei que o governo pode mudar até 30 de junho de cada ano. A gente não calcula esse valor. O saque pode ser feito até o último dia útil do segundo mês depois do aniversário.",
@@ -104,6 +115,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "demitido-no-saque-aniversario-so-a-multa",
       titulo: "Demitido no saque-aniversário: só a multa",
       tipoPrazo: "legal",
       descricao: "Quem está no saque-aniversário e é demitido sem justa causa saca só a multa de 40%. O resto do saldo fica na conta e só sai nos saques-aniversário seguintes ou por outro motivo da lei, como aposentadoria, doença grave ou casa própria.",
@@ -112,6 +124,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "voltar-ao-saque-rescisao-leva-25-meses",
       titulo: "Voltar ao saque-rescisão leva 25 meses",
       tipoPrazo: "legal",
       descricao: "Dá pra pedir a volta pelo app FGTS ou numa agência da Caixa, mas ela só vale no primeiro dia do 25º mês depois do pedido. Até lá, se você for demitido, recebe só a multa. O pedido pode ser cancelado antes de valer.",
@@ -120,6 +133,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "emprestimo-com-o-saque-aniversario-trava-o-saldo",
       titulo: "Empréstimo com o saque-aniversário trava o saldo",
       tipoPrazo: "regulamento",
       descricao: "A lei permite dar os saques-aniversário futuros como garantia de empréstimo num banco. Com o empréstimo, parte do saldo fica bloqueada e não dá pra voltar ao saque-rescisão. Desde novembro de 2025, esse empréstimo só pode ser feito 90 dias depois da opção pelo saque-aniversário.",
@@ -128,6 +142,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cancer-hiv-estagio-terminal-e-doenca-rara",
       titulo: "Câncer, HIV, estágio terminal e doença rara",
       tipoPrazo: "sem_prazo",
       descricao: "A lei libera o saque quando você ou um dependente tem câncer, HIV, está em estágio terminal por doença grave ou tem doença rara reconhecida pelo Ministério da Saúde.",
@@ -136,6 +151,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-lista-do-fgts-e-maior-que-a-da-lei",
       titulo: "A lista do FGTS é maior que a da lei",
       tipoPrazo: "sem_prazo",
       descricao: "A página oficial do FGTS aceita outras doenças graves, como cardiopatia grave, cegueira, Parkinson, hanseníase, lúpus, nefropatia grave, tuberculose ativa e paralisia irreversível, além de microcefalia e autismo nível 3 em dependente. Confira a lista completa na página.",
@@ -144,6 +160,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-levar-no-pedido-por-doenca",
       titulo: "O que levar no pedido por doença",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido é feito no app FGTS, em \"Meus Saques\" e \"Outras Situações de Saques\", ou numa agência da Caixa. A doença é confirmada pela Perícia Médica Federal, que analisa o relatório e os exames.",
@@ -153,6 +170,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ortese-ou-protese-pra-pessoa-com-deficiencia",
       titulo: "Órtese ou prótese pra pessoa com deficiência",
       tipoPrazo: "sem_prazo",
       descricao: "O trabalhador com deficiência que precisa, com prescrição médica, de órtese ou prótese pode sacar. Vão pedir laudo que ateste a deficiência e a prescrição.",
@@ -161,6 +179,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "comprar-a-casa-propria",
       titulo: "Comprar a casa própria",
       tipoPrazo: "sem_prazo",
       descricao: "Dá pra usar o FGTS no preço da moradia própria se você tem pelo menos 3 anos de trabalho com FGTS, somando empresas, e a compra cabe nas condições do Sistema Financeiro da Habitação. O FGTS só pode ser usado pra comprar um único imóvel.",
@@ -169,6 +188,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pagar-parcelas-ou-quitar-o-financiamento",
       titulo: "Pagar parcelas ou quitar o financiamento",
       tipoPrazo: "sem_prazo",
       descricao: "No financiamento do Sistema Financeiro da Habitação, o FGTS pode pagar parte das prestações, com 3 anos de trabalho com FGTS, uso por pelo menos 12 meses e até 80% de cada prestação. Também pode amortizar ou quitar o saldo devedor, com intervalo de pelo menos 2 anos entre um uso e outro.",
@@ -177,6 +197,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-nao-da-pra-usar-na-moradia",
       titulo: "Quando não dá pra usar na moradia",
       tipoPrazo: "sem_prazo",
       descricao: "Não dá quando você já é dono de imóvel na cidade onde mora, ou já tem contrato de promessa de compra de um imóvel lá, ou quando já tem um financiamento do Sistema Financeiro da Habitação em qualquer lugar do país.",
@@ -185,6 +206,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aposentadoria-ou-70-anos",
       titulo: "Aposentadoria ou 70 anos",
       tipoPrazo: "sem_prazo",
       descricao: "A aposentadoria concedida pelo INSS libera o saque. Também libera quem tem 70 anos ou mais.",
@@ -193,6 +215,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "morte-do-trabalhador",
       titulo: "Morte do trabalhador",
       tipoPrazo: "sem_prazo",
       descricao: "O saldo é pago aos dependentes habilitados no INSS, pela mesma regra da pensão por morte. Se não houver dependentes, vai pros herdeiros indicados em alvará judicial, sem precisar de inventário.",
@@ -201,6 +224,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "3-anos-fora-do-fgts-ou-saldo-abaixo-de-r-80",
       titulo: "3 anos fora do FGTS ou saldo abaixo de R$ 80",
       tipoPrazo: "sem_prazo",
       descricao: "Quem fica 3 anos seguidos fora do regime do FGTS pode sacar. E a conta com saldo abaixo de R$ 80, sem depósito nem saque há pelo menos 1 ano, pode ser sacada a qualquer momento.",
@@ -209,6 +233,7 @@ export const guiaFgts: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "desastre-natural-ate-90-dias",
       titulo: "Desastre natural: até 90 dias",
       tipoPrazo: "legal",
       descricao: "Quem mora em área atingida de cidade em situação de emergência ou calamidade pública reconhecida pelo governo federal pode sacar. O pedido vai até 90 dias depois da publicação desse reconhecimento, e o valor máximo é fixado em regulamento.",

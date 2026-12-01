@@ -16,6 +16,7 @@ export const guiaCnhVencida: Guia = {
   perguntaData: "Qual é a data de validade da sua CNH?",
   passos: [
     {
+      id: "10-5-ou-3-anos-conforme-a-idade",
       titulo: "10, 5 ou 3 anos, conforme a idade",
       tipoPrazo: "legal",
       descricao: "O exame médico é renovado a cada 10 anos por quem tem menos de 50 anos, a cada 5 anos por quem tem de 50 a 69, e a cada 3 anos a partir dos 70. O médico pode indicar um prazo menor se houver doença que possa piorar a capacidade de dirigir.",
@@ -24,6 +25,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cnh-antiga-vale-ate-a-data-impressa",
       titulo: "CNH antiga vale até a data impressa",
       tipoPrazo: "legal",
       descricao: "Esses prazos vieram com a Lei 14.071/2020. A CNH emitida antes de a lei entrar em vigor manteve a validade que já tinha. Vale a data que está no documento.",
@@ -32,6 +34,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-detran-avisa-30-dias-antes",
       titulo: "O Detran avisa 30 dias antes",
       tipoPrazo: "legal",
       descricao: "O Detran do estado tem de mandar, por meio eletrônico, um aviso de vencimento 30 dias antes da data de validade. É uma obrigação do órgão.",
@@ -40,6 +43,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-30-dias-do-vencimento-nao-ha-a-infracao",
       titulo: "Até 30 dias do vencimento, não há a infração",
       tipoPrazo: "legal",
       descricao: "A infração de dirigir com a CNH vencida só existe quando ela está vencida há mais de 30 dias. Esses 30 dias não renovam a carteira: ela continua vencida e precisa ser renovada.",
@@ -49,6 +53,7 @@ export const guiaCnhVencida: Guia = {
       prazoDiasAPartirDoEvento: 30,
     },
     {
+      id: "passou-de-30-dias-infracao-gravissima",
       titulo: "Passou de 30 dias: infração gravíssima",
       tipoPrazo: "legal",
       descricao: "É infração gravíssima, com multa de R$ 293,47 e 7 pontos. O carro fica retido até chegar outra pessoa com habilitação pra dirigir.",
@@ -57,6 +62,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vencimento-de-5-6-a-8-12-2026-vale-ate-9-12-2026",
       titulo: "Vencimento de 5/6 a 8/12/2026: vale até 9/12/2026",
       tipoPrazo: "regulamento",
       descricao: "A CNH com vencimento entre 5 de junho e 8 de dezembro de 2026 teve a validade prorrogada até 9 de dezembro de 2026. Depois dessa data, há mais 30 dias pra renovar. Não precisa pedir nada nem tirar documento novo. A prorrogação não vale pra quem está com o direito de dirigir suspenso ou cassado.",
@@ -65,6 +71,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vale-como-identidade-mesmo-vencida",
       titulo: "Vale como identidade mesmo vencida",
       tipoPrazo: "sem_prazo",
       descricao: "A lei diz que a CNH equivale a documento de identidade em todo o país. A resolução do Contran completa: quando a CNH vence, ela deixa de valer só pra dirigir e continua valendo como documento oficial de identificação.",
@@ -73,6 +80,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-exames-da-renovacao",
       titulo: "Os exames da renovação",
       tipoPrazo: "regulamento",
       descricao: "Todo mundo faz o exame de aptidão física e mental. Quem tem categoria C, D ou E faz também o exame toxicológico. Quem exerce atividade remunerada ao volante faz ainda a avaliação psicológica.",
@@ -82,6 +90,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "multa-em-aberto-trava-a-renovacao",
       titulo: "Multa em aberto trava a renovação",
       tipoPrazo: "legal",
       descricao: "A renovação só é feita depois de pagos os débitos que estão no seu prontuário de condutor.",
@@ -90,6 +99,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "renovacao-automatica-ainda-pede-exame-medico",
       titulo: "Renovação automática ainda pede exame médico",
       tipoPrazo: "legal",
       descricao: "Quem está no Registro Nacional Positivo de Condutores, o cadastro de quem passou 12 meses sem infração com pontos, tem a CNH renovada automaticamente no fim da validade. Desde a Lei 15.428/2026, essa renovação dispensa os outros procedimentos, mas não o exame de aptidão física e mental. Entrar no cadastro depende de autorização sua.",
@@ -98,6 +108,7 @@ export const guiaCnhVencida: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cnh-vencida-ha-anos-nao-e-cancelada-por-isso",
       titulo: "CNH vencida há anos não é cancelada por isso",
       tipoPrazo: "regulamento",
       descricao: "A resolução do Contran lista os casos em que a CNH é cancelada: a pedido do condutor, por irregularidade na emissão ou por infração durante a Permissão para Dirigir. O vencimento não está entre eles. E a lista de exames da renovação não muda conforme o tempo de vencimento.",

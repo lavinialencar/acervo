@@ -10,7 +10,14 @@ import { apagarGuardado, guardar, lerGuardado } from './guardaSegura';
 import { cifrar, decifrar } from './criptografia';
 import { gerarCodigoPareamento, interpretarCodigoPareamento, calcularVerificador, CodigoPareamento } from './pareamento';
 import { paraBase32, deBase32 } from './base32';
-import { listarPendenciasParaSync, aplicarPendenciaDoSync, PendenciaRow } from '../db';
+import {
+  aplicarPassoFeitoDeFora,
+  aplicarPendenciaDoSync,
+  listarPassosFeitos,
+  listarPendenciasParaSync,
+  PassoFeitoRow,
+  PendenciaRow,
+} from '../db';
 
 // Preenchido depois que o servidor for publicado de verdade (passo manual
 // dela, ver sync-server/README.md). Até lá, sincronizar() falha com erro de
@@ -152,7 +159,10 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
   const chave = deBase32(estado.chaveBase32);
 
   const pendencias = await listarPendenciasParaSync();
-  const blobParaEnviar = await cifrar(JSON.stringify({ pendencias }), chave);
+  // Passos feitos sem prazo vão no mesmo pacote cifrado (01/12/2026). Pacote
+  // antigo, sem o campo, continua valendo.
+  const passosFeitos = await listarPassosFeitos();
+  const blobParaEnviar = await cifrar(JSON.stringify({ pendencias, passosFeitos }), chave);
 
   const envio = await fetch(`${baseUrl}/sync`, {
     method: 'PUT',
@@ -178,10 +188,16 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
 
   const blobRecebido = new Uint8Array(await baixa.arrayBuffer());
   const textoRecebido = decifrar(blobRecebido, chave);
-  const { pendencias: pendenciasRecebidas } = JSON.parse(textoRecebido) as { pendencias: PendenciaRow[] };
+  const { pendencias: pendenciasRecebidas, passosFeitos: feitosRecebidos = [] } = JSON.parse(textoRecebido) as {
+    pendencias: PendenciaRow[];
+    passosFeitos?: PassoFeitoRow[];
+  };
 
   for (const pendencia of pendenciasRecebidas) {
     await aplicarPendenciaDoSync(pendencia);
+  }
+  for (const feito of feitosRecebidos) {
+    await aplicarPassoFeitoDeFora(feito);
   }
 
   return { enviadas: pendencias.length, recebidas: pendenciasRecebidas.length };

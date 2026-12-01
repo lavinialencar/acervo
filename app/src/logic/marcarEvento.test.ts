@@ -42,6 +42,7 @@ describe('marcarEvento', () => {
     const guia = guiaDeTeste({
       passos: [
         {
+          id: 'passo-informativo',
           titulo: 'Passo informativo',
           tipoPrazo: 'sem_prazo',
           descricao: 'd',
@@ -61,6 +62,7 @@ describe('marcarEvento', () => {
     const guia = guiaDeTeste({
       passos: [
         {
+          id: 'passo-em-dias',
           titulo: 'Passo em dias',
           tipoPrazo: 'legal',
           descricao: 'd',
@@ -91,6 +93,7 @@ describe('marcarEvento', () => {
       titulo: 'Guia de inventário',
       passos: [
         {
+          id: 'abrir-inventario',
           titulo: 'Abrir inventário',
           tipoPrazo: 'legal',
           descricao: 'd',
@@ -118,6 +121,7 @@ describe('marcarEvento', () => {
     const guia = guiaDeTeste({
       passos: [
         {
+          id: 'passo-ambiguo',
           titulo: 'Passo ambíguo',
           tipoPrazo: 'legal',
           descricao: 'd',
@@ -140,10 +144,10 @@ describe('marcarEvento', () => {
   it('conta só os passos com prazo relativo, ignorando os informativos', async () => {
     const guia = guiaDeTeste({
       passos: [
-        { titulo: 'Com dias', tipoPrazo: 'legal', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01', prazoDiasAPartirDoEvento: 1 },
-        { titulo: 'Informativo 1', tipoPrazo: 'sem_prazo', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01' },
-        { titulo: 'Com meses', tipoPrazo: 'regulamento', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01', prazoMesesAPartirDoEvento: 1 },
-        { titulo: 'Informativo 2', tipoPrazo: 'sem_prazo', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01' },
+        { id: 'com-dias', titulo: 'Com dias', tipoPrazo: 'legal', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01', prazoDiasAPartirDoEvento: 1 },
+        { id: 'informativo-1', titulo: 'Informativo 1', tipoPrazo: 'sem_prazo', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01' },
+        { id: 'com-meses', titulo: 'Com meses', tipoPrazo: 'regulamento', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01', prazoMesesAPartirDoEvento: 1 },
+        { id: 'informativo-2', titulo: 'Informativo 2', tipoPrazo: 'sem_prazo', descricao: 'd', fonte: 'f', consultadoEm: '2026-01-01' },
       ],
     });
 
@@ -153,11 +157,12 @@ describe('marcarEvento', () => {
     expect(criarPendenciaMock).toHaveBeenCalledTimes(2);
   });
 
-  it('monta o id da pendência em minúsculas, sem espaços, só com guia-passo (sem a data: decisão de 26/11/2026, marcar de novo sobrescreve)', async () => {
+  it('monta o id da pendência com o id fixo do passo, guia:<guia>:<passo> (sem a data: decisão de 26/11/2026, marcar de novo sobrescreve; sem o título desde 01/12/2026)', async () => {
     const guia = guiaDeTeste({
       id: 'guia-teste',
       passos: [
         {
+          id: 'passo-com-espaco',
           titulo: 'Passo Com Espaço',
           tipoPrazo: 'legal',
           descricao: 'd',
@@ -170,7 +175,7 @@ describe('marcarEvento', () => {
 
     await marcarEvento(guia, '2026-01-10');
 
-    expect(criarPendenciaMock.mock.calls[0][0].id).toBe('guia-teste-passo-com-espaço');
+    expect(criarPendenciaMock.mock.calls[0][0].id).toBe('guia:guia-teste:passo-com-espaco');
   });
 
   it('marcar o mesmo guia de novo, com outra data, gera o mesmo id (sobrescreve em vez de duplicar)', async () => {
@@ -178,6 +183,7 @@ describe('marcarEvento', () => {
       id: 'guia-teste',
       passos: [
         {
+          id: 'passo',
           titulo: 'Passo',
           tipoPrazo: 'legal',
           descricao: 'd',
@@ -199,6 +205,7 @@ describe('marcarEvento', () => {
       titulo: 'Guia Tal',
       passos: [
         {
+          id: 'passo',
           titulo: 'Passo',
           tipoPrazo: 'legal',
           descricao: 'd',

@@ -15,6 +15,7 @@ export const guiaTestamento: Guia = {
   resumo: "Testamento pode ser feito no cartório ou escrito pela própria pessoa, mas cada forma tem exigências da lei. Aqui estão quem pode fazer, as três formas, as testemunhas, a parte que fica reservada à família e como descobrir se alguém deixou testamento.",
   passos: [
     {
+      id: "maior-de-16-anos-com-discernimento",
       titulo: "Maior de 16 anos, com discernimento",
       tipoPrazo: "sem_prazo",
       descricao: "Pode fazer testamento quem é maior de 16 anos e está com pleno discernimento no momento de fazer. Segundo o Colégio Notarial do Brasil, não há limite de idade.",
@@ -23,6 +24,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-herdeiros-necessarios-so-metade-entra-no-testamento",
       titulo: "Com herdeiros necessários, só metade entra no testamento",
       tipoPrazo: "sem_prazo",
       descricao: "Descendentes (filhos, netos), ascendentes (pais, avós) e o cônjuge são herdeiros necessários. Se a pessoa tem algum deles, metade da herança é deles por lei. Essa metade se chama legítima e não pode entrar no testamento. O testamento só dispõe da outra metade.",
@@ -31,6 +33,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cada-pessoa-faz-o-seu-e-pode-mudar-quando-quiser",
       titulo: "Cada pessoa faz o seu e pode mudar quando quiser",
       tipoPrazo: "sem_prazo",
       descricao: "O testamento é um ato pessoal, e a lei proíbe o testamento conjuntivo. Ele pode ser mudado a qualquer tempo. A revogação pode ser total ou parcial e é feita do mesmo modo e na mesma forma em que se faz um testamento.",
@@ -39,6 +42,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "publico-feito-pelo-tabeliao-no-cartorio",
       titulo: "Público: feito pelo tabelião, no cartório",
       tipoPrazo: "sem_prazo",
       descricao: "O tabelião escreve no livro de notas o que a pessoa declara, e ela pode levar anotações. Depois ele lê o testamento em voz alta pra pessoa e pra duas testemunhas, todos juntos. Em seguida, a pessoa, as testemunhas e o tabelião assinam. Quem é cego só pode fazer testamento desta forma.",
@@ -47,6 +51,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cerrado-escrito-pela-pessoa-e-aprovado-pelo-tabeliao",
       titulo: "Cerrado: escrito pela pessoa e aprovado pelo tabelião",
       tipoPrazo: "sem_prazo",
       descricao: "A pessoa escreve o testamento, ou outra pessoa escreve a pedido dela, e ela assina. Depois entrega ao tabelião, na frente de duas testemunhas, e declara que aquele é o seu testamento. O tabelião faz na hora o auto de aprovação, lê, e todos assinam. O testamento é fechado e devolvido à pessoa. Quem não sabe ou não pode ler não pode usar esta forma.",
@@ -55,6 +60,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "particular-escrito-pela-propria-pessoa-sem-cartorio",
       titulo: "Particular: escrito pela própria pessoa, sem cartório",
       tipoPrazo: "sem_prazo",
       descricao: "Pode ser escrito à mão ou digitado. A pessoa lê o testamento na frente de pelo menos três testemunhas e assina, e as testemunhas também assinam. Se for digitado, não pode ter rasura nem espaço em branco. Depois da morte, ele é levado à Justiça, com os herdeiros chamados.",
@@ -63,6 +69,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "particular-sem-testemunhas-so-em-caso-excepcional",
       titulo: "Particular sem testemunhas: só em caso excepcional",
       tipoPrazo: "sem_prazo",
       descricao: "Em circunstância excepcional, que precisa estar declarada no próprio papel, o testamento escrito à mão e assinado pela pessoa, sem testemunhas, pode ser confirmado. Quem decide é o juiz.",
@@ -71,6 +78,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "duas-ou-tres-testemunhas-conforme-a-forma",
       titulo: "Duas ou três testemunhas, conforme a forma",
       tipoPrazo: "sem_prazo",
       descricao: "O testamento público e o cerrado pedem duas testemunhas. O particular pede pelo menos três.",
@@ -79,6 +87,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "testemunha-nao-pode-ser-herdeira-no-testamento",
       titulo: "Testemunha não pode ser herdeira no testamento",
       tipoPrazo: "sem_prazo",
       descricao: "A lei proíbe nomear as testemunhas do testamento como herdeiras ou como legatárias. Ou seja, quem assina como testemunha não pode ser nomeado naquele testamento pra receber herança ou legado.",
@@ -87,6 +96,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-cartorio-advogado-nao-e-obrigatorio",
       titulo: "No cartório, advogado não é obrigatório",
       tipoPrazo: "sem_prazo",
       descricao: "Segundo o Colégio Notarial do Brasil, o testamento público pode ser pedido direto ao tabelião. A pessoa pode ir com advogado, se quiser.",
@@ -95,6 +105,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "testamento-online-pelo-e-notariado",
       titulo: "Testamento online, pelo e-Notariado",
       tipoPrazo: "sem_prazo",
       descricao: "O Colégio Notarial lista o testamento entre os atos que dá pra fazer pela internet, na plataforma e-Notariado. O tabelião conduz uma videoconferência gravada e a assinatura é digital, com certificado ICP-Brasil ou com o certificado do e-Notariado, que é gratuito e vale 2 anos. Todo tabelionato de notas tem que oferecer atos eletrônicos. A norma do CNJ não traz uma regra própria pro testamento online.",
@@ -103,6 +114,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-registro-central-de-testamentos",
       titulo: "O Registro Central de Testamentos",
       tipoPrazo: "sem_prazo",
       descricao: "Dentro da CENSEC, o Registro Central de Testamentos On-Line serve pra pesquisar testamentos públicos e aprovações de testamento cerrado feitos no país, pelo menos desde 1º de janeiro de 2000. Os cartórios mandam essa informação a cada 15 dias. A norma não fala de testamento particular, que é feito sem cartório.",
@@ -111,6 +123,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-a-informacao-com-a-certidao-de-obito",
       titulo: "Pedir a informação com a certidão de óbito",
       tipoPrazo: "regulamento",
       descricao: "Depois da morte, quem tem interesse pode pedir a informação de que existe ou não testamento, apresentando a certidão de óbito. A resposta sai em até 48 horas. Pode haver valor a pagar, conforme a lei do estado onde a pessoa morreu. Quando o pedido vem do juiz, do Ministério Público ou da Defensoria Pública, é gratuito.",
@@ -119,6 +132,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-certidao-do-testamento",
       titulo: "A certidão do testamento",
       tipoPrazo: "sem_prazo",
       descricao: "Enquanto a pessoa está viva, só ela pode pedir a certidão do próprio testamento, a não ser por ordem do juiz. Depois da morte, a certidão pode ser dada a quem apresentar a certidão de óbito.",
@@ -127,6 +141,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-inventario-em-cartorio-a-consulta-e-obrigatoria",
       titulo: "No inventário em cartório, a consulta é obrigatória",
       tipoPrazo: "sem_prazo",
       descricao: "Pra fazer inventário, partilha ou divórcio em cartório, a consulta ao Registro Central de Testamentos é obrigatória.",
@@ -135,6 +150,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "abrir-e-cumprir-o-testamento-na-justica",
       titulo: "Abrir e cumprir o testamento na Justiça",
       tipoPrazo: "sem_prazo",
       descricao: "O testamento cerrado é levado ao juiz, que o abre e manda registrar e cumprir. No público, qualquer interessado com o traslado ou a certidão pede ao juiz que mande cumprir. O particular é publicado em juízo, com os herdeiros chamados, e o juiz o confirma se os requisitos da lei estiverem presentes.",
@@ -143,6 +159,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "inventario-em-cartorio-com-testamento-desde-2024",
       titulo: "Inventário em cartório com testamento, desde 2024",
       tipoPrazo: "regulamento",
       descricao: "Desde 2024, o inventário pode ser feito em cartório mesmo com testamento, se todos tiverem advogado, forem capazes e estiverem de acordo, e se o juiz tiver autorizado na ação de abertura e cumprimento do testamento, em sentença definitiva. A certidão do testamento vai junto com o pedido. Se o testamento reconhece um filho ou traz outra declaração irrevogável, o inventário fica na Justiça.",
@@ -151,6 +168,7 @@ export const guiaTestamento: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contestar-a-validade-5-anos",
       titulo: "Contestar a validade: 5 anos",
       tipoPrazo: "legal",
       descricao: "O direito de contestar a validade do testamento acaba em 5 anos, contados da data em que ele foi registrado.",

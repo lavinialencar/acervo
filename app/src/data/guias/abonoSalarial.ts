@@ -16,6 +16,7 @@ export const guiaAbonoSalarial: Guia = {
   perguntaData: "Quando acabou o calendário de pagamento?",
   passos: [
     {
+      id: "quatro-condicoes-no-ano-base",
       titulo: "Quatro condições no ano-base",
       tipoPrazo: "regulamento",
       descricao: "Tem direito quem, no ano-base: trabalhou pra um empregador que contribui pro PIS ou pro Pasep; trabalhou pelo menos 30 dias, seguidos ou não; está cadastrado no PIS/Pasep há pelo menos 5 anos; e recebeu, em média, até o limite de renda daquele ano.",
@@ -24,6 +25,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-trabalho-de-um-ano-e-pago-dois-anos-depois",
       titulo: "O trabalho de um ano é pago dois anos depois",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho dá o exemplo: as informações do ano-base 2025 entram até 31 de agosto de 2026, são processadas até janeiro de 2027 e pagas no calendário que começa em fevereiro de 2027.",
@@ -32,6 +34,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-5-anos-contam-do-primeiro-emprego-em-empresa-contribuinte",
       titulo: "Os 5 anos contam do primeiro emprego em empresa contribuinte",
       tipoPrazo: "regulamento",
       descricao: "Os 5 anos de cadastro contam dia a dia, a partir da data da primeira admissão num empregador que contribui pro PIS ou pro Pasep. Emprego anterior em quem não contribui não entra na conta.",
@@ -40,6 +43,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "domestico-e-empregador-pessoa-fisica-nao-contribuem",
       titulo: "Doméstico e empregador pessoa física não contribuem",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho cita, como empregadores que não contribuem pro PIS/Pasep, o empregador doméstico, a pessoa física urbana ou rural e o empregador avulso. O abono exige trabalho pra empregador que contribui.",
@@ -48,6 +52,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-empresa-precisa-ter-informado-no-esocial",
       titulo: "A empresa precisa ter informado no eSocial",
       tipoPrazo: "regulamento",
       descricao: "O direito é conferido com os dados que a empresa manda pro eSocial. O ano-base é processado com o que a empresa informou até o último dia de agosto do ano seguinte.",
@@ -56,6 +61,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-pagamento-de-2025-2-salarios-minimos",
       titulo: "No pagamento de 2025: 2 salários mínimos",
       tipoPrazo: "legal",
       descricao: "A Constituição usa como ponto de partida 2 vezes o salário mínimo do ano-base pago em 2025.",
@@ -64,6 +70,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "desde-2026-corrigido-pela-inflacao-nao-pelo-salario-minimo",
       titulo: "Desde 2026: corrigido pela inflação, não pelo salário mínimo",
       tipoPrazo: "legal",
       descricao: "A partir de 2026, esse valor é corrigido pelo INPC, o índice de inflação do IBGE, acumulado no segundo ano antes do pagamento. O limite deixa de seguir o salário mínimo.",
@@ -72,6 +79,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nunca-abaixo-de-1-5-salario-minimo",
       titulo: "Nunca abaixo de 1,5 salário mínimo",
       tipoPrazo: "legal",
       descricao: "O limite não pode ficar abaixo de 1,5 salário mínimo do período trabalhado.",
@@ -80,6 +88,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-calendario-de-2026-ate-r-2-766-00",
       titulo: "No calendário de 2026: até R$ 2.766,00",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho diz que, no calendário de 2026, tem direito quem recebeu remuneração média de até R$ 2.766,00 no ano-base 2024. O limite do calendário de 2027 (ano-base 2025) a gente não achou publicado até 29/11/2026.",
@@ -88,6 +97,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-estimativa-do-governo-1-5-salario-minimo-por-volta-de-2035",
       titulo: "A estimativa do governo: 1,5 salário mínimo por volta de 2035",
       tipoPrazo: "sem_prazo",
       descricao: "Quando a proposta foi apresentada, em novembro de 2024, o Ministério da Fazenda explicou que o limite cairia aos poucos, a depender do salário mínimo, até chegar a 1,5 salário mínimo por volta de 2035. É uma estimativa do ministério, não uma data escrita na Constituição.",
@@ -96,6 +106,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-media-nao-conta-o-13-nem-o-terco-de-ferias",
       titulo: "A média não conta o 13º nem o terço de férias",
       tipoPrazo: "sem_prazo",
       descricao: "O limite é conferido pela média das remunerações dos meses trabalhados no ano-base. O 13º e o terço de férias ficam fora dessa média.",
@@ -104,6 +115,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-1-salario-minimo-pelos-meses-trabalhados",
       titulo: "Até 1 salário mínimo, pelos meses trabalhados",
       tipoPrazo: "sem_prazo",
       descricao: "O abono é de até 1 salário mínimo, o que estiver valendo no dia do pagamento. Ele é proporcional: 1/12 do salário mínimo por mês trabalhado no ano-base, contando como mês inteiro o de 15 dias ou mais. A página do Ministério do Trabalho mostra a tabela de cada calendário. A gente não calcula.",
@@ -112,6 +124,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pelo-mes-de-nascimento-a-partir-do-dia-15",
       titulo: "Pelo mês de nascimento, a partir do dia 15",
       tipoPrazo: "regulamento",
       descricao: "Nascidos em janeiro recebem a partir de 15 de fevereiro; fevereiro, a partir de 15 de março; março e abril, 15 de abril; maio e junho, 15 de maio; julho e agosto, 15 de junho; setembro e outubro, 15 de julho; novembro e dezembro, 15 de agosto. Se o dia 15 não for útil, vale o primeiro dia útil depois.",
@@ -120,6 +133,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-saque-vai-ate-o-ultimo-dia-util-bancario-do-ano",
       titulo: "O saque vai até o último dia útil bancário do ano",
       tipoPrazo: "regulamento",
       descricao: "O calendário fecha no último dia útil bancário do ano. No calendário de 2026, o Ministério do Trabalho diz que os valores ficam disponíveis até 30/12/2026.",
@@ -128,6 +142,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "em-2027-vale-a-mesma-regra",
       titulo: "Em 2027, vale a mesma regra",
       tipoPrazo: "sem_prazo",
       descricao: "O ano-base 2025 é pago no calendário que começa em fevereiro de 2027, com as datas fixas da resolução. A gente não achou, até 29/11/2026, página oficial com o calendário de 2027.",
@@ -136,6 +151,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-paga-caixa-pis-ou-banco-do-brasil-pasep",
       titulo: "Quem paga: Caixa (PIS) ou Banco do Brasil (Pasep)",
       tipoPrazo: "sem_prazo",
       descricao: "A Caixa paga quem trabalhou pra empresa privada, entidade sem fins lucrativos ou condomínio. O Banco do Brasil paga quem trabalhou pra União, estado, município, autarquia, empresa pública ou sociedade de economia mista, e também quem teve, no mesmo ano, emprego nos dois tipos de empregador.",
@@ -144,6 +160,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "como-o-dinheiro-chega",
       titulo: "Como o dinheiro chega",
       tipoPrazo: "sem_prazo",
       descricao: "Na Caixa: crédito em conta da Caixa, crédito no Caixa Tem, em conta poupança social digital, ou saque em caixa eletrônico, lotérica e Caixa Aqui com o Cartão Social e a senha, ou na agência. No Banco do Brasil: TED pra quem tem conta em outro banco, Pix ou saque no caixa. O serviço é gratuito.",
@@ -152,6 +169,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "carteira-de-trabalho-digital-ou-gov-br-a-partir-de-5-de",
       titulo: "Carteira de Trabalho Digital ou gov.br, a partir de 5 de fevereiro",
       tipoPrazo: "regulamento",
       descricao: "Todo ano, no dia 5 de fevereiro, o resultado e a data de pagamento saem no app Carteira de Trabalho Digital, no gov.br e nas Superintendências Regionais do Trabalho.",
@@ -160,6 +178,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "telefone-158",
       titulo: "Telefone 158",
       tipoPrazo: "sem_prazo",
       descricao: "A central Alô Trabalho atende no 158, de graça, das 7h às 22h, de segunda a sábado, menos feriados nacionais. Também dá pra ir a uma unidade da Superintendência Regional do Trabalho.",
@@ -168,6 +187,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "recurso-em-ate-120-dias-depois-do-fim-do-calendario",
       titulo: "Recurso em até 120 dias depois do fim do calendário",
       tipoPrazo: "regulamento",
       descricao: "Dá pra pedir revisão quando o abono não sai, quando sai menor que o devido ou quando é suspenso. O recurso vai da publicação do resultado até 120 dias depois do fim do calendário, em dias corridos, e é feito na Carteira de Trabalho Digital, no gov.br ou na Superintendência Regional do Trabalho.",
@@ -177,6 +197,7 @@ export const guiaAbonoSalarial: Guia = {
       prazoDiasAPartirDoEvento: 120,
     },
     {
+      id: "o-recurso-so-olha-as-bases-do-governo",
       titulo: "O recurso só olha as bases do governo",
       tipoPrazo: "sem_prazo",
       descricao: "O recurso confere só os requisitos do abono, nas bases de dados do governo. Ele não analisa cláusula de contrato nem situação que não está registrada nessas bases. Se for preciso corrigir os dados, a correção é feita por quem informou, como a empresa.",
@@ -185,6 +206,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pediram-documento-30-dias-pra-responder",
       titulo: "Pediram documento? 30 dias pra responder",
       tipoPrazo: "regulamento",
       descricao: "Se o recurso ficar em exigência, você tem 30 dias pra cumprir. Sem resposta no prazo, ele é negado automaticamente.",
@@ -193,6 +215,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-empresa-informou-atrasado",
       titulo: "A empresa informou atrasado",
       tipoPrazo: "regulamento",
       descricao: "Se a empresa mandou os dados depois de agosto, mas até 20 de junho do ano seguinte, o pagamento sai em 15 de outubro. Depois de 20 de junho, fica pro próximo calendário, e aí não cabe recurso.",
@@ -201,6 +224,7 @@ export const guiaAbonoSalarial: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "prazo-de-5-anos-e-herdeiros",
       titulo: "Prazo de 5 anos, e herdeiros",
       tipoPrazo: "regulamento",
       descricao: "O direito ao abono prescreve em 5 anos, contados do primeiro dia em que ele ficou disponível. Dentro desse prazo, o abono que a pessoa não recebeu em vida fica garantido aos dependentes ou herdeiros.",

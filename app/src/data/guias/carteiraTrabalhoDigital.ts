@@ -15,6 +15,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
   resumo: "A carteira de trabalho agora é digital e já existe pra quem tem CPF: é só entrar com a conta gov.br. No primeiro emprego, basta informar o CPF, e a empresa tem prazo pra registrar o contrato.",
   passos: [
     {
+      id: "ela-ja-existe-pra-quem-tem-cpf",
       titulo: "Ela já existe pra quem tem CPF",
       tipoPrazo: "sem_prazo",
       descricao: "A Carteira de Trabalho Digital já está emitida pra todo brasileiro ou estrangeiro que tem CPF. Falta só habilitar, pelo app ou pelo site. O número dela é o próprio CPF.",
@@ -23,6 +24,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "entrar-pelo-app-ou-pelo-site-com-a-conta-gov-br",
       titulo: "Entrar pelo app ou pelo site, com a conta gov.br",
       tipoPrazo: "sem_prazo",
       descricao: "Você precisa do CPF e de uma conta gov.br, nível bronze, prata ou ouro. Baixe o app Carteira de Trabalho Digital (Android ou iOS) ou entre pelo site, no serviço \"Obter a Carteira de Trabalho\", clique em obter e depois em solicitar. O atendimento é imediato e gratuito.",
@@ -32,6 +34,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dois-niveis-de-acesso",
       titulo: "Dois níveis de acesso",
       tipoPrazo: "sem_prazo",
       descricao: "No primeiro acesso, aparecem seus dados pessoais e as três últimas ocorrências do último emprego. Pra ver salários e toda a vida de trabalho, você responde cinco perguntas e precisa acertar quatro, ou faz a validação facial no app gov.br. Banco credenciado e certificado digital também servem.",
@@ -40,6 +43,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nunca-trabalhou-registrado-aparecem-so-seus-dados",
       titulo: "Nunca trabalhou registrado? Aparecem só seus dados",
       tipoPrazo: "sem_prazo",
       descricao: "Quem nunca teve carteira assinada também entra. Nesse caso, a carteira mostra só seus dados pessoais. Ela mostra vínculos de empregado e de empregado doméstico; o resto das contribuições fica no Meu INSS.",
@@ -48,6 +52,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-consegue-criar-a-senha",
       titulo: "Não consegue criar a senha",
       tipoPrazo: "sem_prazo",
       descricao: "Dá pra fazer a validação pelo app gov.br, por um banco credenciado, pelo internet banking de um banco credenciado ou por certificado digital, tudo na plataforma de acesso do gov.br.",
@@ -56,6 +61,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "e-mail-ou-telefone-que-voce-nao-reconhece",
       titulo: "E-mail ou telefone que você não reconhece",
       tipoPrazo: "sem_prazo",
       descricao: "Se a conta gov.br já tem um e-mail ou telefone que não são seus, peça a alteração no formulário de atendimento do gov.br. A equipe do gov.br analisa o pedido.",
@@ -64,6 +70,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-codigo-de-verificacao-nao-chega",
       titulo: "O código de verificação não chega",
       tipoPrazo: "sem_prazo",
       descricao: "O código da verificação em duas etapas chega pelo app gov.br, não por SMS. Por isso o Ministério do Trabalho pede que o app gov.br fique instalado. Se continuar sem chegar, há um formulário do gov.br pra desativar a verificação.",
@@ -72,6 +79,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nome-ou-data-de-nascimento-errados",
       titulo: "Nome ou data de nascimento errados",
       tipoPrazo: "sem_prazo",
       descricao: "Os dados pessoais vêm do CPF. A correção é pedida na Receita Federal e no INSS, pelo Meu INSS, em \"Atualização de Dados Cadastrais\". Depois a carteira atualiza sozinha.",
@@ -80,6 +88,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dado-errado-no-contrato",
       titulo: "Dado errado no contrato",
       tipoPrazo: "sem_prazo",
       descricao: "Se o erro é de contrato depois de setembro de 2019, o Ministério do Trabalho orienta avisar a empresa e pedir a correção. Ela corrige pelo eSocial.",
@@ -88,6 +97,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-serve-como-identidade",
       titulo: "Não serve como identidade",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho diz que a Carteira de Trabalho Digital não é aceita como documento de identificação civil.",
@@ -96,6 +106,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vale-pra-comprovar-o-emprego",
       titulo: "Vale pra comprovar o emprego",
       tipoPrazo: "sem_prazo",
       descricao: "Ela vale como documento pra acompanhar e comprovar o vínculo de trabalho. Pela CLT, o registro eletrônico feito pela empresa equivale à antiga anotação na carteira de papel.",
@@ -104,6 +115,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-carteira-de-papel-continua-valendo",
       titulo: "A carteira de papel continua valendo",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho orienta guardar a carteira de papel: ela continua comprovando os empregos anteriores à carteira digital.",
@@ -112,6 +124,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pra-carteira-basta-o-cpf",
       titulo: "Pra carteira, basta o CPF",
       tipoPrazo: "sem_prazo",
       descricao: "Informar o CPF à empresa vale como apresentar a carteira de trabalho. A empresa não precisa dar recibo. Os outros documentos da admissão, cada empresa pede os seus.",
@@ -121,6 +134,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-empresa-envia-a-admissao-antes-de-voce-comecar",
       titulo: "A empresa envia a admissão antes de você começar",
       tipoPrazo: "regulamento",
       descricao: "O Ministério do Trabalho diz que a empresa envia a admissão ao eSocial antes do início do trabalho. Sem todos os dados, ela pode mandar uma admissão preliminar e completar depois. Esse envio vale como assinar a carteira.",
@@ -129,6 +143,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-lei-da-5-dias-uteis-pra-registrar",
       titulo: "A lei dá 5 dias úteis pra registrar",
       tipoPrazo: "legal",
       descricao: "A CLT dá à empresa 5 dias úteis pra anotar na carteira a data de admissão, o salário e as condições especiais, se houver.",
@@ -137,6 +152,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "voce-ve-o-registro-em-ate-48-horas",
       titulo: "Você vê o registro em até 48 horas",
       tipoPrazo: "legal",
       descricao: "A lei garante que você veja na carteira o que a empresa registrou em até 48 horas depois do registro. Se algo não bater com o combinado, você pode pedir à empresa que corrija.",
@@ -145,6 +161,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "exame-admissional-antes-de-comecar-pago-pela-empresa",
       titulo: "Exame admissional antes de começar, pago pela empresa",
       tipoPrazo: "regulamento",
       descricao: "O exame médico na admissão é obrigatório e por conta da empresa. A NR-7 diz que ele é feito antes de você assumir as atividades. No fim, o médico emite o ASO, o atestado de saúde ocupacional, que diz se você está apto pra função. Você tem direito a receber o ASO, em papel se pedir.",
@@ -154,6 +171,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empresa-que-se-recusa-a-registrar",
       titulo: "Empresa que se recusa a registrar",
       tipoPrazo: "sem_prazo",
       descricao: "É proibido a empresa fazer anotação que desabone você na carteira. Se ela se recusar a fazer as anotações, a CLT permite reclamar pessoalmente ou pelo sindicato, \"perante a Delegacia Regional ou órgão autorizado\".",
@@ -162,6 +180,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "de-14-a-24-anos-inscrito-num-curso",
       titulo: "De 14 a 24 anos, inscrito num curso",
       tipoPrazo: "legal",
       descricao: "O contrato de aprendizagem é pra quem tem mais de 14 e menos de 24 anos e está inscrito num programa de aprendizagem. Pra pessoa com deficiência, não há idade máxima.",
@@ -170,6 +189,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contrato-escrito-por-ate-2-anos",
       titulo: "Contrato escrito, por até 2 anos",
       tipoPrazo: "legal",
       descricao: "O contrato é escrito e tem prazo. Não pode passar de 2 anos, salvo pro aprendiz com deficiência. Ele também termina quando o aprendiz completa 24 anos.",
@@ -178,6 +198,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "carteira-registrada-e-escola",
       titulo: "Carteira registrada e escola",
       tipoPrazo: "sem_prazo",
       descricao: "O contrato só vale com registro na carteira, inscrição no programa de aprendizagem e matrícula e frequência na escola, pra quem não terminou o ensino médio. Onde não há ensino médio, pode contratar sem escola, se o aprendiz já terminou o ensino fundamental.",
@@ -187,6 +208,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "salario-minimo-hora-e-ate-6-horas-por-dia",
       titulo: "Salário mínimo hora e até 6 horas por dia",
       tipoPrazo: "legal",
       descricao: "O aprendiz recebe pelo menos o salário mínimo hora, salvo condição melhor. A jornada é de até 6 horas por dia, sem hora extra nem compensação. Pode chegar a 8 horas pra quem já terminou o ensino fundamental, se as horas de aula teórica entrarem nessa conta.",
@@ -195,6 +217,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empresas-tem-cota-de-aprendizes",
       titulo: "Empresas têm cota de aprendizes",
       tipoPrazo: "sem_prazo",
       descricao: "A CLT obriga os estabelecimentos a contratar aprendizes entre 5% e 15% dos trabalhadores cujas funções pedem formação profissional.",
@@ -203,6 +226,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-ver-os-cursos",
       titulo: "Onde ver os cursos",
       tipoPrazo: "sem_prazo",
       descricao: "O Ministério do Trabalho mantém o Cadastro Nacional de Aprendizagem Profissional, com as entidades habilitadas e os cursos autorizados em cada lugar. Empresas de grande e médio porte podem contratar como aprendiz quem está matriculado num curso de aprendizagem profissional.",
@@ -211,6 +235,7 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-primeiro-pedido-12-meses-nos-ultimos-18",
       titulo: "No primeiro pedido, 12 meses nos últimos 18",
       tipoPrazo: "legal",
       descricao: "Pra pedir o seguro-desemprego pela primeira vez, é preciso ter recebido salário em pelo menos 12 dos 18 meses antes da dispensa. As outras regras estão no guia do seguro-desemprego.",
