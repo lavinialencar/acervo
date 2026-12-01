@@ -61,7 +61,7 @@ for (const arq of arquivos) {
   if (ordem) ordens.set(ordem, [...(ordens.get(ordem) ?? []), slug]);
 
   const titulo = fonte.match(/tituloSeo:\s*"([^"]*)"/)?.[1] ?? "";
-  if (titulo.length > 65) aviso(onde, `tituloSeo com ${titulo.length} caracteres (alvo: até 60)`);
+  if (titulo.length > 60) erro(onde, `tituloSeo com ${titulo.length} caracteres, o máximo é 60 (acima de 51 o título sai sem "| Acervo")`);
   const descricao = fonte.match(/descricao:\s*"((?:[^"\\]|\\.)*)"/)?.[1] ?? "";
   if (descricao.length > 165) aviso(onde, `descricao com ${descricao.length} caracteres (alvo: até 155)`);
 
