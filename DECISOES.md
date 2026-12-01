@@ -501,6 +501,12 @@ Sessão do site, com as capturas dela.
 1. **Fim do guia** ("por que isso não vai até o final da página?"): "O que ainda não conferimos" e a licença perderam o limite de 68 caracteres e vão até o fim da coluna, como o rodapé.
 2. **"Por que confiar" no início** ("alocar melhor os elementos"): a frase solta virou três números na linha do título (guias, passos, passos com a lei ou a página oficial lida), alinhados pelo topo, e uma nota embaixo com os que são orientação. A linha do passo anotado que não tinha nota ganhou a sua ("O passo e o que fazer, numa frase só."), sem o vazio no canto. Até 1100 px a prova e as promessas ficam uma embaixo da outra, pra a coluna das anotações não apertar.
 
+## 01/12/2026, parte 37: a fila de números do Freela em todo guia ("tem alguns elementos desenhados no Freela, tipo o number list... era essa fila de número em todos os guias")
+Sessão do site. A referência é a fila de números do caso do Freela (lavinialencar.com.br/freela): número grande, a legenda embaixo, fio reto em cima e entre as colunas. Os números ficam na cor do texto, não no azul do Freela: no Acervo o azul é do nó, do + e do contorno.
+1. **Em todo guia**, embaixo do título: passos, prazos escritos em lei, fontes oficiais lidas e itens pra separar, contados do próprio guia (conferido: o de morte tem 14 passos na página e 14 na fila). Embaixo, "Fonte oficial em cada passo", com a data da conferência. Sai o cartão de confiança do lado do título, que repetia esses dados.
+2. **No início**, "Por que confiar" ganhou a mesma fila: guias, passos, passos com a lei lida e 0 anúncio ou link de afiliado.
+3. **Analytics:** o site não tem nenhum script de análise, de propósito; a página de privacidade promete "não usa cookie, ferramenta de análise nem anúncio".
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
