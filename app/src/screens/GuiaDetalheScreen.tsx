@@ -4,10 +4,9 @@ import { alerta } from '../logic/alerta';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
-import { RootStackParamList } from '../navigation/types';
+import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { contarPrazos, marcarEvento, rotuloCriarPrazos } from '../logic/marcarEvento';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
@@ -18,7 +17,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 
 export function GuiaDetalheScreen({ route }: Props) {
   const guia = getGuia(route.params.guiaId);
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<NavegacaoAba>();
   const [marcando, setMarcando] = useState(false);
   const [dataEvento, setDataEvento] = useState<Date>(new Date());
   const [mostrarPicker, setMostrarPicker] = useState(Platform.OS === 'ios');
@@ -54,7 +53,7 @@ export function GuiaDetalheScreen({ route }: Props) {
       alerta(
         'Pendências criadas',
         `${quantidade} pendência(s) adicionada(s) à central, com data calculada a partir de ${dataEvento.toLocaleDateString('pt-BR')}.`,
-        [{ text: 'Ver central', onPress: () => navigation.navigate('Abas', { screen: 'Central' }) }]
+        [{ text: 'Ver central', onPress: () => navigation.navigate('Central', { screen: 'CentralInicio' }) }]
       );
     } catch (e) {
       alerta('Data inválida', 'Escolha uma data pelo calendário.');

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -17,13 +17,17 @@ import { DocumentoScreen } from '../screens/DocumentoScreen';
 import { RootStackParamList, TabParamList } from './types';
 import { cor, fonte } from '../theme/tokens';
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
+const PilhaCentral = createNativeStackNavigator<RootStackParamList>();
+const PilhaGuias = createNativeStackNavigator<RootStackParamList>();
+const PilhaFicha = createNativeStackNavigator<RootStackParamList>();
+const PilhaAjustes = createNativeStackNavigator<RootStackParamList>();
 
 type NomeAba = keyof TabParamList;
 
-// Ícones com traço à mão (DESIGN.md V2, seção 7): 26 px, ativa em azul,
-// inativa em cinza. O desenho é o mesmo nos dois estados; muda só a cor.
+// Ícones com traço à mão (DESIGN.md seção 7): 26 px. A aba ativa tem o ícone
+// sobre uma pílula noClaro de 52 por 30 e o rótulo em noEscuro, pra não
+// depender só da cor (auditoria de 30/11/2026, P35).
 const ICONE: Record<NomeAba, typeof IconeCentral> = {
   Central: IconeCentral,
   Guias: IconeGuias,
@@ -38,6 +42,62 @@ const ROTULO: Record<NomeAba, string> = {
   Ajustes: 'Ajustes',
 };
 
+// Cabeçalho das telas de dentro: só a seta de voltar, sem título (o título
+// está na própria tela). A primeira tela de cada aba não tem cabeçalho.
+const opcoesDaPilha = {
+  headerTitleStyle: { fontFamily: fonte.semiNegrito, fontSize: 16, color: cor.tinta },
+  headerTintColor: cor.tinta,
+  headerShadowVisible: false,
+  contentStyle: { backgroundColor: cor.papel },
+  title: '',
+};
+const semCabecalho = { headerShown: false };
+
+// Cada aba com a própria pilha (01/12/2026): a barra de abas fica visível no
+// guia, na pendência e em Documentos, e a pessoa sabe em que aba está
+// (auditoria de 30/11/2026, P34). Tocar na aba de novo volta pro começo dela.
+function AbaCentral() {
+  return (
+    <PilhaCentral.Navigator screenOptions={opcoesDaPilha}>
+      <PilhaCentral.Screen name="CentralInicio" component={CentralScreen} options={semCabecalho} />
+      <PilhaCentral.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
+      <PilhaCentral.Screen name="Documentos" component={DocumentosScreen} />
+      <PilhaCentral.Screen name="Documento" component={DocumentoScreen} />
+      <PilhaCentral.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
+    </PilhaCentral.Navigator>
+  );
+}
+
+function AbaGuias() {
+  return (
+    <PilhaGuias.Navigator screenOptions={opcoesDaPilha}>
+      <PilhaGuias.Screen name="GuiasInicio" component={GuiasScreen} options={semCabecalho} />
+      <PilhaGuias.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
+    </PilhaGuias.Navigator>
+  );
+}
+
+function AbaFicha() {
+  return (
+    <PilhaFicha.Navigator screenOptions={opcoesDaPilha}>
+      <PilhaFicha.Screen name="FichaInicio" component={FichaEmergenciaScreen} options={semCabecalho} />
+    </PilhaFicha.Navigator>
+  );
+}
+
+function AbaAjustes() {
+  return (
+    <PilhaAjustes.Navigator screenOptions={opcoesDaPilha}>
+      <PilhaAjustes.Screen name="AjustesInicio" component={AjustesScreen} options={semCabecalho} />
+      <PilhaAjustes.Screen
+        name="Sincronizacao"
+        component={SincronizacaoScreen}
+        options={{ title: 'Sincronização' }}
+      />
+    </PilhaAjustes.Navigator>
+  );
+}
+
 // Barra de baixo: 4 abas fixas (decisão de 24/11/2026, ela apontou a falta
 // dela). Sincronização saiu da barra e virou item dentro de Ajustes
 // (mapa de navegação de 24/11/2026: "Ajustes gerais" era só a aba Sync).
@@ -46,43 +106,53 @@ function Abas() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: cor.no,
+        tabBarActiveTintColor: cor.noEscuro,
         tabBarInactiveTintColor: cor.fraco,
         tabBarLabelStyle: { fontFamily: fonte.semiNegrito, fontSize: 11, lineHeight: 15, flexShrink: 0 },
+        tabBarIconStyle: { width: 52, height: 30 },
         tabBarStyle: {
           backgroundColor: cor.papel,
           borderTopColor: cor.linha,
           borderTopWidth: 1,
-          height: 64,
+          height: 68,
           paddingBottom: 10,
           paddingTop: 6,
         },
-        tabBarIcon: ({ color }) => {
+        tabBarIcon: ({ color, focused }) => {
           const Icone = ICONE[route.name as NomeAba];
-          return <Icone corTraco={color} tamanho={26} />;
+          return (
+            <View style={[estilosAba.pilula, focused && estilosAba.pilulaAtiva]}>
+              <Icone corTraco={color} tamanho={26} />
+            </View>
+          );
         },
       })}
     >
-      <Tab.Screen name="Central" component={CentralScreen} options={{ tabBarLabel: ROTULO.Central }} />
-      <Tab.Screen name="Guias" component={GuiasScreen} options={{ tabBarLabel: ROTULO.Guias }} />
+      <Tab.Screen name="Central" component={AbaCentral} options={{ tabBarLabel: ROTULO.Central }} />
+      <Tab.Screen name="Guias" component={AbaGuias} options={{ tabBarLabel: ROTULO.Guias }} />
       <Tab.Screen
         name="FichaEmergencia"
-        component={FichaEmergenciaScreen}
+        component={AbaFicha}
         options={{ tabBarLabel: ROTULO.FichaEmergencia }}
       />
-      <Tab.Screen name="Ajustes" component={AjustesScreen} options={{ tabBarLabel: ROTULO.Ajustes }} />
+      <Tab.Screen name="Ajustes" component={AbaAjustes} options={{ tabBarLabel: ROTULO.Ajustes }} />
     </Tab.Navigator>
   );
 }
 
-const navegacaoRef = createNavigationContainerRef<RootStackParamList>();
+const estilosAba = StyleSheet.create({
+  pilula: { width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  pilulaAtiva: { backgroundColor: cor.noClaro },
+});
+
+const navegacaoRef = createNavigationContainerRef<TabParamList>();
 
 // Tocar num aviso de prazo (app/src/avisos) abre a pendência dele. Vale com o
 // app aberto e com o app fechado (resposta que abriu o app).
 function abrirPendenciaDoAviso(resposta: Notifications.NotificationResponse | null) {
   const id = resposta?.notification.request.content.data?.pendenciaId;
   if (typeof id !== 'string') return;
-  const ir = () => navegacaoRef.navigate('PendenciaDetalhe', { id });
+  const ir = () => navegacaoRef.navigate('Central', { screen: 'PendenciaDetalhe', params: { id } });
   if (navegacaoRef.isReady()) ir();
   else setTimeout(ir, 300);
 }
@@ -97,28 +167,7 @@ export function Navegacao() {
 
   return (
     <NavigationContainer ref={navegacaoRef}>
-      <Stack.Navigator
-        screenOptions={{
-          headerTitleStyle: { fontFamily: fonte.semiNegrito, fontSize: 16, color: cor.tinta },
-          headerTintColor: cor.tinta,
-          contentStyle: { backgroundColor: cor.papel },
-        }}
-      >
-        <Stack.Screen name="Abas" component={Abas} options={{ headerShown: false }} />
-        <Stack.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} options={{ title: '' }} />
-        <Stack.Screen
-          name="PendenciaDetalhe"
-          component={PendenciaDetalheScreen}
-          options={{ title: '' }}
-        />
-        <Stack.Screen name="Documentos" component={DocumentosScreen} options={{ title: '' }} />
-        <Stack.Screen name="Documento" component={DocumentoScreen} options={{ title: '' }} />
-        <Stack.Screen
-          name="Sincronizacao"
-          component={SincronizacaoScreen}
-          options={{ title: 'Sincronização' }}
-        />
-      </Stack.Navigator>
+      <Abas />
     </NavigationContainer>
   );
 }

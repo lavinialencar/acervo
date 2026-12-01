@@ -240,9 +240,9 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] App, guia (M2): um cartão por passo, prazo em número grande, progresso e dia do evento no topo.
 - [ ] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca.
 - [ ] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno.
-- [ ] App e site: trocar o azul pelos tokens novos (`#4051B5`, `#2D3980`, `#ECEEF8`); o site gera de novo símbolo, ícones e imagem de compartilhar pelo `site/src/lib/marca.ts`.
+- [x] App e site: trocar o azul pelos tokens novos (`#4051B5`, `#2D3980`, `#ECEEF8`); o site gera de novo símbolo, ícones e imagem de compartilhar pelo `site/src/lib/marca.ts`. Site e ícone do app no PR do site de 01/12/2026; tokens do app em `app/src/theme/tokens.ts`, no mesmo dia.
 - [ ] App, base (X1 a X4): folha do + com a grade, data em três campos com atalhos, Ajustes que explicam, busca que acha palavra solta e sem acento.
-- [ ] App: aba ativa com pílula `no-claro`, coração com linha de batimento na aba Ficha, barra visível nas telas de dentro, respiro de 96 px embaixo da lista.
+- [x] App: aba ativa com pílula `no-claro`, coração com linha de batimento na aba Ficha, barra visível nas telas de dentro (cada aba com a própria pilha, `app/src/navigation/index.tsx`), respiro de 96 px embaixo da lista (já eram 104).
 - [ ] Site, início (M6): título, desenho grande, busca e momentos com desenho pequeno.
 - [ ] Site, guia (M7): prazos em cartões com o tempo em número grande no lugar da linha do tempo horizontal.
 - [ ] Site: a mesma busca da base (X4) no painel de busca.

@@ -12,9 +12,11 @@ export const cor = {
   linha: '#E4E4E8', // borda de card, divisor
   fraco: '#5B5F68', // legenda, fonte do prazo, aba inativa
   fracoMais: '#7A7D85', // SÓ forma (ícone): reprova como texto (4,1:1)
+  // Azul de 01/12/2026 (DESIGN.md seção 2): mesmo matiz, menos saturado.
+  // Era #3A4DE8, #2433B8 e #E9ECFD.
   no: '#4051B5', // marca: ponto do símbolo, contorno de botão, ícone ativo, o +
-  noEscuro: '#2D3980', // texto sobre noClaro, botão apertado
-  noClaro: '#ECEEF8', // fundo de botão apertado, desenho de guia de coisa boa
+  noEscuro: '#2D3980', // texto sobre noClaro, aba ativa, botão apertado
+  noClaro: '#ECEEF8', // pílula da aba ativa, botão apertado, desenho de guia de coisa boa
   verde: '#1F9D6C', // nó de recomendação, documento conferido (só forma)
   verdeClaro: '#E4F5EE',
   verdeTexto: '#13714D',
@@ -87,10 +89,10 @@ export const botaoPadrao = {
   minHeight: 48,
   borderRadius: 12,
   borderWidth: 1.5,
-  borderColor: '#4051B5',
+  borderColor: cor.no,
   backgroundColor: '#FFFFFF',
   alignItems: 'center' as const,
   justifyContent: 'center' as const,
   paddingHorizontal: 18,
 };
-export const botaoPadraoTexto = { color: '#4051B5', fontFamily: 'Inter_600SemiBold', fontSize: 15 };
+export const botaoPadraoTexto = { color: cor.no, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
