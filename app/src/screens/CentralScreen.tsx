@@ -5,6 +5,7 @@ import { listarPendencias, PendenciaRow } from '../db';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
+import { TelaVazia } from '../components/TelaVazia';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, corResumoCentral, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
@@ -129,10 +130,14 @@ export function CentralScreen() {
         ListEmptyComponent={
           carregado ? (
             <View style={styles.vazio}>
-              <Text style={styles.vazioTexto}>Nada pendente ainda.</Text>
-              <Text style={styles.vazioSubtexto}>
-                {semViuva('Abra um guia por evento pra começar a preencher sua central.')}
-              </Text>
+              <TelaVazia
+                desenho="calendario"
+                tamanhoDesenho={140}
+                titulo="Nada pendente ainda."
+                frase="Marque o que aconteceu num guia por evento e os prazos aparecem aqui, com a data de cada um."
+                acao="Abrir os guias"
+                aoTocar={() => navigation.navigate('Guias')}
+              />
             </View>
           ) : undefined
         }
@@ -261,9 +266,7 @@ const styles = StyleSheet.create({
   passo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 20 },
   passouTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
   selo: { flexDirection: 'row' },
-  vazio: { alignItems: 'center', padding: 32, paddingTop: 72 },
-  vazioTexto: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  vazioSubtexto: { fontSize: 14, color: cor.fraco, marginTop: 6, textAlign: 'center', lineHeight: 20 },
+  vazio: { paddingTop: 24 },
   mais: {
     position: 'absolute',
     right: 24,
