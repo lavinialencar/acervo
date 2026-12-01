@@ -8,6 +8,7 @@ import { IconeMais } from '../components/Icones';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
+import { contarQuePassaram, situacaoPrazo, subtituloCentral } from '../logic/prazo';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
@@ -37,14 +38,14 @@ export function CentralScreen() {
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
+  const passaram = contarQuePassaram(pendencias.map((p) => p.data_vencimento));
+
   return (
     <View style={styles.container}>
       <View style={styles.cabecalho}>
         <Text style={styles.titulo}>Sua papelada, em dia.</Text>
         <Text style={styles.subtitulo}>
-          {pendencias.length > 0
-            ? `${pendencias.length} coisa${pendencias.length > 1 ? 's' : ''} pra resolver`
-            : 'O que vence, ordenado por data'}
+          {subtituloCentral(pendencias.length, passaram)}
         </Text>
       </View>
 
@@ -88,7 +89,7 @@ export function CentralScreen() {
               <Text style={styles.cartaoTitulo}>{semViuva(item.titulo)}</Text>
               {item.descricao ? <Text style={styles.cartaoFonte}>{semViuva(item.descricao)}</Text> : null}
               <View style={styles.cartaoRodape}>
-                <Text style={styles.cartaoData}>vence em {formatarData(item.data_vencimento)}</Text>
+                <Text style={styles.cartaoData}>{situacaoPrazo(item.data_vencimento).texto}</Text>
                 <BadgeTipoPrazo tipo={item.tipo_prazo} />
               </View>
             </View>
@@ -109,11 +110,6 @@ export function CentralScreen() {
       </Pressable>
     </View>
   );
-}
-
-function formatarData(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString('pt-BR');
 }
 
 const styles = StyleSheet.create({

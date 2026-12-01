@@ -6,6 +6,7 @@ import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
 import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
+import { buscarGuias, prepararBusca } from '../logic/buscaGuias';
 
 // Decisão de 05/10/2026: motor de guias com os 3 que já têm pesquisa com
 // fonte na v0.1: filho, sinistro e multa. "Guia sem fonte é pior que guia nenhum."
@@ -16,16 +17,8 @@ export function GuiasScreen() {
   const [pedido, setPedido] = useState('');
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
 
-  const filtrados = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
-    if (!termo) return guias;
-    return guias.filter(
-      (g) =>
-        g.titulo.toLowerCase().includes(termo) ||
-        g.resumo.toLowerCase().includes(termo) ||
-        g.evento.toLowerCase().includes(termo)
-    );
-  }, [busca]);
+  const indexados = useMemo(() => prepararBusca(guias), []);
+  const filtrados = useMemo(() => buscarGuias(indexados, busca), [indexados, busca]);
 
   async function guardarPedido() {
     if (!pedido.trim()) return;
@@ -42,6 +35,7 @@ export function GuiasScreen() {
       </View>
 
       <TextInput
+        accessibilityLabel="Buscar guia por evento"
         style={styles.busca}
         value={busca}
         onChangeText={(t) => {
@@ -67,6 +61,7 @@ export function GuiasScreen() {
           ) : (
             <>
               <TextInput
+                accessibilityLabel="Conte o que aconteceu"
                 style={styles.busca}
                 value={pedido}
                 onChangeText={setPedido}

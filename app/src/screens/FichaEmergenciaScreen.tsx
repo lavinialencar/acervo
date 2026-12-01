@@ -79,13 +79,22 @@ export function FichaEmergenciaScreen() {
 
       <View style={styles.linhaAtiva}>
         <Text style={styles.linhaAtivaTexto}>Mostrar na tela de bloqueio</Text>
-        <Switch trackColor={{ false: cor.linha, true: cor.no }} thumbColor={cor.papel} value={ativa} onValueChange={setAtiva} />
+        <Switch
+          accessibilityLabel="Mostrar na tela de bloqueio"
+          trackColor={{ false: cor.linha, true: cor.no }}
+          thumbColor={cor.papel}
+          value={ativa}
+          onValueChange={setAtiva}
+        />
       </View>
 
       {CAMPOS.map((campo) => (
         <View key={campo.chave} style={styles.campo}>
           <Text style={styles.rotulo}>{campo.rotulo}</Text>
+          {/* O rótulo acima é só texto na tela; o nome falado vai no próprio
+              campo, senão o leitor de tela diz só "campo de texto". */}
           <TextInput
+            accessibilityLabel={campo.rotulo}
             style={[styles.input, campo.multilinha && styles.inputMultilinha]}
             value={dados[campo.chave] ?? ''}
             onChangeText={(texto) => setDados((d) => ({ ...d, [campo.chave]: texto }))}

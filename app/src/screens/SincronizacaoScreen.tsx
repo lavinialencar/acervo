@@ -119,6 +119,7 @@ export function SincronizacaoScreen() {
         <View style={styles.bloco}>
           <Text style={styles.rotulo}>Código do outro aparelho</Text>
           <TextInput
+            accessibilityLabel="Código do outro aparelho"
             style={styles.input}
             value={codigoDigitado}
             onChangeText={setCodigoDigitado}
