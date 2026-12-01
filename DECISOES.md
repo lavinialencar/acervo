@@ -482,6 +482,13 @@ Sessão do site. Ela aceitou deixar iguais ao mockup as duas diferenças que tin
 5. **Filtros do traço seco no layout**, uma vez por página, pra qualquer desenho funcionar em qualquer página (a busca do cabeçalho inclusive); a trava segue proibindo filtro fora do componente de desenho.
 6. **A identidade de lançamento** (sessão própria) vai alimentar a página do app quando ficar pronta; pedido feito àquela sessão.
 
+## 01/12/2026, parte 34: as imagens de link do lançamento no site ("agora fecha o site")
+Sessão do site, com as peças da identidade de lançamento (https://claude.ai/artifact/MzueGMsfDrgaqdQtVVjPxg, arquivos em Lab/acervo/divulgacao/pecas-lancamento-2026-12-01).
+1. **Imagem de compartilhar padrão:** `og-site.png`, a peça 15 (modelo C4, 1200 por 630). Corrige também a diferença antiga: o `og.png` tinha 1024 por 500 e o site anunciava 1200 por 630. O `og.png` continua sendo a peça da loja gerada pelo `gerar-marca.mjs`.
+2. **Página do app:** `og-app.png`, a peça 13 (modelo A4, 1200 por 630).
+3. **Cada guia** segue com a imagem própria (`/og/<guia>.png`), com os prazos dele.
+4. **Ficou de fora, pelas regras do próprio lançamento:** os prints de loja 01 a 03 na página do app (o 01 tem o azul cheio de fundo, que a regra 2 deixa fora do site, e os três usam as telas do mockup, não as do app). A frase de lançamento "Os prazos da vida adulta, com a lei de cada um." fica como opção pra ela; o texto da página do app não mudou.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
