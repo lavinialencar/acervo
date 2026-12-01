@@ -116,6 +116,8 @@ for (const pasta of ["styles", "components", "layouts", "pages"]) {
   for (const arq of readdirSync(dir, { recursive: true }).map(String)) {
     if (!/\.(css|astro)$/.test(arq) || /Filtros\.astro$|Desenho\.astro$/.test(arq)) continue;
     readFileSync(join(dir, arq), "utf8").split("\n").forEach((l, i) => {
+      // exceção dela (01/12/2026, DECISOES.md parte 40): o círculo desenhado do marcador numerado é desenho
+      if (/^\.marcador::after\{/.test(l.trim())) return;
       if (/filter\s*:\s*url\(#|filter="url\(#/.test(l)) erro(`src/${pasta}/${arq}:${i + 1}`, "filtro de tremida em elemento de interface: linha do tempo, nó e divisor são retos");
     });
   }

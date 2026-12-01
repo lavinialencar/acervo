@@ -56,9 +56,9 @@ const carteira = [
   <section class="miolo passos" aria-labelledby="passos-t">
     <h2 id="passos-t">Como funciona</h2>
     <ol class="trilho-passos" role="list">
-      <li><span class="n" aria-hidden="true">1</span><h3>Escolha o que aconteceu</h3><p>São {nApp} guias no app, por momento da vida: filho, morte na família, multa, mudança, rescisão, golpe. Dá pra buscar pelo nome.</p></li>
-      <li><span class="n" aria-hidden="true">2</span><h3>Marque a data</h3><p>Nos guias com prazo que conta de um dia, você marca quando aconteceu e o app calcula cada vencimento. As pendências vão pra Central.</p></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>Receba o aviso</h3><p>No celular, às 9h: 7 dias antes, na véspera e no dia. Tocar no aviso abre a pendência com o que fazer.</p></li>
+      <li><span class="marcador" aria-hidden="true">1</span><h3>Escolha o que aconteceu</h3><p>São {nApp} guias no app, por momento da vida: filho, morte na família, multa, mudança, rescisão, golpe. Dá pra buscar pelo nome.</p></li>
+      <li><span class="marcador" aria-hidden="true">2</span><h3>Marque a data</h3><p>Nos guias com prazo que conta de um dia, você marca quando aconteceu e o app calcula cada vencimento. As pendências vão pra Central.</p></li>
+      <li><span class="marcador" aria-hidden="true">3</span><h3>Receba o aviso</h3><p>No celular, às 9h: 7 dias antes, na véspera e no dia. Tocar no aviso abre a pendência com o que fazer.</p></li>
     </ol>
   </section>
 
@@ -212,12 +212,15 @@ const carteira = [
 .cel figcaption{font-size:13px;color:var(--fraco);margin-top:20px;text-align:left}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
 .passos{margin-top:96px}
-.trilho-passos{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
-.trilho-passos li{position:relative;padding-top:58px}
-.trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:40px;right:-28px;top:19px;height:2px;background:var(--tinta)}
-.n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--no);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+/* trilha: cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3 */
+.trilho-passos{--vao:28px;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao);position:relative}
+.trilho-passos::before{content:"";position:absolute;top:20px;left:calc((100% - 2 * var(--vao)) / 6);right:calc((100% - 2 * var(--vao)) / 6);height:2px;background:var(--tinta)}
+.trilho-passos li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.trilho-passos .marcador{margin-bottom:22px}
 .trilho-passos h3{font-size:21px;margin-bottom:8px}
-.trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55;max-width:36ch}
+.trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
+.trilho-passos.texto-esq li{text-align:left}
+.trilho-passos.texto-esq h3,.trilho-passos.texto-esq p{align-self:stretch}
 .recursos{margin-top:110px}
 .rec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--linha)}
 .recursos h2{margin-bottom:12px}
@@ -227,7 +230,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .rec-txt ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rec-txt ul li{position:relative;padding-left:22px;color:var(--tinta);font-weight:500}
 .rec-txt ul li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--no)}
-.rec-ilu{background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:28px;min-height:220px;display:grid;place-items:center}
+/* uma moldura só: o objeto do app (cartão, tela, lista) aparece sozinho, sem caixa por fora */
+.rec-ilu{display:grid;place-items:center}
 .rec-nota{margin:0 0 8px;color:var(--fraco);font-size:14.5px}
 .mini-docs{list-style:none;margin:0;padding:6px 18px;width:100%;max-width:360px;background:var(--papel);border:1px solid var(--linha);border-radius:16px}
 .mini-docs li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 0}
@@ -301,11 +305,13 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 @media (max-width:899px){
   .topo-app{grid-template-columns:1fr;gap:44px;padding-top:40px}
   .trilho-passos{grid-template-columns:1fr;gap:0}
-  .trilho-passos li{padding:0 0 28px 58px}
-  .trilho-passos li:not(:last-child)::after{left:19px;right:auto;top:40px;bottom:0;width:2px;height:auto}
+  .trilho-passos::before{content:none}
+  .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}
+  .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta)}
+  .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
+  .trilho-passos h3{padding-top:8px}
   .rec{grid-template-columns:1fr;gap:24px;padding:36px 0}
   .rec:nth-of-type(even) .rec-ilu{order:0}
-  .rec-ilu{min-height:0;padding:22px}
   .pro-lista{grid-template-columns:1fr;padding:4px 20px}
   .pro-lista li:nth-last-child(-n+2){border-bottom:1px solid var(--linha)}
   .pro-lista li:last-child{border-bottom:0}

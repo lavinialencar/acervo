@@ -516,6 +516,13 @@ Sessão do site, conferência pedida pelo coordenador depois da publicação de 
 2. **Classe `cola`:** o elemento inline que a folha de estilo põe em linha própria (o título e o guia na célula de prazos, o prazo do passo, a norma lida, o título do cartão do celular, os links de Novidades) leva a classe; o `.botao`, o "Onde fazer" (`.onde`) e a data da fonte (`.f-data`) também contam como bloco.
 3. **Conferido** nas 75 páginas a 390 e 360 px, com a medida da linha de verdade de cada caixa (a palavra sozinha que ocupa menos de 45% da linha mais larga).
 
+## 01/12/2026, parte 40: lista numerada no desenho do Freela, nos guias e no app ("esse number list poderia ser desenhado estilo que tem no freela", "esse number list também dos guias")
+Sessão do site, com o print dela da lista do Freela. A referência é a `ol.capac` de lavinialencar.com.br/freela/como-eu-trabalho: o número em azul dentro de um círculo de contorno desenhado à mão, com a tremida seco-fino, sem bolinha cheia.
+1. **Um componente só, `.marcador`** (global.css): círculo de 42 px desenhado (o mesmo traço do Freela, em #4051B5), número em Rubik 600 azul, papel por dentro. Vale nos 1.313 passos dos 60 guias e no "Como funciona" do app. Sai a bolinha cheia, que era exceção à regra "só o + cheio".
+2. **Exceção à linha reta (parte 29):** o círculo do marcador é desenho e leva a tremida; a trava aceita só essa linha (`.marcador::after`). A linha que liga os passos continua reta.
+3. **"Como funciona" do app** ("que sobra na direita é esta?", "é melhor colocar no centro do texto"): cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3, o texto ocupa a coluna inteira; a composição fecha simétrica no miolo a 1280, 1440 e 1920 px. No celular a lista fica vertical, com o marcador à esquerda e a linha reta entre os centros.
+4. **"Tudo o que o app faz"** ("por que 2 banners aqui?"): uma moldura só. Sai a caixa cinza de fora, fica o objeto do app (o cartão, a lista, a carteira) sozinho.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
