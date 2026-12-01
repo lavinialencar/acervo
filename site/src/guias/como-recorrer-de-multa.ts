@@ -23,7 +23,7 @@ export const guia: GuiaSite = {
     { ancora: "autuacao", titulo: "Chegou a primeira notificação", sub: "defesa prévia e condutor" },
     { ancora: "recurso", titulo: "Já veio a multa", sub: "recurso à JARI e à segunda instância" },
     { ancora: "penalidade", titulo: "Quero pagar", sub: "o desconto e o vencimento" },
-    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos em ordem" },
+    { ancora: "linha", titulo: "Prazos", sub: "do primeiro ao último" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir da Notificação da Autuação",

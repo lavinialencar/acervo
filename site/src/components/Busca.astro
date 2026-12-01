@@ -72,16 +72,18 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
       });
       marcar(0);
     };
-    const abrir = (e?: Event) => {
+    const abrir = (e?: Event, texto = "") => {
       e?.preventDefault();
       if (painel.open) return;
       painel.showModal();
-      campo.value = "";
+      campo.value = texto;
       mostrar();
       campo.focus();
       carregar().then(mostrar);
     };
-    abre.addEventListener("click", abrir);
+    abre.addEventListener("click", (e) => abrir(e));
+    // o campo do topo do início abre esta mesma busca já com o que a pessoa começou a digitar
+    document.addEventListener("acervo:buscar", (e) => abrir(undefined, String((e as CustomEvent).detail ?? "")));
     campo.addEventListener("input", () => { carregar().then(mostrar); });
     campo.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { e.preventDefault(); painel.close(); }

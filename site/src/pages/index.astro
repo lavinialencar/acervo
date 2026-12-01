@@ -5,29 +5,20 @@ import Desenho from "../components/Desenho.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import { categorias } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
-import { coisaBoa } from "../data/momento";
 import { guias, guiaPorSlug } from "../guias";
 
 const porCat = (s: string) => guias.filter((g) => g.categoria === s);
 const visto = `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-// Topo: três guias reais funcionando. Os marcos, o selo e a fonte vêm dos dados do guia, nada escrito à mão.
-const demos = [
-  { slug: "bebe-nasceu-registro-e-documentos", aba: "Bebê" },
-  { slug: "como-recorrer-de-multa", aba: "Multa" },
-  { slug: "golpe-do-pix-o-que-fazer", aba: "Golpe do Pix" },
-].flatMap(({ slug, aba }) => {
-  const g = guiaPorSlug(slug);
-  if (!g?.linha) return [];
-  const marcos = g.linha.marcos.slice(0, 4);
-  // a fonte mostrada é a de um passo lido na fonte oficial, de preferência o de um prazo da lei
-  const peso = { legal: 0, regulamento: 1, pratica: 2, sem_prazo: 3 } as Record<string, number>;
-  const fonte = [...marcos].sort((a, b) => (peso[a.tipoPrazo] ?? 9) - (peso[b.tipoPrazo] ?? 9))
-    .map((m) => (g.secoes.find((s) => s.id === m.ancora)?.passos ?? []).map((p) => resolverPasso(g, p)).find((p) => p.tipoPrazo === m.tipoPrazo && p.fonte.status === "lido"))
-    .find(Boolean)?.fonte;
-  return [{ g, aba, marcos, fonte }];
-});
+// Topo (M6, DESIGN.md seção 9): os momentos mais procurados viram atalho embaixo do campo de busca.
+const atalhos = [
+  { slug: "bebe-nasceu-registro-e-documentos", rotulo: "Bebê nasceu" },
+  { slug: "o-que-fazer-quando-alguem-morre", rotulo: "Alguém morreu" },
+  { slug: "como-recorrer-de-multa", rotulo: "Recebi uma multa" },
+  { slug: "golpe-do-pix-o-que-fazer", rotulo: "Caí num golpe" },
+].filter((a) => guiaPorSlug(a.slug));
+const lupa = `<path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
 
 // Por que confiar: um passo de verdade, anotado, e as contagens tiradas de todos os guias no build.
 const todos = guias.flatMap((g) => g.secoes.flatMap((s) => s.passos.map((p) => resolverPasso(g, p))));
@@ -49,43 +40,16 @@ const dados = [
     <div class="topo-txt">
       <h1>A papelada da vida adulta, em ordem.</h1>
       <p>Guias grátis pra quando a vida acontece: o que fazer, até quando e o que levar. Cada prazo traz a lei de onde saiu e a data em que a gente conferiu.</p>
+      <form class="h-busca" action="/guias" method="get" role="search">
+        <label class="vis" for="h-q">O que aconteceu?</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lupa} />
+        <input id="h-q" name="q" type="search" placeholder="O que aconteceu? Ex.: multa, pensão, RG" autocomplete="off" enterkeyhint="search" />
+      </form>
+      <ul class="h-atalhos" role="list" aria-label="Os mais procurados">
+        {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}>{a.rotulo}</a></li>)}
+      </ul>
     </div>
-
-    {demos.length > 0 && (
-      <div class="demo">
-        <div class="abas" role="tablist" aria-label="Guias de exemplo">
-          {demos.map((d, i) => (
-            <button type="button" role="tab" id={`aba-${i}`} aria-controls={`demo-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{d.aba}</button>
-          ))}
-        </div>
-        <div class="paineis">
-          {demos.map((d, i) => (
-            <div class="painel" role="tabpanel" id={`demo-${i}`} aria-labelledby={`aba-${i}`} hidden={i !== 0}>
-              <div class="p-cab">
-                <span class={`quadro p-q ${coisaBoa.has(d.g.slug) ? "bom" : ""}`} aria-hidden="true"><Desenho nome={d.g.desenho} /></span>
-                <p class="p-t">{d.g.pergunta}</p>
-              </div>
-              <ol class="tl" role="list">
-                {d.marcos.map((m) => (
-                  <li>
-                    <span class={`no ${m.tipoPrazo}`} aria-hidden="true"></span>
-                    <span class="quando num">{m.quando}</span>
-                    <span class={`selo ${m.tipoPrazo}`}>{rotuloPrazo[m.tipoPrazo]}</span>
-                    <span class="m-t">{m.titulo}</span>
-                  </li>
-                ))}
-              </ol>
-              <div class="p-pe">
-                {d.fonte && (
-                  <p class="p-fonte"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={visto} /><span>Lemos a fonte: {d.fonte.nome}, em {dataBR(d.fonte.consultadoEm)}.</span></p>
-                )}
-                <a class="botao" href={`/guias/${d.g.slug}`}>Abrir o guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )}
+    <div class="quadro h-desenho" aria-hidden="true"><Desenho nome="flor" /></div>
   </section>
 
   <section class="miolo momentos" aria-labelledby="momentos-t">
@@ -187,40 +151,24 @@ const dados = [
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const largo = window.matchMedia("(min-width: 900px)");
 
-  // Texto nunca some: só a linha se desenha e os nós brotam, igual à linha do tempo do guia.
-  function desenha(painel: HTMLElement | null) {
-    if (reduz || !painel) return;
-    const tl = painel.querySelector<HTMLElement>(".tl");
-    if (!tl) return;
-    gsap.timeline({ defaults: { ease: "expo.out" } })
-      .fromTo(tl, { "--tl": 0 }, { "--tl": 1, duration: 1.1, ease: "power3.inOut" })
-      .fromTo(tl.querySelectorAll(".no"), { scale: 0.2 }, { scale: 1, duration: 0.6, stagger: 0.14, ease: "back.out(2.4)" }, 0.1);
+  // Topo: a flor se desenha à mão, traço por traço, e o nó azul pousa por último. Uma animação só na página.
+  const flor = document.querySelector<SVGSVGElement>(".h-desenho svg");
+  if (flor && !reduz) {
+    const tracos = [...flor.querySelectorAll<SVGGeometryElement>("path, rect, ellipse, line, polyline")];
+    tracos.forEach((t) => { const n = t.getTotalLength(); t.style.strokeDasharray = `${n}`; t.style.strokeDashoffset = `${n}`; });
+    gsap.timeline({ defaults: { ease: "power2.inOut" } })
+      .to(tracos, { strokeDashoffset: 0, duration: 1.1, stagger: 0.18 })
+      .fromTo(flor.querySelectorAll("circle"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, ease: "back.out(2.6)" }, "-=0.35");
   }
 
-  const abas = [...document.querySelectorAll<HTMLButtonElement>(".abas [role=tab]")];
-  const painelDe = (a: HTMLButtonElement) => document.getElementById(a.getAttribute("aria-controls") ?? "");
-  function escolhe(i: number, foco: boolean) {
-    abas.forEach((a, j) => {
-      const sel = i === j;
-      a.setAttribute("aria-selected", String(sel));
-      a.tabIndex = sel ? 0 : -1;
-      const p = painelDe(a);
-      if (p) p.hidden = !sel;
-    });
-    if (foco) abas[i].focus();
-    desenha(painelDe(abas[i]));
-  }
-  abas.forEach((a, i) => {
-    a.addEventListener("click", () => { if (a.getAttribute("aria-selected") !== "true") escolhe(i, false); });
-    a.addEventListener("keydown", (e) => {
-      const n = abas.length;
-      const alvo = e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
-      if (alvo < 0) return;
-      e.preventDefault();
-      escolhe(alvo, true);
-    });
+  // Campo do topo: a primeira letra abre a busca do site com o texto já escrito (sem JS, vai pra lista filtrada).
+  const hq = document.getElementById("h-q") as HTMLInputElement | null;
+  hq?.addEventListener("input", () => {
+    const texto = hq.value;
+    if (!texto.trim()) return;
+    hq.value = "";
+    document.dispatchEvent(new CustomEvent("acervo:buscar", { detail: texto }));
   });
-  if (abas.length) desenha(painelDe(abas[0]));
 
   // Momentos: no computador a lista fica aberta; no celular cada categoria abre e fecha com altura de verdade.
   document.querySelectorAll<HTMLDetailsElement>(".cat").forEach((d) => {
@@ -241,43 +189,22 @@ const dados = [
 </script>
 
 <style>
-/* topo: frase e busca à esquerda, três guias funcionando à direita */
-.topo-h{padding-top:64px;padding-bottom:96px}
-.topo-txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:44px}
-.topo-txt h1{font-size:clamp(44px,5.4vw,76px);letter-spacing:-.025em!important;line-height:1.02;max-width:11ch}
-.topo-txt > p{font-size:clamp(18px,1.6vw,21px);color:var(--tinta-2);max-width:44ch;margin:0 0 8px;line-height:1.5}
+/* topo (M6): título, busca e atalhos à esquerda, o desenho grande à direita num quadro fosco */
+.topo-h{padding-top:64px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02;max-width:11ch}
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);max-width:44ch;margin:20px 0 0;line-height:1.5}
 .botao svg{width:20px;height:20px;flex:none}
-
-.demo{background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:8px 26px 26px}
-.abas{display:flex;gap:6px;border-bottom:1px solid var(--linha);margin:0 -4px 22px}
-.abas [role=tab]{font:inherit;font-size:15px;font-weight:600;color:var(--fraco);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 10px 12px;cursor:pointer;transition:color .18s ease,border-color .18s ease}
-.abas [role=tab]:hover{color:var(--tinta)}
-.abas [role=tab][aria-selected=true]{color:var(--tinta);border-bottom-color:var(--no)}
-.abas [role=tab]:focus-visible{outline-offset:-3px}
-.paineis{display:grid}
-.painel{grid-area:1/1}
-.painel[hidden]{display:block;visibility:hidden}
-.p-cab{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:22px}
-.p-q{width:72px;height:72px;border-radius:16px}
-.p-q.bom{background:var(--no-claro)}
-.p-q :global(svg){width:86%}
-.p-t{margin:0;font-family:var(--ft);font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
-
-/* linha do tempo do topo: reta, vertical, o tempo numa linha própria acima do passo */
-.tl{list-style:none;margin:0;padding:0;position:relative;--tl:1}
-.tl li:not(:last-child)::before{content:"";position:absolute;left:8px;top:11px;bottom:-11px;width:2px;background:var(--tinta);transform-origin:top;transform:scaleY(var(--tl))}
-.tl li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:16px;row-gap:3px;padding:0 0 18px;position:relative}
-.tl .no{grid-row:1/span 2;width:18px;height:18px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 4px var(--fosco);margin-top:2px;position:relative;z-index:1}
-.tl .no.regulamento{background:var(--ambar)}
-.tl .no.pratica{background:var(--verde)}
-.tl .no.sem_prazo{background:#B9BCC4}
-.tl .quando{grid-column:2;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.tl .selo{grid-column:3;grid-row:1;align-self:center}
-.tl .m-t{grid-column:2/4;font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
-.p-pe{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:8px;padding-top:18px;border-top:1px solid var(--linha)}
-.p-pe .botao{flex:none}
-.p-fonte{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--fraco);line-height:1.45;margin:0;max-width:44ch}
-.p-fonte svg{width:20px;height:20px;flex:none;margin-top:-1px}
+.h-busca{display:flex;align-items:center;gap:10px;max-width:520px;margin-top:32px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.h-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.h-busca svg{width:22px;height:22px;flex:none;color:var(--fraco)}
+.h-busca input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--tinta);padding:15px 0}
+.h-busca input::placeholder{color:var(--fraco)}
+.h-busca input::-webkit-search-cancel-button{display:none}
+.h-atalhos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.h-atalhos a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s,background .15s}
+.h-atalhos a:hover{border-color:var(--no);color:var(--no-escuro);background:var(--no-claro)}
+.h-desenho{background:var(--fosco-forte);border-radius:24px;height:clamp(360px,36vw,460px);display:grid;place-items:center}
+.h-desenho :global(svg){width:min(86%,380px);height:auto;overflow:visible}
 
 /* momentos: a lista inteira por categoria, aberta no computador, em toque no celular */
 .momentos{padding-top:8px}
@@ -353,24 +280,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
 .appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 
-@media (min-width:1100px){
-  .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .tl li{display:flex;flex-direction:column;padding:0 26px 6px 0}
-  .tl li:not(:last-child)::before{top:64px;left:9px;right:-9px;bottom:auto;width:auto;height:2px;transform-origin:left;transform:scaleX(var(--tl))}
-  .tl .quando{order:0;height:2.3em;display:flex;align-items:flex-end;margin-bottom:12px;font-size:18px;line-height:1.15}
-  .tl .no{order:1;margin:0 0 14px}
-  .tl .selo{order:2;align-self:flex-start;margin-bottom:8px}
-  .tl .m-t{order:3;font-size:14px;line-height:1.4}
-}
 @media (max-width:1080px){
   .anat-grade{grid-template-columns:minmax(0,1fr) 160px}
 }
 @media (max-width:899px){
-  .topo-h{padding-top:40px;padding-bottom:64px}
-  .topo-txt{grid-template-columns:1fr;gap:20px;margin-bottom:32px}
-  .p-pe{flex-direction:column;align-items:flex-start;gap:16px}
+  .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
   .topo-txt h1{max-width:12ch}
-  .demo{padding:4px 18px 20px}
+  .h-busca{margin-top:24px}
+  .h-desenho{height:200px;border-radius:20px}
+  .h-desenho :global(svg){width:170px}
   .grade-cats{display:block;margin-top:24px}
   .cat{margin:0 0 10px;border:1px solid var(--linha);border-radius:16px;padding:10px 12px}
   .cat summary{cursor:pointer;grid-template-columns:48px minmax(0,1fr) 32px}

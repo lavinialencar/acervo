@@ -26,7 +26,7 @@ export const guia: GuiaSite = {
     { ancora: "faltei", titulo: "Faltei à eleição", sub: "justificar ou pagar a multa" },
     { ancora: "cancelado", titulo: "Título cancelado", sub: "por que cancela e onde regularizar" },
     { ancora: "primeiro", titulo: "Primeiro título", sub: "idade, documento e onde pedir" },
-    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos depois da eleição" },
+    { ancora: "linha", titulo: "Prazos", sub: "os prazos depois da eleição" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir do turno em que você faltou",

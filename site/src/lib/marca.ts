@@ -14,7 +14,7 @@ export const carregarFonte = (pacote: string, arquivo: string) => {
 export const RUBIK = carregarFonte("@fontsource/rubik", "rubik-latin-600-normal.woff");
 
 export const TINTA = "#15171C";
-export const NO = "#3A4DE8";
+export const NO = "#4051B5";
 
 /** Texto em curva, com letter-spacing em em (negativo aperta). Devolve o atributo d. */
 export function textoEmCurva(fonte: opentype.Font, s: string, x: number, base: number, tam: number, espaco = 0) {

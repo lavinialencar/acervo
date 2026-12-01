@@ -27,7 +27,7 @@ export const guia: GuiaSite = {
     { ancora: "direito", titulo: "Tenho direito?", sub: "o tempo de trabalho exigido" },
     { ancora: "pedir", titulo: "Quero pedir agora", sub: "o prazo e onde pedir" },
     { ancora: "parcelas", titulo: "Quantas parcelas", sub: "de 3 a 5, conforme o tempo" },
-    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos desde a dispensa" },
+    { ancora: "linha", titulo: "Prazos", sub: "os prazos desde a dispensa" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir do dia da dispensa",

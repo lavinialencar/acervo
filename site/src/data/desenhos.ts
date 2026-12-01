@@ -2,7 +2,7 @@
 // de compartilhamento de cada guia (lib/og.ts). Precisam dos filtros `seco` e `seco-fino`.
 const G = (d: string, w = 8.5, f = "seco") =>
   `<g filter="url(#${f})" fill="none" stroke="#15171C" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
-const no = (cx: number, cy: number, r = 16, cor = "#3A4DE8") =>
+const no = (cx: number, cy: number, r = 16, cor = "#4051B5") =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${cor}" filter="url(#seco-fino)"/>`;
 export const desenhos: Record<string, [string, string]> = {
   flor: ["flor no copo d'água", G(`<path d="M200 352c-2-70 4-150-4-226"/><path d="M196 214c-34-8-60-34-66-66 34 2 60 26 66 66z"/><path d="M200 262c30-12 52-40 54-72-32 6-52 34-54 72z"/><path d="M150 300h100l-12 60c-2 10-10 16-20 16h-36c-10 0-18-6-20-16z"/>`) + G(`<path d="M168 320c22 6 44 6 64 0"/>`, 5, "seco-fino") + no(196, 108, 22)],

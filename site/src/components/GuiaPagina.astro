@@ -1,6 +1,6 @@
 ---
 // Modelo de página de guia (aprovado por ela em 29/11/2026):
-// título com a pergunta da busca, "com pressa?", linha do tempo com calculadora,
+// título com a pergunta da busca, "com pressa?", prazos em cartões com calculadora (M7, 01/12/2026),
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
 import Base from "../layouts/Base.astro";
 import Filtros from "./Filtros.astro";
@@ -28,11 +28,47 @@ const chaveFonte = (f: { nome: string; url?: string }) =>
 const fontesLidas = new Set(secoes.flatMap((s) => s.resolvidos.filter((p) => p.fonte.status === "lido").map((p) => chaveFonte(p.fonte)))).size;
 let n = 0;
 const chips = [
-  ...(g.linha ? [{ id: "linha", curto: "Linha do tempo" }] : []),
+  ...(g.linha ? [{ id: "linha", curto: "Prazos" }] : []),
   ...g.secoes.map((s) => ({ id: s.id, curto: s.curto })),
   { id: "documentos", curto: "Documentos" },
   { id: "perguntas", curto: "Perguntas" },
 ];
+// Prazos em cartões (M7, DESIGN.md seção 7): o tempo em número grande quando começa com número
+// ("90 dias", "Até 120 dias", "5º dia"); senão o texto inteiro ("Primeiros dias", "16/10/2026").
+const partirQuando = (q: string) => {
+  const m = q.match(/^(até\s+)?(\d+[ºª]?)(\s+.+)?$/i);
+  return m ? { pre: m[1]?.trim(), num: m[2], uni: (m[3] ?? "").trim() } : { pre: undefined, num: undefined, uni: undefined };
+};
+// A lei embaixo de cada cartão só quando não há dúvida, sempre entre os passos da seção do marco com
+// o mesmo tipo de prazo: (1) todos citam a mesma fonte; (2) só uma fonte entre os passos cujo prazo é
+// o do cartão ("até 90 dias" e "90 dias") ou que têm o número do cartão e dividem uma palavra de peso
+// com o título; (3) um passo só divide 2 palavras de peso com o título do cartão. Na dúvida o cartão
+// fica sem a linha da lei (o link leva ao passo, onde a fonte está). Lei errada num prazo, nunca.
+const sem = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const vazias = new Set(["para", "pela", "pelo", "como", "quando", "depois", "antes", "desde", "sobre", "entre", "mais", "menos", "cada", "outro", "outra", "esse", "essa", "este", "esta", "seus", "suas", "pedir", "fazer", "dias", "meses", "anos", "prazo"]);
+const palavras = (t: string) => new Set(sem(t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !vazias.has(w)));
+const unica = (ps: { fonte: { nome: string } }[]) => (ps.length && new Set(ps.map((p) => p.fonte.nome)).size === 1 ? ps[0] : undefined);
+const semAte = (t: string) => sem(t).replace(/^ate\s+/, "").trim();
+const passoDoMarco = (m: { ancora: string; tipoPrazo: string; quando: string; titulo: string }) => {
+  const mesmos = secoes.find((x) => x.id === m.ancora)?.resolvidos.filter((p) => p.tipoPrazo === m.tipoPrazo) ?? [];
+  if (!mesmos.length) return undefined;
+  const todos = unica(mesmos);
+  if (todos) return todos;
+  const alvo = palavras(m.titulo);
+  const divide = (t: string) => [...palavras(t)].filter((w) => alvo.has(w)).length;
+  const num = m.quando.match(/\d+/)?.[0];
+  const peloPrazo = num ? mesmos.filter((p) => new RegExp(`(^|\\D)${num}(\\D|$)`).test(p.prazo ?? "") && (semAte(p.prazo ?? "") === semAte(m.quando) || divide(p.titulo) >= 1)) : [];
+  const porPrazo = unica(peloPrazo);
+  if (porPrazo) return porPrazo;
+  const notas = mesmos.map((p) => ({ p, n: divide(p.titulo) })).sort((a, b) => b.n - a.n);
+  return notas[0].n >= 2 && (notas.length === 1 || notas[1].n < notas[0].n) ? notas[0].p : undefined;
+};
+const marcos = (g.linha?.marcos ?? []).map((m) => {
+  const passo = passoDoMarco(m);
+  return { ...m, tempo: partirQuando(m.quando), fonte: passo?.fonte.nome };
+});
+// Colunas pela quantidade, pra nenhum cartão ficar sozinho numa fileira: 5 e 6 viram 3 por fileira.
+const colunas = marcos.length <= 4 ? Math.max(marcos.length, 1) : marcos.length <= 6 ? 3 : 4;
 const escolhidos = (g.relacionados ?? []).map(guiaPorSlug).filter(Boolean) as GuiaSite[];
 // Até 6: os escolhidos, depois os guias que apontam pra este (link de volta, pra guia novo
 // não ficar sem caminho de chegada), depois os do mesmo assunto.
@@ -148,15 +184,21 @@ const dados = [
               {g.linha.nota && <p>{g.linha.nota}</p>}
             </div>
           </div>
-          <ol class="trilho" role="list" style={`--n:${g.linha.marcos.length}`}>
-            {g.linha.marcos.map((m) => (
+          <ol class="trilho prazos-cartoes" role="list" style={`--cols:${colunas}`}>
+            {marcos.map((m) => (
               <li class="marco" data-dias={m.dias} data-meses={m.meses}>
                 <a href={`#${m.ancora}`}>
-                  <span class={`no ${m.tipoPrazo}`} aria-hidden="true"></span>
-                  <span class="quando num">{m.quando}</span>
-                  <span class="m-t">{m.titulo}</span>
-                  <span class="m-data num" aria-live="polite"></span>
-                  <span class={`selo ${m.tipoPrazo}`}>{rotuloPrazo[m.tipoPrazo]}</span>
+                  {m.tempo.num ? (
+                    <span class="tempo"><span class="t-num num">{m.tempo.pre && <small>{m.tempo.pre}</small>}{m.tempo.num}</span>{m.tempo.uni && <span class="t-uni">{m.tempo.uni}</span>}</span>
+                  ) : (
+                    <span class="tempo so-texto"><span class="t-txt">{m.quando.split("/").map((parte, i, todas) => <>{parte}{i < todas.length - 1 && <>/<wbr /></>}</>)}</span></span>
+                  )}
+                  <span class="m-corpo">
+                    <span class="m-t">{m.titulo}</span>
+                    <span class="m-data num" aria-live="polite"></span>
+                    <span class={`selo ${m.tipoPrazo}`}>{rotuloPrazo[m.tipoPrazo]}</span>
+                    {m.fonte && <span class="m-fonte">{m.fonte}</span>}
+                  </span>
                 </a>
               </li>
             ))}

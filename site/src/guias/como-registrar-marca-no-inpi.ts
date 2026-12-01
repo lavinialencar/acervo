@@ -32,7 +32,7 @@ export const guia: GuiaSite = {
     { ancora: "pedido", titulo: "Quero registrar", sub: "busca, classe e pedido" },
     { ancora: "exame", titulo: "Meu pedido já está no INPI", sub: "exigência, oposição e decisão" },
     { ancora: "renovacao", titulo: "Já tenho a marca", sub: "validade e renovação" },
-    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos em ordem" },
+    { ancora: "linha", titulo: "Prazos", sub: "do primeiro ao último" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir da publicação do pedido na Revista do INPI",

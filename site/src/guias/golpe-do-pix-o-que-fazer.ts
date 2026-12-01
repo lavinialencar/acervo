@@ -27,7 +27,7 @@ export const guia: GuiaSite = {
     { ancora: "agora", titulo: "Acabou de acontecer", sub: "avisar o banco e pedir o MED" },
     { ancora: "med", titulo: "Como funciona o MED", sub: "o que cobre e os prazos do banco" },
     { ancora: "reclamar", titulo: "O banco não resolveu", sub: "reclamação no Banco Central" },
-    { ancora: "linha", titulo: "Linha do tempo", sub: "os prazos a partir do dia do Pix" },
+    { ancora: "linha", titulo: "Prazos", sub: "os prazos a partir do dia do Pix" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir do dia do Pix",

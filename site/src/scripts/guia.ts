@@ -104,13 +104,13 @@ function movimento() {
   gsap.registerPlugin(ScrollTrigger);
   const trilho = document.querySelector<HTMLElement>(".trilho");
   if (!trilho) return;
-  // Texto nunca some: só a linha se desenha e os nós brotam. Quem não rola (robô, leitor de tela) vê tudo.
+  // Texto nunca some: os cartões de prazo sobem de leve, um depois do outro, e o número assenta.
+  // Quem não rola (robô, leitor de tela) vê tudo parado no lugar.
   const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-  tl.fromTo(trilho, { "--trilho": 0 }, { "--trilho": 1, duration: 1.3, ease: "power3.inOut", immediateRender: false })
-    .fromTo(trilho.querySelectorAll(".no"), { scale: 0.2 }, { scale: 1, duration: 0.7, stagger: 0.16, ease: "back.out(2.4)", immediateRender: false }, 0.1)
-    .fromTo(trilho.querySelectorAll(".quando"), { y: 10, filter: "blur(4px)" }, { y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.16, immediateRender: false }, 0.2);
+  tl.fromTo(trilho.querySelectorAll(".marco"), { y: 18 }, { y: 0, duration: 0.9, stagger: 0.08, immediateRender: false })
+    .fromTo(trilho.querySelectorAll(".t-num, .t-txt"), { y: 8, filter: "blur(3px)" }, { y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.08, immediateRender: false }, 0.08);
   ScrollTrigger.create({ trigger: trilho, start: "top 88%", once: true, onEnter: () => tl.restart() });
-  // sem rolar até lá (link direto pra uma seção abaixo), a linha já aparece inteira
+  // sem rolar até lá (link direto pra uma seção abaixo), os cartões já ficam no lugar
   if (trilho.getBoundingClientRect().bottom < 0) tl.progress(1);
 }
 
