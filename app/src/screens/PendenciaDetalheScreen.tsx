@@ -12,6 +12,7 @@ import { RootStackParamList } from '../navigation/types';
 import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { situacaoPrazo } from '../logic/prazo';
+import { comMaiuscula } from '../logic/central';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PendenciaDetalhe'>;
 
@@ -83,7 +84,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
     <View style={styles.container}>
       <Text style={styles.titulo}>{semViuva(pendencia.titulo)}</Text>
       <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />
-      <Text style={styles.data}>{situacaoPrazo(pendencia.data_vencimento).texto}</Text>
+      <Text style={styles.data}>{comMaiuscula(situacaoPrazo(pendencia.data_vencimento).texto)}</Text>
 
       {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
       {pendencia.descricao ? <Text style={styles.descricao}>{semViuva(pendencia.descricao)}</Text> : null}
