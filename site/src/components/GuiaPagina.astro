@@ -221,7 +221,7 @@ const dados = [
                 <div class="p-corpo">
                   <div class="p-cab">
                     <h3>{p.titulo}</h3>
-                    <span class="p-prazo">{p.prazo && <strong class="num">{p.prazo}</strong>}<span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span></span>
+                    <span class="p-prazo">{p.prazo && <strong class="num cola">{p.prazo}</strong>}<span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span></span>
                   </div>
                   <p>{p.texto}</p>
                   {p.documentos && p.documentos.length > 0 && (
@@ -234,7 +234,7 @@ const dados = [
                     <p class={`fonte ${p.fonte.status}`}>
                       <span class="f-ico" aria-hidden="true"></span>
                       {p.fonte.status === "lido" ? "Lemos a fonte:" : "Orientação, sem lei lida:"}{" "}
-                      {p.fonte.url ? <a href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : p.fonte.nome}
+                      {p.fonte.url ? <a class="cola" href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : <span class="cola">{p.fonte.nome}</span>}
                       <span class="f-data">consultada em {dataBR(p.fonte.consultadoEm)}</span>
                     </p>
                   </div>
@@ -293,7 +293,7 @@ const dados = [
             {g.linha?.marcos.filter((m) => m.dias || m.meses).slice(0, 4).map((m) => (
               <div class="card" data-dias={m.dias} data-meses={m.meses}>
                 <span class={`no ${m.tipoPrazo}`}></span>
-                <span class="c-t">{m.titulo}<em class="num" data-data>{m.quando}</em></span>
+                <span class="c-t"><span class="cola">{m.titulo}</span><em class="num" data-data>{m.quando}</em></span>
               </div>
             ))}
           </div>

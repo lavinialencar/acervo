@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { colar, pedeCola } from "../scripts/colar.mjs";
+import { colar, pedeCola, colaComum } from "../scripts/colar.mjs";
 
 const N = "\u00a0";
 
@@ -15,8 +15,19 @@ test("cola mesmo com a última palavra dentro de link", () => {
   assert.equal(html, `<li><a href="/x">Diploma digital: consultar o curso no${N}<strong><sem-quebra>e-MEC</sem-quebra></strong></a></li>`);
 });
 
-test("não mexe em palavra sem hífen, endereço, bloco de 2 palavras nem par longo", () => {
-  for (const h of ["<p>Pedir a pensão: cônjuge e maiores de 16</p>", "<p>A versão mora em acervo-1ys.pages.dev/guias/pensao-por-morte.</p>", "<li>Saque-aniversário agora</li>", "<td>saque-aniversário</td>", "<li>o e-mail</li>", "<p>Licenças: maternidade, paternidade, salário-família</p>"]) {
+test("cola a última palavra sem hífen à anterior, sem <sem-quebra>", () => {
+  assert.equal(colar("<p>Pedir a pensão: cônjuge e maiores de 16</p>").html, `<p>Pedir a pensão: cônjuge e maiores de${N}16</p>`);
+  assert.equal(colar("<td>Lei 8.213, art. 71 (Lei 15.371/2026)</td>").html, `<td>Lei 8.213, art. 71 (Lei${N}15.371/2026)</td>`);
+  assert.equal(colar('<li><a href="/x">Documentos e golpe</a></li>').html, `<li><a href="/x">Documentos e${N}golpe</a></li>`);
+  assert.equal(colar('<a class="cartao"><span class="m-fonte">Lei 6.194/1974, art. 5º, § 1º, da lei aceite</span></a>').colas, 1);
+  assert.equal(colar("<p>Grátis e sem nenhuma propaganda inconveniente</p>").colas, 1); // fora da tabela o par vai até 28
+  const fonte = colar('<p class="fonte lido">Lemos a fonte: <a class="cola" href="/l">CLT, art. 484-A, e Lei 8.036/1990, art. 20, I-A</a><span class="f-data">consultada em 29/11/2026</span></p>');
+  assert.equal(fonte.colas, 2);
+  assert.ok(fonte.html.includes(`20,${N}<sem-quebra>I-A</sem-quebra></a>`));
+});
+
+test("não mexe em endereço, bloco de 2 palavras nem par longo", () => {
+  for (const h of ["<p>Veja em acervodocs.com/guias/x agora</p>", "<td>Grátis e sem nenhuma propaganda inconveniente</td>", "<p>Veja a desproporcionalidade evidente</p>", "<p>A versão mora em acervo-1ys.pages.dev/guias/pensao-por-morte.</p>", "<li>Saque-aniversário agora</li>", "<td>saque-aniversário</td>", "<li>o e-mail</li>", "<td>Licenças: maternidade, paternidade, salário-família</td>"]) {
     assert.equal(colar(h).colas, 0, h);
   }
 });
@@ -43,4 +54,12 @@ test("pedeCola", () => {
   assert.equal(pedeCola("16"), false);
   assert.equal(pedeCola("-"), false);
   assert.equal(pedeCola("gov.br/pt-br"), false);
+});
+
+test("colaComum", () => {
+  assert.equal(colaComum("golpe"), true);
+  assert.equal(colaComum("15.371/2026)."), true);
+  assert.equal(colaComum("§"), false);
+  assert.equal(colaComum("Consumidor.gov.br"), false);
+  assert.equal(colaComum("desproporcionalmente"), false);
 });

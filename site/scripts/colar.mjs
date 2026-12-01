@@ -1,37 +1,55 @@
-// Linha órfã com hífen: roda depois do `astro build`, antes da trava. O `text-wrap: pretty`
-// do navegador não trata como órfã a última palavra sozinha quando ela tem hífen ("e-MEC",
-// "má-fé.", "seguro-desemprego."), porque conta como dois pedaços. Aqui, em cada bloco de texto
-// (p, li, summary, label, td, th, dd, dt, figcaption, blockquote e o título do passo da linha do
-// tempo, .m-t), quando a última palavra tem hífen, o espaço antes dela vira espaço não
-// separável (U+00A0) e ela ganha <sem-quebra> (white-space: nowrap no global.css), pra não partir
-// no hífen: as duas últimas palavras descem juntas. O hífen nunca é trocado (busca e cópia
-// continuam iguais). Endereço, palavra longa, par com mais de 24 caracteres e bloco de até 2
-// palavras ficam como estão.
-// DECISOES.md, parte 29. Uso: `node scripts/colar.mjs` (já dentro do `npm run build`).
+// Linha órfã: roda depois do `astro build`, antes da trava. O `text-wrap: pretty` do navegador
+// não segura a palavra sozinha na última linha em todo lugar: o Chrome deixou órfãs no ar em
+// 01/12/2026 a 390 e 360 px (célula da tabela de prazos, rodapé, parágrafo do passo), e a
+// palavra com hífen ("e-MEC", "má-fé.") ele nem conta como uma só. Aqui, em cada bloco de texto
+// (p, li, summary, label, td, th, dd, dt, figcaption, blockquote e o inline que a folha de
+// estilo põe em linha própria, listado em CLASSE_BLOCO), o espaço antes da última palavra vira
+// espaço não separável (U+00A0): as duas últimas palavras descem juntas. A palavra com hífen
+// ainda ganha <sem-quebra> (white-space: nowrap no global.css), pra não partir no hífen. Nenhum
+// caractere visível é trocado (busca e cópia continuam iguais). Endereço, palavra longa, par
+// longo e bloco de até 2 palavras ficam como estão.
+// DECISOES.md, partes 29 e 39. Uso: `node scripts/colar.mjs` (já dentro do `npm run build`).
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const BLOCOS = new Set(["p", "li", "summary", "label", "td", "th", "dd", "dt", "figcaption", "blockquote"]);
-const CLASSE_BLOCO = /(?:^|\s)m-t(?:\s|$)/;
+// Elemento inline que a folha de estilo põe em linha própria (flex, block): o .botao, o "Onde fazer"
+// (.onde), a data da fonte (.f-data) e quem leva a classe "cola".
+const CLASSE_BLOCO = /(?:^|\s)(?:m-t|m-fonte|botao|onde|f-data|cola)(?:\s|$)/;
 const VAZIOS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const NBSP = "\u00a0";
 const ABRE = "<sem-quebra>", FECHA = "</sem-quebra>"; // elemento próprio: nenhuma regra de CSS por tag o pega
-const MAX_PAR = 24; // penúltima + última palavra, em caracteres
+const MAX_PAR = 24; // penúltima + última palavra com hífen, em caracteres
+const MAX_PAR_COMUM = 22; // penúltima + última palavra sem hífen, na célula de tabela (td, th): cabe na coluna estreita
+const MAX_PAR_LARGO = 28; // o mesmo par fora da tabela, onde a linha tem a largura do miolo
+const TABELA = new Set(["td", "th"]);
+const MAX_COMUM = 14; // última palavra sem hífen mais longa que isso já enche a linha sozinha
 const ESPACO = /[ \t\r\n]/;
 
 // Comentário, conteúdo cru (script, style, textarea, pre) inteiro, tag com atributo entre aspas, texto.
 const TOKEN = /<!--[\s\S]*?-->|<(script|style|textarea|pre)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<\/?[a-zA-Z][^\s/>]*(?:[^>"']|"[^"]*"|'[^']*')*>|<![^>]*>|[^<]+|</g;
 
-/** A última palavra pede cola? Tem hífen, não é endereço nem palavra longa. */
+const nucleoDe = (palavra) => palavra.replace(/^[(«"“'¿¡]+/, "").replace(/[.,;:!?)»"”'…]+$/, "");
+// Endereço: tem @, ://, www. ou letra-ponto-letras ("gov.br", "acervodocs.com/"). Número de lei ("15.371/2026)") não é.
+const ehEndereco = (nucleo) => /@|:\/\/|www\.|[a-z]\.[a-z]{2,}/i.test(nucleo);
+
+/** A última palavra pede cola com <sem-quebra>? Tem hífen, não é endereço nem palavra longa. */
 export function pedeCola(palavra) {
-  const nucleo = palavra.replace(/^[(«"“'¿¡]+/, "").replace(/[.,;:!?)»"”'…]+$/, "");
+  const nucleo = nucleoDe(palavra);
   if (!/[a-zà-ú0-9]-[a-zà-ú0-9]/i.test(nucleo)) return false;
   if (/[\/@]|\.[a-z]{2,}/i.test(nucleo)) return false;
   return nucleo.length <= 24;
 }
 
-/** Cola as duas últimas palavras de cada bloco folha cuja última palavra tem hífen. */
+/** A última palavra sem hífen pede cola? Tem letra ou número, não é endereço nem palavra longa. */
+export function colaComum(palavra) {
+  const nucleo = nucleoDe(palavra);
+  if (!/[a-zà-ú0-9]/i.test(nucleo) || ehEndereco(nucleo)) return false;
+  return nucleo.length <= MAX_COMUM;
+}
+
+/** Cola as duas últimas palavras de cada bloco folha. */
 export function colar(html) {
   const toks = [];
   for (const m of html.matchAll(TOKEN)) {
@@ -56,13 +74,18 @@ export function colar(html) {
     while (fim > 0 && ESPACO.test(tudo[fim - 1])) fim--;
     let ini = fim;
     while (ini > 0 && !ESPACO.test(tudo[ini - 1])) ini--;
-    if (ini === 0 || !pedeCola(tudo.slice(ini, fim))) return;
+    if (ini === 0) return;
+    const ultima = tudo.slice(ini, fim);
+    const hifen = pedeCola(ultima);
+    if (!hifen && !colaComum(ultima)) return;
     let ei = ini; // [ei, ini) é o espaço antes da última palavra
     while (ei > 0 && ESPACO.test(tudo[ei - 1])) ei--;
     if (ei === 0 || tudo.slice(0, ei).trim().split(/[ \t\r\n]+/).length < 2) return; // bloco de até 2 palavras
     let pi = ei; // [pi, ei) é a penúltima palavra
     while (pi > 0 && !ESPACO.test(tudo[pi - 1])) pi--;
-    if (fim - pi > MAX_PAR) return; // par longo demais pra coluna estreita: fica como está
+    if (ehEndereco(nucleoDe(tudo.slice(pi, ei)))) return; // penúltima é endereço: não prende a ele
+    const limite = TABELA.has(b.nome) ? (hifen ? MAX_PAR : MAX_PAR_COMUM) : Math.max(MAX_PAR, MAX_PAR_LARGO);
+    if (fim - pi > limite) return; // par longo demais pra coluna: fica como está
     // Edições por texto: o espaço [ei, ini) vira um U+00A0 (mesmo dividido entre dois textos) e,
     // se a última palavra estiver inteira num texto só, ela ganha <sem-quebra> pra não partir no hífen.
     const edicoes = b.textos.map(() => []);
@@ -72,7 +95,7 @@ export function colar(html) {
       pos = z;
       const de = Math.max(ei, a), ate = Math.min(ini, z);
       if (de < ate) { edicoes[k].push([de - a, ate - a, posto ? "" : NBSP]); posto = true; }
-      if (ini >= a && fim <= z) edicoes[k].push([ini - a, ini - a, ABRE], [fim - a, fim - a, FECHA]);
+      if (hifen && ini >= a && fim <= z) edicoes[k].push([ini - a, ini - a, ABRE], [fim - a, fim - a, FECHA]);
     });
     b.textos.forEach((i, k) => {
       let s = partes[k];
@@ -95,7 +118,7 @@ export function colar(html) {
       let bloco = null;
       if (ehBloco) {
         for (const e of pilha) if (e.bloco) e.bloco.folha = false;
-        bloco = { textos: [], folha: true };
+        bloco = { textos: [], folha: true, nome: tk.nome };
       }
       pilha.push({ nome: tk.nome, bloco });
       return;
@@ -129,5 +152,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const { html, colas } = colar(orig);
     if (colas) { writeFileSync(f, html); total += colas; arquivos++; }
   }
-  console.log(`colar: ${total} palavra(s) com hífen coladas à anterior em ${arquivos} página(s)`);
+  console.log(`colar: ${total} última(s) palavra(s) coladas à anterior em ${arquivos} página(s)`);
 }

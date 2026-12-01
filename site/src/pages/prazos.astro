@@ -51,7 +51,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
           {itens.map(({ g, s, r }) => (
             <tr class="lin" role="row" data-busca={tira(`${r.prazo} ${r.titulo} ${g.pergunta} ${rotuloPrazo[r.tipoPrazo]} ${r.fonte.nome} ${c.nome}`)}>
               <th scope="row" class="num" role="rowheader">{r.prazo}</th>
-              <td role="cell"><a href={`/guias/${g.slug}#${s.id}`}>{r.titulo}</a><em>{g.pergunta}</em></td>
+              <td role="cell"><a class="cola" href={`/guias/${g.slug}#${s.id}`}>{r.titulo}</a><em class="cola">{g.pergunta}</em></td>
               <td role="cell"><span class={`selo ${r.tipoPrazo}`}>{rotuloPrazo[r.tipoPrazo]}</span></td>
               <td role="cell" class="f">{r.fonte.url ? <a href={r.fonte.url} rel="noopener" target="_blank">{r.fonte.nome}</a> : r.fonte.nome}<i>, consultada em {dataBR(r.fonte.consultadoEm)}</i></td>
             </tr>
