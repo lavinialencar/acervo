@@ -11,6 +11,7 @@ import { TelaErro } from '../components/TelaErro';
 import { RootStackParamList } from '../navigation/types';
 import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
+import { situacaoPrazo } from '../logic/prazo';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PendenciaDetalhe'>;
 
@@ -82,7 +83,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
     <View style={styles.container}>
       <Text style={styles.titulo}>{semViuva(pendencia.titulo)}</Text>
       <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />
-      <Text style={styles.data}>vence em {formatarData(pendencia.data_vencimento)}</Text>
+      <Text style={styles.data}>{situacaoPrazo(pendencia.data_vencimento).texto}</Text>
 
       {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
       {pendencia.descricao ? <Text style={styles.descricao}>{semViuva(pendencia.descricao)}</Text> : null}
@@ -124,9 +125,6 @@ export function PendenciaDetalheScreen({ route }: Props) {
   );
 }
 
-function formatarData(iso: string): string {
-  return new Date(iso).toLocaleDateString('pt-BR');
-}
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 24, gap: 8 },
