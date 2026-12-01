@@ -510,6 +510,12 @@ Sessão do site. A referência é a fila de números do caso do Freela (lavinial
 ## 01/12/2026, parte 38: filtro na página de prazos ("sabe o filtro que tem no guias? poderia ter no prazo")
 Sessão do site. A página de prazos ganhou o mesmo filtro de Todos os guias: o campo procura no prazo, no passo, no guia, no tipo e na lei, sem acento ("pensao" acha "pensão"); toda palavra tem de aparecer na linha; o momento sem linha some, e sem nenhuma aparece a frase de vazio. Em cima, os atalhos dos 7 momentos com quantos prazos cada um tem, e `?q=` no endereço já abre filtrado. Conferido: 349 linhas sem filtro, 11 com "pensao", 7 com `?q=multa`.
 
+## 01/12/2026, parte 39: nenhuma palavra sozinha na última linha
+Sessão do site, conferência pedida pelo coordenador depois da publicação de 01/12 ("0 linha órfã e 0 estouro a 390 e 360 px"). O `text-wrap: pretty` da parte 29 não segurou: no ar, o Chrome deixava palavra sozinha na última linha em célula da tabela de prazos, no rodapé ("Documentos e / golpe"), em parágrafo de passo e no botão. A trava da montagem (`scripts/colar.mjs`) passou a colar as duas últimas palavras de todo bloco de texto, não só quando a última tem hífen: o espaço antes da última palavra vira espaço não separável.
+1. **Limites:** a última palavra até 14 letras e o par até 22 caracteres (24 com hífen), pra caber na célula estreita; endereço e bloco de até 2 palavras ficam como estão.
+2. **Classe `cola`:** o elemento inline que a folha de estilo põe em linha própria (o título e o guia na célula de prazos, o prazo do passo, o título do cartão do celular, os links de Novidades) leva a classe, e o `.botao` também conta como bloco.
+3. **Conferido** nas 75 páginas a 390 e 360 px, com a medida da linha de verdade de cada caixa (a palavra sozinha que ocupa menos de 45% da linha mais larga).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

@@ -16,7 +16,7 @@ const rot = { correcao: "Correção", novo: "Guia novo", prazo: "Prazo que mudou
           <p class="meta"><time datetime={n.data}>{dataBR(n.data)}</time><span>{rot[n.tipo]}</span></p>
           <h2>{n.titulo}</h2>
           <p>{n.texto}</p>
-          {n.guias && <p class="gs">{n.guias.map(guiaPorSlug).filter(Boolean).map((g) => <a href={`/guias/${g!.slug}`}>{g!.pergunta}</a>)}</p>}
+          {n.guias && <p class="gs">{n.guias.map(guiaPorSlug).filter(Boolean).map((g) => <a class="cola" href={`/guias/${g!.slug}`}>{g!.pergunta}</a>)}</p>}
         </li>
       ))}
     </ol>
