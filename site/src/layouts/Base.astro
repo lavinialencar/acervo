@@ -17,10 +17,10 @@ interface Props {
   tipo?: "website" | "article";
   dados?: object[];         // JSON-LD
   semIndex?: boolean;
-  imagem?: string;          // caminho da imagem de compartilhamento; padrão /og.png
+  imagem?: string;          // caminho da imagem de compartilhamento; padrão /og-site.png (peça 15 do lançamento, 1200 por 630)
   markdown?: string;        // versão em texto puro da página, pra IA (ex. /guias/x.md)
 }
-const { titulo, descricao, caminho, tipo = "website", dados = [], semIndex = false, imagem = "/og.png", markdown } = Astro.props;
+const { titulo, descricao, caminho, tipo = "website", dados = [], semIndex = false, imagem = "/og-site.png", markdown } = Astro.props;
 const raiz = Astro.site?.toString() ?? "/";
 const organizacao = { "@context": "https://schema.org", "@type": "Organization", "@id": `${raiz}#acervo`, name: "Acervo", url: raiz, sameAs: ["https://github.com/lavinialencar/acervo"], logo: new URL("/icone-512.png", Astro.site).toString(), description: "Guias gratuitos da vida adulta no Brasil, com prazo e fonte oficial de cada regra, e o app Acervo pra organizar a papelada.", areaServed: { "@type": "Country", name: "Brasil" }, knowsLanguage: "pt-BR" };
 const url = new URL(caminho, Astro.site).toString().replace(/\/$/, caminho === "/" ? "/" : "");

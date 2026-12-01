@@ -47,7 +47,7 @@ await png(fundo, `${PROD}/icone-adaptive-background.png`, 512);
 await png(frente, `${APP}/adaptive-icon-foreground.png`, 512);
 await png(fundo, `${APP}/adaptive-icon-background.png`, 512);
 
-// 4. peça da loja (1024 por 500), também a imagem padrão de compartilhar do site
+// 4. peça da loja (1024 por 500). A imagem padrão de compartilhar do site é a og-site.png (peça 15 do lançamento, 1200 por 630)
 const INTER = carregarFonte("@fontsource/inter", "inter-latin-400-normal.woff");
 const peca = svgDe(
   filtros + `${noQuadro(simboloConteudo(56), 56, 88, 84)}<path d="${nomeEmCurva(160, 124, 40)}" fill="${TINTA}"/>` +
