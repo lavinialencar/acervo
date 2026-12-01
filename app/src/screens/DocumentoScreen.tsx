@@ -175,7 +175,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
             <Pressable
               key={t}
               accessibilityRole="radio"
-              accessibilityState={{ selected: ativo }}
+              accessibilityLabel={t}
+              accessibilityState={{ checked: ativo }}
               style={[estilos.tipo, ativo && estilos.tipoAtivo]}
               onPress={() => escolherTipo(t)}
             >

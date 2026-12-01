@@ -77,3 +77,23 @@ export function ordenarPorVencimento<T extends { nome: string; validade?: string
     return a.nome.localeCompare(b.nome, 'pt-BR');
   });
 }
+
+// Validade na faixa de cima do cartão da carteira (DESIGN.md seção 7, cartão
+// de documento, 30/11/2026): "Venceu em 20/11", "Vence em 15 dias",
+// "Até 02/03/2031", "Sem validade". O ano só aparece no vencido quando não é
+// o ano de hoje. Prazo não é alarme: a palavra diz, a cor não grita.
+export function validadeNoCartao(validade: string | null | undefined, hoje: Date = new Date()): string {
+  const d = validade ? lerDataIso(validade) : null;
+  if (!d) return 'Sem validade';
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dias = Math.round((diaLocal(d) - diaLocal(hoje)) / DIA_EM_MS);
+  if (dias < 0) {
+    return d.getFullYear() === hoje.getFullYear() ? `Venceu em ${dd}/${mm}` : `Venceu em ${dd}/${mm}/${d.getFullYear()}`;
+  }
+  if (dias === 0) return 'Vence hoje';
+  if (dias === 1) return 'Vence amanhã';
+  if (dias <= DIAS_DE_ATENCAO) return `Vence em ${dias} dias`;
+  return `Até ${dd}/${mm}/${d.getFullYear()}`;
+}
+

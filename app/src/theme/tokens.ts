@@ -52,6 +52,21 @@ export const corNoPrazo = {
   sem_prazo: '#7A7D85',
 } as const;
 
+// Cartão de documento pela família (DESIGN.md seção 2, regra 6, 01/12/2026):
+// tons claros e sólidos, texto em tinta, apoio em tinta2 (nunca fraco) e o
+// nó na cor forte da família. Os outros ficam em papel com contorno.
+export const corFamiliaDocumento = {
+  identidade: { fundo: '#C8D2EA', no: '#5B6478', contorno: null },
+  transito: { fundo: '#EADEC8', no: '#8A5A0B', contorno: null },
+  viagem: { fundo: '#EAD1C8', no: '#9A5B44', contorno: null },
+  registro: { fundo: '#C8EAD2', no: '#5A7562', contorno: null },
+  outros: { fundo: '#FFFFFF', no: '#7A7D85', contorno: '#E4E4E8' },
+} as const;
+
+// Resumo do próximo prazo na Central (DESIGN.md seção 7): a cor da
+// identidade nos cartões, com texto em tinta.
+export const corResumoCentral = '#C8D2EA';
+
 export const raio = {
   botao: 12,
   selo: 6,
