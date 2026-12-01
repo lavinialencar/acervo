@@ -26,9 +26,10 @@
 | Card de prazo da Central: nó de 10 px, passo e "vence em 24/11/2026", mesmo quando a data já passou | Dia na Central: o número do dia grande, o passo e o selo; o que passou diz "Passou há 6 dias, em 24/11/2026" |
 | Central em lista única por data | Central em grupos: passou do prazo, esta semana, mais pra frente, com o resumo do próximo prazo no topo |
 | Guia no app: todos os passos abertos, sem número, sem progresso | Guia em cartões, um por passo, com o prazo em número grande, "1 de 8 feitos" e o passo de agora em contorno azul |
-| Documentos em lista de cards cinza, em ordem de nome | Documentos como carteira: cartão de cor cheia por família, em ordem do que vence |
+| Documentos em lista de cards cinza, em ordem de nome | Documentos como carteira: cartão de cor sólida clara por família, em ordem do que vence |
 | Linha do tempo horizontal com nós no guia do site | Cada prazo num cartão com o tempo em número grande, na ordem do tempo |
 | Aba ativa só muda de cor; aba Ficha com um + num círculo | Aba ativa com fundo `no-claro`; aba Ficha com um coração com linha de batimento |
+| Azul da marca `no` `#3A4DE8`, `no-escuro` `#2433B8`, `no-claro` `#E9ECFD` | `no` `#4051B5`, `no-escuro` `#2D3980`, `no-claro` `#ECEEF8`: o mesmo matiz (231 graus), menos saturado (01/12/2026) |
 | Data num campo só (o do navegador) | Data em três campos (dia, mês, ano) com atalhos Hoje e Ontem |
 
 ## 1. Direção
@@ -49,9 +50,9 @@
 |---|---|---|
 | **`tinta`** | `#15171C` | texto, linha, contorno do símbolo, prazo da lei |
 | **`papel`** | `#FFFFFF` | fundo, sempre |
-| **`no`** (marca) | `#3A4DE8` | ponto do símbolo, contorno de botão, ícone ativo, o botão + |
-| `no-escuro` | `#2433B8` | hover, texto sobre `no-claro` |
-| `no-claro` | `#E9ECFD` | fundo do desenho em guia de coisa boa, hover de botão |
+| **`no`** (marca) | `#4051B5` | ponto do símbolo, contorno de botão, ícone ativo, o botão + |
+| `no-escuro` | `#2D3980` | hover, texto sobre `no-claro` |
+| `no-claro` | `#ECEEF8` | fundo do desenho em guia de coisa boa, hover de botão |
 | `fosco` | `#F4F4F6` | fundo padrão do desenho, chamada pro app |
 | `card` | `#FAFAFB` | fundo de card |
 | `linha` | `#E4E4E8` | borda de card, divisor |
@@ -64,29 +65,29 @@
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
 **Regras de cor.**
-1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no + e no contorno das ações. Nunca pinta card ou fundo inteiro, **com uma exceção desde 30/11/2026: o cartão de documento** (regra 6). O resumo do próximo prazo na Central só ganha azul cheio se ela escolher a versão M1a da prancha; na M1b ele é `fosco`. Fora disso, a regra segue.
+1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no + e no contorno das ações. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
 2. **Verde e âmbar dizem o tipo do passo** e nunca viram botão.
 3. **Dose por momento.** A única variável é o fundo do desenho: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
 5. **Nada preto em botão ou pílula** (regra dela de 24/11/2026). Preto só em texto, linha e contorno. Nenhum cartão de documento em tinta cheia: vira bloco preto.
-6. **A cor do cartão de documento diz a família do documento** (30/11/2026). Não se mistura com a cor do tipo de prazo, que continua só no selo e no nó.
+6. **A cor do cartão de documento diz a família do documento** (01/12/2026, "cartão 1" com "um pouco mais de cor sólida"). Tons claros e sólidos (saturação 45, luminosidade 85, o matiz de cada família), texto em `tinta`, texto de apoio em `tinta-2` (nunca `fraco`, que cai pra 4,2 a 4,9:1 nesses fundos) e o nó na cor forte da família. Não se mistura com a cor do tipo de prazo, que continua só no selo e no nó.
 
-| Família | Fundo | Texto | Contraste |
-|---|---|---|---|
-| Identidade (RG, CIN, CPF, título de eleitor) | `fosco` com contorno `tinta` de 1,5 | `tinta` | 16,3:1 |
-| Trânsito (CNH, documento do carro) | `ambar` | `tinta` | 8,1:1 |
-| Viagem (passaporte) | `no-escuro` | `papel` | 9,4:1 |
-| Registro civil (certidões) | `verde-texto` | `papel` | 6,0:1 |
-| Os outros (carteira de trabalho, comprovante, apólice, contrato, outro) | `card` com contorno `linha` | `tinta` | 17,2:1 |
+| Família | Fundo | Nó | `tinta` | `tinta-2` |
+|---|---|---|---|---|
+| Identidade (RG, CIN, CPF, título de eleitor) | `#C8D2EA` | `#5B6478` | 11,8:1 | 8,0:1 |
+| Trânsito (CNH, documento do carro) | `#EADEC8` | `#8A5A0B` (`ambar-texto`; a areia some, 1,4:1) | 13,5:1 | 9,1:1 |
+| Viagem (passaporte) | `#EAD1C8` | `#9A5B44` | 12,3:1 | 8,3:1 |
+| Registro civil (certidões) | `#C8EAD2` | `#5A7562` | 13,8:1 | 9,3:1 |
+| Os outros (carteira de trabalho, comprovante, apólice, contrato, outro) | `papel` com contorno `linha` | `fraco-mais` | 17,9:1 | 12,1:1 |
 
 **Contraste (WCAG 2.1, conferido em 29/11/2026).**
 
 | Combinação | Razão | Uso |
 |---|---|---|
 | `tinta` sobre `papel` | 17,9:1 | texto |
-| `no` sobre `papel` | 6,2:1 | texto e contorno; branco sobre `no` também 6,2:1 |
-| `no-escuro` sobre `papel` | 9,4:1 | texto |
-| `no-escuro` sobre `no-claro` | 8,0:1 | texto |
+| `no` sobre `papel` | 6,9:1 | texto e contorno; branco sobre `no` também 6,9:1; sobre `fosco`, 6,2:1 |
+| `no-escuro` sobre `papel` | 10,5:1 | texto |
+| `no-escuro` sobre `no-claro` | 9,0:1 | texto |
 | `fraco` sobre `papel` | 6,4:1 | texto |
 | `tinta` sobre `fosco` | 16,3:1 | texto |
 | `ambar-texto` sobre `ambar-claro` | 5,3:1 | selo |
@@ -122,7 +123,7 @@ Duas famílias sem serifa de peso médio, as duas no Google Fonts com `latin-ext
 **Construção (grade de 400):**
 - **Bloco:** retângulo de 320 em (40, 40), raio 80, contorno `tinta`. Espessura pelo tamanho de uso: 20 de 100 px pra cima, 26 de 40 a 99, 34 de 28 a 39, 42 abaixo de 28.
 - **Letra:** "a" em Rubik 600, corpo 250, centro em x 186, linha de base em y 276, `tinta`.
-- **Ponto:** círculo de raio 26 em (284, 250), `no`. Sempre o único azul do símbolo.
+- **Ponto:** círculo de raio 26 em (284, 250), `no` (`#4051B5` desde 01/12/2026; era `#3A4DE8`). Sempre o único azul do símbolo.
 - **Ícone do app:** a máscara do ícone já é o bloco, então o ícone leva só a letra (corpo 300, centro x 180, base y 292) e o ponto (raio 31 em 296, 261), sobre `papel`.
 
 **Nome e assinatura.** "acervo" em minúscula, Rubik 600, `tinta`. O símbolo vai à esquerda, com altura de cerca de 1,15 vez o corpo do nome. Área livre em volta: o raio do canto (um quinto do lado do bloco). Tamanho mínimo: 16 px.
@@ -150,13 +151,13 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 - **Botão padrão:** altura 48, raio 12, contorno 1,5 px `no`, fundo `papel`, texto `no` Inter 600 15 px. Hover: fundo `no-claro`, texto `no-escuro`. Foco: anel `no` de 2 px a 3 px de distância. Ícone opcional à direita (seta), desenhado à mão.
 - **Botão +:** círculo de 56 a 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio.** Abre a folha "O que aconteceu?" (Grade do +). A lista embaixo dele tem respiro de pelo menos 96 px no fim, pra ele nunca cobrir o último cartão.
 - **Cards de atalho (Central):** "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada. Na Central nova o lugar deles ainda está aberto (seção 11).
-- **Resumo da Central** (30/11/2026): cartão raio 20 com o rótulo "Próximo prazo da lei", o passo em Inter 700 17 px, os dias que faltam em Rubik 600 48 px tabular e a fonte embaixo. Um por tela, só na Central. **Fundo a escolher por ela na prancha:** `fosco` com o número em `tinta` (M1b) ou `no` cheio com texto `papel` (M1a). A escolhida fica aqui antes do merge.
+- **Resumo da Central** (30/11/2026): cartão raio 20 com o rótulo "Próximo prazo da lei", o passo em Inter 700 17 px, os dias que faltam em Rubik 600 48 px tabular e a fonte embaixo. Um por tela, só na Central. Fundo `#C8D2EA` (a cor da identidade nos cartões), texto `tinta`; texto azul ali só em `no-escuro`.
 - **Dia na Central** (30/11/2026, substitui o card de prazo): à esquerda o número do dia em Rubik 600 30 px tabular e o dia da semana embaixo em Inter 600 12 px `fraco`; à direita o passo em Inter 600 15 px e o selo. Grupos com rótulo: "Passou do prazo", "Esta semana", "Mais pra frente". Embaixo do título, "4 coisas pra resolver, 1 prazo já passou". O que passou diz "Passou há 6 dias, em 24/11/2026" em `tinta` 600, o mesmo texto do app desde o PR lavinialencar/acervo#27. Nunca "vence em" com data passada, nunca "atrasado" nem "venceu" em prazo, e sem vermelho. "Venceu" fica só na validade de documento.
 - **Selo de prazo:** os 4 tipos da seção 2, raio 6, Inter 700 11 a 12 px.
 - **Passo do guia no app** (30/11/2026): um cartão por passo, fundo `card`, contorno `linha`, raio 16. À esquerda o prazo em Rubik 600 26 px num bloco `fosco` ("15 dias", "5º dia"); à direita o passo, a data e os dias que faltam, o selo e a fonte. O passo de agora tem contorno `no` de 1,5 e bloco `no-claro`; o feito fica a 60%. No topo, "1 de 8 feitos", o dia do evento ("Dia 11 do bebê") e uma barra de 6 px (`no` sobre `fosco`).
 - **Prazo no guia do site** (30/11/2026, substitui a linha do tempo horizontal): cada prazo num cartão `card` raio 20, lado a lado na ordem do tempo, com o tempo em Rubik 600 56 px ("24 horas", "2 meses", "90 dias"), o passo em Inter 700 18 px, o selo e a fonte. Embaixo, a frase da fonte oficial.
 - **Linha do tempo** (até 29/11/2026, fica pro que não virou cartão): o tempo numa linha própria acima da linha, em Inter 700; linha reta de 2 px `tinta`; nós de 18 px (lei em `tinta`, recomendação em `verde`); o passo e a fonte embaixo.
-- **Cartão de documento** (30/11/2026): cor cheia pela família (seção 2, regra 6; o de identidade em `fosco` com contorno `tinta`, nunca tinta cheia), raio 20, altura 196, empilhado como carteira com 92 px entre um e outro. Na faixa de cima, que fica à vista na pilha: o tipo (rótulo Inter 700 10,5 px), o nome em Inter 700 17 px e a validade em palavra à direita ("Venceu em 20/11", "Vence em 15 dias", "Até 02/03/2031", "Sem validade"). O desenho do documento em traço da cor do texto, no canto de baixo. Ordem: o que vence primeiro em cima. Busca no topo da tela.
+- **Cartão de documento** (30/11/2026): cor sólida clara pela família (seção 2, regra 6), texto `tinta`, texto de apoio em `tinta-2` e nunca em `fraco`, nó na cor forte da família, raio 20, altura 196, empilhado como carteira com 92 px entre um e outro. Na faixa de cima, que fica à vista na pilha: o tipo (rótulo Inter 700 10,5 px), o nome em Inter 700 17 px e a validade em palavra à direita ("Venceu em 20/11", "Vence em 15 dias", "Até 02/03/2031", "Sem validade"). O desenho do documento em traço da cor do texto, no canto de baixo. Ordem: o que vence primeiro em cima. Busca no topo da tela.
 - **Grade do +** (30/11/2026): folha "O que aconteceu?" com duas colunas de cartões (contorno `linha`, raio 16). Cada um tem o desenho de 44 px, o nome ("Bebê nasceu"), uma frase de uma linha ("Registro e licença") e o botão "Marcar" de contorno, altura 30. Embaixo, uma linha "Guardar um documento".
 - **Data em três campos** (30/11/2026): dia, mês e ano (64, 64 e 96 px), contorno `tinta` 1,5, teclado numérico, exemplo embaixo ("19 11 2026"). Atalhos em cima: Hoje, Ontem, Outro dia. Antes de confirmar, a prévia dos prazos que vão entrar; o botão diz o resultado ("Criar os 3 prazos"), nunca "Confirmar".
 - **Linha de ajuste** (30/11/2026): título em Inter 600 14,5 px e uma frase do que acontece em `fraco`. "Apagar todos os dados" diz quantos itens saem e pede a cópia antes. No topo de Ajustes, um cartão `fosco` com o desenho do celular lembra da cópia ("A última foi há 12 dias") com um botão pequeno de contorno.
@@ -186,7 +187,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Favicon e tamanhos até 32 px | "a." no bloco, contorno grosso | `papel` |
 | Cabeçalho do site | símbolo de 30 px e "acervo" | `papel` |
 | Tela do app | sem símbolo solto; o + é a marca em ação | `papel` |
-| Central do app (30/11/2026) | resumo do próximo prazo (fundo `fosco` ou `no` cheio, escolha dela); dias com o número grande, em grupos | `papel` |
+| Central do app (30/11/2026) | resumo do próximo prazo na cor da identidade (`#C8D2EA`); dias com o número grande, em grupos | `papel` |
 | Guia no app (30/11/2026) | um cartão por passo, prazo em número grande, progresso no topo | `papel` |
 | Documentos (30/11/2026) | cartões de cor cheia pela família, empilhados como carteira | `papel` |
 | Telas vazias, busca sem resultado e primeira entrada do app (30/11/2026) | desenho grande, título em Rubik, uma frase e um botão de contorno | `papel` |
@@ -236,11 +237,11 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] App: a 4ª aba segue "Ajustes" (decisão de 24/11/2026).
 
 **Pendências (aplicar a camada de telas de 30/11/2026, prancha https://claude.ai/artifact/8Wa8QPo6HYmLHJ4265AsMf):**
-- [ ] Ela escolher o resumo da Central: M1a (azul cheio) ou M1b (`fosco`). Entra na seção 7 antes do merge.
-- [ ] App, Central (M1a ou M1b): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram".
+- [ ] App, Central (M1): resumo do próximo prazo, dias com número grande, grupos e o subtítulo "N coisas pra resolver, N prazos já passaram".
 - [ ] App, guia (M2): um cartão por passo, prazo em número grande, progresso e dia do evento no topo.
-- [ ] App, Documentos (M3): cartões por família em cor cheia, empilhados, em ordem do que vence, com busca.
+- [ ] App, Documentos (M3): cartões por família em cor sólida clara, empilhados, em ordem do que vence, com busca.
 - [ ] App, telas vazias e primeira entrada (M4, M5): desenho grande, frase e botão de contorno.
+- [ ] App e site: trocar o azul pelos tokens novos (`#4051B5`, `#2D3980`, `#ECEEF8`); o site gera de novo símbolo, ícones e imagem de compartilhar pelo `site/src/lib/marca.ts`.
 - [ ] App, base (X1 a X4): folha do + com a grade, data em três campos com atalhos, Ajustes que explicam, busca que acha palavra solta e sem acento.
 - [ ] App: aba ativa com pílula `no-claro`, coração com linha de batimento na aba Ficha, barra visível nas telas de dentro, respiro de 96 px embaixo da lista.
 - [ ] Site, início (M6): título, desenho grande, busca e momentos com desenho pequeno.
