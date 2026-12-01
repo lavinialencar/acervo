@@ -473,6 +473,15 @@ Sessão do site, a partir do `DESIGN.md` do PR lavinialencar/acervo#30 (identida
 5. **Início (M6):** título, frase, o campo "O que aconteceu?" e 4 atalhos (Bebê nasceu, Alguém morreu, Recebi uma multa, Caí num golpe) à esquerda; a flor grande num quadro `fosco` à direita, que se desenha com GSAP (a única animação do topo). O campo funciona sem JavaScript (vai pra lista filtrada) e, com ele, a primeira letra abre a busca do site com o texto. As três abas de exemplo com linha do tempo saíram: não estão no M6 e mostravam a linha que o guia deixou de usar.
 6. **Ficou como estava:** o desenho grande no topo de cada guia (ela aprovou em 29/11; o M7 não mostra o topo do guia), os momentos com a lista aberta, "Por que confiar" e a chamada pro app.
 
+## 01/12/2026, parte 33: o site inteiro na identidade final ("ok. finaliza o site pra eu revisar")
+Sessão do site. Ela aceitou deixar iguais ao mockup as duas diferenças que tinham ficado de propósito.
+1. **Momentos do início (M6):** um cartão por momento com o desenho pequeno num quadro `fosco`, o nome e quantos guias; 4 colunas no computador, 2 no tablet, 1 no celular. O oitavo cartão é "Todos os prazos", com contorno `no`. Saiu a lista de guias dentro de cada momento (a categoria lista todos).
+2. **Topo do guia sem desenho grande** (DESIGN.md seção 8, guia com dado mostra cartão): no lugar do desenho, o cartão de confiança (fonte oficial, conferido em, fontes lidas, grátis e sem cadastro) ao lado do título.
+3. **Página do app com as telas novas do app** (o app já tem, PRs do app de 01/12): a Central com o resumo do próximo prazo em `#C8D2EA` e os dias em grupos, o guia em cartões com "1 de 8 feitos", os documentos como carteira na cor de cada família (tipo, nome e validade à vista na pilha). O passo feito fica apagado pela cor, não pela transparência, pra passar no contraste.
+4. **Tela vazia com desenho (seção 8):** a 404 e a busca sem resultado ganharam o desenho da lupa (novo em `desenhos.ts`), uma frase e um botão.
+5. **Filtros do traço seco no layout**, uma vez por página, pra qualquer desenho funcionar em qualquer página (a busca do cabeçalho inclusive); a trava segue proibindo filtro fora do componente de desenho.
+6. **A identidade de lançamento** (sessão própria) vai alimentar a página do app quando ficar pronta; pedido feito àquela sessão.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Filtros from "../../components/Filtros.astro";
 import Desenho from "../../components/Desenho.astro";
 import ListaGuias from "../../components/ListaGuias.astro";
 import { categorias } from "../../data/categorias";
@@ -13,7 +12,6 @@ const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "Item
   itemListElement: lista.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }] : [];
 ---
 <Base titulo={comMarca(`${c.nome}: guias com prazo e fonte oficial`)} descricao={`${c.frase} Guias grátis do Acervo, com passo a passo, prazo e a lei de cada regra.`} caminho={`/categoria/${c.slug}`} semIndex={lista.length === 0} dados={dados}>
-  <Filtros />
   <div class="miolo cab">
     <div>
       <nav class="trilha" aria-label="Você está em"><a href="/guias">Guias</a></nav>

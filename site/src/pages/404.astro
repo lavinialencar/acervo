@@ -1,8 +1,25 @@
 ---
+// Página que não existe: é uma tela vazia, então leva o desenho grande (DESIGN.md seção 8), a frase e um botão.
 import Base from "../layouts/Base.astro";
+import Desenho from "../components/Desenho.astro";
 import { comMarca } from "../data/titulo";
+import { guias } from "../guias";
 ---
 <Base titulo={comMarca("Página não encontrada")} descricao="Essa página não existe. Veja todos os guias do Acervo." caminho="/404" semIndex>
-  <div class="miolo t"><h1>Essa página não existe</h1><p>Pode ter mudado de endereço. Os guias estão todos aqui:</p><a class="botao" href="/guias">Ver todos os guias</a></div>
+  <div class="miolo t">
+    <span class="quadro t-ds" aria-hidden="true"><Desenho nome="lupa" /></span>
+    <div class="t-txt">
+      <h1>Essa página não existe</h1>
+      <p>Pode ter mudado de endereço. Os {guias.length} guias continuam todos aqui, com prazo e fonte oficial.</p>
+      <a class="botao" href="/guias">Ver todos os guias</a>
+    </div>
+  </div>
 </Base>
-<style>.t{padding:96px 24px}h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.04em}p{color:var(--fraco);font-size:19px;margin:18px 0 26px}</style>
+<style>
+.t{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center;padding-block:88px 96px}
+.t-ds{width:220px;height:220px;border-radius:24px;background:var(--fosco-forte)}
+.t-ds :global(svg){width:84%}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;line-height:1.05}
+p{color:var(--tinta-2);font-size:19px;line-height:1.5;margin:16px 0 26px;max-width:44ch}
+@media (max-width:640px){.t{grid-template-columns:1fr;gap:28px;padding-block:48px 72px}.t-ds{width:160px;height:160px}}
+</style>
