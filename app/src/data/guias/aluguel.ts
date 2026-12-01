@@ -15,6 +15,7 @@ export const guiaAluguel: Guia = {
   resumo: "A Lei do Inquilinato diz o que o dono do imóvel pode pedir de garantia, quem paga cada despesa, como sair antes do fim do contrato e quais são os prazos do despejo. Aqui estão as regras que mais aparecem, com o artigo de cada uma.",
   passos: [
     {
+      id: "so-uma-garantia-por-contrato",
       titulo: "Só uma garantia por contrato",
       tipoPrazo: "sem_prazo",
       descricao: "As garantias da lei são caução, fiador, seguro-fiança e cessão de cotas de fundo de investimento. Pedir mais de uma no mesmo contrato é proibido: a exigência é nula, e exigir duas é contravenção penal.",
@@ -23,6 +24,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "caucao-em-dinheiro-no-maximo-3-alugueis",
       titulo: "Caução em dinheiro: no máximo 3 aluguéis",
       tipoPrazo: "sem_prazo",
       descricao: "A caução em dinheiro não pode passar do valor de 3 meses de aluguel. Ela fica depositada em caderneta de poupança, e o rendimento é do inquilino quando o dinheiro é levantado.",
@@ -31,6 +33,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-garantia-vale-ate-a-entrega-do-imovel",
       titulo: "A garantia vale até a entrega do imóvel",
       tipoPrazo: "sem_prazo",
       descricao: "Se o contrato não disser outra coisa, a garantia continua valendo até o imóvel ser devolvido, mesmo que o contrato passe a ser por prazo indeterminado.",
@@ -39,6 +42,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-garantia-o-aluguel-pode-ser-cobrado-adiantado",
       titulo: "Sem garantia, o aluguel pode ser cobrado adiantado",
       tipoPrazo: "legal",
       descricao: "Com garantia, o dono não pode cobrar o aluguel adiantado, e fazer isso é contravenção penal. Sem nenhuma garantia, ele pode exigir o aluguel e os encargos até o 6º dia útil do mês que vai começar. A locação por temporada tem regra própria.",
@@ -47,6 +51,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "devolver-antes-do-fim-multa-proporcional",
       titulo: "Devolver antes do fim: multa proporcional",
       tipoPrazo: "sem_prazo",
       descricao: "Durante o prazo do contrato, o dono não pode pedir o imóvel de volta. O inquilino pode devolver, pagando a multa do contrato, proporcional ao tempo de contrato já cumprido. Se o contrato não fixa multa, quem decide é o juiz. A gente não calcula o valor.",
@@ -55,6 +60,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "transferido-pelo-emprego-sem-multa-com-aviso-de-30-dias",
       titulo: "Transferido pelo emprego: sem multa, com aviso de 30 dias",
       tipoPrazo: "legal",
       descricao: "Não há multa quando a devolução é porque o empregador, privado ou público, transferiu você pra trabalhar em outro lugar, diferente daquele onde o contrato começou. Pra isso, avise o dono por escrito com pelo menos 30 dias de antecedência.",
@@ -63,6 +69,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contrato-por-prazo-indeterminado-aviso-por-escrito-de-30",
       titulo: "Contrato por prazo indeterminado: aviso por escrito de 30 dias",
       tipoPrazo: "legal",
       descricao: "Quando o contrato está por prazo indeterminado, o inquilino pode encerrar avisando o dono por escrito com pelo menos 30 dias de antecedência. Sem o aviso, o dono pode cobrar um mês de aluguel e encargos.",
@@ -71,6 +78,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contrato-de-30-meses-ou-mais",
       titulo: "Contrato de 30 meses ou mais",
       tipoPrazo: "legal",
       descricao: "Contrato escrito de 30 meses ou mais termina no fim do prazo, sem precisar de aviso. Se o inquilino continua no imóvel por mais de 30 dias sem o dono se opor, o contrato segue por prazo indeterminado, com as mesmas cláusulas. Aí o dono pode encerrar a qualquer tempo, dando 30 dias pra desocupar.",
@@ -79,6 +87,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contrato-de-menos-de-30-meses",
       titulo: "Contrato de menos de 30 meses",
       tipoPrazo: "legal",
       descricao: "Contrato de menos de 30 meses, escrito ou verbal, se renova sozinho por prazo indeterminado quando o prazo acaba. Depois disso, o dono só pode retomar o imóvel nos casos que a lei lista. Um deles é quando a locação passa de 5 anos seguidos.",
@@ -87,6 +96,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "condominio-do-dia-a-dia-o-inquilino",
       titulo: "Condomínio do dia a dia: o inquilino",
       tipoPrazo: "sem_prazo",
       descricao: "O inquilino paga as despesas ordinárias de condomínio, as da administração do prédio: salários dos funcionários, água, luz e limpeza das áreas comuns, manutenção de elevador e pequenos reparos. Ele pode exigir, a qualquer tempo, a prova de que essas despesas foram previstas no orçamento e divididas mês a mês.",
@@ -95,6 +105,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "obras-e-fundo-de-reserva-o-dono",
       titulo: "Obras e fundo de reserva: o dono",
       tipoPrazo: "sem_prazo",
       descricao: "O dono paga as despesas extraordinárias de condomínio, as que não são da manutenção de rotina: reforma da estrutura do prédio, pintura da fachada, obras pra repor a habitabilidade, instalação de equipamento de segurança, de incêndio, de interfone ou de lazer, decoração e paisagismo das áreas comuns e a formação do fundo de reserva.",
@@ -103,6 +114,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "impostos-e-taxas-do-imovel-o-dono-se-o-contrato-nao-mudar",
       titulo: "Impostos e taxas do imóvel: o dono, se o contrato não mudar",
       tipoPrazo: "sem_prazo",
       descricao: "Os impostos e taxas do imóvel, como o IPTU, e o seguro complementar contra fogo são do dono, a não ser que o contrato diga expressamente que o inquilino paga.",
@@ -111,6 +123,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "taxa-da-imobiliaria-e-da-analise-de-cadastro-o-dono",
       titulo: "Taxa da imobiliária e da análise de cadastro: o dono",
       tipoPrazo: "sem_prazo",
       descricao: "A taxa de administração da imobiliária e a de intermediação são do dono. A lei inclui aí o custo de checar a ficha de quem quer alugar e do fiador.",
@@ -119,6 +132,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "luz-agua-gas-telefone-e-seguro-fianca-o-inquilino",
       titulo: "Luz, água, gás, telefone e seguro-fiança: o inquilino",
       tipoPrazo: "sem_prazo",
       descricao: "O inquilino paga o consumo de luz, gás, água e esgoto, o telefone e, se essa for a garantia, o seguro-fiança.",
@@ -127,6 +141,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "recibo-com-cada-valor",
       titulo: "Recibo com cada valor",
       tipoPrazo: "sem_prazo",
       descricao: "O dono tem que dar recibo que mostre cada valor pago, sem recibo genérico. E, quando o inquilino pedir, tem que mostrar os comprovantes das despesas que está cobrando.",
@@ -135,6 +150,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reajuste-no-maximo-uma-vez-por-ano",
       titulo: "Reajuste no máximo uma vez por ano",
       tipoPrazo: "legal",
       descricao: "Cláusula de reajuste com prazo menor que um ano é nula. O reajuste por índice de preços é permitido nos contratos de um ano ou mais.",
@@ -143,6 +159,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "valor-livre-com-limites",
       titulo: "Valor livre, com limites",
       tipoPrazo: "sem_prazo",
       descricao: "O valor do aluguel é combinado livremente, mas não pode ser em moeda estrangeira nem atrelado ao câmbio ou ao salário mínimo. Dono e inquilino podem, de comum acordo, mudar o valor ou a cláusula de reajuste.",
@@ -151,6 +168,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "revisao-na-justica-depois-de-3-anos",
       titulo: "Revisão na Justiça depois de 3 anos",
       tipoPrazo: "legal",
       descricao: "Sem acordo, depois de 3 anos de contrato ou do último acordo de valor, dono ou inquilino podem pedir ao juiz a revisão do aluguel, pra ajustar ao preço de mercado.",
@@ -159,6 +177,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "descricao-do-estado-do-imovel-na-entrada",
       titulo: "Descrição do estado do imóvel na entrada",
       tipoPrazo: "sem_prazo",
       descricao: "O inquilino pode pedir ao dono, na entrega do imóvel, uma descrição detalhada do estado dele, com os defeitos que já existem.",
@@ -167,6 +186,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "devolver-como-recebeu-menos-o-desgaste-normal",
       titulo: "Devolver como recebeu, menos o desgaste normal",
       tipoPrazo: "sem_prazo",
       descricao: "No fim da locação, o inquilino devolve o imóvel no estado em que recebeu. O desgaste do uso normal não conta.",
@@ -175,6 +195,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vistoria-do-dono-com-dia-e-hora-combinados",
       titulo: "Vistoria do dono: com dia e hora combinados",
       tipoPrazo: "sem_prazo",
       descricao: "O dono, ou quem ele mandar, pode vistoriar o imóvel, desde que dia e hora sejam combinados antes. Se o imóvel estiver à venda, o inquilino também precisa permitir visitas.",
@@ -183,6 +204,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reparo-urgente-que-demora-desconto-ou-saida",
       titulo: "Reparo urgente que demora: desconto ou saída",
       tipoPrazo: "legal",
       descricao: "Reparo urgente que cabe ao dono tem que ser aceito pelo inquilino. Se durar mais de 10 dias, o inquilino tem direito a desconto no aluguel, proporcional aos dias a mais. Se passar de 30 dias, ele pode encerrar o contrato.",
@@ -191,6 +213,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "despejo-so-pela-justica",
       titulo: "Despejo só pela Justiça",
       tipoPrazo: "sem_prazo",
       descricao: "Seja qual for o motivo do fim da locação, o dono pede o imóvel de volta por ação de despejo. A lei permite desfazer a locação por acordo, por infração da lei ou do contrato, por falta de pagamento do aluguel e encargos e pra reparos urgentes exigidos pelo poder público.",
@@ -199,6 +222,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "falta-de-pagamento-15-dias-pra-pagar-tudo-e-evitar-o-despejo",
       titulo: "Falta de pagamento: 15 dias pra pagar tudo e evitar o despejo",
       tipoPrazo: "legal",
       descricao: "Na ação por falta de pagamento, o inquilino ou o fiador podem evitar o despejo depositando em juízo, em 15 dias contados da citação, tudo o que deve: os aluguéis que vencerem até o depósito, as multas do contrato, os juros, as custas e os honorários do advogado do dono, de 10% se o contrato não disser outro valor. Isso não vale se o inquilino já usou essa saída nos 24 meses antes da ação.",
@@ -207,6 +231,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contrato-sem-garantia-ordem-de-sair-em-15-dias",
       titulo: "Contrato sem garantia: ordem de sair em 15 dias",
       tipoPrazo: "legal",
       descricao: "Se o contrato não tem garantia e o aluguel atrasa, o juiz pode mandar desocupar em 15 dias, logo no começo da ação e sem ouvir o inquilino antes, se o dono depositar caução de 3 aluguéis. Dentro desses 15 dias, o inquilino evita a saída depositando em juízo tudo o que deve.",
@@ -215,6 +240,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "depois-da-sentenca-30-dias-ou-15-pra-sair",
       titulo: "Depois da sentença: 30 dias, ou 15, pra sair",
       tipoPrazo: "legal",
       descricao: "Com a ação julgada a favor do dono, o mandado de despejo dá 30 dias pra sair por conta própria. O prazo cai pra 15 dias quando o despejo é por um dos motivos do art. 9º, como a falta de pagamento, ou quando passaram mais de 4 meses entre a citação e a sentença.",
@@ -223,6 +249,7 @@ export const guiaAluguel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "morte-na-familia-adia-o-despejo-por-30-dias",
       titulo: "Morte na família adia o despejo por 30 dias",
       tipoPrazo: "legal",
       descricao: "O despejo não pode ser executado até o 30º dia depois da morte do cônjuge, de pais ou avós, de filhos ou netos, ou de irmão de qualquer pessoa que mora no imóvel.",

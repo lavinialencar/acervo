@@ -15,6 +15,7 @@ export const guiaBpcLoas: Guia = {
   resumo: "O BPC é um salário mínimo por mês, pago pelo INSS a quem tem 65 anos ou mais ou tem deficiência e vive numa família de renda muito baixa. Não precisa ter contribuído. Não é aposentadoria: tem regras próprias de renda, de cadastro e de revisão.",
   passos: [
     {
+      id: "idoso-com-65-anos-ou-mais",
       titulo: "Idoso com 65 anos ou mais",
       tipoPrazo: "sem_prazo",
       descricao: "Tem direito quem tem 65 anos ou mais e vive numa família com renda dentro do limite da lei. Pro idoso, a lei pede idade e renda.",
@@ -23,6 +24,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pessoa-com-deficiencia",
       titulo: "Pessoa com deficiência",
       tipoPrazo: "sem_prazo",
       descricao: "Vale pra pessoa com impedimento de longo prazo, físico, mental, intelectual ou sensorial, que, diante das barreiras do dia a dia, pode impedir a participação na sociedade em igualdade com os outros. Longo prazo, pela lei, é o que produz efeitos por pelo menos 2 anos.",
@@ -31,6 +33,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "autismo-conta-como-deficiencia",
       titulo: "Autismo conta como deficiência",
       tipoPrazo: "sem_prazo",
       descricao: "Pela Lei 12.764/2012, a pessoa com transtorno do espectro autista é considerada pessoa com deficiência pra todos os efeitos legais. O BPC continua dependendo da renda da família e da avaliação do INSS.",
@@ -39,6 +42,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-precisa-ter-contribuido",
       titulo: "Não precisa ter contribuído",
       tipoPrazo: "sem_prazo",
       descricao: "O BPC não exige contribuição ao INSS. Também não depende de interdição na Justiça, e morar numa instituição de longa permanência não tira o direito.",
@@ -47,6 +51,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "brasileiro-ou-portugues-que-mora-no-brasil",
       titulo: "Brasileiro, ou português que mora no Brasil",
       tipoPrazo: "sem_prazo",
       descricao: "Pode pedir o brasileiro nato ou naturalizado e a pessoa de nacionalidade portuguesa, com residência no Brasil.",
@@ -55,6 +60,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "renda-de-ate-1-4-do-salario-minimo-por-pessoa",
       titulo: "Renda de até 1/4 do salário mínimo por pessoa",
       tipoPrazo: "sem_prazo",
       descricao: "Tem direito quem vive numa família com renda mensal por pessoa igual ou menor que 1/4 do salário mínimo. É a redação que está na lei desde 2021, dada pela Lei 14.176.",
@@ -63,6 +69,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-entra-na-familia",
       titulo: "Quem entra na família",
       tipoPrazo: "sem_prazo",
       descricao: "Entram na conta você, cônjuge ou companheiro, pais (ou, na falta de um deles, madrasta ou padrasto), irmãos solteiros, filhos e enteados solteiros e menores tutelados, desde que morem na mesma casa. A renda é a soma do que todos eles ganham por mês, sem descontos que a lei não preveja.",
@@ -71,6 +78,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-fica-fora-da-conta",
       titulo: "O que fica fora da conta",
       tipoPrazo: "sem_prazo",
       descricao: "Não entram a renda de estágio e de aprendizagem, nem auxílio ou indenização por rompimento de barragem. O BPC ou o benefício do INSS de até um salário mínimo pago a outro idoso ou pessoa com deficiência da mesma família também fica fora, quando um segundo idoso ou pessoa com deficiência pede o BPC. Mais de uma pessoa da mesma família pode receber.",
@@ -79,6 +87,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-lei-abre-espaco-pra-um-limite-maior",
       titulo: "A lei abre espaço pra um limite maior",
       tipoPrazo: "sem_prazo",
       descricao: "A lei permite que o regulamento amplie o limite até meio salário mínimo por pessoa, olhando o grau da deficiência, a dependência de outra pessoa pras atividades do dia a dia e os gastos com saúde, fraldas, alimentos especiais e remédios que o SUS não dá. Não conferimos se essa ampliação já está em uso.",
@@ -87,6 +96,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-inss-confere-a-renda-em-outros-cadastros",
       titulo: "O INSS confere a renda em outros cadastros",
       tipoPrazo: "sem_prazo",
       descricao: "A renda é declarada na inscrição do CadÚnico. O INSS cruza com outros cadastros, e vale a informação que mostrar a renda maior.",
@@ -95,6 +105,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "estar-no-cadunico-com-o-cadastro-atualizado",
       titulo: "Estar no CadÚnico, com o cadastro atualizado",
       tipoPrazo: "regulamento",
       descricao: "A inscrição no CPF e no Cadastro Único é requisito pra receber e pra continuar recebendo, e tem de existir antes do pedido. O cadastro, feito no CRAS, deve estar atualizado há menos de 2 anos e ter o CPF de todas as pessoas da família.",
@@ -103,6 +114,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "registro-biometrico",
       titulo: "Registro biométrico",
       tipoPrazo: "sem_prazo",
       descricao: "O INSS solicita o registro biométrico de quem pede, nos cadastros da Carteira de Identidade Nacional, do título de eleitor ou da CNH. Se a pessoa não puder fazer, o registro passa a ser obrigatório pro responsável legal.",
@@ -111,6 +123,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-pelo-meu-inss",
       titulo: "Pedir pelo Meu INSS",
       tipoPrazo: "sem_prazo",
       descricao: "No Meu INSS, procure \"Benefício assistencial ao idoso\" ou \"Benefício assistencial à pessoa com deficiência\". Se o sistema estiver fora do ar, ligue 135, que também agenda atendimento presencial. É gratuito, e a resposta aparece em \"Consultar Pedidos\".",
@@ -120,6 +133,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "avaliacao-medica-e-avaliacao-social",
       titulo: "Avaliação médica e avaliação social",
       tipoPrazo: "sem_prazo",
       descricao: "A deficiência e o grau do impedimento são avaliados por um perito médico federal e pelo serviço social do INSS. As duas olham aspectos biopsicossociais, e a social considera fatores do ambiente, sociais e pessoais. A lei manda registrar o código da CID no sistema, com sigilo. Segundo o INSS, a pessoa é avisada antes quando precisar de atendimento presencial.",
@@ -128,6 +142,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "avaliacao-tambem-no-pedido-pela-justica",
       titulo: "Avaliação também no pedido pela Justiça",
       tipoPrazo: "sem_prazo",
       descricao: "Desde a Lei 15.077/2024, o BPC da pessoa com deficiência fica sujeito a avaliação tanto no pedido ao INSS quanto quando é concedido pela Justiça.",
@@ -136,6 +151,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-paga-13",
       titulo: "Não paga 13º",
       tipoPrazo: "sem_prazo",
       descricao: "O BPC não dá direito ao abono anual, o 13º, e não tem desconto de contribuição.",
@@ -144,6 +160,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-deixa-pensao-por-morte",
       titulo: "Não deixa pensão por morte",
       tipoPrazo: "sem_prazo",
       descricao: "O BPC é pessoal e não vira pensão pra família quando a pessoa morre. O valor que ela tinha a receber e não recebeu em vida é pago aos herdeiros.",
@@ -152,6 +169,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-se-soma-a-outro-beneficio",
       titulo: "Não se soma a outro benefício",
       tipoPrazo: "sem_prazo",
       descricao: "Quem recebe o BPC não pode receber junto outro benefício da seguridade social ou de outro regime, e o regulamento inclui aí o seguro-desemprego. A lei abre exceção pra assistência médica, pra pensão especial de natureza indenizatória e pra algumas transferências de renda.",
@@ -160,6 +178,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "revisao-a-cada-2-anos",
       titulo: "Revisão a cada 2 anos",
       tipoPrazo: "legal",
       descricao: "A lei manda rever o BPC a cada 2 anos, pra ver se as condições continuam. Quem tem impedimento permanente, irreversível ou irrecuperável fica dispensado da perícia periódica, salvo suspeita fundamentada de fraude ou erro.",
@@ -168,6 +187,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "manter-o-cadunico-em-dia",
       titulo: "Manter o CadÚnico em dia",
       tipoPrazo: "legal",
       descricao: "Quem recebe e está fora do CadÚnico, ou com o cadastro sem atualizar há mais de 24 meses, é avisado pelo banco ou por outro canal. Tem 45 dias pra regularizar, em município de pequeno porte, ou 90 dias, em município com mais de 50 mil habitantes, contados do aviso. Sem ciência do aviso, o pagamento é bloqueado 30 dias depois do envio. Dá pra atualizar até o fim do prazo da suspensão sem perder pagamento.",
@@ -176,6 +196,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "comecou-a-trabalhar",
       titulo: "Começou a trabalhar",
       tipoPrazo: "legal",
       descricao: "Se a pessoa com deficiência passa a ter trabalho remunerado, inclusive como MEI, o BPC é suspenso, e ela pode pedir o auxílio-inclusão. Quando o trabalho acaba, pode pedir a volta do BPC sem nova perícia. Contrato de aprendiz não suspende: dá pra receber o salário e o BPC juntos por até 2 anos.",
@@ -184,6 +205,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-o-bpc-acaba",
       titulo: "Quando o BPC acaba",
       tipoPrazo: "sem_prazo",
       descricao: "O pagamento acaba quando as condições deixam de existir ou com a morte da pessoa, e o benefício é cancelado se houver irregularidade. Se o BPC da pessoa com deficiência acabar, ela pode pedir de novo quando voltar a cumprir os requisitos. Desenvolver capacidades e fazer atividades não remuneradas de habilitação e reabilitação não suspende o benefício.",
@@ -192,6 +214,7 @@ export const guiaBpcLoas: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "recorrer-em-ate-30-dias",
       titulo: "Recorrer em até 30 dias",
       tipoPrazo: "regulamento",
       descricao: "Dá pra contestar a decisão do INSS em até 30 dias depois de saber do resultado. O recurso vai pra Junta de Recursos, a primeira instância do Conselho de Recursos da Previdência Social. No Meu INSS, procure \"Recurso ordinário\". É gratuito.",

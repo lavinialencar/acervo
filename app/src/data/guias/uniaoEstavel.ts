@@ -15,6 +15,7 @@ export const guiaUniaoEstavel: Guia = {
   resumo: "A união estável existe pelos fatos, sem papel. Formalizar e registrar é opcional, mas é o registro que dá efeito perante terceiros. Aqui estão os dois caminhos no cartório, o regime de bens, a conversão em casamento e o fim da união.",
   passos: [
     {
+      id: "convivencia-publica-continua-e-duradoura",
       titulo: "Convivência pública, contínua e duradoura",
       tipoPrazo: "sem_prazo",
       descricao: "O Código Civil reconhece como família a união em que a convivência do casal é pública, contínua e duradoura, com o objetivo de constituir família. O artigo não fixa tempo mínimo de convivência.",
@@ -23,6 +24,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-nao-pode-ter-uniao-estavel",
       titulo: "Quem não pode ter união estável",
       tipoPrazo: "sem_prazo",
       descricao: "Valem os mesmos impedimentos do casamento, como parentesco próximo e pessoa casada. A exceção é a pessoa casada que já está separada de fato ou separada judicialmente: essa pode ter união estável. Quando há impedimento, a lei chama a relação de concubinato.",
@@ -31,6 +33,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vale-pra-casais-do-mesmo-sexo",
       titulo: "Vale pra casais do mesmo sexo",
       tipoPrazo: "sem_prazo",
       descricao: "A norma do CNJ que regula o registro diz que ele vale pra união entre homem e mulher ou entre duas pessoas do mesmo sexo.",
@@ -39,6 +42,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "escritura-publica-no-tabelionato-de-notas",
       titulo: "Escritura pública no tabelionato de notas",
       tipoPrazo: "sem_prazo",
       descricao: "O casal declara a união numa escritura pública. A escolha do tabelionato é livre, qualquer que seja o endereço do casal ou o lugar dos bens.",
@@ -47,6 +51,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "termo-declaratorio-no-registro-civil",
       titulo: "Termo declaratório no registro civil",
       tipoPrazo: "sem_prazo",
       descricao: "Os dois declaram a união por escrito num cartório de registro civil à escolha do casal. O termo pode trazer o regime de bens escolhido e fica arquivado no cartório, que entrega uma certidão. Só pode haver um termo por casal: o cartório consulta a central nacional antes de fazer.",
@@ -55,6 +60,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "registrar-no-livro-e",
       titulo: "Registrar no Livro E",
       tipoPrazo: "sem_prazo",
       descricao: "A escritura ou o termo podem ser registrados no Livro E do registro civil da última residência do casal. O registro é opcional, e é ele que dá efeito à união perante terceiros. No caso do termo, o registro depende de pedido dos dois. Nele entram, entre outros dados, o estado civil, o CPF e a residência de cada um, o regime de bens e o nome que passam a usar.",
@@ -63,6 +69,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pela-internet-no-e-notariado",
       titulo: "Pela internet, no e-Notariado",
       tipoPrazo: "sem_prazo",
       descricao: "A norma do CNJ manda todo tabelionato oferecer atos pela internet, no e-Notariado, com videoconferência e assinatura digital, e permite outros atos por esse sistema além dos que ela cita. A escritura de união estável não aparece pelo nome. Se o termo do registro civil pode ser feito a distância, a norma não diz.",
@@ -71,6 +78,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quanto-custa",
       titulo: "Quanto custa",
       tipoPrazo: "sem_prazo",
       descricao: "O valor é fixado por cada estado, então a gente não traz número. No termo do registro civil, enquanto o estado não tiver lei própria, a norma do CNJ fixa o valor em metade do cobrado pela habilitação de casamento.",
@@ -79,6 +87,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "usar-o-sobrenome-do-companheiro",
       titulo: "Usar o sobrenome do companheiro",
       tipoPrazo: "sem_prazo",
       descricao: "Com a união registrada no registro civil, cada um pode incluir o sobrenome do outro a qualquer momento. Se a união acabar, a volta ao nome de solteiro é feita pela averbação do fim da união no registro.",
@@ -87,6 +96,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-contrato-escrito-vale-a-comunhao-parcial",
       titulo: "Sem contrato escrito, vale a comunhão parcial",
       tipoPrazo: "sem_prazo",
       descricao: "Se o casal não fizer contrato escrito dizendo outra coisa, aplica-se aos bens, no que couber, a comunhão parcial. Nesse regime, em regra, os bens que chegam durante a união são dos dois, com as exceções da lei.",
@@ -95,6 +105,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mudar-o-regime-depois-no-registro-civil",
       titulo: "Mudar o regime depois, no registro civil",
       tipoPrazo: "sem_prazo",
       descricao: "Com a união registrada, os dois podem pedir a mudança direto no registro civil, pessoalmente ou por procuração pública. O novo regime vale da averbação em diante e não volta pros bens de antes; só a comunhão universal alcança os bens que já existem. Se houver partilha de bens ou certidão positiva, é preciso advogado ou defensor público.",
@@ -104,6 +115,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-de-70-anos",
       titulo: "Mais de 70 anos",
       tipoPrazo: "sem_prazo",
       descricao: "O Código Civil impõe a separação de bens no casamento de quem tem mais de 70 anos. Em 2024, o STF decidiu que, no casamento e na união estável, essa separação pode ser afastada se o casal declarar isso em escritura pública. Quem já vivia em união estável pode mudar o regime por escritura, com efeito só daí pra frente.",
@@ -112,6 +124,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-no-registro-civil-da-residencia",
       titulo: "Pedir no registro civil da residência",
       tipoPrazo: "sem_prazo",
       descricao: "O casal faz o pedido no cartório de registro civil onde mora. O processo segue o da habilitação pro casamento, mas não tem cerimônia nem autorização do juiz. A data de início da união só entra no registro se tiver passado pela certificação eletrônica do cartório.",
@@ -120,6 +133,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-procuracao-so-publica-e-de-ate-30-dias",
       titulo: "Por procuração: só pública e de até 30 dias",
       tipoPrazo: "legal",
       descricao: "Se um dos dois for representado no pedido, a procuração tem que ser pública e ter prazo de no máximo 30 dias.",
@@ -128,6 +142,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-regime-de-bens-na-conversao",
       titulo: "O regime de bens na conversão",
       tipoPrazo: "sem_prazo",
       descricao: "Fica o regime que o casal tinha na união, a não ser que faça pacto antenupcial. Pra trocar de regime, o pacto é exigido. Pra comunhão parcial, basta uma declaração expressa dos dois.",
@@ -136,6 +151,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "escritura-de-dissolucao-com-advogado",
       titulo: "Escritura de dissolução, com advogado",
       tipoPrazo: "sem_prazo",
       descricao: "Com acordo entre os dois, o fim da união pode ser feito por escritura pública no tabelionato, sem passar pelo juiz. O tabelião só faz a escritura com advogado ou defensor público acompanhando.",
@@ -144,6 +160,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ou-termo-de-dissolucao-no-registro-civil",
       titulo: "Ou termo de dissolução no registro civil",
       tipoPrazo: "sem_prazo",
       descricao: "O fim da união também pode ser declarado num termo no registro civil, com advogado ou defensor público. Não é preciso ter registrado a união antes pra registrar o fim.",
@@ -152,6 +169,7 @@ export const guiaUniaoEstavel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-filho-menor-ou-gravidez",
       titulo: "Com filho menor ou gravidez",
       tipoPrazo: "sem_prazo",
       descricao: "O Código de Processo Civil só fala do cartório quando não há gravidez nem filho incapaz. Desde agosto de 2025, a norma do CNJ permite o cartório nesses casos, desde que guarda, visitas e pensão alimentícia dos filhos já tenham sido resolvidas na Justiça.",

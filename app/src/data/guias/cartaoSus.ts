@@ -15,6 +15,7 @@ export const guiaCartaoSus: Guia = {
   resumo: "O Cartão Nacional de Saúde, o cartão do SUS, passou a usar o CPF como número principal. A versão digital fica no app Meu SUS Digital. Cartão novo, correção de dado e cartão impresso são feitos na unidade de saúde.",
   passos: [
     {
+      id: "a-lei-poe-o-cpf-no-cartao-do-sus",
       titulo: "A lei põe o CPF no cartão do SUS",
       tipoPrazo: "sem_prazo",
       descricao: "A lei fez do CPF o número único e suficiente pra identificar o cidadão nos serviços públicos. O CPF tem que constar do Cartão Nacional de Saúde, e documentos novos usam o CPF como número.",
@@ -23,6 +24,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nas-regras-do-sus-o-cpf-vem-primeiro",
       titulo: "Nas regras do SUS, o CPF vem primeiro",
       tipoPrazo: "sem_prazo",
       descricao: "No SUS, a pessoa é identificada por um número nacional, que é de preferência o CPF. O número antigo do cartão, o CNS, fica como identificador secundário e histórico, e deve ser ligado ao CPF, sem perder o seu histórico de atendimento.",
@@ -31,6 +33,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-cartao-novo-mostra-nome-e-cpf",
       titulo: "O cartão novo mostra nome e CPF",
       tipoPrazo: "sem_prazo",
       descricao: "Desde setembro de 2025, o Ministério da Saúde emite o cartão do SUS com o nome e o CPF, que passa a ser o número principal. O Ministério diz que não é preciso imprimir, porque o cartão fica no formato digital.",
@@ -39,6 +42,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-servico-publico-o-cpf-basta",
       titulo: "No serviço público, o CPF basta",
       tipoPrazo: "sem_prazo",
       descricao: "A lei manda os cadastros e formulários de serviço público terem um campo obrigatório pro CPF, que é suficiente pra identificar a pessoa. A lei proíbe exigir outro número pra esse fim.",
@@ -47,6 +51,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-cartao-digital-fica-no-meu-sus-digital",
       titulo: "O cartão digital fica no Meu SUS Digital",
       tipoPrazo: "sem_prazo",
       descricao: "O Meu SUS Digital serve pra apresentar o cartão do SUS no formato digital. O Ministério diz que essa versão vale o mesmo que a impressa, em todos os estabelecimentos de saúde do Brasil. O acesso é com a conta gov.br, pelo app ou pelo site.",
@@ -55,6 +60,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-ver-o-numero-no-app",
       titulo: "Onde ver o número no app",
       tipoPrazo: "sem_prazo",
       descricao: "No Meu SUS Digital, entre em Perfil e toque no ícone do cartão. Virando o cartão na tela, aparecem a sua foto, o número do cartão e o QR Code de identificação.",
@@ -63,6 +69,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-app-nao-faz-cartao-novo",
       titulo: "O app não faz cartão novo",
       tipoPrazo: "sem_prazo",
       descricao: "Não dá pra emitir um cartão do SUS novo pelo Meu SUS Digital. O app também não cria número novo: ele mostra o que já está no cadastro.",
@@ -71,6 +78,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "endereco-e-nome-social-se-atualizam-no-app",
       titulo: "Endereço e nome social se atualizam no app",
       tipoPrazo: "sem_prazo",
       descricao: "Pelo app dá pra atualizar alguns dados, como endereço, nome social e raça ou cor, em Perfil, Editar perfil. O Ministério da Saúde diz que essa edição é pra quem tem conta gov.br nível ouro. O serviço é gratuito.",
@@ -79,6 +87,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nome-e-data-de-nascimento-se-corrigem-na-receita",
       titulo: "Nome e data de nascimento se corrigem na Receita",
       tipoPrazo: "sem_prazo",
       descricao: "Os dados que vêm do CPF, como nome, nome da mãe, data de nascimento, sexo e local de nascimento, são corrigidos numa unidade da Receita Federal. Os outros dados do cadastro são corrigidos num estabelecimento de saúde.",
@@ -87,6 +96,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cartao-de-familiar-no-mesmo-app",
       titulo: "Cartão de familiar no mesmo app",
       tipoPrazo: "sem_prazo",
       descricao: "Dá pra ver informações de um familiar em Perfil, Gerenciar Contas, Adicionar uma nova conta. O familiar precisa ter conta gov.br, estar cadastrado no Meu SUS Digital e ter número do cartão do SUS.",
@@ -95,6 +105,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cartao-novo-na-unidade-de-saude",
       titulo: "Cartão novo: na unidade de saúde",
       tipoPrazo: "sem_prazo",
       descricao: "O cartão novo e as mudanças no cadastro são feitos presencialmente. O Ministério orienta procurar a Secretaria de Saúde do seu município ou o estabelecimento de saúde mais perto de casa, com documentos pessoais e comprovante de endereço.",
@@ -104,6 +115,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "corrigir-dados-documento-com-foto-e-comprovante",
       titulo: "Corrigir dados: documento com foto e comprovante",
       tipoPrazo: "sem_prazo",
       descricao: "Pra pedir correção ou exclusão de dados, o Ministério pede um documento de identificação com foto, comprovante de residência e o número do cartão do SUS.",
@@ -113,6 +125,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "cartao-impresso-tambem-na-unidade",
       titulo: "Cartão impresso: também na unidade",
       tipoPrazo: "sem_prazo",
       descricao: "Se você quer o cartão impresso, a impressão é feita presencialmente, num estabelecimento de saúde.",
@@ -121,6 +134,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-cadastra-e-o-municipio",
       titulo: "Quem cadastra é o município",
       tipoPrazo: "sem_prazo",
       descricao: "O cadastro e a atualização são responsabilidade do município e do Distrito Federal. Podem ser feitos em estabelecimento de saúde público ou privado, em casa ou em outro local que a Secretaria de Saúde definir, de preferência pela atenção primária, como a UBS.",
@@ -129,6 +143,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-endereco-e-o-de-casa",
       titulo: "O endereço é o de casa",
       tipoPrazo: "sem_prazo",
       descricao: "No cadastro vai o endereço onde você mora de forma permanente, mesmo que esteja em outra cidade no dia. Isso não vale pra quem, por vulnerabilidade, mudança constante ou falta de documento, não tem endereço fixo.",
@@ -137,6 +152,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-o-cartao-com-outro-documento",
       titulo: "Sem o cartão, com outro documento",
       tipoPrazo: "sem_prazo",
       descricao: "Não ter CPF ou cartão do SUS, não levar o documento com esses números, não saber o número, ou o sistema não conseguir cadastrar ou consultar: nada disso impede o atendimento em qualquer estabelecimento de saúde, desde que a pessoa se identifique com outro documento válido. O cadastro pode ser feito depois do atendimento.",
@@ -145,6 +161,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-urgencia-nem-o-outro-documento",
       titulo: "Na urgência, nem o outro documento",
       tipoPrazo: "sem_prazo",
       descricao: "A própria regra faz uma ressalva pras situações de urgência nessa exigência de outro documento. O Ministério diz que, na emergência, pacientes sem documento continuam sendo atendidos, com registro no sistema.",
@@ -153,6 +170,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-certidao-nem-cpf-numero-provisorio",
       titulo: "Sem certidão nem CPF: número provisório",
       tipoPrazo: "sem_prazo",
       descricao: "Se a pessoa não tem registro de nascimento nem CPF na hora do atendimento, o acesso tem que ser garantido com um identificador provisório no cadastro do SUS. Não ter documento nem endereço fixo não pode ser barreira pra ser atendido. O Ministério diz que esse cadastro temporário vale por até 1 ano e que depois é preciso incluir o CPF.",
@@ -161,6 +179,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-nao-da-pra-identificar-a-pessoa",
       titulo: "Quando não dá pra identificar a pessoa",
       tipoPrazo: "sem_prazo",
       descricao: "Se não for possível identificar a pessoa, a identificação é dispensada. A regra cita acidentado grave, pessoa com transtorno mental, em condição clínica ou neurológica grave, ou em situação de vulnerabilidade social. O registro leva o ano estimado de nascimento, o sexo e o endereço do estabelecimento.",
@@ -169,6 +188,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "migrante-tem-acesso-a-saude-publica",
       titulo: "Migrante tem acesso à saúde pública",
       tipoPrazo: "sem_prazo",
       descricao: "A Lei de Migração garante ao migrante acesso a serviços públicos de saúde, nos termos da lei, sem discriminação pela nacionalidade nem pela situação migratória.",
@@ -177,6 +197,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-nao-usa-cpf-fica-com-o-numero-do-cartao",
       titulo: "Quem não usa CPF fica com o número do cartão",
       tipoPrazo: "sem_prazo",
       descricao: "Sem CPF, a pessoa é identificada pelo número do cartão do SUS, o CNS. O Ministério diz que estrangeiros, indígenas e ribeirinhos que não usam CPF continuam identificados pelo CNS, e que estrangeiros em trânsito podem ter cadastro sem CPF, justificado no sistema.",
@@ -185,6 +206,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-nao-mora-no-brasil-o-pais-de-residencia",
       titulo: "Quem não mora no Brasil: o país de residência",
       tipoPrazo: "sem_prazo",
       descricao: "Pro estrangeiro que não mora no Brasil, e pro brasileiro que mora fora, o cadastro registra o país de residência e, se possível, o endereço e o contato de onde a pessoa está hospedada.",
@@ -193,6 +215,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-cpf-do-bebe-vai-na-certidao",
       titulo: "O CPF do bebê vai na certidão",
       tipoPrazo: "sem_prazo",
       descricao: "A lei manda o número do CPF constar da certidão de nascimento. O Ministério da Saúde diz que, com o CPF no cadastro, a mãe pode levar só o CPF do filho pra vacinar.",
@@ -201,6 +224,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "antes-do-registro-numero-provisorio",
       titulo: "Antes do registro: número provisório",
       tipoPrazo: "sem_prazo",
       descricao: "Enquanto não há registro de nascimento nem CPF, o cadastro do SUS gera um identificador provisório ou o número do cartão do SUS. O cadastro também guarda o número da Declaração de Nascido Vivo, quando houver.",
@@ -209,6 +233,7 @@ export const guiaCartaoSus: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-caderneta-da-crianca-no-app",
       titulo: "A caderneta da criança no app",
       tipoPrazo: "sem_prazo",
       descricao: "Pra ver a Caderneta da Criança no Meu SUS Digital, a criança precisa de conta gov.br, criada pelo responsável legal. Depois, o responsável entra no app, vai em Miniapps, Caderneta da Criança, Adicionar nova criança, aceita o termo e informa o CPF e a senha gov.br da criança. Mais de um responsável pode vincular a mesma criança.",

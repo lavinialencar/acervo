@@ -19,11 +19,18 @@ jest.mock('expo-secure-store', () => ({
 const mockBanco = {
   pendencias: [] as any[],
   aplicadas: [] as any[],
+  passosFeitos: [] as any[],
+  feitosAplicados: [] as any[],
 };
 jest.mock('../db', () => ({
   listarPendenciasParaSync: async () => mockBanco.pendencias,
   aplicarPendenciaDoSync: async (p: any) => {
     mockBanco.aplicadas.push(p);
+  },
+  listarPassosFeitos: async () => mockBanco.passosFeitos,
+  aplicarPassoFeitoDeFora: async (r: any) => {
+    mockBanco.feitosAplicados.push(r);
+    return true;
   },
 }));
 
@@ -35,7 +42,7 @@ import {
   desparear,
   ErroSemAcesso,
 } from './clienteSync';
-import { cifrar } from './criptografia';
+import { cifrar, decifrar } from './criptografia';
 import { deBase32 } from './base32';
 
 const BASE_URL = 'https://teste.local';
@@ -130,6 +137,34 @@ describe('sincronizar', () => {
     expect(resultado.recebidas).toBe(1);
     expect(mockBanco.aplicadas).toHaveLength(1);
     expect(mockBanco.aplicadas[0].id).toBe('b');
+  });
+
+  it('passos feitos vão e voltam dentro do mesmo pacote cifrado (01/12/2026)', async () => {
+    (globalThis.fetch as jest.Mock).mockResolvedValueOnce(respostaJson({ deviceToken: 'token-1' }));
+    await parearComoPrimeiroAparelho(BASE_URL);
+    mockBanco.pendencias = [];
+    mockBanco.passosFeitos = [
+      { guia_id: 'filho', passo_id: 'licenca-paternidade', feito_em: '2026-11-21T10:00:00.000Z', atualizado_em: '2026-11-21T10:00:00.000Z' },
+    ];
+    mockBanco.feitosAplicados = [];
+    const chave = deBase32(JSON.parse(mockArmazenamento.get('acervo_sync_estado')!).chaveBase32);
+    const doOutro = await cifrar(
+      JSON.stringify({
+        pendencias: [],
+        passosFeitos: [{ guia_id: 'filho', passo_id: 'vacinas', feito_em: null, atualizado_em: '2026-11-22T10:00:00.000Z' }],
+      }),
+      chave
+    );
+    (globalThis.fetch as jest.Mock)
+      .mockResolvedValueOnce({ ok: true, status: 204 } as Response)
+      .mockResolvedValueOnce({ ok: true, status: 200, arrayBuffer: async () => doOutro.buffer } as unknown as Response);
+
+    await sincronizar(BASE_URL);
+
+    const corpo = (globalThis.fetch as jest.Mock).mock.calls.at(-2)[1].body as Uint8Array;
+    expect(new TextDecoder().decode(corpo)).not.toContain('licenca-paternidade');
+    expect(JSON.parse(decifrar(corpo, chave)).passosFeitos[0].passo_id).toBe('licenca-paternidade');
+    expect(mockBanco.feitosAplicados.map((r) => r.passo_id)).toEqual(['vacinas']);
   });
 
   it('não quebra quando o outro aparelho ainda não sincronizou nada (204)', async () => {

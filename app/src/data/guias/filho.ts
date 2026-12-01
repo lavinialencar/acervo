@@ -14,6 +14,7 @@ export const guiaFilho: Guia = {
     'Documentos e prazos do nascimento ao primeiro ano: registro, plano de saúde, licença, vacinas e benefícios.',
   passos: [
     {
+      id: 'licenca-paternidade',
       titulo: 'Licença-paternidade',
       tipoPrazo: 'legal',
       descricao:
@@ -25,6 +26,7 @@ export const guiaFilho: Guia = {
       validaAte: '2026-12-31',
     },
     {
+      id: 'registro-de-nascimento-dnv-e-certidao',
       titulo: 'Registro de nascimento (DNV e certidão)',
       tipoPrazo: 'legal',
       descricao:
@@ -35,6 +37,7 @@ export const guiaFilho: Guia = {
       prazoDiasAPartirDoEvento: 15,
     },
     {
+      id: 'incluir-no-plano-de-saude',
       titulo: 'Incluir no plano de saúde',
       tipoPrazo: 'legal',
       descricao:
@@ -44,6 +47,7 @@ export const guiaFilho: Guia = {
       prazoDiasAPartirDoEvento: 30,
     },
     {
+      id: 'licenca-e-salario-maternidade',
       titulo: 'Licença e salário-maternidade',
       tipoPrazo: 'legal',
       descricao:
@@ -53,6 +57,7 @@ export const guiaFilho: Guia = {
       consultadoEm: '2026-11-29',
     },
     {
+      id: 'teste-do-pezinho',
       titulo: 'Teste do pezinho',
       tipoPrazo: 'pratica',
       descricao:
@@ -62,6 +67,7 @@ export const guiaFilho: Guia = {
       prazoDiasAPartirDoEvento: 5,
     },
     {
+      id: 'vacinas-do-calendario-nacional-primeiro-ano',
       titulo: 'Vacinas do calendário nacional (primeiro ano)',
       tipoPrazo: 'pratica',
       descricao:
@@ -71,6 +77,7 @@ export const guiaFilho: Guia = {
       naoVerificado: true,
     },
     {
+      id: 'salario-familia',
       titulo: 'Salário-família',
       tipoPrazo: 'sem_prazo',
       descricao:
@@ -79,6 +86,7 @@ export const guiaFilho: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'dependente-no-imposto-de-renda',
       titulo: 'Dependente no Imposto de Renda',
       tipoPrazo: 'sem_prazo',
       descricao:

@@ -16,6 +16,7 @@ export const guiaCasamentoCivil: Guia = {
   perguntaData: "Quando saiu o certificado de habilitação?",
   passos: [
     {
+      id: "a-partir-de-16-anos-com-autorizacao-dos-pais",
       titulo: "A partir de 16 anos, com autorização dos pais",
       tipoPrazo: "sem_prazo",
       descricao: "Com 16 ou 17 anos, o casamento depende da autorização dos dois pais ou dos responsáveis, que pode ser revogada até a cerimônia. Abaixo de 16 anos, a lei não permite em nenhum caso.",
@@ -24,6 +25,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "impedimentos-e-causas-suspensivas",
       titulo: "Impedimentos e causas suspensivas",
       tipoPrazo: "sem_prazo",
       descricao: "Não podem casar, entre outros, parentes próximos e pessoas já casadas. Há também casos em que a lei diz que a pessoa não deve casar ainda, como o divorciado antes da partilha dos bens e o viúvo com filhos antes do inventário. Nesses dois casos, os noivos podem pedir ao juiz que a regra não se aplique, provando que ninguém sai prejudicado.",
@@ -32,6 +34,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "casais-do-mesmo-sexo",
       titulo: "Casais do mesmo sexo",
       tipoPrazo: "sem_prazo",
       descricao: "O cartório não pode recusar a habilitação nem a celebração do casamento de pessoas do mesmo sexo. A norma do CNJ manda comunicar a recusa ao juiz corregedor.",
@@ -40,6 +43,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "onde-pedir",
       titulo: "Onde pedir",
       tipoPrazo: "sem_prazo",
       descricao: "No cartório de registro civil do distrito onde mora um dos noivos. Desde 2022, a identificação e a entrega dos documentos podem ser feitas por meio eletrônico.",
@@ -48,6 +52,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-documentos-que-a-lei-pede",
       titulo: "Os documentos que a lei pede",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido é assinado pelos dois noivos, ou por procurador, e o Ministério Público é ouvido. A lista do Código Civil é esta:",
@@ -57,6 +62,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "publicacao-e-certificado-em-ate-5-dias",
       titulo: "Publicação e certificado em até 5 dias",
       tipoPrazo: "legal",
       descricao: "Com os documentos em ordem, o cartório publica a habilitação pela internet e tem até 5 dias pra dar o certificado. Em caso de urgência, os noivos podem pedir a dispensa da publicação, provando o motivo.",
@@ -65,6 +71,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-certificado-vale-90-dias",
       titulo: "O certificado vale 90 dias",
       tipoPrazo: "legal",
       descricao: "A habilitação tem eficácia de 90 dias, contados do dia em que saiu o certificado. Passado esse prazo, ela perde a eficácia.",
@@ -74,6 +81,7 @@ export const guiaCasamentoCivil: Guia = {
       prazoDiasAPartirDoEvento: 90,
     },
     {
+      id: "duas-testemunhas-na-habilitacao",
       titulo: "Duas testemunhas na habilitação",
       tipoPrazo: "sem_prazo",
       descricao: "Duas pessoas maiores de idade, parentes ou não, declaram que conhecem os noivos e que não sabem de impedimento pro casamento.",
@@ -82,6 +90,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "duas-ou-quatro-na-cerimonia",
       titulo: "Duas ou quatro na cerimônia",
       tipoPrazo: "sem_prazo",
       descricao: "A cerimônia é no cartório, de portas abertas, com pelo menos duas testemunhas, parentes ou não. Pode ser em outro prédio, se quem celebra concordar. A lei pede quatro testemunhas quando o casamento é em prédio particular e quando algum dos noivos não sabe ou não pode escrever.",
@@ -90,6 +99,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "marcar-dia-hora-e-lugar",
       titulo: "Marcar dia, hora e lugar",
       tipoPrazo: "sem_prazo",
       descricao: "Com o certificado, os noivos pedem o dia, a hora e o lugar, e o cartório marca. O casamento pode ser em qualquer cartório de registro civil, à escolha dos noivos, não só no da habilitação.",
@@ -98,6 +108,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "por-videoconferencia",
       titulo: "Por videoconferência",
       tipoPrazo: "sem_prazo",
       descricao: "A pedido dos noivos, a cerimônia pode ser feita por videoconferência, num sistema em que dê pra verificar que os dois casam por vontade livre.",
@@ -106,6 +117,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-cerimonia-e-gratuita",
       titulo: "A cerimônia é gratuita",
       tipoPrazo: "sem_prazo",
       descricao: "A celebração do casamento civil é gratuita. Quem se declara pobre, sob as penas da lei, também não paga a habilitação, o registro e a primeira certidão. Os outros valores de cartório são fixados por cada estado.",
@@ -114,6 +126,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "casar-por-procuracao",
       titulo: "Casar por procuração",
       tipoPrazo: "legal",
       descricao: "Um dos noivos pode ser representado por procurador, com procuração pública e poderes especiais. Ela vale por no máximo 90 dias e só pode ser revogada também por instrumento público.",
@@ -122,6 +135,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-escolha-e-comunhao-parcial",
       titulo: "Sem escolha, é comunhão parcial",
       tipoPrazo: "sem_prazo",
       descricao: "Se os noivos não fizerem pacto, vale a comunhão parcial: em regra, os bens que chegam durante o casamento são dos dois, com as exceções da lei. O cartório tem o dever de explicar os regimes na habilitação.",
@@ -130,6 +144,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "outro-regime-pacto-antenupcial-em-escritura",
       titulo: "Outro regime: pacto antenupcial em escritura",
       tipoPrazo: "sem_prazo",
       descricao: "Pra qualquer outro regime, os noivos fazem um pacto antenupcial por escritura pública, num tabelionato de notas. Sem escritura, o pacto é nulo, e sem casamento depois ele não tem efeito. Pra valer perante terceiros, o pacto é registrado no Registro de Imóveis do domicílio do casal. Depois do casamento, mudar o regime depende de autorização do juiz, a pedido dos dois.",
@@ -138,6 +153,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-a-separacao-de-bens-e-obrigatoria",
       titulo: "Quando a separação de bens é obrigatória",
       tipoPrazo: "sem_prazo",
       descricao: "A lei impõe a separação de bens a quem casa sem respeitar uma causa suspensiva, a quem tem mais de 70 anos e a quem precisou de autorização do juiz pra casar.",
@@ -146,6 +162,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-de-70-anos-da-pra-afastar-a-separacao",
       titulo: "Mais de 70 anos: dá pra afastar a separação",
       tipoPrazo: "sem_prazo",
       descricao: "Em 2024, o STF decidiu que a separação obrigatória de quem tem mais de 70 anos pode ser afastada, se o casal declarar isso em escritura pública. Pra quem já é casado, a mudança depende de autorização do juiz e vale só daí pra frente.",
@@ -154,6 +171,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-habilitacao-antes-da-cerimonia",
       titulo: "Com habilitação antes da cerimônia",
       tipoPrazo: "legal",
       descricao: "Os noivos fazem a habilitação no cartório e pedem a certidão pra casar no religioso. O termo da cerimônia é assinado pelo celebrante, pelos noivos e por duas testemunhas. O registro é pedido em até 90 dias da cerimônia, pelo celebrante ou por qualquer interessado. Depois disso, é preciso nova habilitação.",
@@ -162,6 +180,7 @@ export const guiaCasamentoCivil: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-habilitacao-antes-registrar-depois",
       titulo: "Sem habilitação antes: registrar depois",
       tipoPrazo: "sem_prazo",
       descricao: "O religioso feito sem a habilitação pode ganhar efeito civil a qualquer tempo, se o casal pedir o registro. Antes, o cartório faz a habilitação, com os mesmos documentos do casamento civil.",

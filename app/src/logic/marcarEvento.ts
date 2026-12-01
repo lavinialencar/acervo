@@ -3,6 +3,7 @@
 
 import { Guia } from '../types/modelo';
 import { criarPendencia } from '../db';
+import { idPendenciaDoPasso } from './passoFeito';
 
 // Núcleo do "motor de guias por evento" (docs/pesquisa/hub-vida-adulta-v1.md,
 // "Telas da v1", item 3): marcar quando o evento aconteceu gera, sozinho, as
@@ -46,7 +47,9 @@ export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<n
     }
 
     await criarPendencia({
-      id: `${guia.id}-${passo.titulo}`.replace(/\s+/g, '-').toLowerCase(),
+      // Desde 01/12/2026 o id vem do id fixo do passo (guia:<guia>:<passo>),
+      // não do título: é a mesma chave do "feito" do guia.
+      id: idPendenciaDoPasso(guia.id, passo.id),
       titulo: passo.titulo,
       // Só a fonte (DESIGN.md V2, seção 7, card de prazo); o guia de origem
       // fica em origem_guia_id e aparece no detalhe da pendência.

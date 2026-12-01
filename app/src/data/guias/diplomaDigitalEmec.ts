@@ -14,6 +14,7 @@ export const guiaDiplomaDigitalEmec: Guia = {
   resumo: 'O que é o diploma digital, quando é obrigatório, e como checar se um curso é reconhecido pelo MEC.',
   passos: [
     {
+      id: 'o-que-e-o-diploma-digital',
       titulo: 'O que é o diploma digital',
       tipoPrazo: 'regulamento',
       descricao:
@@ -23,6 +24,7 @@ export const guiaDiplomaDigitalEmec: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'obrigatorio-so-pro-sistema-federal-de-ensino',
       titulo: 'Obrigatório só pro Sistema Federal de Ensino',
       tipoPrazo: 'regulamento',
       descricao:
@@ -32,6 +34,7 @@ export const guiaDiplomaDigitalEmec: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'como-acessar-o-seu-diploma-digital',
       titulo: 'Como acessar o seu diploma digital',
       tipoPrazo: 'regulamento',
       descricao:
@@ -41,6 +44,7 @@ export const guiaDiplomaDigitalEmec: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'diploma-de-papel-antigo-continua-valido',
       titulo: 'Diploma de papel antigo continua válido',
       tipoPrazo: 'sem_prazo',
       descricao:
@@ -50,6 +54,7 @@ export const guiaDiplomaDigitalEmec: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'verificador-oficial-do-diploma-digital',
       titulo: 'Verificador oficial do diploma digital',
       tipoPrazo: 'sem_prazo',
       descricao:
@@ -59,6 +64,7 @@ export const guiaDiplomaDigitalEmec: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'revalidacao-de-diploma-estrangeiro',
       titulo: 'Revalidação de diploma estrangeiro',
       tipoPrazo: 'regulamento',
       descricao:

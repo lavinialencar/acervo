@@ -14,6 +14,7 @@ export const guiaPensaoMorteInventario: Guia = {
   resumo: 'Pensão por morte e inventário: os prazos que mudam o que a família recebe, sem calcular valor nenhum.',
   passos: [
     {
+      id: 'quem-tem-direito-a-pensao-por-morte',
       titulo: 'Quem tem direito à pensão por morte',
       tipoPrazo: 'legal',
       descricao:
@@ -23,6 +24,7 @@ export const guiaPensaoMorteInventario: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'pensao-por-morte-nao-tem-carencia',
       titulo: 'Pensão por morte não tem carência',
       tipoPrazo: 'legal',
       descricao:
@@ -32,6 +34,7 @@ export const guiaPensaoMorteInventario: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'pedir-a-pensao-filho-menor-de-16-anos',
       titulo: 'Pedir a pensão: filho menor de 16 anos',
       tipoPrazo: 'legal',
       descricao:
@@ -42,6 +45,7 @@ export const guiaPensaoMorteInventario: Guia = {
       prazoDiasAPartirDoEvento: 180,
     },
     {
+      id: 'pedir-a-pensao-demais-dependentes',
       titulo: 'Pedir a pensão: demais dependentes',
       tipoPrazo: 'legal',
       descricao:
@@ -52,6 +56,7 @@ export const guiaPensaoMorteInventario: Guia = {
       prazoDiasAPartirDoEvento: 90,
     },
     {
+      id: 'duracao-da-pensao-do-conjuge-ou-companheiro',
       titulo: 'Duração da pensão do cônjuge ou companheiro',
       tipoPrazo: 'legal',
       descricao:
@@ -61,6 +66,7 @@ export const guiaPensaoMorteInventario: Guia = {
       consultadoEm: '2026-11-29',
     },
     {
+      id: 'abrir-o-inventario',
       titulo: 'Abrir o inventário',
       tipoPrazo: 'legal',
       descricao:
@@ -71,6 +77,7 @@ export const guiaPensaoMorteInventario: Guia = {
       prazoMesesAPartirDoEvento: 2,
     },
     {
+      id: 'concluir-o-inventario',
       titulo: 'Concluir o inventário',
       tipoPrazo: 'legal',
       descricao: 'Depois de aberto, o inventário precisa terminar nos 12 meses seguintes. O juiz pode prorrogar.',
@@ -82,6 +89,7 @@ export const guiaPensaoMorteInventario: Guia = {
       // evento marcado, então este passo fica só pra consulta (correção de 29/11/2026).
     },
     {
+      id: 'inventario-em-cartorio-a-regra-do-cpc',
       titulo: 'Inventário em cartório: a regra do CPC',
       tipoPrazo: 'legal',
       descricao:
@@ -91,6 +99,7 @@ export const guiaPensaoMorteInventario: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'excecoes-do-cnj-herdeiro-menor-e-testamento',
       titulo: 'Exceções do CNJ: herdeiro menor e testamento',
       tipoPrazo: 'regulamento',
       descricao:
@@ -100,6 +109,7 @@ export const guiaPensaoMorteInventario: Guia = {
       consultadoEm: '2026-11-29',
     },
     {
+      id: 'cartorio-nao-exige-o-itcmd-pago-antes-da-escritura',
       titulo: 'Cartório não exige o ITCMD pago antes da escritura',
       tipoPrazo: 'regulamento',
       descricao:
@@ -109,6 +119,7 @@ export const guiaPensaoMorteInventario: Guia = {
       consultadoEm: '2026-11-29',
     },
     {
+      id: 'itcmd-imposto-estadual-sem-valor-calculado-aqui',
       titulo: 'ITCMD: imposto estadual, sem valor calculado aqui',
       tipoPrazo: 'regulamento',
       descricao:

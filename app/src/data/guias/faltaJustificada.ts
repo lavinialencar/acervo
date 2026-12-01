@@ -15,6 +15,7 @@ export const guiaFaltaJustificada: Guia = {
   resumo: "A CLT lista os casos em que o empregado com carteira pode faltar sem perder o salário, como morte na família, casamento e nascimento de filho. A doença se comprova com atestado médico, numa ordem que a lei fixa. Em 2027, a regra do nascimento muda.",
   passos: [
     {
+      id: "morte-na-familia-ate-2-dias-seguidos",
       titulo: "Morte na família: até 2 dias seguidos",
       tipoPrazo: "legal",
       descricao: "Na morte do cônjuge, de ascendente (como pai, mãe e avós), de descendente (como filho e neto), de irmão ou de pessoa que vive sob sua dependência econômica e está declarada na sua carteira de trabalho, você pode faltar até 2 dias consecutivos, ou seja, seguidos.",
@@ -23,6 +24,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "casamento-ate-3-dias-seguidos",
       titulo: "Casamento: até 3 dias seguidos",
       tipoPrazo: "legal",
       descricao: "Em virtude de casamento, você pode faltar até 3 dias consecutivos.",
@@ -31,6 +33,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nascimento-adocao-ou-guarda-5-dias-seguidos",
       titulo: "Nascimento, adoção ou guarda: 5 dias seguidos",
       tipoPrazo: "legal",
       descricao: "No nascimento de filho, na adoção ou na guarda compartilhada, são 5 dias consecutivos, contados da data do nascimento. Essa regra vale até 31/12/2026. O que muda em 2027 está mais abaixo e no guia da licença-paternidade.",
@@ -39,6 +42,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "crianca-com-deficiencia-ligada-ao-virus-zika-20-dias",
       titulo: "Criança com deficiência ligada ao vírus Zika: 20 dias",
       tipoPrazo: "legal",
       descricao: "No nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita associada à infecção pelo vírus Zika, os 5 dias passam a 20. A regra é de julho de 2025.",
@@ -47,6 +51,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "consultas-da-gravidez-ate-6-consultas",
       titulo: "Consultas da gravidez: até 6 consultas",
       tipoPrazo: "legal",
       descricao: "Pra acompanhar a esposa ou companheira grávida, você pode faltar pelo tempo necessário em até 6 consultas médicas, ou em exames complementares, durante a gravidez.",
@@ -55,6 +60,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "consulta-do-filho-de-ate-6-anos-1-dia-por-ano",
       titulo: "Consulta do filho de até 6 anos: 1 dia por ano",
       tipoPrazo: "legal",
       descricao: "Pra acompanhar filho de até 6 anos em consulta médica, você pode faltar 1 dia por ano.",
@@ -63,6 +69,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "doacao-de-sangue-1-dia-a-cada-12-meses",
       titulo: "Doação de sangue: 1 dia a cada 12 meses",
       tipoPrazo: "legal",
       descricao: "Na doação voluntária de sangue, devidamente comprovada, você pode faltar 1 dia em cada 12 meses de trabalho.",
@@ -72,6 +79,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "exames-preventivos-de-cancer-ate-3-dias-a-cada-12-meses",
       titulo: "Exames preventivos de câncer: até 3 dias a cada 12 meses",
       tipoPrazo: "legal",
       descricao: "Pra fazer exames preventivos de câncer, devidamente comprovados, você pode faltar até 3 dias em cada 12 meses de trabalho. A lei não diz se esses dias precisam ser seguidos.",
@@ -81,6 +89,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-empresa-tem-de-te-informar-desse-direito",
       titulo: "A empresa tem de te informar desse direito",
       tipoPrazo: "sem_prazo",
       descricao: "Uma lei de abril de 2026 obriga o empregador a informar o empregado de que ele pode faltar pra fazer os exames preventivos do HPV e de câncer, nos termos da regra dos 3 dias.",
@@ -89,6 +98,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "atestado-medico-a-doenca-comprovada-e-motivo-justificado",
       titulo: "Atestado médico: a doença comprovada é motivo justificado",
       tipoPrazo: "sem_prazo",
       descricao: "A lei do descanso semanal remunerado diz que a doença do empregado, devidamente comprovada, é motivo justificado de falta. Ela fixa a ordem do atestado: primeiro, médico da instituição da previdência social; na falta dele, e nesta sequência, médico do Serviço Social do Comércio ou da Indústria (Sesc ou Sesi), médico da empresa ou indicado por ela, médico de órgão público federal, estadual ou municipal de saúde pública; e, se nenhum desses existir onde você trabalha, médico da sua escolha.",
@@ -98,6 +108,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-primeiros-15-dias-de-doenca-a-empresa-paga",
       titulo: "Os primeiros 15 dias de doença: a empresa paga",
       tipoPrazo: "legal",
       descricao: "Se a doença te afasta do trabalho, nos primeiros 15 dias consecutivos a empresa paga o salário integral. A empresa que tem serviço médico próprio ou conveniado faz o exame e abona essas faltas, e só manda pra perícia do INSS quando a incapacidade passa de 15 dias. O que vem depois está no guia do auxílio por incapacidade.",
@@ -106,6 +117,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tirar-o-titulo-de-eleitor-ate-2-dias",
       titulo: "Tirar o título de eleitor: até 2 dias",
       tipoPrazo: "legal",
       descricao: "Pra se alistar eleitor, ou seja, tirar o título, você pode faltar até 2 dias, consecutivos ou não, nos termos da lei eleitoral.",
@@ -114,6 +126,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "reservista-o-dia-da-apresentacao",
       titulo: "Reservista: o dia da apresentação",
       tipoPrazo: "sem_prazo",
       descricao: "Você pode faltar no período em que tiver de cumprir a exigência do serviço militar que a CLT aponta: a apresentação anual do reservista, no local e na data fixados, pro exercício de apresentação das reservas ou pra cerimônia do Dia do Reservista.",
@@ -122,6 +135,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vestibular-nos-dias-de-prova",
       titulo: "Vestibular: nos dias de prova",
       tipoPrazo: "sem_prazo",
       descricao: "Nos dias em que estiver, comprovadamente, fazendo provas de vestibular pra entrar no ensino superior.",
@@ -131,6 +145,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ir-a-justica-pelo-tempo-necessario",
       titulo: "Ir à Justiça: pelo tempo necessário",
       tipoPrazo: "sem_prazo",
       descricao: "Quando você tiver de comparecer a juízo, pelo tempo que for necessário.",
@@ -139,6 +154,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "representante-sindical-em-reuniao-internacional",
       titulo: "Representante sindical em reunião internacional",
       tipoPrazo: "sem_prazo",
       descricao: "Pelo tempo necessário, quando, como representante de entidade sindical, você participar de reunião oficial de organismo internacional do qual o Brasil faz parte.",
@@ -147,6 +163,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-desconto-no-salario",
       titulo: "Sem desconto no salário",
       tipoPrazo: "sem_prazo",
       descricao: "Nos casos do art. 473, a CLT diz que você deixa de ir ao trabalho sem prejuízo do salário.",
@@ -155,6 +172,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-descanso-semanal-tambem-fica",
       titulo: "O descanso semanal também fica",
       tipoPrazo: "sem_prazo",
       descricao: "Pela lei do descanso semanal remunerado, quem, sem motivo justificado, não trabalhou a semana anterior inteira, cumprindo o horário, não recebe o descanso. Contam como motivo justificado as faltas do art. 473, o casamento até 3 dias seguidos, a doença comprovada, a falta por acidente do trabalho, a ausência que a empresa aceitar como justificada e os dias em que a empresa parou o serviço.",
@@ -163,6 +181,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "falta-justificada-nao-tira-dias-de-ferias",
       titulo: "Falta justificada não tira dias de férias",
       tipoPrazo: "sem_prazo",
       descricao: "Pra contar os dias de férias, a CLT não considera falta a ausência nos casos do art. 473, a que a empresa aceitou sem descontar o salário, a do acidente do trabalho e a da doença atestada pelo INSS, com uma exceção que a CLT prevê no art. 133.",
@@ -171,6 +190,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "as-faltas-sem-justificativa-podem-diminuir-as-ferias",
       titulo: "As faltas sem justificativa podem diminuir as férias",
       tipoPrazo: "legal",
       descricao: "A CLT tem uma tabela pra cada 12 meses de contrato: até 5 faltas, 30 dias corridos de férias; de 6 a 14 faltas, 24 dias; de 15 a 23, 18 dias; de 24 a 32, 12 dias. A empresa não pode descontar as faltas do período de férias.",
@@ -179,6 +199,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-nascimento-vale-o-periodo-da-licenca",
       titulo: "No nascimento, vale o período da licença",
       tipoPrazo: "legal",
       descricao: "No lugar dos 5 dias, a CLT passa a dizer que você pode faltar pelo período da licença-paternidade ou da licença-maternidade, pagas pela Previdência Social. O período conta da data do nascimento, da adoção ou da guarda pra adoção, com as ressalvas que a própria CLT prevê. Quantos dias são em cada ano está no guia da licença-paternidade.",
@@ -187,6 +208,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-licenca-nao-conta-como-falta-nas-ferias",
       titulo: "A licença não conta como falta nas férias",
       tipoPrazo: "sem_prazo",
       descricao: "A partir de 2027, a CLT diz que não é falta, pra contar as férias, o afastamento obrigatório por paternidade, maternidade ou perda gestacional pago pela Previdência Social.",
@@ -195,6 +217,7 @@ export const guiaFaltaJustificada: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "9-dias-sem-desconto",
       titulo: "9 dias sem desconto",
       tipoPrazo: "legal",
       descricao: "As faltas do professor por gala (casamento) ou por luto, na morte do cônjuge, do pai, da mãe ou de filho, não são descontadas durante 9 dias. O mesmo artigo manda descontar, no fim de cada mês, as aulas que o professor faltou.",

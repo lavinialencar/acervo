@@ -25,6 +25,14 @@ describe('integridade dos guias cadastrados', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('todo passo tem id fixo, em minúsculas e sem acento, único dentro do guia (chave do "feito", 01/12/2026)', () => {
+    for (const guia of guias) {
+      const ids = guia.passos.map((p) => p.id);
+      for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
   it('cada guia tem pelo menos um passo', () => {
     for (const guia of guias) {
       expect(guia.passos.length).toBeGreaterThan(0);

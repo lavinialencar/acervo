@@ -15,6 +15,7 @@ export const guiaUsucapiao: Guia = {
   resumo: "Usucapião é o jeito de virar dono de um imóvel, ou de uma coisa como um carro, pela posse longa, contínua e sem oposição, como se fosse seu. A lei tem vários tipos, com prazos de 2 a 15 anos. O pedido pode ser feito no cartório de registro de imóveis, com advogado ou defensor público, ou na Justiça. O guia mostra a regra; quem decide cada caso é o cartório ou o juiz.",
   passos: [
     {
+      id: "extraordinaria-15-anos-ou-10-se-mora-ou-produz-no-imovel",
       titulo: "Extraordinária: 15 anos, ou 10 se mora ou produz no imóvel",
       tipoPrazo: "legal",
       descricao: "Quem tem a posse de um imóvel como sua por 15 anos, sem interrupção nem oposição, pode virar dono, mesmo sem documento e sem boa-fé. O prazo cai pra 10 anos se a pessoa mora no imóvel ou fez nele obras ou serviços de caráter produtivo.",
@@ -23,6 +24,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ordinaria-10-anos-com-justo-titulo-e-boa-fe",
       titulo: "Ordinária: 10 anos com justo título e boa-fé",
       tipoPrazo: "legal",
       descricao: "Quem tem justo título e boa-fé e fica com a posse por 10 anos, de forma contínua e sem contestação, também pode virar dono. São 5 anos se o imóvel foi comprado pagando, com base no registro do cartório, o registro foi cancelado depois, e quem tem a posse mora ali ou investiu no imóvel. A lei não define justo título; pro pedido no cartório, o CNJ dá exemplos como compromisso ou recibo de compra e venda, cessão de direitos e partilha.",
@@ -31,6 +33,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "especial-urbana-5-anos-area-de-ate-250-m-pra-morar",
       titulo: "Especial urbana: 5 anos, área de até 250 m², pra morar",
       tipoPrazo: "legal",
       descricao: "Quem tem como sua área ou casa urbana de até 250 m², por 5 anos, sem interrupção nem oposição, e mora ali com a família, pode virar dono, desde que não seja dono de outro imóvel, urbano ou rural. Esse direito só é reconhecido uma vez pra mesma pessoa. O título sai no nome do homem, da mulher ou dos dois, seja qual for o estado civil.",
@@ -39,6 +42,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "especial-rural-5-anos-ate-50-hectares-morando-e-produzindo",
       titulo: "Especial rural: 5 anos, até 50 hectares, morando e produzindo",
       tipoPrazo: "legal",
       descricao: "Quem não é dono de imóvel rural nem urbano e tem como sua, por 5 anos, sem interrupção nem oposição, área de terra no campo de até 50 hectares, morando nela e tornando a terra produtiva com seu trabalho ou o da família, pode virar dono.",
@@ -47,6 +51,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "familiar-2-anos-quando-o-ex-abandonou-o-lar",
       titulo: "Familiar: 2 anos, quando o ex abandonou o lar",
       tipoPrazo: "legal",
       descricao: "Quem divide a propriedade de um imóvel urbano de até 250 m² com o ex-cônjuge ou ex-companheiro que abandonou o lar, e fica 2 anos com a posse direta e só sua, morando ali, sem interrupção nem oposição, pode ficar com o imóvel inteiro. Vale pra quem não é dono de outro imóvel, e só uma vez.",
@@ -55,6 +60,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "coletiva-nucleo-urbano-informal-ha-mais-de-5-anos",
       titulo: "Coletiva: núcleo urbano informal há mais de 5 anos",
       tipoPrazo: "legal",
       descricao: "Em núcleo urbano informal sem oposição há mais de 5 anos, em que a área total dividida pelo número de moradores dá menos de 250 m² por pessoa, a usucapião pode ser coletiva, se ninguém ali for dono de outro imóvel. Ela é declarada pelo juiz, que dá a cada um fração igual do terreno, salvo acordo escrito entre eles.",
@@ -63,6 +69,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "da-pra-somar-o-tempo-de-quem-estava-antes",
       titulo: "Dá pra somar o tempo de quem estava antes",
       tipoPrazo: "sem_prazo",
       descricao: "Quem tem a posse pode somar a dos que estavam antes, se todas forem contínuas e pacíficas e, na ordinária, com justo título e boa-fé. Na especial urbana, o herdeiro legítimo que já morava no imóvel quando o antecessor morreu continua a posse dele.",
@@ -71,6 +78,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "imovel-publico-nao-se-adquire-por-usucapiao",
       titulo: "Imóvel público não se adquire por usucapião",
       tipoPrazo: "sem_prazo",
       descricao: "A Constituição e o Código Civil dizem que imóvel público não é adquirido por usucapião. O cartório também não aceita o pedido de bem público.",
@@ -79,6 +87,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "3-anos-com-justo-titulo-e-boa-fe-ou-5-anos-sem",
       titulo: "3 anos com justo título e boa-fé, ou 5 anos sem",
       tipoPrazo: "legal",
       descricao: "Quem tem uma coisa móvel, como um carro, como sua, de forma contínua e sem contestação, vira dono em 3 anos se tiver justo título e boa-fé, ou em 5 anos sem título nem boa-fé. Também dá pra somar a posse de quem estava antes.",
@@ -87,6 +96,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-pedido-vai-pro-registro-de-imoveis-da-regiao-do-imovel",
       titulo: "O pedido vai pro registro de imóveis da região do imóvel",
       tipoPrazo: "sem_prazo",
       descricao: "O pedido é feito no cartório de registro de imóveis da área onde fica o imóvel, ou a maior parte dele. A Justiça continua sendo uma opção: a lei diz que o cartório é admitido sem prejuízo da via judicial.",
@@ -95,6 +105,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-advogado-ou-defensor-publico",
       titulo: "Com advogado ou defensor público",
       tipoPrazo: "sem_prazo",
       descricao: "A lei diz que quem pede é representado por advogado. O Código de Normas do CNJ aceita também o defensor público, com uma declaração de quem pede passando a ele essa representação.",
@@ -103,6 +114,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "comeca-pela-ata-notarial-no-tabelionato",
       titulo: "Começa pela ata notarial no tabelionato",
       tipoPrazo: "regulamento",
       descricao: "A ata notarial é feita no tabelionato de notas do município do imóvel. O tabelião registra o tempo e o jeito da posse, pode ir ao imóvel e ouvir testemunhas, e não pode se basear só no que diz quem pede. Ele avisa que declaração falsa é crime. A ata não prova que você é dono: serve só pra instruir o pedido no registro de imóveis.",
@@ -111,6 +123,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "da-pra-trocar-a-justica-pelo-cartorio",
       titulo: "Dá pra trocar a Justiça pelo cartório",
       tipoPrazo: "regulamento",
       descricao: "Quem já tem processo na Justiça pode pedir, a qualquer momento, a suspensão por 30 dias ou desistir do processo pra usar o cartório. As provas do processo podem ser aproveitadas.",
@@ -119,6 +132,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "custos-tabela-do-estado-e-o-cartorio-nao-exige-itbi",
       titulo: "Custos: tabela do estado, e o cartório não exige ITBI",
       tipoPrazo: "regulamento",
       descricao: "Os emolumentos seguem a tabela de cada estado. Sem lei estadual própria, o CNJ manda cobrar a ata pelo valor venal do imóvel e, no registro, metade da tabela pelo processamento e outra metade se o pedido for aceito. Notificações, editais e certidões são cobrados à parte, adiantados por quem pede. Pra registrar a usucapião, o cartório não exige o ITBI, porque o CNJ a trata como aquisição originária.",
@@ -127,6 +141,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "donos-e-vizinhos-15-dias-e-o-silencio-vale-como-sim",
       titulo: "Donos e vizinhos: 15 dias, e o silêncio vale como sim",
       tipoPrazo: "legal",
       descricao: "Quem tem direito registrado na matrícula do imóvel ou dos vizinhos e não assinou a planta é notificado pelo cartório, pessoalmente ou por carta com aviso de recebimento, pra dizer em 15 dias se concorda. Se não responder, a lei considera que concordou. Os cônjuges e companheiros também são notificados.",
@@ -135,6 +150,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "apartamento-em-condominio-basta-o-sindico",
       titulo: "Apartamento em condomínio: basta o síndico",
       tipoPrazo: "sem_prazo",
       descricao: "Se o imóvel é unidade de condomínio regularmente constituído, com a construção averbada, basta a anuência do síndico. Também basta notificar o síndico quando o vizinho é um condomínio.",
@@ -143,6 +159,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ninguem-achado-edital-duas-vezes",
       titulo: "Ninguém achado: edital duas vezes",
       tipoPrazo: "legal",
       descricao: "Se a pessoa não é encontrada, o cartório publica edital em jornal local duas vezes, com prazo de 15 dias cada. O silêncio também vale como concordância.",
@@ -151,6 +168,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dono-registrado-que-morreu-assinam-os-herdeiros",
       titulo: "Dono registrado que morreu: assinam os herdeiros",
       tipoPrazo: "regulamento",
       descricao: "Se o titular registrado morreu, os herdeiros podem assinar a planta e o memorial, apresentando escritura pública declaratória de únicos herdeiros, com nomeação do inventariante.",
@@ -159,6 +177,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "com-contrato-ou-recibo-pode-dispensar-a-notificacao",
       titulo: "Com contrato ou recibo, pode dispensar a notificação",
       tipoPrazo: "regulamento",
       descricao: "O consentimento é considerado dado, sem notificação, quando quem pede mostra justo título ou documento da relação com o dono registrado, com prova de que pagou e certidão do distribuidor cível de até 30 dias sem ação sobre o imóvel. O cartório analisa esses papéis.",
@@ -167,6 +186,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "uniao-estado-e-municipio-15-dias",
       titulo: "União, estado e município: 15 dias",
       tipoPrazo: "legal",
       descricao: "O cartório avisa União, estado, Distrito Federal e município pra se manifestarem em 15 dias. Se não responderem, o pedido segue. Se algum deles se opuser, o pedido sai do cartório e vai pro juiz.",
@@ -175,6 +195,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "edital-pra-qualquer-interessado-15-dias",
       titulo: "Edital pra qualquer interessado: 15 dias",
       tipoPrazo: "legal",
       descricao: "O cartório expede um edital, publicado por quem pede e às custas dele, pra que qualquer interessado possa se manifestar em 15 dias. Pode ser em meio eletrônico, se o tribunal do estado tiver regulamentado.",
@@ -183,6 +204,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "alguem-se-opos-tentativa-de-acordo-e-sem-acordo-vai-pro-juiz",
       titulo: "Alguém se opôs: tentativa de acordo, e sem acordo vai pro juiz",
       tipoPrazo: "sem_prazo",
       descricao: "Com oposição justificada, o cartório tenta conciliação ou mediação. Sem acordo, o pedido segue pro juiz da comarca do imóvel, e quem pede adapta o pedido ao processo judicial. Oposição sem justificativa não é aceita pelo cartório.",
@@ -191,6 +213,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "faltou-prova-da-posse-justificacao-no-proprio-cartorio",
       titulo: "Faltou prova da posse: justificação no próprio cartório",
       tipoPrazo: "sem_prazo",
       descricao: "Se faltam documentos da posse, ela pode ser provada num procedimento de justificação administrativa no próprio cartório.",
@@ -199,6 +222,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-cartorio-recusou-15-dias-pra-contestar-e-a-justica-segue",
       titulo: "O cartório recusou: 15 dias pra contestar, e a Justiça segue aberta",
       tipoPrazo: "regulamento",
       descricao: "Se a documentação não fica em ordem, o cartório recusa o pedido em nota fundamentada. Quem pede pode contestar a recusa em 15 dias no próprio cartório. A recusa não impede a ação de usucapião na Justiça.",
@@ -207,6 +231,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tudo-em-ordem-registro-e-matricula",
       titulo: "Tudo em ordem: registro e matrícula",
       tipoPrazo: "regulamento",
       descricao: "Sem oposição e com a documentação em ordem, o cartório registra a usucapião. Em regra, abre uma matrícula nova; se o pedido é do imóvel matriculado inteiro, o registro vai na matrícula que já existe. Imóvel construído não precisa de habite-se pra isso.",
@@ -215,6 +240,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "gravame-na-matricula-continua",
       titulo: "Gravame na matrícula continua",
       tipoPrazo: "regulamento",
       descricao: "Ônus ou gravame na matrícula não impede a usucapião no cartório, mas o registro não apaga restrições administrativas nem gravames judiciais. O cancelamento é pedido a quem deu a ordem.",
@@ -223,6 +249,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-juiz-declara-e-a-sentenca-vai-pro-registro",
       titulo: "O juiz declara, e a sentença vai pro registro",
       tipoPrazo: "sem_prazo",
       descricao: "Quem tem a posse pode pedir ao juiz que declare a propriedade por usucapião. A sentença serve de título pra registrar no cartório de registro de imóveis.",
@@ -231,6 +258,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vizinhos-citados-pessoalmente-e-edital",
       titulo: "Vizinhos citados pessoalmente e edital",
       tipoPrazo: "sem_prazo",
       descricao: "Na ação de usucapião de imóvel, os vizinhos de divisa são citados pessoalmente, salvo quando o imóvel é unidade de condomínio. A ação também tem edital publicado.",
@@ -239,6 +267,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "especial-urbana-justica-gratuita-e-ministerio-publico",
       titulo: "Especial urbana: justiça gratuita e Ministério Público",
       tipoPrazo: "sem_prazo",
       descricao: "Na ação de usucapião especial urbana, quem pede tem os benefícios da justiça gratuita, inclusive no cartório de registro de imóveis, e o Ministério Público participa. Podem pedir o possuidor, os possuidores juntos ou a associação de moradores autorizada por eles.",
@@ -247,6 +276,7 @@ export const guiaUsucapiao: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pode-ser-alegada-como-defesa",
       titulo: "Pode ser alegada como defesa",
       tipoPrazo: "sem_prazo",
       descricao: "A usucapião especial urbana pode ser alegada como defesa num processo contra quem tem a posse. Se o juiz reconhecer, a sentença serve de título pro registro. Enquanto corre a ação de usucapião especial urbana, outras ações de posse ou de propriedade sobre o imóvel que forem propostas ficam suspensas.",

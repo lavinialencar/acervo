@@ -15,6 +15,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
   resumo: "A Carteira de Identidade Nacional, a CIN, é a carteira de identidade no padrão novo, com o CPF como número. Quem emite é o órgão de identificação do seu estado. A primeira via em papel é gratuita, e depois dela você baixa a versão digital no app gov.br.",
   passos: [
     {
+      id: "uma-carteira-so-pro-brasil-inteiro",
       titulo: "Uma carteira só, pro Brasil inteiro",
       tipoPrazo: "sem_prazo",
       descricao: "A carteira de identidade tem fé pública e vale em todo o país, pra todos os fins legais. Ela é única: se você tirar outra em um estado diferente do da primeira, ela conta como segunda via. Antes, dava pra ter uma carteira em cada estado.",
@@ -23,6 +24,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-numero-e-o-seu-cpf",
       titulo: "O número é o seu CPF",
       tipoPrazo: "sem_prazo",
       descricao: "A lei manda usar o número do CPF como número da carteira de identidade nos documentos novos. Se você ainda não tem CPF, o próprio órgão de identificação faz a inscrição.",
@@ -31,6 +33,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "padrao-novo-obrigatorio-desde-11-01-2024",
       titulo: "Padrão novo obrigatório desde 11/01/2024",
       tipoPrazo: "regulamento",
       descricao: "A partir de 11 de janeiro de 2024, os órgãos que emitem a carteira ficaram obrigados a seguir o padrão do decreto. Essa data foi adiada três vezes antes de ficar nela.",
@@ -39,6 +42,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-emite-e-o-orgao-de-identificacao-do-estado",
       titulo: "Quem emite é o órgão de identificação do estado",
       tipoPrazo: "sem_prazo",
       descricao: "A CIN é emitida pelos órgãos de identificação civil dos estados e do Distrito Federal, como os institutos de identificação. Cada estado cuida de como fazer a emissão no seu território.",
@@ -47,6 +51,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "agendar-pelo-site-do-seu-estado",
       titulo: "Agendar pelo site do seu estado",
       tipoPrazo: "sem_prazo",
       descricao: "O agendamento é feito no instituto de identificação do seu estado. A página do governo federal tem uma lista com o link de agendamento de cada estado e do Distrito Federal. Os institutos também fazem mutirões de emissão de tempos em tempos.",
@@ -55,6 +60,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "levar-a-certidao-de-nascimento-ou-de-casamento",
       titulo: "Levar a certidão de nascimento ou de casamento",
       tipoPrazo: "sem_prazo",
       descricao: "É o único documento que podem exigir, em papel ou digital. O decreto proíbe pedir o que ele não prevê. Se houver dúvida fundamentada sobre a certidão, o órgão pode pedir uma certidão dos últimos seis meses ou outro documento de identificação. Quem mudou de nome leva a certidão que mostra a mudança. O naturalizado leva o certificado de naturalização.",
@@ -64,6 +70,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-carteira-sai-com-a-conferencia-da-sua-biometria",
       titulo: "A carteira sai com a conferência da sua biometria",
       tipoPrazo: "sem_prazo",
       descricao: "A carteira é expedida com o seu pedido e com a atualização e a conferência dos seus dados biométricos. Na expedição, o órgão consulta a biometria no sistema nacional de identificação.",
@@ -72,6 +79,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "no-para-o-agendamento-e-na-policia-civil",
       titulo: "No Pará, o agendamento é na Polícia Civil",
       tipoPrazo: "sem_prazo",
       descricao: "No Pará, o agendamento on-line é pela Polícia Civil do Pará. A página lista os postos de identificação que atendem por agendamento, em Belém, Ananindeua, Marituba, Castanhal, Marabá, Santarém, Parauapebas e Altamira. A página não informa taxa nem prazo de entrega.",
@@ -80,6 +88,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-primeira-via-e-gratuita",
       titulo: "A primeira via é gratuita",
       tipoPrazo: "sem_prazo",
       descricao: "A lei diz que a primeira emissão da carteira de identidade é gratuita. O decreto diz que a CIN tirada por quem já tem o RG antigo conta como primeira emissão. O governo federal diz que a gratuidade é da primeira via em papel.",
@@ -88,6 +97,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "renovar-por-vencimento-tambem-e-gratuito",
       titulo: "Renovar por vencimento também é gratuito",
       tipoPrazo: "sem_prazo",
       descricao: "A renovação porque a carteira venceu conta como continuação da primeira expedição. O Ministério da Gestão diz que a troca pela CIN e as renovações são gratuitas.",
@@ -96,6 +106,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "segunda-via-e-cartao-de-plastico-taxa-do-estado",
       titulo: "Segunda via e cartão de plástico: taxa do estado",
       tipoPrazo: "sem_prazo",
       descricao: "A segunda via é cobrada pelo estado, que tem a sua própria tabela. Conta como segunda via a carteira pedida pra mudar ou incluir dados, e a tirada em outro estado. O cartão de policarbonato, de plástico, é opcional e também tem custo, cobrado pelo estado que emite.",
@@ -104,6 +115,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-segunda-via-pode-ser-pedida-em-qualquer-estado",
       titulo: "A segunda via pode ser pedida em qualquer estado",
       tipoPrazo: "sem_prazo",
       descricao: "A segunda via pode ser emitida pelo órgão de identificação de qualquer estado. Não precisa ser no estado onde você nasceu ou mora. Pra pedir, a lei proíbe exigir outro documento além da certidão.",
@@ -112,6 +124,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "5-anos-10-anos-ou-sem-prazo-pela-idade",
       titulo: "5 anos, 10 anos ou sem prazo, pela idade",
       tipoPrazo: "regulamento",
       descricao: "A validade depende da idade no dia em que a carteira é expedida: 5 anos de zero a onze anos, 10 anos de doze a cinquenta e nove anos, e indeterminada a partir de sessenta anos.",
@@ -120,6 +133,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-a-carteira-pode-ser-recusada",
       titulo: "Quando a carteira pode ser recusada",
       tipoPrazo: "sem_prazo",
       descricao: "A carteira pode ter a validade negada se um dado mudou, só quanto àquele ponto, se estiver danificada a ponto de não dar pra conferir, se a aparência da pessoa mudou a ponto de gerar dúvida fundada, ou se a assinatura mudou muito. Esses dois últimos motivos não valem pra pessoa doente nem pra quem tem sessenta anos ou mais.",
@@ -128,6 +142,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "papel-ate-2032-ou-cartao",
       titulo: "Papel até 2032, ou cartão",
       tipoPrazo: "regulamento",
       descricao: "A carteira em papel de segurança pode ser emitida até 1º de março de 2032. Até lá, você escolhe papel ou cartão de policarbonato, conforme o que o seu estado oferece. O estado pode parar de emitir em papel antes dessa data.",
@@ -136,6 +151,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-rg-antigo-vale-ate-2032",
       titulo: "O RG antigo vale até 2032",
       tipoPrazo: "regulamento",
       descricao: "O decreto diz que a carteira no modelo antigo vale por dez anos, contados de 1º de março de 2022, quando ele entrou em vigor. O Ministério da Gestão escreve que os modelos antigos valem até 28 de fevereiro de 2032. Você pode pedir a CIN antes, quando quiser.",
@@ -144,6 +160,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-ja-tinha-60-anos-em-1-03-2022",
       titulo: "Quem já tinha 60 anos em 1º/03/2022",
       tipoPrazo: "regulamento",
       descricao: "Se você já tinha sessenta anos ou mais em 1º de março de 2022, o seu RG antigo tem validade indeterminada.",
@@ -152,6 +169,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-digital-vem-depois-da-fisica",
       titulo: "A digital vem depois da física",
       tipoPrazo: "sem_prazo",
       descricao: "A carteira digital é gerada depois da entrega da carteira física, no mesmo processo de identificação. O estado também pode oferecer uma versão digital própria, em paralelo.",
@@ -160,6 +178,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "baixar-no-app-gov-br",
       titulo: "Baixar no app gov.br",
       tipoPrazo: "sem_prazo",
       descricao: "Com a carteira impressa em mãos, entre no app gov.br. Na tela inicial, toque em \"Carteira de documentos\", no botão \"+\", escolha \"Carteira de Identidade\" e toque em \"Adicionar Documento\". A carteira de documentos pede conta gov.br nível prata ou ouro.",
@@ -168,6 +187,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "so-a-ultima-carteira-vale-no-qr-code",
       titulo: "Só a última carteira vale no QR Code",
       tipoPrazo: "sem_prazo",
       descricao: "Papel e cartão têm versão digital no app gov.br. Não dá pra ter os dois modelos ao mesmo tempo: só a última CIN emitida fica com o QR Code válido.",
@@ -176,6 +196,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "outros-numeros-e-dados-de-saude-se-voce-pedir",
       titulo: "Outros números e dados de saúde, se você pedir",
       tipoPrazo: "sem_prazo",
       descricao: "A pedido, a versão digital pode trazer números de outros documentos, como título de eleitor, CNH, carteira de trabalho, PIS/Pasep e certificado militar. Pra isso, leve esses documentos no dia do pedido. Também dá pra pedir tipo sanguíneo e fator RH, a disposição de doar órgãos e condições de saúde que possam salvar a sua vida.",
@@ -184,6 +205,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "menor-de-18-anos-pode-ter-cin",
       titulo: "Menor de 18 anos pode ter CIN",
       tipoPrazo: "sem_prazo",
       descricao: "Quem tem menos de 18 anos pode ter a CIN. Basta ter CPF. Se a certidão de nascimento não tiver o CPF, a criança, junto com o responsável, pode tirar o CPF no próprio órgão de identificação. Até onze anos, a validade é de 5 anos.",
@@ -192,6 +214,7 @@ export const guiaCarteiraIdentidadeCin: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "exemplo-de-um-estado-sao-paulo",
       titulo: "Exemplo de um estado: São Paulo",
       tipoPrazo: "sem_prazo",
       descricao: "Em São Paulo, o Poupatempo pede que o menor de 16 anos vá com o responsável legal, com documento de identificação e CPF. Se o responsável não puder ir, vale uma autorização assinada por ele. Em outros estados a regra pode ser outra: confira no órgão de identificação do seu.",

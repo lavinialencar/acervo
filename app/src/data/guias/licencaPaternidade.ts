@@ -15,6 +15,7 @@ export const guiaLicencaPaternidade: Guia = {
   resumo: "Até o fim de 2026, a licença-paternidade é de 5 dias. Uma lei de 2026 aumenta a licença aos poucos a partir de 1º de janeiro de 2027 e cria o salário-paternidade. Servidor federal tem regra própria.",
   passos: [
     {
+      id: "sao-5-dias-pela-constituicao",
       titulo: "São 5 dias, pela Constituição",
       tipoPrazo: "legal",
       descricao: "A Constituição diz que a licença-paternidade é fixada em lei. Até essa lei existir, uma regra provisória dela fixa o prazo em cinco dias. Essa regra vale até 31/12/2026.",
@@ -23,6 +24,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-clt-5-dias-consecutivos",
       titulo: "Na CLT, 5 dias consecutivos",
       tipoPrazo: "legal",
       descricao: "Pro empregado com carteira, a CLT diz que ele pode faltar sem prejuízo do salário por 5 dias consecutivos, em caso de nascimento de filho, adoção ou guarda compartilhada. Consecutivos quer dizer seguidos. A lei não fala em dias úteis.",
@@ -31,6 +33,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "crianca-com-deficiencia-ligada-ao-virus-zika-20-dias",
       titulo: "Criança com deficiência ligada ao vírus Zika: 20 dias",
       tipoPrazo: "legal",
       descricao: "No nascimento ou na adoção de criança com deficiência permanente causada pela síndrome congênita ligada ao vírus Zika, a CLT amplia esses dias pra 20. A regra está em vigor desde julho de 2025.",
@@ -39,6 +42,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-15-dias-alem-dos-5",
       titulo: "Mais 15 dias, além dos 5",
       tipoPrazo: "legal",
       descricao: "Na empresa que aderiu ao programa, a licença-paternidade ganha mais 15 dias, além dos 5 da Constituição. Vale também pra quem adota ou obtém guarda judicial pra adoção de criança.",
@@ -47,6 +51,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedir-em-ate-2-dias-uteis-depois-do-parto",
       titulo: "Pedir em até 2 dias úteis depois do parto",
       tipoPrazo: "legal",
       descricao: "Os 15 dias são garantidos se você pedir no prazo de 2 dias úteis depois do parto e comprovar que participou de programa ou atividade de orientação sobre paternidade responsável.",
@@ -56,6 +61,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "durante-a-prorrogacao-sem-outro-trabalho-pago",
       titulo: "Durante a prorrogação, sem outro trabalho pago",
       tipoPrazo: "sem_prazo",
       descricao: "Nos 15 dias extras, você não pode ter nenhuma atividade remunerada, e a criança fica sob seus cuidados. Quem descumpre perde o direito à prorrogação.",
@@ -64,6 +70,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "em-2027-os-15-dias-continuam",
       titulo: "Em 2027, os 15 dias continuam",
       tipoPrazo: "legal",
       descricao: "A lei nova reescreve a regra do programa: os 15 dias passam a ser somados ao período obrigatório fixado em lei, e não mais aos 5 dias. A lei nova não mexe no prazo de 2 dias úteis pra pedir.",
@@ -72,6 +79,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "10-dias-em-2027-15-em-2028-e-20-em-2029",
       titulo: "10 dias em 2027, 15 em 2028 e 20 em 2029",
       tipoPrazo: "legal",
       descricao: "A duração total da licença passa a ser de 10 dias a partir de 1º/01/2027, de 15 dias a partir de 1º/01/2028 e de 20 dias a partir de 1º/01/2029.",
@@ -80,6 +88,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "os-20-dias-dependem-da-meta-fiscal",
       titulo: "Os 20 dias dependem da meta fiscal",
       tipoPrazo: "legal",
       descricao: "Os 20 dias só valem se for cumprida a meta fiscal da lei de diretrizes orçamentárias que a própria lei aponta. Se não for, os 20 dias só começam no segundo ano seguinte àquele em que a meta for cumprida.",
@@ -88,6 +97,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "vale-pra-nascimento-adocao-e-guarda-pra-adocao",
       titulo: "Vale pra nascimento, adoção e guarda pra adoção",
       tipoPrazo: "sem_prazo",
       descricao: "A licença é do empregado, no nascimento de filho, na adoção ou na guarda judicial pra adoção de criança ou adolescente, sem perder o emprego nem o salário. Também vale no parto antecipado e quando a mãe morre.",
@@ -96,6 +106,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "conta-do-dia-do-nascimento",
       titulo: "Conta do dia do nascimento",
       tipoPrazo: "legal",
       descricao: "A licença conta da data do nascimento, da adoção ou da guarda. Se a mãe ou o bebê ficar internado por causa do parto, a licença é prorrogada pelo tempo da internação e volta a correr na última alta.",
@@ -104,6 +115,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "crianca-com-deficiencia-mais-1-3",
       titulo: "Criança com deficiência: mais 1/3",
       tipoPrazo: "legal",
       descricao: "No nascimento ou na adoção de criança ou adolescente com deficiência, o período da licença aumenta 1/3.",
@@ -112,6 +124,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-a-mae-no-registro-vale-a-licenca-maternidade",
       titulo: "Sem a mãe no registro, vale a licença-maternidade",
       tipoPrazo: "legal",
       descricao: "Quando a mãe não consta no registro de nascimento, ou quando só o pai adota ou obtém a guarda pra adoção, a licença-paternidade fica igual à licença-maternidade, na duração e na estabilidade.",
@@ -120,6 +133,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "avisar-a-empresa-30-dias-antes",
       titulo: "Avisar a empresa 30 dias antes",
       tipoPrazo: "legal",
       descricao: "Você comunica à empresa o período da licença com pelo menos 30 dias de antecedência, junto com atestado médico da data provável do parto. Na adoção, vai a certidão da Vara da Infância com a previsão do termo de guarda. Depois, você entrega a certidão de nascimento ou o termo de guarda.",
@@ -129,6 +143,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "parto-antes-da-hora-afastamento-na-hora",
       titulo: "Parto antes da hora: afastamento na hora",
       tipoPrazo: "legal",
       descricao: "Se o parto for antecipado, o afastamento é imediato. Você avisa a empresa o quanto antes e entrega o documento depois.",
@@ -137,6 +152,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sem-dispensa-ate-1-mes-depois-da-licenca",
       titulo: "Sem dispensa até 1 mês depois da licença",
       tipoPrazo: "legal",
       descricao: "A empresa não pode dispensar sem justa causa do início da licença até 1 mês depois do fim dela. Se o contrato for encerrado depois do aviso e antes de a licença começar, impedindo a licença, a lei manda indenizar em dobro esse período.",
@@ -145,6 +161,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ferias-logo-depois-da-licenca",
       titulo: "Férias logo depois da licença",
       tipoPrazo: "legal",
       descricao: "Você pode emendar as férias no fim da licença, se avisar com pelo menos 30 dias antes da data esperada do parto ou do termo de guarda. No parto antecipado, esse aviso é dispensado.",
@@ -153,6 +170,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-licenca-sem-trabalho-pago-e-cuidando-da-crianca",
       titulo: "Na licença, sem trabalho pago e cuidando da criança",
       tipoPrazo: "sem_prazo",
       descricao: "Durante o afastamento, você não pode ter atividade remunerada e participa dos cuidados e da convivência com a criança. A lei prevê suspender ou negar a licença em caso de violência doméstica ou abandono, nos termos de um regulamento.",
@@ -161,6 +179,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empregado-com-carteira-a-empresa-paga",
       titulo: "Empregado com carteira: a empresa paga",
       tipoPrazo: "sem_prazo",
       descricao: "Pro empregado, o salário-paternidade é igual à remuneração integral, proporcional aos dias. A empresa paga e depois é reembolsada, nos termos de um regulamento.",
@@ -169,6 +188,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "domestico-avulso-e-outros-segurados-a-previdencia-paga",
       titulo: "Doméstico, avulso e outros segurados: a Previdência paga",
       tipoPrazo: "sem_prazo",
       descricao: "Pro empregado doméstico, o avulso, o empregado de MEI e os demais segurados, como o contribuinte individual e o facultativo, a Previdência paga direto.",
@@ -177,6 +197,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pago-com-a-certidao-e-com-o-afastamento",
       titulo: "Pago com a certidão e com o afastamento",
       tipoPrazo: "sem_prazo",
       descricao: "O pagamento depende da certidão de nascimento, do termo de adoção ou do termo de guarda, nos termos de um regulamento, e de você se afastar do trabalho. Pode ser recebido junto com o salário-maternidade pela mesma criança.",
@@ -186,6 +207,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "5-dias-consecutivos",
       titulo: "5 dias consecutivos",
       tipoPrazo: "legal",
       descricao: "Pelo nascimento ou pela adoção de filho, o servidor federal tem licença-paternidade de 5 dias consecutivos.",
@@ -194,6 +216,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-15-dias-pedidos-em-2-dias-uteis",
       titulo: "Mais 15 dias, pedidos em 2 dias úteis",
       tipoPrazo: "regulamento",
       descricao: "A prorrogação de 15 dias é dada ao servidor que pedir no prazo de 2 dias úteis depois do nascimento ou da adoção. Ela começa no dia seguinte ao fim dos 5 dias. Na adoção, vale pra criança de até 12 anos incompletos. Durante a prorrogação, sem atividade remunerada.",
@@ -202,6 +225,7 @@ export const guiaLicencaPaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-pedido-e-no-sougov",
       titulo: "O pedido é no SouGov",
       tipoPrazo: "sem_prazo",
       descricao: "No SouGov.br, em Solicitações, \"Licença Gestante / Paternidade / Adotante\", você informa a data do nascimento e o app já marca a prorrogação de 15 dias. Anexe a certidão de nascimento ou o aviso de nascimento.",

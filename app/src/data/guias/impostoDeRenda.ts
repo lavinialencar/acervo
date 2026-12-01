@@ -15,6 +15,7 @@ export const guiaImpostoDeRenda: Guia = {
   resumo: "Quem é obrigado a declarar depende do que você recebeu e do que tinha no ano anterior, não da idade. As regras mudam todo ano: aqui estão as da declaração de 2026, sobre o ano de 2025, e o que já está na lei pra declaração de 2027.",
   passos: [
     {
+      id: "renda-acima-de-r-35-584-00-no-ano",
       titulo: "Renda acima de R$ 35.584,00 no ano",
       tipoPrazo: "regulamento",
       descricao: "Era obrigado quem recebeu em 2025 mais de R$ 35.584,00 em rendimentos tributáveis, como salário, aposentadoria e aluguel. Também quem recebeu mais de R$ 200.000,00 em rendimentos isentos, não tributáveis ou tributados só na fonte, como FGTS, indenização trabalhista e pensão alimentícia.",
@@ -23,6 +24,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "bens-acima-de-r-800-000-00-ou-venda-com-lucro",
       titulo: "Bens acima de R$ 800.000,00 ou venda com lucro",
       tipoPrazo: "regulamento",
       descricao: "Também era obrigado quem tinha, em 31/12/2025, bens e direitos que somavam mais de R$ 800.000,00, e quem vendeu algum bem com ganho de capital sujeito a imposto, em qualquer mês de 2025. Na bolsa de valores, quem vendeu mais de R$ 40.000,00 no ano ou teve ganho líquido sujeito a imposto.",
@@ -31,6 +33,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "outros-casos-rural-mudanca-pro-brasil-e-exterior",
       titulo: "Outros casos: rural, mudança pro Brasil e exterior",
       tipoPrazo: "regulamento",
       descricao: "A lista de 2026 inclui ainda atividade rural com receita bruta acima de R$ 177.920,00, quem passou a morar no Brasil em 2025 e continuava aqui em 31 de dezembro, quem usou a isenção na venda de imóvel residencial com compra de outro em até 180 dias, e quem tem aplicação, empresa controlada, trust ou lucros no exterior.",
@@ -39,6 +42,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "dependente-de-outra-pessoa-nao-declara-a-parte",
       titulo: "Dependente de outra pessoa não declara à parte",
       tipoPrazo: "regulamento",
       descricao: "Quem entrou como dependente na declaração de outra pessoa, com seus rendimentos e bens informados lá, fica dispensado, mesmo cumprindo um critério. A exceção é quem deixou de ser dependente durante o ano. Todo dependente precisa ter CPF.",
@@ -47,6 +51,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "idade-doenca-grave-e-empresa-nao-decidem-sozinhas",
       titulo: "Idade, doença grave e empresa não decidem sozinhas",
       tipoPrazo: "sem_prazo",
       descricao: "Não existe idade que obrigue ou dispense. Ter doença grave também não dispensa, mesmo com a isenção. E ser titular ou sócio de empresa não obriga, por si só: o que vale são os critérios do ano.",
@@ -55,6 +60,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mei-o-que-e-isento-e-o-que-nao-e",
       titulo: "MEI: o que é isento e o que não é",
       tipoPrazo: "sem_prazo",
       descricao: "O lucro do MEI é isento de imposto até um limite: um percentual da receita bruta fixado em lei, salvo se a contabilidade mostrar lucro maior. Pró-labore, aluguel e pagamento por serviço prestado não entram nessa isenção. Quem é MEI declara se cumprir um dos critérios do ano.",
@@ -63,6 +69,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-nao-e-obrigado-pode-declarar",
       titulo: "Quem não é obrigado pode declarar",
       tipoPrazo: "sem_prazo",
       descricao: "Dá pra entregar a declaração mesmo sem ser obrigado. Só não pode aparecer em duas declarações do mesmo ano, como titular numa e dependente noutra, salvo quando a dependência mudou no ano.",
@@ -71,6 +78,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-prazo-de-2026-foi-de-23-03-a-29-05",
       titulo: "O prazo de 2026 foi de 23/03 a 29/05",
       tipoPrazo: "regulamento",
       descricao: "A declaração de 2026 podia ser entregue de 23 de março a 29 de maio de 2026, até 23h59min59s, horário de Brasília. Estar viajando no último dia não prorroga o prazo. Entregar é gratuito, pelo Meu Imposto de Renda, pelo programa da Receita ou pelo app.",
@@ -79,6 +87,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-multa-por-atraso-a-regra",
       titulo: "A multa por atraso: a regra",
       tipoPrazo: "regulamento",
       descricao: "Quem era obrigado e entregou depois do prazo paga multa de 1% por mês de atraso sobre o imposto devido, mesmo que já pago, com mínimo de R$ 165,74 e máximo de 20% do imposto devido. Sem imposto devido, a multa é de R$ 165,74. Esses são os valores da declaração de 2026. Quem não era obrigado não paga multa. A gente não calcula o seu valor.",
@@ -87,6 +96,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "como-entregar-a-declaracao-atrasada",
       titulo: "Como entregar a declaração atrasada",
       tipoPrazo: "regulamento",
       descricao: "Baixe no site da Receita o programa do ano que ficou pra trás, preencha com as regras daquele ano e envie pela internet, pelo próprio programa ou pelo Meu Imposto de Renda. Também dá pra entregar numa unidade da Receita, em mídia removível. Banco não recebe declaração. Se a multa não for paga no vencimento, ela é descontada da restituição.",
@@ -95,6 +105,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "errou-da-pra-corrigir-por-5-anos",
       titulo: "Errou? Dá pra corrigir por 5 anos",
       tipoPrazo: "regulamento",
       descricao: "A declaração retificadora corrige a original e não tem multa por atraso. O direito de retificar acaba em 5 anos. O começo dessa contagem depende de ter havido imposto pago durante o ano, como carnê-leão ou imposto retido.",
@@ -103,6 +114,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "desde-janeiro-de-2026-ate-r-5-mil-por-mes-imposto-zero",
       titulo: "Desde janeiro de 2026: até R$ 5 mil por mês, imposto zero",
       tipoPrazo: "legal",
       descricao: "Desde janeiro de 2026, quem recebe até R$ 5.000,00 por mês em rendimentos tributáveis tem uma redução que zera o imposto do mês. Entre R$ 5.000,01 e R$ 7.350,00, a redução é parcial e diminui conforme a renda sobe. Acima de R$ 7.350,00, não há redução. A regra vale também pro 13º salário.",
@@ -111,6 +123,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "na-declaracao-de-2027-ate-r-60-mil-no-ano",
       titulo: "Na declaração de 2027: até R$ 60 mil no ano",
       tipoPrazo: "legal",
       descricao: "Na declaração de 2027, sobre o ano de 2026, quem teve até R$ 60.000,00 de rendimentos tributáveis no ano tem uma redução que zera o imposto anual. De R$ 60.000,01 a R$ 88.200,00, a redução é parcial. Acima de R$ 88.200,00, não há redução.",
@@ -119,6 +132,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-de-uma-renda-pode-deixar-imposto-pra-declaracao",
       titulo: "Mais de uma renda pode deixar imposto pra declaração",
       tipoPrazo: "sem_prazo",
       descricao: "Segundo o Ministério da Fazenda, quem tem mais de uma fonte de renda precisa complementar o imposto na declaração anual, mesmo que cada renda, sozinha, fique abaixo de R$ 5 mil por mês.",
@@ -127,6 +141,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "renda-acima-de-r-600-mil-no-ano-imposto-minimo",
       titulo: "Renda acima de R$ 600 mil no ano: imposto mínimo",
       tipoPrazo: "legal",
       descricao: "A partir da declaração de 2027, quem somar mais de R$ 600.000,00 de rendimentos em 2026, contando também os isentos e os tributados só na fonte, fica sujeito a uma tributação mínima. A lei lista o que fica fora dessa conta. A gente não calcula esse imposto.",
@@ -135,6 +150,7 @@ export const guiaImpostoDeRenda: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aposentadoria-com-doenca-grave-e-isenta-com-laudo-oficial",
       titulo: "Aposentadoria com doença grave é isenta, com laudo oficial",
       tipoPrazo: "sem_prazo",
       descricao: "Aposentadoria, reforma e pensão de quem tem uma das doenças graves listadas em lei são isentas de imposto. A doença precisa ser comprovada por laudo pericial de serviço médico oficial da União, do estado, do Distrito Federal ou do município. A isenção não dispensa de entregar a declaração.",

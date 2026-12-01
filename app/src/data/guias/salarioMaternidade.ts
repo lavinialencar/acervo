@@ -15,6 +15,7 @@ export const guiaSalarioMaternidade: Guia = {
   resumo: "É o benefício de 120 dias de quem se afasta do trabalho por parto, adoção ou guarda pra adoção. A empresa paga a empregada com carteira; o INSS paga as demais. Desde 2024, por uma decisão do STF que o INSS aplica, nenhuma segurada precisa de carência. O valor aparece no Meu INSS: a gente não faz essa conta.",
   passos: [
     {
+      id: "120-dias-por-parto-adocao-ou-guarda-pra-adocao",
       titulo: "120 dias, por parto, adoção ou guarda pra adoção",
       tipoPrazo: "legal",
       descricao: "A lei garante 120 dias à segurada do INSS, com começo entre 28 dias antes do parto e o dia do parto. Também tem direito quem adota ou obtém guarda judicial pra fins de adoção de criança, seja homem ou mulher.",
@@ -23,6 +24,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-pode-pedir-cada-tipo-de-segurada",
       titulo: "Quem pode pedir: cada tipo de segurada",
       tipoPrazo: "sem_prazo",
       descricao: "A página do INSS lista: empregada, inclusive a empregada de MEI; empregada doméstica; trabalhadora avulsa; contribuinte individual, que trabalha por conta própria; facultativa; segurada especial, do trabalho rural; e a desempregada que ainda mantém a qualidade de segurada.",
@@ -31,6 +33,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "precisa-se-afastar-do-trabalho",
       titulo: "Precisa se afastar do trabalho",
       tipoPrazo: "sem_prazo",
       descricao: "O benefício depende de você se afastar do trabalho ou da atividade. Quem continua trabalhando pode ter o benefício suspenso.",
@@ -39,6 +42,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mae-com-menos-de-16-anos-tambem-recebe",
       titulo: "Mãe com menos de 16 anos também recebe",
       tipoPrazo: "regulamento",
       descricao: "Pela norma do INSS, a mãe com menos de 16 anos recebe o salário-maternidade se cumprir os demais requisitos. A regra vem de uma ação civil pública.",
@@ -47,6 +51,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nenhuma-segurada-precisa-de-carencia",
       titulo: "Nenhuma segurada precisa de carência",
       tipoPrazo: "regulamento",
       descricao: "A norma do INSS põe o salário-maternidade na lista do que independe de carência, pra todas as categorias. Vale pros pedidos feitos desde 5 de abril de 2024 e pros que esperavam análise nessa data, qualquer que seja a data do parto. A regra antiga, de 10 contribuições pra contribuinte individual, facultativa e segurada especial, foi revogada.",
@@ -55,6 +60,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-o-stf-decidiu",
       titulo: "O que o STF decidiu",
       tipoPrazo: "sem_prazo",
       descricao: "Em 21 de março de 2024, o Supremo declarou inconstitucional a carência que a lei exigia pro salário-maternidade, de 10 contribuições, no julgamento da ADI 2.110. É uma decisão de tribunal, não um prazo da lei. A norma do INSS conta o efeito a partir de 5 de abril de 2024, data em que a decisão foi publicada.",
@@ -63,6 +69,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ainda-precisa-ter-a-qualidade-de-segurada",
       titulo: "Ainda precisa ter a qualidade de segurada",
       tipoPrazo: "sem_prazo",
       descricao: "Sem carência não quer dizer sem vínculo com o INSS. A página do INSS diz que a qualidade de segurada continua sendo comprovada. Quem parou de contribuir mantém essa qualidade por um tempo, o período de graça, explicado mais abaixo.",
@@ -71,6 +78,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-pagina-de-servico-do-gov-br-ainda-fala-em-10-meses",
       titulo: "A página de serviço do gov.br ainda fala em 10 meses",
       tipoPrazo: "sem_prazo",
       descricao: "As páginas dos serviços de salário-maternidade urbano e rural no gov.br, modificadas em agosto de 2026, ainda pedem 10 meses de contribuição da contribuinte individual, da facultativa e da segurada especial. A norma do INSS em vigor diz que não se exige carência de nenhuma segurada.",
@@ -79,6 +87,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pedido-negado-antes-por-falta-de-carencia",
       titulo: "Pedido negado antes por falta de carência",
       tipoPrazo: "regulamento",
       descricao: "A norma do INSS registra que os pedidos concluídos até 9 de julho de 2025 tiveram a carência exigida. Pros pedidos novos desde 5 de abril de 2024, a isenção vale qualquer que seja a data do parto, e o salário-maternidade pode ser pedido em até 5 anos do parto.",
@@ -87,6 +96,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empregada-com-carteira-a-empresa-paga",
       titulo: "Empregada com carteira: a empresa paga",
       tipoPrazo: "sem_prazo",
       descricao: "A empresa paga o salário-maternidade da empregada e depois desconta das contribuições que deve ao INSS. O pedido é feito na própria empresa.",
@@ -95,6 +105,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-inss-paga-direto-as-demais",
       titulo: "O INSS paga direto às demais",
       tipoPrazo: "sem_prazo",
       descricao: "O INSS paga direto à empregada doméstica, à trabalhadora avulsa, à empregada de MEI, à contribuinte individual, à facultativa, à segurada especial, a quem adota ou tem guarda pra adoção e a quem está no período de graça. Pela norma do INSS, também à empregada intermitente e à de jornada parcial que ganha abaixo do mínimo de contribuição.",
@@ -103,6 +114,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-valor-a-regra-sem-a-conta",
       titulo: "O valor: a regra, sem a conta",
       tipoPrazo: "sem_prazo",
       descricao: "Empregada e avulsa: a remuneração integral. Doméstica: o último salário de contribuição. Segurada especial: um salário mínimo; se ela contribui como facultativa, vale a regra seguinte. Contribuinte individual, facultativa e desempregada: um doze avos da soma dos 12 últimos salários de contribuição, num período de até 15 meses. Pra doméstica, segurada especial, contribuinte individual, facultativa e desempregada, a lei garante pelo menos um salário mínimo. O valor do seu benefício aparece no Meu INSS.",
@@ -111,6 +123,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "tem-13-pago-com-a-ultima-parcela",
       titulo: "Tem 13º, pago com a última parcela",
       tipoPrazo: "regulamento",
       descricao: "O salário-maternidade dá direito ao abono anual, o 13º do INSS. Pela norma do INSS, a parte do 13º referente ao período do benefício é paga junto com a última parcela.",
@@ -119,6 +132,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-mei-e-contribuinte-individual",
       titulo: "A MEI é contribuinte individual",
       tipoPrazo: "sem_prazo",
       descricao: "Pra norma do INSS, a dona de um MEI é segurada contribuinte individual. Ela pede o salário-maternidade direto no INSS e, desde abril de 2024, não precisa de carência.",
@@ -127,6 +141,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empregada-de-um-mei-pede-no-inss-nao-na-empresa",
       titulo: "Empregada de um MEI pede no INSS, não na empresa",
       tipoPrazo: "sem_prazo",
       descricao: "Quem trabalha com carteira pra um MEI pede o salário-maternidade direto no INSS. É a lei que manda o INSS pagar nesse caso.",
@@ -135,6 +150,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contribuicao-paga-em-atraso",
       titulo: "Contribuição paga em atraso",
       tipoPrazo: "regulamento",
       descricao: "Pra contribuinte individual, inclusive a MEI, e pra facultativa, a norma do INSS conta a contribuição paga em atraso pra manter a qualidade de segurada, desde que o pagamento seja feito antes do parto. Pra contribuinte individual, vale mesmo se a qualidade já tinha sido perdida; pra facultativa, não.",
@@ -143,6 +159,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "ate-12-meses-depois-de-parar-de-contribuir",
       titulo: "Até 12 meses depois de parar de contribuir",
       tipoPrazo: "legal",
       descricao: "A lei mantém a qualidade de segurada por até 12 meses depois que as contribuições param. Vira 24 meses pra quem pagou mais de 120 contribuições sem perder a qualidade, e soma mais 12 meses pra quem comprova o desemprego. A norma do INSS aceita como prova o registro no Sine ou o seguro-desemprego recebido. Pra facultativa, o período é de 6 meses.",
@@ -151,6 +168,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-inss-paga-seja-qual-for-o-motivo-da-saida",
       titulo: "O INSS paga, seja qual for o motivo da saída",
       tipoPrazo: "regulamento",
       descricao: "No período de graça, o INSS paga direto, qualquer que seja o motivo do fim do contrato. Pela norma do INSS, isso vale pros pedidos feitos desde 1º de julho de 2020.",
@@ -159,6 +177,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "comeca-no-dia-do-parto",
       titulo: "Começa no dia do parto",
       tipoPrazo: "regulamento",
       descricao: "Pra quem está no período de graça, o benefício começa no nascimento, não 28 dias antes. O pedido é no INSS, com a certidão de nascimento.",
@@ -168,6 +187,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "120-dias-pagos-pelo-inss",
       titulo: "120 dias, pagos pelo INSS",
       tipoPrazo: "legal",
       descricao: "Quem adota ou obtém guarda judicial pra adoção recebe 120 dias, pagos direto pelo INSS. Pela norma do INSS, a criança tem até 12 anos incompletos, e o benefício começa no trânsito em julgado da adoção ou, na guarda, na data do termo ou da liminar.",
@@ -176,6 +196,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "um-beneficio-so-por-adocao",
       titulo: "Um benefício só por adoção",
       tipoPrazo: "sem_prazo",
       descricao: "Só um dos adotantes recebe, mesmo que haja mais de uma criança no mesmo processo. Ter a mãe biológica recebido o benefício no nascimento não impede o de quem adota.",
@@ -184,6 +205,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-termo-de-guarda-tem-de-dizer-que-e-pra-adocao",
       titulo: "O termo de guarda tem de dizer que é pra adoção",
       tipoPrazo: "regulamento",
       descricao: "Pela norma do INSS, não há pagamento se o termo de guarda não diz que é pra fins de adoção, ou se só tem o nome do cônjuge ou companheiro. Se o termo foi tirado dos autos de adoção, a guarda vale como guarda pra adoção.",
@@ -193,6 +215,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "internacao-de-mais-de-2-semanas-120-dias-depois-da-alta",
       titulo: "Internação de mais de 2 semanas: 120 dias depois da alta",
       tipoPrazo: "legal",
       descricao: "Se a mãe ou o bebê fica internado mais de 2 semanas por complicação ligada ao parto, o benefício vale durante a internação e por mais 120 dias depois da alta, descontado o que já foi recebido antes do parto.",
@@ -201,6 +224,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "sindrome-congenita-do-virus-zika-mais-60-dias",
       titulo: "Síndrome congênita do vírus Zika: mais 60 dias",
       tipoPrazo: "legal",
       descricao: "No nascimento, na adoção ou na guarda de criança com deficiência permanente causada pela síndrome congênita associada ao vírus Zika, o benefício é prorrogado por 60 dias.",
@@ -209,6 +233,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "mais-2-semanas-com-atestado-em-caso-excepcional",
       titulo: "Mais 2 semanas, com atestado, em caso excepcional",
       tipoPrazo: "regulamento",
       descricao: "Pela norma do INSS, o começo e o fim podem ser estendidos em até 2 semanas, com atestado médico avaliado pela perícia, quando há risco pra vida do bebê ou da mãe. No período de graça, só a extensão depois do fim.",
@@ -217,6 +242,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "aborto-nao-criminoso-2-semanas-natimorto-120-dias",
       titulo: "Aborto não criminoso: 2 semanas; natimorto: 120 dias",
       tipoPrazo: "regulamento",
       descricao: "No aborto não criminoso, comprovado por atestado médico, são 2 semanas a partir da data do aborto. No caso de natimorto, são 120 dias.",
@@ -225,6 +251,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "gemeos-um-beneficio-dois-empregos-um-por-emprego",
       titulo: "Gêmeos: um benefício; dois empregos: um por emprego",
       tipoPrazo: "regulamento",
       descricao: "Na gravidez de mais de um bebê, o benefício é um só. Quem tem dois empregos ou atividades ao mesmo tempo recebe um salário-maternidade por emprego ou atividade.",
@@ -233,6 +260,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "nao-junta-com-o-auxilio-por-incapacidade",
       titulo: "Não junta com o auxílio por incapacidade",
       tipoPrazo: "sem_prazo",
       descricao: "A lei não deixa receber salário-maternidade e auxílio-doença ao mesmo tempo. Pela norma do INSS, quem está no auxílio e pede o salário-maternidade tem o auxílio suspenso na véspera do começo do salário-maternidade. Se a incapacidade continuar depois, há nova perícia.",
@@ -241,6 +269,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "se-a-mae-ou-quem-tinha-o-beneficio-falecer",
       titulo: "Se a mãe, ou quem tinha o benefício, falecer",
       tipoPrazo: "legal",
       descricao: "Até 31/12/2026, o benefício passa ao cônjuge ou companheiro que tenha a qualidade de segurado, pelo tempo que faltava, pago pelo INSS. Não vale se a criança falecer ou for abandonada. O pedido tem de ser feito até o último dia do benefício original. A partir de 1º/01/2027, a lei manda pagar à pessoa que assumir legalmente as responsabilidades pela criança.",
@@ -249,6 +278,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "empregada-de-empresa-pede-na-empresa",
       titulo: "Empregada de empresa: pede na empresa",
       tipoPrazo: "sem_prazo",
       descricao: "A empregada pede na empresa, a partir de 28 dias antes do parto, com atestado médico, ou a partir do parto, com a certidão de nascimento ou de natimorto.",
@@ -258,6 +288,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "as-demais-no-meu-inss-pela-internet",
       titulo: "As demais: no Meu INSS, pela internet",
       tipoPrazo: "sem_prazo",
       descricao: "No Meu INSS, procure \"Salário-maternidade urbano\" ou, pra segurada especial, \"Salário-maternidade rural\", e siga as orientações. Precisa de conta gov.br. O pedido é gratuito e não precisa ir ao INSS, salvo se pedirem comprovação. A resposta aparece em \"Consultar pedidos\". Se o sistema estiver fora do ar, ligue 135.",
@@ -267,6 +298,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "prazo-pra-pedir-ate-5-anos-do-parto",
       titulo: "Prazo pra pedir: até 5 anos do parto",
       tipoPrazo: "regulamento",
       descricao: "Pela norma do INSS, o salário-maternidade pode ser pedido em até 5 anos do parto, da adoção ou da guarda. Uma medida provisória de 2019 chegou a criar um prazo de 180 dias, mas não virou lei, e a própria norma do INSS diz que ele não teve efeito. A exceção é o pedido do cônjuge quando a mãe falece, que tem prazo próprio.",
@@ -275,6 +307,7 @@ export const guiaSalarioMaternidade: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-inss-tem-30-dias-pra-conceder",
       titulo: "O INSS tem 30 dias pra conceder",
       tipoPrazo: "legal",
       descricao: "Desde maio de 2026, quando o INSS paga direto, ele tem até 30 dias, contados do pedido, pra conceder. Se passar disso, o benefício é concedido de forma provisória e automática, e o INSS analisa depois. Confirmados os requisitos, vira definitivo; se não, para na hora. O que foi recebido no provisório não é devolvido, salvo má-fé comprovada.",

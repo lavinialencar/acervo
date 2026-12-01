@@ -16,6 +16,7 @@ export const guiaAposentadoria: Guia = {
   resumo: 'O que cada modalidade de aposentadoria exige em tese, sem dizer quando você pode se aposentar.',
   passos: [
     {
+      id: 'modalidades-hoje-no-inss',
       titulo: 'Modalidades hoje no INSS',
       tipoPrazo: 'regulamento',
       descricao: 'Existem, entre outras: Aposentadoria Especial, por Idade (rural e urbana), por Idade da Pessoa com Deficiência, por Incapacidade Permanente, e Aposentadoria Programada.',
@@ -24,6 +25,7 @@ export const guiaAposentadoria: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'regra-permanente-aposentadoria-por-idade',
       titulo: 'Regra permanente, aposentadoria por idade',
       tipoPrazo: 'legal',
       descricao: 'Mulher com 62 anos e 15 anos de contribuição; homem com 65 anos e 20 anos de contribuição. A carência (180 contribuições mensais) é piso igual pros dois sexos, e pra mulher coincide com o tempo mínimo.',
@@ -32,6 +34,7 @@ export const guiaAposentadoria: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'regras-de-transicao-quem-ja-contribuia-antes-de-2019',
       titulo: 'Regras de transição, quem já contribuía antes de 2019',
       tipoPrazo: 'legal',
       descricao: 'Por pontos: 93 (mulher) ou 103 (homem) em 2026. Por idade mínima progressiva: 59 anos e 6 meses (mulher) ou 64 anos e 6 meses (homem) em 2026. Esses números sobem todo 1º de janeiro.',
@@ -40,6 +43,7 @@ export const guiaAposentadoria: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'aposentadoria-por-incapacidade-permanente',
       titulo: 'Aposentadoria por incapacidade permanente',
       tipoPrazo: 'legal',
       descricao: 'Exige incapacidade total e permanente, atestada por perícia, mais 12 contribuições de carência (dispensada em caso de acidente ou doença profissional). Adicional de 25% pra quem precisa de ajuda permanente de outra pessoa.',
@@ -48,6 +52,7 @@ export const guiaAposentadoria: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'simulador-oficial-pra-consultar-o-seu-caso',
       titulo: 'Simulador oficial, pra consultar o seu caso',
       tipoPrazo: 'sem_prazo',
       descricao: 'O "Simular Aposentadoria" no Meu INSS usa os seus dados reais e diz quanto falta ou se você já cumpre os requisitos. É gratuito e exige conta gov.br. O resultado é só informativo, não garante o direito.',
@@ -56,6 +61,7 @@ export const guiaAposentadoria: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'prazo-do-inss-pra-decidir-regra-geral',
       titulo: 'Prazo do INSS pra decidir, regra geral',
       tipoPrazo: 'legal',
       descricao: 'Concluída a instrução do processo, a Administração tem até 30 dias pra decidir, prorrogáveis por mais 30 com justificativa. Não achamos, na parte lida da Lei 8.213/1991, prazos específicos de 90/45/60 dias por tipo de benefício.',
@@ -65,6 +71,7 @@ export const guiaAposentadoria: Guia = {
       naoVerificado: true,
     },
     {
+      id: 'prazo-de-pagamento-do-primeiro-beneficio',
       titulo: 'Prazo de pagamento do primeiro benefício',
       tipoPrazo: 'legal',
       descricao: 'Depois de aprovado o pedido, o primeiro pagamento sai em até 45 dias da apresentação dos documentos. Esse prazo é de pagamento, não de decisão sobre o pedido.',

@@ -14,6 +14,7 @@ export const guiaSinistro: Guia = {
     'O que fazer e em quanto tempo depois de um sinistro de seguro: aviso, prazos da seguradora e o que guardar por caso.',
   passos: [
     {
+      id: 'proteger-pessoas-e-reduzir-o-dano',
       titulo: 'Proteger pessoas e reduzir o dano',
       tipoPrazo: 'legal',
       descricao:
@@ -23,6 +24,7 @@ export const guiaSinistro: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'avisar-a-seguradora',
       titulo: 'Avisar a seguradora',
       tipoPrazo: 'legal',
       descricao:
@@ -31,6 +33,7 @@ export const guiaSinistro: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'nao-mexer-no-local',
       titulo: 'Não mexer no local',
       tipoPrazo: 'legal',
       descricao: 'Preservar o local e as evidências até a seguradora orientar, salvo o necessário para conter o dano.',
@@ -38,6 +41,7 @@ export const guiaSinistro: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'esperar-a-resposta-sobre-cobertura',
       titulo: 'Esperar a resposta sobre cobertura',
       tipoPrazo: 'legal',
       descricao:
@@ -46,6 +50,7 @@ export const guiaSinistro: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'receber-o-pagamento',
       titulo: 'Receber o pagamento',
       tipoPrazo: 'legal',
       descricao:
@@ -54,6 +59,7 @@ export const guiaSinistro: Guia = {
       consultadoEm: '2026-10-05',
     },
     {
+      id: 'se-a-seguradora-recusar',
       titulo: 'Se a seguradora recusar',
       tipoPrazo: 'legal',
       descricao:

@@ -16,6 +16,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
   perguntaData: "Quando o cartório te intimou?",
   passos: [
     {
+      id: "o-contrato-do-banco-vale-como-escritura",
       titulo: "O contrato do banco vale como escritura",
       tipoPrazo: "sem_prazo",
       descricao: "Nos contratos da lei da alienação fiduciária, inclusive os que transferem o imóvel, a lei permite usar escritura pública ou contrato particular com efeito de escritura pública.",
@@ -24,6 +25,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "so-vira-dono-depois-do-registro",
       titulo: "Só vira dono depois do registro",
       tipoPrazo: "sem_prazo",
       descricao: "Pela lei, a propriedade só passa pro comprador com o registro no Registro de Imóveis. Enquanto o título não é registrado, o vendedor continua sendo tratado como dono. A garantia do banco também só existe depois do registro do contrato.",
@@ -32,6 +34,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-cartorio-tem-10-dias-pra-registrar",
       titulo: "O cartório tem 10 dias pra registrar",
       tipoPrazo: "legal",
       descricao: "Depois que o título é protocolado, o cartório tem 10 dias pra registrar ou pra devolver com as exigências. Alguns casos têm 5 dias, como a escritura de compra e venda sem cláusulas especiais e o documento eletrônico enviado pelo Serp, quando não há exigência nem custa pendente. O registro é feito no cartório da cidade onde fica o imóvel.",
@@ -40,6 +43,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "exigencia-do-cartorio-20-dias-pra-resolver",
       titulo: "Exigência do cartório: 20 dias pra resolver",
       tipoPrazo: "legal",
       descricao: "Se faltar algo, o cartório tem de dizer por escrito, de uma vez só e de forma clara, dentro daquele mesmo prazo. Se a exigência não for atendida em 20 dias do lançamento no protocolo, a prenotação, que é o lançamento no protocolo, perde o efeito.",
@@ -48,6 +52,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-itbi-e-da-prefeitura",
       titulo: "O ITBI é da prefeitura",
       tipoPrazo: "sem_prazo",
       descricao: "O imposto sobre a transmissão do imóvel, o ITBI, é dos municípios, pela Constituição. Alíquota e prazo de pagamento mudam de cidade pra cidade. A gente não calcula: confira na prefeitura da cidade onde fica o imóvel.",
@@ -56,6 +61,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-analise-e-o-contrato-sao-com-o-banco",
       titulo: "A análise e o contrato são com o banco",
       tipoPrazo: "sem_prazo",
       descricao: "No Minha Casa, Minha Vida financiado não há inscrição nem sorteio. A família escolhe um imóvel que atenda às exigências do financiamento e vai a um banco habilitado, que faz a análise de crédito. O contrato é assinado direto entre a família e o banco.",
@@ -64,6 +70,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-pode-financiar-pelo-minha-casa-minha-vida",
       titulo: "Quem pode financiar pelo Minha Casa, Minha Vida",
       tipoPrazo: "sem_prazo",
       descricao: "Na área urbana, a linha financiada atende família com renda bruta de até R$ 13 mil por mês, pelas faixas de 2026. Não pode ter outro financiamento ativo do Sistema Financeiro da Habitação nem ser dono de outro imóvel no lugar onde mora ou vai morar. Auxílio-doença, auxílio-acidente, seguro-desemprego, BPC e Bolsa Família não entram na conta da renda.",
@@ -72,6 +79,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "faixa-1-inscricao-e-documentos-na-prefeitura",
       titulo: "Faixa 1: inscrição e documentos na prefeitura",
       tipoPrazo: "sem_prazo",
       descricao: "A linha subsidiada, pra renda de até R$ 3.200,00 por mês, tem inscrição no cadastro habitacional da prefeitura ou do estado. É lá que se sabe se as inscrições estão abertas e quais documentos são pedidos.",
@@ -80,6 +88,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fgts-na-compra-3-anos-de-trabalho-com-fgts",
       titulo: "FGTS na compra: 3 anos de trabalho com FGTS",
       tipoPrazo: "legal",
       descricao: "Dá pra usar o FGTS no preço da moradia própria com pelo menos 3 anos de trabalho com FGTS, somando empresas, numa compra que caiba nas condições do Sistema Financeiro da Habitação. O FGTS só pode ser usado pra comprar um único imóvel.",
@@ -88,6 +97,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quando-nao-da-pra-usar",
       titulo: "Quando não dá pra usar",
       tipoPrazo: "legal",
       descricao: "Não dá quando você já é dono ou promitente comprador de imóvel na cidade onde mora, ou já tem financiamento do Sistema Financeiro da Habitação em qualquer lugar do país. A lei também permite o uso fora desse sistema, com os mesmos limites e as regras do Conselho Curador do FGTS.",
@@ -96,6 +106,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fgts-nas-parcelas-ou-pra-quitar",
       titulo: "FGTS nas parcelas ou pra quitar",
       tipoPrazo: "legal",
       descricao: "No financiamento do Sistema Financeiro da Habitação, o FGTS pode pagar parte das prestações, com 3 anos de trabalho com FGTS, por no mínimo 12 meses e até 80% de cada prestação. Também pode amortizar ou quitar o saldo devedor, com intervalo mínimo de 2 anos entre um uso e outro.",
@@ -104,6 +115,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "pagar-antes-reduz-os-juros",
       titulo: "Pagar antes reduz os juros",
       tipoPrazo: "sem_prazo",
       descricao: "Você pode antecipar o pagamento da dívida, toda ou em parte, e os juros e demais acréscimos caem na mesma proporção. É um direito do consumidor.",
@@ -112,6 +124,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "multa-por-atraso-no-maximo-2",
       titulo: "Multa por atraso: no máximo 2%",
       tipoPrazo: "sem_prazo",
       descricao: "No financiamento ao consumidor, a multa por atraso não pode passar de 2% do valor da prestação. A gente não calcula valor.",
@@ -120,6 +133,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "carencia-o-prazo-do-contrato-ou-15-dias",
       titulo: "Carência: o prazo do contrato, ou 15 dias",
       tipoPrazo: "legal",
       descricao: "O contrato pode fixar um prazo de carência depois do vencimento, e só depois dele sai a intimação. Se o contrato não fixar, a carência é de 15 dias.",
@@ -128,6 +142,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "intimacao-15-dias-pra-pagar-no-cartorio",
       titulo: "Intimação: 15 dias pra pagar no cartório",
       tipoPrazo: "legal",
       descricao: "O cartório de imóveis intima você, a pedido do banco, a pagar em 15 dias as parcelas vencidas e as que vencerem até o pagamento, com juros, multa, encargos, tributos, condomínio e despesas da cobrança. Pagando no cartório, o contrato continua.",
@@ -137,6 +152,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       prazoDiasAPartirDoEvento: 15,
     },
     {
+      id: "imovel-residencial-mais-30-dias",
       titulo: "Imóvel residencial: mais 30 dias",
       tipoPrazo: "legal",
       descricao: "No financiamento pra comprar ou construir o imóvel residencial do devedor, a consolidação, que passa a propriedade pro banco, só é averbada 30 dias depois do fim do prazo de 15 dias. Até essa averbação, ainda dá pra pagar as parcelas vencidas e as despesas, e o contrato continua.",
@@ -145,6 +161,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "leilao-em-60-dias-e-direito-de-preferencia",
       titulo: "Leilão em 60 dias e direito de preferência",
       tipoPrazo: "legal",
       descricao: "Com a propriedade consolidada, o banco faz o leilão em até 60 dias do registro da consolidação. Se o primeiro leilão não alcançar o valor do imóvel, há um segundo nos 15 dias seguintes. Até o segundo leilão, você tem preferência pra comprar o imóvel pelo valor da dívida, somado a despesas, seguro, encargos, condomínio e tributos.",
@@ -153,6 +170,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "o-que-sobrar-do-leilao-volta-pra-voce-em-5-dias",
       titulo: "O que sobrar do leilão volta pra você em 5 dias",
       tipoPrazo: "legal",
       descricao: "Se o imóvel for vendido no leilão por mais do que a dívida, as despesas e os encargos, o banco entrega a diferença em até 5 dias depois da venda, com a indenização de benfeitorias.",
@@ -161,6 +179,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contemplacao-por-sorteio-ou-por-lance",
       titulo: "Contemplação: por sorteio ou por lance",
       tipoPrazo: "sem_prazo",
       descricao: "O crédito é liberado na contemplação, por sorteio ou por lance, como o contrato prevê. Só concorre quem está em dia. O lance só é contemplado depois dos sorteios da assembleia e quando a administradora recebe o valor. A norma também permite o lance embutido, que usa parte do próprio crédito.",
@@ -169,6 +188,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-carta-de-credito-e-onde-usar",
       titulo: "A carta de crédito e onde usar",
       tipoPrazo: "sem_prazo",
       descricao: "O crédito do contemplado é o valor do bem previsto no contrato na data da assembleia, mais os rendimentos até o uso. No consórcio de imóvel, dá pra comprar imóvel pronto ou na planta, terreno, ou usar em construção ou reforma, como o contrato prever. Também dá pra quitar um financiamento seu, com a concordância da administradora.",
@@ -177,6 +197,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "a-garantia-em-regra-e-o-proprio-imovel",
       titulo: "A garantia, em regra, é o próprio imóvel",
       tipoPrazo: "sem_prazo",
       descricao: "O contrato tem de dizer, de forma clara, que garantias são pedidas pra usar o crédito. As garantias iniciais recaem sobre o bem comprado. No consórcio de imóvel, a administradora pode aceitar outro imóvel de valor suficiente.",
@@ -185,6 +206,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "desistiu-ou-parou-de-pagar-a-exclusao",
       titulo: "Desistiu ou parou de pagar: a exclusão",
       tipoPrazo: "regulamento",
       descricao: "É excluído quem avisa, de um jeito que dê pra comprovar, que não quer continuar no grupo, e quem deixa de pagar três vencimentos. Quem já foi contemplado e usou o crédito pra comprar o bem não pode ser excluído. Essas regras valem pros grupos formados a partir de 1º de julho de 2024.",
@@ -193,6 +215,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "quem-saiu-recebe-de-volta-na-contemplacao",
       titulo: "Quem saiu recebe de volta na contemplação",
       tipoPrazo: "sem_prazo",
       descricao: "Quem saiu sem ter sido contemplado recebe de volta o que pagou ao fundo comum, calculado pelo percentual que já amortizou do valor do bem na data da contemplação, mais os rendimentos. Essa devolução também depende de contemplação: quem saiu continua concorrendo. Nos grupos formados a partir de 1º/7/2024, não se cobra taxa de administração depois da saída, e a multa do contrato, se houver, tem limites e só é cobrada nessa hora.",
@@ -201,6 +224,7 @@ export const guiaFinanciamentoConsorcioImovel: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "fim-do-grupo-60-dias-pra-avisar-quem-nao-usou-o-credito",
       titulo: "Fim do grupo: 60 dias pra avisar quem não usou o crédito",
       tipoPrazo: "legal",
       descricao: "Em até 60 dias da última assembleia de contemplação, a administradora avisa quem não usou o crédito, e também quem saiu e não recebeu, que o dinheiro está disponível. O grupo é encerrado em até 120 dias da última assembleia, com prestação de contas.",

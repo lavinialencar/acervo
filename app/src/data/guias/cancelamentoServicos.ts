@@ -15,6 +15,7 @@ export const guiaCancelamentoServicos: Guia = {
   resumo: 'Telecom, TV por assinatura e o direito de arrependimento: como a lei protege quem quer cancelar.',
   passos: [
     {
+      id: 'cancelar-telecom-a-qualquer-momento',
       titulo: 'Cancelar telecom a qualquer momento',
       tipoPrazo: 'regulamento',
       descricao: 'Você pode pedir o cancelamento a qualquer hora, por qualquer canal, mesmo em atraso com os pagamentos.',
@@ -23,6 +24,7 @@ export const guiaCancelamentoServicos: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'prazo-pra-efetivar-o-cancelamento',
       titulo: 'Prazo pra efetivar o cancelamento',
       tipoPrazo: 'regulamento',
       descricao: 'Pedido com atendente tem efeito imediato. Pedido sem atendente (app, site) leva até 2 dias úteis, e nesse intervalo você ainda pode desistir do próprio pedido de cancelamento.',
@@ -31,6 +33,7 @@ export const guiaCancelamentoServicos: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'direito-de-arrependimento-7-dias',
       titulo: 'Direito de arrependimento, 7 dias',
       tipoPrazo: 'legal',
       descricao: 'Contrato fechado fora do estabelecimento comercial (telefone, site, app) pode ser desfeito em até 7 dias, sem justificar, com devolução imediata do que já foi pago.',
@@ -39,6 +42,7 @@ export const guiaCancelamentoServicos: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'como-exercer-o-arrependimento',
       titulo: 'Como exercer o arrependimento',
       tipoPrazo: 'regulamento',
       descricao: 'Pode ser pelo mesmo canal da contratação. A própria empresa, não você, tem que avisar o banco ou a operadora do cartão pra cobrança não entrar na fatura.',
@@ -47,6 +51,7 @@ export const guiaCancelamentoServicos: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'fidelidade-em-telecom-maximo-12-meses',
       titulo: 'Fidelidade em telecom, máximo 12 meses',
       tipoPrazo: 'regulamento',
       descricao: 'A multa de fidelidade é proporcional ao tempo que falta, nunca maior que o próprio benefício dado. Renovação automática sem seu consentimento expresso é vedada.',
@@ -55,6 +60,7 @@ export const guiaCancelamentoServicos: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'cancelar-tv-por-assinatura-por-telefone-ou-internet',
       titulo: 'Cancelar TV por assinatura por telefone ou internet',
       tipoPrazo: 'legal',
       descricao: 'Lei federal específica garante isso só pra TV por assinatura hoje. Pra streaming e outras assinaturas, a mesma regra ainda é só projeto de lei.',
@@ -63,6 +69,7 @@ export const guiaCancelamentoServicos: Guia = {
       consultadoEm: '2026-11-18',
     },
     {
+      id: 'reclamacao-no-consumidor-gov-br',
       titulo: 'Reclamação no consumidor.gov.br',
       tipoPrazo: 'regulamento',
       descricao: 'A empresa tem até 10 dias pra analisar e responder sua reclamação na plataforma.',
