@@ -8,7 +8,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { RootStackParamList } from '../navigation/types';
-import { marcarEvento } from '../logic/marcarEvento';
+import { contarPrazos, marcarEvento, rotuloCriarPrazos } from '../logic/marcarEvento';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
@@ -125,7 +125,7 @@ export function GuiaDetalheScreen({ route }: Props) {
                   style={({ pressed }) => [styles.botaoMarcar, { flex: 1 }, pressed && styles.botaoApertado]}
                   onPress={confirmarMarcacao}
                 >
-                  <Text style={styles.botaoMarcarTexto}>Confirmar</Text>
+                  <Text style={styles.botaoMarcarTexto}>{rotuloCriarPrazos(contarPrazos(guia))}</Text>
                 </Pressable>
               </View>
             </View>
@@ -166,7 +166,14 @@ export function GuiaDetalheScreen({ route }: Props) {
               <Text style={styles.fonteTexto}>{passo.fonte}</Text>
               <Text style={styles.fonteData}>Conferido em {formatarData(passo.consultadoEm)}</Text>
               {passo.url ? (
-                <Pressable onPress={() => Linking.openURL(passo.url!)} hitSlop={8}>
+                // 44 de altura de toque (auditoria de 30/11/2026: eram 22, e o
+                // hitSlop não vale no navegador). O nome falado diz o destino.
+                <Pressable
+                  accessibilityRole="link"
+                  accessibilityLabel={`Abrir a fonte oficial: ${passo.fonte}`}
+                  style={styles.fonteToque}
+                  onPress={() => Linking.openURL(passo.url!)}
+                >
                   <Text style={styles.fonteLink}>Abrir a fonte oficial</Text>
                 </Pressable>
               ) : null}
@@ -260,7 +267,8 @@ const styles = StyleSheet.create({
   passoDocumentos: { fontSize: 13, color: cor.fraco, marginTop: 6, lineHeight: 19 },
   fonteTexto: { fontSize: 12, color: cor.fraco, marginTop: 10, lineHeight: 17 },
   fonteData: { fontSize: 12, color: cor.fraco, marginTop: 2, fontVariant: ['tabular-nums'] },
-  fonteLink: { fontSize: 13, color: cor.no, fontFamily: fonte.semiNegrito, marginTop: 6 },
+  fonteToque: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  fonteLink: { fontSize: 13, color: cor.no, fontFamily: fonte.semiNegrito },
   aviso: { fontSize: 12, color: cor.ambarTexto, marginTop: 8, lineHeight: 17 },
   fonteOficial: { fontSize: 13, color: cor.fraco, lineHeight: 19, marginBottom: 8 },
   secao: { marginTop: 24 },

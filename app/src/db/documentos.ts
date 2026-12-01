@@ -17,6 +17,7 @@
 //   validade apaga a pendência; trocar o nome atualiza o título.
 import * as Crypto from 'expo-crypto';
 import { getDb } from './index';
+import { ordenarPorVencimento } from '../logic/validadeDocumento';
 
 export const TIPOS_DOCUMENTO = [
   'RG ou CIN',
@@ -149,7 +150,7 @@ export async function listarDocumentos(): Promise<Documento[]> {
   const db = await getDb();
   const rows = await db.getAllAsync<NoRow>("SELECT id, dados, criado_em, atualizado_em FROM nos WHERE tipo = 'documento'");
   const docs = await Promise.all(rows.map(montar));
-  return docs.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  return ordenarPorVencimento(docs);
 }
 
 export async function buscarDocumento(id: string): Promise<Documento | null> {

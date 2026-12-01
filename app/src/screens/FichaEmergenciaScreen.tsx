@@ -73,7 +73,7 @@ export function FichaEmergenciaScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
       <Text style={styles.titulo}>Ficha de emergência</Text>
       <Text style={styles.aviso}>
-        Opt-in: só liga se você quiser. O dado fica legível fora do app pra quem socorrer você, e
+        Opcional: só liga se você quiser. O dado fica legível fora do app pra quem socorrer você, e
         nunca sai deste aparelho, nem pro sync pago.
       </Text>
 
