@@ -538,6 +538,12 @@ Sessão do site, com os prints dela.
 5. **"Por que confiar", fila de números:** "1.313" e "1.274" encostavam a partir de 1280 px. O número cresce com a largura da fila, não da tela, e cabe na coluna com folga de 360 a 1920 px.
 6. **"Tudo o que o app faz":** a caixa cinza de fundo volta ("pode voltar aquele banner de fundo, ficava melhor mesmo"); desfaz o item 4 da parte 40.
 
+## 02/12/2026, parte 43: e-mail do próprio domínio ("agora que temos domínio, vamos criar um e-mail próprio?")
+Sessão do site, com o "sim, cria" dela. **contato@acervodocs.com** passa a existir pelo encaminhamento grátis da Cloudflare (Email Routing), igual ao contato@lavinialencar.com.br: cai na mesma caixa, a do Gmail de trabalho. Sem mensalidade.
+1. **No site**, "Achou um erro?" (Como conferimos) e o contato da Privacidade passam a apontar pro endereço novo.
+2. **No domínio:** o registro antigo `v=spf1 -all` (ninguém envia pelo domínio) troca pelo da Cloudflare (`include:_spf.mx.cloudflare.net`); o DMARC segue em `reject`.
+3. **Responder como contato@acervodocs.com** pelo Gmail ("Enviar e-mail como") pede um passo a mais no domínio (SPF do Google e DMARC sem `reject`), que só sai com o ok dela, porque afrouxa a proteção contra quem se passa pelo domínio.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
