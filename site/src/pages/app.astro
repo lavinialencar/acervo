@@ -26,7 +26,7 @@ const carteira = [
   <section class="miolo topo-app">
     <div class="topo-txt">
       <h1>Sua papelada, em dia.</h1>
-      <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido. Depois avisa antes de vencer.</p>
+      <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido. Depois <b>avisa antes de vencer</b>.</p>
       <div class="topo-acao">
         {APP_WEB_URL ? <BotaoApp /> : <p class="em-breve">Chega em breve no navegador, na App Store e no Google Play. Grátis, sem conta.</p>}
         <a class="botao" href="/guias">Ver os guias agora<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
@@ -57,7 +57,7 @@ const carteira = [
     <h2 id="passos-t">Como funciona</h2>
     <ol class="trilho-passos" role="list">
       <li><span class="marcador" aria-hidden="true">1</span><h3>Escolha o que aconteceu</h3><p>São {nApp} guias no app, por momento da vida: filho, morte na família, multa, mudança, rescisão, golpe. Dá pra buscar pelo nome.</p></li>
-      <li><span class="marcador" aria-hidden="true">2</span><h3>Marque a data</h3><p>Nos guias com prazo que conta de um dia, você marca quando aconteceu e o app calcula cada vencimento. As pendências vão pra Central.</p></li>
+      <li><span class="marcador" aria-hidden="true">2</span><h3>Marque a data</h3><p>Nos guias com prazo que conta de um dia, você marca quando aconteceu e o app <b>calcula cada vencimento</b>. As pendências vão pra Central.</p></li>
       <li><span class="marcador" aria-hidden="true">3</span><h3>Receba o aviso</h3><p>No celular, às 9h: 7 dias antes, na véspera e no dia. Tocar no aviso abre a pendência com o que fazer.</p></li>
     </ol>
   </section>
@@ -85,7 +85,7 @@ const carteira = [
     <article class="rec">
       <div class="rec-txt">
         <h3>{nApp} guias, com a fonte em cada passo</h3>
-        <p>Cada guia mostra um cartão por passo, com o prazo em número grande, os documentos, a lei ou o órgão de onde a regra saiu e a data em que a gente conferiu. No topo, quantos passos você já fez. O que não deu pra conferir aparece escrito. Funciona sem internet.</p>
+        <p>Cada guia mostra um cartão por passo, com o prazo em número grande, os documentos, a lei ou o órgão de onde a regra saiu e a data em que a gente conferiu. No topo, quantos passos você já fez. O que não deu pra conferir aparece escrito. <b>Funciona sem internet.</b></p>
         <ul role="list"><li>Busca pelo nome do guia</li><li>Link pra fonte oficial de cada passo</li><li>Não achou o seu caso? Dá pra guardar o pedido no aparelho</li></ul>
       </div>
       <div class="rec-ilu" aria-hidden="true">
@@ -103,7 +103,7 @@ const carteira = [
     <article class="rec">
       <div class="rec-txt">
         <h3>Seus documentos, como numa carteira</h3>
-        <p>RG ou CIN, CPF, CNH, passaporte, título, certidões, carteira de trabalho, documento do carro, comprovante de residência, apólice, contrato. Cada família de documento numa cor, o que vence primeiro em cima. Foto ou PDF, mais de um arquivo por documento, tudo guardado só no aparelho.</p>
+        <p>RG ou CIN, CPF, CNH, passaporte, título, certidões, carteira de trabalho, documento do carro, comprovante de residência, apólice, contrato. Cada família de documento numa cor, o que vence primeiro em cima. Foto ou PDF, mais de um arquivo por documento, tudo <b>guardado só no aparelho</b>.</p>
         <ul role="list"><li>A validade em palavras: vence em 15 dias, venceu em 20/11</li><li>Aviso 30 dias antes, 7 dias antes e no dia</li><li>Uma observação, como onde está o original</li></ul>
       </div>
       <div class="rec-ilu" aria-hidden="true">
@@ -118,7 +118,7 @@ const carteira = [
     <article class="rec">
       <div class="rec-txt">
         <h3>Ficha de emergência na tela de bloqueio</h3>
-        <p>Nome, tipo sanguíneo, alergias, condições de saúde, medicamentos e um contato. Começa desligada, e o app avisa que, ligada, ela fica legível fora do app.</p>
+        <p>Nome, tipo sanguíneo, alergias, condições de saúde, medicamentos e um contato. Começa desligada, e o app avisa que, ligada, ela fica <b>legível fora do app</b>.</p>
         <ul role="list"><li>No Android, um aviso fixo na tela de bloqueio</li><li>No iPhone, um widget na tela de bloqueio</li><li>No navegador, a ficha fica guardada no app</li></ul>
       </div>
       <div class="rec-ilu" aria-hidden="true">
@@ -137,7 +137,7 @@ const carteira = [
     <article class="rec">
       <div class="rec-txt">
         <h3>No seu calendário e numa cópia sua</h3>
-        <p>O app gera um arquivo de calendário com cada prazo e os mesmos alarmes, pra você pôr no calendário que já usa. E exporta uma cópia dos seus dados, com as fotos e os PDFs dentro, que dá pra importar em outro aparelho sem apagar nada.</p>
+        <p>O app gera um arquivo de calendário com cada prazo e os mesmos alarmes, pra você pôr no calendário que já usa. E exporta uma cópia dos seus dados, com as fotos e os PDFs dentro, que dá pra <b>importar em outro aparelho</b> sem apagar nada.</p>
       </div>
       <div class="rec-ilu" aria-hidden="true">
         <ul class="mini-docs mini-cal" role="list">
@@ -150,7 +150,7 @@ const carteira = [
     <article class="rec">
       <div class="rec-txt">
         <h3>Sincronização cifrada, se você quiser</h3>
-        <p>Pra usar em mais de um aparelho, a sincronização é opcional e paga, e chega em breve. As pendências saem do aparelho cifradas com uma chave que só os seus aparelhos têm: nem quem opera o serviço consegue ler. Sem conta e sem senha, o pareamento é por um código.</p>
+        <p>Pra usar em mais de um aparelho, a sincronização é <b>opcional e paga</b>, e chega em breve. As pendências saem do aparelho cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>. Sem conta e sem senha, o pareamento é por um código.</p>
         <ul role="list"><li>As fotos, os PDFs e a ficha de emergência não saem do aparelho</li><li>Perdeu o código, ninguém recupera: nem a gente</li></ul>
       </div>
       <div class="rec-ilu" aria-hidden="true">
@@ -167,9 +167,9 @@ const carteira = [
   <section class="miolo promessas-app" aria-labelledby="pro-t">
     <h2 id="pro-t">O que o Acervo promete</h2>
     <ul class="pro-lista" role="list">
-      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no aparelho, num banco local. Sem conta, sem e-mail, sem senha. Os guias, os avisos e a cópia funcionam sem internet.</p></li>
-      <li><h3>Nada de rastreio</h3><p>Sem anúncio, sem ferramenta de análise. O app não manda nada pra internet, a não ser na sincronização, quando você liga.</p></li>
-      <li><h3>Grátis e de código aberto</h3><p>Tudo é grátis, menos a sincronização entre aparelhos. O código é aberto, sob a licença GPL-3.0.</p></li>
+      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no aparelho, num banco local. <b>Sem conta, sem e-mail, sem senha.</b> Os guias, os avisos e a cópia funcionam sem internet.</p></li>
+      <li><h3>Nada de rastreio</h3><p>Sem anúncio, sem ferramenta de análise. O app <b>não manda nada pra internet</b>, a não ser na sincronização, quando você liga.</p></li>
+      <li><h3>Grátis e de código aberto</h3><p><b>Tudo é grátis</b>, menos a sincronização entre aparelhos. O código é aberto, sob a licença GPL-3.0.</p></li>
       <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Mostra a regra, o prazo e a fonte.</p></li>
     </ul>
     <div class="fecho">
@@ -181,10 +181,10 @@ const carteira = [
 <style>
 .botao svg{width:20px;height:20px;flex:none}
 .topo-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:40px}
-.topo-txt h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.025em!important;line-height:1.02;max-width:10ch}
-.topo-txt > p{font-size:clamp(18px,1.7vw,21px);color:var(--tinta-2);margin:24px 0 0;max-width:44ch;line-height:1.5}
+.topo-txt h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.025em!important;line-height:1.02}
+.topo-txt > p{font-size:clamp(18px,1.7vw,21px);color:var(--tinta-2);margin:24px 0 0;line-height:1.5}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
-.em-breve{margin:0;font-weight:600;color:var(--tinta);max-width:34ch;line-height:1.45}
+.em-breve{margin:0;font-weight:600;color:var(--tinta);line-height:1.45}
 .cel{margin:0;justify-self:center;width:100%;max-width:340px}
 .cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:28px 18px 78px;box-shadow:0 0 0 10px var(--fosco-forte)}
 .cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
@@ -226,12 +226,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .recursos h2{margin-bottom:12px}
 .rec:nth-of-type(even) .rec-ilu{order:-1}
 .rec h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
-.rec-txt > p{color:var(--tinta-2);font-size:17px;line-height:1.55;margin:0;max-width:52ch}
+.rec-txt > p{color:var(--tinta-2);font-size:17px;line-height:1.55;margin:0}
 .rec-txt ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rec-txt ul li{position:relative;padding-left:22px;color:var(--tinta);font-weight:500}
 .rec-txt ul li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--no)}
-/* uma moldura só: o objeto do app (cartão, tela, lista) aparece sozinho, sem caixa por fora */
-.rec-ilu{display:grid;place-items:center}
+.rec-ilu{background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:28px;min-height:220px;display:grid;place-items:center}
 .rec-nota{margin:0 0 8px;color:var(--fraco);font-size:14.5px}
 .mini-docs{list-style:none;margin:0;padding:6px 18px;width:100%;max-width:360px;background:var(--papel);border:1px solid var(--linha);border-radius:16px}
 .mini-docs li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 0}
@@ -301,7 +300,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .pro-lista h3{grid-column:2;font-size:19px;margin-bottom:6px}
 .pro-lista p{grid-column:2;margin:0;color:var(--tinta-2);line-height:1.5}
 .fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:28px;padding:24px 26px;border:1.5px solid var(--no);border-radius:18px}
-.fecho p{margin:0;font-size:17px;max-width:56ch}
+.fecho p{margin:0;font-size:17px}
 @media (max-width:899px){
   .topo-app{grid-template-columns:1fr;gap:44px;padding-top:40px}
   .trilho-passos{grid-template-columns:1fr;gap:0}
@@ -312,6 +311,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .trilho-passos h3{padding-top:8px}
   .rec{grid-template-columns:1fr;gap:24px;padding:36px 0}
   .rec:nth-of-type(even) .rec-ilu{order:0}
+  .rec-ilu{min-height:0;padding:22px}
   .pro-lista{grid-template-columns:1fr;padding:4px 20px}
   .pro-lista li:nth-last-child(-n+2){border-bottom:1px solid var(--linha)}
   .pro-lista li:last-child{border-bottom:0}
