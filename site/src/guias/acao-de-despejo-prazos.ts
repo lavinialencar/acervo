@@ -72,7 +72,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Contrato de menos de 30 meses, ou de boca: só nos casos da lei",
-          texto: "Quando o contrato é verbal ou escrito com menos de 30 meses, no fim do prazo ele continua sozinho por prazo indeterminado. O dono só retoma o imóvel nos quatro motivos de qualquer contrato, no fim do contrato de trabalho quando a moradia era ligada ao emprego, pra uso próprio, do cônjuge ou companheiro, ou pra moradia de pais, avós, filhos ou netos que não tenham imóvel próprio, pra demolir ou fazer obra aprovada que aumente a área em pelo menos 20%, ou quando a locação passou de 5 anos seguidos.",
+          texto: "Quando o contrato é verbal ou escrito com menos de 30 meses, no fim do prazo ele continua sozinho por prazo indeterminado. O dono só retoma o imóvel nos quatro motivos de qualquer contrato; no fim do contrato de trabalho, quando a moradia era ligada ao emprego; pra uso próprio, do cônjuge ou companheiro, ou pra moradia de pais, avós, filhos ou netos que não tenham imóvel próprio; pra demolir ou fazer obra aprovada que aumente a área em pelo menos 20%; ou quando a locação passou de 5 anos seguidos.",
           prazo: "mais de 5 anos",
           tipoPrazo: "legal",
           fonte: L("art. 47"),
@@ -251,7 +251,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Despejo só pela Justiça", texto: "Seja qual for o motivo, o caminho que a lei dá ao dono pra reaver o imóvel é a ação de despejo. A desocupação forçada vem depois do prazo dado pelo juiz, na liminar ou no mandado." },
+    { titulo: "Despejo só pela Justiça", texto: "Seja qual for o motivo, o dono só retoma o imóvel pela ação de despejo. A desocupação forçada vem depois do prazo dado pelo juiz, na liminar ou no mandado." },
     { titulo: "Os 15 dias contam da citação", texto: "O prazo pra pagar tudo e evitar o despejo conta da citação, não da data em que o aluguel venceu. E essa saída só vale uma vez a cada 24 meses." },
     { titulo: "Os 30 dias da denúncia vazia", texto: "Na moradia, a denúncia vazia vale no contrato de 30 meses ou mais que passou a prazo indeterminado, com 30 dias pra desocupar. No contrato de menos de 30 meses, o dono só retoma nos casos que a lei lista. No imóvel comercial, a lei pede o aviso por escrito." },
     { titulo: "Contrato sem garantia tem liminar", texto: "Se o contrato não tem fiador, caução nem seguro-fiança, o atraso no aluguel permite a ordem de sair em 15 dias logo no começo da ação. A saída, de novo, é depositar tudo nesses 15 dias." },
@@ -266,7 +266,7 @@ export const guia: GuiaSite = {
     { p: "Ação de despejo precisa de advogado?", r: "A Lei do Inquilinato não diz. A ação de despejo pra uso próprio pode ir ao [Juizado Especial Cível](/guias/juizado-especial-pequenas-causas), onde, até 20 salários mínimos, dá pra ir sem advogado. Fora do Juizado, procure a Defensoria Pública ou um advogado." },
     { p: "Vendeu o imóvel alugado: o inquilino tem de sair?", r: "Quem comprou pode encerrar a locação dando 90 dias pra desocupar, se fizer isso nos 90 dias seguintes ao registro da venda. Não pode se o contrato tem prazo determinado, cláusula de vigência em caso de venda e está averbado na matrícula." },
   ],
-  ajuda: "Se chegou uma citação de despejo, procure logo a Defensoria Pública, se não pode pagar advogado, ou um advogado: os prazos de 15 dias contam a partir dela. Do lado do dono, quem entra com a ação também precisa de quem cuide do processo. Este guia organiza os prazos da Lei do Inquilinato e aponta o artigo. Ele não substitui quem vai cuidar do seu caso.",
+  ajuda: "Se chegou uma citação de despejo, procure logo a Defensoria Pública, se não tem como pagar advogado, ou um advogado: os prazos de 15 dias contam da citação. Do lado do dono, quem entra com a ação também precisa de quem cuide do processo. Este guia organiza os prazos da Lei do Inquilinato e aponta o artigo. Ele não substitui quem vai cuidar do seu caso.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o contrato, os recibos, os avisos e os papéis da Justiça, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se os prazos da ação de despejo, como os 15 dias pra pagar, contam em dias corridos ou em dias úteis: a Lei do Inquilinato não diz, e não lemos o Código de Processo Civil pra este guia.",

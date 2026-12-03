@@ -28,7 +28,7 @@ export const guia: GuiaSite = {
   pergunta: "Declaração anual do MEI (DASN-Simei): prazo, multa e quem entrega",
   tituloSeo: "Declaração anual do MEI (DASN-Simei): prazo e multa",
   descricao: "Todo MEI entrega até o último dia de maio, mesmo sem faturamento. Atraso: 2% ao mês, até 20%, mínimo de R$ 50. E o que muda na baixa e no desenquadramento.",
-  resumo: "Todo MEI entrega, até o último dia de maio, a declaração anual com o faturamento do ano anterior, a DASN-Simei, mesmo que não tenha faturado nada. Entregar depois gera multa de 2% ao mês sobre os tributos declarados, até 20%, com mínimo de R$ 50. Quem fecha o MEI ou sai dele tem prazos próprios. Aqui está cada regra, com a fonte.",
+  resumo: "A DASN-Simei é a declaração anual do MEI, com o faturamento do ano anterior. Todo MEI entrega até o último dia de maio, mesmo que não tenha faturado nada. Entregar depois gera multa de 2% ao mês sobre os tributos declarados, até 20%, com mínimo de R$ 50. Quem fecha o MEI ou sai dele tem prazos próprios. Aqui está cada regra, com a fonte.",
   publicadoEm: D,
   conferidoEm: D,
   desenho: "calendario",
@@ -184,7 +184,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "12 meses sem pagar nem declarar: o CNPJ pode ser cancelado",
-          texto: "A lei permite cancelar a inscrição do MEI de forma automática depois de 12 meses seguidos sem pagamento ou declarações, sem aviso antes, com a informação publicada no Portal do Empreendedor.",
+          texto: "A lei permite cancelar a inscrição do MEI automaticamente depois de 12 meses seguidos sem pagamento ou declarações, sem aviso antes, com a informação publicada no Portal do Empreendedor.",
           prazo: "12 meses",
           tipoPrazo: "legal",
           fonte: LC123("art. 18-A, § 15-B"),
@@ -229,7 +229,7 @@ export const guia: GuiaSite = {
     { titulo: "Multa mesmo com o DAS em dia", texto: "A multa por atraso incide sobre os tributos declarados mesmo que todos tenham sido pagos. Ter o DAS em dia não dispensa a declaração." },
     { titulo: "Fim de semana não empurra o prazo", texto: "Segundo a Receita, se o último dia de maio cai num fim de semana ou feriado, o prazo acaba nesse dia mesmo." },
     { titulo: "Não confunda com o imposto de renda", texto: "A DASN-Simei é da empresa. A [declaração de imposto de renda](/guias/imposto-de-renda-quem-precisa-declarar) da pessoa física é outra, e ser MEI não obriga nem dispensa de entregá-la." },
-    { titulo: "Passou do teto, avise", texto: "Faturar acima do [teto do MEI](/guias/virei-autonomo-mei-e-carne-leao) pede a comunicação de desenquadramento até o último dia útil do mês seguinte, além da declaração de maio." },
+    { titulo: "Passou do teto, avise", texto: "Se faturou acima do [teto do MEI](/guias/virei-autonomo-mei-e-carne-leao), comunique o desenquadramento até o último dia útil do mês seguinte, além de entregar a declaração de maio." },
   ],
   faq: [
     { p: "Qual o prazo da declaração anual do MEI?", r: "Até o último dia de maio de cada ano, com o faturamento do ano anterior. A de 2025 foi até 31/05/2026; pela mesma regra, a de 2026 vai até 31/05/2027. Segundo a Receita, se o dia cai num fim de semana, o prazo não muda." },
@@ -240,7 +240,7 @@ export const guia: GuiaSite = {
     { p: "Fechei o MEI: ainda preciso declarar?", r: "Precisa. Na baixa entra a declaração de extinção, até o último dia de junho, se a baixa foi no começo do ano, ou até o último dia do mês seguinte à baixa, nos outros casos. As fontes oficiais divergem sobre o começo do ano: 3 meses na página do gov.br, 4 meses no Perguntas e Respostas e no manual da Receita." },
     { p: "Passei do limite do MEI: como fica a declaração?", r: "Você comunica o desenquadramento até o último dia útil do mês seguinte ao do excesso e entrega a DASN-Simei dos meses em que foi MEI até o último dia de maio do ano seguinte. Se passou até 20% do teto, a diferença do imposto é paga junto com a guia de janeiro." },
   ],
-  ajuda: "Pra dúvida sobre a declaração, a multa ou a saída do MEI, o caminho é a Receita Federal, pelo Portal do Simples Nacional. Quando houve faturamento acima do teto, saída do MEI ou débito em aberto, um contador pode olhar o seu caso. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar da sua situação.",
+  ajuda: "Dúvidas sobre a declaração, a multa ou a saída do MEI vão pra Receita Federal, pelo Portal do Simples Nacional. Quando houve faturamento acima do teto, saída do MEI ou débito em aberto, um contador pode olhar o seu caso. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar da sua situação.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o certificado do MEI, os comprovantes do DAS e o recibo da declaração, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O texto da Resolução CGSN 140/2018, artigo por artigo: o sistema de normas da Receita só abre com JavaScript e não deu pra ler. O prazo de maio e as regras de extinção vêm das páginas oficiais da Receita e do gov.br, que citam a resolução.",
