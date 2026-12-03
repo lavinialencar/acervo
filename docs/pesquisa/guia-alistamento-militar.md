@@ -95,11 +95,22 @@ Pesquisa nova (guia só do site, tipo 2). Toda norma e página abaixo foi aberta
 
 - `[li na fonte]` Exército, Perguntas Frequentes, 9: quem alega imperativo de consciência apresenta "uma declaração de imperativo de consciência redigida de próprio punho ou 'a rogo'" com as razões (crença religiosa, linha filosófica ou política) e a opção pelo serviço alternativo. Não li a Constituição nem a lei do serviço alternativo: ficou fora do guia, só em "não verificado".
 
+## Reconferência da multa e da taxa (03/12/2026)
+
+Feita pela procura "quanto é a multa do alistamento militar 2026" no Search Console. Muda o que os itens do art. 175 (em "Perdeu o prazo") e da etapa "Jurar à Bandeira" (em "O documento") dizem acima: o número entra no guia, com o trimestre a que se refere.
+- `[li na fonte]` Ministério da Defesa, Perguntas frequentes sobre o Serviço Militar (gov.br/defesa/pt-br/assuntos/servico-militar/perguntas-frequentes-servico-militar, "Atualizado em 28/07/2026"), 20: "O valor da multa para o 2º trimestre de 2025 é R$ 6,38 (seis reais e trinta e oito centavos) que é corrigida trimestralmente pelo IPCA-e, e poderá ser paga via PIX, cartão de crédito ou GRU (Banco do Brasil)."
+- `[li na fonte]` Ministério da Defesa, carta de serviço do Serviço Militar Obrigatório (gov.br/defesa/pt-br/carta-de-servico/servico-militar-obrigatorio-smo, "Publicado em 30/06/2026"), etapa 3: "O dispensado paga uma taxa (R$ 6,38, reajustada trimestralmente)"; pagamento "via PIX, cartão ou GRU: acesse o site › "EMITA SEU CERTIFICADO" › "REQUERER CERTIFICADO DE DISPENSA""; custo: "Taxa militar: R$ 6,38 (reajustada trimestralmente)". Não diz o trimestre.
+- `[li na fonte]` gov.br, Alistar-se no Serviço Militar Obrigatório: segue com "Última Modificação: 15/12/2025" e "Taxa militar (valor reajustado trimestralmente) : R$ 6,38".
+- `[li na fonte]` Exército, Perguntas Frequentes (alistamento.eb.mil.br/help/faq): nenhum valor em reais; 9 segue dizendo que a multa "é corrigida de três em três meses". As páginas de pagamento do site pedem a conta gov.br.
+- `[li na fonte]` Portaria 326-DGP, de 23/12/2019, Normas Técnicas das Juntas de Serviço Militar (EB30-N-30.012), cópia do site da Secretaria-Geral do Exército (sgex.eb.mil.br): art. 49, pra fornecer o CDI a Junta deve "II - preencher e gerar no SERMILMOB a guia de recolhimento da taxa e, quando a situação exigir, da multa". O Anexo P ("Tabela para o recolhimento de taxa e multa militar") vem em imagem e não foi lido. Não confirmei se essa é a versão em vigor.
+- `[procurei, não achei]` Valor oficial de qualquer trimestre de 2026: nem o Exército, nem o Ministério da Defesa, nem o gov.br mostram. A Prefeitura de Jundiaí (notícia de 07/01/2026) fala em R$ 6,46, sem dizer de onde vem: não é fonte do valor e não entra no guia.
+- `[não abriu]` Diretoria de Serviço Militar (`dsm.dgp.eb.mil.br`): pelo `http` redireciona pro `https`, cujo certificado de segurança não foi aceito.
+
 ## Não verificado
 
-- Valor em reais da multa de alistamento fora do prazo: as normas dão a multa em UFIR e em "Valor de Referência"; o Exército diz que ela é corrigida a cada três meses. Não achamos valor oficial atual.
-- Valor atual da taxa militar do Certificado de Dispensa: o gov.br, com data de 15/12/2025, mostra R$ 6,38 e diz que o valor muda a cada trimestre.
-- Página de certificados da Diretoria de Serviço Militar (`dsm.dgp.eb.mil.br`): não abriu.
+- Valor em reais da multa de alistamento fora do prazo em 2026: o último valor oficial é o do 2º trimestre de 2025 (R$ 6,38, Ministério da Defesa). Ver a reconferência de 03/12/2026.
+- Trimestre da taxa militar de R$ 6,38: a carta de serviço do Ministério da Defesa (30/06/2026) e o gov.br (15/12/2025) não dizem.
+- Página de certificados da Diretoria de Serviço Militar (`dsm.dgp.eb.mil.br`): não abriu em 29/11 nem em 03/12/2026.
 - Lista dos municípios do alistamento feminino de 2027: fica no Plano Geral de Convocação, que não lemos.
 - Serviço alternativo (Constituição, art. 143, § 1º, e lei própria): não lemos a norma.
 - Se a apresentação anual de 5 anos vale também pro reservista homem e como é feita.
