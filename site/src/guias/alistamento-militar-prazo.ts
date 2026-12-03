@@ -3,8 +3,10 @@
 // inline. Os fatos vêm de docs/pesquisa/guia-alistamento-militar.md (consulta de 29/11/2026): Lei 4.375/1964,
 // Decreto 57.654/1966 e Decreto 12.154/2024 lidos no Planalto (pelo WebFetch, com citação literal, conferida na
 // cópia local; o art. 175 do decreto foi lido na redação do Decreto 627/1992); páginas do gov.br, do Ministério da
-// Defesa e do site de alistamento do Exército lidas direto. Nenhum valor de multa ou de taxa é dado ou calculado:
-// as normas escrevem a multa em UFIR e em "Valor de Referência", e o gov.br diz que a taxa muda a cada trimestre.
+// Defesa e do site de alistamento do Exército lidas direto. Multa e taxa (reconferência de 03/12/2026): as normas
+// escrevem a multa em UFIR; o único valor oficial em reais achado é R$ 6,38, que o Ministério da Defesa dá pro
+// 2º trimestre de 2025 (Perguntas frequentes, item 20) e que a carta de serviço do SMO repete pra taxa, sem trimestre.
+// Nenhuma página oficial mostrava o valor de 2026: o guia dá o número com o trimestre e não calcula a correção.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-11-29";
@@ -16,6 +18,10 @@ const GOV = P("gov.br, Alistar-se no Serviço Militar Obrigatório (Ministério 
 const FAQ = (n: string) => P(`Exército, Alistamento Militar Online, Perguntas Frequentes (${n})`, "https://alistamento.eb.mil.br/help/faq");
 const EXTERIOR = P("gov.br, Alistar-se no serviço militar no exterior (Itamaraty)", "https://www.gov.br/pt-br/servicos/alistar-se-no-servico-militar-no-exterior");
 const CARTA_SMIF = P("Ministério da Defesa, carta de serviço do Serviço Militar Inicial Feminino (SMIF)", "https://www.gov.br/defesa/pt-br/carta-de-servico/servico-militar-inicial-feminino-smif-voluntario");
+// Reconferência da multa e da taxa em 03/12/2026.
+const D2 = "2026-12-03";
+const MD_FAQ = { nome: "Ministério da Defesa, Perguntas frequentes sobre o Serviço Militar (20)", url: "https://www.gov.br/defesa/pt-br/assuntos/servico-militar/perguntas-frequentes-servico-militar", consultadoEm: D2, status: "lido" as const };
+const CARTA_SMO = { nome: "Ministério da Defesa, carta de serviço do Serviço Militar Obrigatório (custo da etapa 3)", url: "https://www.gov.br/defesa/pt-br/carta-de-servico/servico-militar-obrigatorio-smo", consultadoEm: D2, status: "lido" as const };
 const SITE = { nome: "Alistamento Militar Online, do Exército (entra com a conta gov.br)", url: "https://alistamento.eb.mil.br/" };
 const JSM = { nome: "Junta de Serviço Militar da sua cidade (lista no site do alistamento)", url: "https://alistamento.eb.mil.br/servico/jsm" };
 const CONSULADO = { nome: "Repartição consular do Brasil no país onde você mora" };
@@ -167,10 +173,11 @@ export const guia: GuiaSite = {
           fonte: { ...RLSM("art. 41, § 5º"), nome: "Decreto 57.654/1966, art. 41, § 5º; gov.br, Alistar-se no Serviço Militar Obrigatório; Exército, Perguntas Frequentes (8)" },
         },
         {
-          titulo: "O valor da multa não está em reais na norma",
-          texto: "A lei cobra a multa mínima de quem não se alista no prazo. O regulamento fixa essa multa em 1,3 UFIR, um índice, sem valor em reais escrito. O Exército diz que a multa é corrigida de três em três meses. A gente não faz essa conta.",
+          titulo: "Quanto é a multa: R$ 6,38 no último valor oficial",
+          texto: "A lei cobra a multa mínima de quem não se alista no prazo, e o regulamento fixa essa multa em 1,3 UFIR. Em reais, o último valor publicado pelo Ministério da Defesa é R$ 6,38, do 2º trimestre de 2025. A multa é corrigida a cada três meses pela inflação (IPCA-e), e em 03/12/2026 nenhuma página oficial mostrava o valor de 2026. O valor do trimestre vem na guia de pagamento que a Junta gera no sistema do Exército. Dá pra pagar por Pix, cartão de crédito ou boleto (GRU) do Banco do Brasil. A gente não calcula a correção.",
           tipoPrazo: "sem_prazo",
-          fonte: { ...LSM("art. 46, a"), nome: "Lei 4.375/1964, art. 46, a; Decreto 57.654/1966, art. 175 (redação do Decreto 627/1992); Exército, Perguntas Frequentes (9)" },
+          onde: JSM,
+          fonte: { ...MD_FAQ, nome: "Ministério da Defesa, Perguntas frequentes (20); Lei 4.375/1964, art. 46, a; Decreto 57.654/1966, art. 175 (redação do Decreto 627/1992); Exército, Perguntas Frequentes (8 e 9); Normas Técnicas das Juntas de Serviço Militar (Portaria 326-DGP/2019), art. 49, II" },
         },
         {
           titulo: "Quem não pode pagar fica isento",
@@ -226,10 +233,10 @@ export const guia: GuiaSite = {
           fonte: { ...GOV, nome: "gov.br, Alistar-se no Serviço Militar Obrigatório (etapa Jurar à Bandeira); Exército, Perguntas Frequentes (Dispensa, 3 a 7); Lei 4.375/1964, arts. 36 e 40" },
         },
         {
-          titulo: "A taxa da dispensa muda a cada trimestre",
-          texto: "Pela lei, a taxa militar tem o valor da multa mínima e não é cobrada de quem prova que não pode pagar. O gov.br diz que o valor é reajustado a cada trimestre, por isso a gente não põe número aqui.",
+          titulo: "A taxa da dispensa: R$ 6,38, reajustada a cada trimestre",
+          texto: "Pela lei, a taxa militar tem o valor da multa mínima e não é cobrada de quem prova que não pode pagar. A carta de serviço do Ministério da Defesa, publicada em 30/06/2026, põe a taxa em R$ 6,38 e diz que ela é reajustada a cada trimestre, sem dizer de qual trimestre é esse número. É o mesmo valor da multa do 2º trimestre de 2025. Ela é paga no site do alistamento, em Emita seu certificado, ou na Junta, que gera a guia no sistema do Exército.",
           tipoPrazo: "sem_prazo",
-          fonte: { ...LSM("art. 69"), nome: "Lei 4.375/1964, art. 69, e gov.br, Alistar-se no Serviço Militar Obrigatório (custos)" },
+          fonte: { ...CARTA_SMO, nome: "Ministério da Defesa, carta de serviço do Serviço Militar Obrigatório (etapa 3 e custo); Lei 4.375/1964, art. 69; gov.br, Alistar-se no Serviço Militar Obrigatório (custos); Normas Técnicas das Juntas de Serviço Militar (Portaria 326-DGP/2019), art. 49, II" },
         },
         {
           titulo: "Dispensado antes da seleção",
@@ -361,7 +368,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "Janeiro a junho, ou dias úteis?", texto: "O regulamento fala nos primeiros seis meses do ano, e o gov.br e o Exército, em 1º de janeiro a 30 de junho. A página do Ministério da Defesa fala do primeiro ao último dia útil desses meses." },
-    { titulo: "Multa e taxa sem número aqui", texto: "As normas não dão o valor em reais, e o Exército diz que a multa é corrigida a cada três meses. O guia não dá número nem calcula." },
+    { titulo: "Multa e taxa: o número é de 2025", texto: "O último valor oficial em reais, R$ 6,38, é do 2º trimestre de 2025. A multa e a taxa são corrigidas a cada três meses pelo IPCA-e, e o valor do trimestre vem na guia de pagamento. O guia não calcula a correção." },
     { titulo: "Pela internet, só dentro do prazo", texto: "Depois de 30 de junho, o alistamento é só presencial, na Junta de Serviço Militar." },
     { titulo: "O que é de graça", texto: "O alistamento no prazo, o Certificado de Alistamento, o Certificado de Reservista, o de Isenção e o alistamento feminino são de graça. A taxa militar aparece no certificado de dispensa e no adiamento da incorporação." },
   ],
@@ -369,17 +376,19 @@ export const guia: GuiaSite = {
     { p: "Alistamento militar: até que dia?", r: "Até 30 de junho do ano em que você faz 18 anos. O período começa em 1º de janeiro. Pra quem faz 18 em 2027, vai de 1º de janeiro a 30 de junho de 2027." },
     { p: "Como fazer alistamento militar online?", r: "No site alistamento.eb.mil.br, com a conta gov.br (bronze, prata ou ouro): você preenche o formulário e informa o CPF. Sem CPF, ou depois de 30 de junho, só na Junta de Serviço Militar." },
     { p: "Alistamento militar para quem perdeu o prazo", r: "A pessoa vai à Junta de Serviço Militar mais próxima, paga a multa e se alista. Dá pra se alistar até 31 de dezembro do ano em que faz 45 anos; até lá, fica em débito com o serviço militar." },
-    { p: "Alistamento militar: valor da multa", r: "A lei cobra a multa mínima de quem se alista fora do prazo, e o regulamento fixa essa multa em 1,3 UFIR, sem valor em reais. O Exército diz que ela é corrigida a cada três meses. Quem prova que não pode pagar fica isento." },
+    { p: "Quanto é a multa do alistamento militar em 2026?", r: "O último valor publicado pelo Ministério da Defesa é R$ 6,38, do 2º trimestre de 2025. A multa é corrigida a cada três meses pelo IPCA-e, e em 03/12/2026 nenhuma página oficial mostrava o valor de 2026: o valor do trimestre vem na guia de pagamento que a Junta gera. Na norma, é a multa mínima, de 1,3 UFIR. Quem prova que não pode pagar fica isento." },
     { p: "Alistamento militar feminino é obrigatório?", r: "Não. Desde 2024 existe o alistamento voluntário pra mulheres, de janeiro a junho do ano em que fazem 18 anos, só em municípios incluídos no programa. Depois da incorporação, o serviço passa a ser obrigatório." },
     { p: "Alistamento militar: como baixar o certificado de dispensa?", r: "No site do alistamento, em Emita seu certificado, você pede o certificado de dispensa e paga a taxa por Pix, cartão ou boleto. Depois do juramento à Bandeira, feito na Junta, o certificado é liberado." },
+    { p: "Quanto custa o certificado de reservista ou de dispensa em 2026?", r: "O Certificado de Reservista, de quem serviu, é de graça. O certificado de dispensa sai com a taxa militar, que a carta de serviço do Ministério da Defesa, publicada em 30/06/2026, põe em R$ 6,38, reajustada a cada trimestre. Quem se alistou fora do prazo paga também a multa." },
     { p: "Sem certificado militar dá pra tirar passaporte ou fazer concurso?", r: "Não, pra homem de 1º de janeiro do ano em que faz 19 até 31 de dezembro do ano em que faz 45. Nesse período, a lei exige estar em dia com o serviço militar pra tirar ou renovar passaporte, se inscrever em concurso, exercer cargo público e se matricular em escola, entre outros casos." },
   ],
   ajuda: "Pra dúvida sobre a sua situação, a Junta de Serviço Militar da sua cidade e as ouvidorias da Marinha, do Exército e da Força Aérea, indicadas no gov.br, atendem. Se a multa ou a recusa de um documento não tiver explicação e o recurso à autoridade militar não resolver, dá pra procurar a Defensoria Pública. Este guia organiza as regras e aponta a norma. Ele não substitui o atendimento da Junta.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o certificado militar e os outros documentos, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
-    "Valor em reais da multa de alistamento fora do prazo: as normas dão a multa em UFIR e em Valor de Referência, e não achamos valor oficial atual.",
-    "Valor atual da taxa militar: o gov.br, com data de 15/12/2025, mostra um valor e diz que ele é reajustado a cada trimestre.",
-    "Página de certificados da Diretoria de Serviço Militar (dsm.dgp.eb.mil.br): não abriu.",
+    "Valor em reais da multa de alistamento fora do prazo em 2026: o último valor oficial achado é o do 2º trimestre de 2025 (R$ 6,38, Ministério da Defesa). As páginas de pagamento do site do alistamento pedem a conta gov.br, e a tabela de taxa e multa das normas das Juntas, de 2019, vem em imagem, que não lemos.",
+    "Trimestre da taxa militar de R$ 6,38: a carta de serviço do Ministério da Defesa (30/06/2026) e o gov.br (15/12/2025) dão esse valor sem dizer de qual trimestre ele é.",
+    "Página de certificados da Diretoria de Serviço Militar (dsm.dgp.eb.mil.br): não abriu em 29/11 nem em 03/12/2026 (o certificado de segurança do site não foi aceito).",
+    "Se as normas técnicas das Juntas de 2019 (Portaria 326-DGP) ainda são a versão em vigor: lemos a cópia do site da Secretaria-Geral do Exército.",
     "Lista dos municípios do alistamento feminino de 2027: fica no Plano Geral de Convocação, que não lemos.",
     "Serviço alternativo pra quem alega imperativo de consciência: o Exército explica o pedido, mas não lemos a Constituição nem a lei sobre ele.",
     "Se o reservista homem também se apresenta por 5 anos seguidos, como o Exército diz pras mulheres, e como é feita a apresentação.",
