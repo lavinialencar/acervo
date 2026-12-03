@@ -12,16 +12,24 @@ import Base from "../layouts/Base.astro";
       <li><span class="marcador" aria-hidden="true">4</span><h2>Conferência toda semana</h2><p><b>Toda segunda-feira</b> as páginas oficiais citadas são abertas de novo pra ver se algo mudou. Se mudou, o guia é <b>revisto e ganha data nova</b>. A lista inteira de fontes, guia por guia, está aberta em <a href="/fontes.json">fontes.json</a>, e tudo o que mudou fica em <a href="/novidades">O que mudou</a>.</p></li>
       <li><span class="marcador" aria-hidden="true">5</span><h2>O que falta, escrito</h2><p>No fim de cada guia existe a lista <b>"O que ainda não conferimos"</b>. Página que bloqueou leitura, número que não deu pra ler no texto original: <b>fica dito, não escondido</b>.</p></li>
     </ol>
-    <h2 class="h2b">O que o Acervo não faz</h2>
-    <p>Não dá conselho jurídico, não calcula benefício, multa nem imposto, não indica advogado, banco ou seguro, e não ganha comissão de ninguém. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
-    <h2 class="h2b">Licença</h2>
-    <p>O conteúdo dos guias é livre, sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença. A lei citada não tem dono (Lei 9.610/1998, art. 8º, IV).</p>
-    <h2 class="h2b">Achou um erro?</h2>
-    <p>Escreva pra <a href="mailto:contato@acervodocs.com">contato@acervodocs.com</a> com o link do guia e a fonte. Corrigido, o guia ganha data nova.</p>
+    <aside class="lado">
+    <div class="caixa-lado">
+      <h2 class="h2b">O que o Acervo não faz</h2>
+      <p>Não dá conselho jurídico, não calcula benefício, multa nem imposto, não indica advogado, banco ou seguro, e não ganha comissão de ninguém. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
+    </div>
+    <div class="caixa-lado">
+      <h2 class="h2b">Licença</h2>
+      <p>O conteúdo dos guias é livre, sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença. A lei citada não tem dono (Lei 9.610/1998, art. 8º, IV).</p>
+    </div>
+    <div class="caixa-lado">
+      <h2 class="h2b">Achou um erro?</h2>
+      <p>Escreva pra <a href="mailto:contato@acervodocs.com">contato@acervodocs.com</a> com o link do guia e a fonte. Corrigido, o guia ganha data nova.</p>
+    </div>
+    </aside>
   </div>
 </Base>
 <style>
-/* o texto vai até o fim do miolo, como no resto do site (pedido dela, 01/12/2026: "por que o texto quebra antes de chegar no final?") */
+/* parágrafo na medida de leitura (main p, global.css); a sobra da direita vira a coluna dos três blocos */
 .texto{padding-top:56px}
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
 .lead{font-size:20px;color:var(--fraco);margin:20px 0 40px;line-height:1.5}
@@ -32,5 +40,16 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
 .regras h2{font-size:22px;font-weight:700}
 .regras p{margin:6px 0 0;color:#33363D;line-height:1.65}
 .h2b{font-size:24px;font-weight:600;margin:56px 0 12px}
+.lado{display:flex;flex-direction:column}
+/* computador: as regras à esquerda na medida de leitura; os três blocos numa coluna à direita, que acompanha a rolagem */
+@media (min-width:1000px){
+  .texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);column-gap:56px;align-items:start}
+  .texto > h1,.texto > .lead{grid-column:1 / -1}
+  .regras{grid-column:1}
+  .lado{grid-column:2;position:sticky;top:24px;gap:14px}
+  .caixa-lado{border:1px solid var(--linha);border-radius:18px;padding:20px 22px;background:var(--fosco)}
+  .caixa-lado .h2b{font-size:19px;margin:0 0 8px}
+  .caixa-lado p{margin:0;font-size:15.5px;line-height:1.55}
+}
 p{color:#33363D;line-height:1.65}
 </style>
