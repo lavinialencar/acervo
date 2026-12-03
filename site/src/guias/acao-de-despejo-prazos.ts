@@ -251,7 +251,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Despejo só pela Justiça", texto: "Seja qual for o motivo, o dono só retoma o imóvel pela ação de despejo. A desocupação forçada vem depois do prazo dado pelo juiz, na liminar ou no mandado." },
+    { titulo: "Despejo só pela Justiça", texto: "Seja qual for o motivo, o dono só tira o inquilino do imóvel pela ação de despejo. A desocupação forçada vem depois do prazo dado pelo juiz, na liminar ou no mandado." },
     { titulo: "Os 15 dias contam da citação", texto: "O prazo pra pagar tudo e evitar o despejo conta da citação, não da data em que o aluguel venceu. E essa saída só vale uma vez a cada 24 meses." },
     { titulo: "Os 30 dias da denúncia vazia", texto: "Na moradia, a denúncia vazia vale no contrato de 30 meses ou mais que passou a prazo indeterminado, com 30 dias pra desocupar. No contrato de menos de 30 meses, o dono só retoma nos casos que a lei lista. No imóvel comercial, a lei pede o aviso por escrito." },
     { titulo: "Contrato sem garantia tem liminar", texto: "Se o contrato não tem fiador, caução nem seguro-fiança, o atraso no aluguel permite a ordem de sair em 15 dias logo no começo da ação. A saída, de novo, é depositar tudo nesses 15 dias." },
