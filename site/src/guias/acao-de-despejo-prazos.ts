@@ -225,7 +225,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Acabou o prazo: despejo forçado",
-          texto: "Terminado o prazo do mandado, o despejo é feito, se preciso com força policial e arrombamento. Se o inquilino não retira os móveis, eles ficam com um depositário.",
+          texto: "Terminado o prazo do mandado, o despejo é feito, se preciso com uso de força, inclusive arrombamento. Se o inquilino não retira os móveis, eles ficam com um depositário.",
           tipoPrazo: "sem_prazo",
           fonte: L("art. 65, caput e § 1º"),
         },
@@ -255,7 +255,7 @@ export const guia: GuiaSite = {
     { titulo: "Os 15 dias contam da citação", texto: "O prazo pra pagar tudo e evitar o despejo conta da citação, não da data em que o aluguel venceu. E essa saída só vale uma vez a cada 24 meses." },
     { titulo: "Os 30 dias da denúncia vazia", texto: "Na moradia, a denúncia vazia vale no contrato de 30 meses ou mais que passou a prazo indeterminado, com 30 dias pra desocupar. No contrato de menos de 30 meses, o dono só retoma nos casos que a lei lista. No imóvel comercial, a lei pede o aviso por escrito." },
     { titulo: "Contrato sem garantia tem liminar", texto: "Se o contrato não tem fiador, caução nem seguro-fiança, o atraso no aluguel permite a ordem de sair em 15 dias logo no começo da ação. A saída, de novo, é depositar tudo nesses 15 dias." },
-    { titulo: "Recurso não suspende", texto: "O recurso contra a sentença de despejo não segura a ordem. Por isso o prazo de 30 ou 15 dias do mandado vale mesmo com recurso." },
+    { titulo: "Recurso não suspende", texto: "O recurso contra a sentença de despejo não suspende a ordem. Pra executar o despejo antes do fim do processo, o dono dá caução de 6 a 12 aluguéis, a não ser nos despejos por acordo, infração, falta de pagamento ou reparos urgentes, em que a caução não é exigida." },
   ],
   faq: [
     { p: "Quanto tempo o inquilino tem pra sair depois da ordem de despejo?", r: "O mandado dá 30 dias pra sair por conta própria, contados da notificação. São 15 dias quando passaram mais de 4 meses entre a citação e a sentença, ou quando o despejo foi por acordo, infração, falta de pagamento, reparos urgentes ou denúncia vazia do contrato de 30 meses ou mais." },
