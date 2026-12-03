@@ -150,5 +150,5 @@ export const guia: GuiaSite = {
     "Se existe lei federal que nomeie o RPA como documento próprio.",
     "O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026 da declaração: conferimos pelo resumo oficial do gov.br.",
   ],
-  relacionados: ["como-dar-entrada-na-aposentadoria", "como-registrar-marca-no-inpi", "imposto-de-renda-quem-precisa-declarar"],
+  relacionados: ["declaracao-anual-do-mei-dasn-simei", "como-dar-entrada-na-aposentadoria", "como-registrar-marca-no-inpi", "imposto-de-renda-quem-precisa-declarar"],
 };
