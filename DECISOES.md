@@ -544,6 +544,13 @@ Sessão do site, com o "sim, cria" dela. **contato@acervodocs.com** passa a exis
 2. **No domínio:** o registro antigo `v=spf1 -all` (ninguém envia pelo domínio) troca pelo da Cloudflare (`include:_spf.mx.cloudflare.net`); o DMARC segue em `reject`.
 3. **Responder como contato@acervodocs.com** pelo Gmail ("Enviar e-mail como") pede um passo a mais no domínio (SPF do Google e DMARC sem `reject`), que só sai com o ok dela, porque afrouxa a proteção contra quem se passa pelo domínio.
 
+## 03/12/2026, parte 45: a multa do alistamento em reais (procura "quanto é a multa do alistamento militar 2026")
+Sessão do site, pelo Search Console: as procuras do guia de alistamento são pelo valor da multa, e o guia dizia que ela não tem valor em reais. Nenhuma página do Exército, do Ministério da Defesa ou do gov.br mostra o valor de 2026.
+1. **O número com o trimestre:** o guia passa a dar **R$ 6,38**, o último valor oficial, que o Ministério da Defesa dá pro 2º trimestre de 2025 ([Perguntas frequentes, item 20](https://www.gov.br/defesa/pt-br/assuntos/servico-militar/perguntas-frequentes-servico-militar), página atualizada em 28/07/2026). Diz que a multa é corrigida a cada três meses pelo IPCA-e e que o valor do trimestre é o que a Junta cobra na hora de pagar (pelas normas técnicas das Juntas, de 2019, Portaria 326-DGP, art. 49, é ela que gera a guia no sistema do Exército). Mantém a base de 1,3 UFIR e não calcula a correção.
+2. **Taxa da dispensa:** R$ 6,38, pela [carta de serviço do Ministério da Defesa](https://www.gov.br/defesa/pt-br/carta-de-servico/servico-militar-obrigatorio-smo) publicada em 30/06/2026, que não diz o trimestre.
+3. **Onde mudou:** o passo do valor da multa, o da taxa, o cuidado "Multa e taxa", a pergunta "Quanto é a multa do alistamento militar em 2026?" e uma pergunta nova sobre o custo do certificado de reservista ou de dispensa. A pesquisa ganha a reconferência de 03/12 com as citações literais.
+4. **Fora:** o R$ 6,46 que a Prefeitura de Jundiaí deu em janeiro de 2026, sem dizer de onde veio, não entra como valor. A data de conferência do guia segue a de 29/11, porque só a multa e a taxa foram reconferidas.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
