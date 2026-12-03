@@ -27,6 +27,8 @@ const rot = { correcao: "Correção", novo: "Guia novo", prazo: "Prazo que mudou
 h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .lead{font-size:19px;color:var(--fraco);margin:18px 0 48px;line-height:1.55}
 .lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+/* computador: os cartões em 2 colunas, cada texto na medida de leitura sem sobra dentro do cartão */
+@media (min-width:1000px){.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lista li{border:1px solid var(--linha);border-radius:20px;padding:24px 26px}
 .meta{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:700;margin:0 0 8px;color:var(--fraco)}
 .meta span{padding:3px 10px;border-radius:999px;background:var(--fosco-forte);color:var(--tinta)}

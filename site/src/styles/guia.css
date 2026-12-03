@@ -128,6 +128,14 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .fonte.lido .f-ico{background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
 .fonte.orientacao .f-ico{border:2px solid var(--ambar)}
 .f-data{color:var(--fraco-mais)}
+/* computador: o texto do passo fica na medida de leitura e "Onde fazer" com a fonte sobem pra coluna da direita do cartão */
+@media (min-width:1100px){
+  .p-corpo{display:grid;grid-template-columns:minmax(0,var(--medida)) minmax(220px,1fr);column-gap:40px;align-items:start}
+  .p-cab{grid-column:1 / -1}
+  .p-corpo > p,.p-docs{grid-column:1}
+  .p-pe{grid-column:2;grid-row:2 / span 2;margin-top:2px;flex-direction:column;align-items:flex-start;gap:12px;padding-left:24px;border-left:1px solid var(--linha)}
+  .p-pe .onde{white-space:normal}
+}
 
 /* documentos */
 /* o que vão te pedir: título, frase e botão numa faixa em cima; a lista na largura toda, em 2 colunas */
