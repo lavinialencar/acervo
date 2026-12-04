@@ -32,6 +32,14 @@
 | Azul da marca `no` `#3A4DE8`, `no-escuro` `#2433B8`, `no-claro` `#E9ECFD` | `no` `#4051B5`, `no-escuro` `#2D3980`, `no-claro` `#ECEEF8`: o mesmo matiz (231 graus), menos saturado (01/12/2026) |
 | Data num campo só (o do navegador) | Data em três campos (dia, mês, ano) com atalhos Hoje e Ontem |
 
+**Botões e "Por que confiar", 04/12/2026.** Saíram de dois painéis de páginas reais que ela respondeu com números: o painel C (https://claude.ai/artifact/6kf9dpwcEUNSYSdfkabqdz, escolhas C09, C33, C24, C35, C28 e C30, e o exemplo anotado de então chamado de "TERRIVEL") e a rodada 2, o painel E (https://claude.ai/artifact/QwmjtsXBwy5uLVyW3BbMsg, escolhas E01, E02 e E16). O que veio dos números dela e o que é proposta está separado em `DECISOES.md`, parte 46.
+
+| Antes | Depois (04/12/2026) |
+|---|---|
+| Botão padrão com contorno 1,5 px `no` e fundo `papel` | Sem contorno: secundário em `no-claro` com texto `no-escuro`; no site, no máximo um principal `no` cheio à vista; no app, só o + é cheio |
+| Exemplo anotado do "Por que confiar": o cartão do passo com 4 notas ao lado | Um documento de verdade em modelo fictício, com o marcador numerado em cada campo e linha reta até a nota |
+| Números do "Por que confiar" numa fila com divisória | Cada número num cartão, com ícone à mão em cima |
+
 ## 1. Direção
 
 **O traço é a vida, o nó é o Acervo.** O desenho à mão mostra a vida do jeito que ela chega (o vaso de flor, o sapatinho, o calendário). A linha reta e o ponto azul mostram o Acervo pondo cada coisa no lugar. É a frase que resolve qualquer dúvida de peça nova.
@@ -50,9 +58,10 @@
 |---|---|---|
 | **`tinta`** | `#15171C` | texto, linha, contorno do símbolo, prazo da lei |
 | **`papel`** | `#FFFFFF` | fundo, sempre |
-| **`no`** (marca) | `#4051B5` | ponto do símbolo, contorno de botão, ícone ativo, o botão + |
-| `no-escuro` | `#2D3980` | hover, texto sobre `no-claro` |
-| `no-claro` | `#ECEEF8` | fundo do desenho em guia de coisa boa, hover de botão |
+| **`no`** (marca) | `#4051B5` | ponto do símbolo, botão principal do site, contorno de destaque (card "Guias por evento", passo de agora), ícone ativo, o botão +, o marcador numerado |
+| `no-escuro` | `#2D3980` | texto do botão secundário, hover do principal, texto sobre `no-claro` |
+| `no-claro` | `#ECEEF8` | fundo do botão secundário, fundo do desenho em guia de coisa boa |
+| `no-claro-2` | `#DFE2F4` | hover do botão secundário; fundo dele em bloco `fosco` (04/12/2026) |
 | `fosco` | `#F4F4F6` | fundo padrão do desenho, chamada pro app |
 | `card` | `#FAFAFB` | fundo de card |
 | `linha` | `#E4E4E8` | borda de card, divisor |
@@ -65,7 +74,7 @@
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
 **Regras de cor.**
-1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no + e no contorno das ações. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
+1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no +, no marcador numerado, no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
 2. **Verde e âmbar dizem o tipo do passo** e nunca viram botão.
 3. **Dose por momento.** A única variável é o fundo do desenho: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
@@ -88,6 +97,9 @@
 | `no` sobre `papel` | 6,9:1 | texto e contorno; branco sobre `no` também 6,9:1; sobre `fosco`, 6,2:1 |
 | `no-escuro` sobre `papel` | 10,5:1 | texto |
 | `no-escuro` sobre `no-claro` | 9,0:1 | texto |
+| `no-escuro` sobre `no-claro-2` | 8,1:1 | texto do secundário no hover e em bloco `fosco` (04/12/2026) |
+| `no-escuro` sobre branco a 72% nos cartões de cor | 9,3 a 9,7:1 | texto do secundário sobre cartão (04/12/2026) |
+| branco sobre `no-escuro` | 10,5:1 | hover do botão principal (04/12/2026) |
 | `fraco` sobre `papel` | 6,4:1 | texto |
 | `tinta` sobre `fosco` | 16,3:1 | texto |
 | `ambar-texto` sobre `ambar-claro` | 5,3:1 | selo |
@@ -140,7 +152,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 ## 6. Forma e profundidade
 
-**Linha sempre reta e limpa** (regra fixa da autora, 29/11/2026: "todas as linhas têm que ser reta normal"). Vale pra linha do tempo, divisor, contorno e ligação. Nenhum filtro de tremida em interface; a trava do build do site já quebra se isso voltar.
+**Linha sempre reta e limpa** (regra fixa da autora, 29/11/2026: "todas as linhas têm que ser reta normal"). Vale pra linha do tempo, divisor, contorno e ligação. Nenhum filtro de tremida em interface; a trava do build do site já quebra se isso voltar. Exceção (01/12/2026, `DECISOES.md` parte 40): o círculo do marcador numerado é desenho e leva a tremida `seco-fino`; mora só em `.marcador::after`, a única linha de interface que a trava (`site/scripts/conferir.mjs`) aceita. A linha que liga um passo ao outro e a que liga o marcador à nota continuam retas.
 
 **Sem gradiente, sem sombra.** Nem no +. Profundidade vem de contorno de 1 px `linha` e de fundo `card` ou `fosco`.
 
@@ -148,26 +160,35 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 ## 7. Componentes
 
-- **Botão padrão:** altura 48, raio 12, contorno 1,5 px `no`, fundo `papel`, texto `no` Inter 600 15 px. Hover: fundo `no-claro`, texto `no-escuro`. Foco: anel `no` de 2 px a 3 px de distância. Ícone opcional à direita (seta), desenhado à mão.
-- **Botão +:** círculo de 56 a 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio.** Abre a folha "O que aconteceu?" (Grade do +). A lista embaixo dele tem respiro de pelo menos 96 px no fim, pra ele nunca cobrir o último cartão.
+- **Botões, sem contorno** (04/12/2026, C28 e C30): altura 48, raio 12, Inter 600 15 px, ícone opcional à direita (seta) desenhado à mão; o pequeno, dentro de cartão, tem altura 30 a 36. Foco em todos: anel `no` de 2 px a 3 px de distância.
+  - **Secundário, o de quase tudo:** fundo `no-claro`, texto `no-escuro` (9,0:1); hover `no-claro-2`. Em bloco `fosco` o `no-claro` quase some (diferença de cor 4,6, contra 7,8 sobre `papel`), então ali o fundo é `no-claro-2` e o hover `#D5DAF1`. Sobre cartão de cor (família do documento, resumo da Central), branco a 72% com texto `no-escuro` (9,3 a 9,7:1); hover branco cheio.
+  - **Principal, só no site:** `no` cheio, texto branco (6,9:1), hover `no-escuro` (10,5:1). No máximo um à vista, na ação que a página existe pra levar: "Ver os guias" no início, baixar na página do app. Nunca dois lado a lado.
+  - **No app** nenhum botão é cheio além do +.
+- **Botão +:** círculo de 56 a 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio do app.** Abre a folha "O que aconteceu?" (Grade do +). A lista embaixo dele tem respiro de pelo menos 96 px no fim, pra ele nunca cobrir o último cartão.
 - **Cards de atalho (Central):** "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada. Na Central nova o lugar deles ainda está aberto (seção 11).
 - **Resumo da Central** (30/11/2026): cartão raio 20 com o rótulo "Próximo prazo da lei", o passo em Inter 700 17 px, os dias que faltam em Rubik 600 48 px tabular e a fonte embaixo. Um por tela, só na Central. Fundo `#C8D2EA` (a cor da identidade nos cartões), texto `tinta`; texto azul ali só em `no-escuro`.
 - **Dia na Central** (30/11/2026, substitui o card de prazo): à esquerda o número do dia em Rubik 600 30 px tabular e o dia da semana embaixo em Inter 600 12 px `fraco`; à direita o passo em Inter 600 15 px e o selo. Grupos com rótulo: "Passou do prazo", "Esta semana", "Mais pra frente". Embaixo do título, "4 coisas pra resolver, 1 prazo já passou". O que passou diz "Passou há 6 dias, em 24/11/2026" em `tinta` 600, o mesmo texto do app desde o PR lavinialencar/acervo#27. Nunca "vence em" com data passada, nunca "atrasado" nem "venceu" em prazo, e sem vermelho. "Venceu" fica só na validade de documento.
 - **Selo de prazo:** os 4 tipos da seção 2, raio 6, Inter 700 11 a 12 px.
+- **Marcador numerado** (01/12/2026, `DECISOES.md` parte 40; escrito aqui em 04/12/2026): o número em Rubik 600 `no`, nítido, sem tremida, dentro de um círculo de 42 px desenhado à mão com a tremida `seco-fino` em `no` (`#4051B5`, nunca o `#3446B4` de lavinialencar.com.br), papel por dentro. Um componente só, `.marcador` em `site/src/styles/global.css`. Entre um passo e outro, linha reta. Nunca bolinha cheia. Vale nos passos dos guias, no "Como funciona" da página do app, nas regras de Como conferimos e nas notas do exemplo anotado. O app não tem passo numerado hoje; se ganhar um, usa o mesmo círculo.
 - **Passo do guia no app** (30/11/2026): um cartão por passo, fundo `card`, contorno `linha`, raio 16. À esquerda o prazo em Rubik 600 26 px num bloco `fosco` ("15 dias", "5º dia"); à direita o passo, a data e os dias que faltam, o selo e a fonte. O passo de agora tem contorno `no` de 1,5 e bloco `no-claro`; o feito fica a 60%. No topo, "1 de 8 feitos", o dia do evento ("Dia 11 do bebê") e uma barra de 6 px (`no` sobre `fosco`).
 - **Prazo no guia do site** (30/11/2026, substitui a linha do tempo horizontal): cada prazo num cartão `card` raio 20, lado a lado na ordem do tempo, com o tempo em Rubik 600 56 px ("24 horas", "2 meses", "90 dias"), o passo em Inter 700 18 px, o selo e a fonte. Embaixo, a frase da fonte oficial.
 - **Linha do tempo** (até 29/11/2026, fica pro que não virou cartão): o tempo numa linha própria acima da linha, em Inter 700; linha reta de 2 px `tinta`; nós de 18 px (lei em `tinta`, recomendação em `verde`); o passo e a fonte embaixo.
 - **Cartão de documento** (30/11/2026): cor sólida clara pela família (seção 2, regra 6), texto `tinta`, texto de apoio em `tinta-2` e nunca em `fraco`, nó na cor forte da família, raio 20, altura 196, empilhado como carteira com 92 px entre um e outro. Na faixa de cima, que fica à vista na pilha: o tipo (rótulo Inter 700 10,5 px), o nome em Inter 700 17 px e a validade em palavra à direita ("Venceu em 20/11", "Vence em 15 dias", "Até 02/03/2031", "Sem validade"). O desenho do documento em traço da cor do texto, no canto de baixo. Ordem: o que vence primeiro em cima. Busca no topo da tela.
-- **Grade do +** (30/11/2026): folha "O que aconteceu?" com duas colunas de cartões (contorno `linha`, raio 16). Cada um tem o desenho de 44 px, o nome ("Bebê nasceu"), uma frase de uma linha ("Registro e licença") e o botão "Marcar" de contorno, altura 30. Embaixo, uma linha "Guardar um documento".
+- **Grade do +** (30/11/2026): folha "O que aconteceu?" com duas colunas de cartões (contorno `linha`, raio 16). Cada um tem o desenho de 44 px, o nome ("Bebê nasceu"), uma frase de uma linha ("Registro e licença") e o botão "Marcar" secundário pequeno, altura 30. Embaixo, uma linha "Guardar um documento".
 - **Data em três campos** (30/11/2026): dia, mês e ano (64, 64 e 96 px), contorno `tinta` 1,5, teclado numérico, exemplo embaixo ("19 11 2026"). Atalhos em cima: Hoje, Ontem, Outro dia. Antes de confirmar, a prévia dos prazos que vão entrar; o botão diz o resultado ("Criar os 3 prazos"), nunca "Confirmar".
-- **Linha de ajuste** (30/11/2026): título em Inter 600 14,5 px e uma frase do que acontece em `fraco`. "Apagar todos os dados" diz quantos itens saem e pede a cópia antes. No topo de Ajustes, um cartão `fosco` com o desenho do celular lembra da cópia ("A última foi há 12 dias") com um botão pequeno de contorno.
+- **Linha de ajuste** (30/11/2026): título em Inter 600 14,5 px e uma frase do que acontece em `fraco`. "Apagar todos os dados" diz quantos itens saem e pede a cópia antes. No topo de Ajustes, um cartão `fosco` com o desenho do celular lembra da cópia ("A última foi há 12 dias") com um botão secundário pequeno.
 - **Busca** (30/11/2026): acha palavra solta, sem acento e pelo jeito de falar ("casei", "bebê", "nasceu", "separação"). Sem resultado: o desenho da lupa, "Nenhum guia com essas palavras.", o guia mais perto em contorno `no` e o botão "Pedir esse guia".
-- **Tela vazia** (30/11/2026): desenho grande (cerca de 190 px), título em Rubik 600 20 px, uma frase do que vai aparecer ali e um botão de contorno com a ação ("Guardar o primeiro").
-- **Primeira entrada** (30/11/2026): desenho grande em cima, título em Rubik 600 30 px alinhado à esquerda, uma frase, os pontos de progresso, o botão "Começar" de contorno e "Pular". Até 3 telas.
+- **Tela vazia** (30/11/2026): desenho grande (cerca de 190 px), título em Rubik 600 20 px, uma frase do que vai aparecer ali e um botão secundário com a ação ("Guardar o primeiro").
+- **Primeira entrada** (30/11/2026): desenho grande em cima, título em Rubik 600 30 px alinhado à esquerda, uma frase, os pontos de progresso, o botão "Começar" secundário e "Pular". Até 3 telas.
 - **Fonte oficial:** ícone de visto em `verde` à mão e a frase "Quem dita o prazo é a lei ou o órgão. O Acervo só reúne, com o link de cada um."
-- **Ir direto aos prazos:** botão padrão com seta pra baixo, no topo do guia.
-- **Chamada pro app:** bloco `fosco` raio 20, desenho num quadro `papel`, título Inter 700 20 px, uma frase e um botão padrão. Nunca link solto de texto; oferece o app sem pressionar.
+- **Ir direto aos prazos:** botão secundário com seta pra baixo, no topo do guia.
+- **Chamada pro app:** bloco `fosco` raio 20, desenho num quadro `papel`, título Inter 700 20 px, uma frase e um botão secundário (no `fosco`, em `no-claro-2`). Nunca link solto de texto; oferece o app sem pressionar.
 - **Barra de abas do app:** Central, Guias, Ficha, Ajustes; ícones à mão de 22 a 26 px. Ativa com o ícone sobre uma pílula `no-claro` de 52 por 30 e rótulo `no-escuro` (forma, não só cor); inativa com ícone e rótulo em `fraco`. A aba Ficha usa um coração com linha de batimento, desenhado à mão em 26 px como os outros, com o rótulo "Ficha" sempre visível: nunca um +, que se confunde com o botão de criar, e nunca o coração sozinho, que se lê como "favoritos" (30/11/2026). A barra fica visível nas telas de dentro (guia, pendência, Documentos).
+- **Por que confiar** (início do site, 04/12/2026): quatro partes, nesta ordem.
+  1. **Números em cartões** (C09, C33): cada número num cartão `card`, contorno `linha`, raio 16, com um ícone à mão de 24 a 28 px em cima, o número em Rubik 600 tabular e o rótulo embaixo, em Inter. Só número que o próprio site conta (guias, passos, passos com a fonte lida, anúncios).
+  2. **Exemplo anotado** (E01, E02): um documento de verdade de um guia, em modelo fictício: sem nome, número ou rosto de pessoa, sem brasão, com "Modelo" escrito no topo. Desenhado em linha reta (contorno `tinta` 1,5 sobre `papel`), com o texto dos campos em Inter, nítido. Em cada campo que importa, o marcador numerado; dele sai uma linha reta de 1,5 px `no` até a nota, que repete o número e diz numa frase curta o que o campo quer dizer. De 4 a 6 notas. No celular a linha sai: o marcador fica no campo e as notas viram a lista numerada embaixo, com o mesmo círculo. Documento sugerido: a certidão de nascimento, do guia do bebê, que já dá o exemplo de hoje.
+  3. **Compromissos** (C24, C35, E16): um cartão com 2 ou 3 promessas, cada uma com um desenho pequeno à mão ao lado (seção 8), o título no jeito "X, não Y" ("A lei, não o achismo") e uma frase. Promessa com número de verdade traz o número grande, em Rubik 600, como os 28 e 30 dias da E16; sem número que se confira, fica só o texto. O que já se cumpre leva o visto verde e o link pra prova (a norma, Como conferimos).
+  4. **Botão secundário** no fim: "Como a gente confere cada guia".
 
 ## 8. Ilustração e imagem
 
@@ -190,7 +211,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Central do app (30/11/2026) | resumo do próximo prazo na cor da identidade (`#C8D2EA`); dias com o número grande, em grupos | `papel` |
 | Guia no app (30/11/2026) | um cartão por passo, prazo em número grande, progresso no topo | `papel` |
 | Documentos (30/11/2026) | cartões de cor cheia pela família, empilhados como carteira | `papel` |
-| Telas vazias, busca sem resultado e primeira entrada do app (30/11/2026) | desenho grande, título em Rubik, uma frase e um botão de contorno | `papel` |
+| Telas vazias, busca sem resultado e primeira entrada do app (30/11/2026) | desenho grande, título em Rubik, uma frase e um botão secundário | `papel` |
 | Guia do site (30/11/2026) | cada prazo num cartão com o tempo em número grande, na ordem do tempo | `papel`; cartões em `card` |
 | Início do site (30/11/2026) | título à esquerda, desenho grande à direita, busca e momentos com desenho pequeno; sem as 3 guias em abas do topo antigo, que não estão na tela aprovada (M6) | `papel`; quadro do desenho em `fosco` |
 | Imagem de compartilhar (1200 por 630) | símbolo e nome no topo, título em Rubik, linha do tempo reta, desenho; sem faixa azul (o azul fica no nó) | `papel` |
@@ -248,6 +269,11 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [ ] Site: a mesma busca da base (X4) no painel de busca.
 - [x] Onde entram os atalhos "Guias por evento" e "Documentos" na Central nova: logo abaixo do título, como na V2 (tela final aprovada em 01/12/2026, escolha padrão confirmada pela sessão de identidade).
 
+**Pendências (aplicar os botões e o "Por que confiar" de 04/12/2026):**
+- [ ] Site: botões sem contorno (`.botao` em `site/src/styles/global.css`): secundário em quase tudo; principal cheio só em "Ver os guias" no início e no baixar da página do app.
+- [ ] Site, início: o "Por que confiar" nas quatro partes da seção 7.
+- [ ] App: os botões de contorno viram secundário (`app/src/theme/tokens.ts`; telas vazias, primeira entrada, grade do +, Ajustes, busca sem resultado); o + segue o único cheio.
+
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".
 - **Grafo de 5 nós como símbolo** (Direção D, 19/11/2026), em três versões testadas em 29/11: geométrico; linhas à mão com 4 cores; linhas à mão com um nó azul só. Motivo: a autora quis algo mais humano, e a pesquisa mostrou que grafo de nós é o desenho padrão de "rede" (Neo4j, Cardano, marcas de IA e blockchain).
@@ -256,7 +282,9 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - **Sete símbolos desenhados com tremida** (29/11): laço, ponto sublinhado, data circulada, fio do tempo, grafo leve, visto, caixa aberta.
 - **Terceira rodada não escolhida** (29/11): A de um traço, A com o nó no lugar da barra, "acerv" com o o virando o nó, estante, A de um traço no bloco azul.
 - **Linha do tempo e conectores tremidos à mão** (29/11): "corta isso, todas as linhas têm que ser reta normal".
-- **Botão azul cheio dentro do app** (29/11): pesado demais; virou contorno, só o + segue cheio.
+- **Botão azul cheio dentro do app** (29/11): pesado demais; virou contorno, só o + segue cheio. Em 04/12/2026 o contorno virou o secundário sem contorno; no app, o + segue o único cheio.
+- **Botão de contorno** (29/11 a 04/12/2026): virou o secundário sem contorno, pelas escolhas C28 e C30.
+- **Exemplo anotado no cartão do passo, com 4 notas ao lado** (03/12/2026): "TERRIVEL". Os diagramas de componente de site (anatomia) também ficaram de fora.
 - **Vermelho no prazo da lei** (29/11): é cor de alarme.
 - **Ponto médio como separador** (29/11): lido como cara de IA.
 - **Botão flutuante preto** (V1): vetado pela regra de botão sem preto (24/11).
