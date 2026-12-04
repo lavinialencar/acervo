@@ -581,6 +581,11 @@ Sessão de identidade, com as respostas dela aos painéis C (03/12: "c09, c33, c
 5. **Botões:** o secundário em `no-claro` com texto `no-escuro` em todo o site, com hover `no-claro-2`; em bloco `fosco`, `no-claro-2` com hover `#D5DAF1`. O principal `no` cheio só em "Ver os guias" do início (a página do app ainda não tem o botão de baixar).
 6. **Conferido na prévia:** 0 nota sobreposta de 390 a 1440 px, 0 órfã e 0 estouro de 360 a 1280 px, e axe 0 em 4 páginas a 1280 e 390.
 
+## 04/12/2026, parte 49: o botão na medida da seção 7
+1. **Por quê:** conferindo a prévia do #57 contra a seção 7 do DESIGN.md, o botão do site inteiro estava com Inter 16 px e o foco com anel de 3 px. A regra pede Inter 600 15 px e anel `no` de 2 px a 3 px de distância.
+2. **O que muda:** `.botao` passa a 15 px e ganha foco próprio de 2 px a 3 px de distância, com o raio do botão. Altura 48 e raio 12 já estavam certos. O foco dos links segue como era.
+3. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
