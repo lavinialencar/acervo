@@ -10,6 +10,10 @@ import { guias as guiasApp } from "../../../app/src/data/guias";
 import { guias } from "../guias";
 
 const nApp = guiasApp.length;
+// Os passos do app com o link da fonte (04/12/2026): o app só mostra "Abrir a fonte oficial" quando o passo tem
+// endereço, e nem todos têm, então a página diz quantos, contados no build.
+const passosApp = guiasApp.flatMap((g) => g.passos);
+const nComLink = passosApp.filter((p) => p.url).length;
 const dados = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
   operatingSystem: "Android, iOS, navegador", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
   description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." }];
@@ -86,16 +90,16 @@ const carteira = [
       <h3>{nApp} guias, com a fonte em cada passo</h3>
       <div class="rec-txt">
         <p>Cada guia mostra um cartão por passo, com o prazo em número grande, os documentos, a lei ou o órgão de onde a regra saiu e a data em que a gente conferiu. No topo, quantos passos você já fez. O que não deu pra conferir aparece escrito. <b>Funciona sem internet.</b></p>
-        <ul role="list"><li>Busca pelo nome do guia</li><li>Link pra fonte oficial de cada passo</li><li>Não achou o seu caso? Dá pra guardar o pedido no aparelho</li></ul>
+        <ul role="list"><li>Busca pelo nome do guia</li><li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li><li>Não achou o seu caso? Dá pra guardar o pedido no aparelho</li></ul>
       </div>
       <div class="rec-ilu" aria-hidden="true">
         <div class="mini-guia">
           <p class="mg-t">Bebê nasceu</p>
           <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
           <div class="mg-barra"><i></i></div>
-          <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b>Licença-paternidade</b><span>Feito</span></span></div>
-          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b>Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span></span></div>
-          <div class="passo"><span class="pz"><b class="num">30</b><span>dias</span></span><span class="pc"><b>Incluir no plano de saúde</b><span class="num">Até 19/12</span><span class="selo legal">prazo da lei</span></span></div>
+          <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b>Licença-paternidade</b><span>Feito</span><span class="pf">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
+          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b>Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf">Lei 6.015/1973, arts. 30 e 50</span></span></div>
+          <div class="passo"><span class="pz"><b class="num">30</b><span>dias</span></span><span class="pc"><b>Incluir no plano de saúde</b><span class="num">Até 19/12</span><span class="selo legal">prazo da lei</span><span class="pf">Lei 9.656/1998, art. 12, III, b</span></span></div>
         </div>
       </div>
     </article>
@@ -122,14 +126,16 @@ const carteira = [
         <ul role="list"><li>No Android, um aviso fixo na tela de bloqueio</li><li>No iPhone, um widget na tela de bloqueio</li><li>No navegador, a ficha fica guardada no app</li></ul>
       </div>
       <div class="rec-ilu" aria-hidden="true">
+        <!-- o aviso fixo do Android com o texto que o app escreve (app/src/notificacoes/fichaEmergencia.ts, montarCorpo) -->
         <div class="mini-ficha">
-          <p class="mf-t">Ficha de emergência</p>
-          <dl>
-            <div><dt>Nome</dt><dd>Ana Souza</dd></div>
-            <div><dt>Tipo sanguíneo</dt><dd>O+</dd></div>
-            <div><dt>Alergias</dt><dd>Dipirona</dd></div>
-            <div><dt>Contato</dt><dd>Marcos, (91) 9 0000-0000</dd></div>
-          </dl>
+          <p class="mf-onde">Assim aparece na tela de bloqueio, no Android</p>
+          <div class="mf-aviso">
+            <p class="mf-app">Acervo</p>
+            <p class="mf-t">Ficha de emergência de Ana Souza</p>
+            <p>Tipo sanguíneo: O+</p>
+            <p>Alergias: Dipirona</p>
+            <p>Contato: Marcos, (91) 9 0000-0000</p>
+          </div>
         </div>
       </div>
     </article>
@@ -180,9 +186,10 @@ const carteira = [
 </Base>
 <style>
 .botao svg{width:20px;height:20px;flex:none}
-.topo-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:40px}
-.topo-txt h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.025em!important;line-height:1.02}
-.topo-txt > p{font-size:clamp(18px,1.7vw,21px);color:var(--tinta-2);margin:24px 0 0;line-height:1.5}
+/* topo na escala da home aprovada (04/12/2026, parte 64): título, abertura e vão até a primeira seção iguais aos dela */
+.topo-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:96px}
+.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
 .em-breve{margin:0;font-weight:600;color:var(--tinta);line-height:1.45}
 .cel{margin:0;justify-self:center;width:100%;max-width:340px}
@@ -201,6 +208,10 @@ const carteira = [
 .resumo small{font-size:11.5px;color:var(--tinta-2)}
 .grupo-t{margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fraco)}
 .dia{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--linha)}
+/* a linha entre os dias da Central mora num ::after, pra se desenhar na entrada (--f, de 0 a 1, pelo script); sem
+   script, na impressão e com menos movimento ela fica inteira */
+.cel .dia{position:relative;border-bottom:0}
+.cel .dia::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--linha);transform:scaleX(var(--f,1));transform-origin:left center}
 .dn{display:flex;flex-direction:column}
 .dn b{font-family:var(--ft);font-weight:600;font-size:28px;line-height:1}
 .dn span{font-size:12px;font-weight:600;color:var(--fraco)}
@@ -211,20 +222,24 @@ const carteira = [
 .cel .selo{font-size:11px}
 .cel figcaption{font-size:13px;color:var(--fraco);margin-top:20px;text-align:left}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-.passos{margin-top:96px}
-/* trilha: cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3 */
+.passos{margin-top:8px}
+/* trilha: cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3. A linha se desenha na
+   entrada (--x no computador, --y em cada trecho no celular, de 0 a 1, pelo script); o padrão é 1, inteira */
 .trilho-passos{--vao:28px;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao);position:relative}
-.trilho-passos::before{content:"";position:absolute;top:20px;left:calc((100% - 2 * var(--vao)) / 6);right:calc((100% - 2 * var(--vao)) / 6);height:2px;background:var(--tinta)}
+.trilho-passos::before{content:"";position:absolute;top:20px;left:calc((100% - 2 * var(--vao)) / 6);right:calc((100% - 2 * var(--vao)) / 6);height:2px;background:var(--tinta);transform:scaleX(var(--x,1));transform-origin:left center}
 .trilho-passos li{display:flex;flex-direction:column;align-items:center;text-align:center}
 .trilho-passos .marcador{margin-bottom:22px}
 .trilho-passos h3{font-size:21px;margin-bottom:8px}
 .trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
 .trilho-passos.texto-esq li{text-align:left}
 .trilho-passos.texto-esq h3,.trilho-passos.texto-esq p{align-self:stretch}
-.recursos{margin-top:110px}
+.recursos{margin-top:120px}
 /* o título de cada recurso fica numa linha própria, na largura toda e numa linha só; texto e tela vêm embaixo, lado a
-   lado (item 19 do checklist, 04/12/2026: na coluna do texto, 3 dos 6 títulos quebravam em 2 linhas, em 435 de 1072 px) */
-.rec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px 48px;align-items:center;padding:44px 0;border-top:1px solid var(--linha)}
+   lado (item 19 do checklist, 04/12/2026: na coluna do texto, 3 dos 6 títulos quebravam em 2 linhas, em 435 de 1072 px).
+   O texto fica colado embaixo do título e a tela ocupa a altura da linha (parte 64: centrado na altura da tela, o texto
+   ficava até 100 px longe do próprio título, item 20 do checklist) */
+.rec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px 48px;align-items:start;padding:44px 0;border-top:1px solid var(--linha)}
+.rec > .rec-ilu{align-self:stretch}
 .recursos h2{margin-bottom:12px}
 .rec > h3{grid-column:1 / -1;grid-row:1}
 .rec-txt{grid-column:1;grid-row:2}
@@ -256,10 +271,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .pc b{font-size:14.5px;line-height:1.3}
 .pc > span:not(.selo){font-size:12.5px;color:var(--tinta-2)}
 .passo .selo{font-size:11px}
+/* a fonte embaixo do selo, como no cartão do passo no app (GuiaDetalheScreen, fonteTexto) */
+.pc > .pf{font-size:11.5px;color:var(--fraco);line-height:1.35;margin-top:1px}
 /* passo feito: apagado pela cor, não pela transparência, pra o texto pequeno passar no contraste */
 .passo.feito{background:var(--fosco)}
 .passo.feito .pc b{color:var(--fraco)}
-.passo.feito .pc > span{color:#13714D;font-weight:600}
+.passo.feito .pc > span:not(.pf){color:#13714D;font-weight:600}
 .passo.feito .pz{background:var(--papel)}
 .passo.feito .pz b{color:var(--fraco)}
 .passo.agora{border:1.5px solid var(--no)}
@@ -282,11 +299,13 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-cal li{grid-template-columns:44px minmax(0,1fr)}
 .mini-cal .dia{grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--linha);border-radius:10px;font-weight:700;font-size:17px;line-height:1;padding:6px 0}
 .mini-cal .dia small{font-size:11px;font-weight:600;color:var(--fraco);margin-top:2px}
-.mini-ficha{width:100%;max-width:320px;background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
-.mf-t{font-family:var(--ft);font-weight:600;font-size:17px;margin:0 0 10px}
-.mini-ficha dl{margin:0;display:grid;gap:8px}
-.mini-ficha dt{font-size:12.5px;color:var(--fraco);font-weight:600}
-.mini-ficha dd{margin:0;font-size:14.5px;font-weight:600}
+/* a ficha como o aviso fixo do Android, com o título e as linhas que o app escreve */
+.mini-ficha{width:100%;max-width:340px}
+.mf-onde{margin:0 0 10px;font-size:12.5px;font-weight:600;color:var(--fraco)}
+.mf-aviso{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:16px 18px}
+.mf-aviso p{margin:0;font-size:14px;line-height:1.45;color:var(--tinta-2)}
+.mf-aviso .mf-app{font-size:12px;font-weight:600;color:var(--fraco);margin-bottom:6px}
+.mf-aviso .mf-t{font-size:15px;font-weight:600;color:var(--tinta);margin-bottom:4px}
 .mini-sync{width:100%;max-width:320px;background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px}
 .ms-r{margin:0;font-size:12.5px;font-weight:600;color:var(--fraco)}
 .ms-c{margin:4px 0 8px;font-weight:700;font-size:18px;letter-spacing:.02em}
@@ -298,7 +317,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-d{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:0 0 16px}
 .mini-b{display:flex;gap:8px;flex-wrap:wrap}
 .mini-b span{border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
-.promessas-app{margin-top:90px}
+.promessas-app{margin-top:120px}
 .pro-lista{list-style:none;margin:28px 0 0;padding:6px 26px;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
 /* align-content:start: o item da linha mais baixa não espalha a sobra entre título e texto (o texto de "Nada de rastreio"
    ficava 15 px mais longe do título que o do vizinho; item 5 do checklist, 04/12/2026) */
@@ -310,11 +329,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:28px;padding:24px 26px;border:1.5px solid var(--no);border-radius:18px}
 .fecho p{margin:0;font-size:17px}
 @media (max-width:899px){
-  .topo-app{grid-template-columns:1fr;gap:44px;padding-top:40px}
+  .topo-app{grid-template-columns:1fr;gap:44px;padding-top:36px;padding-bottom:64px}
+  .recursos,.promessas-app{margin-top:96px}
   .trilho-passos{grid-template-columns:1fr;gap:0}
   .trilho-passos::before{content:none}
   .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}
-  .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta)}
+  .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta);transform:scaleY(var(--y,1));transform-origin:center top}
   .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
   .trilho-passos h3{padding-top:8px}
   .rec{grid-template-columns:1fr;gap:24px;padding:36px 0}
@@ -325,4 +345,114 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .pro-lista li:nth-last-child(-n+2){border-bottom:1px solid var(--linha)}
   .pro-lista li:last-child{border-bottom:0}
 }
+/* impressão: tudo no lugar, mesmo se a página for impressa antes de a animação tocar */
+@media print{
+  .cel .dia::after,.trilho-passos::before,.trilho-passos li::after{transform:none!important}
+  .cel-mais,.trilho-passos .marcador{opacity:1!important;visibility:visible!important;transform:none!important}
+}
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  // A assinatura da marca (DESIGN.md seção 9, parte 64): a linha reta se desenha e o ponto azul pousa, com as curvas da
+  // home (power2.inOut no traço, back.out(2.6) no pouso). Só o topo e o "Como funciona" animam. Texto nenhum some: só
+  // as linhas e os marcadores, que são enfeite (aria-hidden). A posição mora toda no CSS; o script só esconde e anima
+  // transform, opacidade e as variáveis --f, --x e --y, que valem 1 sem ele.
+  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
+
+  // Topo, ao abrir a página: as linhas entre os dias da Central se desenham, uma depois da outra, e o + azul pousa por
+  // último, como os traços e o nó da flor da home.
+  const cel = document.querySelector<HTMLElement>(".cel-tela");
+  if (cel && !reduz) {
+    const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
+    const mais = cel.querySelector<HTMLElement>(".cel-mais");
+    const fim = () => {
+      linhas.forEach((l) => l.style.removeProperty("--f"));
+      if (mais) gsap.set(mais, { clearProps: "transform,opacity,visibility" });
+      window.removeEventListener("beforeprint", pronto);
+    };
+    const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
+    tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.8, stagger: 0.18 });
+    if (mais) tl.fromTo(mais, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, "-=0.35");
+    const pronto = () => { tl.progress(1).kill(); fim(); };
+    window.addEventListener("beforeprint", pronto);
+  }
+
+  // Como funciona, o bloco-chave: a linha reta liga os 3 passos e cada marcador pousa quando a linha chega nele. Toca
+  // uma vez, quando a lista chega a 60% da altura da tela (um IntersectionObserver só, sem ScrollTrigger), com a máquina
+  // de estado do guia (scripts/guia.ts, movimento): aberta já abaixo da lista, entrando por cima, impressa ou com a tela
+  // mudando no meio, a lista aparece pronta.
+  const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
+  if (ol && !reduz && ol.getBoundingClientRect().bottom >= 0) {
+    const itens = [...ol.querySelectorAll<HTMLLIElement>(":scope > li")];
+    const marcas = itens.map((li) => li.querySelector<HTMLElement>(".marcador")).filter((m): m is HTMLElement => !!m);
+    const largo = window.matchMedia("(min-width: 900px)");
+    const curva = gsap.parseEase("power2.inOut");
+    // em que fração da duração o traço chega a uma fração f do caminho (o inverso da curva)
+    const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
+    let estado: "espera" | "tocando" | "feito" = "espera";
+    let tl: gsap.core.Timeline | null = null;
+    let olho: IntersectionObserver | null = null;
+    let tamanho: ResizeObserver | null = null;
+
+    const pronto = () => {
+      if (estado === "feito") return;
+      estado = "feito";
+      tl?.progress(1).kill();
+      ol.style.removeProperty("--x");
+      itens.forEach((li) => li.style.removeProperty("--y"));
+      gsap.set(marcas, { clearProps: "transform,opacity,visibility" });
+      olho?.disconnect();
+      tamanho?.disconnect();
+      window.removeEventListener("scroll", confere);
+      window.removeEventListener("beforeprint", pronto);
+      largo.removeEventListener("change", troca);
+    };
+    // a restauração da rolagem (recarregar no meio da página) pode pular a lista sem o observador avisar
+    const confere = () => { if (estado === "espera" && ol.getBoundingClientRect().bottom < 0) pronto(); };
+    const troca = () => { if (estado === "tocando") pronto(); };
+
+    const toca = () => {
+      if (estado !== "espera") return;
+      olho?.disconnect();
+      estado = "tocando";
+      tl = gsap.timeline({ onComplete: pronto });
+      if (largo.matches) {
+        // computador: uma linha só, do centro do 1 ao centro do 3, em 1,2 s
+        const dur = 1.2;
+        tl.to(ol, { "--x": 1, duration: dur, ease: "power2.inOut" }, 0);
+        marcas.forEach((m, i) => tl!.to(m, pousa, i === 0 ? 0 : dur * chega(i / (marcas.length - 1))));
+      } else {
+        // celular: um trecho por passo, de cima pra baixo; o marcador de baixo pousa quando o trecho chega nele
+        tl.to(marcas[0], pousa, 0);
+        itens.slice(0, -1).forEach((li, i) => {
+          tl!.to(li, { "--y": 1, duration: 0.8, ease: "power2.inOut" }, i * 0.8);
+          if (marcas[i + 1]) tl!.to(marcas[i + 1], pousa, (i + 1) * 0.8);
+        });
+      }
+    };
+
+    ol.style.setProperty("--x", "0");
+    itens.forEach((li) => li.style.setProperty("--y", "0"));
+    gsap.set(marcas, { y: -10, scale: 0.6, autoAlpha: 0 });
+    olho = new IntersectionObserver((vistos) => {
+      const v = vistos[vistos.length - 1];
+      if (v.isIntersecting) { if (v.boundingClientRect.top < 0) pronto(); else toca(); }
+      else if (v.boundingClientRect.bottom < 0) pronto();
+    }, { rootMargin: "0px 0px -40% 0px" });
+    olho.observe(ol);
+    window.addEventListener("scroll", confere, { passive: true });
+    window.addEventListener("beforeprint", pronto);
+    largo.addEventListener("change", troca);
+    // a fonte ou a largura mudando no meio da animação: termina na hora (a linha do CSS já está no lugar)
+    let medida = "";
+    tamanho = new ResizeObserver(() => {
+      const r = ol.getBoundingClientRect();
+      const agora = `${Math.round(r.width)}x${Math.round(r.height)}`;
+      if (medida && agora !== medida && estado === "tocando") pronto();
+      medida = agora;
+    });
+    tamanho.observe(ol);
+  }
+</script>
