@@ -10,12 +10,17 @@
 .p-corpo > p{font-size:17px;line-height:1.62;margin:0}
 .p-docs{margin-top:18px;background:var(--fosco);border-radius:14px;padding:14px 18px}
 .p-docs h4{font-size:14px;font-weight:700;margin-bottom:6px}
-.p-docs ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55}
+/* bolinha cheia azul, a mesma das listas do pé do guia (item 4 do checklist: uma bolinha só por página);
+   sem isto, a lista dentro do passo herdava o círculo vazado de lista aninhada */
+.p-docs ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55;list-style-type:disc}
 .p-docs li::marker{color:var(--no)}
 .p-pe{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-.onde{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--no-escuro);background:var(--no-claro);padding:8px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+/* "Onde fazer": caixa de texto corrido (não flex), pra o texto quebrar como texto e a seta seguir a última palavra.
+   Em flex, cada pedaço colado pela cola de órfã virava um item e ia pra ponta, e a seta encolhia (04/12/2026) */
+.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
 a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
-.onde svg{width:16px;height:16px}
+.onde-fim{white-space:nowrap}
+.onde svg{display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:-3px}
 .onde.sem{background:var(--fosco-forte);color:var(--tinta)}
 .fonte{margin:0;font-size:13.5px;color:var(--fraco);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
 .fonte a{color:var(--fraco);font-weight:600}
@@ -35,6 +40,9 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 }
 @media (max-width:640px){
   .passo{grid-template-columns:1fr;gap:12px;padding:22px 20px 20px}
+  /* celular: o prazo e o selo sempre embaixo do título, à esquerda, em todo passo (antes, título curto deixava o
+     selo na mesma linha, na ponta, e a lista tinha 2 desenhos: itens 5 e 8 do checklist) */
+  .p-cab{flex-direction:column;align-items:flex-start;gap:8px}
   .bola{margin:4px 0 0 4px}
 }
 @media print{

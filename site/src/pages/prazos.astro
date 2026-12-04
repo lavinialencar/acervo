@@ -14,6 +14,8 @@ const linhas = guias.flatMap((g) =>
   ),
 );
 const tira = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// n\u00famero e unidade nunca se separam na quebra de linha ("at\u00e9 5 / meses" na coluna estreita do prazo, revis\u00e3o de 04/12/2026)
+const numUni = (t: string) => t.replace(/(\d+\u00ba?)\s+(?=(?:dias?|meses|m\u00eas|anos?|horas?|semanas?|minutos?)(?![a-z\u00e0-\u00fa]))/gi, "$1\u00a0");
 const porCat = categorias.map((c) => ({ c, itens: linhas.filter((l) => l.g.categoria === c.slug) })).filter((x) => x.itens.length);
 const atualizado = guias.map((g) => (g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm)).reduce((a, b) => (b > a ? b : a), "");
 // A cópia no Zenodo: o DOI liga esta página ao depósito (Google Dataset Search, Scholar e IAs juntam os dois).
@@ -36,6 +38,9 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
   <div class="miolo topo-p">
     <h1>Prazos da vida adulta</h1>
     <p>Os {linhas.length} prazos dos nossos guias, por assunto. Cada um diz se é lei, regra de órgão ou recomendação, e de onde saiu. Clique pra ver o passo a passo.</p>
+    {/* o aviso sobe pra uma faixa logo abaixo da abertura, no desenho da faixa de Sobre e Como conferimos; antes era
+        um parágrafo cinza solto depois da última tabela, a 38 mil px do topo (itens 4 e 12 do checklist, 04/12/2026) */}
+    <p class="faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.7c4.7 0 8.4 3.6 8.3 8.4-.1 4.6-3.8 8.2-8.4 8.2-4.6 0-8.3-3.7-8.2-8.3.1-4.6 3.7-8.3 8.3-8.3z"/><path d="M12 10.9c.1 1.8-.1 3.7 0 5.5M12 7.7v.2"/></svg><span>Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o que acontece se passar.</span></p>
     <label for="filtro" class="vis">Filtrar prazos</label>
     <input id="filtro" type="search" placeholder="Filtrar: pensão, 30 dias..." autocomplete="off" />
     <nav class="ir" aria-label="Ir pro momento"><ul role="list">{porCat.map(({ c, itens }) => <li><a href={`#${c.slug}`}>{c.nome} <span class="num">{itens.length}</span></a></li>)}</ul></nav>
@@ -50,8 +55,8 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
         <tbody role="rowgroup">
           {itens.map(({ g, s, r }) => (
             <tr class="lin" role="row" data-busca={tira(`${r.prazo} ${r.titulo} ${g.pergunta} ${rotuloPrazo[r.tipoPrazo]} ${r.fonte.nome} ${c.nome}`)}>
-              <th scope="row" class="num" role="rowheader">{r.prazo}</th>
-              <td role="cell"><a class="cola" href={`/guias/${g.slug}#${s.id}`}>{r.titulo}</a><em class="cola">{g.pergunta}</em></td>
+              <th scope="row" class="num" role="rowheader">{numUni(r.prazo)}</th>
+              <td role="cell"><a class="cola" href={`/guias/${g.slug}#${s.id}`}>{numUni(r.titulo)}</a><em class="cola">{g.pergunta}</em></td>
               <td role="cell"><span class={`selo ${r.tipoPrazo}`}>{rotuloPrazo[r.tipoPrazo]}</span></td>
               <td role="cell" class="f">{r.fonte.url ? <a href={r.fonte.url} rel="noopener" target="_blank">{r.fonte.nome}</a> : r.fonte.nome}<i>, consultada em {dataBR(r.fonte.consultadoEm)}</i></td>
             </tr>
@@ -80,10 +85,11 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     campo.addEventListener("input", filtrar);
     if (q) filtrar();
   </script>
-  <p class="miolo aviso">Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o que acontece se passar.</p>
   <section class="miolo citar" aria-labelledby="p-citar">
     <h2 id="p-citar">Baixar e citar</h2>
     <p>Uma cópia desta lista em planilha (CSV), com todos os passos dos guias e as fontes, fica guardada no Zenodo, o repositório de dados abertos do CERN. A cópia é de {dataBR(ZENODO.data)}; a versão sempre atualizada é esta página.</p>
+    {/* a ação da seção é um botão pequeno com seta, não só o DOI no meio da frase (item 15 do checklist) */}
+    <a class="botao citar-bt" href={doiUrl}>Ver a planilha no Zenodo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <p class="doi">DOI, o endereço permanente pra citar: <a href={doiUrl}>{ZENODO.doi}</a>. Licença <sem-quebra>CC BY-SA 4.0</sem-quebra>.</p>
     <p class="ref">Acervo ({ano}). <cite>{ZENODO.titulo}</cite>. Zenodo. <a href={doiUrl}>{doiUrl}</a></p>
   </section>
@@ -108,7 +114,8 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .tabela{display:block;width:100%;border:1px solid var(--linha);border-radius:18px;overflow:hidden;border-spacing:0}
 .tabela thead,.tabela tbody{display:contents}
 .tabela th,.tabela td{display:block;padding:0;text-align:left;font-weight:inherit}
-.cab,.lin{display:grid;grid-template-columns:130px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
+/* 1ª coluna de 160 px: em 130, "até 90 dias do reconhecimento", "até o fim do benefício original" e "graduação: desde 1º/07/2025" passavam até 22 px da caixa e encostavam na coluna do lado (impeccable detect, 04/12/2026) */
+.cab,.lin{display:grid;grid-template-columns:160px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
 .cab{background:var(--fosco);font-size:13px;font-weight:700;color:var(--fraco)}
 .lin{border-top:1px solid var(--linha)}
 .lin > th{font-size:16px;font-weight:700}
@@ -118,14 +125,20 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .f{font-size:13.5px;color:var(--fraco)}
 .f a{color:var(--fraco);font-weight:500;text-decoration:underline}
 .f i{font-style:normal;color:var(--fraco-mais)}
-.aviso{color:var(--fraco);margin-top:40px;font-size:15px}
+.faixa{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.topo-p .faixa{color:var(--tinta-2);font-size:16px;margin:22px 0 0}
+.faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .citar{margin-top:56px}
+.citar .botao{color:var(--no-escuro);margin:18px 0 6px}
+.citar .botao svg{flex:none;width:20px;height:20px}
 .citar p{color:var(--fraco);font-size:16px;margin:0}
 .citar a{color:var(--tinta);font-weight:600}
 .citar .doi{margin-top:12px}
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--fosco);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
 @media (max-width:760px){
+  .faixa{align-items:flex-start;padding:14px 16px}
+  .faixa svg{margin-top:1px}
   .cab{display:none}
   .lin{grid-template-columns:1fr auto;gap:4px 12px;padding:16px}
   .lin > th{grid-column:1}

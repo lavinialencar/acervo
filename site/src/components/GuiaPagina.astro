@@ -190,13 +190,17 @@ const dados = [
 
       {g.linha && (
         <section id="linha" class="linha" aria-labelledby="linha-t">
+          {/* sem calculadora, a nota não fica sozinha numa coluna ao lado do título: desce pra baixo dos cartões,
+              junto da legenda dos selos (itens 3 e 4 do checklist, revisão de 04/12/2026) */}
           <div class="linha-cab">
             <h2 id="linha-t">{g.linha.titulo}</h2>
-            <div class="calc nao-imprime">
-              {calcula && <label for="data-evento">{g.linha.rotuloData ?? "Quando aconteceu?"}</label>}
-              {calcula && <input id="data-evento" type="date" />}
-              {g.linha.nota && <p>{g.linha.nota}</p>}
-            </div>
+            {calcula && (
+              <div class="calc nao-imprime">
+                <label for="data-evento">{g.linha.rotuloData ?? "Quando aconteceu?"}</label>
+                <input id="data-evento" type="date" />
+                {g.linha.nota && <p>{g.linha.nota}</p>}
+              </div>
+            )}
           </div>
           <ol class="trilho prazos-cartoes" role="list" style={`--cols:${colunas}`}>
             {marcos.map((m) => (
@@ -217,6 +221,7 @@ const dados = [
               </li>
             ))}
           </ol>
+          {!calcula && g.linha.nota && <p class="linha-pe linha-nota">{g.linha.nota}</p>}
           <p class="linha-pe">O selo diz o peso de cada prazo: <span class="selo legal">prazo da lei</span> está escrito em lei, <span class="selo regulamento">regra do órgão</span> está numa resolução, portaria ou decreto, <span class="selo pratica">recomendação</span> é orientação do órgão, sem lei que obrigue.</p>
         </section>
       )}
@@ -291,7 +296,8 @@ const dados = [
           <div class="nv">
             <h2>O que ainda não conferimos</h2>
             <ul>{g.naoVerificado.map((x) => <li>{x}</li>)}</ul>
-            <p><a href="/como-fazemos">Como a gente confere cada guia</a></p>
+            {/* botão pequeno com seta, igual ao da home, não link solto (item 15 do checklist) */}
+            <a class="botao nv-bt" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         )}
         <p class="lic">Guia gratuito do Acervo, publicado em {dataBR(g.publicadoEm)}. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>. A&nbsp;versão atualizada mora em <span class="lic-url">{url.replace("https://", "").replace(/\/$/, "").split("/").map((parte, i, partes) => <>{parte}{i < partes.length - 1 && <>/<wbr /></>}</>)}.</span></p>

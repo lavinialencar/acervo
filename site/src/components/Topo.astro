@@ -6,7 +6,9 @@ import Marca from "./Marca.astro";
 import Busca from "./Busca.astro";
 import Momentos from "./Momentos.astro";
 import { guias } from "../guias";
-const atual = Astro.url.pathname;
+// o build sai em arquivo (format: "file"), então o caminho chega como "/prazos.html": sem tirar o ".html", nenhum link
+// simples do menu ganhava a marca de página atual (achado na revisão de 04/12/2026)
+const atual = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
 const emGuias = atual.startsWith("/guias") || atual.startsWith("/categoria");
 ---
 <header class="topo nao-imprime">

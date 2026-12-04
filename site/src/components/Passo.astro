@@ -9,6 +9,12 @@ import "../styles/passo.css";
 
 interface Props { p: PassoResolvido; n: number; an?: { selo: number; fonte: number; data: number } }
 const { p, n, an } = Astro.props;
+// "Onde fazer" com link: a seta vem colada na última palavra, no fluxo do texto, e desce junto com ela quando o
+// rótulo quebra (04/12/2026, revisão das páginas: a seta ia pro canto oposto ou encolhia até virar um ponto)
+const ondeNome = p.onde?.nome ?? "";
+const corte = ondeNome.lastIndexOf(" ");
+const ondeIni = corte >= 0 ? ondeNome.slice(0, corte + 1) : "";
+const ondeFim = corte >= 0 ? ondeNome.slice(corte + 1) : ondeNome;
 ---
 <li class="passo">
   <span class="bola marcador" aria-hidden="true">{n}</span>
@@ -25,7 +31,7 @@ const { p, n, an } = Astro.props;
     )}
     <div class="p-pe">
       {p.onde && (p.onde.url
-        ? <a class="onde" href={p.onde.url} rel="noopener" target="_blank">Onde fazer: {p.onde.nome}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        ? <a class="onde" href={p.onde.url} rel="noopener" target="_blank">Onde fazer: {ondeIni}<span class="onde-fim">{ondeFim}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         : <span class="onde sem">Onde fazer: {p.onde.nome}</span>)}
       <p class={`fonte ${p.fonte.status}`}>
         <span class="f-ico" aria-hidden="true"></span>
