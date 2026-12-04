@@ -146,5 +146,5 @@ export const guia: GuiaSite = {
     "Regras da locação por temporada e da locação comercial: fora deste guia.",
     "Leis estaduais e municipais e decisões de tribunal sobre aluguel: não lemos nenhuma.",
   ],
-  relacionados: ["mudei-de-endereco", "corte-de-energia-falta-de-pagamento", "nome-sujo-negativacao-e-prazo", "usucapiao-como-funciona"],
+  relacionados: ["acao-de-despejo-prazos", "mudei-de-endereco", "corte-de-energia-falta-de-pagamento", "nome-sujo-negativacao-e-prazo", "usucapiao-como-funciona"],
 };

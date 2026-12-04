@@ -4,6 +4,12 @@ export interface Novidade { data: string; titulo: string; texto: string; guias?:
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-03", tipo: "novo",
+    titulo: "Guias novos: ação de despejo e declaração anual do MEI",
+    texto: "Ação de despejo, pros dois lados: os motivos da Lei do Inquilinato, os 15 dias da citação pra pagar tudo e evitar o despejo, a liminar de 15 dias e os 30 ou 15 dias pra sair depois da sentença. E a declaração anual do MEI (DASN-Simei): entrega até o último dia de maio, mesmo sem faturamento, multa de 2% ao mês com mínimo de R$ 50, e os prazos de quem fechou ou saiu do MEI. Junto, a página Quem faz o Acervo.",
+    guias: ["acao-de-despejo-prazos", "declaracao-anual-do-mei-dasn-simei"],
+  },
+  {
     data: "2026-11-29", tipo: "novo",
     titulo: "O Acervo agora fica em acervodocs.com",
     texto: "O site ganhou endereço próprio. Quem entrar pelo endereço antigo cai direto no novo, e o endereço de cada guia continua o mesmo, só com o domínio novo na frente. Junto veio a busca no topo de todas as páginas.",

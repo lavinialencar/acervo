@@ -17,6 +17,7 @@ ${guias.map((g) => `- [${g.pergunta}](${u(`/guias/${g.slug}`)}): ${g.resumo} Con
 ## Sobre
 - [Todos os prazos numa página](${u("/prazos")})
 - [Como conferimos cada guia](${u("/como-fazemos")}): fontes oficiais conferidas toda semana.
+- [Quem faz o Acervo](${u("/quem-faz")}): a empresa responsável, Lavs Criação e Tecnologia, e o contato.
 - [Fontes de todos os guias, em JSON](${u("/fontes.json")})
 - [Prazos e passos em CSV, no Zenodo, com DOI](https://doi.org/${ZENODO.doi})
 - [O app Acervo](${u("/app")}): guarda os documentos no celular, sem conta, e transforma cada guia em pendências com data.

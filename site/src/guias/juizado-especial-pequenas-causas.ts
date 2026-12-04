@@ -319,7 +319,7 @@ export const guia: GuiaSite = {
     { titulo: "Prazo pra entrar não está nesta lei", texto: "A Lei 9.099/1995 não fixa prazo pra abrir o pedido. Esse prazo depende do tipo de caso e está em outras leis, que este guia não leu." },
   ],
   faq: [
-    { p: "Juizado de pequenas causas: até que valor?", r: "O Juizado Especial Cível julga causas de até 40 salários mínimos, além de algumas pelo tipo, como despejo pra uso próprio e ressarcimento por acidente de veículo. A gente não converte em reais." },
+    { p: "Juizado de pequenas causas: até que valor?", r: "O Juizado Especial Cível julga causas de até 40 salários mínimos, além de algumas pelo tipo, como [despejo pra uso próprio](/guias/acao-de-despejo-prazos) e ressarcimento por acidente de veículo. A gente não converte em reais." },
     { p: "Juizado de pequenas causas precisa de advogado?", r: "Até 20 salários mínimos, não: você vai pessoalmente e pode ter advogado, se quiser. Acima de 20, é obrigatório. No recurso, as duas partes precisam de advogado." },
     { p: "Juizado de pequenas causas tem custas processuais?", r: "No primeiro grau, não: entrar não depende de pagar custas, taxas ou despesas, e a sentença não condena em honorários, salvo má-fé. No recurso há o preparo, e quem recorre e perde paga custas e honorários." },
     { p: "Como entrar no juizado de pequenas causas pela internet?", r: "Depende do tribunal: cada estado organiza os seus Juizados, e o site do Tribunal de Justiça diz se recebe o pedido pela internet e como. Pela lei, o pedido pode ser escrito ou falado na Secretaria do Juizado." },

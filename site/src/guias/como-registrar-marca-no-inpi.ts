@@ -217,5 +217,5 @@ export const guia: GuiaSite = {
     "Se existe regra brasileira sobre o uso do símbolo TM.",
     "A lista oficial de documentos pra abrir LTDA em cada Junta Comercial.",
   ],
-  relacionados: ["virei-autonomo-mei-e-carne-leao"],
+  relacionados: ["virei-autonomo-mei-e-carne-leao", "declaracao-anual-do-mei-dasn-simei"],
 };

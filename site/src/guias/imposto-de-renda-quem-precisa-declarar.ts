@@ -106,5 +106,5 @@ export const guia: GuiaSite = {
     "O que acontece com o CPF de quem era obrigado e não declarou.",
     "A declaração anual da empresa MEI (DASN-Simei), que é diferente da declaração da pessoa física.",
   ],
-  relacionados: ["virei-autonomo-mei-e-carne-leao", "bebe-nasceu-registro-e-documentos", "como-dar-entrada-na-aposentadoria", "rescisao-o-que-receber-e-prazo"],
+  relacionados: ["virei-autonomo-mei-e-carne-leao", "declaracao-anual-do-mei-dasn-simei", "bebe-nasceu-registro-e-documentos", "como-dar-entrada-na-aposentadoria", "rescisao-o-que-receber-e-prazo"],
 };

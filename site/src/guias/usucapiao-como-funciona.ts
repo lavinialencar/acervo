@@ -157,5 +157,5 @@ export const guia: GuiaSite = {
     "Causas que suspendem ou interrompem o prazo: o Código Civil manda usar as da prescrição, que não lemos pra este guia.",
     "Usucapião de carro no Detran: lemos a regra do Código Civil, não o procedimento do Detran.",
   ],
-  relacionados: ["aluguel-direitos-do-inquilino", "inventario-extrajudicial", "divorcio-extrajudicial", "financiamento-e-consorcio-de-imovel", "o-que-fazer-quando-alguem-morre"],
+  relacionados: ["aluguel-direitos-do-inquilino", "inventario-extrajudicial", "divorcio-extrajudicial", "financiamento-e-consorcio-de-imovel", "o-que-fazer-quando-alguem-morre", "acao-de-despejo-prazos"],
 };
