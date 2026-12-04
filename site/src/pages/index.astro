@@ -28,7 +28,17 @@ const nLei = todos.filter((p) => p.tipoPrazo === "legal").length;
 // cartão do SUS, o mais aberto no Search Console de 29/11 a 02/12 (3 dos 6 cliques), com o mesmo passo da página do guia.
 const sus = guiaPorSlug("cartao-do-sus-como-tirar");
 const susSecao = sus?.secoes[0];
-const susPassos = sus && susSecao ? susSecao.passos.slice(0, 2).map((p) => resolverPasso(sus, p)) : [];
+// Um passo só, com os marcadores do "Por que confiar" (pedido dela em 04/12/2026: "nao era pra ser tipo uma
+// marcador do porque confiar?"): cada número prende numa parte que prova a confiança, e a nota diz o que ela é.
+// As notas descrevem o campo, nunca a data ou a norma de hoje, pra continuarem certas depois da conferência de segunda.
+const susPassos = sus && susSecao ? susSecao.passos.slice(0, 1).map((p) => resolverPasso(sus, p)) : [];
+const semPrazo = susPassos[0]?.tipoPrazo === "sem_prazo";
+const notasTrecho = [
+  { n: 1, alvo: "Data da conferência do guia", txt: "Quando as fontes do guia foram conferidas. Toda segunda elas são abertas de novo, e se algo mudou o guia ganha data nova." },
+  { n: 2, alvo: "Selo do prazo", txt: `O peso do passo: prazo da lei, regra do órgão ou recomendação. Quando não tem prazo, o selo avisa${semPrazo ? ", como aqui" : ""}.` },
+  { n: 3, alvo: "Fonte lida", txt: "A norma de onde o passo saiu, com o link pra você conferir. Passo sem lei lida avisa que é orientação." },
+  { n: 4, alvo: "Data da leitura", txt: "O dia em que a gente abriu essa fonte e leu." },
+];
 const susTotal = sus ? sus.secoes.reduce((t, x) => t + x.passos.length, 0) : 0;
 const milhar = (n: number) => n.toLocaleString("pt-BR");
 // As mesmas páginas oficiais que a conferência de segunda-feira abre (fontes.json, linksUnicos).
@@ -87,13 +97,18 @@ const dados = [
       <figure class="trecho">
         <div class="tr-cab">
           <a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a>
-          <p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p>
+          <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
         </div>
         <p class="tr-sec">{susSecao.titulo}</p>
         <ol class="passos tr-passos" role="list">
-          {susPassos.map((p, i) => <Passo p={p} n={i + 1} />)}
+          {susPassos.map((p, i) => <Passo p={p} n={i + 1} an={{ selo: 2, fonte: 3, data: 4 }} />)}
         </ol>
-        <figcaption>Os {susPassos.length} primeiros dos {susTotal} passos do <a href={`/guias/${sus.slug}`}>guia do cartão do SUS</a>, do jeito que estão nele.</figcaption>
+        <ol class="tr-notas" role="list">
+          {notasTrecho.map((x) => (
+            <li><span class="marcador" aria-hidden="true">{x.n}</span><p><span class="vis">{x.n}, {x.alvo}: </span>{x.txt}</p></li>
+          ))}
+        </ol>
+        <figcaption>O primeiro dos {susTotal} passos do <a href={`/guias/${sus.slug}`}>guia do cartão do SUS</a>, do jeito que está nele.</figcaption>
       </figure>
     )}
 
@@ -102,8 +117,7 @@ const dados = [
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="calendario" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
-          <p class="p-num"><strong class="num">{milhar(nFontes)}</strong><span>páginas oficiais abertas de novo toda segunda-feira</span></p>
-          <p>Se alguma mudou, o guia é revisto e ganha data nova.</p>
+          <p><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas de novo toda segunda-feira. Se alguma mudou, o guia é revisto e ganha data nova.</p>
         </div>
         <a class="p-prova" href="/novidades"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Veja o que mudou</span></a>
       </li>
@@ -216,21 +230,42 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .tr-sec{margin:36px 0 0;max-width:none;font-family:var(--ft);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--tinta)}
 .tr-passos{margin-top:18px}
 .trecho figcaption{margin-top:18px;font-size:14px;color:var(--fraco);line-height:1.5}
+/* os marcadores do "Por que confiar": a parte que prova a confiança ganha contorno no azul e o marcador numerado
+   (o círculo à mão da seção 7, menor) preso no canto; as notas ficam numa fileira embaixo do passo, com o mesmo número */
+.trecho :global(.an-alvo){display:inline-flex;align-items:center;gap:10px;max-width:100%}
+.trecho :global(.an-alvo > :first-child){outline:1.5px solid var(--no);outline-offset:3px;border-radius:6px}
+.trecho :global(.an-m){width:26px;height:26px;font-size:13.5px}
+.trecho :global(.an-m)::after{inset:-4px}
+.trecho :global(.fonte){gap:10px 8px}
+.tr-conf-w{margin:16px 0 0 4px;max-width:calc(100% - 4px)}
+.tr-conf-w .tr-conf{margin:0}
+.tr-notas{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px}
+.tr-notas li{display:flex;gap:14px;align-items:flex-start}
+.tr-notas .marcador{width:30px;height:30px;font-size:15px;margin-top:1px}
+.tr-notas .marcador::after{inset:-4.5px}
+.tr-notas p{margin:0;max-width:none;font-size:15px;line-height:1.5;color:var(--tinta-2)}
+@media (max-width:999px){.tr-notas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tr-notas{grid-template-columns:1fr;gap:16px}}
 
 /* os compromissos: um cartão, cada um com o desenho num quadro fosco, o título curto, o número
    quando o site confere um, e a prova com o visto verde */
-.promessas{list-style:none;margin:20px 0 0;padding:6px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px}
-.promessas li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;column-gap:32px;padding:26px 0}
+/* as 3 promessas numa grade só (pedido dela em 04/12/2026: "Vamos padronizar isso entre eles"): cada linha usa as
+   colunas da lista (subgrid), então a coluna do link tem a largura do maior link, os vistos ficam um embaixo do outro
+   e o texto das 3 quebra no mesmo ponto. Quebra antes do link aceita por ela só aqui, igual nas 3. */
+.promessas{list-style:none;margin:20px 0 0;padding:6px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:112px minmax(0,1fr) max-content;column-gap:32px}
+.promessas li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding:26px 0}
 .promessas li + li{border-top:1px solid var(--linha)}
 .p-quadro{width:112px;height:112px;border-radius:18px}
 .p-quadro :global(svg){width:82%}
 .p-txt h3{font-size:20px;margin:0 0 6px}
 .p-txt p{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-2)}
+/* sem o "pretty" do navegador aqui: ele encurtava a primeira linha da terceira promessa; assim as 3 vão até o mesmo ponto
+   (a última palavra continua colada na anterior pelo build, então nada fica sozinho) */
+.p-txt p{text-wrap:wrap}
 .p-txt p b{color:var(--tinta)}
-.p-txt .p-num{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;margin:2px 0 4px;max-width:none}
-.p-num strong{font-family:var(--ft);font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-.03em;color:var(--tinta)}
-.p-num span{font-size:16px;font-weight:500;color:var(--tinta-2)}
-.p-prova{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+/* o número das páginas abertas no tamanho do texto, só em azul (pedido dela: "ele pode ter o tamanho normal") */
+.p-txt .p-n{color:var(--no)}
+.p-prova{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
 .p-prova svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .prova-bt{margin-top:24px}
 
@@ -251,7 +286,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
 }
 @media (max-width:1100px){
-  .promessas li{grid-template-columns:96px minmax(0,1fr);row-gap:12px;column-gap:28px}
+  .promessas{grid-template-columns:96px minmax(0,1fr);column-gap:28px}
+  .promessas li{row-gap:12px}
   .p-quadro{width:96px;height:96px;grid-row:1/span 2;align-self:start}
   .p-prova{grid-column:2;justify-self:start}
 }
@@ -271,11 +307,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .tr-sec{margin-top:28px;font-size:20px}
   .trecho{margin-bottom:40px}
   .promessas{padding:4px 20px}
-  .promessas li{grid-template-columns:minmax(0,1fr);row-gap:14px;padding:24px 0}
+  .promessas{grid-template-columns:minmax(0,1fr)}
+  .promessas li{row-gap:14px;padding:24px 0}
   .p-quadro{width:84px;height:84px;grid-row:auto}
   .p-prova{grid-column:1}
   .p-txt p{font-size:16.5px}
-  .p-num strong{font-size:40px}
   .prova-bt{width:100%;justify-content:space-between}
   .sec-cab .botao{width:100%;justify-content:space-between}
   .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px;margin-top:96px}

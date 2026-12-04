@@ -1,19 +1,23 @@
 ---
 // Um passo do guia, igual na página do guia e no trecho do "Por que confiar" da home (04/12/2026):
 // marcador numerado, título, prazo com o selo, texto, o que levar, onde fazer e a fonte lida com a data.
+// `an` (só no trecho da home, pedido dela em 04/12/2026: "nao era pra ser tipo uma marcador do porque confiar?"):
+// contorna o selo, a fonte e a data e prende neles o marcador numerado das notas. Sem `an`, o HTML é o da página do guia.
 import { rotuloPrazo, dataBR, type PassoResolvido } from "../data/tipos";
 import { realce } from "../lib/realce";
 import "../styles/passo.css";
 
-interface Props { p: PassoResolvido; n: number }
-const { p, n } = Astro.props;
+interface Props { p: PassoResolvido; n: number; an?: { selo: number; fonte: number; data: number } }
+const { p, n, an } = Astro.props;
 ---
 <li class="passo">
   <span class="bola marcador" aria-hidden="true">{n}</span>
   <div class="p-corpo">
     <div class="p-cab">
       <h3>{p.titulo}</h3>
-      <span class="p-prazo">{p.prazo && <strong class="num cola">{p.prazo}</strong>}<span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span></span>
+      <span class="p-prazo">{p.prazo && <strong class="num cola">{p.prazo}</strong>}{an
+        ? <span class="an-alvo"><span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span><span class="marcador an-m" aria-hidden="true">{an.selo}</span></span>
+        : <span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span>}</span>
     </div>
     <p>{realce(p.texto).map((x) => x.b ? <b>{x.texto}</b> : x.texto)}</p>
     {p.documentos && p.documentos.length > 0 && (
@@ -26,8 +30,12 @@ const { p, n } = Astro.props;
       <p class={`fonte ${p.fonte.status}`}>
         <span class="f-ico" aria-hidden="true"></span>
         {p.fonte.status === "lido" ? "Lemos a fonte:" : "Orientação, sem lei lida:"}{" "}
-        {p.fonte.url ? <a class="cola" href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : <span class="cola">{p.fonte.nome}</span>}
-        <span class="f-data">consultada em {dataBR(p.fonte.consultadoEm)}</span>
+        {an
+          ? <span class="an-alvo">{p.fonte.url ? <a class="cola" href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : <span class="cola">{p.fonte.nome}</span>}<span class="marcador an-m" aria-hidden="true">{an.fonte}</span></span>
+          : p.fonte.url ? <a class="cola" href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : <span class="cola">{p.fonte.nome}</span>}
+        {an
+          ? <span class="an-alvo"><span class="f-data">consultada em {dataBR(p.fonte.consultadoEm)}</span><span class="marcador an-m" aria-hidden="true">{an.data}</span></span>
+          : <span class="f-data">consultada em {dataBR(p.fonte.consultadoEm)}</span>}
       </p>
     </div>
   </div>
