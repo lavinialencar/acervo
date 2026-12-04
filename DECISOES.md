@@ -676,7 +676,7 @@ Pedido dela: "bora fechar a página home ... Sobe as animações que era pra ...
    10. Título com palavra sozinha no celular (já estava assim no ar; o colar.mjs não trata título): "Política de privacidade" a 390 e 360 px e "Carro e trânsito" em Todos os guias a 360 px. As 2 últimas palavras descem juntas.
 3. **Não corrigido, pede escolha dela:** listado no PR, cada uma com 2 opções e print. O cartão do passo em 2 colunas a partir de 1100 px ficou nessa lista mesmo sendo o item 3, porque a parte 52 decidiu manter as 2 colunas. A faixa de contato de Como conferimos continua no fim, como a parte 52 decidiu.
 4. **Conferido na prévia:** ver o PR.
-5. **Web Analytics da Cloudflare desligado (decisão dela, 04/12):** "não precisa mais desse lance do Analytics de antes, então desliga". Desligado no painel do acervodocs.com (RUM em Disable, com o histórico guardado); a promessa da /privacidade, sem cookie nem ferramenta de análise, volta a valer, e o texto dela não muda.
+5. **Web Analytics da Cloudflare desligado (decisão dela, 04/12):** "não precisa mais desse lance do Analytics de antes, então desliga". Desligado no painel do acervodocs.com (RUM em Disable, com o histórico guardado); a promessa da /privacidade, sem cookie nem ferramenta de análise, volta a valer, e o texto da página não muda.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
