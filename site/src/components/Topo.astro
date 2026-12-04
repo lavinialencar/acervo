@@ -61,6 +61,8 @@ summary::-webkit-details-marker{display:none}
 summary svg{width:18px;height:18px;transition:transform .2s ease}
 .menu-g[open] summary{color:var(--no-escuro);background:var(--no-claro)}
 .menu-g[open] summary svg{transform:rotate(180deg)}
+/* menos movimento pedido: a seta só troca de posição ao abrir, sem girar (mesma trava da /novidades, 04/12/2026) */
+@media (prefers-reduced-motion:reduce){summary svg{transition:none}}
 summary:focus-visible{outline:2px solid var(--no);outline-offset:2px}
 /* o painel abre embaixo do cabeçalho, na largura da página, por cima do conteúdo (sem sombra: borda) */
 .painel-g{position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--linha);max-height:calc(100dvh - 68px);overflow:auto;overscroll-behavior:contain}

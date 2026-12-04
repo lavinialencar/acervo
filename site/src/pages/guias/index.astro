@@ -22,7 +22,8 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
       <section class="grupo" id={c.slug} aria-labelledby={`${c.slug}-t`} data-grupo>
         <div class="g-cab">
           <span class="quadro g-q" aria-hidden="true"><Desenho nome={c.desenho} /></span>
-          <h2 id={`${c.slug}-t`}>{c.nome}</h2>
+          {/* as 2 últimas palavras do nome descem juntas: a 360 px "Carro e trânsito" deixava "trânsito" sozinha (04/12/2026) */}
+          <h2 id={`${c.slug}-t`}>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
           <span class="g-num num">{c.lista.length} {c.lista.length === 1 ? "guia" : "guias"}</span>
         </div>
         <ListaGuias lista={c.lista} semCategoria />

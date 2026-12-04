@@ -5,7 +5,8 @@ import { comMarca } from "../data/titulo";
 ---
 <Base titulo={comMarca("Política de privacidade")} descricao="O Acervo guarda sua papelada só no seu aparelho. Sem conta e sem rastreio. Sincronização opcional e cifrada de ponta a ponta." caminho="/privacidade">
   <div class="miolo texto">
-    <h1>Política de privacidade</h1>
+    {/* "de privacidade" desce junto: no celular (390 e 360 px) "privacidade" ficava sozinha na 2ª linha (04/12/2026) */}
+    <h1>Política de&nbsp;privacidade</h1>
     <p class="atualizado">Última atualização: 4 de dezembro de 2026.</p>
     <Fragment set:html={corpo} />
   </div>
