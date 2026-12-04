@@ -7,6 +7,8 @@ import sharp from "sharp";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import type { GuiaSite } from "../data/tipos";
+import type { Novidade } from "../data/novidades";
+import { rotNovidade } from "./novidade";
 import { desenhoSvg } from "../data/desenhos";
 import { dataBR } from "../data/tipos";
 import { RUBIK, simboloConteudo, nomeEmCurva } from "./marca";
@@ -102,6 +104,35 @@ export async function gerarOg(g: GuiaSite): Promise<Buffer> {
   ${titulo}
   ${linha}
   ${conferido}
+</svg>`;
+  return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
+}
+
+// Imagem de compartilhamento de uma mudança do "O que mudou" (04/12/2026): o símbolo em cima, o tipo num selo,
+// o título em Rubik até 3 linhas na largura toda e, embaixo, a data. Sem desenho: o assunto é o título.
+// o rótulo vem do mesmo lugar da lista e do post (rotNovidade); aqui só as cores do selo
+const corTipo: Record<Novidade["tipo"], [string, string]> = {
+  correcao: ["#F4F4F6", TINTA],
+  prazo: ["#FBF1DE", "#8A5A0B"],
+  novo: ["#ECEEF8", "#2D3980"],
+};
+export async function gerarOgNovidade(n: Novidade): Promise<Buffer> {
+  const W = 1200, H = 630, X = 72, MAXT = W - 2 * X;
+  const rot = rotNovidade[n.tipo], [fundo, cor] = corTipo[n.tipo];
+  const ws = largura(F700, rot, 24);
+  const selo = `<rect x="${X}" y="150" width="${Math.round(ws + 32)}" height="44" rx="8" fill="${fundo}"/>` + texto(F700, rot, X + 16, 180, 24, cor);
+  let tam = 66, linhas = quebrar(RUBIK, n.titulo, tam, MAXT, -0.02);
+  while (linhas.length > 3 && tam > 40) { tam -= 4; linhas = quebrar(RUBIK, n.titulo, tam, MAXT, -0.02); }
+  const alt = tam * 1.08, topoT = 194 + 36 + tam;
+  const titulo = linhas.map((l, i) => texto(RUBIK, l, X, topoT + i * alt, tam, TINTA, -0.02)).join("");
+  const pe = texto(F600, `O que mudou nos guias do Acervo, em ${dataBR(n.data)}.`, X, H - 48, 22, FRACO);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="#fff"/>
+  ${marca}
+  ${selo}
+  ${titulo}
+  <path d="M${X} ${H - 96}H${W - X}" stroke="#E4E4E8" stroke-width="2"/>
+  ${pe}
 </svg>`;
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 }

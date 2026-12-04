@@ -131,6 +131,24 @@ for (const arq of ["novidades.ts", "categorias.ts"]) {
     for (const m of t.matchAll(/guias:\s*\[([^\]]*)\]/g))
       for (const s of [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]))
         if (!slugs.has(s)) erro(`src/data/${arq}`, `novidade cita "${s}", que não é guia do site`);
+  // Cada novidade tem página própria (04/12/2026): slug escrito à mão, único e limpo, e o resumo de uma frase.
+  if (arq === "novidades.ts") {
+    const blocos = t.split(/\n  \{\n/).slice(1);
+    const vistos = new Set();
+    blocos.forEach((b) => {
+      const slug = b.match(/slug:\s*"([^"]*)"/)?.[1];
+      const resumo = b.match(/resumo:\s*"([^"]*)"/)?.[1] ?? "";
+      const titulo = b.match(/titulo:\s*"([^"]*)"/)?.[1] ?? "?";
+      const seo = b.match(/tituloSeo:\s*"([^"]*)"/)?.[1];
+      if (!slug) return erro(`src/data/${arq}`, `novidade "${titulo}" sem slug`);
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 48) erro(`src/data/${arq}`, `slug "${slug}": só minúscula sem acento, número e hífen, até 48 caracteres`);
+      if (vistos.has(slug)) erro(`src/data/${arq}`, `slug "${slug}" repetido`);
+      vistos.add(slug);
+      if (resumo.length < 40 || resumo.length > 160) erro(`src/data/${arq}`, `novidade "${slug}": resumo com ${resumo.length} caracteres (de 40 a 160, uma frase)`);
+      if (/;/.test(resumo) || /\.\s+[A-ZÁÉÍÓÚÂÊÔÃÕ]/.test(resumo)) erro(`src/data/${arq}`, `novidade "${slug}": o resumo é uma frase só`);
+      if (titulo.length > 60 && !seo) erro(`src/data/${arq}`, `novidade "${slug}": título com ${titulo.length} caracteres pede tituloSeo de até 60`);
+    });
+  }
 }
 
 // Todas as páginas do build: link interno e âncora que não levam a lugar nenhum, e o básico de cada página

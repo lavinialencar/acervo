@@ -21,8 +21,11 @@ export const GET: APIRoute = ({ site }) => {
       .filter((c) => guias.some((g) => g.categoria === c.slug))
       .map((c) => [`/categoria/${c.slug}`, maior(guias.filter((g) => g.categoria === c.slug).map(mudou))] as [string, string]),
     ...guias.map((g) => [`/guias/${g.slug}`, mudou(g)] as [string, string]),
+    // cada mudança tem página própria desde 04/12/2026; o lastmod é a data dela
+    ...novidades.map((n) => [`/novidades/${n.slug}`, n.data] as [string, string]),
   ];
-  const img = (p: string) => p.startsWith("/guias/") ? `<image:image><image:loc>${u(`/og/${p.slice(7)}.png`)}</image:loc></image:image>` : "";
+  const img = (p: string) => p.startsWith("/guias/") ? `<image:image><image:loc>${u(`/og/${p.slice(7)}.png`)}</image:loc></image:image>`
+    : p.startsWith("/novidades/") ? `<image:image><image:loc>${u(`/og${p}.png`)}</image:loc></image:image>` : "";
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${linhas.map(([p, d]) => `  <url><loc>${u(p)}</loc><lastmod>${d}</lastmod>${img(p)}</url>`).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
 };

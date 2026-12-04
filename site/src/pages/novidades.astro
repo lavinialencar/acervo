@@ -1,43 +1,92 @@
 ---
+// "O que mudou" (04/12/2026, DECISOES.md parte 57): a data numa caixa à esquerda, uma vez por dia, e os itens
+// daquele dia empilhados ao lado (gesto N04 do painel, referência Plain). Cada item é curto, com o tipo, o título
+// e uma frase, e a linha inteira abre a página própria da mudança (/novidades/<slug>). Linhas retas de 1 px:
+// entre um item e outro só na coluna do item, e entre um dia e outro de ponta a ponta. No celular a data vai
+// pra cima do grupo. O texto vai até a borda da coluna do item, sem corte com reticências.
 import Base from "../layouts/Base.astro";
-import { novidades } from "../data/novidades";
-import { guiaPorSlug } from "../guias";
+import { novidades, type Novidade } from "../data/novidades";
 import { dataBR } from "../data/tipos";
 import { comMarca } from "../data/titulo";
-const rot = { correcao: "Correção", novo: "Guia novo", prazo: "Prazo que mudou" };
+import { rotNovidade, seta, junta } from "../lib/novidade";
+
+const dias: { data: string; itens: Novidade[] }[] = [];
+for (const n of novidades) {
+  const d = dias.at(-1);
+  if (d && d.data === n.data) d.itens.push(n); else dias.push({ data: n.data, itens: [n] });
+}
 ---
 <Base titulo={comMarca("O que mudou nos guias")} descricao="Toda correção e todo guia novo do Acervo, com data. As fontes oficiais são conferidas toda semana." caminho="/novidades">
-  <div class="miolo texto">
+  <div class="miolo pagina-nov">
     <h1>O que mudou</h1>
     <p class="lead">Lei muda, resolução muda, a gente erra. Toda semana as fontes oficiais dos guias são abertas de novo, e tudo o que mudou fica aqui, com data. <a href="/novidades.xml">Assinar por RSS</a>.</p>
-    <ol class="lista" role="list">
-      {novidades.map((n) => (
-        <li class={n.tipo}>
-          <p class="meta"><time datetime={n.data}>{dataBR(n.data)}</time><span>{rot[n.tipo]}</span></p>
-          <h2>{n.titulo}</h2>
-          <p>{n.texto}</p>
-          {n.guias && <p class="gs">{n.guias.map(guiaPorSlug).filter(Boolean).map((g) => <a class="cola" href={`/guias/${g!.slug}`}>{g!.pergunta}</a>)}</p>}
+    <ol class="dias" role="list">
+      {dias.map((d) => (
+        <li class="dia">
+          <div class="dia-cab">
+            <h2 class="dia-tit"><time class="data-caixa num" datetime={d.data}>{dataBR(d.data)}</time></h2>
+            <p class="dia-n">{d.itens.length} {d.itens.length === 1 ? "mudança" : "mudanças"}</p>
+          </div>
+          <ol class="itens" role="list">
+            {d.itens.map((n) => (
+              <li>
+                <a class="item" href={`/novidades/${n.slug}`}>
+                  <div class="i-txt">
+                    <span class={`selo-n t-${n.tipo}`}>{rotNovidade[n.tipo]}</span>
+                    <h3>{junta(n.titulo)}</h3>
+                    <p class="i-res">{junta(n.resumo)}</p>
+                  </div>
+                  <svg class="i-seta" viewBox="0 0 24 24" aria-hidden="true" set:html={seta} />
+                </a>
+              </li>
+            ))}
+          </ol>
         </li>
       ))}
     </ol>
   </div>
 </Base>
 <style>
-.texto{padding-top:56px}
-h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
+.pagina-nov{padding-top:56px;padding-bottom:24px}
+h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.025em;line-height:1.04}
 .lead{font-size:19px;color:var(--fraco);margin:18px 0 48px;line-height:1.55}
-.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-/* computador: os cartões em 2 colunas, cada texto até a borda do cartão */
-@media (min-width:1000px){.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lista li{border:1px solid var(--linha);border-radius:20px;padding:24px 26px}
-.meta{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:700;margin:0 0 8px;color:var(--fraco)}
-.meta span{padding:3px 10px;border-radius:999px;background:var(--fosco-forte);color:var(--tinta)}
-.correcao .meta span{background:var(--legal-claro);color:var(--legal)}
-.prazo .meta span{background:var(--ambar-claro);color:var(--ambar-texto)}
-.novo .meta span{background:var(--no-claro);color:var(--no-escuro)}
-h2{font-size:22px;font-weight:700;margin-bottom:8px}
-.lista p{color:#33363D;margin:0 0 10px;line-height:1.6}
-.gs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
-.gs a{font-size:14.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--fosco-forte);color:var(--tinta);text-decoration:none}
-.gs a:hover{background:var(--no-claro);color:var(--no-escuro)}
+.dias,.itens{list-style:none;margin:0;padding:0}
+.dias{border-top:1px solid var(--linha)}
+/* um dia: a caixa da data numa coluna, os itens na outra; a linha de baixo vai de ponta a ponta */
+.dia{display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:40px;border-bottom:1px solid var(--linha)}
+/* a data acompanha a rolagem enquanto o grupo dela está na tela (o 29/11 tem 36 itens) */
+.dia-cab{position:sticky;top:24px;align-self:start;padding:26px 0 24px}
+.dia-tit{margin:0;line-height:1}
+.data-caixa{display:inline-block;font-family:var(--ff);font-weight:600;font-size:14.5px;letter-spacing:0;line-height:1;color:var(--tinta);
+  padding:9px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--papel)}
+.dia-n{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--fraco);line-height:1.3}
+/* entre um item e outro, a linha só na coluna do item */
+.itens li + li{border-top:1px solid var(--linha)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 22px;column-gap:28px;align-items:center;padding:22px 0;color:var(--tinta);text-decoration:none}
+.item:focus-visible{outline-offset:4px;border-radius:10px}
+.i-txt{display:block;min-width:0}
+.selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px;margin-bottom:8px}
+.t-correcao{background:var(--fosco-forte);color:var(--tinta)}
+.t-prazo{background:var(--ambar-claro);color:var(--ambar-texto)}
+.t-novo{background:var(--no-claro);color:var(--no-escuro)}
+.item h3{font-size:19px;line-height:1.3;color:var(--tinta);transition:color .18s ease}
+.i-res{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--fraco)}
+.i-seta{width:22px;height:22px;color:var(--fraco);transition:transform .2s cubic-bezier(.22,1,.36,1),color .18s ease}
+.item:hover h3{color:var(--no-escuro)}
+.item:hover .i-seta{color:var(--no);transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.i-seta,.item h3{transition:none}.item:hover .i-seta{transform:none}}
+/* tablet: a coluna da data mais estreita */
+@media (max-width:899px){.dia{grid-template-columns:150px minmax(0,1fr);column-gap:28px}}
+/* celular: a data vai pra cima do grupo, a linha entre dias continua de ponta a ponta */
+@media (max-width:640px){
+  .pagina-nov{padding-top:40px}
+  .lead{font-size:17.5px;margin-bottom:36px}
+  .dia{grid-template-columns:minmax(0,1fr)}
+  .dia-cab{position:static;display:flex;align-items:center;gap:12px;padding:24px 0 4px}
+  .dia-n{margin:0}
+  .item{column-gap:16px;padding:20px 0}
+  .item h3{font-size:18px}
+  .i-res{font-size:15.5px}
+  .i-seta{width:20px;height:20px}
+}
 </style>
