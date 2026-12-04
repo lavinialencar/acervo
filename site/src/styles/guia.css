@@ -13,11 +13,12 @@
 /* fila de números do guia, como a do Freela (pedido dela, 01/12/2026): número grande, a legenda
    embaixo, fio reto em cima e entre as colunas; os números saem do próprio guia. Sem negrito, Rubik 400 no mesmo
    tamanho, como os números em cartão da home (item 17 do checklist, 04/12/2026) */
-.fila-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:40px 0 0;padding-top:28px;border-top:1px solid var(--linha)}
-.fila-n div{display:flex;flex-direction:column;gap:10px;padding:6px 24px}
+.fila-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:40px 0 0;padding-top:24px;border-top:1px solid var(--linha)}
+.fila-n div{display:flex;flex-direction:column;gap:6px;padding:4px 24px}
 .fila-n div:first-child{padding-left:0}
 .fila-n div + div{border-left:1px solid var(--linha)}
-.fila-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(48px,6vw,88px);line-height:.85;letter-spacing:-.04em;color:var(--tinta);font-variant-numeric:tabular-nums}
+/* o número em tamanho de dado, não de cartaz: até 88 px ela achou "estrondoso demais" em todo guia (04/12/2026, DECISOES.md parte 61) */
+.fila-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(28px,2.4vw,34px);line-height:1;letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
 .fila-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
 .fonte-oficial{display:flex;gap:10px;align-items:flex-start;margin:24px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 .fonte-oficial svg{flex:none;width:22px;height:22px;margin-top:1px}
@@ -213,7 +214,7 @@
   .fila-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0;margin-top:32px}
   .fila-n div{padding:4px 16px}
   .fila-n div:nth-child(odd){padding-left:0;border-left:0}
-  .fila-n dd{font-size:52px}
+  .fila-n dd{font-size:30px}
   /* tablet: a lista das seções desce na largura da barra */
   .sum-sec{position:static}
   .sum-lista{left:16px;width:calc(100% - 32px)}

@@ -6,6 +6,7 @@ import Base from "../../layouts/Base.astro";
 import { novidades, type Novidade } from "../../data/novidades";
 import { guiaPorSlug } from "../../guias";
 import { dataBR } from "../../data/tipos";
+import DataDia from "../../components/DataDia.astro";
 import { comMarca } from "../../data/titulo";
 import { rotNovidade, seta, setaVolta, junta } from "../../lib/novidade";
 
@@ -50,7 +51,7 @@ const dados = [
     <nav class="trilha" aria-label="Você está em"><a href="/novidades"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={setaVolta} />O que mudou</a></nav>
     <div class="grade">
       <div class="lado">
-        <p class="data-caixa num"><time datetime={n.data}>{dataBR(n.data)}</time></p>
+        <p class="data-p"><DataDia iso={n.data} /></p>
       </div>
       <div class="corpo">
         <span class={`selo-n t-${n.tipo}`}>{rotNovidade[n.tipo]}</span>
@@ -86,7 +87,7 @@ const dados = [
 /* a mesma grade da lista: caixa da data à esquerda, conteúdo até a borda à direita */
 .grade{display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:40px;border-top:1px solid var(--linha)}
 .lado{padding-top:28px}
-.data-caixa{display:inline-block;margin:0;font-weight:600;font-size:14.5px;line-height:1;color:var(--tinta);padding:9px 12px;border:1px solid var(--linha);border-radius:8px}
+.data-p{margin:0}
 .corpo{padding-top:28px;min-width:0}
 .selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px}
 .t-correcao{background:var(--fosco-forte);color:var(--tinta)}

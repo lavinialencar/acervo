@@ -5,8 +5,8 @@
 // entre um item e outro só na coluna do item, e entre um dia e outro de ponta a ponta. No celular a data vai
 // pra cima do grupo. O texto vai até a borda da coluna do item, sem corte com reticências.
 import Base from "../layouts/Base.astro";
+import DataDia from "../components/DataDia.astro";
 import { novidades, type Novidade } from "../data/novidades";
-import { dataBR } from "../data/tipos";
 import { comMarca } from "../data/titulo";
 import { rotNovidade, seta, junta } from "../lib/novidade";
 
@@ -24,7 +24,7 @@ for (const n of novidades) {
       {dias.map((d) => (
         <li class="dia">
           <div class="dia-cab">
-            <h2 class="dia-tit"><time class="data-caixa num" datetime={d.data}>{dataBR(d.data)}</time></h2>
+            <h2 class="dia-tit"><DataDia iso={d.data} /></h2>
             <p class="dia-n">{d.itens.length} {d.itens.length === 1 ? "mudança" : "mudanças"}</p>
           </div>
           <ol class="itens" role="list">
@@ -57,9 +57,7 @@ h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.025em;line-height:1.04}
 /* a data acompanha a rolagem enquanto o grupo dela está na tela (o 29/11 tem 36 itens) */
 .dia-cab{position:sticky;top:24px;align-self:start;padding:26px 0 24px}
 .dia-tit{margin:0;line-height:1}
-.data-caixa{display:inline-block;font-family:var(--ff);font-weight:600;font-size:14.5px;letter-spacing:0;line-height:1;color:var(--tinta);
-  padding:9px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--papel)}
-.dia-n{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--fraco);line-height:1.3}
+.dia-n{margin:12px 0 0;font-size:14.5px;font-weight:600;color:var(--tinta-2);line-height:1.3}
 /* entre um item e outro, a linha só na coluna do item */
 .itens li + li{border-top:1px solid var(--linha)}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 22px;column-gap:28px;align-items:center;padding:22px 0;color:var(--tinta);text-decoration:none}
@@ -82,7 +80,7 @@ h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.025em;line-height:1.04}
   .pagina-nov{padding-top:40px}
   .lead{font-size:17.5px;margin-bottom:36px}
   .dia{grid-template-columns:minmax(0,1fr)}
-  .dia-cab{position:static;display:flex;align-items:center;gap:12px;padding:24px 0 4px}
+  .dia-cab{position:static;display:flex;align-items:flex-end;gap:14px;padding:24px 0 4px}
   .dia-n{margin:0}
   .item{column-gap:16px;padding:20px 0}
   .item h3{font-size:18px}
