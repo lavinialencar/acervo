@@ -708,10 +708,33 @@ Revisão de todas as páginas fora do /app (114 páginas, 1440, 1000, 390 e 360)
    3. **Penúltima palavra com hífen partia** ("e-/mail comum.", "pós-/parto imediato."): agora ganha `<sem-quebra>` também. Domínio curto sem caminho ("consumidor.gov.br") cola fora da tabela.
    Medido depois: 0 palavra sozinha de verdade a 360, 390 e 1440, 0 estouro de página e de bloco. Ficam dois casos de largura: "Aposentadoria por incapacidade permanente" (o par de 23 letras estoura 16 px a 360) e "licença-maternidade" no título do guia da gestante, mais largo que a tela a 36 px.
 
+## 04/12/2026, parte 64: a página do app fechada no padrão da home
+
+Pedido dela: "agora podemos focar na pagina do app. feito isso entramos em revisao geral do site e acaba!" (a página de venda do app, `/app`, não o app). A /app foi auditada a 1440, 1000, 390 e 360 contra a home aprovada (parte 61), com o checklist de composição (Brain, `feedbacks/design-visual.md` item 20) e as regras de página de venda. Correção vai direto; gosto vai pra prancha numerada.
+
+1. **Topo na escala da home:** o título ia até 84 px (`6vw`) e a abertura até 21 px; agora são os da home, até 72 px (`5.4vw`) e até 20 px, com 20 px entre os dois. O vão até "Como funciona" é o da home até "Escolha o momento" (96 + 8 px; 64 no celular), e as seções seguintes ficam a 120 px uma da outra (96 no celular), como na home. Antes eram 110 e 90. O título continua em 2 linhas ao lado do celular de 900 a 1920 px.
+2. **Texto colado no título em "Tudo o que o app faz":** o texto ficava centrado na altura da tela ao lado e caía até 100 px abaixo do próprio título (item 20 do checklist). Agora começa logo embaixo do título, e o quadro da tela ocupa a altura da linha. As larguras das colunas não mudaram (escolha 13 da prancha).
+3. **Fonte no guia de exemplo:** "49 guias, com a fonte em cada passo" mostrava os passos sem a fonte. Cada cartão ganha a norma embaixo do selo, como o cartão do passo no app (`GuiaDetalheScreen`, `fonteTexto`): Lei 6.015/1973, arts. 30 e 50; Lei 9.656/1998, art. 12, III, b; e, no passo feito, CLT art. 473, III e ADCT art. 10 §1º (as normas dos 5 dias de hoje).
+4. **A ficha como ela aparece na tela de bloqueio:** a ilustração era um formulário (Nome, Tipo sanguíneo...). Agora é o aviso fixo do Android com o texto que o app escreve (`app/src/notificacoes/fichaEmergencia.ts`, `montarCorpo`): "Ficha de emergência de Ana Souza", "Tipo sanguíneo: O+", "Alergias: Dipirona", "Contato: Marcos, (91) 9 0000-0000", com "Assim aparece na tela de bloqueio, no Android" em cima, a frase da prévia do app. O widget do iPhone existe no código (`app/targets/widget`), então a lista não muda.
+5. **Link da fonte com o número de verdade:** "Link pra fonte oficial de cada passo" não valia pra todos: 963 dos 985 passos do app têm endereço, e o app só mostra o link nesses. A frase passa a "Link pra fonte oficial em 963 dos 985 passos", contada no build.
+6. **A assinatura da marca no topo e no "Como funciona"** (seção 9 do DESIGN.md, a parte 59 pra home e a 62 pro guia):
+
+   | Onde | O que se mexe | Duração | Intervalo | Curva | Quando |
+   |---|---|---|---|---|---|
+   | Topo, Central do celular | as 2 linhas entre os dias se desenham da esquerda pra direita | 0,8 s | 0,18 s | `power2.inOut` | ao abrir a página, depois de 0,2 s |
+   | Topo, Central do celular | o + azul pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1) | 0,5 s | 0,35 s antes da última linha acabar | `back.out(2.6)` | depois das linhas |
+   | Como funciona, de 900 px pra cima | a linha reta do centro do 1 ao centro do 3 se desenha | 1,2 s | | `power2.inOut` | uma vez, quando a lista chega a 60% da altura da tela |
+   | Como funciona, de 900 px pra cima | cada marcador pousa quando a linha chega nele (pela conta inversa da curva: 0, 0,6 e 1,2 s) | 0,5 s | | `back.out(2.6)` | junto com a linha |
+   | Como funciona, abaixo de 900 px | o 1 pousa; cada trecho vertical se desenha de cima pra baixo e o marcador de baixo pousa quando o trecho chega nele | 0,8 s por trecho | um trecho depois do outro | `power2.inOut` e `back.out(2.6)` | uma vez, quando a lista chega a 60% da altura da tela |
+
+   Texto nenhum some: só as linhas, o + e os marcadores, que são `aria-hidden`. A posição fica toda no CSS; as linhas usam as variáveis `--f`, `--x` e `--y`, que valem 1 sem o script, então aparecem inteiras sem JS, na impressão e com menos movimento. A lista usa a máquina de estado do guia (`movimento()`, parte 62): aberta já abaixo dela, recarregada no meio ou entrando por cima, aparece pronta; a tela mudando no meio (inclusive passando de 900 px) termina a animação na hora. A tabela da seção 9 do DESIGN.md ("Onde anima hoje") ganha estas linhas quando o DESIGN.md for atualizado.
+7. **Na prancha, esperando os números dela:** 13 (colunas de "Tudo o que o app faz" nas linhas pares), 14 (a nota "As telas desta página são ilustrações"), 15 ("4 dias" em negrito no topo; o app real usa Rubik 600 em 48 px), 16 (marcadores numerados ligando a lista à tela, a decisão aberta 3) e 17 (a ficha dentro de uma tela de bloqueio desenhada). O PR sai com os 5 como estavam.
+8. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
-3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora.
+3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora. Na prancha da parte 64, escolha 16, como marcador numerado na lista e na tela.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
