@@ -30,18 +30,18 @@ const sus = guiaPorSlug("cartao-do-sus-como-tirar");
 const susSecao = sus?.secoes[0];
 // Um passo só, com os marcadores do "Por que confiar" (pedido dela em 04/12/2026: "nao era pra ser tipo uma
 // marcador do porque confiar?"): cada número prende numa parte que prova a confiança, e a nota diz o que ela é.
-// As notas descrevem o campo, nunca a data ou a norma de hoje, pra continuarem certas depois da conferência de segunda.
+// As notas descrevem o campo, nunca a data ou a norma de hoje, pra continuarem certas depois da conferência da semana.
 const susPassos = sus && susSecao ? susSecao.passos.slice(0, 1).map((p) => resolverPasso(sus, p)) : [];
 const semPrazo = susPassos[0]?.tipoPrazo === "sem_prazo";
 const notasTrecho = [
-  { n: 1, alvo: "Data da conferência do guia", txt: "Quando as fontes do guia foram conferidas. Toda segunda elas são abertas de novo, e se algo mudou o guia ganha data nova." },
+  { n: 1, alvo: "Data da conferência do guia", txt: "Quando as fontes do guia foram conferidas. Toda semana elas são abertas de novo, e se algo mudou o guia ganha data nova." },
   { n: 2, alvo: "Selo do prazo", txt: `O peso do passo: prazo da lei, regra do órgão ou recomendação. Quando não tem prazo, o selo avisa${semPrazo ? ", como aqui" : ""}.` },
   { n: 3, alvo: "Fonte lida", txt: "A norma de onde o passo saiu, com o link pra você conferir. Passo sem lei lida avisa que é orientação." },
   { n: 4, alvo: "Data da leitura", txt: "O dia em que a gente abriu essa fonte e leu." },
 ];
 const susTotal = sus ? sus.secoes.reduce((t, x) => t + x.passos.length, 0) : 0;
 const milhar = (n: number) => n.toLocaleString("pt-BR");
-// As mesmas páginas oficiais que a conferência de segunda-feira abre (fontes.json, linksUnicos).
+// As mesmas páginas oficiais que a conferência semanal abre (fontes.json, linksUnicos).
 const nFontes = new Set(todos.map((p) => p.fonte.url).filter(Boolean)).size;
 
 // Ícones à mão de 24 px em cima de cada número (traço de caneta, sem tremida).
@@ -95,6 +95,7 @@ const dados = [
 
     {sus && susSecao && susPassos.length > 0 && (
       <figure class="trecho">
+        <div class="tr-esq">
         <div class="tr-cab">
           <a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a>
           <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
@@ -103,11 +104,13 @@ const dados = [
         <ol class="passos tr-passos" role="list">
           {susPassos.map((p, i) => <Passo p={p} n={i + 1} an={{ selo: 2, fonte: 3, data: 4 }} />)}
         </ol>
+        </div>
         <ol class="tr-notas" role="list">
           {notasTrecho.map((x) => (
-            <li><span class="marcador" aria-hidden="true">{x.n}</span><p><span class="vis">{x.n}, {x.alvo}: </span>{x.txt}</p></li>
+            <li data-n={x.n}><span class="marcador" aria-hidden="true">{x.n}</span><p><span class="vis">{x.n}, {x.alvo}: </span>{x.txt}</p></li>
           ))}
         </ol>
+        <svg class="tr-fios" aria-hidden="true" focusable="false"></svg>
         <figcaption>O primeiro dos {susTotal} passos do <a href={`/guias/${sus.slug}`}>guia do cartão do SUS</a>, do jeito que está nele.</figcaption>
       </figure>
     )}
@@ -117,25 +120,25 @@ const dados = [
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="calendario" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
-          <p><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas de novo toda segunda-feira. Se alguma mudou, o guia é revisto e ganha data nova.</p>
+          <p><span class="fr"><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas toda semana.</span> <span class="fr">Se alguma mudou, o guia é revisto e ganha data nova.</span></p>
         </div>
-        <a class="p-prova" href="/novidades"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Veja o que mudou</span></a>
+        <a class="botao p-prova" href="/novidades">Veja o que mudou<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </li>
       <li>
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="sacola" /></span>
         <div class="p-txt">
           <h3>Parceria sempre escrita</h3>
-          <p>Se um guia indicar um serviço, ele aparece no fim, marcado como parceria. <b>O passo a passo nunca depende dele.</b></p>
+          <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim, marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
         </div>
-        <a class="p-prova" href="/sobre#parceria"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Sobre o Acervo</span></a>
+        <a class="botao p-prova" href="/sobre#parceria">Sobre o Acervo<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </li>
       <li>
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="pasta" /></span>
         <div class="p-txt">
           <h3>Organiza, não aconselha</h3>
-          <p>A gente mostra o caminho e aponta o órgão oficial. <b>Seu caso continua sendo seu.</b></p>
+          <p><span class="fr">A gente mostra o caminho e aponta o órgão oficial.</span> <b class="fr">Seu caso continua sendo seu.</b></p>
         </div>
-        <a class="p-prova" href="/como-fazemos#nao-faz"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>O que o Acervo não faz</span></a>
+        <a class="botao p-prova" href="/como-fazemos#nao-faz">O que o Acervo não faz<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </li>
     </ul>
     <a class="botao prova-bt" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
@@ -179,6 +182,90 @@ const dados = [
     document.dispatchEvent(new CustomEvent("acervo:buscar", { detail: texto }));
   });
 
+  // Por que confiar, do computador em diante (1000 px): cada nota desce até a altura do seu alvo e um fio reto liga
+  // o marcador do alvo ao da nota. Nota que não cabe na altura do alvo é empurrada pra baixo e o fio faz um cotovelo
+  // em ângulo reto; quanto mais baixo o alvo, mais à esquerda fica o cotovelo, então um fio nunca cruza o outro.
+  // Só a coluna das notas se mexe: os alvos ficam onde estão, então medir de novo dá o mesmo desenho.
+  const fig = document.querySelector<HTMLElement>("figure.trecho");
+  const fios = fig?.querySelector<SVGSVGElement>(".tr-fios");
+  const colNotas = fig?.querySelector<HTMLOListElement>(".tr-notas");
+  const esquerda = fig?.querySelector<HTMLElement>(".tr-esq");
+  const largo = window.matchMedia("(min-width: 1000px)");
+  if (fig && fios && colNotas && esquerda) {
+    const notas = [...colNotas.querySelectorAll<HTMLLIElement>("li[data-n]")];
+    const alvos = new Map<string, HTMLElement>();
+    fig.querySelectorAll<HTMLElement>(".an-m").forEach((m) => alvos.set(m.textContent!.trim(), m));
+    const ns = "http://www.w3.org/2000/svg";
+    const ESPACO = 16; // o mesmo vão entre notas da coluna
+    const nitido = (v: number) => Math.round(v) + 0.5; // linha de 1 px sem borrar
+
+    const desenha = () => {
+      notas.forEach((li) => (li.style.marginTop = ""));
+      fios.replaceChildren();
+      if (!largo.matches) return;
+      const F = fig.getBoundingClientRect();
+      let baseAnterior = colNotas.getBoundingClientRect().top - F.top - ESPACO;
+      for (const li of notas) {
+        const alvo = alvos.get(li.dataset.n!);
+        const marca = li.querySelector<HTMLElement>(".marcador");
+        if (!alvo || !marca) continue;
+        const a = alvo.getBoundingClientRect();
+        const topoLi = li.getBoundingClientRect().top - F.top;
+        const meioMarca = marca.getBoundingClientRect().top - F.top + marca.offsetHeight / 2 - topoLi;
+        const natural = baseAnterior + ESPACO;
+        const quer = a.top - F.top + a.height / 2 - meioMarca;
+        const topo = Math.max(quer, natural);
+        li.style.marginTop = `${Math.round(topo - natural)}px`;
+        baseAnterior = topo + li.offsetHeight;
+      }
+      const xEsq = esquerda.getBoundingClientRect().right - F.left;
+      const xNotas = colNotas.getBoundingClientRect().left - F.left;
+      for (const li of notas) {
+        const alvo = alvos.get(li.dataset.n!);
+        const marca = li.querySelector<HTMLElement>(".marcador");
+        if (!alvo || !marca) continue;
+        const a = alvo.getBoundingClientRect();
+        const b = marca.getBoundingClientRect();
+        const x1 = Math.round(a.right - F.left + 6);
+        const y1 = nitido(a.top - F.top + a.height / 2 - 0.5);
+        const x2 = Math.round(b.left - F.left - 7);
+        const y2 = nitido(b.top - F.top + b.height / 2 - 0.5);
+        const n = Number(li.dataset.n);
+        const cotovelo = nitido(xEsq + ((xNotas - xEsq) * (notas.length + 1 - n)) / (notas.length + 1) - 0.5);
+        const d = Math.abs(y1 - y2) < 2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${cotovelo}V${y2}H${x2}`;
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", d);
+        p.dataset.n = li.dataset.n!;
+        fios.append(p);
+      }
+    };
+
+    // passar o mouse numa nota ou num alvo acende o fio dos dois (ajuda, não é preciso pra entender)
+    const acende = (n: string | null) => {
+      if (n) fig.dataset.foco = n; else delete fig.dataset.foco;
+      fios.querySelectorAll<SVGPathElement>("path").forEach((p) => p.classList.toggle("ativo", p.dataset.n === n));
+      notas.forEach((li) => li.classList.toggle("ativo", li.dataset.n === n));
+    };
+    notas.forEach((li) => {
+      li.addEventListener("mouseenter", () => largo.matches && acende(li.dataset.n!));
+      li.addEventListener("mouseleave", () => acende(null));
+    });
+    alvos.forEach((m, n) => {
+      const caixa = m.closest<HTMLElement>(".an-alvo");
+      caixa?.addEventListener("mouseenter", () => largo.matches && acende(n));
+      caixa?.addEventListener("mouseleave", () => acende(null));
+      caixa?.addEventListener("focusin", () => largo.matches && acende(n));
+      caixa?.addEventListener("focusout", () => acende(null));
+    });
+
+    let pedido = 0;
+    const agenda = () => { cancelAnimationFrame(pedido); pedido = requestAnimationFrame(desenha); };
+    document.fonts.ready.then(agenda);
+    largo.addEventListener("change", agenda);
+    window.addEventListener("resize", agenda);
+    new ResizeObserver(agenda).observe(esquerda);
+    agenda();
+  }
 </script>
 
 <style>
@@ -246,14 +333,44 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .tr-notas p{margin:0;max-width:none;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 @media (max-width:999px){.tr-notas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tr-notas{grid-template-columns:1fr;gap:16px}}
+/* computador: as notas numa coluna à direita do passo, cada uma na altura do seu alvo, e um fio reto de 1 px liga o
+   marcador do alvo ao da nota, com cotovelo em ângulo reto quando a nota é empurrada pra baixo (pedido dela em
+   04/12/2026: "não dá pra entender que isso que tá ali em cima é o para se conectar com de baixo"). Linha reta, nunca
+   à mão. O script da página mede e desenha; sem ele, as notas ficam empilhadas na coluna, na ordem. Celular e tablet
+   continuam com a fileira embaixo. */
+.tr-fios{display:none}
+@media (min-width:1000px){
+  .trecho{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,290px);column-gap:64px;align-items:start}
+  .tr-esq{grid-column:1;grid-row:1}
+  .tr-notas{grid-column:2;grid-row:1;margin:0;display:flex;flex-direction:column;gap:16px}
+  .trecho figcaption{grid-column:1 / -1;grid-row:2}
+  .tr-guia{display:block}
+  .tr-fios{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .trecho :global(.tr-fios path){fill:none;stroke:var(--no);stroke-width:1;shape-rendering:crispEdges;transition:opacity .15s ease}
+  .trecho[data-foco] :global(.tr-fios path){opacity:.28}
+  .trecho[data-foco] :global(.tr-fios path.ativo){opacity:1;stroke-width:2}
+  .trecho[data-foco] .tr-notas li:not(.ativo) p{color:var(--fraco)}
+  /* o passo do trecho fica numa coluna só (como a página do guia em tela de tablet) e a data ganha linha própria:
+     cada alvo termina a sua linha, então o fio sai pela direita sem passar por cima de texto */
+  .trecho :global(.p-corpo){display:block}
+  .trecho :global(.p-pe){margin-top:18px;flex-direction:column;align-items:flex-start;gap:12px;padding-left:0;border-left:0}
+  .trecho :global(.fonte > .an-alvo:last-child){flex-basis:100%}
+}
+@media (min-width:1000px) and (prefers-reduced-motion:reduce){.trecho :global(.tr-fios path){transition:none}}
 
 /* os compromissos: um cartão, cada um com o desenho num quadro fosco, o título curto, o número
    quando o site confere um, e a prova com o visto verde */
 /* as 3 promessas numa grade só (pedido dela em 04/12/2026: "Vamos padronizar isso entre eles"): cada linha usa as
    colunas da lista (subgrid), então a coluna do link tem a largura do maior link, os vistos ficam um embaixo do outro
    e o texto das 3 quebra no mesmo ponto. Quebra antes do link aceita por ela só aqui, igual nas 3. */
-.promessas{list-style:none;margin:20px 0 0;padding:6px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:112px minmax(0,1fr) max-content;column-gap:32px}
+/* 04/12/2026, segundo pedido: uma frase por linha no computador ("se alguma mudou, aí já pode quebrar para a linha de
+   baixo"), a coluna do texto na largura da frase mais longa e um vão maior antes dos botões, igual nas 3 (exceção dela
+   à regra do texto até a borda, só aqui). No celular a quebra cai onde couber. */
+.promessas{list-style:none;margin:20px 0 0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:112px minmax(0,max-content) minmax(48px,1fr) max-content;column-gap:0}
 .promessas li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding:26px 0}
+.p-txt{grid-column:2;padding-left:24px}
+.promessas .p-prova{grid-column:4}
+@media (min-width:900px){.p-txt .fr{display:block}}
 .promessas li + li{border-top:1px solid var(--linha)}
 .p-quadro{width:112px;height:112px;border-radius:18px}
 .p-quadro :global(svg){width:82%}
@@ -265,8 +382,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .p-txt p b{color:var(--tinta)}
 /* o número das páginas abertas no tamanho do texto, só em azul (pedido dela: "ele pode ter o tamanho normal") */
 .p-txt .p-n{color:var(--no)}
-.p-prova{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
-.p-prova svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* os 3 links viram o botão secundário pequeno do DESIGN.md (seção 7: dentro de cartão, altura 30 a 36), com a seta do
+   "Como a gente confere cada guia" no lugar do visto ("um botãozinho mais agradável"); nenhum vira principal */
+.p-prova{justify-self:start;min-height:36px;padding:0 14px;gap:8px;font-size:14.5px;white-space:nowrap}
+.p-prova svg{width:18px;height:18px}
 .prova-bt{margin-top:24px}
 
 /* chamada pro app: bloco fosco, desenho num quadro papel, uma frase e um botão */
@@ -285,11 +404,13 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 @media (min-width:900px) and (max-width:1180px){
   .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
 }
-@media (max-width:1100px){
+/* até 1119 px a frase mais longa não cabe ao lado do botão: o botão desce pra baixo do texto, igual nas 3 */
+@media (max-width:1119px){
   .promessas{grid-template-columns:96px minmax(0,1fr);column-gap:28px}
   .promessas li{row-gap:12px}
   .p-quadro{width:96px;height:96px;grid-row:1/span 2;align-self:start}
-  .p-prova{grid-column:2;justify-self:start}
+  .p-txt{padding-left:0}
+  .promessas .p-prova{grid-column:2;justify-self:start}
 }
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
@@ -310,7 +431,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .promessas{grid-template-columns:minmax(0,1fr)}
   .promessas li{row-gap:14px;padding:24px 0}
   .p-quadro{width:84px;height:84px;grid-row:auto}
-  .p-prova{grid-column:1}
+  .p-txt,.promessas .p-prova{grid-column:1}
   .p-txt p{font-size:16.5px}
   .prova-bt{width:100%;justify-content:space-between}
   .sec-cab .botao{width:100%;justify-content:space-between}
