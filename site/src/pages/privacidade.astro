@@ -17,8 +17,7 @@ import { comMarca } from "../data/titulo";
 .texto h2{font-size:22px;font-weight:700;margin:44px 0 12px}
 .texto p,.texto li{color:#33363D;line-height:1.65}
 .texto .resumo{background:var(--fosco);border:1px solid var(--linha);border-radius:18px;padding:22px 24px}
-.texto ul,.texto ol{max-width:var(--medida)}
-/* computador: o resumo fica à direita do texto, que segue na medida de leitura */
+/* computador: o resumo fica à direita do texto, que corre em volta dele e depois vai até a borda */
 @media (min-width:1100px){.texto .resumo{float:right;width:340px;margin:0 0 24px 48px}}
 .texto .resumo p:last-child{margin:0}
 </style>

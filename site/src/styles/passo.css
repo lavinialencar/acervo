@@ -24,9 +24,10 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .fonte.lido .f-ico{background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
 .fonte.orientacao .f-ico{border:2px solid var(--ambar)}
 .f-data{color:var(--fraco-mais)}
-/* computador: o texto do passo fica na medida de leitura e "Onde fazer" com a fonte sobem pra coluna da direita do cartão */
+/* computador: o cartão do passo tem 2 colunas, o texto à esquerda até a borda e 'Onde fazer' com a fonte numa coluna
+   de até 300 px à direita (nada fica vazio, sem medida de leitura: parte 52 da DECISOES.md) */
 @media (min-width:1100px){
-  .p-corpo{display:grid;grid-template-columns:minmax(0,var(--medida)) minmax(220px,1fr);column-gap:40px;align-items:start}
+  .p-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);column-gap:40px;align-items:start}
   .p-cab{grid-column:1 / -1}
   .p-corpo > p,.p-docs{grid-column:1}
   .p-pe{grid-column:2;grid-row:2 / span 2;margin-top:2px;flex-direction:column;align-items:flex-start;gap:12px;padding-left:24px;border-left:1px solid var(--linha)}

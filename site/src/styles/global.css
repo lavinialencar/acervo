@@ -8,7 +8,6 @@
   --legal:#15171C; --legal-claro:#F4F4F6;
   --ff:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ft:"Rubik","Inter",system-ui,sans-serif;
-  --medida:56ch;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
@@ -37,11 +36,9 @@ html{scrollbar-color:#C9CBD2 transparent}
 .miolo{max-width:1120px;margin:0 auto;padding:0 24px}
 @media (max-width:640px){.miolo{padding:0 16px}}
 
-/* texto corrido com linha de leitura (decisão dela de 02/12/2026, "limita os parágrafos"): uns 70 caracteres.
-   Título, faixa, cartão, tabela e lista seguem na largura toda; onde sobra espaço, um elemento ocupa (DECISOES.md, parte 42). */
-main p{max-width:var(--medida)}
-/* nota curta embaixo de faixa ou fila de números acompanha a largura dela */
-main :is(.fonte-oficial,.prova-nota,.linha-pe,.lic,.rec-nota){max-width:none}
+/* texto corrido vai até a borda do conteúdo, sem teto de caracteres por linha (decisão dela de 04/12/2026,
+   DECISOES.md parte 52: "Corta isso ... Isso aí só faz tu fazer texto que não vai até o final da página. Eu acho horrível.").
+   Quem garante a leitura é a entrelinha e o tamanho da letra. Desfaz o "limita os parágrafos" de 02/12 (parte 42). */
 /* marcador numerado (lista do Freela, lavinialencar.com.br/freela/como-eu-trabalho, .capac): o número
    em azul dentro de um círculo de contorno desenhado à mão, nunca bolinha cheia. O círculo é desenho e
    leva a tremida seco-fino (exceção dela de 01/12/2026, DECISOES.md parte 40); a linha que liga os
