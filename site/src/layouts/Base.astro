@@ -1,10 +1,8 @@
 ---
 // Moldura de toda página: SEO (Google, Bing e buscadores de IA), fontes e estilo global.
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-import "@fontsource/inter/latin-700.css";
-import "@fontsource/inter/latin-800.css";
+// A Inter vem numa fonte variável só (um arquivo de 48 KB no lugar de um por peso, 23 KB cada): mesmo desenho, menos
+// bytes e menos pedidos antes do primeiro texto. A @fontsource/inter fica no projeto pras imagens geradas (og.ts).
+import "@fontsource-variable/inter/wght.css";
 import "@fontsource/rubik/latin-600.css";
 import "../styles/global.css";
 import Topo from "../components/Topo.astro";

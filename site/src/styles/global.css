@@ -6,8 +6,8 @@
   --verde:#1F9D6C; --verde-claro:#E4F5EE; --ambar:#E2A33B; --ambar-claro:#FBF1DE; --ambar-texto:#8A5A0B;
   /* prazo da lei: tinta com contorno, sem vermelho (V2). O vermelho #B3261E saiu. */
   --legal:#15171C; --legal-claro:#F4F4F6;
-  --ff:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ft:"Rubik","Inter",system-ui,sans-serif;
+  --ff:"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ft:"Rubik","Inter Variable","Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}

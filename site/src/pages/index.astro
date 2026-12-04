@@ -97,11 +97,9 @@ const dados = [
 
     {sus && susSecao && susPassos.length > 0 && (
       <figure class="trecho">
+        <div class="tr-cab"><a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a></div>
         <div class="tr-esq">
-        <div class="tr-cab">
-          <a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a>
           <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
-        </div>
         <p class="tr-sec">{susSecao.titulo}</p>
         <ol class="passos tr-passos" role="list">
           {susPassos.map((p, i) => <Passo p={p} n={i + 1} an={{ selo: 2, fonte: 3, data: 4 }} />)}
@@ -165,7 +163,8 @@ const dados = [
   import { gsap } from "gsap";
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Topo: a flor se desenha à mão, traço por traço, e o nó azul pousa por último. Uma animação só na página.
+  // Topo: a flor se desenha à mão, traço por traço, e o nó azul pousa por último. A outra animação da página é a do
+  // Por que confiar, mais abaixo, com a mesma assinatura.
   const flor = document.querySelector<SVGSVGElement>(".h-desenho svg");
   if (flor && !reduz) {
     const tracos = [...flor.querySelectorAll<SVGGeometryElement>("path, rect, ellipse, line, polyline")];
@@ -210,7 +209,17 @@ const dados = [
     const meioDoContorno = (el: HTMLElement) => { const s = getComputedStyle(el); return parseFloat(s.outlineOffset) + parseFloat(s.outlineWidth) / 2; };
     const nitido = (v: number) => Math.round(v) + 0.5; // linha de 1 px sem borrar
 
+    // A animação do bloco, a única fora do topo (pedido dela em 04/12/2026: "todas as animações que era pra estar, que
+    // vai ser bem a identidade do Acervo"): a assinatura da marca, a linha reta se desenha e o ponto azul pousa. Toca
+    // uma vez, quando o bloco chega a 60% da altura da tela. Nenhum texto some, só os fios e os marcadores, que são
+    // enfeite (aria-hidden). Quem pede menos movimento vê tudo parado desde o começo.
+    let estado: "espera" | "tocando" | "feito" = reduz ? "feito" : "espera";
+    let tl: gsap.core.Timeline | null = null;
+    const marcadores = [...fig.querySelectorAll<HTMLElement>(".an-m, .tr-notas .marcador")];
+
     const desenha = () => {
+      // redesenho no meio da animação (fonte que chegou, tela que mudou): termina na hora, sem fio pela metade
+      if (estado === "tocando") tl?.progress(1);
       notas.forEach((li) => (li.style.marginTop = ""));
       fios.replaceChildren();
       if (!largo.matches) return;
@@ -249,8 +258,42 @@ const dados = [
         p.setAttribute("d", d);
         p.dataset.n = li.dataset.n!;
         fios.append(p);
+        if (estado === "espera") { const n = p.getTotalLength(); p.style.strokeDasharray = `${n}`; p.style.strokeDashoffset = `${n}`; }
       }
     };
+
+    const limpa = () => {
+      gsap.set(marcadores, { clearProps: "transform,opacity,visibility" });
+      fios.querySelectorAll<SVGPathElement>("path").forEach((p) => { p.style.strokeDasharray = ""; p.style.strokeDashoffset = ""; });
+    };
+    const toca = () => {
+      if (estado !== "espera") return;
+      estado = "tocando";
+      const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
+      tl = gsap.timeline({ onComplete: () => { estado = "feito"; limpa(); } });
+      if (largo.matches) {
+        // computador: um fio por vez, do alvo até a nota, e o marcador da nota pousa quando o fio chega
+        const caminhos = [...fios.querySelectorAll<SVGPathElement>("path")];
+        notas.forEach((li, i) => {
+          const t = i * 0.24;
+          const p = caminhos.find((c) => c.dataset.n === li.dataset.n);
+          if (p) tl!.to(p, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, t);
+          const m = li.querySelector(".marcador");
+          if (m) tl!.to(m, pousa, t + 0.62);
+        });
+      } else {
+        // celular e tablet: sem fio, os números pousam no passo e depois nas notas, na ordem
+        tl.to(fig.querySelectorAll(".an-m"), { ...pousa, stagger: 0.12 })
+          .to(colNotas.querySelectorAll(".marcador"), { ...pousa, stagger: 0.12 }, "-=0.25");
+      }
+    };
+    if (estado === "espera") {
+      gsap.set(marcadores, { y: -10, scale: 0.6, autoAlpha: 0 });
+      const olho = new IntersectionObserver((vistos) => {
+        if (vistos.some((v) => v.isIntersecting)) { olho.disconnect(); toca(); }
+      }, { rootMargin: "0px 0px -40% 0px" });
+      olho.observe(fig);
+    }
 
     // passar o mouse numa nota ou num alvo acende o fio dos dois (ajuda, não é preciso pra entender)
     const acende = (n: string | null) => {
@@ -353,10 +396,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    continuam com a fileira embaixo. */
 .tr-fios{display:none}
 @media (min-width:1000px){
-  .trecho{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,290px);column-gap:64px;align-items:start}
-  .tr-esq{grid-column:1;grid-row:1}
-  .tr-notas{grid-column:2;grid-row:1;margin:0;display:flex;flex-direction:column;gap:16px}
-  .trecho figcaption{grid-column:1 / -1;grid-row:2}
+  /* o título do guia ocupa a largura toda e cabe numa linha só; a legenda fica colada embaixo do passo, e a coluna
+     das notas desce ao lado dela (pedido dela em 04/12/2026: "esse título deveria ser uma linha só" e a legenda
+     "tá muito solta ... mais perto do banner do SUS"). A terceira linha da grade é flexível, então só ela cresce
+     quando as notas passam do fim do passo, e a legenda não é empurrada pra baixo das notas. */
+  .trecho{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,290px);grid-template-rows:auto auto 1fr;column-gap:64px;align-items:start}
+  .tr-cab{grid-column:1 / -1;grid-row:1}
+  .tr-esq{grid-column:1;grid-row:2}
+  .tr-notas{grid-column:2;grid-row:2 / 4;margin:0;display:flex;flex-direction:column;gap:16px}
+  .trecho figcaption{grid-column:1;grid-row:3}
   .tr-guia{display:block}
   .tr-fios{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
   .trecho :global(.tr-fios path){fill:none;stroke:var(--no);stroke-width:1;shape-rendering:crispEdges;transition:opacity .15s ease}
