@@ -6,7 +6,6 @@ import Momentos from "../components/Momentos.astro";
 import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
 import { guias, guiaPorSlug } from "../guias";
 
-const visto = `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 // Topo (M6, DESIGN.md seção 9): os momentos mais procurados viram atalho embaixo do campo de busca.
@@ -26,6 +25,26 @@ const bebe = guiaPorSlug("bebe-nasceu-registro-e-documentos");
 const exemplo = bebe ? bebe.secoes.flatMap((s) => s.passos.map((p) => resolverPasso(bebe, p))).find((p) => p.tipoPrazo === "legal" && p.fonte.status === "lido") : undefined;
 const primeiraFrase = (t: string) => (t.match(/^.+?\.(\s|$)/)?.[0] ?? t).trim();
 const milhar = (n: number) => n.toLocaleString("pt-BR");
+// As mesmas páginas oficiais que a conferência de segunda-feira abre (fontes.json, linksUnicos).
+const nFontes = new Set(todos.map((p) => p.fonte.url).filter(Boolean)).size;
+
+// Por que confiar (painéis C e E, escolha dela de 04/12/2026): ícones e desenhos de linha reta.
+// Só o círculo do marcador é à mão; aqui nada treme.
+const ic = {
+  guias: `<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>`,
+  passos: `<path d="M10 6.5h10M10 12h10M10 17.5h10"/><circle cx="5.5" cy="6.5" r="1.4"/><circle cx="5.5" cy="12" r="1.4"/><circle cx="5.5" cy="17.5" r="1.4"/>`,
+  lidos: `<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.6 12.4l2.4 2.4 4.4-4.9"/>`,
+  zero: `<path d="M4 12.6V4.5h8.1l7.9 8-8 8z"/><circle cx="8.3" cy="8.8" r="1.4"/><path d="M3.5 20.5l17-17"/>`,
+  visto: `<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.4-5.8"/>`,
+};
+const desenho = {
+  // a fonte de novo toda segunda: o calendário com a segunda marcada e a página oficial com o visto
+  semana: `<path d="M8 108h184"/><rect x="26" y="26" width="76" height="72" rx="4"/><path d="M26 42h76M44 20v12M84 20v12"/><rect x="33" y="50" width="12" height="10" rx="1.5" class="d-no"/><path d="M53 55h10M71 55h10M89 55h6M37 71h8M53 71h10M71 71h10M89 71h6M37 86h8M53 86h10M71 86h10"/><rect x="114" y="38" width="58" height="70" rx="3" class="d-papel"/><path d="M124 54h30M124 66h38M124 78h38M124 90h22"/><circle cx="170" cy="40" r="13" class="d-no"/><path d="M164 40.5l4 4 7.5-8" class="d-branco"/>`,
+  // sem nada pra vender: a etiqueta de preço riscada
+  venda: `<path d="M8 108h184"/><path d="M58 30h62l34 34-34 34H58z" class="d-papel"/><circle cx="124" cy="64" r="6"/><path d="M72 52h30M72 64h24M72 76h30"/><path d="M44 102L162 24" class="d-traco"/>`,
+  // organiza, não aconselha: a placa que aponta o órgão oficial
+  caminho: `<path d="M8 108h184"/><path d="M62 22v86"/><path d="M62 30h52l12 11-12 11H62z" class="d-no"/><path d="M62 60H24L12 71l12 11h38z" class="d-papel"/><path d="M130 66l28-18 28 18z" class="d-papel"/><path d="M136 66v42M180 66v42M150 74v28M166 74v28M130 108h56"/>`,
+};
 
 const dados = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "Acervo", url: Astro.site?.toString(), inLanguage: "pt-BR",
@@ -60,41 +79,52 @@ const dados = [
   <section class="miolo prova" aria-labelledby="prova-t">
     <h2 id="prova-t">Por que confiar</h2>
     <dl class="prova-n">
-      <div><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
-      <div><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
-      <div><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
-      <div><dt>anúncios ou links de afiliado</dt><dd class="num">0</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.guias} /></span><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.passos} /></span><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.lidos} /></span><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.zero} /></span><dt>anúncios ou links de afiliado</dt><dd class="num">0</dd></div>
     </dl>
     <p class="prova-nota">Os outros {milhar(nPassos - nLidos)} passos avisam, no próprio guia, que são orientação.</p>
-    <div class="prova-grade">
 
     {exemplo && bebe && (
       <figure class="anat">
-        <div class="anat-grade">
-          <div class="a-cel a-ini">
+        <div class="an">
+          <p class="an-cab"><span>Guia</span> {bebe.pergunta}</p>
+          <div class="an-campo an-c1" data-n="1">
             <p class="a-tit">{exemplo.titulo}</p>
             <p class="a-txt">{primeiraFrase(exemplo.texto)}</p>
           </div>
-          <p class="a-nota">O passo e o que fazer, numa frase só.</p>
-          <div class="a-cel"><span class={`selo ${exemplo.tipoPrazo}`}>{rotuloPrazo[exemplo.tipoPrazo]}{exemplo.prazo ? ` (${exemplo.prazo})` : ""}</span></div>
-          <p class="a-nota">O peso do prazo: lei, regra do órgão ou recomendação.</p>
-          <div class="a-cel a-fonte"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={visto} /><span>Lemos a fonte: {exemplo.fonte.url ? <a href={exemplo.fonte.url} rel="noopener" target="_blank">{exemplo.fonte.nome}</a> : exemplo.fonte.nome}</span></div>
-          <p class="a-nota">A norma de onde o prazo saiu, com o link quando existe.</p>
-          <div class="a-cel a-fim"><span class="a-data num">consultada em {dataBR(exemplo.fonte.consultadoEm)}</span></div>
-          <p class="a-nota">O dia em que a gente abriu a fonte e leu.</p>
+          <p class="an-nota esq an-n1"><span class="marcador" aria-hidden="true">1</span><span>O passo e o que fazer, numa frase só.</span></p>
+          <div class="an-campo an-c2" data-n="2"><span class={`selo ${exemplo.tipoPrazo}`}>{rotuloPrazo[exemplo.tipoPrazo]}{exemplo.prazo ? ` (${exemplo.prazo})` : ""}</span></div>
+          <p class="an-nota dir an-n2"><span class="marcador" aria-hidden="true">2</span><span>O peso do prazo: lei, regra do órgão ou recomendação.</span></p>
+          <div class="an-campo an-c3 a-fonte" data-n="3"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Lemos a fonte: {exemplo.fonte.url ? <a href={exemplo.fonte.url} rel="noopener" target="_blank">{exemplo.fonte.nome}</a> : exemplo.fonte.nome}</span></div>
+          <p class="an-nota esq an-n3"><span class="marcador" aria-hidden="true">3</span><span>A norma de onde o prazo saiu, com o link quando existe.</span></p>
+          <div class="an-campo an-c4" data-n="4"><span class="a-data num">consultada em {dataBR(exemplo.fonte.consultadoEm)}</span></div>
+          <p class="an-nota dir an-n4"><span class="marcador" aria-hidden="true">4</span><span>O dia em que a gente abriu a fonte e leu.</span></p>
+          <div class="an-pe" aria-hidden="true"><i></i><i></i></div>
         </div>
-        <figcaption>Um passo do guia <a href={`/guias/${bebe.slug}`}>{bebe.pergunta}</a>, do jeito que aparece no site.</figcaption>
+        <figcaption>Um passo do guia <a href={`/guias/${bebe.slug}`}>{bebe.pergunta}</a>, desenhado com o que cada parte quer dizer.</figcaption>
       </figure>
     )}
-      <div class="prova-lado">
-        <ul class="promessas" role="list">
-          <li><h3>A lei, não o achismo</h3><p>Todo prazo mostra <b>a norma e a data</b> em que a gente abriu e leu. O que não deu pra conferir aparece escrito.</p></li>
-          <li><h3>Sem nada pra vender</h3><p>Nenhum guia empurra advogado, crédito ou seguro. <b>Não tem afiliado nem anúncio.</b></p></li>
-          <li><h3>Organiza, não aconselha</h3><p>A gente mostra o caminho e aponta o órgão oficial. <b>Seu caso continua sendo seu.</b></p></li>
-        </ul>
-        <a class="botao" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
-      </div>
-    </div>
+
+    <ul class="promessas" role="list">
+      <li>
+        <svg class="p-des" viewBox="0 0 200 116" aria-hidden="true" set:html={desenho.semana} />
+        <p><b>A lei, não o achismo.</b> Toda segunda-feira as <b>{milhar(nFontes)} páginas oficiais</b> citadas nos guias são abertas de novo. Se alguma mudou, o guia é revisto e ganha data nova.</p>
+        <a class="p-prova" href="/novidades"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Veja o que mudou</span></a>
+      </li>
+      <li>
+        <svg class="p-des" viewBox="0 0 200 116" aria-hidden="true" set:html={desenho.venda} />
+        <p><b>Sem nada pra vender.</b> Nenhum guia empurra advogado, crédito ou seguro, e o Acervo <b>não ganha comissão</b> de ninguém.</p>
+        <a class="p-prova" href="/quem-faz"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Quem faz o Acervo</span></a>
+      </li>
+      <li>
+        <svg class="p-des" viewBox="0 0 200 116" aria-hidden="true" set:html={desenho.caminho} />
+        <p><b>Organiza, não aconselha.</b> A gente mostra o caminho e aponta o órgão oficial. <b>Seu caso continua sendo seu.</b></p>
+        <a class="p-prova" href="/como-fazemos#nao-faz"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>O que o Acervo não faz</span></a>
+      </li>
+    </ul>
+    <a class="botao prova-bt" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
   </section>
 
   <section class="miolo appb" aria-labelledby="appb-t">
@@ -161,44 +191,70 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .sec-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .m-cats{margin-top:28px}
 
-/* por que confiar: um passo de verdade, com o que cada parte quer dizer */
+/* por que confiar (painéis C e E, escolha dela de 04/12/2026): os números em cartão com ícone (C09, C33),
+   o passo desenhado como documento, com o marcador do Freela em cada parte e linha reta até a nota (E01, E02),
+   e as promessas com desenho de linha, número e a prova com visto (E16, C24, C35). Tudo de linha reta. */
 .prova{margin-top:120px}
-/* por que confiar: o título e, embaixo, a fila de números do Freela (número grande, legenda embaixo,
-   fio reto em cima e entre as colunas), depois a nota e a prova */
-.prova-n{container-type:inline-size;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding-top:28px;border-top:1px solid var(--linha)}
-.prova-n div{display:flex;flex-direction:column;gap:10px;padding:6px 24px}
-.prova-n div:first-child{padding-left:0}
-.prova-n div + div{border-left:1px solid var(--linha)}
-/* o número cresce com a largura da fila, não da tela: "1.313" ocupa 2,7 vezes a fonte e cabe na coluna com folga */
-.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:600;font-size:clamp(44px,calc(9.2cqi - 22px),80px);line-height:.85;letter-spacing:-.04em;color:var(--tinta)}
+.prova-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0 0}
+.prova-n div{container-type:inline-size;display:flex;flex-direction:column;gap:10px;background:var(--fosco);border:1px solid var(--linha);border-radius:18px;padding:22px 22px 24px}
+.p-ic{order:-2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--no-claro);color:var(--no);margin-bottom:8px}
+.p-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga */
+.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:600;font-size:clamp(34px,30cqi,64px);line-height:.9;letter-spacing:-.04em;color:var(--tinta)}
 .prova-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
-.prova-nota{margin:24px 0 28px;color:var(--fraco);font-size:15px}
-.prova-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
-.prova-lado{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:6px 26px 24px}
-.prova-lado .botao{margin-top:auto;align-self:flex-start}
-.promessas{list-style:none;margin:0 0 22px;padding:0}
-.promessas li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:16px;padding:18px 0}
-.promessas li + li{border-top:1px solid var(--linha)}
-.promessas li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:9px}
-.promessas h3{grid-column:2;font-size:19px;margin-bottom:6px}
-.promessas p{grid-column:2;color:var(--tinta-2);margin:0;font-size:16px;line-height:1.5}
+.prova-nota{margin:20px 0 40px;color:var(--fraco);font-size:15px}
 
-.anat{margin:0;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:32px 28px 24px}
-.anat-grade{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:0}
-.a-cel{background:var(--papel);border-left:1px solid var(--linha);border-right:1px solid var(--linha);padding:10px 24px;display:flex;align-items:center;gap:10px;min-height:52px}
-.a-ini{display:block;border-top:1px solid var(--linha);border-radius:16px 16px 0 0;padding-top:22px}
-.a-fim{border-bottom:1px solid var(--linha);border-radius:0 0 16px 16px;padding-bottom:22px}
+/* o passo como documento: a folha no meio, em contorno de tinta; cada parte leva um ponto azul na borda,
+   uma linha reta até o marcador e a nota curta ao lado, alternando esquerda e direita */
+.anat{margin:0;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:40px 32px 28px}
+.an{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr)}
+.an > *{grid-column:2}
+.an-cab,.an-campo,.an-pe{background:var(--papel);border-left:1.5px solid var(--tinta);border-right:1.5px solid var(--tinta);position:relative}
+.an-cab{grid-row:1;margin:0;max-width:none;border-top:1.5px solid var(--tinta);border-radius:14px 14px 0 0;padding:14px 26px 12px;font-size:13px;color:var(--fraco);line-height:1.4}
+.an-cab::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:1px;background:var(--linha)}
+.an-cab span{font-weight:700;color:var(--tinta);margin-right:4px}
+.an-campo{padding:12px 26px;display:flex;align-items:center;gap:10px;min-height:56px}
+.an-c1{grid-row:2;display:block;padding-top:22px}
+.an-c2{grid-row:3}
+.an-c3{grid-row:4}
+.an-c4{grid-row:5}
+.an-pe{grid-row:6;border-bottom:1.5px solid var(--tinta);border-radius:0 0 14px 14px;padding:8px 26px 24px;display:flex;flex-direction:column;gap:9px}
+.an-pe i{display:block;height:7px;border-radius:4px;background:var(--fosco-forte)}
+.an-pe i:last-child{width:58%}
 .a-tit{margin:0 0 8px;font-family:var(--ft);font-weight:600;font-size:22px;letter-spacing:-.015em;line-height:1.2}
 .a-txt{margin:0;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 .a-fonte{font-size:14.5px;color:var(--fraco);align-items:flex-start}
-.a-fonte svg{width:20px;height:20px;flex:none}
+.a-fonte svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .a-fonte a{color:var(--no-escuro)}
 .a-data{font-size:14px;font-weight:600;color:var(--fraco)}
-.a-nota{margin:0;position:relative;align-self:center;padding:0 0 0 30px;font-size:13.5px;line-height:1.4;color:var(--tinta-2)}
-.a-nota::before{content:"";position:absolute;left:0;top:50%;width:22px;height:1px;background:var(--tinta)}
-.a-nota::after{content:"";position:absolute;left:-4px;top:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--no)}
-.a-vazia::before,.a-vazia::after{display:none}
-.anat figcaption{margin-top:18px;font-size:14px;color:var(--fraco);line-height:1.5}
+.an-nota{margin:0;max-width:none;align-self:center;position:relative;display:flex;align-items:center;gap:14px;font-size:14.5px;line-height:1.45;color:var(--tinta-2)}
+.an-nota > span:last-child{max-width:24ch}
+.an-nota.esq{grid-column:1;flex-direction:row-reverse;text-align:right;padding-right:64px}
+.an-nota.dir{grid-column:3;padding-left:64px}
+.an-n1{grid-row:2}.an-n2{grid-row:3}.an-n3{grid-row:4}.an-n4{grid-row:5}
+/* a linha reta da nota até a borda da folha, com o ponto azul em cima da borda */
+.an-nota::before{content:"";position:absolute;top:50%;width:52px;height:1px;background:var(--tinta)}
+.an-nota::after{content:"";position:absolute;top:calc(50% - 4.5px);width:9px;height:9px;border-radius:50%;background:var(--no)}
+.an-nota.esq::before{right:0}
+.an-nota.esq::after{right:-5px}
+.an-nota.dir::before{left:0}
+.an-nota.dir::after{left:-5px}
+.anat figcaption{margin-top:20px;font-size:14px;color:var(--fraco);line-height:1.5;text-align:center}
+
+/* as promessas: desenho de linha à esquerda, a promessa com o número no meio, a prova com visto à direita */
+.promessas{list-style:none;margin:20px 0 0;padding:4px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px}
+.promessas li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;column-gap:40px;padding:26px 0}
+.promessas li + li{border-top:1px solid var(--linha)}
+.p-des{width:200px;height:auto;display:block;overflow:visible;fill:none;stroke:var(--tinta);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.p-des :global(.d-papel){fill:var(--papel)}
+.p-des :global(.d-no){fill:var(--no-claro);stroke:var(--no)}
+.p-des :global(.d-branco){stroke:var(--no);stroke-width:2.2}
+.p-des :global(.d-traco){stroke:var(--no);stroke-width:2.6}
+.promessas p{margin:0;font-size:18px;line-height:1.5;color:var(--tinta-2)}
+.promessas p b{color:var(--tinta)}
+.p-prova{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.p-prova svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.prova-bt{margin-top:24px}
 
 /* chamada pro app: bloco fosco, desenho num quadro papel, uma frase e um botão */
 .appb{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px;background:var(--fosco-forte);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -217,8 +273,28 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
 }
 @media (max-width:1100px){
-  /* a prova e as promessas uma embaixo da outra: a coluna das anotações não aperta */
-  .prova-grade{grid-template-columns:1fr}
+  .promessas li{grid-template-columns:160px minmax(0,1fr);row-gap:12px;column-gap:32px}
+  .p-des{width:160px;grid-row:1/span 2}
+  .p-prova{grid-column:2;justify-self:start}
+}
+/* abaixo de 960 px a folha ocupa a largura toda: o número fica na borda de cada parte e as notas viram legenda embaixo */
+@media (max-width:959px){
+  .anat{padding:24px 18px 20px}
+  .an{grid-template-columns:minmax(0,1fr)}
+  .an > *{grid-column:1}
+  .an-nota.esq,.an-nota.dir{grid-column:1;flex-direction:row;text-align:left;padding:0;margin-top:14px}
+  .an-nota > span:last-child{max-width:none}
+  .an-nota::before,.an-nota::after{display:none}
+  .an-nota.an-n1{margin-top:24px}
+  .an-n1{grid-row:7}.an-n2{grid-row:8}.an-n3{grid-row:9}.an-n4{grid-row:10}
+  .an-campo{padding-right:52px}
+  .an-campo::after{content:attr(data-n);position:absolute;right:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--no);background:var(--papel);color:var(--no);font:600 13px/21px var(--ft);text-align:center}
+  .an-c1::after{top:30px;transform:none}
+  .an-cab{padding:12px 18px 10px}
+  .an-cab::after{left:18px;right:18px}
+  .an-campo,.an-pe{padding-left:18px}
+  .a-tit{font-size:20px}
+  .anat figcaption{text-align:left}
 }
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
@@ -227,24 +303,19 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-desenho{height:200px;border-radius:20px}
   .h-desenho :global(svg){width:170px}
   .prova{margin-top:96px}
-  .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
-  .prova-n div{padding:4px 16px}
-  .prova-n div:nth-child(odd){padding-left:0;border-left:0}
-  .prova-n dd{font-size:clamp(40px,calc(18.5cqi - 16px),52px)}
-  .prova-nota{margin:20px 0 22px}
-  .prova-grade{grid-template-columns:1fr;gap:16px}
-  .prova-lado{padding:4px 20px 20px}
+  .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prova-n div{padding:16px 16px 18px}
+  .p-ic{width:36px;height:36px;margin-bottom:4px}
+  .p-ic svg{width:22px;height:22px}
+  .prova-n dt{font-size:14px}
+  .prova-nota{margin:16px 0 28px}
+  .promessas{padding:4px 20px}
+  .promessas li{grid-template-columns:minmax(0,1fr);row-gap:14px;padding:24px 0}
+  .p-des{width:150px;grid-row:auto}
+  .p-prova{grid-column:1}
+  .promessas p{font-size:16.5px}
+  .prova-bt{width:100%;justify-content:space-between}
   .sec-cab .botao{width:100%;justify-content:space-between}
   .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px;margin-top:96px}
-}
-@media (max-width:620px){
-  .anat{padding:20px 14px 18px}
-  .anat-grade{grid-template-columns:1fr}
-  .a-cel{padding:10px 18px 4px}
-  .a-nota{background:var(--papel);border-left:1px solid var(--linha);border-right:1px solid var(--linha);padding:0 18px 10px 38px;font-size:14px;color:var(--fraco)}
-  .a-nota::before{display:none}
-  .a-nota::after{left:20px;top:5px}
-  .a-fim{border-bottom:0;border-radius:0;padding-bottom:4px}
-  .anat-grade > .a-nota:last-child{border-bottom:1px solid var(--linha);border-radius:0 0 16px 16px;padding-bottom:20px}
 }
 </style>
