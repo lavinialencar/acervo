@@ -39,6 +39,7 @@
 | Botão padrão com contorno 1,5 px `no` e fundo `papel` | Sem contorno: secundário em `no-claro` com texto `no-escuro`; no site, no máximo um principal `no` cheio à vista; no app, só o + é cheio |
 | Exemplo anotado do "Por que confiar": o cartão do passo com 4 notas ao lado | Um passo de um guia de verdade, como ele está na página dele, com 4 marcadores numerados nas partes que provam a confiança e as notas embaixo no celular e no tablet; no computador, numa coluna ao lado, cada nota ligada à parte por um fio reto, sem número na parte (`DECISOES.md` partes 50, 54, 56 e 58). O documento fictício das escolhas E01 e E02 (a certidão) saiu do início no mesmo dia, porque ela leu como tela do app; fica como ideia dela pra página do app |
 | Números do "Por que confiar" numa fila com divisória | Cada número num cartão, com ícone à mão em cima |
+| GSAP só no topo (`DECISOES.md` parte 47, item 6) | O topo e um bloco-chave por página animam, com a assinatura da marca: a linha reta se desenha e o ponto azul pousa (seção 9, parte 59) |
 
 ## 1. Direção
 
@@ -188,7 +189,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 - **Barra de abas do app:** Central, Guias, Ficha, Ajustes; ícones à mão de 22 a 26 px. Ativa com o ícone sobre uma pílula `no-claro` de 52 por 30 e rótulo `no-escuro` (forma, não só cor); inativa com ícone e rótulo em `fraco`. A aba Ficha usa um coração com linha de batimento, desenhado à mão em 26 px como os outros, com o rótulo "Ficha" sempre visível: nunca um +, que se confunde com o botão de criar, e nunca o coração sozinho, que se lê como "favoritos" (30/11/2026). A barra fica visível nas telas de dentro (guia, pendência, Documentos).
 - **Por que confiar** (início do site, 04/12/2026): quatro partes, nesta ordem.
   1. **Números em cartões** (C09, C33): cada número num cartão `card`, contorno `linha`, raio 16, com um ícone à mão de 24 a 28 px em cima, o número em Rubik 400 tabular, sem negrito, e o rótulo embaixo, em Inter (04/12/2026, parte 58: "Tira o negrito deles, vamos dar uma testada"; entrou como teste e ela juntou e publicou, no mesmo tamanho de antes). Só número que o próprio site conta (guias, passos, passos com a fonte lida, passos com prazo escrito em lei). Nada de "0 anúncios": a promessa é parceria sempre escrita (`DECISOES.md` parte 51).
-  2. **Trecho de um guia com marcadores** (04/12/2026, `DECISOES.md` partes 50, 54, 56 e 58): um passo de um guia de verdade, como ele está na página dele, nunca uma tela que pareça do app. Título do guia com link, a linha "Fonte oficial em cada passo" com a data da conferência, o título da primeira seção e o primeiro passo, com o selo, o texto e a fonte lida com a data. Mesmo componente do passo do guia (`Passo.astro`), com os dados do guia lidos no build, então o trecho nunca fica diferente da página; os marcadores só aparecem quando o início pede, e as páginas de guia não mudam. As 4 partes que provam a confiança ganham contorno 1,5 px `no` (afastado 3 px, raio 6) e o marcador numerado de 26 px logo ao lado, no fluxo do texto, sem cobrir nada: 1, "Fonte oficial em cada passo" com a data; 2, o selo do prazo; 3, a norma lida com o link; 4, "consultada em". Abaixo de 1000 px, sem fio, o alvo mantém o marcador de 26 px, que é o que liga à nota, e as 4 notas ficam numa fileira embaixo do passo (2 colunas no tablet, 1 no celular). A partir de 1000 px (parte 56), as notas vão pra uma coluna à direita do passo, cada uma na altura exata do seu alvo, e um fio reto de 1 px em `no` sai da borda direita do contorno do alvo (do meio do traço, sem fresta) até o marcador da nota: no computador ela não via que o 2 de cima era o 2 de baixo, e ligação por linha agrupa mais forte que número igual. Com o fio, o alvo fica só com o contorno, sem o marcador de 26 px ao lado, e o número fica só na nota ("A linha já ficou bem didático", parte 58). Nota que não cabe na altura do alvo desce e o fio faz cotovelo em ângulo reto; o cotovelo do alvo mais baixo fica mais à esquerda, então nenhum fio cruza outro. O passo do trecho fica numa coluna só e a data ganha linha própria, pra cada alvo terminar a sua linha e o fio sair pela direita sem passar por cima de texto. Passar o mouse numa nota ou num alvo acende o fio dos dois; sem script, as notas ficam empilhadas na coluna. Cada nota tem o marcador de 30 px e uma frase que descreve o campo, nunca a data ou a norma de hoje, pra seguir certa depois da conferência da semana. Guia escolhido: o mais aberto no Search Console (o do cartão do SUS, de 29/11 a 02/12/2026); se ele não tiver passo com prazo, o trecho prova a fonte e a data, não o prazo. O que saiu daqui foi o documento fictício (E01, E02, a certidão do guia do bebê), não as notas: ele fica como ideia dela pro /app (`DECISOES.md`, decisões abertas); no /app, nada muda por ora.
+  2. **Trecho de um guia com marcadores** (04/12/2026, `DECISOES.md` partes 50, 54, 56 e 58): um passo de um guia de verdade, como ele está na página dele, nunca uma tela que pareça do app. Título do guia com link, a linha "Fonte oficial em cada passo" com a data da conferência, o título da primeira seção e o primeiro passo, com o selo, o texto e a fonte lida com a data. Mesmo componente do passo do guia (`Passo.astro`), com os dados do guia lidos no build, então o trecho nunca fica diferente da página; os marcadores só aparecem quando o início pede, e as páginas de guia não mudam. As 4 partes que provam a confiança ganham contorno 1,5 px `no` (afastado 3 px, raio 6) e o marcador numerado de 26 px logo ao lado, no fluxo do texto, sem cobrir nada: 1, "Fonte oficial em cada passo" com a data; 2, o selo do prazo; 3, a norma lida com o link; 4, "consultada em". Abaixo de 1000 px, sem fio, o alvo mantém o marcador de 26 px, que é o que liga à nota, e as 4 notas ficam numa fileira embaixo do passo (2 colunas no tablet, 1 no celular). A partir de 1000 px (parte 56), as notas vão pra uma coluna à direita do passo, cada uma na altura exata do seu alvo, e um fio reto de 1 px em `no` sai da borda direita do contorno do alvo (do meio do traço, sem fresta) até o marcador da nota: no computador ela não via que o 2 de cima era o 2 de baixo, e ligação por linha agrupa mais forte que número igual. Com o fio, o alvo fica só com o contorno, sem o marcador de 26 px ao lado, e o número fica só na nota ("A linha já ficou bem didático", parte 58). Nota que não cabe na altura do alvo desce e o fio faz cotovelo em ângulo reto; o cotovelo do alvo mais baixo fica mais à esquerda, então nenhum fio cruza outro. O passo do trecho fica numa coluna só e a data ganha linha própria, pra cada alvo terminar a sua linha e o fio sair pela direita sem passar por cima de texto. Passar o mouse numa nota ou num alvo acende o fio dos dois; sem script, as notas ficam empilhadas na coluna. Cada nota tem o marcador de 30 px e uma frase que descreve o campo, nunca a data ou a norma de hoje, pra seguir certa depois da conferência da semana. Guia escolhido: o mais aberto no Search Console (o do cartão do SUS, de 29/11 a 02/12/2026); se ele não tiver passo com prazo, o trecho prova a fonte e a data, não o prazo. O que saiu daqui foi o documento fictício (E01, E02, a certidão do guia do bebê), não as notas: ele fica como ideia dela pro /app (`DECISOES.md`, decisões abertas); no /app, nada muda por ora. A animação do trecho (o fio se desenha e o marcador pousa) está na seção 9.
   3. **Compromissos** (C24, C35, E16): um cartão com 2 ou 3 promessas, cada uma com um desenho pequeno à mão ao lado (seção 8), o título no jeito "X, não Y" ("A lei, não o achismo") e uma frase. Número de verdade numa promessa fica no tamanho do texto, em `no`, como parte da frase ("297 páginas oficiais abertas toda semana.", sem dia da semana, parte 56), nunca em destaque grande: ela achou o 297 grande demais (04/12/2026, `DECISOES.md` parte 55). As promessas numa grade só: desenho, texto e link nas mesmas colunas, a do link na largura do maior link, os botões um embaixo do outro e o texto de todas quebrando no mesmo ponto. A partir de 900 px, uma frase por linha, a coluna do texto na largura da frase mais longa e um vão maior antes dos botões, igual nas 3: é a exceção dela à regra do texto até a borda, só aqui (parte 56). A frase longa da parceria quebra depois de "no fim," ("Se um guia indicar um serviço, ele aparece no fim," e na linha de baixo "marcado como parceria."), pra dar respiro antes do botão: a coluna do texto fica na largura da frase mais longa que sobra ("Se alguma mudou, o guia é revisto e ganha data nova.") e o vão até os botões cresce igual nas 3 (parte 58). No celular a quebra cai onde couber, e até 1119 px o botão desce pra baixo do texto, igual nas 3. O link pra prova (a norma, Como conferimos) é o botão secundário pequeno: `no-claro`, texto `no-escuro`, 36 px, com a seta à mão no lugar do visto ("um botãozinho mais agradável"); nenhum vira principal.
   4. **Botão secundário** no fim: "Como a gente confere cada guia".
 
@@ -202,7 +203,36 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 **Desenho pequeno (até 96 px):** o traço fica mais grosso (cerca de 1,7 px na tela) e sai o grão; fica só a tremida (deslocamento 3,5, sem `feComposite` de grão). Com o grão, o traço some em tamanho de ícone.
 
-## 9. Aplicações
+## 9. Movimento
+
+**Vale pro site** (04/12/2026, `DECISOES.md` parte 59). O app ainda não tem regra de movimento.
+
+**A assinatura: a linha reta se desenha e o ponto azul pousa.** É o gesto do mídia kit (o ponto azul cai no lugar e a espinha se desenha com a rolagem, `DECISOES.md` parte 16) e o único gesto de entrada da marca: um traço que se desenha e um nó ou marcador que pousa no fim.
+
+**Regras:**
+1. **Por página, só o topo e um bloco-chave animam.** Troca a regra antiga "GSAP só no topo" (`DECISOES.md` parte 47, item 6; a flor como única animação do topo vem da parte 32) pelo pedido dela na parte 59.
+2. **Nenhum texto fica escondido.** Só o enfeite espera a vez (fio e marcador, que são `aria-hidden`). Texto pode subir uns pixels ou sair de um desfoque leve, mas está sempre na página, pra quem não rola, pra robô e pra leitor de tela.
+3. **Toca uma vez** e não repete quando a rolagem volta. Se a tela muda no meio (fonte que chegou, janela que mudou de tamanho), a animação termina na hora, sem fio pela metade.
+4. **Menos movimento:** com `prefers-reduced-motion: reduce`, o GSAP nem começa. A flor, os fios, os marcadores e os cartões já aparecem prontos.
+5. **Animação com GSAP, nunca CSS puro:** entrada, desenho e rolagem. O CSS fica só na transição curta de passar o mouse e de abrir e fechar (cor, seta que anda, seta que gira), de 0,15 a 0,2 s.
+
+**Onde anima hoje** (main `92331f6`, `site/src/pages/index.astro` e `site/src/scripts/guia.ts`):
+
+| Onde | O que se mexe | Duração | Intervalo | Curva | Quando |
+|---|---|---|---|---|---|
+| Início, topo | a flor se desenha traço por traço (`strokeDashoffset`) | 1,1 s por traço | 0,18 s | `power2.inOut` | ao abrir a página |
+| Início, topo | os nós da flor pousam (`scale` de 0 pra 1) | 0,6 s | todos juntos, 0,35 s antes do último traço acabar | `back.out(2.6)` | depois dos traços |
+| Início, "Por que confiar", a partir de 1000 px | cada fio se desenha do alvo até a nota | 0,8 s | 0,24 s | `power2.inOut` | uma vez, quando o bloco chega a 60% da altura da tela |
+| Início, "Por que confiar", a partir de 1000 px | o marcador da nota pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1) | 0,5 s | 0,62 s depois que o fio dele começa | `back.out(2.6)` | junto com o fio |
+| Início, "Por que confiar", abaixo de 1000 px | sem fio: os números pousam no passo e depois nas notas, com o mesmo pouso | 0,5 s | 0,12 s; as notas começam 0,25 s antes do último do passo acabar | `back.out(2.6)` | uma vez, quando o bloco chega a 60% da altura da tela |
+| Guia, linha do tempo | os cartões de prazo sobem 18 px | 0,9 s | 0,08 s | `expo.out` | uma vez, quando o topo da linha do tempo chega a 88% da altura da tela |
+| Guia, linha do tempo | o número e o texto de cada cartão sobem 8 px e saem de um desfoque de 3 px | 0,7 s | 0,08 s, começando 0,08 s depois dos cartões | `expo.out` | junto com os cartões |
+
+**Gatilho:** no início, `IntersectionObserver` (margem de baixo de -40%), sem ScrollTrigger, que somaria uns 17 KB à página (parte 59); no guia, ScrollTrigger (`top 88%`, uma vez). Guia aberto já rolado abaixo da linha do tempo (link direto pra uma seção) mostra os cartões no lugar, sem animar.
+
+**Curvas da casa:** `power2.inOut` pro traço que se desenha, `back.out(2.6)` pro ponto que pousa, `expo.out` pro que sobe. A home é a referência das outras páginas (parte 59): animação nova parte destas três.
+
+## 10. Aplicações
 
 | Peça | Assinatura | Fundo |
 |---|---|---|
@@ -221,7 +251,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 **Mídia kit final:** https://claude.ai/artifact/PgFnRasvxXu5iL1miBSQXo (registrado também em `DECISOES.md`, 29/11/2026, parte 16).
 
-## 10. Voz
+## 11. Voz
 
 **Calmo e preciso.** O cuidado aparece na ordem e na fonte. **A fonte manda:** quem dita o prazo é a lei; o Acervo só reúne, com o link de cada uma.
 
@@ -240,7 +270,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 
 
 **Palavra pro conjunto de dados e aparelhos da pessoa: "seu Acervo"** (29/11/2026). Nunca "casa" em texto que o usuário lê: ela leu "casa" como endereço ("e se a pessoa usar em outro endereço?"). Ex.: "todos os aparelhos do seu Acervo", "abrir o seu Acervo neste aparelho". No código e na documentação interna, "casa" (household) continua como nome técnico.
-## 11. Pendências e descartado
+## 12. Pendências e descartado
 
 **Pendências (aplicar a V2 no código):**
 - [x] Símbolo de produção com o "a" em curva tirado da Rubik 600 (`site/src/lib/marca.ts`, gerado por `site/scripts/gerar-marca.mjs`): símbolo, versão pequena, assinatura, ícone do app e da Play, adaptativo do Android, favicon, `apple-touch-icon`, `icone-512` e a peça da loja (também a imagem padrão de compartilhar).
@@ -276,6 +306,9 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - [x] Site, início: o "Por que confiar" nas quatro partes da seção 7 (lavinialencar/acervo#59, #61 e #63, no ar em 04/12/2026).
 - [ ] App: os botões de contorno viram secundário (`app/src/theme/tokens.ts`; telas vazias, primeira entrada, grade do +, Ajustes, busca sem resultado); o + segue o único cheio.
 
+**Pendências (movimento, seção 9):**
+- [ ] Site: as setas que giram ao abrir (menu do topo, `site/src/components/Topo.astro`; sumário do guia, `.sum-guias` e `.sum-bt` em `site/src/styles/guia.css`) ainda giram com menos movimento; falta a trava `prefers-reduced-motion`, como já tem em `/novidades`.
+
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".
 - **Grafo de 5 nós como símbolo** (Direção D, 19/11/2026), em três versões testadas em 29/11: geométrico; linhas à mão com 4 cores; linhas à mão com um nó azul só. Motivo: a autora quis algo mais humano, e a pesquisa mostrou que grafo de nós é o desenho padrão de "rede" (Neo4j, Cardano, marcas de IA e blockchain).
@@ -287,6 +320,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - **Botão azul cheio dentro do app** (29/11): pesado demais; virou contorno, só o + segue cheio. Em 04/12/2026 o contorno virou o secundário sem contorno; no app, o + segue o único cheio.
 - **Botão de contorno** (29/11 a 04/12/2026): virou o secundário sem contorno, pelas escolhas C28 e C30.
 - **Exemplo anotado no cartão do passo, com 4 notas ao lado** (03/12/2026): "TERRIVEL". O que voltou em 04/12/2026 é outro desenho: marcador preso na parte e as notas numa fileira embaixo do passo; no computador as notas ficam ao lado, mas cada uma ligada ao seu alvo por um fio reto, a "linha reta até a nota" das escolhas E01 e E02 (seção 7, "Por que confiar"). Os diagramas de componente de site (anatomia) também ficaram de fora.
+- **GSAP só no topo** (01/12 a 04/12/2026, partes 32 e 47): a home só se movia na flor. Em 04/12/2026 ela pediu "todas as animações que era pra estar", e o "Por que confiar" virou o bloco-chave animado da home (parte 59, seção 9).
 - **Vermelho no prazo da lei** (29/11): é cor de alarme.
 - **Ponto médio como separador** (29/11): lido como cara de IA.
 - **Botão flutuante preto** (V1): vetado pela regra de botão sem preto (24/11).
