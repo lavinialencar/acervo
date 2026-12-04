@@ -3,7 +3,8 @@ import Base from "../layouts/Base.astro";
 import Desenho from "../components/Desenho.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import Momentos from "../components/Momentos.astro";
-import { resolverPasso } from "../data/tipos";
+import Passo from "../components/Passo.astro";
+import { resolverPasso, dataBR } from "../data/tipos";
 import { guias, guiaPorSlug } from "../guias";
 
 const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -21,7 +22,14 @@ const lupa = `<path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.
 const todos = guias.flatMap((g) => g.secoes.flatMap((s) => s.passos.map((p) => resolverPasso(g, p))));
 const nPassos = todos.length;
 const nLidos = todos.filter((p) => p.fonte.status === "lido").length;
-const bebe = guiaPorSlug("bebe-nasceu-registro-e-documentos");
+// O quarto número (04/12/2026): no lugar dos "0 anúncios", os passos com prazo escrito em lei (o mesmo selo da página do guia).
+const nLei = todos.filter((p) => p.tipoPrazo === "legal").length;
+// O trecho do guia (pedido dela em 04/12/2026: "aqui a gente quer mostrar o guia"): o começo do guia do
+// cartão do SUS, o mais aberto no Search Console de 29/11 a 02/12 (3 dos 6 cliques), com o mesmo passo da página do guia.
+const sus = guiaPorSlug("cartao-do-sus-como-tirar");
+const susSecao = sus?.secoes[0];
+const susPassos = sus && susSecao ? susSecao.passos.slice(0, 2).map((p) => resolverPasso(sus, p)) : [];
+const susTotal = sus ? sus.secoes.reduce((t, x) => t + x.passos.length, 0) : 0;
 const milhar = (n: number) => n.toLocaleString("pt-BR");
 // As mesmas páginas oficiais que a conferência de segunda-feira abre (fontes.json, linksUnicos).
 const nFontes = new Set(todos.map((p) => p.fonte.url).filter(Boolean)).size;
@@ -31,23 +39,9 @@ const ic = {
   guias: `<path d="M7.3 3.6c3.3-.1 6.4.1 9.6 0 1.2 0 1.9.7 1.9 1.9.1 4.4-.1 8.7 0 13.1 0 1.2-.7 1.8-1.9 1.9-3.2.1-6.4-.1-9.6 0-1.2 0-1.9-.7-1.9-1.9-.1-4.4.1-8.8 0-13.1 0-1.2.7-1.9 1.9-1.9z"/><path d="M8.7 8.3c2.3-.1 4.6.1 6.8-.1M8.7 12.1c2.3.1 4.6-.1 6.8 0M8.7 15.9c1.4 0 2.8.1 4.1-.1"/>`,
   passos: `<path d="M10.1 6.6c3.3-.1 6.5.1 9.7-.1M10.1 12.1c3.3.1 6.5-.1 9.7 0M10.1 17.5c3.3 0 6.5.1 9.7-.1"/><path d="M5.4 5.4c.8 0 1.3.5 1.3 1.2 0 .8-.5 1.3-1.3 1.3-.7 0-1.2-.5-1.2-1.3 0-.7.5-1.2 1.2-1.2zM5.4 10.9c.8 0 1.3.5 1.3 1.2 0 .8-.5 1.3-1.3 1.3-.7 0-1.2-.5-1.2-1.3 0-.7.5-1.2 1.2-1.2zM5.4 16.3c.8 0 1.3.5 1.3 1.2 0 .8-.5 1.3-1.3 1.3-.7 0-1.2-.5-1.2-1.3 0-.7.5-1.2 1.2-1.2z"/>`,
   lidos: `<path d="M7.3 3.6c3.3-.1 6.4.1 9.6 0 1.2 0 1.9.7 1.9 1.9.1 4.4-.1 8.7 0 13.1 0 1.2-.7 1.8-1.9 1.9-3.2.1-6.4-.1-9.6 0-1.2 0-1.9-.7-1.9-1.9-.1-4.4.1-8.8 0-13.1 0-1.2.7-1.9 1.9-1.9z"/><path d="M8.8 12.5c.8.7 1.6 1.6 2.3 2.4 1.4-1.8 2.9-3.5 4.4-5.1"/>`,
-  zero: `<path d="M4.4 12.3c0-2.5.1-5.1-.1-7.7 2.6.1 5.2-.1 7.8 0 2.7 2.6 5.3 5.3 7.9 7.9-2.6 2.7-5.3 5.4-7.9 8-2.6-2.7-5.2-5.4-7.7-8.2z"/><path d="M8.6 7.7c.7 0 1.2.5 1.2 1.2s-.5 1.2-1.2 1.2-1.2-.5-1.2-1.2.5-1.2 1.2-1.2z"/><path d="M3.9 20.2c5.5-5.5 11-11 16.4-16.5"/>`,
+  lei: `<path d="M5.7 5.6c4.2-.1 8.4.1 12.6 0 1.1 0 1.7.6 1.7 1.7.1 4-.1 8 0 12 0 1.1-.6 1.7-1.7 1.7-4.2.1-8.4-.1-12.6 0-1.1 0-1.7-.6-1.7-1.7-.1-4 .1-8 0-12 0-1.1.6-1.7 1.7-1.7z"/><path d="M4.3 10c5.1-.1 10.3.1 15.4-.1M8.5 3.4c.1 1.3-.1 2.6 0 3.9M15.5 3.4c-.1 1.3.1 2.6 0 3.9"/><path d="M8.6 14.6c.8.7 1.5 1.5 2.2 2.3 1.4-1.6 2.8-3.2 4.3-4.7"/>`,
   visto: `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7"/>`,
 };
-
-// O exemplo anotado é a certidão de nascimento do guia do bebê, em modelo: sem nome, número,
-// rosto ou brasão (os valores são barras). As notas dizem o que o guia diz (Lei 6.015/1973,
-// art. 50, e Lei 14.534/2023). Lado: de que lado da folha a nota fica no computador.
-type Campo = { rotulo: string; barras?: number[]; partes?: number[]; n?: number; lado?: "esq" | "dir"; nota?: string; par?: { rotulo: string; barras: number[] }[] };
-const campos: Campo[] = [
-  { rotulo: "Nome", barras: [74] },
-  { rotulo: "CPF", barras: [42], n: 1, lado: "esq", nota: "O CPF do bebê já sai aqui. É o número do plano de saúde, do SUS e do Imposto de Renda." },
-  { rotulo: "Matrícula", partes: [14, 6, 5, 9, 4, 9, 6, 13, 5] },
-  { rotulo: "", par: [{ rotulo: "Data de nascimento", barras: [70] }, { rotulo: "Hora", barras: [48] }] },
-  { rotulo: "Filiação", barras: [70, 62], n: 2, lado: "dir", nota: "Os nomes da mãe e do pai. Quem declara no cartório é um dos dois." },
-  { rotulo: "Data do registro", barras: [48], n: 3, lado: "esq", nota: "O dia do registro. A lei dá 15 dias depois do nascimento, ou 3 meses a mais de 30 km do cartório." },
-  { rotulo: "Número da DNV", barras: [56], n: 4, lado: "dir", nota: "O número da Declaração de Nascido Vivo, a via amarela que o hospital entrega." },
-];
 
 const dados = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "Acervo", url: Astro.site?.toString(), inLanguage: "pt-BR",
@@ -85,40 +79,21 @@ const dados = [
       <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.guias} /></span><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
       <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.passos} /></span><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
       <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.lidos} /></span><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.zero} /></span><dt>anúncios ou links de afiliado</dt><dd class="num">0</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.lei} /></span><dt>passos com prazo escrito em lei</dt><dd class="num">{milhar(nLei)}</dd></div>
     </dl>
     <p class="prova-nota">Os outros {milhar(nPassos - nLidos)} passos avisam, no próprio guia, que são orientação.</p>
 
-    {bebe && (
-      <figure class="anat">
-        <div class="an">
-          <div class="an-cab">
-            <span class="an-modelo">Modelo</span>
-            <p class="an-tit">Certidão de nascimento</p>
-            <p class="an-sub">Registro Civil das Pessoas Naturais</p>
-          </div>
-          {campos.map((c, i) => (
-            <Fragment>
-              <div class={`an-linha${c.n ? ` tem-n ${c.lado}` : ""}`} style={`--r:${i + 2}`}>
-                {c.par ? c.par.map((d) => (
-                  <div class="an-campo"><span>{d.rotulo}</span>{d.barras.map((w) => <i style={`width:${w}%`} />)}</div>
-                )) : (
-                  <div class="an-campo"><span>{c.rotulo}</span>{c.partes ? <b class="an-partes">{c.partes.map((w) => <i style={`width:${w}%`} />)}</b> : c.barras?.map((w) => <i style={`width:${w}%`} />)}</div>
-                )}
-                {c.n && <span class="marcador an-m" aria-hidden="true">{c.n}</span>}
-              </div>
-              {c.n && (
-                <p class={`an-nota ${c.lado}`} style={`--r:${i + 2}`} data-n={c.n}>
-                  <span class="an-num" aria-hidden="true">{c.n}</span>
-                  <span class="marcador an-mm" aria-hidden="true">{c.n}</span>
-                  <span class="an-txt"><span class="vis">{c.rotulo}: </span>{c.nota}</span>
-                </p>
-              )}
-            </Fragment>
-          ))}
-          <div class="an-pe" style={`--r:${campos.length + 2}`}><span class="an-ass"></span><span>Oficial de registro civil</span></div>
+    {sus && susSecao && susPassos.length > 0 && (
+      <figure class="trecho">
+        <div class="tr-cab">
+          <a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a>
+          <p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p>
         </div>
-        <figcaption>Modelo da certidão do guia <a href={`/guias/${bebe.slug}`}>{bebe.pergunta}</a>. O registro e a primeira via são de graça.</figcaption>
+        <p class="tr-sec">{susSecao.titulo}</p>
+        <ol class="passos tr-passos" role="list">
+          {susPassos.map((p, i) => <Passo p={p} n={i + 1} />)}
+        </ol>
+        <figcaption>Os {susPassos.length} primeiros dos {susTotal} passos do <a href={`/guias/${sus.slug}`}>guia do cartão do SUS</a>, do jeito que estão nele.</figcaption>
       </figure>
     )}
 
@@ -135,10 +110,10 @@ const dados = [
       <li>
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="sacola" /></span>
         <div class="p-txt">
-          <h3>Informação, não anúncio</h3>
-          <p>Nenhum guia empurra advogado, crédito ou seguro, e o Acervo <b>não ganha comissão</b> de ninguém.</p>
+          <h3>Parceria sempre escrita</h3>
+          <p>Se um guia indicar um serviço, ele aparece no fim, marcado como parceria. <b>O passo a passo nunca depende dele.</b></p>
         </div>
-        <a class="p-prova" href="/quem-faz"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Quem faz o Acervo</span></a>
+        <a class="p-prova" href="/sobre#parceria"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Sobre o Acervo</span></a>
       </li>
       <li>
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="pasta" /></span>
@@ -229,40 +204,20 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .prova-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
 .prova-nota{margin:20px 0 40px;color:var(--fraco);font-size:15px}
 
-/* a certidão: folha em contorno de tinta no meio (a nota tem altura zero e transborda centrada, pra não esticar o campo); cada campo que importa leva o marcador na borda da
-   folha e uma linha reta de 1,5 px em azul até a nota, alternando esquerda e direita */
-.anat{margin:0;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:44px 32px 28px}
-.an{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr)}
-.an-cab,.an-linha,.an-pe{grid-column:2;background:var(--papel);border-left:1.5px solid var(--tinta);border-right:1.5px solid var(--tinta);position:relative}
-.an-cab{grid-row:1;border-top:1.5px solid var(--tinta);border-radius:14px 14px 0 0;padding:20px 24px 14px;text-align:center}
-.an-modelo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;padding:5px 8px;border:1.5px solid var(--tinta);border-radius:6px;color:var(--tinta)}
-.an-tit{margin:12px 0 2px;max-width:none;font-family:var(--ft);font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1.25;color:var(--tinta)}
-.an-sub{margin:0;max-width:none;font-size:12.5px;color:var(--fraco);line-height:1.4}
-.an-linha{grid-row:var(--r);display:flex;gap:10px;padding:5px 24px}
-.an-campo{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;border:1px solid var(--linha);border-radius:6px;padding:7px 10px 9px}
-.an-campo > span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;color:var(--fraco)}
-.an-campo i{display:block;height:8px;border-radius:4px;background:var(--fosco-forte)}
-.an-partes{display:flex;gap:4px}
-.an-partes i{flex:none}
-.tem-n .an-campo{border:1.5px solid var(--no);padding:6.5px 9.5px 8.5px}
-.tem-n .an-campo > span{color:var(--no-escuro)}
-.an-m{position:absolute;top:50%;margin-top:-21px}
-.an-linha.esq .an-m{left:-21px}
-.an-linha.dir .an-m{right:-21px}
-.an-pe{grid-row:var(--r);border-bottom:1.5px solid var(--tinta);border-radius:0 0 14px 14px;padding:22px 24px 20px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:11.5px;color:var(--fraco)}
-.an-ass{display:block;width:46%;height:1px;background:var(--tinta)}
-.an-nota{grid-row:var(--r);align-self:center;height:0;position:relative;margin:0;max-width:none;display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:1.45;color:var(--tinta-2)}
-.an-nota.esq{grid-column:1;justify-content:flex-end;padding-right:72px}
-.an-nota.dir{grid-column:3;padding-left:72px}
-.an-txt{max-width:32ch}
-.an-num{font-family:var(--ft);font-weight:600;font-size:18px;line-height:1.2;color:var(--no);font-variant-numeric:tabular-nums}
-.an-mm{display:none}
-.an-nota::before{content:"";position:absolute;top:50%;width:36px;height:1.5px;margin-top:-.75px;background:var(--no)}
-.an-nota.esq::before{right:28px}
-.an-nota.dir::before{left:28px}
-.anat figcaption{margin-top:22px;font-size:14px;color:var(--fraco);line-height:1.5;text-align:center}
+/* o trecho do guia: o começo da página do guia, sem caixa em volta (os passos já são cartões), aberto por
+   uma linha reta e fechado pela legenda */
+.trecho{margin:0 0 48px}
+.tr-cab{border-top:1px solid var(--linha);padding-top:32px}
+.tr-guia{font-family:var(--ft);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;text-wrap:balance}
+.tr-guia:hover{color:var(--no-escuro);text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
+.tr-conf{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;max-width:none;font-size:15px;line-height:1.5;color:var(--tinta-2)}
+.tr-conf svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tr-conf b{color:var(--tinta)}
+.tr-sec{margin:36px 0 0;max-width:none;font-family:var(--ft);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--tinta)}
+.tr-passos{margin-top:18px}
+.trecho figcaption{margin-top:18px;font-size:14px;color:var(--fraco);line-height:1.5}
 
-/* os compromissos: um cartão, cada um com o desenho num quadro fosco, o título "X, não Y", o número
+/* os compromissos: um cartão, cada um com o desenho num quadro fosco, o título curto, o número
    quando o site confere um, e a prova com o visto verde */
 .promessas{list-style:none;margin:20px 0 0;padding:6px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px}
 .promessas li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;column-gap:32px;padding:26px 0}
@@ -300,26 +255,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .p-quadro{width:96px;height:96px;grid-row:1/span 2;align-self:start}
   .p-prova{grid-column:2;justify-self:start}
 }
-/* abaixo de 1100 px as colunas do lado ficam estreitas demais pra nota: a folha vem sozinha (até 600 px),
-   a linha sai, o marcador fica no campo e as notas viram a lista numerada embaixo, com o mesmo círculo
-   (DESIGN.md seção 7) */
-@media (max-width:1099px){
-  .anat{padding:24px 16px 20px}
-  .an{grid-template-columns:minmax(0,1fr);max-width:600px;margin-inline:auto}
-  .an-cab,.an-linha,.an-pe{grid-column:1;grid-row:auto}
-  .an-cab{padding:16px 16px 12px}
-  .an-linha{padding:5px 16px}
-  .an-linha.tem-n{padding-right:58px}
-  .an-linha.esq .an-m,.an-linha.dir .an-m{left:auto;right:12px;width:34px;height:34px;margin-top:-17px;font-size:16px}
-  .an-pe{padding:18px 16px 16px}
-  .an-nota.esq,.an-nota.dir{grid-column:1;grid-row:auto;order:2;height:auto;justify-content:flex-start;align-items:center;padding:0;margin-top:14px;gap:14px}
-  .an-nota[data-n="1"]{margin-top:24px}
-  .an-nota::before{display:none}
-  .an-num{display:none}
-  .an-mm{display:grid}
-  .an-txt{max-width:none}
-  .anat figcaption{text-align:left;max-width:600px;margin-inline:auto}
-}
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
   .topo-txt h1{}
@@ -332,6 +267,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .p-ic,.p-ic svg{width:24px;height:24px}
   .prova-n dt{font-size:14px}
   .prova-nota{margin:16px 0 28px}
+  .tr-cab{padding-top:28px}
+  .tr-sec{margin-top:28px;font-size:20px}
+  .trecho{margin-bottom:40px}
   .promessas{padding:4px 20px}
   .promessas li{grid-template-columns:minmax(0,1fr);row-gap:14px;padding:24px 0}
   .p-quadro{width:84px;height:84px;grid-row:auto}

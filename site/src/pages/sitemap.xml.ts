@@ -8,7 +8,7 @@ import { novidades } from "../data/novidades";
 const mudou = (g: { publicadoEm: string; conferidoEm: string }) => (g.conferidoEm > g.publicadoEm ? g.conferidoEm : g.publicadoEm);
 const maior = (datas: string[]) => datas.reduce((a, b) => (b > a ? b : a), "");
 // Páginas de texto fixo: atualizar a data aqui quando o texto delas mudar.
-const FIXAS: Record<string, string> = { "/app": "2026-11-29", "/como-fazemos": "2026-12-03", "/quem-faz": "2026-12-03", "/privacidade": "2026-11-29" };
+const FIXAS: Record<string, string> = { "/app": "2026-11-29", "/como-fazemos": "2026-12-03", "/sobre": "2026-12-04", "/privacidade": "2026-11-29" };
 
 export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(p, site).toString();

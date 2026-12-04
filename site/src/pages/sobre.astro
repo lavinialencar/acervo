@@ -1,0 +1,80 @@
+---
+// Sobre o Acervo: o que ele é e não é, a regra das parcerias, o código aberto, como os guias são conferidos e o
+// contato. Era "Quem faz o Acervo" (/quem-faz, com 301 pra cá); o nome da empresa saiu a pedido dela em 04/12/2026.
+import Base from "../layouts/Base.astro";
+const raiz = Astro.site?.toString() ?? "/";
+const EMAIL = "contato@acervodocs.com";
+const REPO = "https://github.com/lavinialencar/acervo";
+// Mesmo @id da Organization que o Base.astro põe em toda página: aqui ela ganha o contato e o repositório.
+const dados = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${raiz}#acervo`,
+    name: "Acervo",
+    url: raiz,
+    email: EMAIL,
+    sameAs: [REPO],
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: EMAIL, availableLanguage: "pt-BR" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "Sobre o Acervo",
+    url: new URL("/sobre", Astro.site).toString(),
+    inLanguage: "pt-BR",
+    about: { "@id": `${raiz}#acervo` },
+    publisher: { "@id": `${raiz}#acervo` },
+  },
+];
+---
+<Base titulo="Sobre o Acervo" descricao="Guias grátis da papelada da vida adulta no Brasil, com a fonte oficial de cada prazo, e um app que guarda tudo no celular. Organiza, não aconselha. Código aberto." caminho="/sobre" dados={dados}>
+  <div class="miolo texto">
+    <h1>Sobre o Acervo</h1>
+    <p class="lead">O Acervo reúne guias grátis pra papelada da vida adulta no Brasil e um app que guarda essa papelada no celular.</p>
+    <p class="faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 6.3c4.9-.1 9.9.1 14.8 0 .9 0 1.4.5 1.4 1.4.1 2.9-.1 5.8 0 8.7 0 .9-.5 1.4-1.4 1.4-4.9.1-9.9-.1-14.8 0-.9 0-1.4-.5-1.4-1.4-.1-2.9.1-5.8 0-8.7 0-.9.5-1.4 1.4-1.4z"/><path d="M4.1 7.2c2.6 2 5.2 4 7.9 5.9 2.6-2 5.3-3.9 7.9-5.9"/></svg><span>Dúvida, correção ou pedido de guia: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Erro num guia? Mande o link e a fonte.</span></p>
+    <div class="corpo">
+      <section>
+        <h2>O que o Acervo é</h2>
+        <p>Guias da vida adulta no Brasil: <b>o que fazer, até quando e o que levar</b> quando alguém morre, um filho nasce, chega uma multa ou some um documento. Cada passo traz a lei ou a página oficial de onde saiu, o tipo do prazo e a data em que a gente conferiu.</p>
+        <p>Os guias do site são <b>gratuitos</b> e o conteúdo é livre, sob <span class="inteiro">CC BY-SA 4.0</span>. O app Acervo guarda a papelada no celular e transforma cada guia em pendências com data; nele, <b>tudo é grátis, menos a sincronização entre aparelhos</b>.</p>
+      </section>
+      <section>
+        <h2>O que o Acervo não é</h2>
+        <p>O Acervo <b>organiza e aponta a fonte, não aconselha</b>. Não é conselho jurídico, não é órgão do governo e não calcula benefício, multa nem imposto. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
+      </section>
+      <section id="parceria">
+        <h2>Parceria sempre escrita</h2>
+        <p>Se um guia indicar um serviço, ele aparece no fim, marcado como parceria. <b>O passo a passo nunca depende dele.</b></p>
+      </section>
+      <section>
+        <h2>Código aberto</h2>
+        <p>O código do site e do app é aberto e fica no <a href={REPO}>repositório do Acervo no GitHub</a>. Dá pra ver como cada guia é montado e de onde vem cada prazo.</p>
+      </section>
+      <section>
+        <h2>Como os guias são conferidos</h2>
+        <p>Um prazo só entra como prazo da lei depois que a lei ou a página oficial foi aberta e lida. O que não deu pra conferir fica escrito no fim de cada guia. As regras inteiras estão em <a href="/como-fazemos">Como a gente confere cada guia</a>, e tudo o que mudou fica em <a href="/novidades">O que mudou</a>.</p>
+      </section>
+    </div>
+  </div>
+</Base>
+<style>
+/* uma coluna só, com o texto até a borda do conteúdo (pedido dela em 04/12/2026: "tudo fica uma coluna em vez de ser 2,
+   com o lado direito quase sem nada"); o contato vira uma faixa logo abaixo da abertura. Mesma moldura de Como conferimos. */
+.texto{padding-top:56px}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
+.lead{font-size:20px;color:var(--fraco);margin:20px 0 24px;line-height:1.5}
+.faixa{display:flex;align-items:center;gap:12px;margin:0 0 48px;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.faixa a{font-weight:600}
+.corpo{display:flex;flex-direction:column;gap:30px}
+.corpo h2{font-size:22px;font-weight:700;margin:0 0 6px}
+.corpo p{margin:6px 0 0;color:#33363D;line-height:1.65}
+p{color:#33363D;line-height:1.65}
+/* o nome da licença não se parte no hífen */
+.inteiro{white-space:nowrap}
+@media (max-width:640px){
+  .faixa{align-items:flex-start;padding:14px 16px}
+  .faixa svg{margin-top:1px}
+}
+</style>

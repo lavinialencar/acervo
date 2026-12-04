@@ -12,24 +12,20 @@ import Base from "../layouts/Base.astro";
       <li><span class="marcador" aria-hidden="true">4</span><h2>Conferência toda semana</h2><p><b>Toda segunda-feira</b> as páginas oficiais citadas são abertas de novo pra ver se algo mudou. Se mudou, o guia é <b>revisto e ganha data nova</b>. A lista inteira de fontes, guia por guia, está aberta em <a href="/fontes.json">fontes.json</a>, e tudo o que mudou fica em <a href="/novidades">O que mudou</a>.</p></li>
       <li><span class="marcador" aria-hidden="true">5</span><h2>O que falta, escrito</h2><p>No fim de cada guia existe a lista <b>"O que ainda não conferimos"</b>. Página que bloqueou leitura, número que não deu pra ler no texto original: <b>fica dito, não escondido</b>.</p></li>
     </ol>
-    <aside class="lado">
-    <div class="caixa-lado" id="nao-faz">
+    <section class="bloco" id="nao-faz">
       <h2 class="h2b">O que o Acervo não faz</h2>
-      <p>Não dá conselho jurídico, não calcula benefício, multa nem imposto, não indica advogado, banco ou seguro, e não ganha comissão de ninguém. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
-    </div>
-    <div class="caixa-lado">
+      <p>Não dá conselho jurídico e não calcula benefício, multa nem imposto. Não põe serviço no meio do passo a passo: se um guia indicar um, ele fica no fim, marcado como parceria. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
+    </section>
+    <section class="bloco">
       <h2 class="h2b">Licença</h2>
       <p>O conteúdo dos guias é livre, sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença. A lei citada não tem dono (Lei 9.610/1998, art. 8º, IV).</p>
-    </div>
-    <div class="caixa-lado">
-      <h2 class="h2b">Achou um erro?</h2>
-      <p>Escreva pra <a href="mailto:contato@acervodocs.com">contato@acervodocs.com</a> com o link do guia e a fonte. Corrigido, o guia ganha data nova. Quem responde pelo site está em <a href="/quem-faz">Quem faz o Acervo</a>.</p>
-    </div>
-    </aside>
+    </section>
+    <p class="faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 6.3c4.9-.1 9.9.1 14.8 0 .9 0 1.4.5 1.4 1.4.1 2.9-.1 5.8 0 8.7 0 .9-.5 1.4-1.4 1.4-4.9.1-9.9-.1-14.8 0-.9 0-1.4-.5-1.4-1.4-.1-2.9.1-5.8 0-8.7 0-.9.5-1.4 1.4-1.4z"/><path d="M4.1 7.2c2.6 2 5.2 4 7.9 5.9 2.6-2 5.3-3.9 7.9-5.9"/></svg><span>Achou um erro num guia? Mande o link e a fonte pra <a href="mailto:contato@acervodocs.com">contato@acervodocs.com</a>. Corrigido, o guia ganha data nova. O que o Acervo é e o que não é está em <a href="/sobre">Sobre o Acervo</a>.</span></p>
   </div>
 </Base>
 <style>
-/* parágrafo na medida de leitura (main p, global.css); a sobra da direita vira a coluna dos três blocos */
+/* uma coluna só, com o texto até a borda do conteúdo (pedido dela em 04/12/2026: "tudo fica uma coluna em vez de ser 2,
+   com o lado direito quase sem nada"). Mesma moldura de Sobre o Acervo; o contato vira a faixa do fim. */
 .texto{padding-top:56px}
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
 .lead{font-size:20px;color:var(--fraco);margin:20px 0 40px;line-height:1.5}
@@ -39,17 +35,15 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
 .regras .marcador{grid-row:span 2;margin-top:-6px}
 .regras h2{font-size:22px;font-weight:700}
 .regras p{margin:6px 0 0;color:#33363D;line-height:1.65}
-.h2b{font-size:24px;font-weight:600;margin:56px 0 12px}
-.lado{display:flex;flex-direction:column}
-/* computador: as regras à esquerda na medida de leitura; os três blocos numa coluna à direita, que acompanha a rolagem */
-@media (min-width:1000px){
-  .texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);column-gap:56px;align-items:start}
-  .texto > h1,.texto > .lead{grid-column:1 / -1}
-  .regras{grid-column:1}
-  .lado{grid-column:2;position:sticky;top:24px;gap:14px}
-  .caixa-lado{border:1px solid var(--linha);border-radius:18px;padding:20px 22px;background:var(--fosco)}
-  .caixa-lado .h2b{font-size:19px;margin:0 0 8px}
-  .caixa-lado p{margin:0;font-size:15.5px;line-height:1.55}
-}
+.h2b{font-size:24px;font-weight:600;margin:0 0 10px}
+.bloco{margin-top:56px}
+.bloco p{margin:0}
+.faixa{display:flex;align-items:center;gap:12px;margin:48px 0 0;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.faixa a{font-weight:600}
 p{color:#33363D;line-height:1.65}
+@media (max-width:640px){
+  .faixa{align-items:flex-start;padding:14px 16px}
+  .faixa svg{margin-top:1px}
+}
 </style>

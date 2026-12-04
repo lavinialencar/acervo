@@ -120,7 +120,7 @@ Duas famílias sem serifa de peso médio, as duas no Google Fonts com `latin-ext
 | Título de guia no site | Rubik 600 | 34 a 56 px | mesmo |
 | Título de tela no app | Rubik 600 | 26 a 28 px | mesmo |
 | Nome "acervo" | Rubik 600 | conforme o símbolo | minúscula, `tinta` |
-| Corpo | Inter 400 | 15 a 18 px | `line-height` 1,5 a 1,55, até 65 caracteres por linha |
+| Corpo | Inter 400 | 15 a 18 px | `line-height` 1,5 a 1,55; o texto corrido vai até a borda do conteúdo, sem teto de caracteres por linha (decisão dela de 04/12/2026, DECISOES.md parte 52) |
 | Número e data | Inter 600 | varia | `font-variant-numeric: tabular-nums` |
 | Rótulo | Inter 700 | 11 px | caixa alta, `letter-spacing` 0,12em |
 

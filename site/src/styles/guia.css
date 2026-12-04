@@ -1,4 +1,4 @@
-/* Página de guia. Tokens em global.css. Modo leitura: medida de 68ch no texto corrido,
+/* Página de guia. Tokens em global.css. Texto corrido até a borda do conteúdo (parte 52 da DECISOES.md),
    título em Rubik 600 e o resto em Inter (V2), cor concentrada no nó e no selo. Linha sempre reta. */
 
 .abre{padding-top:28px;padding-bottom:56px}
@@ -104,39 +104,6 @@
 
 /* seções e passos */
 .secao .intro{font-size:18.5px;line-height:1.55;color:var(--fraco);margin:16px 0 0}
-.passos{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-.passo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:28px 28px 24px;border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
-.bola{margin-top:2px}
-.p-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 20px;margin-bottom:10px}
-.p-cab h3{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
-.p-prazo{display:inline-flex;align-items:center;gap:10px}
-.p-prazo strong{font-size:16px;font-weight:800}
-.p-corpo > p{font-size:17px;line-height:1.62;margin:0}
-.p-docs{margin-top:18px;background:var(--fosco);border-radius:14px;padding:14px 18px}
-.p-docs h4{font-size:14px;font-weight:700;margin-bottom:6px}
-.p-docs ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55}
-.p-docs li::marker{color:var(--no)}
-.p-pe{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-.onde{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--no-escuro);background:var(--no-claro);padding:8px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
-a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
-.onde svg{width:16px;height:16px}
-.onde.sem{background:var(--fosco-forte);color:var(--tinta)}
-.fonte{margin:0;font-size:13.5px;color:var(--fraco);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
-.fonte a{color:var(--fraco);font-weight:600}
-.fonte a:hover{color:var(--no-escuro)}
-.f-ico{width:16px;height:16px;border-radius:50%;flex:none}
-.fonte.lido .f-ico{background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
-.fonte.orientacao .f-ico{border:2px solid var(--ambar)}
-.f-data{color:var(--fraco-mais)}
-/* computador: o texto do passo fica na medida de leitura e "Onde fazer" com a fonte sobem pra coluna da direita do cartão */
-@media (min-width:1100px){
-  .p-corpo{display:grid;grid-template-columns:minmax(0,var(--medida)) minmax(220px,1fr);column-gap:40px;align-items:start}
-  .p-cab{grid-column:1 / -1}
-  .p-corpo > p,.p-docs{grid-column:1}
-  .p-pe{grid-column:2;grid-row:2 / span 2;margin-top:2px;flex-direction:column;align-items:flex-start;gap:12px;padding-left:24px;border-left:1px solid var(--linha)}
-  .p-pe .onde{white-space:normal}
-}
-
 /* documentos */
 /* o que vão te pedir: título, frase e botão numa faixa em cima; a lista na largura toda, em 2 colunas */
 .docs{display:flex;flex-direction:column;gap:24px}
@@ -263,8 +230,6 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
   .sum-busca-t{display:none}
   .abre h1{font-size:clamp(34px,10vw,44px)}
   .corpo > section,.corpo > aside{margin-top:80px}
-  .passo{grid-template-columns:1fr;gap:12px;padding:22px 20px 20px}
-  .bola{margin:4px 0 0 4px}
   .pressa a{grid-template-columns:minmax(0,1fr) 22px;gap:4px 14px}
   .pressa strong{grid-column:1}
   .pressa span{grid-column:1;font-size:15px}
@@ -276,7 +241,6 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 @media print{
   .sumario,.pressa,.app,.calc{display:none!important}
   .corpo > section,.corpo > aside{margin-top:28px;break-inside:avoid-page}
-  .passo{break-inside:avoid}
   .faq details{display:block}
   .faq details > p{display:block}
 }

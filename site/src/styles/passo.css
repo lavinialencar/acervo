@@ -1,0 +1,42 @@
+/* Passo do guia (components/Passo.astro): usado na página do guia e no trecho do "Por que confiar" da home.
+   Saiu do guia.css em 04/12/2026 com as regras de celular e de impressão juntas, pra ordem não depender do pacote. */
+.passos{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.passo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:28px 28px 24px;border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
+.bola{margin-top:2px}
+.p-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 20px;margin-bottom:10px}
+.p-cab h3{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
+.p-prazo{display:inline-flex;align-items:center;gap:10px}
+.p-prazo strong{font-size:16px;font-weight:800}
+.p-corpo > p{font-size:17px;line-height:1.62;margin:0}
+.p-docs{margin-top:18px;background:var(--fosco);border-radius:14px;padding:14px 18px}
+.p-docs h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.p-docs ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55}
+.p-docs li::marker{color:var(--no)}
+.p-pe{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.onde{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--no-escuro);background:var(--no-claro);padding:8px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
+.onde svg{width:16px;height:16px}
+.onde.sem{background:var(--fosco-forte);color:var(--tinta)}
+.fonte{margin:0;font-size:13.5px;color:var(--fraco);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.fonte a{color:var(--fraco);font-weight:600}
+.fonte a:hover{color:var(--no-escuro)}
+.f-ico{width:16px;height:16px;border-radius:50%;flex:none}
+.fonte.lido .f-ico{background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+.fonte.orientacao .f-ico{border:2px solid var(--ambar)}
+.f-data{color:var(--fraco-mais)}
+/* computador: o cartão do passo tem 2 colunas, o texto à esquerda até a borda e 'Onde fazer' com a fonte numa coluna
+   de até 300 px à direita (nada fica vazio, sem medida de leitura: parte 52 da DECISOES.md) */
+@media (min-width:1100px){
+  .p-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);column-gap:40px;align-items:start}
+  .p-cab{grid-column:1 / -1}
+  .p-corpo > p,.p-docs{grid-column:1}
+  .p-pe{grid-column:2;grid-row:2 / span 2;margin-top:2px;flex-direction:column;align-items:flex-start;gap:12px;padding-left:24px;border-left:1px solid var(--linha)}
+  .p-pe .onde{white-space:normal}
+}
+@media (max-width:640px){
+  .passo{grid-template-columns:1fr;gap:12px;padding:22px 20px 20px}
+  .bola{margin:4px 0 0 4px}
+}
+@media print{
+  .passo{break-inside:avoid}
+}

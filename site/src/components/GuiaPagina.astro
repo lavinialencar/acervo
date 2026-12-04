@@ -4,6 +4,7 @@
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "./BotaoApp.astro";
+import Passo from "./Passo.astro";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
 import { guiaPorSlug, guias } from "../guias";
@@ -225,32 +226,7 @@ const dados = [
           <h2 id={`${s.id}-t`}>{s.titulo}</h2>
           {s.intro && <p class="intro">{s.intro}</p>}
           <ol class="passos" role="list">
-            {s.resolvidos.map((p) => { n += 1; return (
-              <li class="passo">
-                <span class="bola marcador" aria-hidden="true">{n}</span>
-                <div class="p-corpo">
-                  <div class="p-cab">
-                    <h3>{p.titulo}</h3>
-                    <span class="p-prazo">{p.prazo && <strong class="num cola">{p.prazo}</strong>}<span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span></span>
-                  </div>
-                  <p>{realce(p.texto).map((x) => x.b ? <b>{x.texto}</b> : x.texto)}</p>
-                  {p.documentos && p.documentos.length > 0 && (
-                    <div class="p-docs"><h4>Leve</h4><ul>{p.documentos.map((d) => <li>{d}</li>)}</ul></div>
-                  )}
-                  <div class="p-pe">
-                    {p.onde && (p.onde.url
-                      ? <a class="onde" href={p.onde.url} rel="noopener" target="_blank">Onde fazer: {p.onde.nome}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                      : <span class="onde sem">Onde fazer: {p.onde.nome}</span>)}
-                    <p class={`fonte ${p.fonte.status}`}>
-                      <span class="f-ico" aria-hidden="true"></span>
-                      {p.fonte.status === "lido" ? "Lemos a fonte:" : "Orientação, sem lei lida:"}{" "}
-                      {p.fonte.url ? <a class="cola" href={p.fonte.url} rel="noopener" target="_blank">{p.fonte.nome}</a> : <span class="cola">{p.fonte.nome}</span>}
-                      <span class="f-data">consultada em {dataBR(p.fonte.consultadoEm)}</span>
-                    </p>
-                  </div>
-                </div>
-              </li>
-            ); })}
+            {s.resolvidos.map((p) => { n += 1; return <Passo p={p} n={n} />; })}
           </ol>
         </section>
       ))}

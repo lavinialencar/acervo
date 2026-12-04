@@ -586,9 +586,38 @@ Sessão de identidade, com as respostas dela aos painéis C (03/12: "c09, c33, c
 2. **O que muda:** `.botao` passa a 15 px e ganha foco próprio de 2 px a 3 px de distância, com o raio do botão. Altura 48 e raio 12 já estavam certos. O foco dos links segue como era.
 3. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 50: o "Por que confiar" mostra o guia, não a tela do app
+1. **Por quê:** ela leu a certidão anotada como tela do app: "Tu botou a tela do app ... Só que aqui não é do app ... aqui a gente quer mostrar o guia. Então a gente só tem que mudar essa questão aqui para mostrar porque o guia é de confiança ... Pode ser o que é mais aberto, pode ser o do ... Por Hora do SUS, por exemplo."
+2. **Guia escolhido:** o do cartão do SUS. No Search Console (29/11 a 02/12) ele é o mais aberto: 3 dos 6 cliques e 476 impressões. O de corte de energia tem 485 impressões e 0 clique; nenhum outro passa dele, então a prévia mostra um guia só.
+3. **O que muda:** no lugar da certidão entra o começo do guia como ele está na página dele: título do guia (link), a linha "Fonte oficial em cada passo" com a data da conferência, o título da primeira seção e os 2 primeiros passos, com o marcador numerado, o selo, o texto e a fonte lida com a data. Tudo sai dos dados do guia no build. O passo virou um componente só (`Passo.astro`, CSS em `passo.css`), usado pela página do guia e pela home, pra os dois nunca ficarem diferentes.
+4. **Fica como estava:** as 4 contagens, a nota dos passos de orientação, as 3 promessas e o botão "Como a gente confere cada guia".
+5. **Limite deste guia:** todos os passos do cartão do SUS levam o selo "sem prazo". O trecho prova a fonte e a data, não um prazo.
+6. **Conferido na prévia:** ver o PR.
+
+## 04/12/2026, parte 51: parceria sempre escrita no lugar do "sem afiliado", e "Sobre o Acervo" sem a empresa
+1. **Por quê, a promessa:** ela vai poder ter indicação discreta no fim de algum guia ("tipo, contabilidade ... bem no final vai ter assim, recomendação, Contabilizei. E aí vai estar claro que foi parceria"), então o site para de prometer "0 anúncios", "sem link de afiliado" e "não ganha comissão". No lugar entra a regra que ela aprovou: "Parceria sempre escrita: se um guia indicar um serviço, ele aparece no fim, marcado como parceria. O passo a passo nunca depende dele." É também o que o CDC pede (art. 36, publicidade identificável). Nenhuma indicação entra em guia agora.
+2. **Onde mudou:** na home, o quarto número vira "passos com prazo escrito em lei" (contado no build, o mesmo selo da página do guia) e a segunda promessa vira "Parceria sempre escrita"; em Como conferimos, a caixa "O que o Acervo não faz"; na privacidade, saem os três "sem anúncio" (o resto segue: sem cookie, sem ferramenta de análise, sem rastreio, não vende dado) e a data passa a 04/12; no /app, "Sem anúncio" sai do "Nada de rastreio", pela mesma lógica.
+3. **Por quê, a página:** ela pediu pra tirar a empresa da página ("tira isso da aqui"). Sem a empresa, "Quem faz o Acervo" fica sem resposta, então a página vira "Sobre o Acervo" em /sobre, com 301 de /quem-faz (no `_redirects`). Saem a abertura com o nome, a caixa "Quem responde", o nome no JSON-LD e na descrição; entra uma seção "Parceria sempre escrita" com âncora. Rodapé, Como conferimos, sitemap e llms.txt apontam pra /sobre.
+4. **Decisão dela, em aberto:** sem a empresa em lugar nenhum, a política de privacidade fica sem identificar quem controla os dados (LGPD, art. 9º, III) e a página do app, que oferece a sincronização paga, fica sem nome empresarial e CNPJ (Decreto 7.962/2013, art. 2º, I).
+5. **Conferido na prévia:** ver o PR.
+
+## 04/12/2026, parte 52: texto corrido até a borda, sem medida de leitura, e Sobre e Como conferimos numa coluna
+1. **Por quê:** ela viu Sobre e Como conferimos com o texto parando antes do fim e a coluna da direita quase vazia: "por que esses textos não vão até o final da página ... tudo fica uma coluna em vez de ser 2, com o lado direito quase sem nada". Sobre a medida de leitura: "Não é ruim, cara. É ruim se o texto estiver muito apertado. O espaçamento entre linhas está baixo. Ou o tamanho da fonte também está ruim ... Corta isso ... Isso aí só faz tu fazer texto que não vai até o final da página. Eu acho horrível."
+2. **Regra nova, pro site do Acervo e qualquer site dela:** texto corrido vai até a borda do conteúdo, sem `max-width` de medida de leitura. Quem garante a leitura é a entrelinha e o tamanho da letra, que ficam como estão. Desfaz o "parágrafo na medida" da parte 42 (o "limita os parágrafos" de 02/12): sai `main p{max-width:var(--medida)}`, sai a variável `--medida` e sai o teto das listas da Privacidade e do texto da página 404. O DESIGN.md (tabela de tipo, linha do Corpo) passa a dizer isso.
+3. **Sobre o Acervo e Como conferimos:** uma coluna só, sem a coluna da direita a partir de 1000 px. Em Sobre, o contato vira uma faixa de uma linha logo abaixo da abertura, na largura toda, em `fosco-forte`, raio 16, sem contorno, com o envelope do catálogo; no celular quebra em 2 linhas. Em Como conferimos, "O que o Acervo não faz" (mantém o `#nao-faz` que a home usa) e "Licença" viram seções depois das 5 regras, e "Achou um erro?" vira a mesma faixa, no fim.
+4. **O que fica em 2 colunas:** o cartão do passo do guia a partir de 1100 px, porque a direita tem conteúdo ("Onde fazer" e a fonte). A coluna do texto deixa de usar a medida: vira `1fr` e a da direita vai até 300 px. A 1280 px as larguras ficam iguais às de hoje (602 e 300 px); a 1100 px o texto perde 19 px.
+5. **Conferido na prévia:** ver o PR.
+
+## 04/12/2026, parte 53: decisões dela sobre o #59 ("Pode seguir")
+Ela respondeu no chat do coordenador "Pode seguir" à pergunta "Sigo as 3 recomendações e junto o #59 e depois o #60?".
+1. **Quem controla os dados:** o nome da empresa entra só na política de privacidade, na seção "Quem cuida dos dados", como controladora (LGPD, art. 9º, III): "A controladora dos dados do Acervo é a Lavs Criação e Tecnologia Ltda.", com o contato@acervodocs.com. Sem CNPJ e sem endereço. JSON-LD, Sobre o Acervo, rodapé, llms.txt e o /app seguem sem a empresa: no site servido, "Lavs" aparece só em /privacidade. Fecha o item 4 das decisões abertas.
+2. **Trecho do SUS:** fica, mesmo com todos os passos no selo "sem prazo".
+3. **Como conferimos:** numa coluna, com a faixa de contato no fim, como está na prévia.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
+3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
