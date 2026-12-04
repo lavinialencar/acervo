@@ -586,9 +586,18 @@ Sessão de identidade, com as respostas dela aos painéis C (03/12: "c09, c33, c
 2. **O que muda:** `.botao` passa a 15 px e ganha foco próprio de 2 px a 3 px de distância, com o raio do botão. Altura 48 e raio 12 já estavam certos. O foco dos links segue como era.
 3. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 50: o "Por que confiar" mostra o guia, não a tela do app
+1. **Por quê:** ela leu a certidão anotada como tela do app: "Tu botou a tela do app ... Só que aqui não é do app ... aqui a gente quer mostrar o guia. Então a gente só tem que mudar essa questão aqui para mostrar porque o guia é de confiança ... Pode ser o que é mais aberto, pode ser o do ... Por Hora do SUS, por exemplo."
+2. **Guia escolhido:** o do cartão do SUS. No Search Console (29/11 a 02/12) ele é o mais aberto: 3 dos 6 cliques e 476 impressões. O de corte de energia tem 485 impressões e 0 clique; nenhum outro passa dele, então a prévia mostra um guia só.
+3. **O que muda:** no lugar da certidão entra o começo do guia como ele está na página dele: título do guia (link), a linha "Fonte oficial em cada passo" com a data da conferência, o título da primeira seção e os 2 primeiros passos, com o marcador numerado, o selo, o texto e a fonte lida com a data. Tudo sai dos dados do guia no build. O passo virou um componente só (`Passo.astro`, CSS em `passo.css`), usado pela página do guia e pela home, pra os dois nunca ficarem diferentes.
+4. **Fica como estava:** as 4 contagens, a nota dos passos de orientação, as 3 promessas e o botão "Como a gente confere cada guia".
+5. **Limite deste guia:** todos os passos do cartão do SUS levam o selo "sem prazo". O trecho prova a fonte e a data, não um prazo.
+6. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
+3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
