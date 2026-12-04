@@ -1,0 +1,135 @@
+---
+// Página de uma mudança (04/12/2026, DECISOES.md parte 57): a mesma grade da lista, com a caixa da data à
+// esquerda; à direita o tipo, o título, o texto inteiro, os guias que ela mudou e, no fim, a mudança mais
+// antiga e a mais nova e a volta pra lista. O resumo de uma frase fica na descrição do Google e no feed.
+import Base from "../../layouts/Base.astro";
+import { novidades, type Novidade } from "../../data/novidades";
+import { guiaPorSlug } from "../../guias";
+import { dataBR } from "../../data/tipos";
+import { comMarca } from "../../data/titulo";
+import { rotNovidade, seta, setaVolta, junta } from "../../lib/novidade";
+
+export function getStaticPaths() {
+  return novidades.map((n, i) => ({ params: { slug: n.slug }, props: { n, mais_nova: novidades[i - 1], mais_antiga: novidades[i + 1] } }));
+}
+const { n, mais_nova, mais_antiga } = Astro.props as { n: Novidade; mais_nova?: Novidade; mais_antiga?: Novidade };
+const caminho = `/novidades/${n.slug}`;
+const url = new URL(caminho, Astro.site).toString();
+const og = `/og/novidades/${n.slug}.png`;
+const guiasDela = (n.guias ?? []).map(guiaPorSlug).filter((g): g is NonNullable<typeof g> => Boolean(g));
+const org = { "@id": `${Astro.site?.toString()}#acervo`, "@type": "Organization", name: "Acervo", url: Astro.site?.toString() };
+const dados = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: n.titulo,
+    description: n.resumo,
+    articleBody: n.texto,
+    datePublished: n.data,
+    dateModified: n.data,
+    inLanguage: "pt-BR",
+    url,
+    mainEntityOfPage: url,
+    image: new URL(og, Astro.site).toString(),
+    author: org,
+    publisher: { ...org, logo: { "@type": "ImageObject", url: new URL("/icone-512.png", Astro.site).toString() } },
+    ...(guiasDela.length ? { mentions: guiasDela.map((g) => ({ "@type": "WebPage", name: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) } : {}),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "O que mudou", item: new URL("/novidades", Astro.site).toString() },
+      { "@type": "ListItem", position: 2, name: n.titulo, item: url },
+    ],
+  },
+];
+---
+<Base titulo={comMarca(n.tituloSeo ?? n.titulo)} descricao={n.resumo} caminho={caminho} tipo="article" dados={dados} imagem={og}>
+  <article class="miolo post">
+    <nav class="trilha" aria-label="Você está em"><a href="/novidades"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={setaVolta} />O que mudou</a></nav>
+    <div class="grade">
+      <div class="lado">
+        <p class="data-caixa num"><time datetime={n.data}>{dataBR(n.data)}</time></p>
+      </div>
+      <div class="corpo">
+        <span class={`selo-n t-${n.tipo}`}>{rotNovidade[n.tipo]}</span>
+        <h1>{junta(n.titulo)}</h1>
+        <p class="texto">{junta(n.texto)}</p>
+        {guiasDela.length > 0 && (
+          <section class="guias-dela" aria-labelledby="guias-dela">
+            <h2 id="guias-dela">{guiasDela.length === 1 ? "O guia desta mudança" : `Os ${guiasDela.length} guias desta mudança`}</h2>
+            <ul class="linhas" role="list">
+              {guiasDela.map((g) => (
+                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit">{g.pergunta}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {(mais_antiga || mais_nova) && (
+          <nav class="vizinhos" aria-label="Outras mudanças">
+            {mais_antiga ? <a class="viz antiga" href={`/novidades/${mais_antiga.slug}`}><span class="viz-rot"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={setaVolta} />Mais antiga</span><span class="viz-tit">{junta(mais_antiga.titulo)}</span></a> : <span class="viz-vazio" aria-hidden="true" />}
+            {mais_nova && <a class="viz nova" href={`/novidades/${mais_nova.slug}`}><span class="viz-rot">Mais nova<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></span><span class="viz-tit">{junta(mais_nova.titulo)}</span></a>}
+          </nav>
+        )}
+        <a class="botao volta" href="/novidades">Ver tudo o que mudou<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      </div>
+    </div>
+  </article>
+</Base>
+<style>
+.post{padding-top:28px;padding-bottom:24px}
+.trilha{margin:0 0 36px;font-size:14px;font-weight:600}
+.trilha a{display:inline-flex;align-items:center;gap:8px;color:var(--fraco);text-decoration:none}
+.trilha a:hover{color:var(--no-escuro);text-decoration:underline}
+.trilha svg{width:18px;height:18px}
+/* a mesma grade da lista: caixa da data à esquerda, conteúdo até a borda à direita */
+.grade{display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:40px;border-top:1px solid var(--linha)}
+.lado{padding-top:28px}
+.data-caixa{display:inline-block;margin:0;font-weight:600;font-size:14.5px;line-height:1;color:var(--tinta);padding:9px 12px;border:1px solid var(--linha);border-radius:8px}
+.corpo{padding-top:28px;min-width:0}
+.selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px}
+.t-correcao{background:var(--fosco-forte);color:var(--tinta)}
+.t-prazo{background:var(--ambar-claro);color:var(--ambar-texto)}
+.t-novo{background:var(--no-claro);color:var(--no-escuro)}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.022em;margin-top:16px}
+.texto{font-size:18.5px;line-height:1.62;color:var(--tinta-2);margin:24px 0 0}
+.guias-dela{margin-top:56px}
+.guias-dela h2{font-size:22px;line-height:1.2;margin-bottom:8px}
+.linhas{list-style:none;margin:0;padding:0}
+.linhas li + li{border-top:1px solid var(--linha)}
+.linha-g{display:grid;grid-template-columns:minmax(0,1fr) 22px;column-gap:24px;align-items:center;padding:16px 0;text-decoration:none;color:var(--tinta)}
+.linha-g:focus-visible{outline-offset:4px;border-radius:10px}
+.lg-tit{display:block;font-weight:600;font-size:17px;line-height:1.4;transition:color .18s ease}
+.lg-conf{display:block;margin-top:2px;font-size:14px;color:var(--fraco)}
+.linha-g svg,.viz svg{width:20px;height:20px;color:var(--fraco);transition:transform .2s cubic-bezier(.22,1,.36,1),color .18s ease}
+.linha-g:hover .lg-tit{color:var(--no-escuro)}
+.linha-g:hover svg{color:var(--no);transform:translateX(3px)}
+/* a mais antiga à esquerda, a mais nova à direita; linha reta em cima */
+.vizinhos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--linha)}
+.viz{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--tinta)}
+.viz.nova{text-align:right;align-items:flex-end}
+.viz-rot{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--fraco)}
+.viz-tit{font-weight:600;font-size:16.5px;line-height:1.4;transition:color .18s ease}
+.viz:hover .viz-tit{color:var(--no-escuro)}
+.viz.antiga:hover svg{color:var(--no);transform:translateX(-3px)}
+.viz.nova:hover svg{color:var(--no);transform:translateX(3px)}
+.volta{margin-top:40px;white-space:nowrap}
+.volta svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){.linha-g svg,.viz svg,.lg-tit,.viz-tit{transition:none}.linha-g:hover svg,.viz:hover svg{transform:none}}
+@media (max-width:899px){.grade{grid-template-columns:150px minmax(0,1fr);column-gap:28px}}
+/* celular: a data vai pra cima, junto do tipo */
+@media (max-width:640px){
+  .post{padding-top:20px}
+  .trilha{margin-bottom:24px}
+  .grade{grid-template-columns:minmax(0,1fr)}
+  .lado{padding-top:24px}
+  .corpo{padding-top:16px}
+  .texto{font-size:17.5px}
+  .guias-dela{margin-top:44px}
+  .vizinhos{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:44px}
+  .viz.nova{text-align:left;align-items:flex-start}
+  .viz-vazio{display:none}
+  .volta{margin-top:32px}
+}
+</style>
