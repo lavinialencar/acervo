@@ -108,6 +108,29 @@
 .m-fonte{font-size:13px;color:var(--fraco);line-height:1.4;text-wrap:balance}
 .linha-pe{margin:28px 0 0;font-size:14px;color:var(--fraco);line-height:2}
 .linha-nota + .linha-pe{margin-top:4px}
+/* A assinatura na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9): traço reto
+   de 1 px em cima de cada fileira de cartões, do primeiro ponto até a borda direita do último cartão, e um ponto azul de
+   12 px em cima do tempo de cada um. A posição sai toda do CSS, então acompanha a calculadora, a fonte e a largura sem
+   medida nenhuma; sem JS, na impressão e com menos movimento aparece pronto, e o JS só esconde pra desenhar. O
+   deslocamento fica em top/left, nunca em transform, que é do GSAP. No celular não tem eixo: com os cartões 24 px mais
+   estreitos, 158 textos ganhavam uma linha a 360 e 390 px (teste de 04/12/2026), e a regra era tirar o eixo se piorasse. */
+.eixo-tr,.eixo-pt{display:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media (min-width:641px){
+  .marco{position:relative;padding-top:26px} /* faixa do eixo: ponto de 12 px e 14 px de respiro até o cartão */
+  .tempo{position:relative}
+  .eixo-pt{display:block;position:absolute;left:0;top:-49px;width:12px;height:12px;border-radius:50%;background:var(--no);pointer-events:none}
+  .eixo-tr{position:absolute;top:5px;height:1px;background:var(--no);transform-origin:0 50%;pointer-events:none}
+}
+/* computador: o ponto em cima do começo do número; a linha mora no primeiro cartão da fileira e cruza os --k cartões */
+@media (min-width:1101px){
+  .marco[data-fila] .eixo-tr{display:block;left:27px;width:calc(var(--k) * 100% + (var(--k) - 1) * 16px - 27px)}
+}
+/* 2 colunas: o ponto no centro do bloco do tempo; o cartão que sobra sozinho ganha a linha só dele */
+@media (min-width:641px) and (max-width:1100px){
+  .eixo-pt{left:calc(50% - 6px);top:-39px}
+  .marco:nth-child(odd) .eixo-tr{display:block;left:55px;width:calc(200% + 12px - 55px)}
+  .marco:last-child:nth-child(odd) .eixo-tr{width:calc(100% - 55px)}
+}
 
 /* seções e passos */
 .secao .intro{font-size:18.5px;line-height:1.55;color:var(--fraco);margin:16px 0 0}
@@ -257,6 +280,8 @@
   .corpo > section,.corpo > aside{margin-top:28px;break-inside:avoid-page}
   .faq details{display:block}
   .faq details > p{display:block}
+  /* imprimir antes de rolar até os prazos: o eixo sai pronto, mesmo com o JS ainda esperando pra desenhar */
+  .eixo-tr,.eixo-pt{visibility:visible!important;opacity:1!important;transform:none!important}
 }
 
 /* compartilhar: o guia é lido por quem está passando pelo problema e mandado pra família */

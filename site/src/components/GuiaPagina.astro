@@ -202,14 +202,19 @@ const dados = [
               </div>
             )}
           </div>
+          {/* A assinatura na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9): um eixo
+              reto em cima de cada fileira e um ponto em cima do tempo de cada cartão. Os dois são enfeite (aria-hidden) e
+              ficam no começo do item, longe do fim que o colar.mjs mexe. No computador, o primeiro cartão de cada fileira
+              leva a linha da fileira inteira: --k diz quantos cartões ela cruza. */}
           <ol class="trilho prazos-cartoes" role="list" style={`--cols:${colunas}`}>
-            {marcos.map((m) => (
-              <li class="marco" data-dias={m.dias} data-meses={m.meses}>
+            {marcos.map((m, i) => (
+              <li class="marco" data-dias={m.dias} data-meses={m.meses} data-fila={i % colunas === 0 ? "" : undefined} style={i % colunas === 0 ? `--k:${Math.min(colunas, marcos.length - i)}` : undefined}>
+                <span class="eixo-tr" aria-hidden="true"></span>
                 <a href={`#${m.ancora}`}>
                   {m.tempo.num ? (
-                    <span class="tempo"><span class="t-num num">{m.tempo.pre && <small>{m.tempo.pre}</small>}{m.tempo.num}</span>{m.tempo.uni && <span class="t-uni">{m.tempo.uni}</span>}</span>
+                    <span class="tempo"><span class="eixo-pt" aria-hidden="true"></span><span class="t-num num">{m.tempo.pre && <small>{m.tempo.pre}</small>}{m.tempo.num}</span>{m.tempo.uni && <span class="t-uni">{m.tempo.uni}</span>}</span>
                   ) : (
-                    <span class="tempo so-texto"><span class="t-txt">{m.quando.split("/").map((parte, i, todas) => <>{parte}{i < todas.length - 1 && <>/<wbr /></>}</>)}</span></span>
+                    <span class="tempo so-texto"><span class="eixo-pt" aria-hidden="true"></span><span class="t-txt">{m.quando.split("/").map((parte, i, todas) => <>{parte}{i < todas.length - 1 && <>/<wbr /></>}</>)}</span></span>
                   )}
                   <span class="m-corpo">
                     <span class="m-t">{m.titulo}</span>

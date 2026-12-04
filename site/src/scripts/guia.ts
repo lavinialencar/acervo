@@ -1,8 +1,7 @@
 // Comportamento da página de guia: sumário ativo + progresso, calculadora de prazos,
-// lista de documentos que lembra o que foi marcado, imprimir, e o momento de animação
-// da linha do tempo (GSAP). Tudo funciona sem animação; o GSAP só entra se houver movimento.
+// lista de documentos que lembra o que foi marcado, imprimir, e a assinatura da marca na
+// linha do tempo (GSAP). Tudo funciona sem animação; o GSAP só entra se houver movimento.
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const guarda = {
   ler(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -149,19 +148,89 @@ function lista(slug: string) {
   document.querySelector("[data-imprimir]")?.addEventListener("click", () => window.print());
 }
 
+// A assinatura da marca na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9): o
+// traço de cada fileira se desenha e o ponto azul pousa quando o traço chega nele, com as curvas e o gatilho do início
+// (power2.inOut no traço, back.out(2.6) no pouso, um IntersectionObserver só, sem o ScrollTrigger). Cartões e texto nascem
+// no lugar; só o enfeite (aria-hidden) espera a vez. O eixo mora no CSS: aqui só se esconde e se anima transform/opacity.
 function movimento() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  gsap.registerPlugin(ScrollTrigger);
   const trilho = document.querySelector<HTMLElement>(".trilho");
-  if (!trilho) return;
-  // Texto nunca some: os cartões de prazo sobem de leve, um depois do outro, e o número assenta.
-  // Quem não rola (robô, leitor de tela) vê tudo parado no lugar.
-  const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-  tl.fromTo(trilho.querySelectorAll(".marco"), { y: 18 }, { y: 0, duration: 0.9, stagger: 0.08, immediateRender: false })
-    .fromTo(trilho.querySelectorAll(".t-num, .t-txt"), { y: 8, filter: "blur(3px)" }, { y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.08, immediateRender: false }, 0.08);
-  ScrollTrigger.create({ trigger: trilho, start: "top 88%", once: true, onEnter: () => tl.restart() });
-  // sem rolar até lá (link direto pra uma seção abaixo), os cartões já ficam no lugar
-  if (trilho.getBoundingClientRect().bottom < 0) tl.progress(1);
+  // menos movimento pedido, ou celular (que não tem eixo): nada se esconde
+  if (!trilho || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(min-width: 641px)").matches) return;
+  // guia aberto já rolado abaixo dos prazos (link direto pra uma seção): fica tudo pronto
+  if (trilho.getBoundingClientRect().bottom < 0) return;
+
+  const pontos = [...trilho.querySelectorAll<HTMLElement>(".eixo-pt")];
+  const linhas = [...trilho.querySelectorAll<HTMLElement>(".eixo-tr")];
+  const cartoes = [...trilho.querySelectorAll<HTMLElement>(".marco")];
+  const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
+  const curva = gsap.parseEase("power2.inOut");
+  // em que fração do 0,8 s o traço chega a uma fração f do caminho (o inverso da curva; f/n daria o ponto adiantado)
+  const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
+  let estado: "espera" | "tocando" | "feito" = "espera";
+  let tl: gsap.core.Timeline | null = null;
+  let olho: IntersectionObserver | null = null;
+  let tamanho: ResizeObserver | null = null;
+
+  const pronto = () => {
+    if (estado === "feito") return;
+    estado = "feito";
+    tl?.progress(1).kill();
+    gsap.set([...pontos, ...linhas], { clearProps: "transform,opacity,visibility" });
+    olho?.disconnect();
+    tamanho?.disconnect();
+    window.removeEventListener("scroll", confere);
+    window.removeEventListener("beforeprint", pronto);
+  };
+  // a restauração da rolagem (recarregar no meio do guia) pode pular o trilho sem o observador avisar
+  const confere = () => { if (estado === "espera" && trilho.getBoundingClientRect().bottom < 0) pronto(); };
+
+  const toca = () => {
+    if (estado !== "espera") return;
+    olho?.disconnect();
+    const vistas = linhas.filter((l) => getComputedStyle(l).display !== "none");
+    if (!vistas.length) return pronto(); // a tela virou celular enquanto esperava
+    estado = "tocando";
+    tl = gsap.timeline({ onComplete: pronto });
+    const marcados = new Set<HTMLElement>();
+    vistas.forEach((linha, i) => {
+      const t = i * 0.8; // a fileira de baixo começa quando a de cima acaba
+      tl!.to(linha, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, t);
+      // medidas sem transform (offset), porque a linha está com scaleX 0 e o ponto encolhido
+      const caixa = linha.parentElement!.getBoundingClientRect();
+      const x0 = caixa.left + linha.offsetLeft, largura = linha.offsetWidth;
+      cartoes.filter((c) => Math.abs(c.getBoundingClientRect().top - caixa.top) < 2).forEach((c) => {
+        const p = c.querySelector<HTMLElement>(".eixo-pt");
+        if (!p) return;
+        const q = p.getBoundingClientRect();
+        const f = Math.min(1, Math.max(0, (q.left + q.width / 2 - x0) / largura));
+        tl!.to(p, pousa, t + 0.8 * chega(f));
+        marcados.add(p);
+      });
+    });
+    pontos.filter((p) => !marcados.has(p)).forEach((p) => tl!.to(p, pousa, 0));
+  };
+
+  gsap.set(pontos, { y: -10, scale: 0.6, autoAlpha: 0 });
+  gsap.set(linhas, { scaleX: 0 });
+  // Toca uma vez, quando o trilho chega a 60% da altura da tela. Se ele entra por cima (voltando a rolagem) ou já está
+  // acima da tela, aparece pronto, sem tocar.
+  olho = new IntersectionObserver((vistos) => {
+    const v = vistos[vistos.length - 1];
+    if (v.isIntersecting) { if (v.boundingClientRect.top < 0) pronto(); else toca(); }
+    else if (v.boundingClientRect.bottom < 0) pronto();
+  }, { rootMargin: "0px 0px -40% 0px" });
+  olho.observe(trilho);
+  window.addEventListener("scroll", confere, { passive: true });
+  window.addEventListener("beforeprint", pronto);
+  // a calculadora, a fonte ou a largura mudando no meio da animação: termina na hora (o eixo do CSS já está no lugar)
+  let medida = "";
+  tamanho = new ResizeObserver(() => {
+    const r = trilho.getBoundingClientRect();
+    const agora = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    if (medida && agora !== medida && estado === "tocando") pronto();
+    medida = agora;
+  });
+  tamanho.observe(trilho);
 }
 
 export function iniciarGuia() {
