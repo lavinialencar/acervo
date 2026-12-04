@@ -114,7 +114,8 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .tabela{display:block;width:100%;border:1px solid var(--linha);border-radius:18px;overflow:hidden;border-spacing:0}
 .tabela thead,.tabela tbody{display:contents}
 .tabela th,.tabela td{display:block;padding:0;text-align:left;font-weight:inherit}
-.cab,.lin{display:grid;grid-template-columns:130px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
+/* 1ª coluna de 160 px: em 130, "até 90 dias do reconhecimento", "até o fim do benefício original" e "graduação: desde 1º/07/2025" passavam até 22 px da caixa e encostavam na coluna do lado (impeccable detect, 04/12/2026) */
+.cab,.lin{display:grid;grid-template-columns:160px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
 .cab{background:var(--fosco);font-size:13px;font-weight:700;color:var(--fraco)}
 .lin{border-top:1px solid var(--linha)}
 .lin > th{font-size:16px;font-weight:700}
