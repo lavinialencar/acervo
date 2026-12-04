@@ -594,10 +594,18 @@ Sessão de identidade, com as respostas dela aos painéis C (03/12: "c09, c33, c
 5. **Limite deste guia:** todos os passos do cartão do SUS levam o selo "sem prazo". O trecho prova a fonte e a data, não um prazo.
 6. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 51: parceria sempre escrita no lugar do "sem afiliado", e "Sobre o Acervo" sem a empresa
+1. **Por quê, a promessa:** ela vai poder ter indicação discreta no fim de algum guia ("tipo, contabilidade ... bem no final vai ter assim, recomendação, Contabilizei. E aí vai estar claro que foi parceria"), então o site para de prometer "0 anúncios", "sem link de afiliado" e "não ganha comissão". No lugar entra a regra que ela aprovou: "Parceria sempre escrita: se um guia indicar um serviço, ele aparece no fim, marcado como parceria. O passo a passo nunca depende dele." É também o que o CDC pede (art. 36, publicidade identificável). Nenhuma indicação entra em guia agora.
+2. **Onde mudou:** na home, o quarto número vira "passos com prazo escrito em lei" (contado no build, o mesmo selo da página do guia) e a segunda promessa vira "Parceria sempre escrita"; em Como conferimos, a caixa "O que o Acervo não faz"; na privacidade, saem os três "sem anúncio" (o resto segue: sem cookie, sem ferramenta de análise, sem rastreio, não vende dado) e a data passa a 04/12; no /app, "Sem anúncio" sai do "Nada de rastreio", pela mesma lógica.
+3. **Por quê, a página:** ela pediu pra tirar a empresa da página ("tira isso da aqui"). Sem a empresa, "Quem faz o Acervo" fica sem resposta, então a página vira "Sobre o Acervo" em /sobre, com 301 de /quem-faz (no `_redirects`). Saem a abertura com o nome, a caixa "Quem responde", o nome no JSON-LD e na descrição; entra uma seção "Parceria sempre escrita" com âncora. Rodapé, Como conferimos, sitemap e llms.txt apontam pra /sobre.
+4. **Decisão dela, em aberto:** sem a empresa em lugar nenhum, a política de privacidade fica sem identificar quem controla os dados (LGPD, art. 9º, III) e a página do app, que oferece a sincronização paga, fica sem nome empresarial e CNPJ (Decreto 7.962/2013, art. 2º, I).
+5. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora.
+4. **Quem controla os dados (parte 51):** pôr o nome da empresa só na política de privacidade, como controladora, e o nome com o CNPJ onde a sincronização paga é oferecida, ou seguir sem. Decisão dela.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).

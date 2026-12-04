@@ -1,40 +1,37 @@
 ---
-// Quem responde pelo Acervo (plano de SEO, decisão D3): a empresa, o que o Acervo é e não é, como os guias
-// são conferidos e o contato. Sem CNPJ, sem nome de pessoa e sem endereço, de propósito.
+// Sobre o Acervo: o que ele é e não é, a regra das parcerias, o código aberto, como os guias são conferidos e o
+// contato. Era "Quem faz o Acervo" (/quem-faz, com 301 pra cá); o nome da empresa saiu a pedido dela em 04/12/2026.
 import Base from "../layouts/Base.astro";
 const raiz = Astro.site?.toString() ?? "/";
-const EMPRESA = "Lavs Criação e Tecnologia";
 const EMAIL = "contato@acervodocs.com";
 const REPO = "https://github.com/lavinialencar/acervo";
-// Mesmo @id da Organization que o Base.astro põe em toda página: aqui ela ganha o nome da empresa e o contato.
+// Mesmo @id da Organization que o Base.astro põe em toda página: aqui ela ganha o contato e o repositório.
 const dados = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${raiz}#acervo`,
     name: "Acervo",
-    legalName: EMPRESA,
     url: raiz,
     email: EMAIL,
     sameAs: [REPO],
-    parentOrganization: { "@type": "Organization", name: EMPRESA, legalName: EMPRESA },
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: EMAIL, availableLanguage: "pt-BR" },
   },
   {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "Quem faz o Acervo",
-    url: new URL("/quem-faz", Astro.site).toString(),
+    name: "Sobre o Acervo",
+    url: new URL("/sobre", Astro.site).toString(),
     inLanguage: "pt-BR",
     about: { "@id": `${raiz}#acervo` },
-    publisher: { "@type": "Organization", name: EMPRESA, legalName: EMPRESA, email: EMAIL },
+    publisher: { "@id": `${raiz}#acervo` },
   },
 ];
 ---
-<Base titulo="Quem faz o Acervo" descricao="O Acervo é feito pela Lavs Criação e Tecnologia. Organiza as regras e aponta a fonte oficial, não aconselha. Guias grátis, sem anúncio, código aberto." caminho="/quem-faz" dados={dados}>
+<Base titulo="Sobre o Acervo" descricao="Guias grátis da papelada da vida adulta no Brasil, com a fonte oficial de cada prazo, e um app que guarda tudo no celular. Organiza, não aconselha. Código aberto." caminho="/sobre" dados={dados}>
   <div class="miolo texto">
-    <h1>Quem faz o Acervo</h1>
-    <p class="lead">O Acervo é feito pela <b>{EMPRESA}</b>, uma empresa brasileira. É ela que responde pelos guias deste site e pelo app.</p>
+    <h1>Sobre o Acervo</h1>
+    <p class="lead">O Acervo reúne guias grátis pra papelada da vida adulta no Brasil e um app que guarda essa papelada no celular.</p>
     <div class="corpo">
       <section>
         <h2>O que o Acervo é</h2>
@@ -44,7 +41,10 @@ const dados = [
       <section>
         <h2>O que o Acervo não é</h2>
         <p>O Acervo <b>organiza e aponta a fonte, não aconselha</b>. Não é conselho jurídico, não é órgão do governo e não calcula benefício, multa nem imposto. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
-        <p><b>Sem anúncio e sem link de afiliado.</b> Nenhum guia indica advogado, banco, crédito ou seguro, e o Acervo não ganha comissão de ninguém.</p>
+      </section>
+      <section id="parceria">
+        <h2>Parceria sempre escrita</h2>
+        <p>Se um guia indicar um serviço, ele aparece no fim, marcado como parceria. <b>O passo a passo nunca depende dele.</b></p>
       </section>
       <section>
         <h2>Código aberto</h2>
@@ -59,10 +59,6 @@ const dados = [
       <div class="caixa-lado">
         <h2 class="h2b">Contato</h2>
         <p>Dúvida, correção ou pedido de guia: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Se for erro num guia, mande o link dele e a fonte.</p>
-      </div>
-      <div class="caixa-lado">
-        <h2 class="h2b">Quem responde</h2>
-        <p>{EMPRESA}, responsável pelo conteúdo dos guias, pelo app e por este site.</p>
       </div>
     </aside>
   </div>
