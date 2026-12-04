@@ -2,7 +2,7 @@
 :root{
   --tinta:#15171C; --papel:#FFFFFF; --fosco:#FAFAFB; --fosco-forte:#F4F4F6;
   --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#6B6E76; --tinta-2:#33363D;
-  --no:#4051B5; --no-escuro:#2D3980; --no-claro:#ECEEF8; --no-claro-forte:#E3E6F5;
+  --no:#4051B5; --no-escuro:#2D3980; --no-claro:#ECEEF8; --no-claro-2:#DFE2F4; --no-claro-forte:#E3E6F5;
   --verde:#1F9D6C; --verde-claro:#E4F5EE; --ambar:#E2A33B; --ambar-claro:#FBF1DE; --ambar-texto:#8A5A0B;
   /* prazo da lei: tinta com contorno, sem vermelho (V2). O vermelho #B3261E saiu. */
   --legal:#15171C; --legal-claro:#F4F4F6;
@@ -48,16 +48,19 @@ main :is(.fonte-oficial,.prova-nota,.linha-pe,.lic,.rec-nota){max-width:none}
    passos continua reta. O papel por dentro esconde a linha que passa atrás. */
 .marcador{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--papel);color:var(--no);font-family:var(--ft);font-weight:600;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
 .marcador::after{content:"";position:absolute;inset:-6.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 3.3c6.7-.4 11.8 4.8 11.6 11.5-.2 6.6-5.3 11.6-11.8 11.5C8.4 26.1 3.4 21 3.5 14.7 3.6 8.3 8.5 3.6 15 3.3zM13.6 3.6c1.9-.6 3.7-.4 5.3.3' fill='none' stroke='%234051B5' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:url(#seco-fino);pointer-events:none}
-/* botões (V2, ajuste dela de 04/12/2026, painel C: C28 Notion e C30 Mercury): fundo azul claro, texto azul escuro, sem contorno.
-   Nunca cheio de azul forte e nunca preto. Contraste do texto no fundo: 9,1 por 1. A borda fica transparente pra manter a altura. */
+/* botões sem contorno (DESIGN.md seção 7, 04/12/2026, C28 e C30). Secundário em quase tudo: fundo no-claro,
+   texto no-escuro (9,0:1), hover no-claro-2. Em bloco fosco o no-claro quase some: ali o fundo é no-claro-2.
+   Principal no cheio, texto branco (6,9:1), hover no-escuro: no máximo um à vista. Nunca preto. */
 .botao{display:inline-flex;align-items:center;gap:10px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:16px;
   padding:0 20px;min-height:48px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
   transition:background .18s ease, color .18s ease}
-.botao:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
-.botao:active{background:#D7DBF0}
+.botao:hover{background:var(--no-claro-2);color:var(--no-escuro)}
+.botao:active{background:#D5DAF1}
+.botao.principal{background:var(--no);color:#fff}
+.botao.principal:hover,.botao.principal:active{background:var(--no-escuro);color:#fff}
+.em-fosco .botao:not(.principal){background:var(--no-claro-2)}
+.em-fosco .botao:not(.principal):hover{background:#D5DAF1}
 .botao[disabled]{opacity:.55;cursor:not-allowed;transform:none}
-.botao.claro{background:var(--no-claro);color:var(--no-escuro);border-color:var(--no-claro)}
-.botao.claro:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 
 /* selo de tipo de prazo: paleta semântica própria (DESIGN.md, seção 2) */
 .selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;
