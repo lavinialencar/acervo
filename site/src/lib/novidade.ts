@@ -1,7 +1,8 @@
-// Peças comuns da lista "O que mudou" e da página de cada mudança.
+// Peças comuns da lista "O que mudou", da página de cada mudança e da imagem de compartilhamento.
+// O tipo `novo` diz só "Novo": nem toda novidade é guia (o domínio novo, as perguntas novas), e o título já diz o que é.
 import type { Novidade } from "../data/novidades";
 
-export const rotNovidade: Record<Novidade["tipo"], string> = { correcao: "Correção", novo: "Guia novo", prazo: "Prazo que mudou" };
+export const rotNovidade: Record<Novidade["tipo"], string> = { correcao: "Correção", novo: "Novo", prazo: "Prazo que mudou" };
 
 // a mesma seta desenhada dos botões do início (index.astro)
 export const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;

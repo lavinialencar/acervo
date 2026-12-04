@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import type { GuiaSite } from "../data/tipos";
 import type { Novidade } from "../data/novidades";
+import { rotNovidade } from "./novidade";
 import { desenhoSvg } from "../data/desenhos";
 import { dataBR } from "../data/tipos";
 import { RUBIK, simboloConteudo, nomeEmCurva } from "./marca";
@@ -109,14 +110,15 @@ export async function gerarOg(g: GuiaSite): Promise<Buffer> {
 
 // Imagem de compartilhamento de uma mudança do "O que mudou" (04/12/2026): o símbolo em cima, o tipo num selo,
 // o título em Rubik até 3 linhas na largura toda e, embaixo, a data. Sem desenho: o assunto é o título.
-const corTipo: Record<Novidade["tipo"], [string, string, string]> = {
-  correcao: ["Correção", "#F4F4F6", TINTA],
-  prazo: ["Prazo que mudou", "#FBF1DE", "#8A5A0B"],
-  novo: ["Guia novo", "#ECEEF8", "#2D3980"],
+// o rótulo vem do mesmo lugar da lista e do post (rotNovidade); aqui só as cores do selo
+const corTipo: Record<Novidade["tipo"], [string, string]> = {
+  correcao: ["#F4F4F6", TINTA],
+  prazo: ["#FBF1DE", "#8A5A0B"],
+  novo: ["#ECEEF8", "#2D3980"],
 };
 export async function gerarOgNovidade(n: Novidade): Promise<Buffer> {
   const W = 1200, H = 630, X = 72, MAXT = W - 2 * X;
-  const [rot, fundo, cor] = corTipo[n.tipo];
+  const rot = rotNovidade[n.tipo], [fundo, cor] = corTipo[n.tipo];
   const ws = largura(F700, rot, 24);
   const selo = `<rect x="${X}" y="150" width="${Math.round(ws + 32)}" height="44" rx="8" fill="${fundo}"/>` + texto(F700, rot, X + 16, 180, 24, cor);
   let tam = 66, linhas = quebrar(RUBIK, n.titulo, tam, MAXT, -0.02);
