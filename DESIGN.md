@@ -36,7 +36,7 @@
 
 | Antes | Depois (04/12/2026) |
 |---|---|
-| Botão padrão com contorno 1,5 px `no` e fundo `papel` | Sem contorno: secundário em `no-claro` com texto `no-escuro`; no site, um principal `no` cheio por tela; no app, só o + é cheio |
+| Botão padrão com contorno 1,5 px `no` e fundo `papel` | Sem contorno: secundário em `no-claro` com texto `no-escuro`; no site, no máximo um principal `no` cheio à vista; no app, só o + é cheio |
 | Exemplo anotado do "Por que confiar": o cartão do passo com 4 notas ao lado | Um documento de verdade em modelo fictício, com o marcador numerado em cada campo e linha reta até a nota |
 | Números do "Por que confiar" numa fila com divisória | Cada número num cartão, com ícone à mão em cima |
 
@@ -58,7 +58,7 @@
 |---|---|---|
 | **`tinta`** | `#15171C` | texto, linha, contorno do símbolo, prazo da lei |
 | **`papel`** | `#FFFFFF` | fundo, sempre |
-| **`no`** (marca) | `#4051B5` | ponto do símbolo, botão principal do site, ícone ativo, o botão +, o marcador numerado |
+| **`no`** (marca) | `#4051B5` | ponto do símbolo, botão principal do site, contorno de destaque (card "Guias por evento", passo de agora), ícone ativo, o botão +, o marcador numerado |
 | `no-escuro` | `#2D3980` | texto do botão secundário, hover do principal, texto sobre `no-claro` |
 | `no-claro` | `#ECEEF8` | fundo do botão secundário, fundo do desenho em guia de coisa boa |
 | `no-claro-2` | `#DFE2F4` | hover do botão secundário; fundo dele em bloco `fosco` (04/12/2026) |
@@ -74,7 +74,7 @@
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
 **Regras de cor.**
-1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no +, no marcador numerado e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
+1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no +, no marcador numerado, no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
 2. **Verde e âmbar dizem o tipo do passo** e nunca viram botão.
 3. **Dose por momento.** A única variável é o fundo do desenho: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
