@@ -8,6 +8,9 @@ import BotaoApp from "../components/BotaoApp.astro";
 import { APP_WEB_URL } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
 import { guias } from "../guias";
+// A Inter do texto pré-carregada só aqui (04/12/2026): sem ela, a abertura do topo quebra numa linha a menos com a fonte de
+// reserva e, quando a Inter chega, o celular logo abaixo desce 27 px (Lighthouse: CLS 0,12 no celular). Mesmo arquivo que o CSS pede.
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 const nApp = guiasApp.length;
 // Os passos do app com o link da fonte (04/12/2026): o app só mostra "Abrir a fonte oficial" quando o passo tem
@@ -27,6 +30,7 @@ const carteira = [
 ];
 ---
 <Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis, sem conta e de código aberto." caminho="/app" dados={dados} imagem="/og-app.png">
+  <link slot="head" rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
   <section class="miolo topo-app">
     <div class="topo-txt">
       <h1>Sua papelada, em dia.</h1>
