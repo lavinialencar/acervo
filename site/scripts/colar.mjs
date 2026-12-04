@@ -13,7 +13,11 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const BLOCOS = new Set(["p", "li", "summary", "label", "td", "th", "dd", "dt", "figcaption", "blockquote"]);
+const BLOCOS = new Set(["p", "li", "summary", "label", "td", "th", "dd", "dt", "figcaption", "blockquote", "h1", "h2", "h3", "h4"]);
+// Título (h1 a h4) entra desde 04/12/2026: o `text-wrap: balance` deixava a última palavra sozinha a 360 e 390
+// ("Como fazer / testamento", "O que é guarda / compartilhada"). O par colado no título tem teto próprio,
+// medido a 360 px (h1 de 36 a 44 px, h2 de 24 a 30 px, h3 de 19 a 20 px, miolo de 278 a 328 px).
+const TITULO = { h1: 16, h2: 22, h3: 24, h4: 24 };
 // Elemento inline que a folha de estilo põe em linha própria (flex, block): o .botao, o "Onde fazer"
 // (.onde), a data da fonte (.f-data), o título e o resumo do cartão da lista de guias (.lg-t, .lg-r: "DASN-/Simei"
 // partia no hífen, 04/12/2026) e quem leva a classe "cola".
@@ -25,7 +29,8 @@ const MAX_PAR = 24; // penúltima + última palavra com hífen, em caracteres
 const MAX_PAR_COMUM = 22; // penúltima + última palavra sem hífen, na célula de tabela (td, th): cabe na coluna estreita
 const MAX_PAR_LARGO = 28; // o mesmo par fora da tabela, onde a linha tem a largura do miolo
 const TABELA = new Set(["td", "th"]);
-const MAX_COMUM = 14; // última palavra sem hífen mais longa que isso já enche a linha sozinha
+const MAX_COMUM = 14; // última palavra sem hífen mais longa que isso já enche a célula de tabela sozinha
+const MAX_LONGA = 18; // fora da tabela a linha é larga: "responsabilidades." e "redirecionamento." colam (04/12/2026)
 const ESPACO = /[ \t\r\n]/;
 
 // Comentário, conteúdo cru (script, style, textarea, pre) inteiro, tag com atributo entre aspas, texto.
@@ -44,10 +49,10 @@ export function pedeCola(palavra) {
 }
 
 /** A última palavra sem hífen pede cola? Tem letra ou número, não é endereço nem palavra longa. */
-export function colaComum(palavra) {
+export function colaComum(palavra, max = MAX_COMUM) {
   const nucleo = nucleoDe(palavra);
   if (!/[a-zà-ú0-9]/i.test(nucleo) || ehEndereco(nucleo)) return false;
-  return nucleo.length <= MAX_COMUM;
+  return nucleo.length <= max;
 }
 
 /** Cola as duas últimas palavras de cada bloco folha. */
@@ -77,15 +82,22 @@ export function colar(html) {
     while (ini > 0 && !ESPACO.test(tudo[ini - 1])) ini--;
     if (ini === 0) return;
     const ultima = tudo.slice(ini, fim);
+    const tabela = TABELA.has(b.nome);
     const hifen = pedeCola(ultima);
-    if (!hifen && !colaComum(ultima)) return;
+    // Domínio curto sem caminho ("consumidor.gov.br") cola fora da tabela: cabe na linha como palavra comum.
+    const dominio = !tabela && /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(nucleoDe(ultima)) && nucleoDe(ultima).length <= 18;
+    if (!hifen && !dominio && !colaComum(ultima, tabela ? MAX_COMUM : MAX_LONGA)) return;
     let ei = ini; // [ei, ini) é o espaço antes da última palavra
     while (ei > 0 && ESPACO.test(tudo[ei - 1])) ei--;
     if (ei === 0 || tudo.slice(0, ei).trim().split(/[ \t\r\n]+/).length < 2) return; // bloco de até 2 palavras
     let pi = ei; // [pi, ei) é a penúltima palavra
     while (pi > 0 && !ESPACO.test(tudo[pi - 1])) pi--;
-    if (ehEndereco(nucleoDe(tudo.slice(pi, ei)))) return; // penúltima é endereço: não prende a ele
-    const limite = TABELA.has(b.nome) ? (hifen ? MAX_PAR : MAX_PAR_COMUM) : Math.max(MAX_PAR, MAX_PAR_LARGO);
+    const penultima = tudo.slice(pi, ei);
+    if (ehEndereco(nucleoDe(penultima))) return; // penúltima é endereço: não prende a ele
+    // Penúltima com hífen também ganha <sem-quebra>: senão o par desce junto mas parte no hífen dela
+    // ("pós-/parto imediato.", "e-/mail comum.", 04/12/2026).
+    const penHifen = pedeCola(penultima);
+    const limite = TITULO[b.nome] ?? (tabela ? (hifen ? MAX_PAR : MAX_PAR_COMUM) : Math.max(MAX_PAR, MAX_PAR_LARGO));
     if (fim - pi > limite) return; // par longo demais pra coluna: fica como está
     // Edições por texto: o espaço [ei, ini) vira um U+00A0 (mesmo dividido entre dois textos) e,
     // se a última palavra estiver inteira num texto só, ela ganha <sem-quebra> pra não partir no hífen.
@@ -97,6 +109,7 @@ export function colar(html) {
       const de = Math.max(ei, a), ate = Math.min(ini, z);
       if (de < ate) { edicoes[k].push([de - a, ate - a, posto ? "" : NBSP]); posto = true; }
       if (hifen && ini >= a && fim <= z) edicoes[k].push([ini - a, ini - a, ABRE], [fim - a, fim - a, FECHA]);
+      if (penHifen && pi >= a && ei <= z) edicoes[k].push([pi - a, pi - a, ABRE], [ei - a, ei - a, FECHA]);
     });
     b.textos.forEach((i, k) => {
       let s = partes[k];

@@ -17,8 +17,9 @@ const ano = new Date().getFullYear();
       <h2>Acervo</h2>
       <ul>
         <li><a href="/novidades">O que mudou</a></li>
-        <li><a href="/app">O app</a></li>
-        <li><a href="/como-fazemos">Como conferimos cada guia</a></li>
+        {/* o rodapé não repete o que o topo mostra (regra dela, 04/12/2026: "eh que ja tem no topo da pagina saca"): "O app"
+            está no topo em toda largura e sai daqui; "Como conferimos" só some daqui de 861 px pra cima, onde o topo mostra */}
+        <li class="so-estreito"><a href="/como-fazemos">Como conferimos cada guia</a></li>
         <li><a href="/sobre">Sobre o Acervo</a></li>
         <li><a href="/privacidade">Privacidade</a></li>
       </ul>
@@ -39,5 +40,6 @@ a:hover{color:var(--no-escuro);text-decoration:underline}
 .fim{margin-top:40px;padding-top:20px;border-top:1px solid var(--linha)}
 .fim p{color:var(--fraco-mais);font-size:13.5px;margin:0}
 .fim a{text-decoration:underline}
+@media (min-width:861px){.so-estreito{display:none}}
 @media (max-width:720px){.grade{grid-template-columns:1fr 1fr}.sobre{grid-column:1/-1}}
 </style>

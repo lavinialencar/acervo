@@ -695,6 +695,19 @@ Pedido dela: "bora fechar a página home ... Sobe as animações que era pra ...
 6. **Pra ela confirmar na prévia:** volta uma linha com pontos em cima dos cartões, parecida com a linha do tempo horizontal com nós que ela trocou pelos cartões em 30/11 (seções 0 e 7 do DESIGN.md, "Prazo no guia do site"). A diferença é que os cartões continuam sendo o conteúdo e o eixo não leva texto.
 7. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 63: revisão geral do site, correções diretas
+
+Revisão de todas as páginas fora do /app (114 páginas, 1440, 1000, 390 e 360), feita enquanto o /app anda na sessão do site. O que é correção vai direto (regra dela de 04/12: "prova tudo, não espera eu dar mais correção que eu mesma mandei tu fazer"); o que é gosto vai pra uma prancha numerada.
+
+1. **Divisória da data no cartão de passo:** a parte 61 pôs a fonte e a data na mesma linha com um fio entre as duas. Quando a data quebrava pra linha de baixo, o fio abria a linha ("| consultada em"). Agora o fio é desenhado no vão entre as duas (`.f-data::before`, 11 px à esquerda) e a `.fonte` corta o que sobra na borda (`overflow-x:clip` com 6 px de folga, pra não cortar o anel de foco). Medido: 4.065 datas, 1.479 quebradas, nenhuma abre linha com o fio, nenhum anel de foco cortado. Só nos passos dos guias (`.passos:not(.tr-passos)`).
+2. **Rodapé sem repetir o topo:** sai o link "O app" do rodapé, que já está no topo em toda largura. "Como conferimos cada guia" fica no rodapé só abaixo de 861 px, onde o topo esconde esse link no menu. Regra dela: "eh que ja tem no topo da pagina saca".
+3. **Hífen que não quebra no título do guia citado em O que mudou:** "DASN-Simei" quebrava no hífen a 390. O título passa a usar o hífen que não quebra (U+2011) entre letras.
+4. **Palavra sozinha no fim da linha, contada nas 114 páginas a 360 e 390:** eram 137 marcações. 78 são o ano da data embaixo do dia (desenho da data, parte 61), 21 são endereço no fim da licença e da citação (endereço não cola), 4 são falso alarme. As 34 de verdade vinham de três buracos da cola (`scripts/colar.mjs`), agora fechados:
+   1. **Título (h1 a h4) não passava pela cola:** o `text-wrap: balance` deixava "Como fazer / testamento". Agora cola, com teto próprio pro par (h1 16, h2 22, h3 e h4 24 letras), medido a 360 px pra não estourar.
+   2. **Palavra longa no fim do parágrafo** ("responsabilidades.", "redirecionamento."): o teto de 14 letras era da célula de tabela. Fora da tabela vai até 18; o teto do par (28) segue igual, então nada fica mais largo do que já ficava.
+   3. **Penúltima palavra com hífen partia** ("e-/mail comum.", "pós-/parto imediato."): agora ganha `<sem-quebra>` também. Domínio curto sem caminho ("consumidor.gov.br") cola fora da tabela.
+   Medido depois: 0 palavra sozinha de verdade a 360, 390 e 1440, 0 estouro de página e de bloco. Ficam dois casos de largura: "Aposentadoria por incapacidade permanente" (o par de 23 letras estoura 16 px a 360) e "licença-maternidade" no título do guia da gestante, mais largo que a tela a 36 px.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

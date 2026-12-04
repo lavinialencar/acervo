@@ -62,7 +62,7 @@ const dados = [
             <h2 id="guias-dela">{guiasDela.length === 1 ? "O guia desta mudança" : `Os ${guiasDela.length} guias desta mudança`}</h2>
             <ul class="linhas" role="list">
               {guiasDela.map((g) => (
-                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{g.pergunta}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
+                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{g.pergunta.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2")}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
               ))}
             </ul>
           </section>
