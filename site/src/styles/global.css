@@ -48,12 +48,13 @@ main :is(.fonte-oficial,.prova-nota,.linha-pe,.lic,.rec-nota){max-width:none}
    passos continua reta. O papel por dentro esconde a linha que passa atrás. */
 .marcador{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--papel);color:var(--no);font-family:var(--ft);font-weight:600;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
 .marcador::after{content:"";position:absolute;inset:-6.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 3.3c6.7-.4 11.8 4.8 11.6 11.5-.2 6.6-5.3 11.6-11.8 11.5C8.4 26.1 3.4 21 3.5 14.7 3.6 8.3 8.5 3.6 15 3.3zM13.6 3.6c1.9-.6 3.7-.4 5.3.3' fill='none' stroke='%234051B5' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:url(#seco-fino);pointer-events:none}
-/* botões (V2): contorno azul sobre papel, nunca cheio e nunca preto */
-.botao{display:inline-flex;align-items:center;gap:10px;background:var(--papel);color:var(--no);font-weight:600;font-size:16px;
-  padding:0 20px;min-height:48px;border-radius:12px;text-decoration:none;border:1.5px solid var(--no);cursor:pointer;font-family:inherit;
+/* botões (V2, ajuste dela de 04/12/2026, painel C: C28 Notion e C30 Mercury): fundo azul claro, texto azul escuro, sem contorno.
+   Nunca cheio de azul forte e nunca preto. Contraste do texto no fundo: 9,1 por 1. A borda fica transparente pra manter a altura. */
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:16px;
+  padding:0 20px;min-height:48px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
   transition:background .18s ease, color .18s ease}
-.botao:hover{background:var(--no-claro);color:var(--no-escuro)}
-.botao:active{background:var(--no-claro-forte)}
+.botao:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
+.botao:active{background:#D7DBF0}
 .botao[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 .botao.claro{background:var(--no-claro);color:var(--no-escuro);border-color:var(--no-claro)}
 .botao.claro:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
