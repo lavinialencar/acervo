@@ -51,9 +51,11 @@ main :is(.fonte-oficial,.prova-nota,.linha-pe,.lic,.rec-nota){max-width:none}
 /* botões sem contorno (DESIGN.md seção 7, 04/12/2026, C28 e C30). Secundário em quase tudo: fundo no-claro,
    texto no-escuro (9,0:1), hover no-claro-2. Em bloco fosco o no-claro quase some: ali o fundo é no-claro-2.
    Principal no cheio, texto branco (6,9:1), hover no-escuro: no máximo um à vista. Nunca preto. */
-.botao{display:inline-flex;align-items:center;gap:10px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:16px;
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;
   padding:0 20px;min-height:48px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
   transition:background .18s ease, color .18s ease}
+/* foco do botão: anel `no` de 2 px a 3 px de distância (DESIGN.md seção 7) */
+.botao:focus-visible{outline-width:2px;outline-offset:3px;border-radius:12px}
 .botao:hover{background:var(--no-claro-2);color:var(--no-escuro)}
 .botao:active{background:#D5DAF1}
 .botao.principal{background:var(--no);color:#fff}
