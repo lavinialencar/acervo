@@ -36,7 +36,7 @@ const dados = [
       <section>
         <h2>O que o Acervo é</h2>
         <p>Guias da vida adulta no Brasil: <b>o que fazer, até quando e o que levar</b> quando alguém morre, um filho nasce, chega uma multa ou some um documento. Cada passo traz a lei ou a página oficial de onde saiu, o tipo do prazo e a data em que a gente conferiu.</p>
-        <p>Os guias do site são <b>gratuitos</b> e o conteúdo é livre, sob CC BY-SA 4.0. O app Acervo guarda a papelada no celular e transforma cada guia em pendências com data; nele, <b>tudo é grátis, menos a sincronização entre aparelhos</b>.</p>
+        <p>Os guias do site são <b>gratuitos</b> e o conteúdo é livre, sob <span class="inteiro">CC BY-SA 4.0</span>. O app Acervo guarda a papelada no celular e transforma cada guia em pendências com data; nele, <b>tudo é grátis, menos a sincronização entre aparelhos</b>.</p>
       </section>
       <section>
         <h2>O que o Acervo não é</h2>
@@ -83,4 +83,6 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
   .caixa-lado p{margin:0;font-size:15.5px;line-height:1.55}
 }
 p{color:#33363D;line-height:1.65}
+/* o nome da licença não se parte no hífen */
+.inteiro{white-space:nowrap}
 </style>
