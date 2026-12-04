@@ -31,14 +31,22 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .fonte.lido .f-ico{background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
 .fonte.orientacao .f-ico{border:2px solid var(--ambar)}
 .f-data{color:var(--fraco-mais)}
-@media (min-width:641px){.f-data{margin-left:6px;padding-left:12px;border-left:1px solid var(--linha)}}
+/* a divisória antes da data mora no vão (pseudo a 11 px da data) e a linha da fonte recorta só na horizontal: quando a
+   data quebra e abre a linha de baixo, a divisória fica fora do recorte e some (no #73 ela abria a linha, "│ consultada
+   em", achado da revisão geral de 04/12/2026). A folga de 6 px de cada lado deixa inteiro o anel de foco do link
+   (3 px + 3 px de distância). Fora do trecho da home, que tem contorno e marcador em volta da fonte. */
+@media (min-width:641px){
+  .passos:not(.tr-passos) .fonte{overflow-x:clip;padding-inline:6px;margin-inline:-6px}
+  .passos:not(.tr-passos) .fonte > .cola{margin-right:16px}
+  .passos:not(.tr-passos) .f-data{position:relative}
+  .passos:not(.tr-passos) .f-data::before{content:"";position:absolute;left:-11px;top:3px;bottom:3px;width:1px;background:var(--linha)}
+}
 /* No guia o cartão é de coluna única em toda largura: o título e o prazo no topo (o prazo no canto direito), o texto
    até a borda do cartão e a linha complementar embaixo. Até 04/12/2026 o computador tinha 2 colunas, com "Onde fazer"
    e a fonte numa coluna de até 300 px à direita (parte 52); ela pediu coluna única na revisão dos guias (parte 61).
    O trecho do "Por que confiar" da home já era de coluna única (index.astro) e fica como ela aprovou, sem o fio
    e a divisória da linha complementar. */
 .tr-passos .p-pe{padding-top:0;border-top:0}
-.tr-passos .f-data{margin-left:0;padding-left:0;border-left:0}
 @media (max-width:640px){
   .passo{grid-template-columns:1fr;gap:12px;padding:22px 20px 20px}
   /* celular: o prazo e o selo sempre embaixo do título, à esquerda, em todo passo (antes, título curto deixava o

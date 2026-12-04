@@ -63,3 +63,16 @@ test("colaComum", () => {
   assert.equal(colaComum("Consumidor.gov.br"), false);
   assert.equal(colaComum("desproporcionalmente"), false);
 });
+
+test("título (h1 a h4) cola com teto próprio; palavra longa fora da tabela cola; penúltima com hífen não parte", () => {
+  const N2 = N;
+  assert.equal(colar("<h1>Como fazer testamento</h1>").html, `<h1>Como fazer${N2}testamento</h1>`);
+  assert.equal(colar("<h2>O que é guarda compartilhada</h2>").html, `<h2>O que é guarda${N2}compartilhada</h2>`);
+  assert.equal(colar("<h1>Aposentadoria por incapacidade permanente</h1>").colas, 0); // par de 23 passa do teto do h1
+  assert.equal(colar("<p>Não muda o dono nem as responsabilidades.</p>").html, `<p>Não muda o dono nem as${N2}responsabilidades.</p>`);
+  assert.equal(colar("<td>Não muda o dono nem as responsabilidades.</td>").colas, 0); // na tabela o teto segue 14
+  assert.equal(colar("<p>Ela não é mandada por e-mail comum.</p>").html, `<p>Ela não é mandada por <sem-quebra>e-mail</sem-quebra>${N2}comum.</p>`);
+  assert.equal(colar("<h3>Reclamar no consumidor.gov.br</h3>").html, `<h3>Reclamar no${N2}consumidor.gov.br</h3>`);
+  assert.equal(colar("<td>Reclamar no consumidor.gov.br</td>").colas, 0); // na tabela, endereço fica como está
+  assert.equal(colar("<h3>Requerimento do seguro-desemprego</h3>").html, `<h3>Requerimento do${N2}<sem-quebra>seguro-desemprego</sem-quebra></h3>`);
+});
