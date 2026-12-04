@@ -37,7 +37,7 @@
 | Antes | Depois (04/12/2026) |
 |---|---|
 | Botão padrão com contorno 1,5 px `no` e fundo `papel` | Sem contorno: secundário em `no-claro` com texto `no-escuro`; no site, no máximo um principal `no` cheio à vista; no app, só o + é cheio |
-| Exemplo anotado do "Por que confiar": o cartão do passo com 4 notas ao lado | Um documento de verdade em modelo fictício, com o marcador numerado em cada campo e linha reta até a nota |
+| Exemplo anotado do "Por que confiar": o cartão do passo com 4 notas ao lado | O começo de um guia de verdade, como ele está na página dele (`DECISOES.md` parte 50). O documento em modelo fictício das escolhas E01 e E02 saiu no mesmo dia: ela leu como tela do app |
 | Números do "Por que confiar" numa fila com divisória | Cada número num cartão, com ícone à mão em cima |
 
 ## 1. Direção
@@ -185,8 +185,8 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 - **Chamada pro app:** bloco `fosco` raio 20, desenho num quadro `papel`, título Inter 700 20 px, uma frase e um botão secundário (no `fosco`, em `no-claro-2`). Nunca link solto de texto; oferece o app sem pressionar.
 - **Barra de abas do app:** Central, Guias, Ficha, Ajustes; ícones à mão de 22 a 26 px. Ativa com o ícone sobre uma pílula `no-claro` de 52 por 30 e rótulo `no-escuro` (forma, não só cor); inativa com ícone e rótulo em `fraco`. A aba Ficha usa um coração com linha de batimento, desenhado à mão em 26 px como os outros, com o rótulo "Ficha" sempre visível: nunca um +, que se confunde com o botão de criar, e nunca o coração sozinho, que se lê como "favoritos" (30/11/2026). A barra fica visível nas telas de dentro (guia, pendência, Documentos).
 - **Por que confiar** (início do site, 04/12/2026): quatro partes, nesta ordem.
-  1. **Números em cartões** (C09, C33): cada número num cartão `card`, contorno `linha`, raio 16, com um ícone à mão de 24 a 28 px em cima, o número em Rubik 600 tabular e o rótulo embaixo, em Inter. Só número que o próprio site conta (guias, passos, passos com a fonte lida, anúncios).
-  2. **Exemplo anotado** (E01, E02): um documento de verdade de um guia, em modelo fictício: sem nome, número ou rosto de pessoa, sem brasão, com "Modelo" escrito no topo. Desenhado em linha reta (contorno `tinta` 1,5 sobre `papel`), com o texto dos campos em Inter, nítido. Em cada campo que importa, o marcador numerado; dele sai uma linha reta de 1,5 px `no` até a nota, que repete o número e diz numa frase curta o que o campo quer dizer. De 4 a 6 notas. No celular a linha sai: o marcador fica no campo e as notas viram a lista numerada embaixo, com o mesmo círculo. Documento sugerido: a certidão de nascimento, do guia do bebê, que já dá o exemplo de hoje.
+  1. **Números em cartões** (C09, C33): cada número num cartão `card`, contorno `linha`, raio 16, com um ícone à mão de 24 a 28 px em cima, o número em Rubik 600 tabular e o rótulo embaixo, em Inter. Só número que o próprio site conta (guias, passos, passos com a fonte lida, passos com prazo escrito em lei). Nada de "0 anúncios": a promessa é parceria sempre escrita (`DECISOES.md` parte 51).
+  2. **Trecho de um guia** (04/12/2026, `DECISOES.md` parte 50): o começo de um guia de verdade, como ele está na página dele, nunca uma tela que pareça do app. Título do guia com link, a linha "Fonte oficial em cada passo" com a data da conferência, o título da primeira seção e os 2 primeiros passos com o marcador numerado, o selo, o texto e a fonte lida com a data. Mesmo componente do passo do guia (`Passo.astro`), com os dados do guia lidos no build, então o trecho nunca fica diferente da página. Guia escolhido: o mais aberto no Search Console (o do cartão do SUS, de 29/11 a 02/12/2026). Se o guia escolhido não tiver passo com prazo, o trecho prova a fonte e a data, não o prazo.
   3. **Compromissos** (C24, C35, E16): um cartão com 2 ou 3 promessas, cada uma com um desenho pequeno à mão ao lado (seção 8), o título no jeito "X, não Y" ("A lei, não o achismo") e uma frase. Promessa com número de verdade traz o número grande, em Rubik 600, como os 28 e 30 dias da E16; sem número que se confira, fica só o texto. O que já se cumpre leva o visto verde e o link pra prova (a norma, Como conferimos).
   4. **Botão secundário** no fim: "Como a gente confere cada guia".
 
@@ -285,6 +285,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - **Botão azul cheio dentro do app** (29/11): pesado demais; virou contorno, só o + segue cheio. Em 04/12/2026 o contorno virou o secundário sem contorno; no app, o + segue o único cheio.
 - **Botão de contorno** (29/11 a 04/12/2026): virou o secundário sem contorno, pelas escolhas C28 e C30.
 - **Exemplo anotado no cartão do passo, com 4 notas ao lado** (03/12/2026): "TERRIVEL". Os diagramas de componente de site (anatomia) também ficaram de fora.
+- **Documento anotado em modelo fictício no "Por que confiar"** (E01 e E02, certidão de nascimento, 04/12/2026): ela leu como tela do app; ali o que prova a confiança é o guia (`DECISOES.md` parte 50).
 - **Vermelho no prazo da lei** (29/11): é cor de alarme.
 - **Ponto médio como separador** (29/11): lido como cara de IA.
 - **Botão flutuante preto** (V1): vetado pela regra de botão sem preto (24/11).
