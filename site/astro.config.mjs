@@ -5,6 +5,6 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://acervodocs.com",
   trailingSlash: "never",
-  build: { format: "file" },
+  build: { format: "file", inlineStylesheets: "always" },
   vite: { server: { fs: { allow: [".."] } } },
 });
