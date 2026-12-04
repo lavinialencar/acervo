@@ -671,6 +671,7 @@ Pedido dela: "bora fechar a página home ... Sobe as animações que era pra ...
    5. Privacidade: as listas usam a bolinha azul e o vão das listas de O app (4); "R$", "AES-256-GCM", "crash report" e "e-mail" não quebram no meio.
    6. 404 e busca vazia: "Ver todos os guias" com seta, como todo botão (15).
    7. Menu: Prazos, O app e Como conferimos ganham a marca de página atual. Nunca ganhavam, porque o caminho chega como "/prazos.html" com o build em arquivo.
+   8. Itens 19 e 20 do checklist (que passou a ter 20 itens depois da home fechada, parte 59): no guia, o título da linha do tempo sai da coluna ao lado da calculadora e ganha a largura toda, com a calculadora embaixo (57 dos 62 cabem numa linha de 1000 a 1920 px; os 5 de título longo ficam pra ela); em O app, o título de cada recurso de "Tudo o que o app faz" ganha uma linha própria, com texto e tela embaixo, lado a lado. O título do topo de O app fica em 2 linhas ao lado do celular, o mesmo desenho do topo da home. Item 20: nenhuma legenda longe do que descreve nas 13 páginas.
 3. **Não corrigido, pede escolha dela:** listado no PR, cada uma com 2 opções e print. O cartão do passo em 2 colunas a partir de 1100 px ficou nessa lista mesmo sendo o item 3, porque a parte 52 decidiu manter as 2 colunas. A faixa de contato de Como conferimos continua no fim, como a parte 52 decidiu.
 4. **Conferido na prévia:** ver o PR.
 

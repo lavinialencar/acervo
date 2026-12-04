@@ -192,7 +192,7 @@ const dados = [
         <section id="linha" class="linha" aria-labelledby="linha-t">
           {/* sem calculadora, a nota não fica sozinha numa coluna ao lado do título: desce pra baixo dos cartões,
               junto da legenda dos selos (itens 3 e 4 do checklist, revisão de 04/12/2026) */}
-          <div class={calcula ? "linha-cab" : "linha-cab so-titulo"}>
+          <div class="linha-cab">
             <h2 id="linha-t">{g.linha.titulo}</h2>
             {calcula && (
               <div class="calc nao-imprime">

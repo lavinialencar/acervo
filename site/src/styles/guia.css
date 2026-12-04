@@ -78,9 +78,10 @@
 .pressa a:hover svg{transform:translateX(3px)}
 
 /* prazos em cartões (M7, DESIGN.md seção 7): um cartão por prazo, na ordem do tempo, o tempo em número grande */
-.linha-cab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:28px}
+/* título na largura toda e numa linha, a calculadora embaixo dele (item 19 do checklist, 04/12/2026: com a calculadora
+   ao lado, "A linha do tempo, a partir do primeiro dia de afastamento" ficava em 2 linhas numa coluna de 588 de 1072 px) */
+.linha-cab{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin-bottom:28px}
 .linha-cab h2{font-size:clamp(26px,3vw,36px)}
-.linha-cab.so-titulo{grid-template-columns:1fr}
 .calc label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1.5px solid #CFD1D8;border-radius:12px;padding:11px 14px;width:100%;max-width:240px;font-variant-numeric:tabular-nums}
 .calc input:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
