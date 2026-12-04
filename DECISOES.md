@@ -645,6 +645,13 @@ Ela respondeu no chat do coordenador "Pode seguir" à pergunta "Sigo as 3 recome
 6. **Número junto da palavra:** na lista e na página, o espaço entre um número e a palavra seguinte ("2 dias", "R$ 164", "art. 289") não quebra.
 7. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 58: o alvo do trecho sem número no computador, a parceria em 3 linhas e os números em cartão sem negrito
+1. **Alvo sem número (a partir de 1000 px):** "talvez não precise do número, agora que tem essa linhazinha ... o número que tá em cima da informação, que no caso é do lado esquerdo, no PC, eu acho que ela pode sair ... A linha já ficou bem didático." O marcador numerado ao lado do alvo some; o contorno de 1,5 px em `no` fica, e o fio sai da borda direita do contorno (começa no meio do traço, então encosta sem fresta e nunca entra no vão de 3 px). As notas da direita continuam com o número, e passar o mouse no alvo ou na nota continua acendendo o fio. Abaixo de 1000 px nada muda: sem fio, o número do alvo é o que liga à nota, então ele continua no HTML.
+2. **Nota na altura exata do alvo:** sem o número, o alvo tem altura quebrada (21,6 px), e o arredondamento de uma nota se somava no da seguinte (a nota 3 ficava 1,7 px acima do alvo a 1100 px). Agora cada nota é medida já com as de cima no lugar.
+3. **Parceria em 3 linhas (a partir de 900 px):** quebra depois de "no fim,": "Se um guia indicar um serviço, ele aparece no fim," / "marcado como parceria." / "O passo a passo nunca depende dele." ("até onde vai marcado, já poderia ter quebrado para baixo a linha ... para dar um respiro entre o botão"). A coluna do texto encolhe pra frase mais longa que sobra ("Se alguma mudou, o guia é revisto e ganha data nova.") e o vão até os botões cresce igual nas 3. No celular a quebra cai onde couber.
+4. **Números em cartão sem negrito, em teste:** "Tira o negrito deles, vamos dar uma testada". Os 4 números (guias, passos, passos com fonte lida, passos com prazo em lei) passam pra Rubik 400 no mesmo tamanho; a home carrega só a Rubik 400 latina pra isso. O 297 dentro da promessa não muda.
+5. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

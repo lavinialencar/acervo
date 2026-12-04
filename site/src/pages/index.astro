@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+// a Rubik 400 só nos números em cartão do "Por que confiar"; o resto do site usa só a 600 (Base.astro)
+import "@fontsource/rubik/latin-400.css";
 import Desenho from "../components/Desenho.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import Momentos from "../components/Momentos.astro";
@@ -128,7 +130,7 @@ const dados = [
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="sacola" /></span>
         <div class="p-txt">
           <h3>Parceria sempre escrita</h3>
-          <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim, marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
+          <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim,</span> <span class="fr">marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
         </div>
         <a class="botao p-prova" href="/sobre#parceria">Sobre o Acervo<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </li>
@@ -183,9 +185,11 @@ const dados = [
   });
 
   // Por que confiar, do computador em diante (1000 px): cada nota desce até a altura do seu alvo e um fio reto liga
-  // o marcador do alvo ao da nota. Nota que não cabe na altura do alvo é empurrada pra baixo e o fio faz um cotovelo
-  // em ângulo reto; quanto mais baixo o alvo, mais à esquerda fica o cotovelo, então um fio nunca cruza o outro.
+  // o contorno do alvo ao marcador da nota. Nota que não cabe na altura do alvo é empurrada pra baixo e o fio faz um
+  // cotovelo em ângulo reto; quanto mais baixo o alvo, mais à esquerda fica o cotovelo, então um fio nunca cruza o outro.
   // Só a coluna das notas se mexe: os alvos ficam onde estão, então medir de novo dá o mesmo desenho.
+  // Desde 04/12/2026 o alvo não tem número aqui (pedido dela: "A linha já ficou bem didático"): o fio sai da borda
+  // direita do contorno. O número continua no HTML, escondido, porque abaixo de 1000 px é ele que liga o alvo à nota.
   const fig = document.querySelector<HTMLElement>("figure.trecho");
   const fios = fig?.querySelector<SVGSVGElement>(".tr-fios");
   const colNotas = fig?.querySelector<HTMLOListElement>(".tr-notas");
@@ -193,10 +197,17 @@ const dados = [
   const largo = window.matchMedia("(min-width: 1000px)");
   if (fig && fios && colNotas && esquerda) {
     const notas = [...colNotas.querySelectorAll<HTMLLIElement>("li[data-n]")];
+    // número da nota → a parte contornada do alvo (o primeiro filho do .an-alvo, que leva o contorno)
     const alvos = new Map<string, HTMLElement>();
-    fig.querySelectorAll<HTMLElement>(".an-m").forEach((m) => alvos.set(m.textContent!.trim(), m));
+    fig.querySelectorAll<HTMLElement>(".an-alvo").forEach((caixa) => {
+      const n = caixa.querySelector(".an-m")?.textContent?.trim();
+      const contornado = caixa.firstElementChild as HTMLElement | null;
+      if (n && contornado) alvos.set(n, contornado);
+    });
     const ns = "http://www.w3.org/2000/svg";
-    const ESPACO = 16; // o mesmo vão entre notas da coluna
+    // o fio começa no meio do traço do contorno (3 px fora da caixa, 1,5 px de largura, que a tela comum arredonda pra
+    // 1 px): encosta sempre, sem fresta, e nunca entra no vão entre o contorno e o texto
+    const meioDoContorno = (el: HTMLElement) => { const s = getComputedStyle(el); return parseFloat(s.outlineOffset) + parseFloat(s.outlineWidth) / 2; };
     const nitido = (v: number) => Math.round(v) + 0.5; // linha de 1 px sem borrar
 
     const desenha = () => {
@@ -204,19 +215,17 @@ const dados = [
       fios.replaceChildren();
       if (!largo.matches) return;
       const F = fig.getBoundingClientRect();
-      let baseAnterior = colNotas.getBoundingClientRect().top - F.top - ESPACO;
+      // uma nota por vez, de cima pra baixo: a posição natural de cada uma já é medida com as de cima no lugar, então o
+      // arredondamento de uma não se soma no da seguinte (o alvo sem número tem altura quebrada, tipo 21,6 px)
       for (const li of notas) {
         const alvo = alvos.get(li.dataset.n!);
         const marca = li.querySelector<HTMLElement>(".marcador");
         if (!alvo || !marca) continue;
         const a = alvo.getBoundingClientRect();
-        const topoLi = li.getBoundingClientRect().top - F.top;
-        const meioMarca = marca.getBoundingClientRect().top - F.top + marca.offsetHeight / 2 - topoLi;
-        const natural = baseAnterior + ESPACO;
-        const quer = a.top - F.top + a.height / 2 - meioMarca;
-        const topo = Math.max(quer, natural);
-        li.style.marginTop = `${Math.round(topo - natural)}px`;
-        baseAnterior = topo + li.offsetHeight;
+        const natural = li.getBoundingClientRect().top;
+        const m = marca.getBoundingClientRect();
+        const quer = a.top + a.height / 2 - (m.top + m.height / 2 - natural);
+        if (quer > natural) li.style.marginTop = `${(quer - natural).toFixed(2)}px`;
       }
       const xEsq = esquerda.getBoundingClientRect().right - F.left;
       const xNotas = colNotas.getBoundingClientRect().left - F.left;
@@ -226,7 +235,7 @@ const dados = [
         if (!alvo || !marca) continue;
         const a = alvo.getBoundingClientRect();
         const b = marca.getBoundingClientRect();
-        const x1 = Math.round(a.right - F.left + 6);
+        const x1 = Math.round(a.right - F.left + meioDoContorno(alvo));
         const y1 = nitido(a.top - F.top + a.height / 2 - 0.5);
         const x2 = Math.round(b.left - F.left - 7);
         const y2 = nitido(b.top - F.top + b.height / 2 - 0.5);
@@ -250,8 +259,8 @@ const dados = [
       li.addEventListener("mouseenter", () => largo.matches && acende(li.dataset.n!));
       li.addEventListener("mouseleave", () => acende(null));
     });
-    alvos.forEach((m, n) => {
-      const caixa = m.closest<HTMLElement>(".an-alvo");
+    alvos.forEach((contornado, n) => {
+      const caixa = contornado.closest<HTMLElement>(".an-alvo");
       caixa?.addEventListener("mouseenter", () => largo.matches && acende(n));
       caixa?.addEventListener("mouseleave", () => acende(null));
       caixa?.addEventListener("focusin", () => largo.matches && acende(n));
@@ -300,8 +309,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .prova-n div{container-type:inline-size;display:flex;flex-direction:column;gap:10px;background:var(--fosco);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 24px}
 .p-ic{order:-2;display:block;width:26px;height:26px;color:var(--no);margin-bottom:8px}
 .p-ic svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-/* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga */
-.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:600;font-size:clamp(34px,30cqi,64px);line-height:.9;letter-spacing:-.04em;color:var(--tinta);font-variant-numeric:tabular-nums}
+/* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga.
+   Sem negrito, Rubik 400 no mesmo tamanho (teste pedido por ela em 04/12/2026: "Tira o negrito deles") */
+.prova-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(34px,30cqi,64px);line-height:.9;letter-spacing:-.04em;color:var(--tinta);font-variant-numeric:tabular-nums}
 .prova-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
 .prova-nota{margin:20px 0 40px;color:var(--fraco);font-size:15px}
 
@@ -355,6 +365,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .trecho :global(.p-corpo){display:block}
   .trecho :global(.p-pe){margin-top:18px;flex-direction:column;align-items:flex-start;gap:12px;padding-left:0;border-left:0}
   .trecho :global(.fonte > .an-alvo:last-child){flex-basis:100%}
+  /* o alvo fica só com o contorno, sem o número ao lado: o fio já mostra a nota (pedido dela em 04/12/2026, "talvez
+     não precise do número, agora que tem essa linhazinha"). As notas da direita continuam com o número. */
+  .trecho :global(.an-m){display:none}
 }
 @media (min-width:1000px) and (prefers-reduced-motion:reduce){.trecho :global(.tr-fios path){transition:none}}
 
@@ -365,7 +378,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    e o texto das 3 quebra no mesmo ponto. Quebra antes do link aceita por ela só aqui, igual nas 3. */
 /* 04/12/2026, segundo pedido: uma frase por linha no computador ("se alguma mudou, aí já pode quebrar para a linha de
    baixo"), a coluna do texto na largura da frase mais longa e um vão maior antes dos botões, igual nas 3 (exceção dela
-   à regra do texto até a borda, só aqui). No celular a quebra cai onde couber. */
+   à regra do texto até a borda, só aqui). No celular a quebra cai onde couber.
+   Terceiro pedido, no mesmo dia: a parceria quebra depois de "no fim," ("para dar um respiro entre o botão"); a coluna
+   do texto encolhe pra frase mais longa que sobra e o vão até os botões cresce igual nas 3. */
 .promessas{list-style:none;margin:20px 0 0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:112px minmax(0,max-content) minmax(48px,1fr) max-content;column-gap:0}
 .promessas li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding:26px 0}
 .p-txt{grid-column:2;padding-left:24px}
