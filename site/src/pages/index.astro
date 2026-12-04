@@ -214,7 +214,6 @@ const dados = [
       notas.forEach((li) => (li.style.marginTop = ""));
       fios.replaceChildren();
       if (!largo.matches) return;
-      const F = fig.getBoundingClientRect();
       // uma nota por vez, de cima pra baixo: a posição natural de cada uma já é medida com as de cima no lugar, então o
       // arredondamento de uma não se soma no da seguinte (o alvo sem número tem altura quebrada, tipo 21,6 px)
       for (const li of notas) {
@@ -227,6 +226,10 @@ const dados = [
         const quer = a.top + a.height / 2 - (m.top + m.height / 2 - natural);
         if (quer > natural) li.style.marginTop = `${(quer - natural).toFixed(2)}px`;
       }
+      // A figura só é medida agora, com as notas no lugar. Pôr a margem nas notas faz a figura crescer, e com a página
+      // carregada já rolada abaixo dela o navegador corrige a rolagem (ancoragem) no meio da conta: medida tirada antes
+      // fica velha e todos os fios saíam uns 67 px acima dos alvos (print dela em 04/12/2026, "oxi ta certo isso aqui").
+      const F = fig.getBoundingClientRect();
       const xEsq = esquerda.getBoundingClientRect().right - F.left;
       const xNotas = colNotas.getBoundingClientRect().left - F.left;
       for (const li of notas) {
