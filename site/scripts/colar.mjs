@@ -15,8 +15,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const BLOCOS = new Set(["p", "li", "summary", "label", "td", "th", "dd", "dt", "figcaption", "blockquote"]);
 // Elemento inline que a folha de estilo põe em linha própria (flex, block): o .botao, o "Onde fazer"
-// (.onde), a data da fonte (.f-data) e quem leva a classe "cola".
-const CLASSE_BLOCO = /(?:^|\s)(?:m-t|m-fonte|botao|onde|f-data|cola)(?:\s|$)/;
+// (.onde), a data da fonte (.f-data), o título e o resumo do cartão da lista de guias (.lg-t, .lg-r: "DASN-/Simei"
+// partia no hífen, 04/12/2026) e quem leva a classe "cola".
+const CLASSE_BLOCO = /(?:^|\s)(?:m-t|m-fonte|botao|onde|f-data|lg-t|lg-r|cola)(?:\s|$)/;
 const VAZIOS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const NBSP = "\u00a0";
 const ABRE = "<sem-quebra>", FECHA = "</sem-quebra>"; // elemento próprio: nenhuma regra de CSS por tag o pega

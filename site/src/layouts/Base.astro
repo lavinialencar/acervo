@@ -3,6 +3,9 @@
 // A Inter vem numa fonte variável só (um arquivo de 48 KB no lugar de um por peso, 23 KB cada): mesmo desenho, menos
 // bytes e menos pedidos antes do primeiro texto. A @fontsource/inter fica no projeto pras imagens geradas (og.ts).
 import "@fontsource-variable/inter/wght.css";
+// Rubik 400 só nos números grandes de contagem (sem negrito, pedido dela em 04/12/2026): o navegador baixa o arquivo
+// só na página que usa esse peso
+import "@fontsource/rubik/latin-400.css";
 import "@fontsource/rubik/latin-600.css";
 import "../styles/global.css";
 import Topo from "../components/Topo.astro";

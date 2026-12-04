@@ -76,7 +76,7 @@ const carteira = [
         <div class="mini">
           <p class="mini-t">Registrar o bebê no cartório</p>
           <p class="mini-f">Lei 6.015/1973, art. 50</p>
-          <p class="mini-d num">Até 04/12/2026, faltam 4 dias <span class="selo legal">prazo da lei</span></p>
+          <p class="mini-d num">Até 04/12/2026, faltam&nbsp;4&nbsp;dias <span class="selo legal">prazo da lei</span></p>
           <div class="mini-b"><span>Marcar concluída</span><span>Adiar 7 dias</span></div>
         </div>
       </div>
@@ -94,7 +94,7 @@ const carteira = [
           <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
           <div class="mg-barra"><i></i></div>
           <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b>Licença-paternidade</b><span>Feito</span></span></div>
-          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b>Registrar no cartório</b><span class="num">Até 04/12, faltam 4 dias</span><span class="selo legal">prazo da lei</span></span></div>
+          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b>Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span></span></div>
           <div class="passo"><span class="pz"><b class="num">30</b><span>dias</span></span><span class="pc"><b>Incluir no plano de saúde</b><span class="num">Até 19/12</span><span class="selo legal">prazo da lei</span></span></div>
         </div>
       </div>
@@ -141,8 +141,8 @@ const carteira = [
       </div>
       <div class="rec-ilu" aria-hidden="true">
         <ul class="mini-docs mini-cal" role="list">
-          <li><span class="dia num">14<small>dez</small></span><b>Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
-          <li><span class="dia num">29<small>dez</small></span><b>Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
+          <li><span class="dia num">04<small>dez</small></span><b>Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
+          <li><span class="dia num">19<small>dez</small></span><b>Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
         </ul>
       </div>
     </article>
@@ -167,7 +167,7 @@ const carteira = [
   <section class="miolo promessas-app" aria-labelledby="pro-t">
     <h2 id="pro-t">O que o Acervo promete</h2>
     <ul class="pro-lista" role="list">
-      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no aparelho, num banco local. <b>Sem conta, sem e-mail, sem senha.</b> Os guias, os avisos e a cópia funcionam sem internet.</p></li>
+      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no aparelho, num banco local. <b>Sem conta, sem <sem-quebra>e-mail</sem-quebra>, sem senha.</b> Os guias, os avisos e a cópia funcionam sem internet.</p></li>
       <li><h3>Nada de rastreio</h3><p>Sem ferramenta de análise. O app <b>não manda nada pra internet</b>, a não ser na sincronização, quando você liga.</p></li>
       <li><h3>Grátis e de código aberto</h3><p><b>Tudo é grátis</b>, menos a sincronização entre aparelhos. O código é aberto, sob a licença GPL-3.0.</p></li>
       <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Mostra a regra, o prazo e a fonte.</p></li>
@@ -294,7 +294,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-b span{border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
 .promessas-app{margin-top:90px}
 .pro-lista{list-style:none;margin:28px 0 0;padding:6px 26px;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-.pro-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:20px 0;border-bottom:1px solid var(--linha)}
+/* align-content:start: o item da linha mais baixa não espalha a sobra entre título e texto (o texto de "Nada de rastreio"
+   ficava 15 px mais longe do título que o do vizinho; item 5 do checklist, 04/12/2026) */
+.pro-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);align-content:start;column-gap:14px;padding:20px 0;border-bottom:1px solid var(--linha)}
 .pro-lista li:nth-last-child(-n+2){border-bottom:0}
 .pro-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:9px}
 .pro-lista h3{grid-column:2;font-size:19px;margin-bottom:6px}

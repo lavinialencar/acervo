@@ -21,4 +21,8 @@ import { comMarca } from "../data/titulo";
 .texto .resumo{background:var(--fosco-forte);border-radius:16px;padding:20px 24px}
 @media (max-width:640px){.texto .resumo{padding:16px 18px}}
 .texto .resumo p:last-child{margin:0}
+/* listas na bolinha azul e no vão das listas de O app, não na bolinha preta do navegador (item 4 do checklist, 04/12/2026) */
+.texto ul{list-style:none;margin:12px 0 16px;padding:0;display:flex;flex-direction:column;gap:8px}
+.texto ul li{position:relative;padding-left:22px}
+.texto ul li::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--no)}
 </style>

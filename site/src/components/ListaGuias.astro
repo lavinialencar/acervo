@@ -4,6 +4,9 @@ import { categoriaPorSlug } from "../data/categorias";
 import { dataBR } from "../data/tipos";
 interface Props { lista: GuiaSite[]; semCategoria?: boolean }
 const { lista, semCategoria = false } = Astro.props;
+// Lista longa mostra o item curto (item 13 do checklist, 04/12/2026): no cartão, só a primeira frase do resumo; o resumo
+// inteiro abre no guia e continua no data-busca, então o filtro acha a mesma coisa
+const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ"(]|$)/)?.[0] ?? t;
 ---
 <ul class="lg" role="list">
   {lista.map((g) => (
@@ -11,7 +14,7 @@ const { lista, semCategoria = false } = Astro.props;
       <a href={`/guias/${g.slug}`}>
         {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
         <span class="lg-t">{g.pergunta}</span>
-        <span class="lg-r">{g.resumo}</span>
+        <span class="lg-r">{primeiraFrase(g.resumo)}</span>
         <span class="lg-d">Conferido em {dataBR(g.conferidoEm)}</span>
       </a>
     </li>

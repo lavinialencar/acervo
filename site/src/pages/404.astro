@@ -11,7 +11,7 @@ import { guias } from "../guias";
     <div class="t-txt">
       <h1>Essa página não existe</h1>
       <p>Pode ter mudado de endereço. Os {guias.length} guias continuam todos aqui, com prazo e fonte oficial.</p>
-      <a class="botao" href="/guias">Ver todos os guias</a>
+      <a class="botao" href="/guias">Ver todos os guias<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </Base>
@@ -21,5 +21,7 @@ import { guias } from "../guias";
 .t-ds :global(svg){width:84%}
 h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;line-height:1.05}
 p{color:var(--tinta-2);font-size:19px;line-height:1.5;margin:16px 0 26px}
+/* com seta, como todo botão do site (item 15 do checklist, 04/12/2026) */
+.botao svg{flex:none;width:20px;height:20px}
 @media (max-width:640px){.t{grid-template-columns:1fr;gap:28px;padding-block:48px 72px}.t-ds{width:160px;height:160px}}
 </style>
