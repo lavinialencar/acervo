@@ -614,6 +614,15 @@ Ela respondeu no chat do coordenador "Pode seguir" à pergunta "Sigo as 3 recome
 2. **Trecho do SUS:** fica, mesmo com todos os passos no selo "sem prazo".
 3. **Como conferimos:** numa coluna, com a faixa de contato no fim, como está na prévia.
 
+## 04/12/2026, parte 54: o trecho do guia volta a ter os marcadores do "Por que confiar"
+1. **Por quê:** com o trecho do SUS no ar (parte 50), ela mandou o print e perguntou: "oxi, agora isso aqui ta pra que? nao era pra ser tipo uma marcador do porque confiar?". O pedido da parte 50 trocou a certidão pelo trecho e não disse pra manter as notas; sem elas, o trecho virou uma cópia do guia.
+2. **O que muda:** o trecho fica com 1 passo só (o primeiro do guia do cartão do SUS), do jeito que está na página do guia. Quatro partes que provam a confiança ganham contorno no azul `no` e o marcador numerado (o círculo à mão da seção 7, em 26 px) logo ao lado, no fluxo do texto, pra nunca cobrir nada: 1, a linha "Fonte oficial em cada passo" com a data da conferência do guia; 2, o selo do prazo; 3, a norma lida com o link; 4, a data da leitura. Embaixo do passo, as 4 notas numa fileira (4 colunas no computador, 2 no tablet, 1 no celular), com o mesmo marcador.
+3. **As notas descrevem o campo,** nunca a data ou a norma de hoje, pra continuarem certas depois da conferência de segunda. A do selo diz "como aqui" só se o passo do trecho for "sem prazo" (calculado no build).
+4. **As páginas de guia não mudam:** o componente do passo só desenha os marcadores quando a home pede; o HTML das 62 páginas de guia saiu idêntico ao da main.
+5. **Em aberto pra ela ver no print:** o passo mostra o próprio número (1) no círculo grande, e a nota 1 usa o mesmo círculo, menor. Se ela ler o 1 do passo como uma quinta nota, a saída é tirar o número do passo só no trecho.
+6. **DESIGN.md seção 7, parte 2:** ainda diz "os 2 primeiros passos" e que o documento anotado saiu; passa a valer 1 passo com os marcadores. Fica com a sessão de identidade.
+7. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

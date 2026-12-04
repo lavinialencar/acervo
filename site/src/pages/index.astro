@@ -28,7 +28,17 @@ const nLei = todos.filter((p) => p.tipoPrazo === "legal").length;
 // cartão do SUS, o mais aberto no Search Console de 29/11 a 02/12 (3 dos 6 cliques), com o mesmo passo da página do guia.
 const sus = guiaPorSlug("cartao-do-sus-como-tirar");
 const susSecao = sus?.secoes[0];
-const susPassos = sus && susSecao ? susSecao.passos.slice(0, 2).map((p) => resolverPasso(sus, p)) : [];
+// Um passo só, com os marcadores do "Por que confiar" (pedido dela em 04/12/2026: "nao era pra ser tipo uma
+// marcador do porque confiar?"): cada número prende numa parte que prova a confiança, e a nota diz o que ela é.
+// As notas descrevem o campo, nunca a data ou a norma de hoje, pra continuarem certas depois da conferência de segunda.
+const susPassos = sus && susSecao ? susSecao.passos.slice(0, 1).map((p) => resolverPasso(sus, p)) : [];
+const semPrazo = susPassos[0]?.tipoPrazo === "sem_prazo";
+const notasTrecho = [
+  { n: 1, alvo: "Data da conferência do guia", txt: "Quando as fontes do guia foram conferidas. Toda segunda elas são abertas de novo, e se algo mudou o guia ganha data nova." },
+  { n: 2, alvo: "Selo do prazo", txt: `O peso do passo: prazo da lei, regra do órgão ou recomendação. Quando não tem prazo, o selo avisa${semPrazo ? ", como aqui" : ""}.` },
+  { n: 3, alvo: "Fonte lida", txt: "A norma de onde o passo saiu, com o link pra você conferir. Passo sem lei lida avisa que é orientação." },
+  { n: 4, alvo: "Data da leitura", txt: "O dia em que a gente abriu essa fonte e leu." },
+];
 const susTotal = sus ? sus.secoes.reduce((t, x) => t + x.passos.length, 0) : 0;
 const milhar = (n: number) => n.toLocaleString("pt-BR");
 // As mesmas páginas oficiais que a conferência de segunda-feira abre (fontes.json, linksUnicos).
@@ -87,13 +97,18 @@ const dados = [
       <figure class="trecho">
         <div class="tr-cab">
           <a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a>
-          <p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p>
+          <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
         </div>
         <p class="tr-sec">{susSecao.titulo}</p>
         <ol class="passos tr-passos" role="list">
-          {susPassos.map((p, i) => <Passo p={p} n={i + 1} />)}
+          {susPassos.map((p, i) => <Passo p={p} n={i + 1} an={{ selo: 2, fonte: 3, data: 4 }} />)}
         </ol>
-        <figcaption>Os {susPassos.length} primeiros dos {susTotal} passos do <a href={`/guias/${sus.slug}`}>guia do cartão do SUS</a>, do jeito que estão nele.</figcaption>
+        <ol class="tr-notas" role="list">
+          {notasTrecho.map((x) => (
+            <li><span class="marcador" aria-hidden="true">{x.n}</span><p><span class="vis">{x.n}, {x.alvo}: </span>{x.txt}</p></li>
+          ))}
+        </ol>
+        <figcaption>O primeiro dos {susTotal} passos do <a href={`/guias/${sus.slug}`}>guia do cartão do SUS</a>, do jeito que está nele.</figcaption>
       </figure>
     )}
 
@@ -216,6 +231,22 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .tr-sec{margin:36px 0 0;max-width:none;font-family:var(--ft);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--tinta)}
 .tr-passos{margin-top:18px}
 .trecho figcaption{margin-top:18px;font-size:14px;color:var(--fraco);line-height:1.5}
+/* os marcadores do "Por que confiar": a parte que prova a confiança ganha contorno no azul e o marcador numerado
+   (o círculo à mão da seção 7, menor) preso no canto; as notas ficam numa fileira embaixo do passo, com o mesmo número */
+.trecho :global(.an-alvo){display:inline-flex;align-items:center;gap:10px;max-width:100%}
+.trecho :global(.an-alvo > :first-child){outline:1.5px solid var(--no);outline-offset:3px;border-radius:6px}
+.trecho :global(.an-m){width:26px;height:26px;font-size:13.5px}
+.trecho :global(.an-m)::after{inset:-4px}
+.trecho :global(.fonte){gap:10px 8px}
+.tr-conf-w{margin:16px 0 0 4px;max-width:calc(100% - 4px)}
+.tr-conf-w .tr-conf{margin:0}
+.tr-notas{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px}
+.tr-notas li{display:flex;gap:14px;align-items:flex-start}
+.tr-notas .marcador{width:30px;height:30px;font-size:15px;margin-top:1px}
+.tr-notas .marcador::after{inset:-4.5px}
+.tr-notas p{margin:0;max-width:none;font-size:15px;line-height:1.5;color:var(--tinta-2)}
+@media (max-width:999px){.tr-notas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tr-notas{grid-template-columns:1fr;gap:16px}}
 
 /* os compromissos: um cartão, cada um com o desenho num quadro fosco, o título curto, o número
    quando o site confere um, e a prova com o visto verde */
