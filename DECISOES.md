@@ -608,11 +608,16 @@ Sessão de identidade, com as respostas dela aos painéis C (03/12: "c09, c33, c
 4. **O que fica em 2 colunas:** o cartão do passo do guia a partir de 1100 px, porque a direita tem conteúdo ("Onde fazer" e a fonte). A coluna do texto deixa de usar a medida: vira `1fr` e a da direita vai até 300 px. A 1280 px as larguras ficam iguais às de hoje (602 e 300 px); a 1100 px o texto perde 19 px.
 5. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 53: decisões dela sobre o #59 ("Pode seguir")
+Ela respondeu no chat do coordenador "Pode seguir" à pergunta "Sigo as 3 recomendações e junto o #59 e depois o #60?".
+1. **Quem controla os dados:** o nome da empresa entra só na política de privacidade, na seção "Quem cuida dos dados", como controladora (LGPD, art. 9º, III): "A controladora dos dados do Acervo é a Lavs Criação e Tecnologia Ltda.", com o contato@acervodocs.com. Sem CNPJ e sem endereço. JSON-LD, Sobre o Acervo, rodapé, llms.txt e o /app seguem sem a empresa: no site servido, "Lavs" aparece só em /privacidade. Fecha o item 4 das decisões abertas.
+2. **Trecho do SUS:** fica, mesmo com todos os passos no selo "sem prazo".
+3. **Como conferimos:** numa coluna, com a faixa de contato no fim, como está na prévia.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
 3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora.
-4. **Quem controla os dados (parte 51):** pôr o nome da empresa só na política de privacidade, como controladora, e o nome com o CNPJ onde a sincronização paga é oferecida, ou seguir sem. Decisão dela.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
