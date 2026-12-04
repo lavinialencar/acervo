@@ -10,4 +10,5 @@ export const setaVolta = `<path d="M19.2 12.1c-4.6-.1-9.4.1-14.1-.1M10.9 6.2c-1.
 
 // Número nunca fica no fim da linha longe da palavra que vem depois ("2 dias", "R$ 164", "art. 289"): o espaço
 // entre eles vira não separável. Nada visível muda; busca e cópia continuam iguais.
-export const junta = (s: string) => s.replace(/(\d[\d.,/%ºª]*|R\$|art\.|Lei|nº) (?=[\p{L}\d])/gu, "$1 ");
+// O número termina em dígito, %, º ou ª: em "2026, trocou" a vírgula fica no meio e nada cola.
+export const junta = (s: string) => s.replace(/(\d(?:[\d.,/]*[\d%ºª])?|R\$|art\.|Lei|nº) (?=[\p{L}\d])/gu, "$1\u00a0");

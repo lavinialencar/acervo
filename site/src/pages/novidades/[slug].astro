@@ -61,15 +61,15 @@ const dados = [
             <h2 id="guias-dela">{guiasDela.length === 1 ? "O guia desta mudança" : `Os ${guiasDela.length} guias desta mudança`}</h2>
             <ul class="linhas" role="list">
               {guiasDela.map((g) => (
-                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit">{g.pergunta}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
+                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{g.pergunta}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
               ))}
             </ul>
           </section>
         )}
         {(mais_antiga || mais_nova) && (
           <nav class="vizinhos" aria-label="Outras mudanças">
-            {mais_antiga ? <a class="viz antiga" href={`/novidades/${mais_antiga.slug}`}><span class="viz-rot"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={setaVolta} />Mais antiga</span><span class="viz-tit">{junta(mais_antiga.titulo)}</span></a> : <span class="viz-vazio" aria-hidden="true" />}
-            {mais_nova && <a class="viz nova" href={`/novidades/${mais_nova.slug}`}><span class="viz-rot">Mais nova<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></span><span class="viz-tit">{junta(mais_nova.titulo)}</span></a>}
+            {mais_antiga ? <a class="viz antiga" href={`/novidades/${mais_antiga.slug}`}><span class="viz-rot"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={setaVolta} />Mais antiga</span><span class="viz-tit cola">{junta(mais_antiga.titulo)}</span></a> : <span class="viz-vazio" aria-hidden="true" />}
+            {mais_nova && <a class="viz nova" href={`/novidades/${mais_nova.slug}`}><span class="viz-rot">Mais nova<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></span><span class="viz-tit cola">{junta(mais_nova.titulo)}</span></a>}
           </nav>
         )}
         <a class="botao volta" href="/novidades">Ver tudo o que mudou<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
