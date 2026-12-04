@@ -117,8 +117,7 @@ const dados = [
         <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="calendario" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
-          <p class="p-num"><strong class="num">{milhar(nFontes)}</strong><span>páginas oficiais abertas de novo toda segunda-feira</span></p>
-          <p>Se alguma mudou, o guia é revisto e ganha data nova.</p>
+          <p><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas de novo toda segunda-feira. Se alguma mudou, o guia é revisto e ganha data nova.</p>
         </div>
         <a class="p-prova" href="/novidades"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span>Veja o que mudou</span></a>
       </li>
@@ -250,18 +249,23 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 /* os compromissos: um cartão, cada um com o desenho num quadro fosco, o título curto, o número
    quando o site confere um, e a prova com o visto verde */
-.promessas{list-style:none;margin:20px 0 0;padding:6px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px}
-.promessas li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;column-gap:32px;padding:26px 0}
+/* as 3 promessas numa grade só (pedido dela em 04/12/2026: "Vamos padronizar isso entre eles"): cada linha usa as
+   colunas da lista (subgrid), então a coluna do link tem a largura do maior link, os vistos ficam um embaixo do outro
+   e o texto das 3 quebra no mesmo ponto. Quebra antes do link aceita por ela só aqui, igual nas 3. */
+.promessas{list-style:none;margin:20px 0 0;padding:6px 32px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:112px minmax(0,1fr) max-content;column-gap:32px}
+.promessas li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding:26px 0}
 .promessas li + li{border-top:1px solid var(--linha)}
 .p-quadro{width:112px;height:112px;border-radius:18px}
 .p-quadro :global(svg){width:82%}
 .p-txt h3{font-size:20px;margin:0 0 6px}
 .p-txt p{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-2)}
+/* sem o "pretty" do navegador aqui: ele encurtava a primeira linha da terceira promessa; assim as 3 vão até o mesmo ponto
+   (a última palavra continua colada na anterior pelo build, então nada fica sozinho) */
+.p-txt p{text-wrap:wrap}
 .p-txt p b{color:var(--tinta)}
-.p-txt .p-num{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;margin:2px 0 4px;max-width:none}
-.p-num strong{font-family:var(--ft);font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-.03em;color:var(--tinta)}
-.p-num span{font-size:16px;font-weight:500;color:var(--tinta-2)}
-.p-prova{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+/* o número das páginas abertas no tamanho do texto, só em azul (pedido dela: "ele pode ter o tamanho normal") */
+.p-txt .p-n{color:var(--no)}
+.p-prova{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
 .p-prova svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .prova-bt{margin-top:24px}
 
@@ -282,7 +286,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
 }
 @media (max-width:1100px){
-  .promessas li{grid-template-columns:96px minmax(0,1fr);row-gap:12px;column-gap:28px}
+  .promessas{grid-template-columns:96px minmax(0,1fr);column-gap:28px}
+  .promessas li{row-gap:12px}
   .p-quadro{width:96px;height:96px;grid-row:1/span 2;align-self:start}
   .p-prova{grid-column:2;justify-self:start}
 }
@@ -302,11 +307,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .tr-sec{margin-top:28px;font-size:20px}
   .trecho{margin-bottom:40px}
   .promessas{padding:4px 20px}
-  .promessas li{grid-template-columns:minmax(0,1fr);row-gap:14px;padding:24px 0}
+  .promessas{grid-template-columns:minmax(0,1fr)}
+  .promessas li{row-gap:14px;padding:24px 0}
   .p-quadro{width:84px;height:84px;grid-row:auto}
   .p-prova{grid-column:1}
   .p-txt p{font-size:16.5px}
-  .p-num strong{font-size:40px}
   .prova-bt{width:100%;justify-content:space-between}
   .sec-cab .botao{width:100%;justify-content:space-between}
   .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px;margin-top:96px}

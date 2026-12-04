@@ -16,8 +16,9 @@ import { comMarca } from "../data/titulo";
 .texto .atualizado{color:var(--fraco-mais);font-size:14px;margin:10px 0 32px}
 .texto h2{font-size:22px;font-weight:700;margin:44px 0 12px}
 .texto p,.texto li{color:#33363D;line-height:1.65}
-.texto .resumo{background:var(--fosco);border:1px solid var(--linha);border-radius:18px;padding:22px 24px}
-/* computador: o resumo fica à direita do texto, que corre em volta dele e depois vai até a borda */
-@media (min-width:1100px){.texto .resumo{float:right;width:340px;margin:0 0 24px 48px}}
+/* uma coluna só, com o resumo numa faixa na largura toda logo abaixo da data (pedido dela em 04/12/2026: "coloca toda
+   essa página com uma coluna e esse resumo no topo"), no mesmo fundo e raio da faixa de contato de Sobre o Acervo */
+.texto .resumo{background:var(--fosco-forte);border-radius:16px;padding:20px 24px}
+@media (max-width:640px){.texto .resumo{padding:16px 18px}}
 .texto .resumo p:last-child{margin:0}
 </style>

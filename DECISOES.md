@@ -623,6 +623,12 @@ Ela respondeu no chat do coordenador "Pode seguir" à pergunta "Sigo as 3 recome
 6. **DESIGN.md seção 7, parte 2:** ainda diz "os 2 primeiros passos" e que o documento anotado saiu; passa a valer 1 passo com os marcadores. Fica com a sessão de identidade.
 7. **Conferido na prévia:** ver o PR.
 
+## 04/12/2026, parte 55: as 3 promessas na mesma grade, o 297 no tamanho do texto e a Privacidade numa coluna
+1. **Promessas:** ela viu as 3 a uns 1470 px: "O de cima tá mais harmônico, né? Onde acontece a quebra. O segundo não. Ele vai até o final. No terceiro tem um outro padrão ... Vamos padronizar isso entre eles." Cada linha tinha a própria grade e a coluna do link mudava com o texto do link. Agora as 3 usam as colunas da lista (subgrid): ícone, texto e link, com a coluna do link na largura do maior link e os vistos um embaixo do outro. O texto das 3 tem a mesma largura e quebra antes da coluna do link, a exceção que ela aceitou ("Eu vou concordar de tu quebrar a linha") só onde tem coluna de link ao lado. Sem o equilíbrio automático de linha do navegador nas promessas, que encurtava a primeira linha da terceira. No tablet e no celular o link vai pra baixo do texto, igual nas 3.
+2. **O 297:** "esse 297 estrondosamente grande? Eu acho que não precisava ... ele pode ter o tamanho normal." Vira parte da frase, no tamanho do texto, em `no`: "297 páginas oficiais abertas de novo toda segunda-feira. Se alguma mudou, o guia é revisto e ganha data nova." A primeira promessa fica no mesmo desenho das outras duas (título e texto).
+3. **Privacidade:** "coloca toda essa página com uma coluna e esse resumo no topo. Pronto." O resumo sai da coluna da direita e vira uma faixa na largura toda logo abaixo da data, antes de "O que o Acervo guarda", com o fundo `fosco-forte` e o raio 16 da faixa de Sobre o Acervo, sem contorno. O texto do resumo não muda.
+4. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
