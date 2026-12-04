@@ -17,7 +17,7 @@
 .p-pe{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
 /* "Onde fazer": caixa de texto corrido (não flex), pra o texto quebrar como texto e a seta seguir a última palavra.
    Em flex, cada pedaço colado pela cola de órfã virava um item e ia pra ponta, e a seta encolhia (04/12/2026) */
-.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:8px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
 a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .onde-fim{white-space:nowrap}
 .onde svg{display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:-3px}
