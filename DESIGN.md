@@ -75,7 +75,7 @@
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
 **Regras de cor.**
-1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no +, no marcador numerado, no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
+1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no +, no marcador numerado, no fio de 1 px que liga e no eixo com ponto da linha do tempo (seção 9), no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
 2. **Verde e âmbar dizem o tipo do passo** e nunca viram botão.
 3. **Dose por momento.** A única variável é o fundo do desenho: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
@@ -173,7 +173,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 - **Selo de prazo:** os 4 tipos da seção 2, raio 6, Inter 700 11 a 12 px.
 - **Marcador numerado** (01/12/2026, `DECISOES.md` parte 40; escrito aqui em 04/12/2026): o número em Rubik 600 `no`, nítido, sem tremida, dentro de um círculo de 42 px desenhado à mão com a tremida `seco-fino` em `no` (`#4051B5`, nunca o `#3446B4` de lavinialencar.com.br), papel por dentro. Um componente só, `.marcador` em `site/src/styles/global.css`. Três tamanhos, o mesmo desenho: 42 px no passo; no "Por que confiar", 26 px ao lado da parte marcada (só abaixo de 1000 px; acima, o fio faz a ligação) e 30 px na nota. Entre um passo e outro, linha reta. Nunca bolinha cheia. Vale nos passos dos guias, no "Como funciona" da página do app, nas regras de Como conferimos e nos marcadores do "Por que confiar". O app não tem passo numerado hoje; se ganhar um, usa o mesmo círculo.
 - **Passo do guia no app** (30/11/2026): um cartão por passo, fundo `card`, contorno `linha`, raio 16. À esquerda o prazo em Rubik 600 26 px num bloco `fosco` ("15 dias", "5º dia"); à direita o passo, a data e os dias que faltam, o selo e a fonte. O passo de agora tem contorno `no` de 1,5 e bloco `no-claro`; o feito fica a 60%. No topo, "1 de 8 feitos", o dia do evento ("Dia 11 do bebê") e uma barra de 6 px (`no` sobre `fosco`).
-- **Prazo no guia do site** (30/11/2026, substitui a linha do tempo horizontal): cada prazo num cartão `card` raio 20, lado a lado na ordem do tempo, com o tempo em Rubik 600 56 px ("24 horas", "2 meses", "90 dias"), o passo em Inter 700 18 px, o selo e a fonte. Embaixo, a frase da fonte oficial.
+- **Prazo no guia do site** (30/11/2026, substitui a linha do tempo horizontal): cada prazo num cartão `card` raio 20, lado a lado na ordem do tempo, com o tempo em Rubik 600 56 px ("24 horas", "2 meses", "90 dias"), o passo em Inter 700 18 px, o selo e a fonte. Embaixo, a frase da fonte oficial. Em prévia (seção 9, escolha dela em 04/12/2026): um eixo reto de 1 px `no` por fora dos cartões, com um ponto azul de 12 px por cartão, que se desenha uma vez quando o trilho aparece; o cartão não muda.
 - **Linha do tempo** (até 29/11/2026, fica pro que não virou cartão): o tempo numa linha própria acima da linha, em Inter 700; linha reta de 2 px `tinta`; nós de 18 px (lei em `tinta`, recomendação em `verde`); o passo e a fonte embaixo.
 - **Cartão de documento** (30/11/2026): cor sólida clara pela família (seção 2, regra 6), texto `tinta`, texto de apoio em `tinta-2` e nunca em `fraco`, nó na cor forte da família, raio 20, altura 196, empilhado como carteira com 92 px entre um e outro. Na faixa de cima, que fica à vista na pilha: o tipo (rótulo Inter 700 10,5 px), o nome em Inter 700 17 px e a validade em palavra à direita ("Venceu em 20/11", "Vence em 15 dias", "Até 02/03/2031", "Sem validade"). O desenho do documento em traço da cor do texto, no canto de baixo. Ordem: o que vence primeiro em cima. Busca no topo da tela.
 - **Grade do +** (30/11/2026): folha "O que aconteceu?" com duas colunas de cartões (contorno `linha`, raio 16). Cada um tem o desenho de 44 px, o nome ("Bebê nasceu"), uma frase de uma linha ("Registro e licença") e o botão "Marcar" secundário pequeno, altura 30. Embaixo, uma linha "Guardar um documento".
@@ -211,12 +211,12 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 **Regras:**
 1. **Por página, só o topo e um bloco-chave animam.** Troca a regra antiga "GSAP só no topo" (`DECISOES.md` parte 47, item 6; a flor como única animação do topo vem da parte 32) pelo pedido dela na parte 59.
-2. **Nenhum texto fica escondido.** Só o enfeite espera a vez (fio e marcador, que são `aria-hidden`). Texto pode subir uns pixels ou sair de um desfoque leve, mas está sempre na página, pra quem não rola, pra robô e pra leitor de tela.
+2. **O texto nasce no lugar.** Não some, não sobe e não sai de desfoque: está sempre na página, pra quem não rola, pra robô e pra leitor de tela. Só o enfeite espera a vez (fio, eixo, ponto e marcador, que são `aria-hidden`).
 3. **Toca uma vez** e não repete quando a rolagem volta. Se a tela muda no meio (fonte que chegou, janela que mudou de tamanho), a animação termina na hora, sem fio pela metade.
-4. **Menos movimento:** com `prefers-reduced-motion: reduce`, o GSAP nem começa. A flor, os fios, os marcadores e os cartões já aparecem prontos.
+4. **Menos movimento:** com `prefers-reduced-motion: reduce`, o GSAP nem começa. A flor, os fios, os marcadores, o eixo e os pontos já aparecem prontos.
 5. **Animação com GSAP, nunca CSS puro:** entrada, desenho e rolagem. O CSS fica só na transição curta de passar o mouse e de abrir e fechar (cor, seta que anda, seta que gira), de 0,15 a 0,2 s.
 
-**Onde anima hoje** (main `92331f6`, `site/src/pages/index.astro` e `site/src/scripts/guia.ts`):
+**Onde anima hoje** (main `92331f6`, `site/src/pages/index.astro`):
 
 | Onde | O que se mexe | Duração | Intervalo | Curva | Quando |
 |---|---|---|---|---|---|
@@ -225,12 +225,28 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Início, "Por que confiar", a partir de 1000 px | cada fio se desenha do alvo até a nota | 0,8 s | 0,24 s | `power2.inOut` | uma vez, quando o bloco chega a 60% da altura da tela |
 | Início, "Por que confiar", a partir de 1000 px | o marcador da nota pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1) | 0,5 s | 0,62 s depois que o fio dele começa | `back.out(2.6)` | junto com o fio |
 | Início, "Por que confiar", abaixo de 1000 px | sem fio: os números pousam no passo e depois nas notas, com o mesmo pouso | 0,5 s | 0,12 s; as notas começam 0,25 s antes do último do passo acabar | `back.out(2.6)` | uma vez, quando o bloco chega a 60% da altura da tela |
-| Guia, linha do tempo | os cartões de prazo sobem 18 px | 0,9 s | 0,08 s | `expo.out` | uma vez, quando o topo da linha do tempo chega a 88% da altura da tela |
-| Guia, linha do tempo | o número e o texto de cada cartão sobem 8 px e saem de um desfoque de 3 px | 0,7 s | 0,08 s, começando 0,08 s depois dos cartões | `expo.out` | junto com os cartões |
 
-**Gatilho:** no início, `IntersectionObserver` (margem de baixo de -40%), sem ScrollTrigger, que somaria uns 17 KB à página (parte 59); no guia, ScrollTrigger (`top 88%`, uma vez). Guia aberto já rolado abaixo da linha do tempo (link direto pra uma seção) mostra os cartões no lugar, sem animar.
+**Gatilho:** `IntersectionObserver` (margem de baixo de -40%), um só pro bloco inteiro, sem ScrollTrigger, que somaria uns 17 KB à página (parte 59).
 
-**Curvas da casa:** `power2.inOut` pro traço que se desenha, `back.out(2.6)` pro ponto que pousa, `expo.out` pro que sobe. A home é a referência das outras páginas (parte 59): animação nova parte destas três.
+**Guia, em prévia: a assinatura na linha do tempo** (escolha dela em 04/12/2026, "Troca pela assinatura"; vale quando o PR do site entrar). No ar, até lá, os cartões ainda sobem 18 px e o texto sai de um desfoque de 3 px (`site/src/scripts/guia.ts`, ScrollTrigger `top 88%`), o que vai pro Descartado.
+
+1. **Cartões e texto nascem no lugar.** O desenho do cartão não muda.
+2. **O mínimo novo: um eixo reto por fora dos cartões, com um ponto por cartão.** Traço de 1 px `no`, nítido, igual aos fios do início. Ponto de 12 px, `no` cheio, o ponto do símbolo (o mesmo tamanho do ponto do sumário). Todos azuis: o selo já diz o tipo do prazo. O eixo é `aria-hidden` e não vira item da lista.
+3. **No celular (até 640 px, uma coluna), a versão principal:** eixo vertical à esquerda, o mesmo desenho do sumário (`.sum-lista`) e do /app no celular (`.trilho-passos`). Os cartões andam 24 px pra direita; o ponto fica na altura do centro do bloco do tempo; o traço vai do primeiro ponto ao último. Se a 360 px os cartões estreitos quebrarem pior ou deixarem linha órfã, o celular fica sem eixo e com os cartões parados.
+4. **De 641 px pra cima (2 colunas até 1100 px, 2 a 4 no computador):** uma linha horizontal por fileira, em cima dos cartões, do primeiro ponto até a borda direita do último cartão da fileira. O ponto fica em cima do tempo: no começo do número no computador, no centro do bloco do tempo em 2 colunas. O cartão que sobra sozinho na fileira ganha o ponto e a linha dele. Guia com 5 prazos ou mais quebra em 2 fileiras, cada uma com a sua linha; o vão entre fileiras cresce pra caber a linha (ponto de 12 px e 14 px de respiro).
+
+| O que se mexe | Duração | Curva | Quando |
+|---|---|---|---|
+| o traço de cada fileira (ou o eixo inteiro no celular) se desenha num traço só | 0,8 s | `power2.inOut` | uma vez, quando o trilho chega a 60% da altura da tela; a fileira de baixo começa quando a de cima acaba |
+| cada ponto pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1), o mesmo pouso do início | 0,5 s | `back.out(2.6)` | quando o traço chega nele; o primeiro, junto com o começo do traço |
+
+Regras do guia, além das de cima:
+1. **Um gatilho só pro bloco inteiro**, `IntersectionObserver`, como no início. Nada de revelar cartão por cartão no celular nem de animação presa à rolagem. Sai o ScrollTrigger, que só o guia usa (uns 17 KB a menos em cada página de guia).
+2. **Só o JS esconde.** Sem JS e na impressão (o guia tem botão de imprimir), o eixo e os pontos aparecem prontos. Guia aberto já rolado abaixo do trilho (link direto pra uma seção) também mostra tudo pronto.
+3. **O eixo segue o layout.** A calculadora de data preenche a data de cada cartão e muda a altura dele: a posição do eixo e dos pontos acompanha o CSS, sem medida tirada uma vez só. Redesenho no meio da animação termina na hora.
+4. **Volta uma linha com pontos em cima dos cartões.** Em 30/11/2026 ela trocou a linha do tempo horizontal com nós pelos cartões (seção 0 e seção 7, "Prazo no guia do site"). A diferença: os cartões continuam sendo o conteúdo e o eixo não leva texto. Ela confirma na prévia.
+
+**Curvas da casa:** `power2.inOut` pro traço que se desenha e `back.out(2.6)` pro ponto que pousa. A home é a referência das outras páginas (parte 59): animação nova parte destas duas.
 
 ## 10. Aplicações
 
@@ -308,6 +324,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 
 **Pendências (movimento, seção 9):**
 - [ ] Site: as setas que giram ao abrir (menu do topo, `site/src/components/Topo.astro`; sumário do guia, `.sum-guias` e `.sum-bt` em `site/src/styles/guia.css`) ainda giram com menos movimento; falta a trava `prefers-reduced-motion`, como já tem em `/novidades`.
+- [ ] Site, guia: a assinatura no lugar dos cartões que sobem (seção 9, em prévia), com a prévia vista por ela antes de ir pro ar.
 
 **Descartado:**
 - **Carimbo e protocolo, fichário e aba, régua e linha do tempo** (19/11/2026): metáfora de papel físico dominando a peça; "não parece identidade de aplicativo".
@@ -321,6 +338,7 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - **Botão de contorno** (29/11 a 04/12/2026): virou o secundário sem contorno, pelas escolhas C28 e C30.
 - **Exemplo anotado no cartão do passo, com 4 notas ao lado** (03/12/2026): "TERRIVEL". O que voltou em 04/12/2026 é outro desenho: marcador preso na parte e as notas numa fileira embaixo do passo; no computador as notas ficam ao lado, mas cada uma ligada ao seu alvo por um fio reto, a "linha reta até a nota" das escolhas E01 e E02 (seção 7, "Por que confiar"). Os diagramas de componente de site (anatomia) também ficaram de fora.
 - **GSAP só no topo** (01/12 a 04/12/2026, partes 32 e 47): a home só se movia na flor. Em 04/12/2026 ela pediu "todas as animações que era pra estar", e o "Por que confiar" virou o bloco-chave animado da home (parte 59, seção 9).
+- **Cartões do guia que sobem e saem do desfoque ao aparecer** (01/12 a 04/12/2026): batiam com a regra dela de 30/11/2026, "nada de bloco que encaixa ao aparecer". Em 04/12/2026 ela escolheu "Troca pela assinatura" (seção 9, em prévia).
 - **Vermelho no prazo da lei** (29/11): é cor de alarme.
 - **Ponto médio como separador** (29/11): lido como cara de IA.
 - **Botão flutuante preto** (V1): vetado pela regra de botão sem preto (24/11).
