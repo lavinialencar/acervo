@@ -3,6 +3,7 @@
 // (`de`), que já foi conferido; só o que o app ainda não tem entra inline, com a
 // fonte completa. O build quebra se um `de` não existir no guia do app.
 import type { Guia, TipoPrazo } from "../../../app/src/types/modelo";
+import type { Tema } from "./icones";
 
 export type { Guia, TipoPrazo };
 
@@ -55,6 +56,7 @@ export interface GuiaSite {
   publicadoEm: string;
   conferidoEm: string;
   desenho: string;        // chave de components/Desenho.astro
+  tema: Tema;             // ícone do cartão na lista de guias (data/icones.ts, DECISOES.md parte 69)
   pressa: { ancora: string; titulo: string; sub: string }[];
   linha?: { titulo: string; rotuloData?: string; nota?: string; marcos: MarcoLinha[] }; // rotuloData: pergunta do campo de data, padrão "Quando aconteceu?"
   secoes: Secao[];

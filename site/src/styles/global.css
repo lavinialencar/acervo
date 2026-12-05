@@ -80,9 +80,5 @@ html{scrollbar-color:#C9CBD2 transparent}
   body{font-size:12pt}
   a{color:inherit;text-decoration:none}
 }
-/* "Conferido em" da lista de guias em fraco, como toda data do site (item 11 da prancha da revisão geral, 05/12/2026): o
-   fraco-mais reprova como texto. Mora aqui enquanto a sessão dos ícones mexe no ListaGuias.astro; depois vira
-   `color:var(--fraco)` no .lg-d de lá e esta regra sai. A especificidade passa a do estilo do componente. */
-.lg a .lg-d{color:var(--fraco)}
 /* esconde da tela e deixa pro leitor de tela (rótulo de campo que já tem o texto de exemplo) */
 .vis{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

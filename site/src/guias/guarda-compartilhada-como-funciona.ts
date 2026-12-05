@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "casas",
+  tema: "filhos",
   pressa: [
     { ancora: "regra", titulo: "Quando é a regra", sub: "sem acordo, salvo violência" },
     { ancora: "tempo", titulo: "Tempo e moradia", sub: "convívio equilibrado e cidade-base" },

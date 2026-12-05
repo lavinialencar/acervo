@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "justica",
   pressa: [
     { ancora: "quem-pode", titulo: "Quem pode pedir", sub: "cônjuge, parentes ou Ministério Público" },
     { ancora: "passo-a-passo", titulo: "Como é o processo", sub: "entrevista, perícia e sentença" },

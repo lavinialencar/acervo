@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "calendario",
+  tema: "emprego",
   pressa: [
     { ancora: "familia", titulo: "Morte, casamento ou nascimento", sub: "2, 3 e 5 dias" },
     { ancora: "saude", titulo: "Atestado médico", sub: "a ordem dos atestados na lei" },

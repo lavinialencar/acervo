@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "recibo",
+  tema: "imposto",
   pressa: [
     { ancora: "obrigado", titulo: "Sou obrigado?", sub: "os critérios de 2026" },
     { ancora: "prazo", titulo: "Perdi o prazo", sub: "a multa e como entregar" },

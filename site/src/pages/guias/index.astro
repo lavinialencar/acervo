@@ -21,7 +21,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
     {grupos.map((c) => (
       <section class="grupo" id={c.slug} aria-labelledby={`${c.slug}-t`} data-grupo>
         <div class="g-cab">
-          <span class="quadro g-q" aria-hidden="true"><Desenho nome={c.desenho} /></span>
+          <span class="quadro g-q" aria-hidden="true"><Desenho nome={c.desenho} pequeno /></span>
           {/* as 2 últimas palavras do nome descem juntas: a 360 px "Carro e trânsito" deixava "trânsito" sozinha (04/12/2026) */}
           <h2 id={`${c.slug}-t`}>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
           <span class="g-num num">{c.lista.length} {c.lista.length === 1 ? "guia" : "guias"}</span>
@@ -72,7 +72,9 @@ h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-he
 /* a contagem fica colada no nome do momento, não na ponta oposta a uns 800 px dele (item 2 do checklist, 04/12/2026) */
 .g-cab{display:grid;grid-template-columns:56px auto minmax(max-content,1fr);gap:14px;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
 .g-q{width:56px;height:56px;border-radius:12px;background:var(--fosco-forte)}
-.g-q :global(svg){width:84%}
+/* o desenho da categoria a 48 px, na versão pequena (traço grosso, sem grão): a 47 px com o traço do desenho grande
+   ele ficava com 1 px e quase sumia (item 39 da prancha dos ícones, 05/12/2026, DECISOES.md parte 69) */
+.g-q :global(svg){width:48px;height:48px}
 .g-cab h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1}
 .g-num{font-size:15px;font-weight:600;color:var(--fraco);white-space:nowrap;padding-top:.2em}
 .nada{color:var(--fraco);font-size:17px;margin-top:24px}

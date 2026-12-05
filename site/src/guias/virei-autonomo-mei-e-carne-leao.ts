@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "pasta",
+  tema: "imposto",
   pressa: [
     { ancora: "carne-leao", titulo: "Autônomo sem CNPJ", sub: "o carnê-leão" },
     { ancora: "inss", titulo: "INSS do autônomo", sub: "até o dia 15" },

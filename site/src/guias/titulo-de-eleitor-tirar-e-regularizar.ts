@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "urna",
+  tema: "documentos",
   pressa: [
     { ancora: "faltei", titulo: "Faltei à eleição", sub: "justificar ou pagar a multa" },
     { ancora: "cancelado", titulo: "Título cancelado", sub: "por que cancela e onde regularizar" },

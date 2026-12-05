@@ -32,6 +32,7 @@ export const guia: GuiaSite = {
   publicadoEm: D,
   conferidoEm: D,
   desenho: "calendario",
+  tema: "imposto",
   pressa: [
     { ancora: "prazo", titulo: "Até quando", sub: "último dia de maio" },
     { ancora: "multa", titulo: "Perdi o prazo", sub: "a multa e a redução" },

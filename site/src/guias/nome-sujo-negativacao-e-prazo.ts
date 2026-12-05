@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "contas",
   pressa: [
     { ancora: "quanto-tempo", titulo: "Quanto tempo dura", sub: "o limite de 5 anos" },
     { ancora: "paguei", titulo: "Já paguei a dívida", sub: "5 dias úteis pra sair" },

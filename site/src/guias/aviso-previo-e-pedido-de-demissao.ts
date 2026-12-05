@@ -25,6 +25,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "calendario",
+  tema: "emprego",
   pressa: [
     { ancora: "quantos-dias", titulo: "Quantos dias de aviso", sub: "30 dias, mais 3 por ano, até 90" },
     { ancora: "pedido", titulo: "Pedi demissão", sub: "o aviso e o desconto" },

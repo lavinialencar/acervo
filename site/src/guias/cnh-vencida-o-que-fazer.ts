@@ -21,6 +21,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "cartao",
+  tema: "dirigir",
   pressa: [
     { ancora: "dirigir", titulo: "Venceu. Posso dirigir?", sub: "os 30 dias e a multa" },
     { ancora: "prorrogacao", titulo: "Venceu em 2026", sub: "a prorrogação até 9 de dezembro" },

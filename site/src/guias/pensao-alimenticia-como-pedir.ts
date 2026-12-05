@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "berco",
+  tema: "filhos",
   pressa: [
     { ancora: "como-pedir", titulo: "Quero pedir", sub: "com advogado, defensor ou sozinho" },
     { ancora: "gravidez", titulo: "Estou grávida", sub: "alimentos gravídicos" },

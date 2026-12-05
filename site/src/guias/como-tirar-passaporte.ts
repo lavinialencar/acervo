@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "passaporte",
+  tema: "documentos",
   pressa: [
     { ancora: "passos", titulo: "Quero tirar agora", sub: "formulário, taxa e agendamento" },
     { ancora: "crianca", titulo: "É pra criança", sub: "a autorização dos pais" },

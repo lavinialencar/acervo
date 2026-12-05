@@ -25,6 +25,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "berco",
+  tema: "bebe",
   pressa: [
     { ancora: "direito", titulo: "Quem tem direito", sub: "empregada, MEI, autônoma, rural" },
     { ancora: "carencia", titulo: "Precisa de carência?", sub: "não, desde abril de 2024" },

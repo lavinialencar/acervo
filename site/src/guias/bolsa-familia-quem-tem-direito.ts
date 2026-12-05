@@ -24,6 +24,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "sacola",
+  tema: "beneficio",
   pressa: [
     { ancora: "direito", titulo: "Quem tem direito", sub: "renda de até R$ 218 por pessoa" },
     { ancora: "cadastro", titulo: "Como se cadastrar", sub: "Cadastro Único na prefeitura" },

@@ -37,6 +37,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "documentos",
   pressa: [
     { ancora: "emitir", titulo: "Tirar a certidão agora", sub: "grátis, no site da PF" },
     { ancora: "homonimo", titulo: "Não saiu pela internet", sub: "homônimo: até 15 dias" },

@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "casamento",
   pressa: [
     { ancora: "quem-pode", titulo: "Dá pra fazer em cartório?", sub: "acordo, gravidez e advogado" },
     { ancora: "filhos", titulo: "Tenho filho menor", sub: "o que mudou em 2024" },

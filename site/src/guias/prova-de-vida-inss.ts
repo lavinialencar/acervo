@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "celular",
+  tema: "inss",
   pressa: [
     { ancora: "aviso", titulo: "Recebi o aviso", sub: "no banco ou no Meu INSS" },
     { ancora: "consultar", titulo: "Já fiz a prova de vida?", sub: "a data no Meu INSS ou no 135" },

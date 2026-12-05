@@ -20,6 +20,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "casa",
+  tema: "moradia",
   pressa: [
     { ancora: "carro", titulo: "Tenho carro", sub: "CRLV, CNH e multa" },
     { ancora: "titulo", titulo: "Título de eleitor", sub: "quando dá pra transferir" },

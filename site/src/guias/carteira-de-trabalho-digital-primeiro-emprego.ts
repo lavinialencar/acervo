@@ -24,6 +24,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "pasta",
+  tema: "emprego",
   pressa: [
     { ancora: "fazer", titulo: "Como fazer e entrar", sub: "app ou site, com a conta gov.br" },
     { ancora: "nao-entra", titulo: "Não consigo entrar", sub: "senha, código e e-mail" },

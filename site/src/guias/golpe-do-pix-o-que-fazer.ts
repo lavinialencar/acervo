@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "celular",
+  tema: "golpe",
   pressa: [
     { ancora: "agora", titulo: "Acabou de acontecer", sub: "avisar o banco e pedir o MED" },
     { ancora: "med", titulo: "Como funciona o MED", sub: "o que cobre e os prazos do banco" },

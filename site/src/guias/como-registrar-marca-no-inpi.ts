@@ -28,6 +28,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "documento",
+  tema: "imposto",
   pressa: [
     { ancora: "pedido", titulo: "Quero registrar", sub: "busca, classe e pedido" },
     { ancora: "exame", titulo: "Meu pedido já está no INPI", sub: "exigência, oposição e decisão" },

@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "calendario",
+  tema: "inss",
   pressa: [
     { ancora: "pedir", titulo: "Pedir pelo aplicativo", sub: "simular e pedir no Meu INSS" },
     { ancora: "regras", titulo: "Por idade ou transição", sub: "o que a lei exige" },

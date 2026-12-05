@@ -25,6 +25,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "lampada",
+  tema: "contas",
   pressa: [
     { ancora: "aviso", titulo: "Vão cortar minha luz", sub: "o aviso de 15 dias" },
     { ancora: "dias", titulo: "Pode cortar na sexta?", sub: "dias e horários proibidos" },

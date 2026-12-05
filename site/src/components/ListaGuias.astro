@@ -2,6 +2,7 @@
 import type { GuiaSite } from "../data/tipos";
 import { categoriaPorSlug } from "../data/categorias";
 import { dataBR } from "../data/tipos";
+import { iconeSvg } from "../data/icones";
 interface Props { lista: GuiaSite[]; semCategoria?: boolean }
 const { lista, semCategoria = false } = Astro.props;
 // Lista longa mostra o item curto (item 13 do checklist, 04/12/2026): no cartão, só a primeira frase do resumo; o resumo
@@ -12,6 +13,7 @@ const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊ�
   {lista.map((g) => (
     <li data-busca={`${g.pergunta} ${g.resumo} ${g.faq.map((f) => f.p).join(" ")} ${categoriaPorSlug(g.categoria).nome}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")}>
       <a href={`/guias/${g.slug}`}>
+        <span class="lg-i" set:html={iconeSvg(g.tema)} />
         {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
         <span class="lg-t">{g.pergunta}</span>
         <span class="lg-r">{primeiraFrase(g.resumo)}</span>
@@ -24,9 +26,16 @@ const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊ�
 .lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px 26px;border:1px solid var(--linha);border-radius:20px;text-decoration:none;color:var(--tinta);transition:border-color .2s, background .2s}
 .lg a:hover{border-color:var(--no);background:var(--fosco)}
+/* ícone do tema em cima do título, 44 px (jeito 20 da prancha dos ícones, 05/12/2026, DECISOES.md parte 69): em cima,
+   o título não perde largura e quebra igual a antes em toda largura; ao lado, a 360 px os títulos de 4 linhas iam de 2
+   pra 22. Decorativo (aria-hidden): o título já diz o assunto. */
+.lg-i{display:block;line-height:0;margin-bottom:8px}
+.lg-i :global(svg){display:block;width:44px;height:44px}
 .lg-c{font-size:13.5px;font-weight:700;color:var(--no-escuro)}
 .lg-t{font-family:var(--ft);font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
 .lg-r{color:var(--fraco);font-size:15.5px;line-height:1.5}
-.lg-d{margin-top:auto;padding-top:8px;font-size:13px;color:var(--fraco-mais)}
+/* "Conferido em" em fraco, como toda data do site: o fraco-mais reprova como texto (item 11 da prancha da revisão
+   geral, 05/12/2026; morava no global.css enquanto este arquivo estava com a sessão dos ícones) */
+.lg-d{margin-top:auto;padding-top:8px;font-size:13px;color:var(--fraco)}
 @media (max-width:760px){.lg{grid-template-columns:1fr}}
 </style>

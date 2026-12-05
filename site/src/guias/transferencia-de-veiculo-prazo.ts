@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "carro",
+  tema: "dirigir",
   pressa: [
     { ancora: "comprador", titulo: "Comprei", sub: "30 dias pra transferir" },
     { ancora: "vendedor", titulo: "Vendi", sub: "a comunicação de venda" },

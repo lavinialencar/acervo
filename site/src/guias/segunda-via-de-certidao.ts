@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "documentos",
   pressa: [
     { ancora: "onde", titulo: "Onde pedir", sub: "cartório ou internet" },
     { ancora: "gratis", titulo: "É de graça?", sub: "quem não paga" },
