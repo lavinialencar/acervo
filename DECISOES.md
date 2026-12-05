@@ -763,6 +763,20 @@ A prancha da revisão geral (16 escolhas, `01 Projetos/Lab/acervo/prancha-revisa
 15. **A tabela "Onde anima hoje" do DESIGN.md (seção 9) ganha as 5 linhas do /app**, copiadas da parte 64, item 7, no formato das outras, e o gatilho passa a citar a lista do "Como funciona". Pedido da coordenação junto deste PR.
 16. **Conferido na prévia, 114 páginas a 360, 390, 768 e 1440 px:** palavra sozinha no teste de sempre (sem os falsos alarmes), **36 no ar e 23 na prévia**. Somem 19 (o endereço no fim da licença, que saiu da tela no item 9) e aparecem 6 marcações em 3 lugares, buracos da cola que a quebra normal (item 13) deixou à mostra: aspas que viram `&quot;` contam no tamanho do par ("Consultar Pedidos".), endereço no fim do parágrafo não cola (registrocivil.org.br.) e palavra com hífen dentro de link não ganha `<sem-quebra>` (seguro-desemprego, na resposta da pergunta). Numa varredura mais larga, que olha todo bloco e não só parágrafo e lista, aparecem mais 3 do mesmo tipo ("A.dot SNA" lido como endereço no /prazos e duas na linha da fonte). Ficam pra cola, fora deste PR. Acessibilidade 0 problema, fluxo de ponta a ponta 29 e 28 linhas ok, 0 estouro.
 
+## 05/12/2026, parte 67: a cola fecha os buracos que a quebra normal mostrou
+
+A quebra normal de linha (parte 66, item 13) tirou o `text-wrap: pretty`, que escondia palavra sozinha onde a cola (`site/scripts/colar.mjs`) desistia. A sessão das escolhas achou 4 casos e a coordenadora, medindo de 600 a 1000 px, achou um estouro que a parte 65 criou. É correção, sem gosto: vai direto.
+
+1. **Entidade conta como um caractere:** o HTML do build traz aspas como `&quot;`, e "e o andamento aparece em "Consultar Pedidos"." passava do teto do par por causa das 12 letras das duas entidades. Agora a cola lê a entidade como o sinal que ela mostra.
+2. **Endereço curto no fim cola fora da tabela:** até 24 letras, com ou sem caminho ("registrocivil.org.br.", "gov.br/fazenda"). Na tabela continua de fora; endereço longo também.
+3. **Palavra com hífen depois de espaço fixo:** "do&nbsp;<a>seguro-desemprego</a>." partia no hífen, porque a palavra atravessa o link. O trecho com hífen ganha `<sem-quebra>` sozinho.
+4. **Sigla com maiúscula antes do ponto não é endereço:** "A.dot" (o sistema de adoção) deixava "SNA" sozinho na célula do /prazos.
+5. **Abreviação e número na célula de tabela só colam até 16 letras:** "Decreto 12.064/2024" e "(Provimento 149/2023)", colados pela parte 65, estouravam a coluna da fonte do /prazos de 700 a 820 px (137 px livres, 10 células). "Lei 15.371/2026" (15) cabe e cola; "Decreto-Lei 229/1967" (20) fica solto de propósito, porque colado estoura. Fora da tabela, nada muda.
+6. **Lição, vira regra:** toda mudança na cola se mede a 360, 390, 600, 768, 1000 e 1440 px. A parte 65 foi medida só a 360, 390 e 1440 e o estouro do meio passou.
+7. **Medido nas 114 páginas, nas 6 larguras:** as 6 palavras sozinhas novas que a quebra normal mostrou somem; sobram só as que já existiam antes da revisão (item 8). Estouro de célula no /prazos de 10 pra 0 (fica 1, o do item 8). Número partido da unidade: 7, todos "Decreto-Lei 229/1967" na tabela, de propósito. Acessibilidade 0 problema, fluxo de ponta a ponta 29 e 28 linhas ok.
+8. **Fica como estava antes da revisão:** a célula "da licença-paternidade" do /prazos passa 8 px a 768 (já passava em 04/12, antes da parte 63); o título "Aposentadoria por incapacidade permanente" a 360 e o h1 da gestante seguem como na parte 63.
+9. 2 testes novos, 18 no total.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
