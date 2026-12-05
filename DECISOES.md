@@ -786,6 +786,17 @@ Resposta dela à prancha da parte 64 (escolhas 13 a 17): "Recomendado, 16A", ou 
 3. **15B, 16A e 17A ficam:** o "4 dias" em negrito (Rubik 600, como o `resumoNumero` do app), a lista sem marcadores numerados e a ficha como o aviso solto do Android. A 16A fecha a decisão aberta 3 pro /app.
 4. **Conferido na prévia:** ver o PR.
 
+## 05/12/2026, parte 69: ícone de tema nos cartões de guia e o desenho pequeno no cabeçalho do grupo
+
+Resposta dela à prancha dos ícones (https://claude.ai/artifact/6gH9p17nCui83pzqBNvmoQ, números 19 a 39), trazida pelo coordenador: "Tudo no recomendado".
+
+1. **21 a 38, os ícones:** entram os 18 como foram desenhados, um por tema (`site/src/data/icones.ts`). Cada guia ganha o campo `tema`; os 62 têm tema, e guia sem tema quebra o build. Aparecem nos cartões de Todos os guias e das 7 páginas de `/categoria`, que usam o mesmo componente (`ListaGuias.astro`).
+2. **19 ou 20, o ícone ao lado ou em cima do título:** a prancha não marcava recomendado, então a escolha é do coordenador, como leitura do "recomendado": o 20, em cima, a 44 px. Ele mediu no /guias no ar com o ícone injetado: em cima, o título não muda de quebra em nenhuma largura; ao lado, perde uns 56 px e a 360 px os títulos de 4 linhas ou mais vão de 2 pra 22, contra a regra dela do texto até a borda (parte 52). O 20 também é o padrão do DESIGN.md: cartão com ícone à mão em cima, como os números do "Por que confiar".
+3. **O custo do 20:** 58 px a mais por cartão (o ícone de 44, 8 px até o título e o vão de 6 da coluna). O /guias vai de 16.907 pra 20.503 px a 360 e de 7.767 pra 9.623 px a 1440. Não deu pra cortar sem mexer no que ela viu: o que sobra é o respiro entre o ícone e o título e o espaço interno do cartão, os dois iguais aos da prancha.
+4. **39, o cabeçalho do grupo:** o desenho da categoria, no quadro de 56 px, vai a 48 px na versão pequena (seção 8 do DESIGN.md): traço 15 e 9 numa grade de 400, uns 1,8 px e 1,1 px na tela, e o filtro `seco-pequeno`, só a tremida, sem grão. Antes, o traço de 8,5 do desenho grande encolhia pra 1 px com grão e o desenho quase sumia.
+5. **"Conferido em" em `fraco` no próprio componente:** a regra provisória do `global.css` (parte 66, item 11) sai, e o `.lg-d` do `ListaGuias.astro` passa a `fraco`.
+6. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
