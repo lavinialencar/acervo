@@ -27,6 +27,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "cartao",
+  tema: "documentos",
   pressa: [
     { ancora: "como-tirar", titulo: "Quero tirar a minha", sub: "onde agendar e o que levar" },
     { ancora: "rg-antigo", titulo: "Meu RG antigo ainda vale?", sub: "até 2032" },

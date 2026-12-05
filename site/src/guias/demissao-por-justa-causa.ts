@@ -33,6 +33,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "pasta",
+  tema: "emprego",
   pressa: [
     { ancora: "motivos", titulo: "Quais os motivos", sub: "a lista do art. 482 da CLT" },
     { ancora: "recebe", titulo: "O que eu recebo", sub: "saldo de salário e férias vencidas" },

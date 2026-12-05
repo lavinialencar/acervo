@@ -25,6 +25,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "moedas",
+  tema: "dinheiro",
   pressa: [
     { ancora: "prazos", titulo: "Quando cai", sub: "até novembro e até 20/12" },
     { ancora: "descontos", titulo: "Os descontos", sub: "INSS e imposto na 2ª parcela" },

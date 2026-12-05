@@ -37,6 +37,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "cartao",
+  tema: "beneficio",
   pressa: [
     { ancora: "quem", titulo: "Quem pode", sub: "até meio salário mínimo por pessoa" },
     { ancora: "onde", titulo: "Onde fazer", sub: "posto da prefeitura ou CRAS" },

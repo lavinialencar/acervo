@@ -32,6 +32,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "recibo",
+  tema: "inss",
   pressa: [
     { ancora: "prazo", titulo: "Qual o prazo", sub: "10 anos da 1ª parcela" },
     { ancora: "pedir", titulo: "Como pedir", sub: "no Meu INSS, de graça" },

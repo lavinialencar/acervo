@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "pasta",
+  tema: "emprego",
   pressa: [
     { ancora: "direito", titulo: "Tenho direito?", sub: "o tempo de trabalho exigido" },
     { ancora: "pedir", titulo: "Quero pedir agora", sub: "o prazo e onde pedir" },

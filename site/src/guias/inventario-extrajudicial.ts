@@ -26,6 +26,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "balanca",
+  tema: "luto",
   pressa: [
     { ancora: "quem-pode", titulo: "Dá pra fazer em cartório?", sub: "as condições da lei" },
     { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },

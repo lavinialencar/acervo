@@ -24,6 +24,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "recibo",
+  tema: "dinheiro",
   pressa: [
     { ancora: "direito", titulo: "Quem tem direito", sub: "30 dias e 5 anos de PIS" },
     { ancora: "limite", titulo: "Até quanto de salário", sub: "o limite mudou em 2026" },

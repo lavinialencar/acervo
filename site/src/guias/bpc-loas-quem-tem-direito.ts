@@ -24,6 +24,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "beneficio",
   pressa: [
     { ancora: "direito", titulo: "Tenho direito?", sub: "idade, deficiência e renda" },
     { ancora: "renda", titulo: "A conta da renda", sub: "quem entra e o que fica fora" },

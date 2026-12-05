@@ -34,6 +34,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "coracao",
+  tema: "filhos",
   pressa: [
     { ancora: "quem-pode", titulo: "Quem pode adotar", sub: "maior de 18, 16 anos mais velho" },
     { ancora: "habilitacao", titulo: "Como começar", sub: "Vara da Infância e pré-cadastro" },

@@ -31,3 +31,11 @@ export const desenhos: Record<string, [string, string]> = {
 };
 
 export const desenhoSvg = (nome: string): [string, string] => desenhos[nome] ?? desenhos.documento;
+// O mesmo desenho pra caber em uns 48 px (cabeçalho do grupo em Todos os guias): o traço de 8,5 numa grade de 400
+// encolhia pra 1 px com grão e o desenho quase sumia. Regra da seção 8 do DESIGN.md pra desenho pequeno: o traço
+// grosso vai a 15 e o fino a 9 (uns 1,8 px e 1,1 px na tela) e o filtro é o seco-pequeno, só a tremida, sem grão
+// (05/12/2026, item 39 da prancha dos ícones, DECISOES.md parte 69).
+export const paraPequeno = (corpo: string) =>
+  corpo
+    .replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${w === "8.5" ? 15 : +(Number(w) * 1.8).toFixed(1)}"`)
+    .replace(/url\(#seco(-fino)?\)/g, "url(#seco-pequeno)");

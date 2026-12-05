@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "coracao",
+  tema: "saude",
   pressa: [
     { ancora: "cpf", titulo: "O número é o CPF?", sub: "o que mudou no cartão" },
     { ancora: "digital", titulo: "Cartão no celular", sub: "2ª via no Meu SUS Digital" },

@@ -26,6 +26,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "calendario",
+  tema: "inss",
   pressa: [
     { ancora: "direito", titulo: "Tenho direito?", sub: "carência e os 15 dias" },
     { ancora: "pedir", titulo: "Quero pedir agora", sub: "Meu INSS e o atestado" },

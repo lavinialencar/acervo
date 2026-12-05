@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "berco",
+  tema: "bebe",
   pressa: [
     { ancora: "hoje", titulo: "Quantos dias hoje", sub: "5 dias até 31/12/2026" },
     { ancora: "2027", titulo: "O que muda em 2027", sub: "10, 15 e 20 dias" },

@@ -21,6 +21,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "aliancas",
+  tema: "casamento",
   pressa: [
     { ancora: "formalizar", titulo: "Escritura ou termo", sub: "tabelionato ou registro civil" },
     { ancora: "bens", titulo: "Regime de bens", sub: "comunhão parcial sem contrato" },

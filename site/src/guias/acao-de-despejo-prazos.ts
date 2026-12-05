@@ -25,6 +25,7 @@ export const guia: GuiaSite = {
   publicadoEm: D,
   conferidoEm: D,
   desenho: "balanca",
+  tema: "moradia",
   pressa: [
     { ancora: "motivos", titulo: "Por que o dono pode pedir", sub: "os motivos da lei" },
     { ancora: "falta-de-pagamento", titulo: "Aluguel atrasado", sub: "15 dias pra pagar tudo" },

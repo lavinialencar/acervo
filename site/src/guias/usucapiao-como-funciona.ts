@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "casa",
+  tema: "moradia",
   pressa: [
     { ancora: "tipos", titulo: "Quantos anos de posse", sub: "de 2 a 15, conforme o tipo" },
     { ancora: "cartorio", titulo: "No cartório", sub: "com advogado ou defensor público" },

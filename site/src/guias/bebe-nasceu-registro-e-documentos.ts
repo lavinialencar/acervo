@@ -20,6 +20,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "berco",
+  tema: "bebe",
   pressa: [
     { ancora: "registro", titulo: "Registro no cartório", sub: "prazo, custo e quem declara" },
     { ancora: "saude", titulo: "Plano e teste do pezinho", sub: "o que tem data no primeiro mês" },

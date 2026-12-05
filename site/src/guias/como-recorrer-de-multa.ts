@@ -19,6 +19,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-10-05",
   desenho: "carro",
+  tema: "dirigir",
   pressa: [
     { ancora: "autuacao", titulo: "Chegou a primeira notificação", sub: "defesa prévia e condutor" },
     { ancora: "recurso", titulo: "Já veio a multa", sub: "recurso à JARI e à segunda instância" },

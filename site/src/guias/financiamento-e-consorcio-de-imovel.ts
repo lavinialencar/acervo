@@ -24,6 +24,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "casa",
+  tema: "moradia",
   pressa: [
     { ancora: "registro", titulo: "Assinei o contrato", sub: "o registro em 10 dias" },
     { ancora: "atraso", titulo: "Atrasei a parcela", sub: "15 dias pra pagar no cartório" },

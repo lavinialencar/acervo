@@ -21,6 +21,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "tesoura",
+  tema: "compras",
   pressa: [
     { ancora: "telecom", titulo: "Plano de celular ou internet", sub: "cancelar e a fidelidade" },
     { ancora: "arrependimento", titulo: "Contratei há poucos dias", sub: "os 7 dias pra desistir" },

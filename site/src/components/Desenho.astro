@@ -2,9 +2,11 @@
 // Ilustrações de traço seco do Acervo: objeto do dia a dia desenhado à mão, tinta escura,
 // e um "nó" colorido (a marca do Acervo) em cada desenho. Precisa do <Filtros /> na página.
 // Viewbox 400x400, traço 8.5 (grosso) e 5 (fino), igual a régua da Cafuaçu.
-interface Props { nome: string; class?: string; titulo?: string }
-const { nome, class: cls, titulo } = Astro.props;
-import { desenhoSvg } from "../data/desenhos";
-const [t, corpo] = desenhoSvg(nome);
+// `pequeno`: o mesmo desenho com traço grosso e sem grão, pra uns 48 px (data/desenhos.ts, paraPequeno).
+interface Props { nome: string; class?: string; titulo?: string; pequeno?: boolean }
+const { nome, class: cls, titulo, pequeno = false } = Astro.props;
+import { desenhoSvg, paraPequeno } from "../data/desenhos";
+const [t, cheio] = desenhoSvg(nome);
+const corpo = pequeno ? paraPequeno(cheio) : cheio;
 ---
 <svg class={cls} viewBox="0 0 400 400" role="img" aria-label={titulo ?? t} set:html={`<title>${titulo ?? t}</title>${corpo}`} />

@@ -26,6 +26,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "calendario",
+  tema: "emprego",
   pressa: [
     { ancora: "quando", titulo: "Quando começa a valer", sub: "dezembro de 2026 e de 2027" },
     { ancora: "muda", titulo: "O que muda", sub: "2 dias de repouso e até 40 horas" },

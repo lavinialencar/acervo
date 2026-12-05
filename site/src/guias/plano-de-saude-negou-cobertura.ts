@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "estetoscopio",
+  tema: "saude",
   pressa: [
     { ancora: "negou", titulo: "O plano negou", sub: "a negativa por escrito e a reanálise" },
     { ancora: "prazos", titulo: "Está demorando", sub: "os prazos máximos de atendimento" },

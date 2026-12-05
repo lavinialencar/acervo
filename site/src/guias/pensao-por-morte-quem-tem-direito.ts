@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "flor",
+  tema: "luto",
   pressa: [
     { ancora: "quem", titulo: "Quem tem direito", sub: "a ordem das classes" },
     { ancora: "prazo", titulo: "Prazo pra pedir", sub: "90 ou 180 dias" },

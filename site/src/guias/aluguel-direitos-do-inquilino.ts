@@ -21,6 +21,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "casa",
+  tema: "moradia",
   pressa: [
     { ancora: "sair", titulo: "Quero sair antes", sub: "a multa e o aviso de 30 dias" },
     { ancora: "despesas", titulo: "Quem paga o quê", sub: "condomínio, IPTU e taxas" },

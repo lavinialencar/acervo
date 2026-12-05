@@ -20,6 +20,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "documentos",
   pressa: [
     { ancora: "primeiro", titulo: "Acabei de perder", sub: "a ordem e o B.O." },
     { ancora: "rg", titulo: "2ª via do RG", sub: "taxa, prazo e isenção em SP" },

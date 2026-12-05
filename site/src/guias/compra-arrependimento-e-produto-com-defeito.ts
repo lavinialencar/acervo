@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "sacola",
+  tema: "compras",
   pressa: [
     { ancora: "arrependimento", titulo: "Me arrependi", sub: "7 dias, compra fora da loja" },
     { ancora: "defeito", titulo: "Veio com defeito", sub: "30 ou 90 dias pra reclamar" },

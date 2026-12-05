@@ -22,6 +22,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "luto",
   pressa: [
     { ancora: "quem-pode", titulo: "Quem pode fazer", sub: "e a metade da família" },
     { ancora: "formas", titulo: "As três formas", sub: "no cartório ou de próprio punho" },

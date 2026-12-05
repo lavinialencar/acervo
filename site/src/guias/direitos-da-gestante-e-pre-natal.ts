@@ -21,6 +21,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "berco",
+  tema: "bebe",
   pressa: [
     { ancora: "pre-natal", titulo: "Começar o pré-natal", sub: "UBS, caderneta e maternidade" },
     { ancora: "trabalho", titulo: "No trabalho", sub: "estabilidade e folga pra consulta" },

@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "pasta",
+  tema: "emprego",
   pressa: [
     { ancora: "tipos", titulo: "O que eu recebo", sub: "a lista em cada tipo de saída" },
     { ancora: "prazo", titulo: "A empresa não pagou", sub: "o prazo de 10 dias e a multa" },

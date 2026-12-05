@@ -25,6 +25,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",
   desenho: "diploma",
+  tema: "documentos",
   pressa: [
     { ancora: "o-que-e", titulo: "O que é o diploma digital", sub: "PDF, XML e quem é obrigado" },
     { ancora: "baixar", titulo: "Quero o meu diploma", sub: "onde baixar e como validar" },

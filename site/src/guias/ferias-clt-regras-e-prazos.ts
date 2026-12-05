@@ -33,6 +33,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "calendario",
+  tema: "emprego",
   pressa: [
     { ancora: "quando", titulo: "Quando posso tirar", sub: "quem marca a data e o aviso" },
     { ancora: "dividir", titulo: "Dividir as férias", sub: "até 3 períodos, um de 14 dias" },

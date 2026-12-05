@@ -20,6 +20,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "flor",
+  tema: "luto",
   pressa: [
     { ancora: "primeiras-horas", titulo: "Acabou de acontecer", sub: "o registro do óbito" },
     { ancora: "pensao", titulo: "Pensão por morte", sub: "quem tem direito e o prazo" },

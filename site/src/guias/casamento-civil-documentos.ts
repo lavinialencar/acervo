@@ -23,6 +23,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "aliancas",
+  tema: "casamento",
   pressa: [
     { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
     { ancora: "testemunhas", titulo: "Testemunhas", sub: "quantas e em que momento" },

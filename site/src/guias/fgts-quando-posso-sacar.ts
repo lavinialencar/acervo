@@ -24,6 +24,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "calendario",
+  tema: "dinheiro",
   pressa: [
     { ancora: "demissao", titulo: "Fui demitido", sub: "o que libera e quando cai" },
     { ancora: "aniversario", titulo: "Saque-aniversário", sub: "como funciona e o bloqueio" },

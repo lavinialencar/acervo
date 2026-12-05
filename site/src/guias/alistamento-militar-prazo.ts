@@ -38,6 +38,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "documento",
+  tema: "documentos",
   pressa: [
     { ancora: "quem", titulo: "Até quando me alistar", sub: "1º de janeiro a 30 de junho" },
     { ancora: "como", titulo: "Alistamento online", sub: "site do Exército ou Junta" },

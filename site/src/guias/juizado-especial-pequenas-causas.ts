@@ -29,6 +29,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
   desenho: "balanca",
+  tema: "justica",
   pressa: [
     { ancora: "o-que-julga", titulo: "Até que valor", sub: "40 salários mínimos" },
     { ancora: "advogado", titulo: "Precisa de advogado?", sub: "até 20 salários mínimos, não" },

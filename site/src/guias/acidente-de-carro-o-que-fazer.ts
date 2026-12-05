@@ -20,6 +20,7 @@ export const guia: GuiaSite = {
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-10-05",
   desenho: "carro",
+  tema: "acidente",
   pressa: [
     { ancora: "na-hora", titulo: "Acabou de acontecer", sub: "pessoas, local e fotos" },
     { ancora: "seguro", titulo: "Acionar o seguro", sub: "o aviso e os 30 + 30 dias" },
