@@ -7,8 +7,9 @@
 // espaço não separável (U+00A0): as duas últimas palavras descem juntas. A palavra com hífen
 // ainda ganha <sem-quebra> (white-space: nowrap no global.css), pra não partir no hífen. Nenhum
 // caractere visível é trocado (busca e cópia continuam iguais). Endereço, palavra longa, par
-// longo e bloco de até 2 palavras ficam como estão.
-// DECISOES.md, partes 29 e 39. Uso: `node scripts/colar.mjs` (já dentro do `npm run build`).
+// longo e bloco de até 2 palavras ficam como estão. Antes disso, o número cola à unidade ("90 dias",
+// "art. 50"), em qualquer texto da página.
+// DECISOES.md, partes 29, 39, 63 e 65. Uso: `node scripts/colar.mjs` (já dentro do `npm run build`).
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -32,6 +33,18 @@ const TABELA = new Set(["td", "th"]);
 const MAX_COMUM = 14; // última palavra sem hífen mais longa que isso já enche a célula de tabela sozinha
 const MAX_LONGA = 18; // fora da tabela a linha é larga: "responsabilidades." e "redirecionamento." colam (04/12/2026)
 const ESPACO = /[ \t\r\n]/;
+
+// Número e unidade: "até 3 / meses", "art. / 50" e "90 / dias" partiam a 390 px (revisão geral, 05/12/2026). O espaço
+// entre o número e a unidade que vem depois (dias, meses, anos, horas...) e entre a abreviação que pede número
+// (art., §, nº, R$, Lei, inciso...) e o número (ou o romano do inciso) vira U+00A0. Vale em todo texto fora do
+// <head> e do svg, não só no bloco folha: o número parte em qualquer lugar. Só o espaço simples entra.
+const UNIDADE = "dias?|m[eê]s|meses|anos?|horas?|semanas?|minutos?|parcelas?|vezes|sal[aá]rios?|km|kg|reais|pontos|%";
+const ABREV = "arts?\\.|§§?|n[ºo°]\\.?|n\\.º|R\\$|Leis?|incisos?|al[ií]neas?|Decreto|Resolu[cç][aã]o|Portaria|S[uú]mula|Tema|RN|Provimento";
+const NUM_UNIDADE = new RegExp(`(?<=\\d[º°ª]?)[ ](?=(?:${UNIDADE})(?![\\p{L}\\p{N}]))|(?<=(?<![\\p{L}\\p{N}])(?:${ABREV}))[ ](?=\\d|[IVXLC]+\\b)`, "gu");
+// O número fecha um <strong> e a unidade vem no texto seguinte ("<strong>4</strong> dias").
+const FIM_NUM = /\d[º°ª]?$/u, FIM_ABREV = new RegExp(`(?<![\\p{L}\\p{N}])(?:${ABREV})$`, "u");
+const INICIO_UNIDADE = new RegExp(`^[ ](?:${UNIDADE})(?![\\p{L}\\p{N}])`, "u"), INICIO_NUM = /^[ ]\d/;
+const INLINE = new Set(["a", "abbr", "b", "cite", "code", "em", "i", "mark", "q", "sem-quebra", "small", "span", "strong", "sub", "sup", "time"]);
 
 // Comentário, conteúdo cru (script, style, textarea, pre) inteiro, tag com atributo entre aspas, texto.
 const TOKEN = /<!--[\s\S]*?-->|<(script|style|textarea|pre)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<\/?[a-zA-Z][^\s/>]*(?:[^>"']|"[^"]*"|'[^']*')*>|<![^>]*>|[^<]+|</g;
@@ -68,6 +81,26 @@ export function colar(html) {
       continue;
     }
     toks.push({ t: "txt", s });
+  }
+
+  // Número e unidade, antes da cola da última palavra: o par "90 dias" já chega a ela como uma palavra só.
+  let unidades = 0;
+  {
+    let cabeca = 0, svg = 0, anterior = -1; // anterior: o último texto, se depois dele só veio tag inline
+    toks.forEach((tk, i) => {
+      if (tk.t === "tag") {
+        if (tk.nome === "head" && !tk.auto) cabeca += tk.fecha ? -1 : 1;
+        if (tk.nome === "svg" && !tk.auto) svg += tk.fecha ? -1 : 1;
+        if (!INLINE.has(tk.nome)) anterior = -1;
+        return;
+      }
+      if (tk.t !== "txt" || cabeca > 0 || svg > 0) { anterior = -1; return; }
+      let s = tk.s;
+      const ant = anterior >= 0 ? toks[anterior].s : "";
+      if ((FIM_NUM.test(ant) && INICIO_UNIDADE.test(s)) || (FIM_ABREV.test(ant) && INICIO_NUM.test(s))) { s = NBSP + s.slice(1); unidades++; }
+      tk.s = s.replace(NUM_UNIDADE, () => { unidades++; return NBSP; });
+      anterior = i;
+    });
   }
 
   const pilha = []; // elementos abertos: { nome, bloco }
@@ -147,8 +180,8 @@ export function colar(html) {
   // Trava: além dos espaços trocados e do <sem-quebra>, nada mudou.
   const sem = (x) => x.replaceAll(ABRE, "").replaceAll(FECHA, "").replace(/[\s\u00a0]+/g, "");
   if (sem(saida) !== sem(html)) throw new Error("colar: o HTML mudou além dos espaços");
-  if (saida.split(NBSP).length - html.split(NBSP).length !== colas) throw new Error("colar: contagem de colas não bate");
-  return { html: saida, colas };
+  if (saida.split(NBSP).length - html.split(NBSP).length !== colas + unidades) throw new Error("colar: contagem de colas não bate");
+  return { html: saida, colas, unidades };
 }
 
 function paginas(dir) {
@@ -160,11 +193,11 @@ function paginas(dir) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dist = process.env.COLAR_DIST ?? join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
-  let total = 0, arquivos = 0;
+  let total = 0, numeros = 0, arquivos = 0;
   for (const f of paginas(dist)) {
     const orig = readFileSync(f, "utf8");
-    const { html, colas } = colar(orig);
-    if (colas) { writeFileSync(f, html); total += colas; arquivos++; }
+    const { html, colas, unidades } = colar(orig);
+    if (colas || unidades) { writeFileSync(f, html); total += colas; numeros += unidades; arquivos++; }
   }
-  console.log(`colar: ${total} última(s) palavra(s) coladas à anterior em ${arquivos} página(s)`);
+  console.log(`colar: ${total} última(s) palavra(s) coladas à anterior e ${numeros} número(s) colados à unidade em ${arquivos} página(s)`);
 }

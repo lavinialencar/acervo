@@ -17,7 +17,7 @@ test("cola mesmo com a última palavra dentro de link", () => {
 
 test("cola a última palavra sem hífen à anterior, sem <sem-quebra>", () => {
   assert.equal(colar("<p>Pedir a pensão: cônjuge e maiores de 16</p>").html, `<p>Pedir a pensão: cônjuge e maiores de${N}16</p>`);
-  assert.equal(colar("<td>Lei 8.213, art. 71 (Lei 15.371/2026)</td>").html, `<td>Lei 8.213, art. 71 (Lei${N}15.371/2026)</td>`);
+  assert.equal(colar("<td>Lei 8.213, art. 71 (Lei 15.371/2026)</td>").html, `<td>Lei${N}8.213, art.${N}71 (Lei${N}15.371/2026)</td>`); // a lei e o artigo colam ao número
   assert.equal(colar('<li><a href="/x">Documentos e golpe</a></li>').html, `<li><a href="/x">Documentos e${N}golpe</a></li>`);
   assert.equal(colar('<a class="cartao"><span class="m-fonte">Lei 6.194/1974, art. 5º, § 1º, da lei aceite</span></a>').colas, 1);
   assert.equal(colar("<p>Grátis e sem nenhuma propaganda inconveniente</p>").colas, 1); // fora da tabela o par vai até 28
@@ -75,4 +75,23 @@ test("título (h1 a h4) cola com teto próprio; palavra longa fora da tabela col
   assert.equal(colar("<h3>Reclamar no consumidor.gov.br</h3>").html, `<h3>Reclamar no${N2}consumidor.gov.br</h3>`);
   assert.equal(colar("<td>Reclamar no consumidor.gov.br</td>").colas, 0); // na tabela, endereço fica como está
   assert.equal(colar("<h3>Requerimento do seguro-desemprego</h3>").html, `<h3>Requerimento do${N2}<sem-quebra>seguro-desemprego</sem-quebra></h3>`);
+});
+
+test("número cola à unidade e a abreviação cola ao número, em qualquer texto fora do head e do svg", () => {
+  const um = (h) => colar(h).html;
+  assert.equal(um("<p>Prazo de até 3 meses pra pedir de novo.</p>"), `<p>Prazo de até 3${N}meses pra pedir de${N}novo.</p>`);
+  assert.equal(um("<p>Veja o art. 50 da lei.</p>"), `<p>Veja o art.${N}50 da${N}lei.</p>`);
+  assert.ok(um("<p>Leva <strong>4</strong> dias depois de tudo.</p>").includes(`4</strong>${N}dias`)); // o número fecha o negrito
+  assert.ok(um("<td>R$ 1.518,00 por mês de serviço</td>").startsWith(`<td>R$${N}1.518,00`));
+  assert.ok(um("<p>O § 2º e o inciso XVII valem pra todo mundo.</p>").includes(`§${N}2º e o inciso${N}XVII`));
+  assert.ok(um("<div><span>30 % e 1º dia</span> de prazo</div>").includes(`30${N}% e 1º${N}dia`)); // fora do bloco também
+  const { html, colas, unidades } = colar("<p>Até 90 dias.</p>");
+  assert.equal(html, `<p>Até 90${N}dias.</p>`);
+  assert.equal(colas + unidades, 1); // a trava conta as duas colas
+});
+
+test("número e unidade: não mexe no que não é par de número e unidade", () => {
+  for (const h of ["<p>Lei Complementar 123 e o dia 20 de dezembro é a data.</p>", "<head><title>Em 90 dias</title></head>", '<p><a title="90 dias">x</a></p>', "<svg><text>3 meses</text></svg>", "<p>Pede a diária de 2 diaristas em casa.</p>", "<p>São 5 anotações na carteira.</p>"]) {
+    assert.equal(colar(h).unidades, 0, h);
+  }
 });
