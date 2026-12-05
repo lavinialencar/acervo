@@ -777,10 +777,19 @@ A quebra normal de linha (parte 66, item 13) tirou o `text-wrap: pretty`, que es
 8. **Fica como estava antes da revisão:** a célula "da licença-paternidade" do /prazos passa 8 px a 768 (já passava em 04/12, antes da parte 63); o título "Aposentadoria por incapacidade permanente" a 360 e o h1 da gestante seguem como na parte 63.
 9. 2 testes novos, 18 no total.
 
+## 05/12/2026, parte 68: as escolhas dela na prancha da /app
+
+Resposta dela à prancha da parte 64 (escolhas 13 a 17): "Recomendado, 16A", ou seja 13A, 14B, 15B, 16A e 17A. 15B, 16A e 17A já eram o que estava no ar; mudam só a 13 e a 14.
+
+1. **13A, colunas de "Tudo o que o app faz":** nas linhas pares o texto caía na coluna estreita (0,85) e a tela, que tem no máximo 340 px, ficava com a larga (1,15), com quadro sobrando em volta dela. Agora as larguras invertem junto com o lado: o texto fica sempre na coluna larga. Abaixo de 900 px nada muda (uma coluna).
+2. **14B, a nota das ilustrações:** a linha "As telas desta página são ilustrações, com dados de exemplo." saiu de cima da lista e virou a legenda do celular do topo, no lugar de "Ilustração da Central, com datas de exemplo.". A página diz isso uma vez, no primeiro lugar onde aparece uma tela. O CSS `.rec-nota` saiu junto.
+3. **15B, 16A e 17A ficam:** o "4 dias" em negrito (Rubik 600, como o `resumoNumero` do app), a lista sem marcadores numerados e a ficha como o aviso solto do Android. A 16A fecha a decisão aberta 3 pro /app.
+4. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
-3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora. Na prancha da parte 64, escolha 16, como marcador numerado na lista e na tela.
+3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora. Na prancha da parte 64, escolha 16, como marcador numerado na lista e na tela; ela escolheu 16A (sem marcadores, parte 68), então no /app fica fechada.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
