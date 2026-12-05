@@ -186,9 +186,10 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--fosco);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
 @media (max-width:760px){
-  /* assunto fechado no celular: só o título (o script fecha; sem ele, tudo aberto). Entre um assunto e outro, 56 px,
-     o A do item 12 da prancha: a 80 px, a lista de títulos fechados ficava solta */
-  .bloco + .bloco,.citar{margin-top:56px}
+  /* assunto fechado no celular: só o título (o script fecha; sem ele, tudo aberto). Depois de um assunto fechado,
+     56 px até o próximo título, o A do item 12 da prancha: a 80 px, a lista de títulos fechados ficava solta.
+     Depois de assunto aberto, filtrando, sem script e antes de "Como citar", continua 80 */
+  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:56px}
   :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
   /* o botão nasce no script, fora do escopo do componente */
   :global(.abre-bloco){display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
