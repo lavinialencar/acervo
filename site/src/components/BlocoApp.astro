@@ -15,10 +15,11 @@ const { noGuia = false } = Astro.props;
     <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
     <BotaoApp />
   </div>
+  {/* o título de cada item não passa pela cola do build (ela pega a última palavra do li, que é a do span): a última palavra vai colada aqui */}
   <ul class="appb-lista" role="list">
-    <li><strong>Marque o que aconteceu</strong><span>Filho, multa, mudança, uma perda. O app mostra os passos e os prazos daquele momento.</span></li>
-    <li><strong>Cada prazo com a data certa</strong><span>Os guias viram pendências no seu calendário, com a lei de cada uma.</span></li>
-    <li><strong>Seus documentos no celular</strong><span>Sem conta e sem nuvem. Grátis e de código aberto.</span></li>
+    <li><strong>Marque o que&nbsp;aconteceu</strong><span>Filho, multa, mudança, uma perda. O app mostra os passos e os prazos daquele momento.</span></li>
+    <li><strong>Cada prazo com a data&nbsp;certa</strong><span>Os guias viram pendências no seu calendário, com a lei de cada uma.</span></li>
+    <li><strong>Seus documentos no&nbsp;celular</strong><span>Sem conta e sem nuvem. Grátis e de código aberto.</span></li>
   </ul>
 </section>
 <style>

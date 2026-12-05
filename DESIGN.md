@@ -229,7 +229,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 4. **Menos movimento:** com `prefers-reduced-motion: reduce`, o GSAP nem começa. A flor, os fios, os marcadores, o eixo e os pontos já aparecem prontos.
 5. **Animação com GSAP, nunca CSS puro:** entrada, desenho e rolagem. O CSS fica só na transição curta de passar o mouse e de abrir e fechar (cor, seta que anda, seta que gira), de 0,15 a 0,2 s.
 
-**Onde anima hoje** (main `cb39f91`, `site/src/pages/index.astro` e `site/src/scripts/guia.ts`):
+**Onde anima hoje** (main `cb39f91`, `site/src/pages/index.astro` e `site/src/scripts/guia.ts`; o /app desde a main `053a937`, `site/src/pages/app.astro`, `DECISOES.md` parte 64, item 7):
 
 | Onde | O que se mexe | Duração | Intervalo | Curva | Quando |
 |---|---|---|---|---|---|
@@ -240,8 +240,13 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Início, "Por que confiar", abaixo de 1000 px | sem fio: os números pousam no passo e depois nas notas, com o mesmo pouso | 0,5 s | 0,12 s; as notas começam 0,25 s antes do último do passo acabar | `back.out(2.6)` | uma vez, quando o bloco chega a 60% da altura da tela |
 | Guia, linha do tempo, de 641 px pra cima | o traço de cada fileira se desenha num traço só | 0,8 s | a fileira de baixo começa quando a de cima acaba | `power2.inOut` | uma vez, quando o trilho chega a 60% da altura da tela |
 | Guia, linha do tempo, de 641 px pra cima | cada ponto pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1), o mesmo pouso do início | 0,5 s | quando o traço chega nele, pela conta inversa da curva; o primeiro, junto com o começo do traço | `back.out(2.6)` | junto com o traço |
+| /app, topo, Central do celular | as 2 linhas entre os dias se desenham da esquerda pra direita | 0,8 s | 0,18 s | `power2.inOut` | ao abrir a página, depois de 0,2 s |
+| /app, topo, Central do celular | o + azul pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1) | 0,5 s | 0,35 s antes da última linha acabar | `back.out(2.6)` | depois das linhas |
+| /app, "Como funciona", de 900 px pra cima | a linha reta do centro do 1 ao centro do 3 se desenha | 1,2 s | | `power2.inOut` | uma vez, quando a lista chega a 60% da altura da tela |
+| /app, "Como funciona", de 900 px pra cima | cada marcador pousa quando a linha chega nele (pela conta inversa da curva: 0, 0,6 e 1,2 s) | 0,5 s | | `back.out(2.6)` | junto com a linha |
+| /app, "Como funciona", abaixo de 900 px | o 1 pousa; cada trecho vertical se desenha de cima pra baixo e o marcador de baixo pousa quando o trecho chega nele | 0,8 s por trecho | um trecho depois do outro | `power2.inOut` e `back.out(2.6)` | uma vez, quando a lista chega a 60% da altura da tela |
 
-**Gatilho:** `IntersectionObserver` (margem de baixo de -40%), um só por bloco (o "Por que confiar" no início, o trilho no guia), sem ScrollTrigger. No guia ele saiu em 04/12/2026 e o script caiu de 47,5 KB pra 6,1 KB, sem gzip (partes 59 e 62).
+**Gatilho:** `IntersectionObserver` (margem de baixo de -40%), um só por bloco (o "Por que confiar" no início, o trilho no guia, a lista do "Como funciona" no /app), sem ScrollTrigger. No guia ele saiu em 04/12/2026 e o script caiu de 47,5 KB pra 6,1 KB, sem gzip (partes 59 e 62).
 
 **Guia: a assinatura na linha do tempo** (no ar desde 04/12/2026, lavinialencar/acervo#74, `DECISOES.md` parte 62; escolha dela, "Troca pela assinatura"). Troca os cartões que subiam 18 px com o texto saindo de um desfoque de 3 px (Descartado).
 
