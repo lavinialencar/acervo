@@ -53,8 +53,10 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
 <style>
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .topo-g{padding-top:56px;padding-bottom:28px}
-h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
-.sub{color:var(--tinta-2);font-size:clamp(17px,1.6vw,19px);line-height:1.5;margin:16px 0 0}
+/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 (escolha dela em
+   05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
+h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
+.sub{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:16px 0 0}
 #filtro{display:block;width:100%;max-width:560px;margin:26px 0 18px;font:inherit;font-size:17px;padding:14px 18px;border:1.5px solid #CFD1D8;border-radius:14px}
 #filtro:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
 /* atalhos pros grupos da própria página: contorno, sem pílula cheia */
@@ -62,9 +64,9 @@ h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;line-he
 .ir a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;transition:border-color .15s,color .15s}
 .ir a:hover{border-color:var(--no);color:var(--no-escuro)}
 .ir .num{color:var(--fraco);font-weight:600}
-/* o primeiro momento ganha o mesmo respiro dos chips que os Prazos têm (antes ficava a 30 px dos chips e os
-   momentos entre si a 64 px) */
-.grupos{display:flex;flex-direction:column;gap:64px;padding-top:28px;padding-bottom:32px}
+/* o primeiro momento ganha o mesmo respiro dos chips que os Prazos têm (antes ficava a 30 px dos chips); entre um
+   momento e outro, 80 px, a medida do DESIGN.md (item 11 da prancha da revisão geral, 05/12/2026; eram 64) */
+.grupos{display:flex;flex-direction:column;gap:80px;padding-top:28px;padding-bottom:32px}
 .grupo{scroll-margin-top:16px}
 .grupo[hidden]{display:none}
 /* a contagem fica colada no nome do momento, não na ponta oposta a uns 800 px dele (item 2 do checklist, 04/12/2026) */

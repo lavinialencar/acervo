@@ -23,14 +23,17 @@
 a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .onde-fim{white-space:nowrap}
 .onde svg{display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:-3px}
-.onde.sem{background:var(--fosco-forte);color:var(--tinta)}
+/* "Onde fazer" sem link é texto, não caixa: a pílula cinza parecia botão (escolha dela em 05/12/2026, prancha da revisão
+   geral, item 3) */
+.onde.sem{background:none;padding:0;border-radius:0;color:var(--tinta)}
 .fonte{margin:0;font-size:13.5px;color:var(--fraco);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
 .fonte a{color:var(--fraco);font-weight:600}
 .fonte a:hover{color:var(--no-escuro)}
 .f-ico{width:16px;height:16px;border-radius:50%;flex:none}
 .fonte.lido .f-ico{background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
 .fonte.orientacao .f-ico{border:2px solid var(--ambar)}
-.f-data{color:var(--fraco-mais)}
+/* data em fraco: o fraco-mais reprova como texto (DESIGN.md seção 2; item 11 da prancha da revisão geral, 05/12/2026) */
+.f-data{color:var(--fraco)}
 /* a divisória antes da data mora no vão (pseudo a 11 px da data) e a linha da fonte recorta só na horizontal: quando a
    data quebra e abre a linha de baixo, a divisória fica fora do recorte e some (no #73 ela abria a linha, "│ consultada
    em", achado da revisão geral de 04/12/2026). A folga de 6 px de cada lado deixa inteiro o anel de foco do link

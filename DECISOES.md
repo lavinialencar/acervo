@@ -742,6 +742,25 @@ Achado da revisão geral (parte 63), conferido no celular: a 390 px o número fi
 4. **Medido nas 114 páginas a 360, 390 e 1440 px, no ar contra a prévia:** número partido da unidade (ou abreviação partida do número) entre duas linhas, **1.093 no ar e 0 na prévia**. Palavra sozinha e estouro iguais nos dois (148 marcações, as mesmas, e 0 estouro). Acessibilidade 0 problema, fluxo de ponta a ponta 29 e 28 linhas ok, como antes. O build cola 6.575 números em 115 páginas.
 5. **Correção da parte 63, item 4:** os falsos alarmes eram 6 e as palavras sozinhas de verdade, 32 (não 4 e 34).
 
+## 05/12/2026, parte 66: as escolhas da prancha da revisão geral
+
+A prancha da revisão geral (16 escolhas, `01 Projetos/Lab/acervo/prancha-revisao-geral-2026-12-04/` no Brain) voltou com a resposta dela: "tudo no recomendado". Todas no A, menos a 8b, que fica como está. As correções diretas da mesma revisão são a parte 63.
+
+1. **WhatsApp no desenho do outro botão do topo:** botão secundário (`.botao`, fundo `no-claro`, sem contorno), com o ícone antes do texto. O verde saiu: no site, verde diz o tipo do passo e nunca vira botão (DESIGN.md seção 2, regra 2).
+2. **"Imprimir a lista" logo depois da frase**, alinhado à esquerda, dentro da faixa de "O que vão te pedir" (a faixa da parte 42, item 4, fica). Era a regra do celular; vale em toda largura.
+3. **"Onde fazer" sem link é texto:** sem caixa, sem fundo e sem respiro, no mesmo peso e cor. A pílula cinza parecia botão.
+4. **Linha do tempo:** o traço de cada fileira termina no centro do último ponto (fileira de um cartão só fica com o ponto); as duas notas cinzas a 14 px com a bolinha azul; no computador, o tempo em palavra ("data da NA") sobe pro lugar do número. Traço e ponto não mudaram.
+5. **"Quando procurar ajuda" e "Cuidado com isso" no desenho dos outros cartões:** contorno `linha`, `papel`, raio 20. O âmbar fica só no marcador redondo do título; o texto dos cuidados vai de `#4A3A1E` pra `tinta-2`.
+6. **O fim do guia é o bloco do app da home:** saiu do `index.astro` pra `components/BlocoApp.astro` e fecha a home e o guia. A frase de cada guia (`appTexto`) e a tela de celular com os prazos não aparecem mais; o campo continua nos dados.
+7. **"Veja também" em grade de 2 colunas iguais;** no celular, uma coluna.
+8. **8a: o número grande do tempo no cartão em Rubik 400,** como a fila de números do topo (parte 61). **8b fica:** o número dentro da frase do passo continua em negrito; azul leria como link.
+9. **A licença do pé do guia só na impressão:** na tela, o rodapé do site já mostra.
+10. **10a: os dois botões do topo do guia na largura toda no celular. 10b: a coluna com 0 na fila de números some**, número e legenda, e a fila fica com as que sobram (hoje, 6 guias sem prazo escrito em lei ficam com 3). Vale pra qualquer coluna, pela regra.
+11. **Medidas do DESIGN.md:** 80 px entre seções (prazos, todos os guias, Sobre, Como conferimos, o guia e a página da mudança); título de topo a 60 px no computador em toda página menos o início e a /app, com o piso do celular de antes; abertura até 20 px em `tinta-2`; data em `fraco`, nunca `fraco-mais`, que reprova como texto. O "Conferido em" da lista de guias muda por uma regra no `global.css` enquanto a sessão dos ícones mexe no `ListaGuias.astro`.
+12. **/prazos no celular:** cada assunto fechado, menos o primeiro, e abre pelo atalho do topo, pelo link direto ou tocando no título. Quem fecha é o script; sem ele, tudo aberto. Filtrando, todo assunto com resultado aparece aberto. A página a 390 px cai de 76.246 pra 16.556 px.
+13. **Quebra normal no site todo** (`text-wrap: wrap` em parágrafo, lista, pergunta, rótulo e tabela, no lugar de `pretty`): o texto vai até a borda e a cola do build (`scripts/colar.mjs`) segue cuidando da última palavra. Título continua em `balance`.
+14. **Página de cada mudança em uma coluna:** a data em cima, o texto até a borda do conteúdo. Desfaz a parte 57, item 3 (a data numa coluna de 184 px à esquerda).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.

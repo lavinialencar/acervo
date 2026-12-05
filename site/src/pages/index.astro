@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 // a Rubik 400 só nos números em cartão do "Por que confiar"; o resto do site usa só a 600 (Base.astro)
 import "@fontsource/rubik/latin-400.css";
 import Desenho from "../components/Desenho.astro";
-import BotaoApp from "../components/BotaoApp.astro";
+import BlocoApp from "../components/BlocoApp.astro";
 import Momentos from "../components/Momentos.astro";
 import Passo from "../components/Passo.astro";
 import { resolverPasso, dataBR } from "../data/tipos";
@@ -144,19 +144,7 @@ const dados = [
     <a class="botao prova-bt" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
   </section>
 
-  <section class="miolo appb em-fosco" aria-labelledby="appb-t">
-    <div class="appb-txt">
-      <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
-      <h2 id="appb-t">E depois do guia, o Acervo</h2>
-      <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
-      <BotaoApp />
-    </div>
-    <ul class="appb-lista" role="list">
-      <li><strong>Marque o que aconteceu</strong><span>Filho, multa, mudança, uma perda. O app mostra os passos e os prazos daquele momento.</span></li>
-      <li><strong>Cada prazo com a data certa</strong><span>Os guias viram pendências no seu calendário, com a lei de cada uma.</span></li>
-      <li><strong>Seus documentos no celular</strong><span>Sem conta e sem nuvem. Grátis e de código aberto.</span></li>
-    </ul>
-  </section>
+  <BlocoApp />
 </Base>
 
 <script>
@@ -455,17 +443,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .p-prova svg{width:18px;height:18px}
 .prova-bt{margin-top:24px}
 
-/* chamada pro app: bloco fosco, desenho num quadro papel, uma frase e um botão */
-.appb{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px;background:var(--fosco-forte);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.appb-q{width:88px;height:88px;border-radius:18px;background:var(--papel);margin-bottom:22px}
-.appb-q :global(svg){width:84%}
-.appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px}
-.appb-lista{list-style:none;margin:0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:18px}
-.appb-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:16px 0}
-.appb-lista li + li{border-top:1px solid var(--linha)}
-.appb-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:8px}
-.appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
-.appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
+/* chamada pro app: components/BlocoApp.astro (o mesmo bloco fecha o guia desde 05/12/2026) */
 
 /* entre 900 e 1180 px a coluna do título estreita: os 4 atalhos em 2 por 2, nenhum sozinho */
 @media (min-width:900px) and (max-width:1180px){
@@ -502,6 +480,5 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .p-txt p{font-size:16.5px}
   .prova-bt{width:100%;justify-content:space-between}
   .sec-cab .botao{width:100%;justify-content:space-between}
-  .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px;margin-top:96px}
 }
 </style>
