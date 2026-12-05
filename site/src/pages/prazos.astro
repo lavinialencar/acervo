@@ -50,7 +50,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
       <h2 id={`p-${c.slug}`}>{c.nome}</h2>
       {/* <table> de verdade (Google e IA leem tabela como tabela). Os role= repetem a semântica
           porque o display:grid das linhas apaga a tabela no leitor de tela de alguns navegadores. */}
-      <table class="tabela" role="table" aria-label={`Prazos de ${c.nome}`}>
+      <table class="tabela" id={`t-${c.slug}`} role="table" aria-label={`Prazos de ${c.nome}`}>
         <thead role="rowgroup"><tr class="cab" role="row"><th scope="col" role="columnheader">Prazo</th><th scope="col" role="columnheader">O quê</th><th scope="col" role="columnheader">Tipo</th><th scope="col" role="columnheader">Fonte</th></tr></thead>
         <tbody role="rowgroup">
           {itens.map(({ g, s, r }) => (
@@ -82,8 +82,55 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     };
     const q = new URLSearchParams(location.search).get("q");
     if (q) campo.value = q;
-    campo.addEventListener("input", filtrar);
+    campo.addEventListener("input", () => { filtrar(); pintar(); });
     if (q) filtrar();
+
+    // No celular cada assunto fica fechado, menos o primeiro, e abre pelo atalho do topo ou tocando no título (escolha
+    // dela em 05/12/2026, prancha da revisão geral, item 12: a página aberta tinha uns 76 mil px a 390). Quem fecha é este
+    // script: sem ele, tudo fica aberto. Filtrando, todo assunto com resultado aparece aberto. No computador nada fecha.
+    const estreito = window.matchMedia("(max-width: 760px)");
+    grupos.forEach((g, i) => { if (i > 0) g.dataset.fechado = ""; });
+    const abrir = (id: string) => {
+      const g = grupos.find((x) => x.id === id);
+      if (!g || !("fechado" in g.dataset)) return false;
+      delete g.dataset.fechado;
+      pintar();
+      return true;
+    };
+    // o título vira botão só no celular, onde abrir e fechar existe; no computador volta a ser só título
+    const pintar = () => {
+      const filtrando = campo.value.trim() !== "";
+      document.documentElement.toggleAttribute("data-filtrando", filtrando);
+      grupos.forEach((g) => {
+        const h = g.querySelector("h2")!;
+        let bt = h.querySelector<HTMLButtonElement>(".abre-bloco");
+        if (estreito.matches && !bt) {
+          bt = document.createElement("button");
+          bt.type = "button";
+          bt.className = "abre-bloco";
+          bt.setAttribute("aria-controls", g.querySelector("table")!.id);
+          bt.append(...h.childNodes);
+          h.append(bt);
+          bt.addEventListener("click", () => { if ("fechado" in g.dataset) delete g.dataset.fechado; else g.dataset.fechado = ""; pintar(); });
+        } else if (!estreito.matches && bt) {
+          h.append(...bt.childNodes);
+          bt.remove();
+          bt = null;
+        }
+        bt?.setAttribute("aria-expanded", String(filtrando || !("fechado" in g.dataset)));
+      });
+    };
+    estreito.addEventListener("change", pintar);
+    pintar();
+    // o atalho do topo e o link direto (/prazos#casa) abrem o assunto; os outros ficam como estão
+    document.querySelectorAll<HTMLAnchorElement>(".ir a").forEach((a) => a.addEventListener("click", () => abrir(a.hash.slice(1))));
+    window.addEventListener("hashchange", () => abrir(decodeURIComponent(location.hash.slice(1))));
+    // link direto na abertura: o navegador já rolou até o assunto com tudo aberto; fechados os de cima, rola de novo
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      abrir(id);
+      if (estreito.matches) document.getElementById(id)?.scrollIntoView();
+    }
   </script>
   <section class="miolo citar" aria-labelledby="p-citar">
     <h2 id="p-citar">Baixar e citar</h2>
@@ -107,9 +154,12 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
 .bloco{scroll-margin-top:16px}
 .bloco[hidden],.lin[hidden]{display:none}
 .nada{color:var(--fraco);font-size:17px}
-h1{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
-.topo-p p{color:var(--fraco);font-size:19px;margin:18px 0 0}
-.bloco{margin-top:56px}
+/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 e 80 px entre
+   assuntos (escolha dela em 05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md) */
+h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
+.topo-p p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);margin:18px 0 0}
+.bloco{margin-top:56px} /* o primeiro assunto: 24 px do topo e 56 aqui, 80 no total */
+.bloco + .bloco,.citar{margin-top:80px}
 h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
 .tabela{display:block;width:100%;border:1px solid var(--linha);border-radius:18px;overflow:hidden;border-spacing:0}
 .tabela thead,.tabela tbody{display:contents}
@@ -124,11 +174,10 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .lin em{display:block;font-style:normal;font-size:13.5px;color:var(--fraco);margin-top:2px}
 .f{font-size:13.5px;color:var(--fraco)}
 .f a{color:var(--fraco);font-weight:500;text-decoration:underline}
-.f i{font-style:normal;color:var(--fraco-mais)}
+.f i{font-style:normal;color:var(--fraco)} /* data em fraco: o fraco-mais reprova como texto (DESIGN.md seção 2) */
 .faixa{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .topo-p .faixa{color:var(--tinta-2);font-size:16px;margin:22px 0 0}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.citar{margin-top:56px}
 .citar .botao{color:var(--no-escuro);margin:18px 0 6px}
 .citar .botao svg{flex:none;width:20px;height:20px}
 .citar p{color:var(--fraco);font-size:16px;margin:0}
@@ -137,6 +186,14 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--fosco);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
 @media (max-width:760px){
+  /* assunto fechado no celular: só o título (o script fecha; sem ele, tudo aberto). Depois de um assunto fechado,
+     56 px até o próximo título, o A do item 12 da prancha: a 80 px, a lista de títulos fechados ficava solta.
+     Depois de assunto aberto, filtrando, sem script e antes de "Como citar", continua 80 */
+  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:56px}
+  :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
+  /* o botão nasce no script, fora do escopo do componente */
+  :global(.abre-bloco){display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  :global(.abre-bloco:focus-visible){outline-offset:4px}
   .faixa{align-items:flex-start;padding:14px 16px}
   .faixa svg{margin-top:1px}
   .cab{display:none}

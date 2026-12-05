@@ -27,8 +27,10 @@ import Base from "../layouts/Base.astro";
 /* uma coluna só, com o texto até a borda do conteúdo (pedido dela em 04/12/2026: "tudo fica uma coluna em vez de ser 2,
    com o lado direito quase sem nada"). Mesma moldura de Sobre o Acervo; o contato vira a faixa do fim. */
 .texto{padding-top:56px}
+/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 (escolha dela em
+   05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
-.lead{font-size:20px;color:var(--fraco);margin:20px 0 40px;line-height:1.5}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 40px;line-height:1.5}
 .regras{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:30px}
 .regras li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 18px}
 /* número no círculo desenhado do Freela (.marcador, global.css), como nos passos dos guias */
@@ -36,7 +38,8 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:600;letter-spacing:-.025em}
 .regras h2{font-size:22px;font-weight:700}
 .regras p{margin:6px 0 0;color:#33363D;line-height:1.65}
 .h2b{font-size:24px;font-weight:600;margin:0 0 10px}
-.bloco{margin-top:56px}
+/* 80 px entre seções, a medida do DESIGN.md (item 11 da prancha da revisão geral, 05/12/2026; eram 56) */
+.bloco{margin-top:80px}
 .bloco p{margin:0}
 .faixa{display:flex;align-items:center;gap:12px;margin:48px 0 0;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

@@ -48,8 +48,10 @@ for (const n of novidades) {
 </Base>
 <style>
 .pagina-nov{padding-top:56px;padding-bottom:24px}
-h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.025em;line-height:1.04}
-.lead{font-size:19px;color:var(--fraco);margin:18px 0 48px;line-height:1.55}
+/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 (escolha dela em
+   05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
+h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.025em;line-height:1.04}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:18px 0 48px;line-height:1.55}
 .dias,.itens{list-style:none;margin:0;padding:0}
 .dias{border-top:1px solid var(--linha)}
 /* um dia: a caixa da data numa coluna, os itens na outra; a linha de baixo vai de ponta a ponta */

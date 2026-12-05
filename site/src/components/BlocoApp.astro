@@ -1,0 +1,43 @@
+---
+// Chamada pro app, o bloco aprovado no início (DESIGN.md seção 7): bloco fosco, o desenho do celular num quadro papel,
+// uma frase, o botão e a lista do que o app faz. Saiu do index.astro em 05/12/2026 pra fechar também o guia (escolha
+// dela na prancha da revisão geral, item 6): no guia, a tela de celular desenhada com os prazos ficava quase vazia.
+// `noGuia`: o bloco mora dentro do miolo do guia (largura e espaço de cima vêm do guia) e não imprime.
+import BotaoApp from "./BotaoApp.astro";
+import Desenho from "./Desenho.astro";
+interface Props { noGuia?: boolean }
+const { noGuia = false } = Astro.props;
+---
+<section class:list={["appb", "em-fosco", noGuia ? "appb-guia nao-imprime" : "miolo appb-inicio"]} aria-labelledby="appb-t">
+  <div class="appb-txt">
+    <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
+    <h2 id="appb-t">E depois do guia, o Acervo</h2>
+    <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
+    <BotaoApp />
+  </div>
+  {/* o título de cada item não passa pela cola do build (ela pega a última palavra do li, que é a do span): a última palavra vai colada aqui */}
+  <ul class="appb-lista" role="list">
+    <li><strong>Marque o que&nbsp;aconteceu</strong><span>Filho, multa, mudança, uma perda. O app mostra os passos e os prazos daquele momento.</span></li>
+    <li><strong>Cada prazo com a data&nbsp;certa</strong><span>Os guias viram pendências no seu calendário, com a lei de cada uma.</span></li>
+    <li><strong>Seus documentos no&nbsp;celular</strong><span>Sem conta e sem nuvem. Grátis e de código aberto.</span></li>
+  </ul>
+</section>
+<style>
+/* bloco fosco, desenho num quadro papel, uma frase e um botão */
+.appb{background:var(--fosco-forte);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
+.appb h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.appb-q{width:88px;height:88px;border-radius:18px;background:var(--papel);margin-bottom:22px}
+.appb-q :global(svg){width:84%}
+.appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px}
+.appb-lista{list-style:none;margin:0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:18px}
+.appb-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:16px 0}
+.appb-lista li + li{border-top:1px solid var(--linha)}
+.appb-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:8px}
+.appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
+@media (max-width:899px){
+  .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px}
+  .appb-inicio{margin-top:96px}
+}
+</style>

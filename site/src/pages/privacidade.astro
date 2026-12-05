@@ -13,8 +13,10 @@ import { comMarca } from "../data/titulo";
 </Base>
 <style is:global>
 .texto{padding-top:56px}
-.texto h1{font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.025em}
-.texto .atualizado{color:var(--fraco-mais);font-size:14px;margin:10px 0 32px}
+/* título de topo a 60 px no computador, igual em toda página menos o início; a data em fraco (escolha dela em
+   05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
+.texto h1{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.025em}
+.texto .atualizado{color:var(--fraco);font-size:14px;margin:10px 0 32px}
 .texto h2{font-size:22px;font-weight:700;margin:44px 0 12px}
 .texto p,.texto li{color:#33363D;line-height:1.65}
 /* uma coluna só, com o resumo numa faixa na largura toda logo abaixo da data (pedido dela em 04/12/2026: "coloca toda

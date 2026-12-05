@@ -1,6 +1,6 @@
 ---
-// Página de uma mudança (04/12/2026, DECISOES.md parte 57): a mesma grade da lista, com a caixa da data à
-// esquerda; à direita o tipo, o título, o texto inteiro, os guias que ela mudou e, no fim, a mudança mais
+// Página de uma mudança (04/12/2026, DECISOES.md parte 57; uma coluna desde 05/12/2026, parte 66): a data em
+// cima; embaixo o tipo, o título, o texto inteiro até a borda, os guias que ela mudou e, no fim, a mudança mais
 // antiga e a mais nova e a volta pra lista. O resumo de uma frase fica na descrição do Google e no feed.
 import Base from "../../layouts/Base.astro";
 import { novidades, type Novidade } from "../../data/novidades";
@@ -84,18 +84,21 @@ const dados = [
 .trilha a{display:inline-flex;align-items:center;gap:8px;color:var(--fraco);text-decoration:none}
 .trilha a:hover{color:var(--no-escuro);text-decoration:underline}
 .trilha svg{width:18px;height:18px}
-/* a mesma grade da lista: caixa da data à esquerda, conteúdo até a borda à direita */
-.grade{display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:40px;border-top:1px solid var(--linha)}
+/* uma coluna em toda largura: a data em cima, o texto até a borda do conteúdo embaixo (escolha dela em 05/12/2026,
+   prancha da revisão geral, item 14; desfaz a parte 57, item 3, a data numa coluna de 184 px à esquerda, que deixava
+   uma faixa quase vazia ao lado do texto). Era a regra do celular desta página; agora vale em toda largura. */
+.grade{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--linha)}
 .lado{padding-top:28px}
 .data-p{margin:0}
-.corpo{padding-top:28px;min-width:0}
+.corpo{padding-top:16px;min-width:0}
 .selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px}
 .t-correcao{background:var(--fosco-forte);color:var(--tinta)}
 .t-prazo{background:var(--ambar-claro);color:var(--ambar-texto)}
 .t-novo{background:var(--no-claro);color:var(--no-escuro)}
-h1{font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.022em;margin-top:16px}
+/* título de topo a 60 px no computador, igual em toda página menos o início (item 11 da mesma prancha) */
+h1{font-size:clamp(32px,4.2vw,60px);line-height:1.08;letter-spacing:-.022em;margin-top:16px}
 .texto{font-size:18.5px;line-height:1.62;color:var(--tinta-2);margin:24px 0 0}
-.guias-dela{margin-top:56px}
+.guias-dela{margin-top:80px} /* 80 px entre seções (item 11 da mesma prancha) */
 .guias-dela h2{font-size:22px;line-height:1.2;margin-bottom:8px}
 .linhas{list-style:none;margin:0;padding:0}
 .linhas li + li{border-top:1px solid var(--linha)}
@@ -118,14 +121,11 @@ h1{font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.022em;marg
 .volta{margin-top:40px;white-space:nowrap}
 .volta svg{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){.linha-g svg,.viz svg,.lg-tit,.viz-tit{transition:none}.linha-g:hover svg,.viz:hover svg{transform:none}}
-@media (max-width:899px){.grade{grid-template-columns:150px minmax(0,1fr);column-gap:28px}}
 /* celular: a data vai pra cima, junto do tipo */
 @media (max-width:640px){
   .post{padding-top:20px}
   .trilha{margin-bottom:24px}
-  .grade{grid-template-columns:minmax(0,1fr)}
   .lado{padding-top:24px}
-  .corpo{padding-top:16px}
   .texto{font-size:17.5px}
   .guias-dela{margin-top:44px}
   .vizinhos{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:44px}

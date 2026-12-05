@@ -202,12 +202,14 @@ function movimento() {
         const p = c.querySelector<HTMLElement>(".eixo-pt");
         if (!p) return;
         const q = p.getBoundingClientRect();
-        const f = Math.min(1, Math.max(0, (q.left + q.width / 2 - x0) / largura));
+        const f = largura > 0 ? Math.min(1, Math.max(0, (q.left + q.width / 2 - x0) / largura)) : 1;
         tl!.to(p, pousa, t + 0.8 * chega(f));
         marcados.add(p);
       });
     });
-    pontos.filter((p) => !marcados.has(p)).forEach((p) => tl!.to(p, pousa, 0));
+    // fileira de um cartão só não tem traço (desde 05/12/2026 o traço termina no último ponto): o ponto pousa quando a
+    // fileira de cima acaba
+    pontos.filter((p) => !marcados.has(p)).forEach((p) => tl!.to(p, pousa, vistas.length * 0.8));
   };
 
   gsap.set(pontos, { y: -10, scale: 0.6, autoAlpha: 0 });
