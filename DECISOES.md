@@ -767,7 +767,7 @@ A prancha da revisão geral (16 escolhas, `01 Projetos/Lab/acervo/prancha-revisa
 
 A quebra normal de linha (parte 66, item 13) tirou o `text-wrap: pretty`, que escondia palavra sozinha onde a cola (`site/scripts/colar.mjs`) desistia. A sessão das escolhas achou 4 casos e a coordenadora, medindo de 600 a 1000 px, achou um estouro que a parte 65 criou. É correção, sem gosto: vai direto.
 
-1. **Entidade conta como um caractere:** o HTML do build traz aspas como `&quot;`, e "e o andamento aparece em "Consultar Pedidos"." passava do teto do par por causa das 12 letras das duas entidades. Agora a cola lê a entidade como o sinal que ela mostra.
+1. **Entidade conta como um caractere:** o HTML do build traz aspas como `&quot;`, e a frase que termina em "Consultar Pedidos". passava do teto do par por causa das 12 letras das duas entidades. Agora a cola lê a entidade como o sinal que ela mostra.
 2. **Endereço curto no fim cola fora da tabela:** até 24 letras, com ou sem caminho ("registrocivil.org.br.", "gov.br/fazenda"). Na tabela continua de fora; endereço longo também.
 3. **Palavra com hífen depois de espaço fixo:** "do&nbsp;<a>seguro-desemprego</a>." partia no hífen, porque a palavra atravessa o link. O trecho com hífen ganha `<sem-quebra>` sozinho.
 4. **Sigla com maiúscula antes do ponto não é endereço:** "A.dot" (o sistema de adoção) deixava "SNA" sozinho na célula do /prazos.
