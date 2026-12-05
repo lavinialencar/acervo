@@ -32,6 +32,7 @@ const MAX_PAR_LARGO = 28; // o mesmo par fora da tabela, onde a linha tem a larg
 const TABELA = new Set(["td", "th"]);
 const MAX_COMUM = 14; // última palavra sem hífen mais longa que isso já enche a célula de tabela sozinha
 const MAX_LONGA = 18; // fora da tabela a linha é larga: "responsabilidades." e "redirecionamento." colam (04/12/2026)
+const MAX_ABREV_CELULA = 16; // abreviação + número na célula ("Lei 15.371/2026" cabe; "Decreto 12.064/2024" estoura a coluna de 137 px)
 const ESPACO = /[ \t\r\n]/;
 
 // Número e unidade: "até 3 / meses", "art. / 50" e "90 / dias" partiam a 390 px (revisão geral, 05/12/2026). O espaço
@@ -49,9 +50,18 @@ const INLINE = new Set(["a", "abbr", "b", "cite", "code", "em", "i", "mark", "q"
 // Comentário, conteúdo cru (script, style, textarea, pre) inteiro, tag com atributo entre aspas, texto.
 const TOKEN = /<!--[\s\S]*?-->|<(script|style|textarea|pre)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<\/?[a-zA-Z][^\s/>]*(?:[^>"']|"[^"]*"|'[^']*')*>|<![^>]*>|[^<]+|</g;
 
-const nucleoDe = (palavra) => palavra.replace(/^[(«"“'¿¡]+/, "").replace(/[.,;:!?)»"”'…]+$/, "");
-// Endereço: tem @, ://, www. ou letra-ponto-letras ("gov.br", "acervodocs.com/"). Número de lei ("15.371/2026)") não é.
-const ehEndereco = (nucleo) => /@|:\/\/|www\.|[a-z]\.[a-z]{2,}/i.test(nucleo);
+// O HTML do build traz aspas e espaço fixo como entidade (`&quot;Consultar Pedidos&quot;.`): cada entidade conta como
+// um caractere, senão o par passa do teto à toa (05/12/2026). As de pontuação viram o próprio sinal, pra sair do núcleo.
+const ENTIDADE = { quot: '"', apos: "'", amp: "&", lt: "<", gt: ">", laquo: "«", raquo: "»", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", nbsp: NBSP, hellip: "…" };
+const decod = (x) => x.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (e, n) => ENTIDADE[n.toLowerCase()] ?? (n[0] !== "#" ? "x" : String.fromCodePoint(/^#x/i.test(n) ? parseInt(n.slice(2), 16) : Number(n.slice(1)))));
+const nucleoDe = (palavra) => decod(palavra).replace(/^[(«"“'¿¡]+/, "").replace(/[.,;:!?)»"”'…]+$/, "");
+// Endereço: tem @, ://, www. ou letra minúscula-ponto-letras ("gov.br", "acervodocs.com/"). Número de lei ("15.371/2026)")
+// não é, nem sigla com maiúscula antes do ponto ("A.dot", o sistema de adoção, 05/12/2026).
+const ehEndereco = (nucleo) => /@|:\/\/|www\./i.test(nucleo) || /[a-z0-9]\.[a-z]{2,}/.test(nucleo);
+// Endereço curto, com ou sem caminho ("registrocivil.org.br", "gov.br/fazenda"): cola fora da tabela como palavra comum.
+const MAX_ENDERECO = 24;
+const enderecoCurto = (nucleo) => nucleo.length <= MAX_ENDERECO && /^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:\/[a-z0-9._~-]+)*\/?$/i.test(nucleo);
+const ESPACO_FIXO = /&nbsp;|&#160;|&#xa0;|\u00a0/gi;
 
 /** A última palavra pede cola com <sem-quebra>? Tem hífen, não é endereço nem palavra longa. */
 export function pedeCola(palavra) {
@@ -66,6 +76,55 @@ export function colaComum(palavra, max = MAX_COMUM) {
   const nucleo = nucleoDe(palavra);
   if (!/[a-zà-ú0-9]/i.test(nucleo) || ehEndereco(nucleo)) return false;
   return nucleo.length <= max;
+}
+
+/** Cola a última palavra à penúltima num bloco folha: põe as edições em `edicoes` e diz se colou. */
+function colaFim(nome, partes, tudo, edicoes, embrulha) {
+  let fim = tudo.length;
+  while (fim > 0 && ESPACO.test(tudo[fim - 1])) fim--;
+  let ini = fim;
+  while (ini > 0 && !ESPACO.test(tudo[ini - 1])) ini--;
+  if (ini === 0) return false;
+  const ultima = tudo.slice(ini, fim);
+  const tabela = TABELA.has(nome);
+  const hifen = pedeCola(ultima);
+  // Espaço fixo que já veio do texto ("do&nbsp;<a>seguro-desemprego</a>."): quando a palavra inteira não cabe num
+  // <sem-quebra> (atravessa o link), só o trecho com hífen depois do espaço fixo, sem a pontuação do fim, ganha o seu,
+  // mesmo sem cola nova; senão parte no hífen (05/12/2026).
+  const trechoComHifen = () => {
+    let corte = 0;
+    for (const m of ultima.matchAll(ESPACO_FIXO)) corte = m.index + m[0].length;
+    const resto = ultima.slice(corte);
+    if (pedeCola(resto)) embrulha(ini + corte, ini + corte + resto.replace(/[.,;:!?)»"”'…]+$/, "").length);
+  };
+  if (!hifen) trechoComHifen();
+  // Endereço curto ("consumidor.gov.br", "registrocivil.org.br.", "gov.br/fazenda") cola fora da tabela: cabe na linha.
+  const dominio = !tabela && enderecoCurto(nucleoDe(ultima));
+  if (!hifen && !dominio && !colaComum(ultima, tabela ? MAX_COMUM : MAX_LONGA)) return false;
+  let ei = ini; // [ei, ini) é o espaço antes da última palavra
+  while (ei > 0 && ESPACO.test(tudo[ei - 1])) ei--;
+  if (ei === 0 || tudo.slice(0, ei).trim().split(/[ \t\r\n]+/).length < 2) return false; // bloco de até 2 palavras
+  let pi = ei; // [pi, ei) é a penúltima palavra
+  while (pi > 0 && !ESPACO.test(tudo[pi - 1])) pi--;
+  const penultima = tudo.slice(pi, ei);
+  if (ehEndereco(nucleoDe(penultima))) return false; // penúltima é endereço: não prende a ele
+  // Penúltima com hífen também ganha <sem-quebra>: senão o par desce junto mas parte no hífen dela
+  // ("pós-/parto imediato.", "e-/mail comum.", 04/12/2026).
+  const penHifen = pedeCola(penultima);
+  const limite = TITULO[nome] ?? (tabela ? (hifen ? MAX_PAR : MAX_PAR_COMUM) : Math.max(MAX_PAR, MAX_PAR_LARGO));
+  if (decod(tudo.slice(pi, fim)).length > limite) return false; // par longo demais pra coluna (entidade conta 1)
+  // O espaço [ei, ini) vira um U+00A0 (mesmo dividido entre dois textos); a palavra com hífen inteira num texto só
+  // ganha <sem-quebra> pra não partir no hífen.
+  let pos = 0, posto = false;
+  partes.forEach((parte, k) => {
+    const a = pos, z = pos + parte.length;
+    pos = z;
+    const de = Math.max(ei, a), ate = Math.min(ini, z);
+    if (de < ate) { edicoes[k].push([de - a, ate - a, posto ? "" : NBSP]); posto = true; }
+  });
+  if (hifen && !embrulha(ini, fim)) trechoComHifen();
+  if (penHifen) embrulha(pi, ei);
+  return true;
 }
 
 /** Cola as duas últimas palavras de cada bloco folha. */
@@ -86,19 +145,28 @@ export function colar(html) {
   // Número e unidade, antes da cola da última palavra: o par "90 dias" já chega a ela como uma palavra só.
   let unidades = 0;
   {
-    let cabeca = 0, svg = 0, anterior = -1; // anterior: o último texto, se depois dele só veio tag inline
+    let cabeca = 0, svg = 0, celula = 0, anterior = -1; // anterior: o último texto, se depois dele só veio tag inline
+    // Na célula de tabela, a abreviação só cola ao número se o pedaço couber na coluna estreita: "Decreto 12.064/2024"
+    // e "(Provimento 149/2023)" estouravam a coluna da fonte do /prazos de 700 a 820 px (05/12/2026).
+    const cabeNaCelula = (antes, depois) => nucleoDe((antes.match(/\S+$/)?.[0] ?? "") + " " + (depois.match(/^\S+/)?.[0] ?? "")).length <= MAX_ABREV_CELULA;
     toks.forEach((tk, i) => {
       if (tk.t === "tag") {
         if (tk.nome === "head" && !tk.auto) cabeca += tk.fecha ? -1 : 1;
         if (tk.nome === "svg" && !tk.auto) svg += tk.fecha ? -1 : 1;
+        if (TABELA.has(tk.nome) && !tk.auto) celula = Math.max(0, celula + (tk.fecha ? -1 : 1));
         if (!INLINE.has(tk.nome)) anterior = -1;
         return;
       }
       if (tk.t !== "txt" || cabeca > 0 || svg > 0) { anterior = -1; return; }
       let s = tk.s;
       const ant = anterior >= 0 ? toks[anterior].s : "";
-      if ((FIM_NUM.test(ant) && INICIO_UNIDADE.test(s)) || (FIM_ABREV.test(ant) && INICIO_NUM.test(s))) { s = NBSP + s.slice(1); unidades++; }
-      tk.s = s.replace(NUM_UNIDADE, () => { unidades++; return NBSP; });
+      if ((FIM_NUM.test(ant) && INICIO_UNIDADE.test(s)) || (FIM_ABREV.test(ant) && INICIO_NUM.test(s) && (!celula || cabeNaCelula(ant, s.slice(1))))) { s = NBSP + s.slice(1); unidades++; }
+      tk.s = s.replace(NUM_UNIDADE, (m, at, str) => {
+        const abrev = !FIM_NUM.test(str.slice(0, at));
+        if (abrev && celula && !cabeNaCelula(str.slice(0, at), str.slice(at + 1))) return m;
+        unidades++;
+        return NBSP;
+      });
       anterior = i;
     });
   }
@@ -109,47 +177,29 @@ export function colar(html) {
     if (!b.folha || !b.textos.length) return;
     const partes = b.textos.map((i) => toks[i].s);
     const tudo = partes.join("");
-    let fim = tudo.length;
-    while (fim > 0 && ESPACO.test(tudo[fim - 1])) fim--;
-    let ini = fim;
-    while (ini > 0 && !ESPACO.test(tudo[ini - 1])) ini--;
-    if (ini === 0) return;
-    const ultima = tudo.slice(ini, fim);
-    const tabela = TABELA.has(b.nome);
-    const hifen = pedeCola(ultima);
-    // Domínio curto sem caminho ("consumidor.gov.br") cola fora da tabela: cabe na linha como palavra comum.
-    const dominio = !tabela && /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(nucleoDe(ultima)) && nucleoDe(ultima).length <= 18;
-    if (!hifen && !dominio && !colaComum(ultima, tabela ? MAX_COMUM : MAX_LONGA)) return;
-    let ei = ini; // [ei, ini) é o espaço antes da última palavra
-    while (ei > 0 && ESPACO.test(tudo[ei - 1])) ei--;
-    if (ei === 0 || tudo.slice(0, ei).trim().split(/[ \t\r\n]+/).length < 2) return; // bloco de até 2 palavras
-    let pi = ei; // [pi, ei) é a penúltima palavra
-    while (pi > 0 && !ESPACO.test(tudo[pi - 1])) pi--;
-    const penultima = tudo.slice(pi, ei);
-    if (ehEndereco(nucleoDe(penultima))) return; // penúltima é endereço: não prende a ele
-    // Penúltima com hífen também ganha <sem-quebra>: senão o par desce junto mas parte no hífen dela
-    // ("pós-/parto imediato.", "e-/mail comum.", 04/12/2026).
-    const penHifen = pedeCola(penultima);
-    const limite = TITULO[b.nome] ?? (tabela ? (hifen ? MAX_PAR : MAX_PAR_COMUM) : Math.max(MAX_PAR, MAX_PAR_LARGO));
-    if (fim - pi > limite) return; // par longo demais pra coluna: fica como está
-    // Edições por texto: o espaço [ei, ini) vira um U+00A0 (mesmo dividido entre dois textos) e,
-    // se a última palavra estiver inteira num texto só, ela ganha <sem-quebra> pra não partir no hífen.
     const edicoes = b.textos.map(() => []);
-    let pos = 0, posto = false;
-    b.textos.forEach((i, k) => {
-      const a = pos, z = pos + partes[k].length;
-      pos = z;
-      const de = Math.max(ei, a), ate = Math.min(ini, z);
-      if (de < ate) { edicoes[k].push([de - a, ate - a, posto ? "" : NBSP]); posto = true; }
-      if (hifen && ini >= a && fim <= z) edicoes[k].push([ini - a, ini - a, ABRE], [fim - a, fim - a, FECHA]);
-      if (penHifen && pi >= a && ei <= z) edicoes[k].push([pi - a, pi - a, ABRE], [ei - a, ei - a, FECHA]);
-    });
+    // [de, ate) do texto juntado, inteiro dentro de um texto só? Devolve o índice dele e a posição de início.
+    const dentro = (de, ate) => {
+      let pos = 0;
+      for (let k = 0; k < partes.length; k++) {
+        const a = pos, z = pos + partes[k].length;
+        pos = z;
+        if (de >= a && ate <= z) return [k, a];
+      }
+      return null;
+    };
+    const embrulha = (de, ate) => {
+      const d = dentro(de, ate);
+      if (!d) return false;
+      edicoes[d[0]].push([de - d[1], de - d[1], ABRE], [ate - d[1], ate - d[1], FECHA]);
+      return true;
+    };
+    if (colaFim(b.nome, partes, tudo, edicoes, embrulha)) colas++;
     b.textos.forEach((i, k) => {
       let s = partes[k];
       for (const [de, ate, novo] of edicoes[k].sort((x, y) => y[0] - x[0] || y[1] - x[1])) s = s.slice(0, de) + novo + s.slice(ate);
       toks[i].s = s;
     });
-    colas++;
   };
 
   toks.forEach((tk, i) => {

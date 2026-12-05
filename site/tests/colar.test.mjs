@@ -95,3 +95,26 @@ test("número e unidade: não mexe no que não é par de número e unidade", () 
     assert.equal(colar(h).unidades, 0, h);
   }
 });
+
+test("fim do bloco com a quebra normal (05/12/2026): entidade, endereço curto, hífen depois de espaço fixo, sigla", () => {
+  // Aspas em entidade contam 1 caractere: o par cabe no teto e cola.
+  assert.ok(colar("<p>e o andamento aparece em &quot;Consultar Pedidos&quot;.</p>").html.includes(`&quot;Consultar${N}Pedidos&quot;.`));
+  // Endereço curto no fim, com ou sem caminho, cola fora da tabela; na tabela, não.
+  assert.ok(colar("<p>O site do operador leva a registrocivil.org.br.</p>").html.includes(`a${N}registrocivil.org.br.`));
+  assert.ok(colar('<p class="fonte lido">Lemos a fonte: Receita Federal, gov.br/fazenda</p>').html.includes(`Federal,${N}gov.br/fazenda`));
+  assert.equal(colar("<td>O site do operador leva a registrocivil.org.br.</td>").colas, 0);
+  assert.equal(colar("<p>Veja em acervodocs.com/guias/pensao-por-morte agora mesmo</p>").html.includes("acervodocs.com/guias/pensao-por-morte agora"), true); // endereço longo segue de fora
+  // Hífen depois de espaço fixo que já veio do texto: ganha <sem-quebra> mesmo sem cola nova.
+  assert.equal(colar('<p>As regras estão no guia do&nbsp;<a href="/g">seguro-desemprego</a>.</p>').html, `<p>As regras estão no guia${N}do&nbsp;<a href="/g"><sem-quebra>seguro-desemprego</sem-quebra></a>.</p>`); // e o par cola na palavra de antes
+  // Sigla com maiúscula antes do ponto não é endereço: a última palavra cola nela.
+  assert.equal(colar("<td>Sistema A.dot SNA</td>").html, `<td>Sistema A.dot${N}SNA</td>`);
+});
+
+test("na célula de tabela, a abreviação só cola ao número se o pedaço couber na coluna estreita", () => {
+  const { html } = colar("<td>CLT (Decreto 12.064/2024), art. 32, § 2º, Lei 8.213/1991</td>");
+  assert.ok(html.includes("(Decreto 12.064/2024)")); // 19 letras: fica solto
+  assert.ok(colar("<td>art. 5º (Lei 15.371/2026)</td>").html.includes("Lei\u00a015.371/2026")); // 15 letras: cola
+  assert.ok(html.includes("art.\u00a032, §\u00a02º"));
+  assert.ok(html.includes("Lei\u00a08.213/1991"));
+  assert.ok(colar("<p>CLT (Decreto 12.064/2024), art. 32</p>").html.includes("Decreto\u00a012.064/2024")); // fora da tabela cola
+});
