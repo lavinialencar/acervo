@@ -27,7 +27,7 @@ const linhas = sql(`SELECT dia, pagina, origem, utm, n FROM visitas WHERE dia >=
 
 const fmt = (n) => n.toLocaleString("pt-BR");
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : "0%");
-const tabela = (cab, rows) => [`| ${cab.join(" | ")} |`, `|${cab.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.join(" | ")} |`)].join("\n");
+const tabela = (cab, rows) => !rows.length ? "Nada no período." : [`| ${cab.join(" | ")} |`, `|${cab.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.join(" | ")} |`)].join("\n");
 const soma = (arr, chave) => {
   const m = new Map();
   for (const l of arr) m.set(chave(l), (m.get(chave(l)) || 0) + l.n);
@@ -37,7 +37,7 @@ const soma = (arr, chave) => {
 const hoje = diaDeBrasilia();
 const parado = geral.ultimo ? Math.round((Date.parse(hoje) - Date.parse(geral.ultimo)) / 86400e3) : null;
 console.log(`# Visitas por origem, ${banco}`);
-console.log(`Período: ${desde} a ${hoje} (${dias} dias). Contando desde ${geral.primeiro || "nunca"}, ${fmt(geral.total)} visitas no total.`);
+console.log(`Período: ${desde} a ${hoje} (${dias} ${dias === 1 ? "dia" : "dias"}). Contando desde ${geral.primeiro || "nunca"}, ${fmt(geral.total)} visitas no total.`);
 console.log(geral.ultimo
   ? `Último dia com visita: ${geral.ultimo}${parado >= 2 ? `, ${parado} dias sem nada: conferir se a contagem parou (binding VISITAS, limite do plano grátis)` : ""}.`
   : "O banco ainda não tem nenhuma visita.");
