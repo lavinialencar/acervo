@@ -1,9 +1,9 @@
 // Configuração pública do site. Nada aqui é segredo: vai pro navegador de qualquer visitante.
 
-// Endereço do app no navegador (web app). Vazio enquanto ele não estiver no ar: as chamadas do app
-// (início, guias e página do app) levam pra página do app. Com o endereço aqui, elas viram o botão
-// "Abrir o app". Quem passa o endereço é a sessão do app.
-export const APP_WEB_URL = "";
+// Endereço do app no navegador (web app), no ar desde 06/12/2026 (Worker acervo-app, app/wrangler.jsonc).
+// Com o endereço aqui, as chamadas do app (início, guias e página do app) viram o botão "Abrir o app".
+// Vazio, elas voltam a levar pra página do app.
+export const APP_WEB_URL = "https://app.acervodocs.com";
 
 // Cópia dos prazos guardada no Zenodo, com DOI (https://zenodo.org/records/24671108).
 // O DOI vale pra todas as versões e sempre leva à mais nova. Quando sair um depósito novo,

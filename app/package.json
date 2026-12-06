@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "start": "expo start",
+    "build:web": "expo export --platform web --output-dir dist-web",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",

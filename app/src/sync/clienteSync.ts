@@ -24,6 +24,10 @@ import {
 // rede claro, não silenciosamente.
 export const SYNC_API_BASE_URL = 'https://acervo-sync.SUBSTITUIR-DEPOIS-DO-DEPLOY.workers.dev';
 
+// Enquanto o endereço tiver o marcador, o servidor não está no ar: a entrada da sincronização some dos
+// Ajustes (06/12/2026, o app abriu ao público no navegador e não pode levar a uma tela que falha).
+export const SYNC_NO_AR = !SYNC_API_BASE_URL.includes('SUBSTITUIR');
+
 const CHAVE_SECURE_STORE = 'acervo_sync_estado';
 
 interface EstadoPareamento {
