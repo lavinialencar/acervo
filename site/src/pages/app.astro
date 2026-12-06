@@ -1,7 +1,9 @@
 ---
 // Página do app: tudo o que o app faz, tirado do código do app (app/src, inventário de 29/11/2026).
-// Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". O que ainda não existe no
-// código (web app no ar, lojas, compra da sincronização) aparece como "em breve", sem data e sem preço (parte 30).
+// Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". Desde 06/12/2026 o app abre no navegador
+// (APP_WEB_URL, em src/data/config.ts) e a página não diz mais "em breve" em lugar nenhum (pedido dela: "tira o em breve").
+// O que ainda não existe fica sem data e sem preço (parte 30): as lojas só na pergunta do FAQ ("deixa apenas que não tem
+// nas lojas oficiais, ainda. No FAQ") e a sincronização no futuro ("vai ser").
 // As telas são ilustrações feitas em HTML no visual do app, com datas de exemplo.
 // Roteiro das páginas de app premiadas (06/12/2026, DECISOES parte 75): referências escolhidas por ela no painel
 // https://claude.ai/artifact/KrdZenYqyQZB6HBCZWghjz ("1, 2, 4, 8": Flighty, Gentler Streak no topo e no bloco de
@@ -20,9 +22,6 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 
 const REPO = "https://github.com/lavinialencar/acervo";
 const nApp = guiasApp.length;
-// Guia que só existe no site, sem o campo `app` (05/12/2026): a frase do fim dizia "os 62 guias estão todos aqui no site,
-// com os mesmos prazos", como se o app tivesse 62. O app tem os seus, todos com página no site; o resto é só do site.
-const nSoSite = guias.filter((g) => !g.app).length;
 // Os passos do app com o link da fonte (04/12/2026): o app só mostra "Abrir a fonte oficial" quando o passo tem
 // endereço, e nem todos têm, então a página diz quantos, contados no build.
 const passosApp = guiasApp.flatMap((g) => g.passos);
@@ -37,16 +36,16 @@ const nPassos = passosSite.length;
 // Sem o valor da sincronização: a página nasceu "sem data e sem preço" (parte 30) e mostrar o preço antes de a compra
 // existir é decisão dela (parte 75, item 7).
 const faq = [
-  { p: "Quando o app chega?", r: "Primeiro no navegador, depois na App Store e no Google Play, ainda sem data marcada. No dia em que ele sair, esta página e o início do site trocam o aviso pelo botão de abrir o app." },
+  { p: "Está na App Store e no Google Play?", r: "Ainda não. Por enquanto o Acervo abre no navegador, no celular e no computador, sem instalar nada. No celular, dá pra pôr na tela de início e ele abre como um app." },
   { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga, com plano por mês, por ano ou de uma vez só, e o preço sai junto com ela." },
-  { p: "Funciona no iPhone e no Android?", r: "Nos dois, e no navegador do computador também, com os mesmos guias. No navegador não tem aviso no horário: lá, o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
+  { p: "Funciona no iPhone e no Android?", r: "Nos dois, pelo navegador, e no computador também. Só não tem aviso no horário: o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
   { p: "Meus dados saem do celular?", r: "Não. Ficam num banco dentro do aparelho, e o app não manda nada pra internet. Só a sincronização, se você ligar, leva as pendências, cifradas com uma chave que só os seus aparelhos têm. Fotos, PDFs e a ficha de emergência nunca saem." },
   { p: "Qual a diferença pro site?", r: "O site mostra os guias pra quem chega com a dúvida. O app guarda a data do que aconteceu com você, calcula cada prazo, avisa antes de vencer e guarda os seus documentos." },
 ];
 
 const dados = [
   { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
-    operatingSystem: "Android, iOS, navegador", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+    operatingSystem: "Navegador (celular e computador)", url: APP_WEB_URL || undefined, inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
     description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." },
   { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
@@ -76,7 +75,7 @@ const avisos = [
       <h1>Sua papelada, em dia.</h1>
       <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido. Depois <b>avisa antes de vencer</b>.</p>
       <div class="topo-acao">
-        {APP_WEB_URL ? <BotaoApp /> : <p class="em-breve">Chega em breve no navegador, na App Store e no Google Play. Grátis, sem conta.</p>}
+        <BotaoApp principal />
         <a class="botao" href="/guias">Ver os guias agora<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </div>
     </div>
@@ -194,15 +193,15 @@ const avisos = [
         <p>Cada prazo vai pro calendário que você já usa. A cópia dos seus dados leva as fotos e os PDFs pra <b>outro aparelho</b>, sem apagar nada.</p>
         <div class="rec-ilu" aria-hidden="true">
           <ul class="mini-docs mini-cal" role="list">
-            <li><span class="dia num">04<small>dez</small></span><b class="cola">Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
-            <li><span class="dia num">19<small>dez</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">04<small>dez</small></span><b class="cola">Registrar o bebê no cartório</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">19<small>dez</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
           </ul>
         </div>
       </article>
 
       <article class="rec">
         <h3>Sincronização cifrada, se você quiser</h3>
-        <p>Opcional e paga, chega em breve. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
+        <p>Vai ser opcional e paga. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
         <div class="rec-ilu" aria-hidden="true">
           <div class="mini-sync">
             <p class="ms-r">Seu código</p>
@@ -254,8 +253,15 @@ const avisos = [
         </details>
       ))}
     </div>
-    <div class="fecho">
-      <p>Enquanto o app não chega, os {nApp}&nbsp;guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes, e mais {nSoSite} que só o site tem.</p>
+  </section>
+
+  <!-- Fecho (06/12/2026): a moldura azul com a frase comprida e o botão claro ("isso tá horroroso") virou o fim no tom
+       do topo: frase grande no meio, uma linha de apoio e o botão cheio de abrir o app, sem caixa em volta. -->
+  <section class="miolo fecho" aria-labelledby="fecho-t">
+    <h2 id="fecho-t">Abre no navegador, sem instalar.</h2>
+    <p>Sem conta, no celular ou no computador. Dá pra pôr o Acervo na tela de início do celular e abrir como um app.</p>
+    <div class="fecho-acao">
+      <BotaoApp principal />
       <a class="botao" href="/guias">Ver os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
     </div>
   </section>
@@ -270,7 +276,6 @@ const avisos = [
 /* a abertura do topo é a exceção da regra do texto até a borda: centrada, ela quebra em linhas do mesmo tamanho */
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
-.em-breve{margin:0;font-weight:600;color:var(--tinta);line-height:1.45}
 /* prova: o que é verdade hoje, no lugar dos selos de prêmio dos premiados */
 .prova{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 .prova li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;padding:20px 14px}
@@ -438,8 +443,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .faq details[open] .mais{transform:rotate(45deg);background:var(--no-claro)}
 @media (prefers-reduced-motion:reduce){.mais{transition:none}}
 .faq details p{margin:0;padding:0 56px 24px 4px;font-size:17px;line-height:1.6;color:#33363D}
-.fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:48px;padding:24px 26px;border:1.5px solid var(--no);border-radius:18px}
-.fecho p{margin:0;font-size:17px}
+.fecho{margin-top:120px;padding-top:96px;border-top:1px solid var(--linha);text-align:center}
+.fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
+.fecho p{margin:20px 0 0;font-size:19px;color:var(--tinta-2)}
+.fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:32px}
 @media (max-width:999px){
   /* celular e tablet: sem fio, os dois primeiros avisos em cima do celular, o terceiro sai */
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
@@ -451,6 +458,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 @media (max-width:899px){
   .topo-app{padding-top:36px;padding-bottom:72px}
   .recursos,.cofre,.faq{margin-top:96px}
+  .fecho{margin-top:96px;padding-top:72px}
   .trilho-passos{grid-template-columns:1fr;gap:0}
   .trilho-passos::before{content:none}
   .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}

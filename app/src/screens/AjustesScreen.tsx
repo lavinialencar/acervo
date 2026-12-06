@@ -14,6 +14,7 @@ import { aplicarCopia } from '../logic/copia';
 import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
 import { NavegacaoAba } from '../navigation/types';
+import { SYNC_NO_AR } from '../sync/clienteSync';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
 
 // Mapa de navegação, 24/11/2026: "hoje é só a aba Sync; não tem tema, sobre
@@ -130,11 +131,13 @@ export function AjustesScreen() {
       {Platform.OS !== 'web' ? (
         <Linha titulo="Avisos de prazo" frase="Às 9h, 7 dias antes, na véspera e no dia. A validade de documento avisa 30 dias antes." />
       ) : null}
-      <Linha
-        titulo="Sincronizar entre aparelhos"
-        frase="Pago, cifrado de ponta a ponta. Ninguém lê, nem o Acervo."
-        aoTocar={() => navigation.navigate('Sincronizacao')}
-      />
+      {SYNC_NO_AR ? (
+        <Linha
+          titulo="Sincronizar entre aparelhos"
+          frase="Pago, cifrado de ponta a ponta. Ninguém lê, nem o Acervo."
+          aoTocar={() => navigation.navigate('Sincronizacao')}
+        />
+      ) : null}
       <Linha titulo="Pôr os prazos no meu calendário" frase="Gera um arquivo com os mesmos avisos." aoTocar={porNoCalendario} />
       <Linha titulo="Importar uma cópia" frase="Traz de volta os prazos e os documentos de uma cópia feita antes." aoTocar={importar} />
       <Linha
