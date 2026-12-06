@@ -13,9 +13,13 @@ const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊ�
   {lista.map((g) => (
     <li data-busca={`${g.pergunta} ${g.resumo} ${g.faq.map((f) => f.p).join(" ")} ${categoriaPorSlug(g.categoria).nome}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")}>
       <a href={`/guias/${g.slug}`}>
-        <span class="lg-i" set:html={iconeSvg(g.tema)} />
-        {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
-        <span class="lg-t">{g.pergunta}</span>
+        <span class="lg-cab">
+          <span class="lg-i" set:html={iconeSvg(g.tema)} />
+          <span class="lg-tt">
+            {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
+            <span class="lg-t">{g.pergunta}</span>
+          </span>
+        </span>
         <span class="lg-r">{primeiraFrase(g.resumo)}</span>
         <span class="lg-d">Conferido em {dataBR(g.conferidoEm)}</span>
       </a>
@@ -26,10 +30,12 @@ const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊ�
 .lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px 26px;border:1px solid var(--linha);border-radius:20px;text-decoration:none;color:var(--tinta);transition:border-color .2s, background .2s}
 .lg a:hover{border-color:var(--no);background:var(--fosco)}
-/* ícone do tema em cima do título, 44 px (jeito 20 da prancha dos ícones, 05/12/2026, DECISOES.md parte 69): em cima,
-   o título não perde largura e quebra igual a antes em toda largura; ao lado, a 360 px os títulos de 4 linhas iam de 2
-   pra 22. Decorativo (aria-hidden): o título já diz o assunto. */
-.lg-i{display:block;line-height:0;margin-bottom:8px}
+/* ícone do tema à esquerda do título, 44 px (correção dela de 05/12/2026: "esse icons e pra ficar ao lado esquerdo do
+   titulo", DECISOES.md parte 70; desfaz o "em cima" da parte 69). Só o título divide a linha com o ícone: o resumo e a
+   data voltam pra largura toda do cartão, texto até a borda. Decorativo (aria-hidden): o título já diz o assunto. */
+.lg-cab{display:flex;align-items:flex-start;gap:14px}
+.lg-tt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lg-i{flex:none;line-height:0}
 .lg-i :global(svg){display:block;width:44px;height:44px}
 .lg-c{font-size:13.5px;font-weight:700;color:var(--no-escuro)}
 .lg-t{font-family:var(--ft);font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
@@ -38,4 +44,7 @@ const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊ�
    geral, 05/12/2026; morava no global.css enquanto este arquivo estava com a sessão dos ícones) */
 .lg-d{margin-top:auto;padding-top:8px;font-size:13px;color:var(--fraco)}
 @media (max-width:760px){.lg{grid-template-columns:1fr}}
+/* celular estreito: o ícone ao lado tira 58 px do título, e a 360 px "licença-maternidade" (protegida da quebra no
+   hífen) passava 10 px da coluna. Respiro lateral do cartão de 26 pra 20 e ícone a 12 px do título (parte 70). */
+@media (max-width:400px){.lg a{padding:24px 20px}.lg-cab{gap:12px}}
 </style>
