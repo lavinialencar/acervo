@@ -182,11 +182,12 @@ Em ordem de impacto por esforço. Nada de troca nem compra de link, nada de pedi
 **Não fazer:** Wikipédia (quem mantém o site não pode linkar o próprio site, e o link é nofollow [li na fonte](https://pt.wikipedia.org/wiki/Wikipédia:Ligações_externas)); Wikidata agora (pede fonte independente que ainda não existe); AlternativeTo (obriga citar concorrente); responder "o que eu faço?" como conselho jurídico em fórum.
 
 ## 6. Medir sem rastrear a pessoa
-O site continua sem analytics, sem cookie e sem script de terceiro. Os números vêm de quem já vê o tráfego por fora:
+O site continua sem cookie e sem script de terceiro. Desde 05/12/2026 o próprio servidor conta as visitas por dia, página e site de origem (DECISOES parte 71). O resto vem de quem já vê o tráfego por fora:
 
 1. **Search Console:** páginas no índice, buscas em que o Acervo apareceu, impressões, cliques, posição. É a base.
 2. **Bing Webmaster:** o mesmo, mais o **AI Performance** (citações em Copilot e resumos de IA do Bing, por página e por pergunta).
-3. **Teste manual nas IAs**, quando ela pedir: as mesmas 10 perguntas (quando alguém morre, inventário, pensão por morte, golpe do Pix, documentos perdidos, seguro-desemprego, CNH vencida, nome sujo, inquilino, FGTS) no ChatGPT, Perplexity, Gemini, Copilot, Claude e Google; anotar quem foi citado. A linha de base do Google está na seção 0.
+3. **Contagem por origem no servidor:** chegadas do Google, Bing, ChatGPT, Perplexity, Gemini, Claude, Copilot e outros, por página e por dia (`site/scripts/visitas.mjs`, o Claude roda e traz a tabela). É o único número de quem chega pelas IAs, que não têm painel.
+4. **Teste manual nas IAs**, quando ela pedir: as mesmas 10 perguntas (quando alguém morre, inventário, pensão por morte, golpe do Pix, documentos perdidos, seguro-desemprego, CNH vencida, nome sujo, inquilino, FGTS) no ChatGPT, Perplexity, Gemini, Copilot, Claude e Google; anotar quem foi citado. A linha de base do Google está na seção 0.
 
 **Marcos, em ordem (sem data inventada):**
 1. Primeira página no índice. Se o Search Console mostrar 0 depois de duas semanas com o sitemap enviado, inspecionar a URL e ver o motivo que o Google dá.
@@ -206,7 +207,7 @@ O site continua sem analytics, sem cookie e sem script de terceiro. Os números 
 | D4 | **Leva de perguntas nos 28 guias** (mapa 3.1) | [feito] 29/11: 117 perguntas em 28 guias | é onde a cauda longa está; cada resposta lida na fonte, mesmo rigor dos guias |
 | D5 | **Próximos guias pela procura** (3.2) | [feito] os 7 da lista 3.2 estão no ar (51 guias em 29/11) | |
 | D6 | **Zenodo (DOI do `/prazos`)** | sim, depois de D1 | grátis, dado citável; a conta é dela |
-| D7 | **Contagem agregada no servidor** (visitas vindas de IA, sem cookie nem IP) | não agora | Search Console e Bing já respondem o essencial; reabrir se faltar número |
+| D7 | **Contagem agregada no servidor** (visitas vindas de IA, sem cookie nem IP) | [feito] 05/12/2026, decisão dela: "Sim, mede" | faltava número: o Search Console só mostra o Google e o ChatGPT, a Perplexity e as outras IAs não têm painel. Detalhe em DECISOES parte 71 |
 
 ## 8. Ordem de execução
 1. [feito] Search Console no `pages.dev` e sitemap enviado. Bing ligado. Falta: pedir indexação dos 10 guias com mais brecha (a cota do dia estourou em 29/11) e ver o sitemap do Google sair de "Não foi possível buscar".
