@@ -25,7 +25,7 @@ const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
   },
   {
     titulo: 'Tudo fica neste aparelho.',
-    texto: 'Nada vai pra nuvem por padrão. Sincronizar entre aparelhos é opcional e pago.',
+    texto: 'Nada vai pra nuvem por padrão. Sincronizar entre aparelhos vai ser opcional e pago.',
     desenho: 'celular',
   },
 ];
