@@ -3,8 +3,9 @@
 // Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". O app está no ar no navegador
 // (APP_WEB_URL, em src/data/config.ts), mas o site ainda não leva a ele: desde 06/12/2026 o botão do app diz
 // "Em breve" (APP_EM_BREVE, pedido dela "no botao do app deixe: em breve?"), e o texto não promete o navegador.
-// O que ainda não existe fica sem data e sem preço (parte 30): as lojas só na pergunta do FAQ ("deixa apenas que não tem
-// nas lojas oficiais, ainda. No FAQ") e a sincronização no futuro ("vai ser"). A faixa de números do topo saiu
+// O que ainda não existe fica sem data (parte 30): as lojas só na pergunta do FAQ ("deixa apenas que não tem
+// nas lojas oficiais, ainda. No FAQ") e a sincronização no futuro ("vai ser"). O preço dela aparece desde 06/12/2026
+// (decisão dela, "Sim, mostra", DECISOES parte 81), com os valores da parte 19. A faixa de números do topo saiu
 // ("nao tem esse contador ai nao", 06/12/2026) e o par de botões do topo e do fecho é o grande (`botao grande`).
 // As telas são ilustrações feitas em HTML no visual do app, com datas de exemplo.
 // Roteiro das páginas de app premiadas (06/12/2026, DECISOES parte 75): referências escolhidas por ela no painel
@@ -28,11 +29,11 @@ const passosApp = guiasApp.flatMap((g) => g.passos);
 const nComLink = passosApp.filter((p) => p.url).length;
 
 // Perguntas do fim: o que a página deixava sem resposta (quando chega, quanto custa, onde roda, os dados, o site).
-// Sem o valor da sincronização: a página nasceu "sem data e sem preço" (parte 30) e mostrar o preço antes de a compra
-// existir é decisão dela (parte 75, item 7).
+// O valor da sincronização entra com a renovação e o cancelamento ditos junto (partes 19, 25 e 81): a parte 25 pede que
+// a página diga que mensal e anual renovam sozinhos. A compra ainda não existe, por isso "vai ser" e "ainda sem data".
 const faq = [
   { p: "Está na App Store e no Google Play?", r: "Ainda não. O app chega em breve, primeiro no navegador e depois nas lojas, ainda sem data marcada. Enquanto isso, os guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes." },
-  { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga, com plano por mês, por ano ou de uma vez só, e o preço sai junto com ela." },
+  { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga: R$ 12,97 por mês, R$ 99,90 por ano ou R$ 197 uma vez só. O mensal e o anual renovam sozinhos, e quem cancela segue sincronizando até o fim do período pago. A compra abre junto com a sincronização, ainda sem data marcada." },
   { p: "Funciona no iPhone e no Android?", r: "Nos dois, e no navegador do computador também, com os mesmos guias. No navegador não tem aviso no horário: lá, o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
   { p: "Meus dados saem do celular?", r: "Não. Ficam num banco dentro do aparelho, e o app não manda nada pra internet. Só a sincronização, se você ligar, leva as pendências, cifradas com uma chave que só os seus aparelhos têm. Fotos, PDFs e a ficha de emergência nunca saem." },
   { p: "Qual a diferença pro site?", r: "O site mostra os guias pra quem chega com a dúvida. O app guarda a data do que aconteceu com você, calcula cada prazo, avisa antes de vencer e guarda os seus documentos." },
@@ -188,7 +189,7 @@ const avisos = [
 
       <article class="rec">
         <h3>Sincronização cifrada, se você quiser</h3>
-        <p>Vai ser opcional e paga. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
+        <p>Vai ser opcional e paga: R$ 12,97 por mês, R$ 99,90 por ano ou R$ 197 uma vez só. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
         <div class="rec-ilu" aria-hidden="true">
           <div class="mini-sync">
             <p class="ms-r">Seu código</p>
