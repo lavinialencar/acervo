@@ -34,7 +34,7 @@ export const guia: GuiaSite = {
     nota: "O prazo de 7 dias conta da assinatura do contrato ou do recebimento do produto ou serviço, conforme o caso. Nada sai do seu aparelho.",
     marcos: [
       { quando: "7 dias", dias: 7, titulo: "Último dia pra desistir sem justificar", tipoPrazo: "legal", ancora: "arrependimento" },
-      { quando: "a qualquer momento", titulo: "Pedir o cancelamento do plano", tipoPrazo: "regulamento", ancora: "telecom" },
+      { quando: "quando quiser", titulo: "Pedir o cancelamento do plano", tipoPrazo: "regulamento", ancora: "telecom" },
       { quando: "até 12 meses", titulo: "Limite da fidelidade em telecom", tipoPrazo: "regulamento", ancora: "telecom" },
     ],
   },

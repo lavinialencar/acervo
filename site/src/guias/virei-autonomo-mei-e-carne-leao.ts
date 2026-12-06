@@ -35,7 +35,7 @@ export const guia: GuiaSite = {
     rotuloData: "Quando você recebeu?",
     nota: "Esses prazos se repetem a cada mês em que entra dinheiro de autônomo. Eles contam do mês do recebimento, por isso a linha mostra a regra, sem dia calculado.",
     marcos: [
-      { quando: "dia 15 do mês seguinte", titulo: "Pagar a contribuição ao INSS", tipoPrazo: "legal", ancora: "inss" },
+      { quando: "todo dia 15", titulo: "Pagar a contribuição ao INSS", tipoPrazo: "legal", ancora: "inss" },
       { quando: "mês seguinte", titulo: "Pagar o carnê-leão até o último dia útil do mês seguinte", tipoPrazo: "legal", ancora: "carne-leao" },
       { quando: "ano seguinte", titulo: "Entregar a declaração anual de IR", tipoPrazo: "legal", ancora: "declaracao" },
     ],
