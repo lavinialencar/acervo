@@ -2,6 +2,7 @@
 // Modelo de página de guia (aprovado por ela em 29/11/2026):
 // título com a pergunta da busca, "com pressa?", prazos em cartões com calculadora (M7, 01/12/2026),
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
+import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import BlocoApp from "./BlocoApp.astro";
 import Passo from "./Passo.astro";
@@ -172,7 +173,7 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
       <dl class="fila-n" style={`--n:${fila.length}`} data-n={fila.length}>
         {fila.map((x) => <div><dt>{x.rotulo}</dt><dd class="num">{x.n}</dd></div>)}
       </dl>
-      <p class="fonte-oficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time>. Quem dita o prazo é a lei ou o órgão; o Acervo só reúne, com o link de cada um. Grátis, sem cadastro.</span></p>
+      <p class="fonte-oficial"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time>. Quem dita o prazo é a lei ou o órgão; o Acervo só reúne, com o link de cada um. Grátis, sem cadastro.</span></p>
     </header>
 
     {/* Barra presa ao rolar: vira o cabeçalho enxuto do site (pedido dela, 01/12/2026): o símbolo
