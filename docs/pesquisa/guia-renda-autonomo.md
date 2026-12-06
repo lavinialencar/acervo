@@ -76,7 +76,7 @@ Confirmado em fonte oficial nesta rodada: a FAQ oficial do Sistema Nacional NFS-
 
 Ou seja: mesmo dentro do Ambiente Nacional da NFS-e (criado pela reforma tributária do consumo), quem autoriza e cadastra o profissional autônomo pessoa física pra emitir nota é **a prefeitura**, não existe uma regra federal única que obrigue ou libere a emissão sozinha. Isso confirma, com fonte oficial, o que o rascunho de 05/10 já apontava por busca: a exigência de NFS-e pro autônomo pessoa física é competência municipal (o ISS é imposto municipal), varia de cidade pra cidade.
 
-Rótulo: `[li na fonte]`, [gov.br/nfse, FAQ v1.3, 06/11/2026, p. 20](https://www.gov.br/nfse/pt-br/perguntas-frequentes/perguntas-frequentes-nfs-e-v1-3-20261106.pdf), consulta 18/11/2026.
+Rótulo: `[li na fonte]`, [gov.br/nfse, perguntas frequentes, item 2.2](https://www.gov.br/nfse/pt-br/perguntas-frequentes#p-2-2), consulta 05/12/2026. Até 18/11/2026 a fonte era o PDF da FAQ v1.3, de 06/11/2026, p. 20, que deu 404 na conferência semanal de 30/11. A FAQ virou página (publicada em 24/11, atualizada em 26/11/2026) e o item 2.2 continua com o mesmo texto: na emissão por pessoa física, os autônomos precisam estar cadastrados no CNC pelo município para emitir.
 
 Não achei, nem nesta rodada, uma posição isolada e citável da Receita Federal do tipo "autônomo não é obrigado a emitir nota fiscal" fora dessa FAQ técnica do sistema NFS-e. Matérias de terceiros (ex. amdjus.com.br) atribuem essa frase à Receita, mas não abri a declaração original da Receita com essas palavras — isso continua `[terceiro]`, `[não verifiquei]`.
 
