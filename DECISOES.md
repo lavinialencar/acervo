@@ -886,6 +886,19 @@ Pergunta dela: "nao seria melhor as LPs de app que tem por ai? a pagina atual eh
 9. **No ar (#92, main 1d31f00, deploy b5b4722c) e o acerto depois (PR seguinte):** a mesma medida no acervodocs.com/app, IndexNow 200 e o axe (WCAG A e AA) com 0 problema a 1440 e 390. O checklist de página do Brain pegou o número da faixa de prova em negrito; ele foi pro peso normal, como os cartões de contagem da home (item 17). No mesmo PR: o valor saiu do "Quanto custa?" (item 7), a lista "E mais" ficou com 8 itens e o DESIGN.md ganhou o cadeado (seção 8) e os fios do topo da /app (seção 9).
 10. **Números da faixa de prova na mesma linha:** no print do #93 a 1440 px o 1.355 ficava mais alto que os outros três, porque a legenda dele quebra em 2 linhas e a célula centralizava na vertical. A célula agora começa no topo, então os 4 números ficam alinhados em qualquer largura.
 
+## 06/12/2026, parte 76: o app abre no navegador, a /app sem "em breve" e o fecho refeito
+
+Pedidos dela, na ordem: "isso ta horroroso" (print do fecho da /app: moldura azul, frase comprida, botão claro pequeno), "ja deixa o app com acesso ao navegador", "tira o em breve", "deixa apenas que nao tem nas lojas oficiais, ainda. No FAQ" e "em seguida garanta boa velociade do site. Animaçoes e tudo certinho".
+
+1. **App no navegador em app.acervodocs.com:** `npm run build:web` (Expo, saída em `app/dist-web`) e `npx wrangler deploy` (Worker só de arquivos, `app/wrangler.jsonc`, sem *.workers.dev). A Cloudflare não cria mais projeto Pages novo: o `wrangler pages project create` virou Worker sozinho e publicou um primeiro Worker `acervo-app` em acervo-app.lavinia-alencar.workers.dev; o deploy certo desliga esse endereço.
+2. **Casa do app no navegador (`app/public/`):** página em pt-BR com descrição, ícones do site, manifesto pra pôr na tela de início e `_headers` com COOP e COEP (o banco do app no navegador precisa de SharedArrayBuffer; conferido na resposta da Cloudflare). No computador o app fica numa coluna de 760 px no meio da tela, com a linha do card dos lados: na largura toda, a lista de guias virava linha de 1.400 px.
+3. **Sincronização escondida nos Ajustes** enquanto o servidor não está no ar (`SYNC_NO_AR` em `app/src/sync/clienteSync.ts`, pelo marcador do endereço): a entrada levava a uma tela que falha e, no navegador, a uma compra de teste do RevenueCat. Volta sozinha quando o endereço do servidor for preenchido.
+4. **Site:** `APP_WEB_URL` = https://app.acervodocs.com, então "Abrir o app" aparece no início, no fim dos guias e na /app. Na /app o botão do topo e o do fecho são o cheio (`BotaoApp principal`).
+5. **Sem "em breve":** o topo perde o aviso, o cartão da sincronização diz "Vai ser opcional e paga" e a categoria vazia diz que os guias "entram aqui depois de conferidos na fonte". As lojas só aparecem na pergunta "Está na App Store e no Google Play?" ("Ainda não. Por enquanto o Acervo abre no navegador..."). O dado estruturado passa a dizer "Navegador (celular e computador)", com o endereço do app.
+6. **Fecho novo:** sem moldura. Seção própria depois das perguntas, com fio em cima, frase grande no tom do topo ("Abre no navegador, sem instalar."), uma linha de apoio e os dois botões: "Abrir o app" (cheio) e "Ver os guias".
+7. **Conferido:** app com 249 testes e tipos sem erro; no navegador (390 e 1.440 px) abre, pula a apresentação, passa pelas abas, marca um passo e o passo continua marcado depois de recarregar, sem erro de console.
+8. **Ordem de publicar:** o site só vai pro ar depois do app responder em app.acervodocs.com, senão o botão de todo o site leva a um endereço vazio.
+
 ## 06/12/2026, parte 77: revisão final do site depois da /app nova ("agora revisao final do site")
 
 A parte 74 já tinha passado o impeccable e o humanizer no site todo. Esta rodada mede o que mudou depois dela (a /app da parte 75) e passa o checklist de composição do Brain (design-visual, item 20) nas 115 páginas.
