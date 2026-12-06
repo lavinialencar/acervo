@@ -59,6 +59,10 @@ html{scrollbar-color:#C9CBD2 transparent}
 .botao:active{background:#D5DAF1}
 .botao.principal{background:var(--no);color:#fff}
 .botao.principal:hover,.botao.principal:active{background:var(--no-escuro);color:#fff}
+/* grande: o par de ação no topo e no fecho de página (06/12/2026, "melhora urgente esse botoes aqui"). Acompanha a
+   escala do título; o principal leva a seta e o secundário, sem seta, tem o rótulo mais curto que o do principal. */
+.botao.grande{min-height:56px;font-size:17px;padding:0 26px;border-radius:14px;gap:12px}
+.botao.grande:focus-visible{border-radius:14px}
 .em-fosco .botao:not(.principal){background:var(--no-claro-2)}
 .em-fosco .botao:not(.principal):hover{background:#D5DAF1}
 .botao[disabled]{opacity:.55;cursor:not-allowed;transform:none}

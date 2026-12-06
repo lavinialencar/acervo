@@ -4,9 +4,10 @@
 // junto com o site em público, então a chamada é pra página do app).
 import { APP_WEB_URL } from "../data/config";
 // `principal`: o botão cheio, um por tela no máximo (topo e fecho da página do app, 06/12/2026).
-interface Props { texto?: string; principal?: boolean }
-const { texto, principal = false } = Astro.props;
+// `grande`: o tamanho do par de ação do topo e do fecho (global.css, `.botao.grande`).
+interface Props { texto?: string; principal?: boolean; grande?: boolean }
+const { texto, principal = false, grande = false } = Astro.props;
 const href = APP_WEB_URL || "/app";
 const rotulo = APP_WEB_URL ? "Abrir o app" : texto ?? "Conhecer o app";
 ---
-<a class:list={["botao", { principal }]} href={href}>{rotulo}<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class:list={["botao", { principal, grande }]} href={href}>{rotulo}<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
