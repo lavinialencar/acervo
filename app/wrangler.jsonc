@@ -1,0 +1,16 @@
+// App no navegador (06/12/2026): Worker só de arquivos estáticos, sem código no servidor.
+// A Cloudflare passou a criar projeto novo como Worker (o "pages project create" virou isto).
+// Publicar: npm run build:web && npx wrangler deploy
+{
+  "name": "acervo-app",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist-web",
+    // O app tem uma página só; qualquer endereço abre o index.html.
+    "not_found_handling": "single-page-application"
+  },
+  // Só no endereço próprio; o *.workers.dev e as prévias por versão ficam desligados.
+  "routes": [{ "pattern": "app.acervodocs.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

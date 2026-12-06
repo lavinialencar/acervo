@@ -5,15 +5,8 @@ import { atualizarAvisos } from './src/avisos';
 import { pedirGuardaPermanente } from './src/logic/guardaPermanente';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import {
-  useFonts,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-  Inter_800ExtraBold,
-} from '@expo-google-fonts/inter';
-import { Rubik_600SemiBold } from '@expo-google-fonts/rubik';
+import { useFonts } from 'expo-font';
+import { FONTES_DO_APP } from './src/theme/fontesDoApp';
 import { Navegacao } from './src/navigation';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { lerConfig, salvarConfig } from './src/db';
@@ -39,14 +32,8 @@ if (Platform.OS !== 'web') {
 type Abertura = 'carregando' | 'onboarding' | 'app';
 
 export default function App() {
-  const [fontesProntas] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
-    Inter_800ExtraBold,
-    Rubik_600SemiBold, // título (DESIGN.md V2, seção 3)
-  });
+  // Inter no texto e Rubik 600 no título (DESIGN.md V2, seção 3); no navegador, em WOFF2 (src/theme/fontesDoApp.web.ts).
+  const [fontesProntas] = useFonts(FONTES_DO_APP);
   const [abertura, setAbertura] = useState<Abertura>('carregando');
 
   useEffect(() => {

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Acervo</title>
+    <meta name="description" content="Os prazos da vida adulta, com a lei de cada um. Marque o que aconteceu e o Acervo mostra o que fazer, até quando e onde está escrito. Grátis, sem conta, e os dados ficam no seu aparelho." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- As 6 fontes descem junto com o JS: o app só desenha a primeira tela depois de todas carregadas. -->
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rubik-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Acervo" />
+    <!-- Reset do react-native-web: corpo na altura toda, rolagem por conta das telas do app. -->
+    <style id="expo-reset">
+      html, body { height: 100%; margin: 0; background: #FFFFFF; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* No computador o app fica numa coluna de 760 px no meio da tela, com a linha do card dos lados:
+         com a largura toda, a lista de guias virava linha de 1.400 px, difícil de ler. */
+      @media (min-width: 800px) {
+        html, body { background: #F4F4F6; }
+        #root { max-width: 760px; margin: 0 auto; background: #FFFFFF; box-shadow: 1px 0 0 #E4E4E8, -1px 0 0 #E4E4E8; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>O Acervo precisa do JavaScript ligado pra abrir. Os guias também estão em https://acervodocs.com/guias, sem precisar dele.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
