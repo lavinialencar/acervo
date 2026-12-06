@@ -93,7 +93,8 @@ const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((
 .grade{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--linha)}
 /* o tipo da mudança fica na linha da data, não em cima do título (revisão final, 05/12/2026: selo colado em cima do
    título é o rótulo de chamada que o impeccable barra; ao lado da data ele continua dizendo o tipo) */
-.lado{padding-top:28px;display:flex;align-items:center;gap:16px}
+.lado{padding-top:28px;display:flex;align-items:flex-start;gap:16px}
+.lado .selo-n{margin-top:3px} /* no meio da linha do dia (30 px), não do bloco dia + ano */
 .data-p{margin:0}
 .corpo{padding-top:16px;min-width:0}
 .selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px}

@@ -198,9 +198,11 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
     <div class="miolo corpo">
       <nav class="pressa nao-imprime" aria-labelledby="pressa-t">
         <h2 id="pressa-t">Com pressa? Pule pra cá</h2>
+        {/* título e texto de baixo com `cola` cada um (revisão final, 05/12/2026): com só o título colado, o colar deixava de
+            colar o par final do item e "antes", "instância" e "Público" ficavam sozinhos a 360 px */}
         <ul role="list">
           {g.pressa.map((p) => (
-            <li><a href={`#${p.ancora}`}><strong class="cola">{p.titulo}</strong><span>{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href={`#${p.ancora}`}><strong class="cola">{p.titulo}</strong><span class="cola">{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           ))}
         </ul>
       </nav>
