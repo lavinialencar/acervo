@@ -58,7 +58,7 @@ export const guia: GuiaSite = {
           de: "Caderneta da Gestante",
           titulo: "Pedir a Caderneta da Gestante",
           onde: { nome: "gov.br: solicitar a caderneta da gestante", url: "https://www.gov.br/pt-br/servicos/solicitar-a-caderneta-da-gestante" },
-          texto: "O pedido é feito pelo Meu SUS Digital, com conta gov.br prata ou ouro. Não é só uma entrega automática no posto: existe um pedido formal, digital ou em papel.",
+          texto: "Dá pra pedir a caderneta sem esperar a entrega no posto: o pedido é formal, digital ou em papel. No digital, ele é feito pelo Meu SUS Digital, com conta gov.br prata ou ouro.",
         },
         {
           de: "Direito a duas maternidades de referência",

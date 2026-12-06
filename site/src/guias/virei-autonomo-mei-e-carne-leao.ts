@@ -67,7 +67,7 @@ export const guia: GuiaSite = {
       titulo: "Se você abrir MEI",
       intro: "O MEI é uma empresa, com CNPJ, no Simples Nacional. O autônomo sem CNPJ continua pessoa física. O Acervo não diz qual caminho é melhor: mostra só as regras de cada um.",
       passos: [
-        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI em 2026", texto: "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. Além disso, o MEI não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado." },
+        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI em 2026", texto: "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. O MEI também não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado." },
         {
           titulo: "No ano em que abre, o teto é por mês",
           texto: "No primeiro ano, o limite é de R$ 6.750,00 por mês de atividade. Mês começado conta como mês inteiro.",
