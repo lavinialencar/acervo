@@ -200,7 +200,7 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
         <h2 id="pressa-t">Com pressa? Pule pra cá</h2>
         <ul role="list">
           {g.pressa.map((p) => (
-            <li><a href={`#${p.ancora}`}><strong>{p.titulo}</strong><span>{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href={`#${p.ancora}`}><strong class="cola">{p.titulo}</strong><span>{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           ))}
         </ul>
       </nav>

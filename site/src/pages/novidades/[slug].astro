@@ -45,6 +45,9 @@ const dados = [
     ],
   },
 ];
+// Título de guia na lista desta mudança (revisão final, 05/12/2026): "licença‑maternidade" tem 19 letras, passa do teto
+// de palavra longa do colar e ficava sozinha a 360 e 600 px. O par final desce junto quando cabe (até 24 caracteres).
+const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((pen + " " + ult).length <= 24 ? ` ${pen}\u00a0${ult}` : todo));
 ---
 <Base titulo={comMarca(n.tituloSeo ?? n.titulo)} descricao={n.resumo} caminho={caminho} tipo="article" dados={dados} imagem={og}>
   <article class="miolo post">
@@ -62,7 +65,7 @@ const dados = [
             <h2 id="guias-dela">{guiasDela.length === 1 ? "O guia desta mudança" : `Os ${guiasDela.length} guias desta mudança`}</h2>
             <ul class="linhas" role="list">
               {guiasDela.map((g) => (
-                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{g.pergunta.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2")}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
+                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{colaFim(g.pergunta.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2"))}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
               ))}
             </ul>
           </section>
