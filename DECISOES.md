@@ -933,6 +933,16 @@ Pedidos dela, com o print do topo da /app: "melhora urgente esse botoes aqui", "
 3. **Novidade do app no ar:** "O app do Acervo abre no navegador" em /novidades, com o botão "Abrir o app" depois do texto (campo `app` em `src/data/novidades.ts`). O texto diz o que o navegador não faz: não avisa sozinho no horário, e o app ainda não está nas lojas.
 4. **Conferido na prévia (app-botoes.acervo-1ys.pages.dev):** palavra sozinha 0 (/app, /novidades, a novidade e o início, de 360 a 1.920 px), axe 0 a 1.440 e 390, estouro 0, sem erro de console; Lighthouse no celular com 100 em desempenho, acessibilidade e boas práticas na /app e na novidade.
 
+## 06/12/2026, parte 80: o botão do app volta a dizer "Em breve"
+
+Pedido dela: "no botao do app deixe: em breve? e eh isso". Perguntada, escolheu "Vira Em breve": o botão diz "Em breve" e não abre nada no site todo, a novidade do app no ar sai e o app segue no endereço, sem link no site.
+
+1. **Botão do app:** `APP_EM_BREVE = true` em `src/data/config.ts`. Com ele, o `BotaoApp` vira um `span` "Em breve" no mesmo desenho (cheio na /app, claro no bloco do app do início e dos guias), sem seta, sem link e sem hover. No dia de liberar, trocar pra `false`: tudo volta a ser "Abrir o app" com o link de `APP_WEB_URL`.
+2. **App no ar, sem link:** app.acervodocs.com continua publicado (parte 76), mas nenhuma página do site leva a ele (conferido no build: 0 arquivo com o endereço). O dado estruturado da /app perde o `url` do app.
+3. **Texto sem prometer o navegador:** o fecho da /app passa a "Sem conta e sem nuvem." com "O app chega em breve. Enquanto isso, os 49 guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes."; a pergunta das lojas responde "Ainda não. O app chega em breve, primeiro no navegador e depois nas lojas, ainda sem data marcada..."; a do iPhone e Android volta ao texto de antes da parte 76.
+4. **Novidade fora:** "O app do Acervo abre no navegador" (parte 79) saiu; o campo `app` das novidades fica pro dia de liberar.
+5. **Conferido na prévia (app-em-breve.acervo-1ys.pages.dev):** build e 30 testes ok, palavra sozinha 0 (/app, início e um guia, de 360 a 1.920 px), axe 0, estouro 0, sem erro de console.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
