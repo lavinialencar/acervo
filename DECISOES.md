@@ -898,6 +898,9 @@ Pedidos dela, na ordem: "isso ta horroroso" (print do fecho da /app: moldura azu
 6. **Fecho novo:** sem moldura. Seção própria depois das perguntas, com fio em cima, frase grande no tom do topo ("Abre no navegador, sem instalar."), uma linha de apoio e os dois botões: "Abrir o app" (cheio) e "Ver os guias".
 7. **Conferido:** app com 249 testes e tipos sem erro; no navegador (390 e 1.440 px) abre, pula a apresentação, passa pelas abas, marca um passo e o passo continua marcado depois de recarregar, sem erro de console.
 8. **Ordem de publicar:** o site só vai pro ar depois do app responder em app.acervodocs.com, senão o botão de todo o site leva a um endereço vazio.
+9. **Velocidade (Lighthouse no celular, 06/12/2026):** o site tira 100 em desempenho, acessibilidade, boas práticas e SEO no início e na /app (no ar) e 100 em desempenho no guia, em Todos os guias e em Prazos (prévia). O app no navegador tirava 57, com a primeira tela em 8,5 s: baixava 920 KB de fonte em TTF. No navegador ele passa a usar as mesmas fontes em WOFF2 só com o alfabeto latino (`app/src/theme/fontesDoApp.web.ts`, `app/public/fonts`, licença OFL), uns 140 KB, pedidas junto com o JS: 73 e 4,2 s, medido com compressão igual à da Cloudflare. Baixar o banco (wa-sqlite) junto com o JS foi testado e piorou (5,7 s, os dois disputam a conexão); ficou de fora.
+10. **Acessibilidade do app:** os pontinhos da apresentação tinham rótulo sem papel (o axe recusa `aria-label` em div comum); viraram imagem com o rótulo "Tela 1 de 3". Acessibilidade 95 pra 100.
+11. **Animações conferidas na prévia:** fios da home com no máximo 0,5 px de desvio nas 4 larguras e nas recargas; trilho do guia com o ponto pousando quando o traço chega (desvio de 0,06 s), tudo no lugar no fim.
 
 ## 06/12/2026, parte 77: revisão final do site depois da /app nova ("agora revisao final do site")
 

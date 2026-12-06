@@ -46,7 +46,7 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
       </View>
 
       <View style={styles.rodape}>
-        <View style={styles.pontos} accessibilityLabel={`Tela ${passo + 1} de ${PASSOS.length}`}>
+        <View style={styles.pontos} accessibilityRole="image" accessibilityLabel={`Tela ${passo + 1} de ${PASSOS.length}`}>
           {PASSOS.map((_, i) => (
             <View key={i} style={[styles.ponto, i === passo && styles.pontoAtivo]} />
           ))}
