@@ -79,11 +79,11 @@ const dados = [
   </section>
 
   <section class="miolo momentos" aria-labelledby="momentos-t">
-    <div class="sec-cab">
-      <h2 id="momentos-t">Escolha o momento</h2>
-      <a class="botao principal" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
-    </div>
+    <h2 id="momentos-t">Escolha o momento</h2>
     <div class="m-cats"><Momentos /></div>
+    {/* o botão fecha a lista, embaixo dos cartões e alinhado à esquerda (06/12/2026, DECISOES.md parte 78): na ponta
+        direita do título ficava um vão de 455 a 484 px entre os dois (item 2 do checklist) */}
+    <a class="botao principal m-todos" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
   </section>
 
   <section class="miolo prova" aria-labelledby="prova-t">
@@ -333,8 +333,8 @@ const dados = [
 /* momentos (M6): um cartão por momento, desenho pequeno num quadro fosco, o nome e quantos guias */
 .momentos{padding-top:8px}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-.sec-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .m-cats{margin-top:28px}
+.m-todos{margin-top:28px}
 
 /* por que confiar (DESIGN.md seção 7, 04/12/2026): números em cartão com ícone (C09, C33), a certidão
    em modelo com o marcador em cada campo e linha reta até a nota (E01, E02) e os compromissos com
@@ -488,6 +488,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .p-txt,.promessas .p-prova{grid-column:1}
   .p-txt p{font-size:16.5px}
   .prova-bt{width:100%;justify-content:space-between}
-  .sec-cab .botao{width:100%;justify-content:space-between}
+  .m-todos{width:100%;justify-content:space-between}
 }
 </style>

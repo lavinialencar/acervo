@@ -10,9 +10,13 @@ interface Props { noGuia?: boolean }
 const { noGuia = false } = Astro.props;
 ---
 <section class:list={["appb", "em-fosco", noGuia ? "appb-guia nao-imprime" : "miolo appb-inicio"]} aria-labelledby="appb-t">
+  {/* de 900 px pra cima o título passa por cima das duas colunas, numa linha, e o quadro do celular desce pra coluna
+      da esquerda, em cima da frase (06/12/2026, DECISOES.md parte 78): preso na coluna da esquerda, o título quebrava
+      em 2 linhas com o bloco sobrando ao lado (item 19 do checklist); com o quadro em cima dele, a frase e o botão
+      ficavam com metade da altura da lista (item 3). No celular a ordem é a de antes: quadro, título, frase, botão, lista */}
+  <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
+  <h2 id="appb-t">E depois do guia, o Acervo</h2>
   <div class="appb-txt">
-    <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
-    <h2 id="appb-t">E depois do guia, o Acervo</h2>
     <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa.</p>
     <BotaoApp />
   </div>
@@ -25,12 +29,16 @@ const { noGuia = false } = Astro.props;
 </section>
 <style>
 /* bloco fosco, desenho num quadro papel, uma frase e um botão */
-.appb{background:var(--fosco-forte);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.appb{background:var(--fosco-forte);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 56px;align-items:start}
+.appb h2{grid-column:1/-1;grid-row:1;margin-bottom:28px}
+.appb-q{grid-column:1;grid-row:2}
+.appb-txt{grid-column:1;grid-row:3}
+.appb-lista{grid-column:2;grid-row:2/span 2}
 .appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
 .appb h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
 .appb-q{width:88px;height:88px;border-radius:18px;background:var(--papel);margin-bottom:22px}
 .appb-q :global(svg){width:84%}
-.appb-txt p{color:var(--tinta-2);font-size:18px;margin:16px 0 24px}
+.appb-txt p{color:var(--tinta-2);font-size:18px;margin:0 0 24px}
 .appb-lista{list-style:none;margin:0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:18px}
 .appb-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:16px 0}
 .appb-lista li + li{border-top:1px solid var(--linha)}
@@ -38,7 +46,11 @@ const { noGuia = false } = Astro.props;
 .appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
 .appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 @media (max-width:899px){
-  .appb{grid-template-columns:1fr;gap:32px;padding:32px 22px}
+  .appb{grid-template-columns:1fr;grid-template-rows:none;padding:32px 22px}
+  .appb h2,.appb-q,.appb-txt,.appb-lista{grid-column:1;grid-row:auto}
+  .appb h2{margin-bottom:0}
+  .appb-txt p{margin-top:16px}
+  .appb-lista{margin-top:32px}
   .appb-inicio{margin-top:96px}
 }
 </style>

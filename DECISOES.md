@@ -916,6 +916,14 @@ A parte 74 já tinha passado o impeccable e o humanizer no site todo. Esta rodad
 7. **Achados que mexem em peça aprovada, pra ela escolher (não publicados):** (a) home, "Escolha o momento": o botão "Ver os 62 guias" fica na ponta direita, com um vão de 455 a 484 px até o título (checklist item 2); (b) bloco do app na home e no fim de todo guia: "E depois do guia, o Acervo" quebra em 2 linhas de 1000 px pra cima, com espaço sobrando no bloco (item 19); (c) /prazos até 760 px: os 6 assuntos fechados não têm sinal de que abrem, e as perguntas dos guias usam o +.
 8. **Fica, com motivo:** o parágrafo cinza "Os outros 39 passos avisam..." embaixo dos contadores é a nota da parte 36, item 2; números grandes da linha do tempo dos guias são o assunto do item (item 23).
 
+## 06/12/2026, parte 78: os 3 ajustes da revisão final ("Sim, os 3")
+
+Ela aprovou os três achados da parte 77, item 7, como recomendei.
+
+1. **Home, "Escolha o momento":** o botão "Ver os 62 guias" saiu da ponta direita do título e foi pra depois dos cartões, alinhado à esquerda, 28 px abaixo deles. Abaixo de 900 px continua na largura toda, como os outros botões de seção. O vão de 455 a 484 px entre título e botão (item 2 do checklist) acabou.
+2. **Bloco do app, na home e no fim de todo guia:** de 900 px pra cima o título "E depois do guia, o Acervo" passa por cima das duas colunas e fica numa linha (era 2, item 19 do checklist). O quadro do celular desce pra coluna da esquerda, em cima da frase e do botão, com a lista à direita, as duas alinhadas pelo topo. Primeiro tentei o quadro em cima do título: a coluna da esquerda ficava com metade da altura da lista (155 contra 315 px, item 3); com o quadro nela, 269 contra 315. O bloco caiu de 597 pra 487 px a 1440. Abaixo de 900 px a ordem é a de antes: quadro, título, frase, botão e lista.
+3. **/prazos até 760 px:** cada assunto fechado ganhou o + das perguntas dos guias, na mesma medida (círculo de 34 px, fosco). Aberto, gira pra x no verde claro, como na FAQ; com menos movimento pedido, troca sem girar. O + nasce no script junto com o botão, e no computador o título volta a ser só título.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
