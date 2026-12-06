@@ -921,7 +921,7 @@ A parte 74 já tinha passado o impeccable e o humanizer no site todo. Esta rodad
 Ela aprovou os três achados da parte 77, item 7, como recomendei.
 
 1. **Home, "Escolha o momento":** o botão "Ver os 62 guias" saiu da ponta direita do título e foi pra depois dos cartões, alinhado à esquerda, 28 px abaixo deles. Abaixo de 900 px continua na largura toda, como os outros botões de seção. O vão de 455 a 484 px entre título e botão (item 2 do checklist) acabou.
-2. **Bloco do app, na home e no fim de todo guia:** o quadro do celular e o título "E depois do guia, o Acervo" passam por cima das duas colunas; embaixo, a frase e o botão à esquerda e a lista à direita, alinhados pelo topo. O título fica numa linha de 900 px pra cima (era 2, item 19 do checklist). Abaixo de 900 px a ordem é a mesma de antes, numa coluna.
+2. **Bloco do app, na home e no fim de todo guia:** de 900 px pra cima o título "E depois do guia, o Acervo" passa por cima das duas colunas e fica numa linha (era 2, item 19 do checklist). O quadro do celular desce pra coluna da esquerda, em cima da frase e do botão, com a lista à direita, as duas alinhadas pelo topo. Primeiro tentei o quadro em cima do título: a coluna da esquerda ficava com metade da altura da lista (155 contra 315 px, item 3); com o quadro nela, 269 contra 315. O bloco caiu de 597 pra 487 px a 1440. Abaixo de 900 px a ordem é a de antes: quadro, título, frase, botão e lista.
 3. **/prazos até 760 px:** cada assunto fechado ganhou o + das perguntas dos guias, na mesma medida (círculo de 34 px, fosco). Aberto, gira pra x no verde claro, como na FAQ; com menos movimento pedido, troca sem girar. O + nasce no script junto com o botão, e no computador o título volta a ser só título.
 
 ## Decisões abertas
