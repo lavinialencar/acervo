@@ -943,6 +943,15 @@ Pedido dela: "no botao do app deixe: em breve? e eh isso". Perguntada, escolheu 
 4. **Novidade fora:** "O app do Acervo abre no navegador" (parte 79) saiu; o campo `app` das novidades fica pro dia de liberar.
 5. **Conferido na prévia (app-em-breve.acervo-1ys.pages.dev):** build e 30 testes ok, palavra sozinha 0 (/app, início e um guia, de 360 a 1.920 px), axe 0, estouro 0, sem erro de console.
 
+## 06/12/2026, parte 81: o preço da sincronização na /app ("Sim, mostra")
+
+Pergunta aberta desde a parte 75 (item 7): mostrar ou não o valor da sincronização na página do app. Ela respondeu "Sim, mostra". Isso desfaz o "sem preço" da parte 30 só pra sincronização; o app continua sem data.
+
+1. **Valores da parte 19:** R$ 12,97 por mês, R$ 99,90 por ano ou R$ 197 uma vez só (vitalício).
+2. **Onde:** no cartão "Sincronização cifrada, se você quiser" ("Vai ser opcional e paga: R$ 12,97 por mês, R$ 99,90 por ano ou R$ 197 uma vez só.") e na pergunta "Quanto custa?", que também diz que mensal e anual renovam sozinhos e que quem cancela segue até o fim do período pago, como a parte 25 pede da página.
+3. **Sem promessa de data:** a compra abre junto com a sincronização, "ainda sem data marcada", no mesmo tom da pergunta das lojas. O dado estruturado da /app segue com o app a R$ 0: a sincronização é compra dentro do app, não o preço dele.
+4. **Número sem negrito** (item 17 do checklist): os valores ficam no peso do texto.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
