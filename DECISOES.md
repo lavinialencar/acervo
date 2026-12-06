@@ -848,6 +848,17 @@ Pergunta dela: "e agora dara pra medir as buscas de IA ne?". Depois da resposta 
 9. **Privacidade:** o resumo do topo diz que se conta quais robôs de IA leram a página; a seção "Este site" ganhou um parágrafo sobre a conta separada dos robôs, e a frase do tipo do navegador agora diz que ele é lido só pra separar gente de robô e não fica guardado. A data segue 5 de dezembro. As 8 letras sozinhas que caíam no fim da linha (O, A) ganharam espaço que não quebra (conferido em 360, 390, 414, 768 e 1280 px).
 10. **Conferido na prévia:** ver o PR.
 
+## 05/12/2026, parte 73: a /app fechada, com a palavra sozinha medida também nas telas desenhadas
+
+Pedido dela: "queria fechar a pagina do app", "antes da revisao", "bora?". A /app no ar foi medida de novo a 360, 390, 600, 768, 1000 e 1440, porque as partes 65 a 72 mexeram no site inteiro depois da parte 68. Correção vai direto; nada de gosto apareceu.
+
+1. **Palavra sozinha dentro das telas desenhadas:** a ferramenta de órfã lia parágrafo, item de lista, célula e título, e pulava o texto das ilustrações, que é marcado como decorativo pro leitor de tela. Lendo tudo, apareceram 5: "saúde" no calendário a 360, 390 e 1000, "cartório" no calendário e "§1º" no cartão do guia a 360. Os títulos das telas (Central, cartão do guia, carteira de documentos, calendário) e a linha da lei do cartão do guia ganham a classe `cola`, que o `colar.mjs` já trata como linha própria. Depois: 0 nas 6 larguras.
+2. **A frase do fim dizia que o app tinha 62 guias:** "os 62 guias estão todos aqui no site, com os mesmos prazos e as mesmas fontes" dava a entender que eram os do app. O app tem 49, todos com página no site, e 11 guias só existem no site (dois guias do app viraram duas páginas cada, por isso a soma é 62). A frase passa a "os 49 guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes, e mais 11 que só o site tem", com os dois números contados no build (`guiasApp.length` e os guias do site sem o campo `app`). O 49 cola em "guias".
+3. **Conferido e certo, fica:** a licença-paternidade de 5 dias no cartão do guia é a regra até 31/12/2026 (a Lei 15.371/2026 só vale a partir de 2027), e a ilustração é de novembro de 2026. As datas de exemplo batem entre si: 30/11 é segunda, 04/12 é sexta, e os prazos de 15 e 30 dias contam do nascimento.
+4. **Regra geral:** palavra sozinha se mede em todo texto visível, inclusive o de tela desenhada e o marcado como decorativo. Texto de ilustração que fica em linha própria leva `cola`.
+5. **Fica pra revisão geral:** a mesma medida achou 3 casos na home ("imprimir" a 600, "trânsito" e "prazos" a 1000, em cartões e cabeçalhos). O endereço do Zenodo sozinho na última linha do /prazos fica de propósito, porque endereço não cola.
+6. **Conferido no build:** site com 30 de 30 testes e build com 0 erro (os 5 avisos são de outros guias e já existiam); na /app, 0 palavra sozinha, 0 estouro e 0 corte nas 6 larguras. O "4 dias" do celular do topo aparece na medida, mas é o número grande ao lado do "dias" pequeno, na mesma linha.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

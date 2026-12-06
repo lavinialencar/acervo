@@ -13,6 +13,9 @@ import { guias } from "../guias";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 const nApp = guiasApp.length;
+// Guia que só existe no site, sem o campo `app` (05/12/2026): a frase do fim dizia "os 62 guias estão todos aqui no site,
+// com os mesmos prazos", como se o app tivesse 62. O app tem os seus, todos com página no site; o resto é só do site.
+const nSoSite = guias.filter((g) => !g.app).length;
 // Os passos do app com o link da fonte (04/12/2026): o app só mostra "Abrir a fonte oficial" quando o passo tem
 // endereço, e nem todos têm, então a página diz quantos, contados no build.
 const passosApp = guiasApp.flatMap((g) => g.passos);
@@ -47,14 +50,14 @@ const carteira = [
         <p class="cel-s">3 coisas pra resolver, 1 prazo já passou</p>
         <div class="resumo">
           <span class="r-rot">Próximo prazo da lei</span>
-          <b>Registrar o bebê no cartório</b>
+          <b class="cola">Registrar o bebê no cartório</b>
           <span class="r-n"><strong class="num">4</strong> dias</span>
           <small>Lei 6.015/1973, art. 50</small>
         </div>
         <p class="grupo-t">Passou do prazo</p>
-        <div class="dia passou"><span class="dn"><b class="num">24</b><span>nov</span></span><span class="dc"><b>Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
+        <div class="dia passou"><span class="dn"><b class="num">24</b><span>nov</span></span><span class="dc"><b class="cola">Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
         <p class="grupo-t">Esta semana</p>
-        <div class="dia"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="dc"><b>Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
+        <div class="dia"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="dc"><b class="cola">Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
         <span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
       </div>
       <figcaption>As telas desta página são ilustrações, com dados de exemplo.</figcaption>
@@ -100,9 +103,9 @@ const carteira = [
           <p class="mg-t">Bebê nasceu</p>
           <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
           <div class="mg-barra"><i></i></div>
-          <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b>Licença-paternidade</b><span>Feito</span><span class="pf">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
-          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b>Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf">Lei 6.015/1973, arts. 30 e 50</span></span></div>
-          <div class="passo"><span class="pz"><b class="num">30</b><span>dias</span></span><span class="pc"><b>Incluir no plano de saúde</b><span class="num">Até 19/12</span><span class="selo legal">prazo da lei</span><span class="pf">Lei 9.656/1998, art. 12, III, b</span></span></div>
+          <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b class="cola">Licença-paternidade</b><span>Feito</span><span class="pf cola">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
+          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b class="cola">Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 6.015/1973, arts. 30 e 50</span></span></div>
+          <div class="passo"><span class="pz"><b class="num">30</b><span>dias</span></span><span class="pc"><b class="cola">Incluir no plano de saúde</b><span class="num">Até 19/12</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 9.656/1998, art. 12, III, b</span></span></div>
         </div>
       </div>
     </article>
@@ -116,7 +119,7 @@ const carteira = [
       <div class="rec-ilu" aria-hidden="true">
         <div class="carteira">
           {carteira.map((d) => (
-            <div class={`doc ${d.fam}`}><span class="d-tipo">{d.tipo}</span><b>{d.nome}</b><span class="d-val num">{d.val}</span><i class="d-no"></i></div>
+            <div class={`doc ${d.fam}`}><span class="d-tipo">{d.tipo}</span><b class="cola">{d.nome}</b><span class="d-val num">{d.val}</span><i class="d-no"></i></div>
           ))}
         </div>
       </div>
@@ -150,8 +153,8 @@ const carteira = [
       </div>
       <div class="rec-ilu" aria-hidden="true">
         <ul class="mini-docs mini-cal" role="list">
-          <li><span class="dia num">04<small>dez</small></span><b>Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
-          <li><span class="dia num">19<small>dez</small></span><b>Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
+          <li><span class="dia num">04<small>dez</small></span><b class="cola">Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
+          <li><span class="dia num">19<small>dez</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
         </ul>
       </div>
     </article>
@@ -182,7 +185,7 @@ const carteira = [
       <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Mostra a regra, o prazo e a fonte.</p></li>
     </ul>
     <div class="fecho">
-      <p>Enquanto o app não chega, os {guias.length} guias estão todos aqui no site, com os mesmos prazos e as mesmas fontes.</p>
+      <p>Enquanto o app não chega, os {nApp}&nbsp;guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes, e mais {nSoSite} que só o site tem.</p>
       <a class="botao" href="/guias">Ver os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
     </div>
   </section>
