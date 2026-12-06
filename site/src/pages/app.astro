@@ -1,17 +1,24 @@
 ---
 // Página do app: tudo o que o app faz, tirado do código do app (app/src, inventário de 29/11/2026).
 // Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". O que ainda não existe no
-// código (web app no ar, lojas, compra da sincronização) aparece como "em breve", sem data e sem preço.
+// código (web app no ar, lojas, compra da sincronização) aparece como "em breve", sem data.
 // As telas são ilustrações feitas em HTML no visual do app, com datas de exemplo.
+// Roteiro das páginas de app premiadas (06/12/2026, DECISOES parte 75): referências escolhidas por ela no painel
+// https://claude.ai/artifact/KrdZenYqyQZB6HBCZWghjz ("1, 2, 4, 8": Flighty, Gentler Streak no topo e no bloco de
+// privacidade, Grail). Topo com o app avisando em volta do celular, prova logo abaixo do texto, funções em cartões
+// enxutos, "tudo fica no seu celular" em frase grande e perguntas frequentes no fim.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import { APP_WEB_URL } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
 import { guias } from "../guias";
+import { resolverPasso } from "../data/tipos";
+import { cadeadoSvg } from "../data/icones";
 // A Inter do texto pré-carregada só aqui (04/12/2026): sem ela, a abertura do topo quebra numa linha a menos com a fonte de
 // reserva e, quando a Inter chega, o celular logo abaixo desce 27 px (Lighthouse: CLS 0,12 no celular). Mesmo arquivo que o CSS pede.
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
+const REPO = "https://github.com/lavinialencar/acervo";
 const nApp = guiasApp.length;
 // Guia que só existe no site, sem o campo `app` (05/12/2026): a frase do fim dizia "os 62 guias estão todos aqui no site,
 // com os mesmos prazos", como se o app tivesse 62. O app tem os seus, todos com página no site; o resto é só do site.
@@ -20,9 +27,29 @@ const nSoSite = guias.filter((g) => !g.app).length;
 // endereço, e nem todos têm, então a página diz quantos, contados no build.
 const passosApp = guiasApp.flatMap((g) => g.passos);
 const nComLink = passosApp.filter((p) => p.url).length;
-const dados = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
-  operatingSystem: "Android, iOS, navegador", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
-  description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." }];
+// A prova do topo, contada no build com a mesma conta do fontes.json: links únicos de fonte oficial e passos, todos
+// com a fonte e a data em que foram conferidos (`consultadoEm` é obrigatório no tipo do passo).
+const passosSite = guias.flatMap((g) => g.secoes.flatMap((s) => s.passos.map((p) => resolverPasso(g, p))));
+const nLinks = new Set(passosSite.map((r) => r.fonte.url).filter(Boolean)).size;
+const nPassos = passosSite.length;
+
+// Perguntas do fim: o que a página deixava sem resposta (quando chega, quanto custa, onde roda, os dados, o site).
+// Preço da sincronização decidido por ela em 29/11/2026 (DECISOES parte 25, PR #31).
+const faq = [
+  { p: "Quando o app chega?", r: "Primeiro no navegador, depois na App Store e no Google Play, ainda sem data marcada. No dia em que ele sair, esta página e o início do site trocam o aviso pelo botão de abrir o app." },
+  { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga, quando chegar: R$ 12,97 por mês, R$ 99,90 por ano ou R$ 197 uma vez só." },
+  { p: "Funciona no iPhone e no Android?", r: "Nos dois, e no navegador do computador também, com os mesmos guias. No navegador não tem aviso no horário: lá, o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
+  { p: "Meus dados saem do celular?", r: "Não. Ficam num banco dentro do aparelho, e o app não manda nada pra internet. Só a sincronização, se você ligar, leva as pendências, cifradas com uma chave que só os seus aparelhos têm. Fotos, PDFs e a ficha de emergência nunca saem." },
+  { p: "Qual a diferença pro site?", r: "O site mostra os guias pra quem chega com a dúvida. O app guarda a data do que aconteceu com você, calcula cada prazo, avisa antes de vencer e guarda os seus documentos." },
+];
+
+const dados = [
+  { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
+    operatingSystem: "Android, iOS, navegador", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+    description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." },
+  { "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
+];
 const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 // Documentos de exemplo, na ordem do app: o que vence primeiro em cima (DESIGN.md, cartão de documento).
 const carteira = [
@@ -30,6 +57,15 @@ const carteira = [
   { fam: "transito", tipo: "Trânsito", nome: "CNH", val: "Vence em 15 dias" },
   { fam: "ident", tipo: "Identidade", nome: "Carteira de identidade", val: "Até 02/03/2031" },
   { fam: "certidao", tipo: "Registro civil", nome: "Certidão de nascimento", val: "Sem validade" },
+];
+// Os avisos em volta do celular, com o texto que o app escreve (app/src/avisos/calcularAvisos.ts: o título da pendência,
+// "Vence em N dias, dd/mm/aaaa. Toque pra ver o que fazer."; validade de documento vira "Vence: <nome>",
+// app/src/db/documentos.ts). As datas fecham com a Central de 30/11 e com a carteira: o registro, 7 dias antes
+// de 04/12; o passaporte, no dia em que venceu; a CNH, 30 dias antes de 15/12 (em 30/11, faltam 15).
+const avisos = [
+  { c: "a1", h: "27 nov, 9:00", t: "Registrar o bebê no cartório", b: "Vence em 7 dias, 04/12/2026. Toque pra ver o que fazer." },
+  { c: "a2", h: "15 nov, 9:00", t: "Vence: CNH", b: "Vence em 30 dias, 15/12/2026. Toque pra ver o que fazer." },
+  { c: "a3", h: "20 nov, 9:00", t: "Vence: Passaporte", b: "Vence hoje, 20/11/2026. Toque pra ver o que fazer." },
 ];
 ---
 <Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis, sem conta e de código aberto." caminho="/app" dados={dados} imagem="/og-app.png">
@@ -43,22 +79,41 @@ const carteira = [
         <a class="botao" href="/guias">Ver os guias agora<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </div>
     </div>
-    <figure class="cel" aria-label="Ilustração da Central do app, com datas de exemplo">
-      <div class="cel-tela">
-        <p class="cel-k">Segunda, 30 de novembro</p>
-        <p class="cel-t">Central</p>
-        <p class="cel-s">3 coisas pra resolver, 1 prazo já passou</p>
-        <div class="resumo">
-          <span class="r-rot">Próximo prazo da lei</span>
-          <b class="cola">Registrar o bebê no cartório</b>
-          <span class="r-n"><strong class="num">4</strong> dias</span>
-          <small>Lei 6.015/1973, art. 50</small>
+
+    <!-- a prova que já existe hoje, no lugar dos prêmios do Flighty e do Gentler Streak -->
+    <ul class="prova" role="list">
+      <li><b class="num">{guias.length}</b><span>guias da vida adulta</span></li>
+      <li><b class="num">{nLinks}</b><span>links pra fonte oficial</span></li>
+      <li><b class="num">{nPassos.toLocaleString("pt-BR")}</b><span>passos com a fonte e a data conferida</span></li>
+      <li><b>Sem conta</b><span>nem <sem-quebra>e-mail</sem-quebra>, nem senha</span></li>
+    </ul>
+
+    <figure class="palco" aria-label="Ilustração da Central do app e de três avisos do app, com datas de exemplo">
+      {avisos.map((a) => (
+        <div class={`aviso ${a.c}`}>
+          <p class="av-cab"><img src="/favicon.svg" alt="" width="18" height="18" /><span>Acervo</span><span class="av-h">{a.h}</span></p>
+          <p class="av-t">{a.t}</p>
+          <p class="av-c">{a.b}</p>
+          <i class="fio" aria-hidden="true"></i><i class="no-av" aria-hidden="true"></i>
         </div>
-        <p class="grupo-t">Passou do prazo</p>
-        <div class="dia passou"><span class="dn"><b class="num">24</b><span>nov</span></span><span class="dc"><b class="cola">Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
-        <p class="grupo-t">Esta semana</p>
-        <div class="dia"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="dc"><b class="cola">Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
-        <span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      ))}
+      <div class="cel">
+        <div class="cel-tela">
+          <p class="cel-k">Segunda, 30 de novembro</p>
+          <p class="cel-t">Central</p>
+          <p class="cel-s">3 coisas pra resolver, 1 prazo já passou</p>
+          <div class="resumo">
+            <span class="r-rot">Próximo prazo da lei</span>
+            <b class="cola">Registrar o bebê no cartório</b>
+            <span class="r-n"><strong class="num">4</strong> dias</span>
+            <small>Lei 6.015/1973, art. 50</small>
+          </div>
+          <p class="grupo-t">Passou do prazo</p>
+          <div class="dia passou"><span class="dn"><b class="num">24</b><span>nov</span></span><span class="dc"><b class="cola">Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
+          <p class="grupo-t">Esta semana</p>
+          <div class="dia"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="dc"><b class="cola">Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
+          <span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        </div>
       </div>
       <figcaption>As telas desta página são ilustrações, com dados de exemplo.</figcaption>
     </figure>
@@ -75,115 +130,130 @@ const carteira = [
 
   <section class="miolo recursos" aria-labelledby="rec-t">
     <h2 id="rec-t">Tudo o que o app faz</h2>
-
-    <article class="rec">
-      <h3>Central, com o próximo prazo no topo</h3>
-      <div class="rec-txt">
-        <p>Tudo o que você tem pra resolver, em três grupos: passou do prazo, esta semana e mais pra frente. No topo, o próximo prazo da lei com os dias que faltam. Prazo que passou aparece em palavras, sem vermelho, e cada pendência mostra a fonte e o selo do prazo.</p>
-        <ul role="list"><li>Marcar como concluída</li><li>Adiar 7 dias</li><li>Voltar pro guia ou pro documento de onde a pendência veio</li></ul>
-      </div>
-      <div class="rec-ilu" aria-hidden="true">
-        <div class="mini">
-          <p class="mini-t">Registrar o bebê no cartório</p>
-          <p class="mini-f">Lei 6.015/1973, art. 50</p>
-          <p class="mini-d num">Até 04/12/2026, faltam&nbsp;4&nbsp;dias <span class="selo legal">prazo da lei</span></p>
-          <div class="mini-b"><span>Marcar concluída</span><span>Adiar 7 dias</span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="rec">
-      <h3>{nApp} guias, com a fonte em cada passo</h3>
-      <div class="rec-txt">
-        <p>Cada guia mostra um cartão por passo, com o prazo em número grande, os documentos, a lei ou o órgão de onde a regra saiu e a data em que a gente conferiu. No topo, quantos passos você já fez. O que não deu pra conferir aparece escrito. <b>Funciona sem internet.</b></p>
-        <ul role="list"><li>Busca pelo nome do guia</li><li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li><li>Não achou o seu caso? Dá pra guardar o pedido no aparelho</li></ul>
-      </div>
-      <div class="rec-ilu" aria-hidden="true">
-        <div class="mini-guia">
-          <p class="mg-t">Bebê nasceu</p>
-          <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
-          <div class="mg-barra"><i></i></div>
-          <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b class="cola">Licença-paternidade</b><span>Feito</span><span class="pf cola">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
-          <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b class="cola">Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 6.015/1973, arts. 30 e 50</span></span></div>
-          <div class="passo"><span class="pz"><b class="num">30</b><span>dias</span></span><span class="pc"><b class="cola">Incluir no plano de saúde</b><span class="num">Até 19/12</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 9.656/1998, art. 12, III, b</span></span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="rec">
-      <h3>Seus documentos, como numa carteira</h3>
-      <div class="rec-txt">
-        <p>RG ou CIN, CPF, CNH, passaporte, título, certidões, carteira de trabalho, documento do carro, comprovante de residência, apólice, contrato. Cada família de documento numa cor, o que vence primeiro em cima. Foto ou PDF, mais de um arquivo por documento, tudo <b>guardado só no aparelho</b>.</p>
-        <ul role="list"><li>A validade em palavras: vence em 15 dias, venceu em 20/11</li><li>Aviso 30 dias antes, 7 dias antes e no dia</li><li>Uma observação, como onde está o original</li></ul>
-      </div>
-      <div class="rec-ilu" aria-hidden="true">
-        <div class="carteira">
-          {carteira.map((d) => (
-            <div class={`doc ${d.fam}`}><span class="d-tipo">{d.tipo}</span><b class="cola">{d.nome}</b><span class="d-val num">{d.val}</span><i class="d-no"></i></div>
-          ))}
-        </div>
-      </div>
-    </article>
-
-    <article class="rec">
-      <h3>Ficha de emergência na tela de bloqueio</h3>
-      <div class="rec-txt">
-        <p>Nome, tipo sanguíneo, alergias, condições de saúde, medicamentos e um contato. Começa desligada, e o app avisa que, ligada, ela fica <b>legível fora do app</b>.</p>
-        <ul role="list"><li>No Android, um aviso fixo na tela de bloqueio</li><li>No iPhone, um widget na tela de bloqueio</li><li>No navegador, a ficha fica guardada no app</li></ul>
-      </div>
-      <div class="rec-ilu" aria-hidden="true">
-        <!-- o aviso fixo do Android com o texto que o app escreve (app/src/notificacoes/fichaEmergencia.ts, montarCorpo) -->
-        <div class="mini-ficha">
-          <p class="mf-onde">Assim aparece na tela de bloqueio, no Android</p>
-          <div class="mf-aviso">
-            <p class="mf-app">Acervo</p>
-            <p class="mf-t">Ficha de emergência de Ana Souza</p>
-            <p>Tipo sanguíneo: O+</p>
-            <p>Alergias: Dipirona</p>
-            <p>Contato: Marcos, (91) 9 0000-0000</p>
+    <div class="grade-rec">
+      <article class="rec">
+        <h3>Central, com o próximo prazo no topo</h3>
+        <p>O que você tem pra resolver em três grupos: passou do prazo, esta semana e mais pra frente. No topo, o próximo prazo da lei e quantos dias faltam.</p>
+        <div class="rec-ilu" aria-hidden="true">
+          <div class="mini">
+            <p class="mini-t">Registrar o bebê no cartório</p>
+            <p class="mini-f">Lei 6.015/1973, art. 50</p>
+            <p class="mini-d num">Até 04/12/2026, faltam&nbsp;4&nbsp;dias <span class="selo legal">prazo da lei</span></p>
+            <div class="mini-b"><span>Marcar concluída</span><span>Adiar 7 dias</span></div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="rec">
-      <h3>No seu calendário e numa cópia sua</h3>
-      <div class="rec-txt">
-        <p>O app gera um arquivo de calendário com cada prazo e os mesmos alarmes, pra você pôr no calendário que já usa. E exporta uma cópia dos seus dados, com as fotos e os PDFs dentro, que dá pra <b>importar em outro aparelho</b> sem apagar nada.</p>
-      </div>
-      <div class="rec-ilu" aria-hidden="true">
-        <ul class="mini-docs mini-cal" role="list">
-          <li><span class="dia num">04<small>dez</small></span><b class="cola">Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
-          <li><span class="dia num">19<small>dez</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="rec">
-      <h3>Sincronização cifrada, se você quiser</h3>
-      <div class="rec-txt">
-        <p>Pra usar em mais de um aparelho, a sincronização é <b>opcional e paga</b>, e chega em breve. As pendências saem do aparelho cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>. Sem conta e sem senha, o pareamento é por um código.</p>
-        <ul role="list"><li>As fotos, os PDFs e a ficha de emergência não saem do aparelho</li><li>Perdeu o código, ninguém recupera: nem a gente</li></ul>
-      </div>
-      <div class="rec-ilu" aria-hidden="true">
-        <div class="mini-sync">
-          <p class="ms-r">Seu código</p>
-          <p class="ms-c num">ACV-7K2P9QXM-4TWD</p>
-          <p class="ms-a">Guarde esse código: sem ele, ninguém recupera o acesso.</p>
-          <span class="ms-b">Sincronizar agora</span>
+      <article class="rec">
+        <h3>{nApp} guias, com a fonte em cada passo</h3>
+        <p>Um cartão por passo, com o prazo, os documentos, a lei de onde a regra saiu e a data em que a gente conferiu. <b>Funciona sem internet.</b></p>
+        <div class="rec-ilu" aria-hidden="true">
+          <div class="mini-guia">
+            <p class="mg-t">Bebê nasceu</p>
+            <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
+            <div class="mg-barra"><i></i></div>
+            <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b class="cola">Licença-paternidade</b><span>Feito</span><span class="pf cola">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
+            <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b class="cola">Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 6.015/1973, arts. 30 e 50</span></span></div>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+
+      <article class="rec">
+        <h3>Seus documentos, como numa carteira</h3>
+        <p>Foto ou PDF de cada documento, <b>guardado só no aparelho</b>, com a validade em palavras e o aviso antes de vencer.</p>
+        <div class="rec-ilu" aria-hidden="true">
+          <div class="carteira">
+            {carteira.map((d) => (
+              <div class={`doc ${d.fam}`}><span class="d-tipo">{d.tipo}</span><b class="cola">{d.nome}</b><span class="d-val num">{d.val}</span><i class="d-no"></i></div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article class="rec">
+        <h3>Ficha de emergência na tela de bloqueio</h3>
+        <p>Tipo sanguíneo, alergias, remédios e um contato, pra quem te socorrer ler sem abrir o app. Começa desligada.</p>
+        <div class="rec-ilu" aria-hidden="true">
+          <!-- o aviso fixo do Android com o texto que o app escreve (app/src/notificacoes/fichaEmergencia.ts, montarCorpo) -->
+          <div class="mini-ficha">
+            <p class="mf-onde">Assim aparece na tela de bloqueio, no Android</p>
+            <div class="mf-aviso">
+              <p class="mf-app">Acervo</p>
+              <p class="mf-t">Ficha de emergência de Ana Souza</p>
+              <p>Tipo sanguíneo: O+</p>
+              <p>Alergias: Dipirona</p>
+              <p>Contato: Marcos, (91) 9 0000-0000</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rec">
+        <h3>No seu calendário e numa cópia sua</h3>
+        <p>Cada prazo vai pro calendário que você já usa. A cópia dos seus dados leva as fotos e os PDFs pra <b>outro aparelho</b>, sem apagar nada.</p>
+        <div class="rec-ilu" aria-hidden="true">
+          <ul class="mini-docs mini-cal" role="list">
+            <li><span class="dia num">04<small>dez</small></span><b class="cola">Registrar o bebê no cartório</b><span>dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">19<small>dez</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span>dia inteiro, aviso 7 dias antes</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="rec">
+        <h3>Sincronização cifrada, se você quiser</h3>
+        <p>Opcional e paga, chega em breve. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
+        <div class="rec-ilu" aria-hidden="true">
+          <div class="mini-sync">
+            <p class="ms-r">Seu código</p>
+            <p class="ms-c num">ACV-7K2P9QXM-4TWD</p>
+            <p class="ms-a">Guarde esse código: sem ele, ninguém recupera o acesso.</p>
+            <span class="ms-b">Sincronizar agora</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mais-rec">
+      <h3>E mais</h3>
+      <ul class="mais-lista" role="list">
+        <li>Marcar como concluída ou adiar 7 dias</li>
+        <li>Da pendência, voltar pro guia ou pro documento de onde ela veio</li>
+        <li>Busca pelo nome do guia</li>
+        <li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li>
+        <li>Pedido de guia que não existe, guardado no aparelho</li>
+        <li>Aviso de documento 30 dias antes, 7 dias antes e no dia</li>
+        <li>Uma observação por documento, como onde está o original</li>
+        <li>Ficha no aviso fixo do Android e no widget do iPhone</li>
+        <li>Perdeu o código da sincronização, ninguém recupera, nem a gente</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="miolo promessas-app" aria-labelledby="pro-t">
-    <h2 id="pro-t">O que o Acervo promete</h2>
-    <ul class="pro-lista" role="list">
-      <li><h3>Seus dados ficam com você</h3><p>Tudo salvo só no aparelho, num banco local. <b>Sem conta, sem <sem-quebra>e-mail</sem-quebra>, sem senha.</b> Os guias, os avisos e a cópia funcionam sem internet.</p></li>
-      <li><h3>Nada de rastreio</h3><p>Sem ferramenta de análise. O app <b>não manda nada pra internet</b>, a não ser na sincronização, quando você liga.</p></li>
-      <li><h3>Grátis e de código aberto</h3><p><b>Tudo é grátis</b>, menos a sincronização entre aparelhos. O código é aberto, sob a licença GPL-3.0.</p></li>
-      <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Mostra a regra, o prazo e a fonte.</p></li>
-    </ul>
+  <section class="miolo cofre" aria-labelledby="cofre-t">
+    <div class="cofre-caixa">
+      <div class="cofre-cab">
+        <Fragment set:html={cadeadoSvg()} />
+        <h2 id="cofre-t">Tudo fica no seu celular.</h2>
+      </div>
+      <p class="cofre-sub">Documentos, fotos e pendências ficam num banco dentro do aparelho. <b>Sem conta, sem <sem-quebra>e-mail</sem-quebra>, sem senha</b> e sem ferramenta de análise: o app não manda nada pra internet, a não ser na sincronização, se você ligar.</p>
+      <ul class="cofre-lista" role="list">
+        <li><h3>Funciona sem internet</h3><p>Os guias, os avisos e a cópia dos dados.</p></li>
+        <li><h3>Grátis e de código aberto</h3><p>Tudo é grátis, menos a sincronização. O código está no <a href={REPO}>GitHub</a>, sob a licença GPL-3.0.</p></li>
+        <li><h3>Informa, não aconselha</h3><p>Não calcula multa, benefício nem imposto. Mostra a regra, o prazo e a fonte.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="miolo faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">Perguntas frequentes</h2>
+    <div class="faq-lista">
+      {faq.map((f) => (
+        <details>
+          <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+    </div>
     <div class="fecho">
       <p>Enquanto o app não chega, os {nApp}&nbsp;guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes, e mais {nSoSite} que só o site tem.</p>
       <a class="botao" href="/guias">Ver os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
@@ -192,13 +262,41 @@ const carteira = [
 </Base>
 <style>
 .botao svg{width:20px;height:20px;flex:none}
-/* topo na escala da home aprovada (04/12/2026, parte 64): título, abertura e vão até a primeira seção iguais aos dela */
-.topo-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:96px}
+/* topo no roteiro do Flighty (parte 75): título, abertura e ação no centro, a prova logo abaixo, e o celular com os
+   avisos do app em volta. Título e abertura na escala da home aprovada (parte 64) */
+.topo-app{padding-top:64px;padding-bottom:104px}
+.topo-txt{text-align:center}
 .topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
-.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5}
-.topo-acao{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
+/* a abertura do topo é a exceção da regra do texto até a borda: centrada, ela quebra em linhas do mesmo tamanho */
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
+.topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
 .em-breve{margin:0;font-weight:600;color:var(--tinta);line-height:1.45}
-.cel{margin:0;justify-self:center;width:100%;max-width:340px}
+/* prova: o que é verdade hoje, no lugar dos selos de prêmio dos premiados */
+.prova{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.prova li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:20px 14px}
+.prova li + li{border-left:1px solid var(--linha)}
+.prova b{font-family:var(--ft);font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:-.02em;color:var(--tinta)}
+.prova span{font-size:14.5px;line-height:1.35;color:var(--tinta-2)}
+/* palco: o celular no meio e os avisos do lado, cada um ligado ao celular por um fio reto com o nó no fim. Os fios e
+   os nós são enfeite (aria-hidden); a posição mora toda aqui, o script só anima --g e o pouso */
+.palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:56px auto auto 1fr auto;column-gap:var(--vao)}
+.cel{grid-column:2;grid-row:1/5;position:relative;z-index:1}
+.palco figcaption{grid-column:1/-1;grid-row:5;font-size:13px;color:var(--fraco);margin-top:24px;text-align:center}
+.aviso{position:relative;width:100%;max-width:330px;background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:12px 16px 14px}
+.aviso.a1{grid-column:1;grid-row:2;justify-self:end}
+.aviso.a2{--recuo:44px;grid-column:1;grid-row:3;justify-self:end;width:calc(100% - var(--recuo));margin:18px var(--recuo) 0 0}
+.aviso.a3{grid-column:3;grid-row:3/5;justify-self:start;align-self:start}
+.av-cab{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--fraco)}
+.av-cab img{width:18px;height:18px;border-radius:5px;flex:none}
+.av-h{margin-left:auto;font-weight:500}
+.av-t{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:var(--tinta)}
+.av-c{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--tinta-2)}
+.fio{position:absolute;top:50%;height:1px;background:var(--no);width:calc(var(--vao) + var(--recuo,0px));transform:scaleX(var(--g,1))}
+.a1 .fio,.a2 .fio{left:100%;transform-origin:right center}
+.a3 .fio{right:100%;transform-origin:left center}
+.no-av{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--no)}
+.a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
+.a3 .no-av{right:calc(100% - 5px)}
 .cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:28px 18px 78px;box-shadow:0 0 0 10px var(--fosco-forte)}
 .cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
 .cel-t{font-family:var(--ft);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
@@ -226,7 +324,6 @@ const carteira = [
 .dc b{font-size:14.5px;line-height:1.3}
 .atraso{font-size:12.5px;font-weight:600;color:var(--tinta)}
 .cel .selo{font-size:11px}
-.cel figcaption{font-size:13px;color:var(--fraco);margin-top:20px;text-align:left}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
 .passos{margin-top:8px}
 /* trilha: cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3. A linha se desenha na
@@ -237,30 +334,19 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .trilho-passos .marcador{margin-bottom:22px}
 .trilho-passos h3{font-size:21px;margin-bottom:8px}
 .trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
-.trilho-passos.texto-esq li{text-align:left}
-.trilho-passos.texto-esq h3,.trilho-passos.texto-esq p{align-self:stretch}
 .recursos{margin-top:120px}
-/* o título de cada recurso fica numa linha própria, na largura toda e numa linha só; texto e tela vêm embaixo, lado a
-   lado (item 19 do checklist, 04/12/2026: na coluna do texto, 3 dos 6 títulos quebravam em 2 linhas, em 435 de 1072 px).
-   O texto fica colado embaixo do título e a tela ocupa a altura da linha (parte 64: centrado na altura da tela, o texto
-   ficava até 100 px longe do próprio título, item 20 do checklist) */
-.rec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px 48px;align-items:start;padding:44px 0;border-top:1px solid var(--linha)}
-.rec > .rec-ilu{align-self:stretch}
-.recursos h2{margin-bottom:12px}
-.rec > h3{grid-column:1 / -1;grid-row:1}
-.rec-txt{grid-column:1;grid-row:2}
-.rec-ilu{grid-column:2;grid-row:2}
-.rec:nth-of-type(even) .rec-txt{grid-column:2}
-.rec:nth-of-type(even) .rec-ilu{grid-column:1}
-/* escolha 13A dela (parte 68): nas linhas pares as larguras invertem junto, o texto fica sempre na coluna larga e a tela
-   (no máximo 340 px) na estreita */
-.rec:nth-of-type(even){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.rec h3{font-size:clamp(22px,2.2vw,28px)}
-.rec-txt > p{color:var(--tinta-2);font-size:17px;line-height:1.55;margin:0}
-.rec-txt ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rec-txt ul li{position:relative;padding-left:22px;color:var(--tinta);font-weight:500}
-.rec-txt ul li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--no)}
-.rec-ilu{background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:28px;min-height:220px;display:grid;place-items:center}
+/* funções enxutas (parte 75): cada uma num cartão, com título, uma frase e a tela embaixo, alinhada pelo pé do cartão.
+   O que era tópico de cada função foi pra lista do "E mais" */
+.grade-rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.rec{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:30px 30px 34px}
+.rec h3{font-size:clamp(20px,1.8vw,23px);margin:0 0 10px;line-height:1.2}
+.rec > p{margin:0;color:var(--tinta-2);font-size:16.5px;line-height:1.55}
+.rec-ilu{flex:1;padding-top:28px;display:grid;place-items:center}
+.mais-rec{margin-top:40px;padding-top:28px;border-top:1px solid var(--linha)}
+.mais-rec h3{font-size:21px;margin:0 0 16px}
+.mais-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
+.mais-lista li{position:relative;padding-left:22px;color:var(--tinta);font-weight:500;line-height:1.45}
+.mais-lista li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--no)}
 .mini-docs{list-style:none;margin:0;padding:6px 18px;width:100%;max-width:360px;background:var(--papel);border:1px solid var(--linha);border-radius:16px}
 .mini-docs li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 0}
 .mini-docs li + li{border-top:1px solid var(--linha)}
@@ -325,38 +411,75 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-d{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:0 0 16px}
 .mini-b{display:flex;gap:8px;flex-wrap:wrap}
 .mini-b span{border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
-.promessas-app{margin-top:120px}
-.pro-lista{list-style:none;margin:28px 0 0;padding:6px 26px;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-/* align-content:start: o item da linha mais baixa não espalha a sobra entre título e texto (o texto de "Nada de rastreio"
-   ficava 15 px mais longe do título que o do vizinho; item 5 do checklist, 04/12/2026) */
-.pro-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);align-content:start;column-gap:14px;padding:20px 0;border-bottom:1px solid var(--linha)}
-.pro-lista li:nth-last-child(-n+2){border-bottom:0}
-.pro-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:9px}
-.pro-lista h3{grid-column:2;font-size:19px;margin-bottom:6px}
-.pro-lista p{grid-column:2;margin:0;color:var(--tinta-2);line-height:1.5}
-.fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:28px;padding:24px 26px;border:1.5px solid var(--no);border-radius:18px}
+/* privacidade em frase grande, como o meio da página do Gentler Streak (escolha 04 dela), sem gradiente e sem sombra:
+   fundo fosco e contorno de 1 px. O cadeado fica à esquerda do título (parte 70) */
+.cofre{margin-top:120px}
+.cofre-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:64px 56px 48px;text-align:center}
+.cofre-cab{display:flex;align-items:flex-start;justify-content:center;gap:16px}
+.cadeado{flex:none;margin-top:-4px}
+.cofre-cab h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
+.cofre-sub{margin:20px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--tinta-2)}
+.cofre-lista{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
+.cofre-lista li{padding-top:20px;border-top:1px solid var(--linha)}
+.cofre-lista h3{font-size:19px;margin:0 0 6px}
+.cofre-lista p{margin:0;color:var(--tinta-2);line-height:1.5}
+.cofre-lista a{color:var(--no-escuro);text-decoration:underline;text-underline-offset:3px}
+/* perguntas: o mesmo abre e fecha das perguntas do guia (styles/guia.css), com o + que gira */
+.faq{margin-top:120px}
+.faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-size:clamp(17px,1.7vw,19.5px);font-weight:700;letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--no-escuro)}
+.mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco-forte);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
+.mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
+.mais::after{transform:rotate(90deg)}
+.faq details[open] .mais{transform:rotate(45deg);background:var(--no-claro)}
+@media (prefers-reduced-motion:reduce){.mais{transition:none}}
+.faq details p{margin:0;padding:0 56px 24px 4px;font-size:17px;line-height:1.6;color:#33363D}
+.fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:48px;padding:24px 26px;border:1.5px solid var(--no);border-radius:18px}
 .fecho p{margin:0;font-size:17px}
+@media (max-width:999px){
+  /* celular e tablet: sem fio, os dois primeiros avisos em cima do celular, o terceiro sai */
+  .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
+  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;max-width:360px;margin:0}
+  .aviso.a3,.fio,.no-av{display:none}
+  .cel{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:340px;margin-top:26px}
+  .palco figcaption{grid-row:auto;margin-top:22px}
+}
 @media (max-width:899px){
-  .topo-app{grid-template-columns:1fr;gap:44px;padding-top:36px;padding-bottom:64px}
-  .recursos,.promessas-app{margin-top:96px}
+  .topo-app{padding-top:36px;padding-bottom:72px}
+  .recursos,.cofre,.faq{margin-top:96px}
   .trilho-passos{grid-template-columns:1fr;gap:0}
   .trilho-passos::before{content:none}
   .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}
   .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta);transform:scaleY(var(--y,1));transform-origin:center top}
   .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
   .trilho-passos h3{padding-top:8px}
-  .rec,.rec:nth-of-type(even){grid-template-columns:1fr;gap:24px;padding:36px 0}
-  .rec > h3,.rec .rec-txt,.rec .rec-ilu,.rec:nth-of-type(even) .rec-txt,.rec:nth-of-type(even) .rec-ilu{grid-column:1;grid-row:auto}
-  .rec > h3{margin-bottom:-14px}
-  .rec-ilu{min-height:0;padding:22px}
-  .pro-lista{grid-template-columns:1fr;padding:4px 20px}
-  .pro-lista li:nth-last-child(-n+2){border-bottom:1px solid var(--linha)}
-  .pro-lista li:last-child{border-bottom:0}
+  .grade-rec{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rec{padding:24px 22px 26px}
+  .mais-lista{grid-template-columns:minmax(0,1fr)}
+  .cofre-caixa{padding:40px 22px 30px}
+  .cofre-lista{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px}
+  .cofre-lista li{padding:18px 0}
+  .faq details p{padding-right:4px}
+}
+@media (max-width:699px){
+  .prova{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prova li:nth-child(3){border-left:0}
+  .prova li:nth-child(n+3){border-top:1px solid var(--linha)}
+  .prova li{padding:16px 10px}
+  /* no celular o título quebra em 2 linhas: centrado, ele se afastava do cadeado; à esquerda, os dois ficam juntos */
+  .cofre-caixa{text-align:left}
+  .cofre-cab{gap:12px;justify-content:flex-start}
+  .cadeado{width:44px;height:44px;margin-top:-2px}
 }
 /* impressão: tudo no lugar, mesmo se a página for impressa antes de a animação tocar */
 @media print{
-  .cel .dia::after,.trilho-passos::before,.trilho-passos li::after{transform:none!important}
-  .cel-mais,.trilho-passos .marcador{opacity:1!important;visibility:visible!important;transform:none!important}
+  .cel .dia::after,.trilho-passos::before,.trilho-passos li::after,.fio{transform:none!important}
+  .cel-mais,.trilho-passos .marcador,.no-av{opacity:1!important;visibility:visible!important;transform:none!important}
+  .faq details{display:block}
+  .faq details > p{display:block}
 }
 </style>
 
@@ -364,25 +487,34 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   import { gsap } from "gsap";
   // A assinatura da marca (DESIGN.md seção 9, parte 64): a linha reta se desenha e o ponto azul pousa, com as curvas da
   // home (power2.inOut no traço, back.out(2.6) no pouso). Só o topo e o "Como funciona" animam. Texto nenhum some: só
-  // as linhas e os marcadores, que são enfeite (aria-hidden). A posição mora toda no CSS; o script só esconde e anima
-  // transform, opacidade e as variáveis --f, --x e --y, que valem 1 sem ele.
+  // as linhas, os fios e os pontos, que são enfeite (aria-hidden). A posição mora toda no CSS; o script só esconde e
+  // anima transform, opacidade e as variáveis --f, --g, --x e --y, que valem 1 sem ele.
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
 
-  // Topo, ao abrir a página: as linhas entre os dias da Central se desenham, uma depois da outra, e o + azul pousa por
-  // último, como os traços e o nó da flor da home.
+  // Topo, ao abrir a página: as linhas entre os dias da Central se desenham, uma depois da outra, o + azul pousa e,
+  // de 1000 px pra cima, um fio sai do celular até cada aviso e o nó pousa no fim dele.
   const cel = document.querySelector<HTMLElement>(".cel-tela");
   if (cel && !reduz) {
     const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
     const mais = cel.querySelector<HTMLElement>(".cel-mais");
+    const fios = [...document.querySelectorAll<HTMLElement>(".palco .fio")].filter((f) => f.offsetWidth > 0);
+    const nos = [...document.querySelectorAll<HTMLElement>(".palco .no-av")].filter((n) => n.offsetWidth > 0);
+    const pontos = [mais, ...nos].filter((p): p is HTMLElement => !!p);
     const fim = () => {
       linhas.forEach((l) => l.style.removeProperty("--f"));
-      if (mais) gsap.set(mais, { clearProps: "transform,opacity,visibility" });
+      fios.forEach((f) => f.style.removeProperty("--g"));
+      gsap.set(pontos, { clearProps: "transform,opacity,visibility" });
       window.removeEventListener("beforeprint", pronto);
     };
     const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
     tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.8, stagger: 0.18 });
     if (mais) tl.fromTo(mais, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, "-=0.35");
+    if (fios.length) {
+      tl.addLabel("fios", "-=0.2");
+      tl.fromTo(fios, { "--g": 0 }, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
+      nos.forEach((n, i) => tl.fromTo(n, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
+    }
     const pronto = () => { tl.progress(1).kill(); fim(); };
     window.addEventListener("beforeprint", pronto);
   }

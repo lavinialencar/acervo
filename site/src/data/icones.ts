@@ -93,3 +93,10 @@ export const iconeSvg = (t: Tema, tam = 44) => {
   if (!ic) throw new Error(`Guia sem ícone: tema "${t}" não existe em data/icones.ts (temas: ${temas.join(", ")})`);
   return `<svg viewBox="0 0 48 48" width="${tam}" height="${tam}" aria-hidden="true" focusable="false">${ic.svg}</svg>`;
 };
+
+// Cadeado do bloco "Tudo fica no seu celular" da página do app (06/12/2026, DECISOES parte 75): mesmo traço e mesmo
+// filtro dos ícones de tema, nó azul no buraco da chave. Fica fora de `icones` pra não virar tema de guia.
+export const cadeadoSvg = (tam = 56) =>
+  `<svg class="cadeado" viewBox="0 0 48 48" width="${tam}" height="${tam}" aria-hidden="true" focusable="false">` +
+  G(`<path d="M16.2 21.4v-5.6c0-4.8 3.5-8.4 7.8-8.4s7.8 3.6 7.8 8.4v5.6"/><rect x="10.8" y="21.4" width="26.4" height="20.2" rx="3.6"/>`) +
+  F(`<path d="M24 33v3.8"/>`) + no(24, 30.2) + `</svg>`;
