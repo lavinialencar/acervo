@@ -1,15 +1,17 @@
 // Ícones de tema dos cartões de guia (Todos os guias e /categoria): um objeto do dia a dia por tema, traço à mão
 // pequeno numa grade de 48, tinta e um nó colorido. Escolha dela em 05/12/2026 ("Tudo no recomendado", prancha
 // https://claude.ai/artifact/6gH9p17nCui83pzqBNvmoQ, ícones 21 a 38), DECISOES.md parte 69, DESIGN.md seções 7 e 8.
-// Regra da seção 8 pra desenho pequeno: traço mais grosso e só a tremida (filtro `seco-icone`), sem grão.
+// Traço à mão igual ao resto do site (correção dela de 05/12/2026: "no estilo de desenhado a mao igual todo o site",
+// DECISOES.md parte 70): o filtro `seco-fino`, o mesmo do marcador numerado, com tremida e grão; traço de 2,7 e 1,9
+// (era 2,1 e 1,45, só com uma tremida leve, e lia como linha limpa) pra o grão não comer a linha a 44 px.
 // O nó é azul; verde em Documentos (documento conferido) e âmbar em Golpe e Acidente (evento que pede atenção).
 // Nenhum ícone repete o desenho de categoria (data/categorias.ts): a chave de Moradia é o objeto inteiro, na Casa ela
 // é só um detalhe da porta.
 const TINTA = "#15171C";
 const COR = { no: "#4051B5", verde: "#1F9D6C", ambar: "#E2A33B" };
-const G = (d: string, w = 2.1) =>
-  `<g filter="url(#seco-icone)" fill="none" stroke="${TINTA}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
-const F = (d: string) => G(d, 1.45); // traço fino: linha de texto e detalhe
+const G = (d: string, w = 2.7) =>
+  `<g filter="url(#seco-fino)" fill="none" stroke="${TINTA}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
+const F = (d: string) => G(d, 1.9); // traço fino: linha de texto e detalhe
 const no = (cx: number, cy: number, r = 2.6, cor = COR.no) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${cor}"/>`;
 const ponto = (cx: number, cy: number, r = 1.3) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${TINTA}"/>`;
 
@@ -51,7 +53,7 @@ export const icones = {
     svg: G(`<circle cx="14" cy="24" r="8.2"/><path d="M22.2 24h20.6"/><path d="M35.4 24v5.8M40.8 24v4.2"/>`) + no(14, 24, 2.6) },
   contas: { tema: "Contas e dívidas", objeto: "boleto",
     svg: G(`<rect x="5.6" y="10.4" width="36.8" height="27.2" rx="2.4"/>`) + F(`<path d="M10.4 16.4h15M10.4 20.6h9.6"/>`) +
-      `<g filter="url(#seco-icone)" stroke="${TINTA}" stroke-linecap="butt">` +
+      `<g filter="url(#seco-fino)" stroke="${TINTA}" stroke-linecap="butt">` +
       BOLETO_BARRAS.map(([x, w]) => `<path d="M${x} 25.6v7" stroke-width="${w}"/>`).join("") + `</g>` + no(37.2, 16.6, 2.4) },
   emprego: { tema: "Emprego", objeto: "carteira de trabalho",
     svg: G(`<rect x="11" y="5" width="26.4" height="38" rx="2.6"/>`) +

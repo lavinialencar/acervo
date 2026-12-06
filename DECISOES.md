@@ -797,6 +797,18 @@ Resposta dela à prancha dos ícones (https://claude.ai/artifact/6gH9p17nCui83pz
 5. **"Conferido em" em `fraco` no próprio componente:** a regra provisória do `global.css` (parte 66, item 11) sai, e o `.lg-d` do `ListaGuias.astro` passa a `fraco`.
 6. **Conferido na prévia:** ver o PR.
 
+## 05/12/2026, parte 70: ícone de tema à esquerda do título, com o traço à mão do site
+
+Correção dela no mesmo dia da parte 69, dita na sessão do site com um print da `/categoria` a uns 1440 px e trazida ao coordenador: "esse icons e pra ficar ao lado esquerdo do titulo viu?" e "e no estilo de desenhado a mao igual todo o site viu?".
+
+1. **À esquerda do título:** o ícone de 44 px e o título dividem a linha, a 14 px um do outro, alinhados pelo topo. O resumo e "Conferido em" voltam pra largura toda do cartão. Desfaz o item 2 da parte 69, em que o coordenador tinha ficado com o 20 (em cima) porque a prancha não marcava recomendado.
+2. **O custo, medido nos 124 cartões das 8 páginas de lista** (Todos os guias e as 7 `/categoria`): o título perde 58 px, e os de 4 linhas ou mais passam de 4 pra 42 a 360 px, de 2 pra 18 a 390 e de 2 pra 34 a 768, onde as 2 colunas são estreitas. A 600 e de 1000 pra cima, nenhum. As páginas ficam mais curtas: somadas, de 50.196 pra 44.388 px a 360 e de 25.372 pra 22.001 px a 1440.
+3. **Dois jeitos testados e deixados de lado:** o título contornando o ícone (passada a altura dele, a linha volta pra largura toda) baixava os de 4 linhas pra 34 a 360, mas a última linha caía embaixo do ícone e a margem esquerda do título ficava serrilhada. Ícone de 36 px no celular só tirava 6 títulos de 4 linhas a 360. Ficou a coluna reta e o ícone de 44 em toda largura.
+4. **Até 400 px, respiro lateral do cartão de 20 (era 26) e ícone a 12 px do título:** a 360 px, "licença-maternidade", que a cola protege da quebra no hífen, passava 10 px da coluna do título no guia da gestante. Com o respiro menor cabe, e os títulos de 4 linhas a 360 caem de 56 pra 42.
+5. **Traço à mão igual ao site:** o ícone troca o `seco-icone` (só uma tremida de 1,5, sem grão, que lia como linha limpa) pelo `seco-fino`, o filtro do marcador numerado e das linhas finas de todo desenho, com tremida e grão. O traço sobe de 2,1 e 1,45 pra 2,7 e 1,9, pra o grão não comer a linha a 44 px. O `seco-icone` sai do `Filtros.astro`. Foram 4 jeitos comparados ampliados, ao lado do marcador: o de hoje, o `seco-fino` com traço 1,3 vez, uma tremida média com grão leve e essa mesma com traço 1,5 vez. Ficou o `seco-fino` porque é a receita que o site já usa; os outros dois pediam filtro novo, e o de 1,5 vez engolia os detalhes.
+6. **Regra geral, pra qualquer tela:** ícone que acompanha um título fica à esquerda dele, nunca em cima, e todo ícone leva o traço à mão do site, nunca linha limpa (DESIGN.md, seção 8). A regra de tirar o grão em tamanho pequeno fica só pro desenho de 400 encolhido.
+7. **Conferido:** testes 18 de 18, build com 0 erro e, nas 8 páginas e nas 6 larguras (360, 390, 600, 768, 1000 e 1440), 0 palavra sozinha e 0 estouro, no cartão e na página inteira.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo, contagem agregada no servidor.
