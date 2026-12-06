@@ -178,7 +178,10 @@ test("agente do ChatGPT: Chrome de verdade com Signature-Agent é leitura, não 
   assert.equal(leitura(new Request(u, { headers: assinado }), html()).robo, "ChatGPT-agente");
   assert.equal(leitura(new Request(u, { headers: { ...NAVEGA, "signature-agent": "https://outro.exemplo" } }), html()).robo, "Outro agente");
   assert.equal(leitura(new Request(u, { headers: { ...NAVEGA, "signature-agent": "lixo qualquer" } }), html()).robo, "Outro agente");
+  // robô listado que também assina fica com o próprio nome
+  assert.equal(leitura(new Request(u, { headers: { "user-agent": UA_ROBO["ChatGPT-User"], "signature-agent": '"https://chatgpt.com"' } }), html()).robo, "ChatGPT-User");
   assert.deepEqual(leitor("ChatGPT-agente"), { empresa: "OpenAI", tipo: "resposta" });
+  assert.deepEqual(leitor("Outro agente"), { empresa: "?", tipo: "outro" });
   assert.deepEqual(leitor("GPTBot"), { empresa: "OpenAI", tipo: "treino" });
   assert.deepEqual(leitor("Googlebot"), { empresa: "Google", tipo: "busca" });
 });

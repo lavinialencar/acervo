@@ -112,12 +112,15 @@ export function visita(request, resposta, agora = Date.now()) {
   return { dia: diaDeBrasilia(agora), pagina, origem: origemDe(h.get("referer"), url.hostname), utm: utmDe(url) };
 }
 
-// Robôs que se apresentam pelo nome, com a fonte de cada empresa (DECISOES parte 72). Três tipos:
+// Robôs que se apresentam pelo nome (DECISOES parte 72). Três tipos:
 //   resposta: lê a página na hora porque alguém perguntou algo pra IA (o número que interessa pro Acervo)
 //   busca:    monta o índice de uma busca, de IA ou comum; é por ele que a página aparece na resposta depois
 //   treino:   coleta texto pra treinar modelo
 // Gemini e Copilot não têm robô próprio: o Google lê com o Googlebot (Google-Extended é só uma palavra do
 // robots.txt, não aparece em pedido nenhum) e a Microsoft com o bingbot. A ordem importa: vale o primeiro que bater.
+// Nome e tipo lidos na fonte de 4 empresas, abaixo. Os de Mistral, DuckDuckGo, Meta, Apple, Common Crawl, ByteDance e
+// Amazon são os nomes públicos conhecidos, sem fonte conferida em 05/12: nome errado só nunca bate, e tipo errado se
+// corrige na leitura, porque o banco guarda o nome e não o tipo.
 //   OpenAI: https://developers.openai.com/api/docs/bots
 //   Anthropic: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web
 //   Perplexity: https://docs.perplexity.ai/docs/resources/perplexity-crawlers
@@ -154,23 +157,23 @@ const AGENTE_OUTRO = "Outro agente";
 
 export function leitor(nome) {
   if (nome === "ChatGPT-agente") return { empresa: "OpenAI", tipo: "resposta" };
-  if (nome === AGENTE_OUTRO) return { empresa: "?", tipo: "resposta" };
+  if (nome === AGENTE_OUTRO) return { empresa: "?", tipo: "outro" };
   const l = LEITORES.find(([n]) => n === nome);
   return l ? { empresa: l[1], tipo: l[2] } : { empresa: "?", tipo: "outro" };
 }
 
+// O nome da lista vem primeiro: robô listado que também assina continua com o próprio nome. A assinatura só nomeia
+// quem chega com cara de navegador comum.
 function nomeDoRobo(h) {
-  const assinatura = h.get("signature-agent");
-  if (assinatura) {
-    let host = "";
-    try {
-      host = limpaHost(new URL(assinatura.trim().replace(/^"|"$/g, "")).hostname);
-    } catch {}
-    return AGENTES[host] || AGENTE_OUTRO;
-  }
   const ua = h.get("user-agent") || "";
   for (const [nome, , , re] of LEITORES) if (re.test(ua)) return nome;
-  return "";
+  const assinatura = h.get("signature-agent");
+  if (!assinatura) return "";
+  let host = "";
+  try {
+    host = limpaHost(new URL(assinatura.trim().replace(/^"|"$/g, "")).hostname);
+  } catch {}
+  return AGENTES[host] || AGENTE_OUTRO;
 }
 
 // Devolve { dia, pagina, robo } quando um robô da lista leu uma página, a versão .md de um guia ou o llms.txt;
