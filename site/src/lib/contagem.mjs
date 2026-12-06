@@ -1,5 +1,6 @@
-// Contagem de visitas por origem (05/12/2026, DECISOES parte 70). Pedido dela: saber quem chega do Google, do Bing,
-// do ChatGPT e parecidos, sem cookie e sem nada que identifique a pessoa.
+// Contagem de visitas por origem (05/12/2026, DECISOES parte 71) e de leituras por robô de IA e de busca (parte 72).
+// Pedido dela: saber quem chega do Google, do Bing, do ChatGPT e parecidos, sem cookie e sem nada que identifique a
+// pessoa; e quantas vezes as IAs leem cada guia pra responder alguém.
 //
 // A função do site (functions/_middleware.js) passa cada página servida por `visita()`, que devolve só quatro
 // coisas: o dia (no horário de Brasília), a página, a origem e o utm_source. O banco guarda a soma por essas quatro,
@@ -7,11 +8,18 @@
 // fica só o domínio (chatgpt.com, google.com). O user agent é lido na hora só pra descartar robô: GPTBot, ClaudeBot,
 // ChatGPT-User e parecidos leem o site pra uma IA, não são uma pessoa visitando.
 //
+// Leitura de robô vai pra outra tabela, por `leitura()`: só quando o user agent traz o nome de um robô da lista
+// LEITORES, e o banco guarda esse nome fixo da lista, nunca o user agent. Gente nunca entra nessa tabela.
+//
 // Este arquivo fica fora de functions/ pra não virar rota e pra os testes (tests/contagem.test.mjs) lerem direto.
 
 export const SQL_CONTAR =
   "INSERT INTO visitas (dia, pagina, origem, utm, n) VALUES (?1, ?2, ?3, ?4, 1) " +
   "ON CONFLICT (dia, pagina, origem, utm) DO UPDATE SET n = n + 1";
+
+export const SQL_LER =
+  "INSERT INTO leituras (dia, pagina, robo, n) VALUES (?1, ?2, ?3, 1) " +
+  "ON CONFLICT (dia, pagina, robo) DO UPDATE SET n = n + 1";
 
 // Domínios do próprio site: quem vem de um deles está navegando dentro do Acervo, não chegando.
 const PROPRIOS = new Set(["acervodocs.com", "acervo-1ys.pages.dev"]);
@@ -96,10 +104,93 @@ export function visita(request, resposta, agora = Date.now()) {
   if (proposito.includes("prefetch") || proposito.includes("prerender")) return null;
   const modo = h.get("sec-fetch-mode");
   if (modo && modo !== "navigate") return null;
+  // O agente do ChatGPT abre a página num Chrome de verdade e se identifica só por este cabeçalho: é leitura, não gente.
+  if (h.get("signature-agent")) return null;
   if (ehRobo(h.get("user-agent") || "")) return null;
   const pagina = paginaDe(url);
   if (!pagina) return null;
   return { dia: diaDeBrasilia(agora), pagina, origem: origemDe(h.get("referer"), url.hostname), utm: utmDe(url) };
+}
+
+// Robôs que se apresentam pelo nome, com a fonte de cada empresa (DECISOES parte 72). Três tipos:
+//   resposta: lê a página na hora porque alguém perguntou algo pra IA (o número que interessa pro Acervo)
+//   busca:    monta o índice de uma busca, de IA ou comum; é por ele que a página aparece na resposta depois
+//   treino:   coleta texto pra treinar modelo
+// Gemini e Copilot não têm robô próprio: o Google lê com o Googlebot (Google-Extended é só uma palavra do
+// robots.txt, não aparece em pedido nenhum) e a Microsoft com o bingbot. A ordem importa: vale o primeiro que bater.
+//   OpenAI: https://developers.openai.com/api/docs/bots
+//   Anthropic: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web
+//   Perplexity: https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+//   Google: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+export const LEITORES = [
+  ["ChatGPT-User", "OpenAI", "resposta", /\bChatGPT-User\b/i],
+  ["Claude-User", "Anthropic", "resposta", /\bClaude-User\b/i],
+  ["Perplexity-User", "Perplexity", "resposta", /\bPerplexity-User\b/i],
+  ["Google-NotebookLM", "Google", "resposta", /\bGoogle-(NotebookLM|GeminiNotebook)\b/i],
+  ["Google-Agent", "Google", "resposta", /\bGoogle-Agent\b/i],
+  ["MistralAI-User", "Mistral", "resposta", /\bMistralAI-User\b/i],
+  ["DuckAssistBot", "DuckDuckGo", "resposta", /\bDuckAssistBot\b/i],
+  ["Meta-ExternalFetcher", "Meta", "resposta", /\bmeta-externalfetcher\b/i],
+  ["OAI-SearchBot", "OpenAI", "busca", /\bOAI-SearchBot\b/i],
+  ["Claude-SearchBot", "Anthropic", "busca", /\bClaude-SearchBot\b/i],
+  ["PerplexityBot", "Perplexity", "busca", /\bPerplexityBot\b/i],
+  ["Googlebot", "Google", "busca", /\bGooglebot\b/i],
+  ["bingbot", "Microsoft", "busca", /\bbingbot\b/i],
+  ["Applebot", "Apple", "busca", /\bApplebot\b/i],
+  ["DuckDuckBot", "DuckDuckGo", "busca", /\bDuckDuckBot\b/i],
+  ["GPTBot", "OpenAI", "treino", /\bGPTBot\b/i],
+  ["ClaudeBot", "Anthropic", "treino", /\bClaudeBot\b/i],
+  ["CCBot", "Common Crawl", "treino", /\bCCBot\b/i],
+  ["Meta-ExternalAgent", "Meta", "treino", /\bmeta-externalagent\b/i],
+  ["Bytespider", "ByteDance", "treino", /\bBytespider\b/i],
+  ["Amazonbot", "Amazon", "treino", /\bAmazonbot\b/i],
+];
+
+// Agente que navega num navegador de verdade e assina o pedido (Web Bot Auth). O do ChatGPT manda
+// Signature-Agent: "https://chatgpt.com" (https://help.openai.com/en/articles/11845367-chatgpt-agent-allowlisting).
+// Aqui só se lê o nome; ninguém confere a assinatura, porque o número é contagem e não porta de entrada.
+const AGENTES = { "chatgpt.com": "ChatGPT-agente" };
+const AGENTE_OUTRO = "Outro agente";
+
+export function leitor(nome) {
+  if (nome === "ChatGPT-agente") return { empresa: "OpenAI", tipo: "resposta" };
+  if (nome === AGENTE_OUTRO) return { empresa: "?", tipo: "resposta" };
+  const l = LEITORES.find(([n]) => n === nome);
+  return l ? { empresa: l[1], tipo: l[2] } : { empresa: "?", tipo: "outro" };
+}
+
+function nomeDoRobo(h) {
+  const assinatura = h.get("signature-agent");
+  if (assinatura) {
+    let host = "";
+    try {
+      host = limpaHost(new URL(assinatura.trim().replace(/^"|"$/g, "")).hostname);
+    } catch {}
+    return AGENTES[host] || AGENTE_OUTRO;
+  }
+  const ua = h.get("user-agent") || "";
+  for (const [nome, , , re] of LEITORES) if (re.test(ua)) return nome;
+  return "";
+}
+
+// Devolve { dia, pagina, robo } quando um robô da lista leu uma página, a versão .md de um guia ou o llms.txt;
+// null em todo o resto. A página fica como foi pedida (/guias/x.md); quem junta com o guia é o leitor do número.
+export function leitura(request, resposta, agora = Date.now()) {
+  if (request.method !== "GET") return null;
+  const url = new URL(request.url);
+  const caminho = url.pathname.toLowerCase();
+  if (caminho.endsWith(".txt") && !/^\/llms(-full)?\.txt$/.test(caminho)) return null;
+  const tipo = resposta.headers.get("content-type") || "";
+  // 304: o Googlebot pergunta se a página mudou; a resposta vem sem tipo, então vale o endereço.
+  const texto = resposta.status === 200 ? /text\/(html|markdown|plain)/.test(tipo)
+    : resposta.status === 304 ? !/\.[a-z0-9]+$/.test(caminho) || /\.(html|md|txt)$/.test(caminho)
+    : false;
+  if (!texto) return null;
+  const robo = nomeDoRobo(request.headers);
+  if (!robo) return null;
+  const pagina = paginaDe(url);
+  if (!pagina) return null;
+  return { dia: diaDeBrasilia(agora), pagina, robo };
 }
 
 // Agrupamento só na hora de ler (scripts/visitas.mjs): o banco guarda o domínio cru, e um erro aqui se corrige sem

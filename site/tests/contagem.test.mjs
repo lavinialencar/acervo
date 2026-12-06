@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { visita, ehRobo, origemDe, utmDe, paginaDe, diaDeBrasilia, grupo } from "../src/lib/contagem.mjs";
+import { visita, leitura, leitor, LEITORES, ehRobo, origemDe, utmDe, paginaDe, diaDeBrasilia, grupo } from "../src/lib/contagem.mjs";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
@@ -104,4 +104,81 @@ test("agrupamento na leitura: IA, busca, direto e domínio cru", () => {
   assert.deepEqual(grupo("mail.google.com"), { nome: "mail.google.com", tipo: "outro" });
   assert.deepEqual(grupo("direto"), { nome: "Direto", tipo: "direto" });
   assert.deepEqual(grupo("interno"), { nome: "Dentro do site", tipo: "interno" });
+});
+
+// Leituras por robô (DECISOES parte 72)
+const UA_ROBO = {
+  "ChatGPT-User": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+  "Claude-User": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)",
+  "Perplexity-User": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+  "Google-NotebookLM": "Mozilla/5.0 (compatible; Google-GeminiNotebook)",
+  "Google-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Google-Agent)",
+  "MistralAI-User": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)",
+  "DuckAssistBot": "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
+  "Meta-ExternalFetcher": "meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+  "OAI-SearchBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+  "Claude-SearchBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +Claude-SearchBot@anthropic.com)",
+  "PerplexityBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+  "Googlebot": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "bingbot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/131.0.0.0 Safari/537.36",
+  "Applebot": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+  "DuckDuckBot": "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+  "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+  "ClaudeBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+  "CCBot": "CCBot/2.0 (https://commoncrawl.org/faq/)",
+  "Meta-ExternalAgent": "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+  "Bytespider": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+  "Amazonbot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+};
+const robo = (url, ua, headers = {}) => new Request(url, { headers: { "user-agent": ua, ...headers } });
+const md = () => new Response("# oi", { headers: { "content-type": "text/markdown; charset=utf-8" } });
+const txt = () => new Response("oi", { headers: { "content-type": "text/plain; charset=utf-8" } });
+
+test("cada robô da lista vira o próprio nome, sem um pegar o do outro", () => {
+  assert.deepEqual(Object.keys(UA_ROBO).sort(), LEITORES.map(([n]) => n).sort());
+  for (const [nome, ua] of Object.entries(UA_ROBO)) {
+    const l = leitura(robo("https://acervodocs.com/guias/cnh-vencida-o-que-fazer", ua), html(), MEIO_DIA);
+    assert.deepEqual(l, { dia: "2026-12-05", pagina: "/guias/cnh-vencida-o-que-fazer", robo: nome }, ua);
+    assert.equal(visita(robo("https://acervodocs.com/guias/cnh-vencida-o-que-fazer", ua), html()), null, ua);
+  }
+  assert.equal(leitura(robo("https://acervodocs.com/", "Mozilla/5.0 (compatible; Google-NotebookLM)"), html()).robo, "Google-NotebookLM");
+});
+
+test("gente e robô fora da lista não viram leitura", () => {
+  for (const ua of [
+    CHROME,
+    IPHONE,
+    "curl/8.7.1",
+    "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)",
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+    "",
+  ]) assert.equal(leitura(robo("https://acervodocs.com/guias", ua), html()), null, ua);
+});
+
+test("lê .md e llms.txt; robots.txt, chave do IndexNow, imagem, erro e HEAD ficam de fora", () => {
+  const gpt = UA_ROBO["ChatGPT-User"];
+  assert.equal(leitura(robo("https://acervodocs.com/guias/cnh-vencida-o-que-fazer.md", gpt), md()).pagina, "/guias/cnh-vencida-o-que-fazer.md");
+  assert.equal(leitura(robo("https://acervodocs.com/llms.txt", gpt), txt()).pagina, "/llms.txt");
+  assert.equal(leitura(robo("https://acervodocs.com/llms-full.txt", gpt), txt()).pagina, "/llms-full.txt");
+  assert.equal(leitura(robo("https://acervodocs.com/robots.txt", gpt), txt()), null);
+  assert.equal(leitura(robo("https://acervodocs.com/58d12871a753d83ebd83162c00150abe.txt", gpt), txt()), null);
+  assert.equal(leitura(robo("https://acervodocs.com/og.png", gpt), new Response("x", { headers: { "content-type": "image/png" } })), null);
+  assert.equal(leitura(robo("https://acervodocs.com/guias/x", gpt), html(404)), null);
+  assert.equal(leitura(new Request("https://acervodocs.com/guias", { method: "HEAD", headers: { "user-agent": gpt } }), html()), null);
+  // Googlebot pergunta se mudou e recebe 304: é leitura
+  assert.equal(leitura(robo("https://acervodocs.com/guias", UA_ROBO.Googlebot), new Response(null, { status: 304 })).robo, "Googlebot");
+  assert.equal(leitura(robo("https://acervodocs.com/og.png", UA_ROBO.Googlebot), new Response(null, { status: 304 })), null);
+});
+
+test("agente do ChatGPT: Chrome de verdade com Signature-Agent é leitura, não visita", () => {
+  const u = "https://acervodocs.com/guias/cartao-do-sus-como-tirar";
+  const assinado = { ...NAVEGA, "signature-agent": '"https://chatgpt.com"', referer: "https://chatgpt.com/" };
+  assert.equal(visita(new Request(u, { headers: assinado }), html()), null);
+  assert.equal(leitura(new Request(u, { headers: assinado }), html()).robo, "ChatGPT-agente");
+  assert.equal(leitura(new Request(u, { headers: { ...NAVEGA, "signature-agent": "https://outro.exemplo" } }), html()).robo, "Outro agente");
+  assert.equal(leitura(new Request(u, { headers: { ...NAVEGA, "signature-agent": "lixo qualquer" } }), html()).robo, "Outro agente");
+  assert.deepEqual(leitor("ChatGPT-agente"), { empresa: "OpenAI", tipo: "resposta" });
+  assert.deepEqual(leitor("GPTBot"), { empresa: "OpenAI", tipo: "treino" });
+  assert.deepEqual(leitor("Googlebot"), { empresa: "Google", tipo: "busca" });
 });
