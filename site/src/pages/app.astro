@@ -1,7 +1,7 @@
 ---
 // Página do app: tudo o que o app faz, tirado do código do app (app/src, inventário de 29/11/2026).
 // Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". O que ainda não existe no
-// código (web app no ar, lojas, compra da sincronização) aparece como "em breve", sem data.
+// código (web app no ar, lojas, compra da sincronização) aparece como "em breve", sem data e sem preço (parte 30).
 // As telas são ilustrações feitas em HTML no visual do app, com datas de exemplo.
 // Roteiro das páginas de app premiadas (06/12/2026, DECISOES parte 75): referências escolhidas por ela no painel
 // https://claude.ai/artifact/KrdZenYqyQZB6HBCZWghjz ("1, 2, 4, 8": Flighty, Gentler Streak no topo e no bloco de
@@ -34,10 +34,11 @@ const nLinks = new Set(passosSite.map((r) => r.fonte.url).filter(Boolean)).size;
 const nPassos = passosSite.length;
 
 // Perguntas do fim: o que a página deixava sem resposta (quando chega, quanto custa, onde roda, os dados, o site).
-// Preço da sincronização decidido por ela em 29/11/2026 (DECISOES parte 25, PR #31).
+// Sem o valor da sincronização: a página nasceu "sem data e sem preço" (parte 30) e mostrar o preço antes de a compra
+// existir é decisão dela (parte 75, item 7).
 const faq = [
   { p: "Quando o app chega?", r: "Primeiro no navegador, depois na App Store e no Google Play, ainda sem data marcada. No dia em que ele sair, esta página e o início do site trocam o aviso pelo botão de abrir o app." },
-  { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga, quando chegar: R$ 12,97 por mês, R$ 99,90 por ano ou R$ 197 uma vez só." },
+  { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga, com plano por mês, por ano ou de uma vez só, e o preço sai junto com ela." },
   { p: "Funciona no iPhone e no Android?", r: "Nos dois, e no navegador do computador também, com os mesmos guias. No navegador não tem aviso no horário: lá, o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
   { p: "Meus dados saem do celular?", r: "Não. Ficam num banco dentro do aparelho, e o app não manda nada pra internet. Só a sincronização, se você ligar, leva as pendências, cifradas com uma chave que só os seus aparelhos têm. Fotos, PDFs e a ficha de emergência nunca saem." },
   { p: "Qual a diferença pro site?", r: "O site mostra os guias pra quem chega com a dúvida. O app guarda a data do que aconteceu com você, calcula cada prazo, avisa antes de vencer e guarda os seus documentos." },
@@ -216,8 +217,7 @@ const avisos = [
     <div class="mais-rec">
       <h3>E mais</h3>
       <ul class="mais-lista" role="list">
-        <li>Marcar como concluída ou adiar 7 dias</li>
-        <li>Da pendência, voltar pro guia ou pro documento de onde ela veio</li>
+        <li>Da pendência: concluir, adiar 7 dias ou voltar pro guia de onde ela veio</li>
         <li>Busca pelo nome do guia</li>
         <li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li>
         <li>Pedido de guia que não existe, guardado no aparelho</li>
@@ -275,7 +275,8 @@ const avisos = [
 .prova{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 .prova li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:20px 14px}
 .prova li + li{border-left:1px solid var(--linha)}
-.prova b{font-family:var(--ft);font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:-.02em;color:var(--tinta)}
+/* número de contagem em peso normal, como os cartões da home (checklist de página, item 17) */
+.prova b{font-family:var(--ft);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em;color:var(--tinta);font-variant-numeric:tabular-nums}
 .prova span{font-size:14.5px;line-height:1.35;color:var(--tinta-2)}
 /* palco: o celular no meio e os avisos do lado, cada um ligado ao celular por um fio reto com o nó no fim. Os fios e
    os nós são enfeite (aria-hidden); a posição mora toda aqui, o script só anima --g e o pouso */
