@@ -1,14 +1,16 @@
 {
   "version": 1,
-  "include": ["/*"],
+  "include": [
+    "/*"
+  ],
   "exclude": [
     "/_astro/*",
     "/og/*",
     "/*.png",
     "/*.svg",
     "/*.ico",
-    "/*.txt",
-    "/*.md",
+    "/robots.txt",
+    "/58d12871a753d83ebd83162c00150abe.txt",
     "/*.json",
     "/*.xml",
     "/*.js",

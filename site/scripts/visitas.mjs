@@ -1,11 +1,12 @@
-// Lê a contagem de visitas por origem (DECISOES parte 70) e imprime as tabelas. Quem roda é o Claude, com o login da
+// Lê a contagem de visitas por origem (DECISOES parte 71) e imprime as tabelas. Quem roda é o Claude, com o login da
 // Cloudflare que já existe no Mac; ela não digita nada. De dentro de site/:
 //   node scripts/visitas.mjs              últimos 30 dias, banco do site no ar
 //   node scripts/visitas.mjs 7            últimos 7 dias
 //   node scripts/visitas.mjs 30 --previa  banco da prévia (testes)
 // "Chegada" é visita que veio de fora (busca, IA, rede, link, direto); "Dentro do site" é quem já estava navegando.
+// Depois vêm as leituras por robô (DECISOES parte 72): quantas vezes cada IA leu cada guia, separado de gente.
 import { execFileSync } from "node:child_process";
-import { grupo, diaDeBrasilia } from "../src/lib/contagem.mjs";
+import { grupo, leitor, diaDeBrasilia } from "../src/lib/contagem.mjs";
 
 const args = process.argv.slice(2);
 const previa = args.includes("--previa");
@@ -85,3 +86,59 @@ for (const l of chegadas) {
   porDia.set(l.dia, d);
 }
 console.log(tabela(["Dia", "Chegadas", "De IA"], [...porDia].sort((a, b) => b[0].localeCompare(a[0])).map(([d, v]) => [d, fmt(v.total), fmt(v.IA)])));
+
+// Leituras por robô (DECISOES parte 72). A versão .md de um guia soma com o guia.
+let leituras = null;
+try {
+  leituras = sql(`SELECT dia, pagina, robo, n FROM leituras WHERE dia >= '${desde}'`)
+    .map((l) => ({ ...l, ...leitor(l.robo), guia: l.pagina.replace(/\.md$/, "") }));
+} catch {
+  // banco sem a tabela leituras: rodar scripts/visitas.sql nele
+}
+console.log("\n# Leituras de robôs de IA e de busca\n");
+if (!leituras) {
+  console.log("A tabela leituras não existe neste banco. Criar com scripts/visitas.sql.");
+} else {
+  console.log("O robô é contado pelo nome que ele mesmo põe no pedido; robô que esconde o nome não aparece aqui.");
+  console.log("Gemini e Copilot não têm robô próprio: o Google lê com o Googlebot e a Microsoft com o bingbot, então a leitura");
+  console.log("pra responder no Gemini ou no Copilot não dá pra separar por aqui. A chegada de quem clicou neles está em");
+  console.log("\"Vindas de IA\", acima, e as impressões do Google com IA ficam no Search Console.\n");
+  const totalLeituras = leituras.reduce((t, l) => t + l.n, 0);
+  const nomeLeitura = { resposta: "Pra responder alguém agora", busca: "Pra montar busca (de IA ou comum)", treino: "Pra treinar modelo", outro: "Outro" };
+  console.log("## Por tipo\n");
+  console.log(tabela(["Tipo", "Leituras", "Parte"], soma(leituras, (l) => l.tipo).map(([t, n]) => [nomeLeitura[t] || t, fmt(n), pct(n, totalLeituras)])));
+
+  console.log("\n## Por robô\n");
+  console.log(tabela(["Robô", "Empresa", "Tipo", "Leituras"], soma(leituras, (l) => l.robo).map(([r, n]) => {
+    const { empresa, tipo } = leitor(r);
+    return [r, empresa, nomeLeitura[tipo] || tipo, fmt(n)];
+  })));
+
+  // O número que interessa: a IA leu o guia pra responder alguém, e quantas pessoas clicaram de volta.
+  console.log("\n## Lidas pra responder alguém, por página (25 com mais)\n");
+  const cruz = new Map();
+  for (const l of leituras.filter((x) => x.tipo === "resposta")) {
+    const c = cruz.get(l.guia) || { lidas: 0, chegadas: 0, robos: new Set() };
+    c.lidas += l.n;
+    c.robos.add(l.robo);
+    cruz.set(l.guia, c);
+  }
+  for (const v of ias) {
+    const c = cruz.get(v.pagina) || { lidas: 0, chegadas: 0, robos: new Set() };
+    c.chegadas += v.n;
+    cruz.set(v.pagina, c);
+  }
+  console.log(tabela(["Página", "Lida pra responder", "Chegadas vindas de IA", "Quem leu"], [...cruz]
+    .sort((a, b) => b[1].lidas - a[1].lidas || b[1].chegadas - a[1].chegadas).slice(0, 25)
+    .map(([p, c]) => [p, fmt(c.lidas), fmt(c.chegadas), [...c.robos].join(", ") || "-"])));
+
+  console.log("\n## Leituras por dia\n");
+  const porDiaL = new Map();
+  for (const l of leituras) {
+    const d = porDiaL.get(l.dia) || { resposta: 0, busca: 0, treino: 0 };
+    if (l.tipo in d) d[l.tipo] += l.n;
+    porDiaL.set(l.dia, d);
+  }
+  console.log(tabela(["Dia", "Pra responder", "Busca", "Treino"], [...porDiaL].sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([d, v]) => [d, fmt(v.resposta), fmt(v.busca), fmt(v.treino)])));
+}

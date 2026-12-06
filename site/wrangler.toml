@@ -1,4 +1,4 @@
-# Configuração do projeto "acervo" no Cloudflare Pages (05/12/2026, DECISOES parte 70). Desde que este arquivo existe,
+# Configuração do projeto "acervo" no Cloudflare Pages (05/12/2026, DECISOES parte 71). Desde que este arquivo existe,
 # ele manda nas configurações do projeto: o painel só mostra. Publicar continua igual, de dentro de site/:
 #   npx wrangler pages deploy dist --project-name acervo
 # O único uso hoje é o banco da contagem de visitas por origem (functions/_middleware.js). A prévia grava num banco
