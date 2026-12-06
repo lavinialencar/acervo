@@ -1,4 +1,4 @@
-# Cabeçalhos do app no navegador (Cloudflare Pages, projeto acervo-app, app.acervodocs.com).
+# Cabeçalhos do app no navegador (Worker acervo-app, só arquivos, em app.acervodocs.com).
 # COOP e COEP: o banco do app no navegador (expo-sqlite, wa-sqlite) precisa de SharedArrayBuffer,
 # que o navegador só libera com a página isolada. O resto segue o site de guias.
 /*

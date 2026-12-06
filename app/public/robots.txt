@@ -1,0 +1,4 @@
+# App do Acervo no navegador. Quem aparece na busca é o site de guias (acervodocs.com).
+# O app fica fora do índice pela meta robots noindex do index.html, e pra isso o robô precisa poder ler a página.
+User-agent: *
+Allow: /
