@@ -1,4 +1,5 @@
 ---
+// Revisão final (05/12/2026, humanizer): a frase de cima não repete mais "Grátis e de código aberto", que já fecha o 3º item.
 // Chamada pro app, o bloco aprovado no início (DESIGN.md seção 7): bloco fosco, o desenho do celular num quadro papel,
 // uma frase, o botão e a lista do que o app faz. Saiu do index.astro em 05/12/2026 pra fechar também o guia (escolha
 // dela na prancha da revisão geral, item 6): no guia, a tela de celular desenhada com os prazos ficava quase vazia.
@@ -12,7 +13,7 @@ const { noGuia = false } = Astro.props;
   <div class="appb-txt">
     <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
     <h2 id="appb-t">E depois do guia, o Acervo</h2>
-    <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa. Grátis e de código aberto.</p>
+    <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa.</p>
     <BotaoApp />
   </div>
   {/* o título de cada item não passa pela cola do build (ela pega a última palavra do li, que é a do span): a última palavra vai colada aqui */}

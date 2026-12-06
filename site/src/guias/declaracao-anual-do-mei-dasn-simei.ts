@@ -46,7 +46,7 @@ export const guia: GuiaSite = {
       { quando: "Janeiro", titulo: "A declaração do ano anterior fica disponível", tipoPrazo: "sem_prazo", ancora: "prazo" },
       { quando: "Até 31 de maio", titulo: "Entregar a DASN-Simei com os dados do ano anterior", tipoPrazo: "regulamento", ancora: "prazo" },
       { quando: "Mês seguinte", titulo: "Saiu do MEI: comunicar até o último dia útil do mês seguinte ao fato", tipoPrazo: "legal", ancora: "desenquadramento" },
-      { quando: "Junho ou mês seguinte", titulo: "Fechou o MEI: entregar a declaração de extinção", tipoPrazo: "regulamento", ancora: "baixa" },
+      { quando: "depende da baixa", titulo: "Fechou o MEI: entregar a declaração de extinção", tipoPrazo: "regulamento", ancora: "baixa" },
     ],
   },
   secoes: [

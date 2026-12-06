@@ -140,6 +140,18 @@ const dados = [
     ],
   },
 ];
+// Rótulo de tempo do cartão (05/12/2026, revisão final): na caixa de 76 px (cartão deitado, até 1100 px) "dias do /
+// aceite" e "Fim do / prazo" deixavam a última palavra sozinha. As duas últimas palavras descem juntas quando o par cabe
+// na caixa: até 12 caracteres na unidade (Inter 12 px) e 10 no texto (Rubik 14 px). Par maior fica como está: não cabe,
+// e partir a palavra no meio é pior. Data ("16/10/2026") não quebra depois da barra.
+const NB = "\u00a0";
+const colaRotulo = (t: string, max: number) => {
+  const p = t.trim().split(/\s+/);
+  if (p.length < 3) return t;
+  const [pen, ult] = p.slice(-2);
+  return (pen + " " + ult).length <= max ? [...p.slice(0, -2), pen + NB + ult].join(" ") : t;
+};
+const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
 ---
 <Base titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
   <article class="guia" data-guia={g.slug}>
@@ -186,9 +198,11 @@ const dados = [
     <div class="miolo corpo">
       <nav class="pressa nao-imprime" aria-labelledby="pressa-t">
         <h2 id="pressa-t">Com pressa? Pule pra cá</h2>
+        {/* título e texto de baixo com `cola` cada um (revisão final, 05/12/2026): com só o título colado, o colar deixava de
+            colar o par final do item e "antes", "instância" e "Público" ficavam sozinhos a 360 px */}
         <ul role="list">
           {g.pressa.map((p) => (
-            <li><a href={`#${p.ancora}`}><strong>{p.titulo}</strong><span>{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href={`#${p.ancora}`}><strong class="cola">{p.titulo}</strong><span class="cola">{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           ))}
         </ul>
       </nav>
@@ -217,9 +231,9 @@ const dados = [
                 <span class="eixo-tr" aria-hidden="true"></span>
                 <a href={`#${m.ancora}`}>
                   {m.tempo.num ? (
-                    <span class="tempo"><span class="eixo-pt" aria-hidden="true"></span><span class="t-num num">{m.tempo.pre && <small>{m.tempo.pre}</small>}{m.tempo.num}</span>{m.tempo.uni && <span class="t-uni">{m.tempo.uni}</span>}</span>
+                    <span class="tempo"><span class="eixo-pt" aria-hidden="true"></span><span class="t-num num">{m.tempo.pre && <small>{m.tempo.pre}</small>}{m.tempo.num}</span>{m.tempo.uni && <span class="t-uni">{colaRotulo(m.tempo.uni, 12)}</span>}</span>
                   ) : (
-                    <span class="tempo so-texto"><span class="eixo-pt" aria-hidden="true"></span><span class="t-txt">{m.quando.split("/").map((parte, i, todas) => <>{parte}{i < todas.length - 1 && <>/<wbr /></>}</>)}</span></span>
+                    <span class="tempo so-texto"><span class="eixo-pt" aria-hidden="true"></span><span class="t-txt">{(ehData(m.quando) ? [m.quando] : colaRotulo(m.quando, 10).split("/")).map((parte, i, todas) => <>{parte}{i < todas.length - 1 && <>/<wbr /></>}</>)}</span></span>
                   )}
                   <span class="m-corpo">
                     <span class="m-t">{m.titulo}</span>

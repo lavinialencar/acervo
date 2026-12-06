@@ -45,6 +45,9 @@ const dados = [
     ],
   },
 ];
+// Título de guia na lista desta mudança (revisão final, 05/12/2026): "licença‑maternidade" tem 19 letras, passa do teto
+// de palavra longa do colar e ficava sozinha a 360 e 600 px. O par final desce junto quando cabe (até 24 caracteres).
+const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((pen + " " + ult).length <= 24 ? ` ${pen}\u00a0${ult}` : todo));
 ---
 <Base titulo={comMarca(n.tituloSeo ?? n.titulo)} descricao={n.resumo} caminho={caminho} tipo="article" dados={dados} imagem={og}>
   <article class="miolo post">
@@ -52,9 +55,9 @@ const dados = [
     <div class="grade">
       <div class="lado">
         <p class="data-p"><DataDia iso={n.data} /></p>
+        <span class={`selo-n t-${n.tipo}`}>{rotNovidade[n.tipo]}</span>
       </div>
       <div class="corpo">
-        <span class={`selo-n t-${n.tipo}`}>{rotNovidade[n.tipo]}</span>
         <h1>{junta(n.titulo)}</h1>
         <p class="texto">{junta(n.texto)}</p>
         {guiasDela.length > 0 && (
@@ -62,7 +65,7 @@ const dados = [
             <h2 id="guias-dela">{guiasDela.length === 1 ? "O guia desta mudança" : `Os ${guiasDela.length} guias desta mudança`}</h2>
             <ul class="linhas" role="list">
               {guiasDela.map((g) => (
-                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{g.pergunta.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2")}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
+                <li><a class="linha-g" href={`/guias/${g.slug}`}><span class="lg-txt"><span class="lg-tit cola">{colaFim(g.pergunta.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2"))}</span><span class="lg-conf">Conferido em {dataBR(g.conferidoEm)}</span></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a></li>
               ))}
             </ul>
           </section>
@@ -88,7 +91,10 @@ const dados = [
    prancha da revisão geral, item 14; desfaz a parte 57, item 3, a data numa coluna de 184 px à esquerda, que deixava
    uma faixa quase vazia ao lado do texto). Era a regra do celular desta página; agora vale em toda largura. */
 .grade{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--linha)}
-.lado{padding-top:28px}
+/* o tipo da mudança fica na linha da data, não em cima do título (revisão final, 05/12/2026: selo colado em cima do
+   título é o rótulo de chamada que o impeccable barra; ao lado da data ele continua dizendo o tipo) */
+.lado{padding-top:28px;display:flex;align-items:flex-start;gap:16px}
+.lado .selo-n{margin-top:3px} /* no meio da linha do dia (30 px), não do bloco dia + ano */
 .data-p{margin:0}
 .corpo{padding-top:16px;min-width:0}
 .selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px}

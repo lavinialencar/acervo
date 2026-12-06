@@ -97,7 +97,7 @@ const dados = [
 
     {sus && susSecao && susPassos.length > 0 && (
       <figure class="trecho">
-        <div class="tr-cab"><a class="tr-guia" href={`/guias/${sus.slug}`}>{sus.pergunta}</a></div>
+        <div class="tr-cab"><a class="tr-guia cola" href={`/guias/${sus.slug}`}>{sus.pergunta}</a></div>
         <div class="tr-esq">
           <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
         <p class="tr-sec">{susSecao.titulo}</p>

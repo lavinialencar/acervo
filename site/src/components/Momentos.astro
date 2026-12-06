@@ -2,6 +2,7 @@
 // Os momentos da vida (M6, DESIGN.md seção 9): um cartão por momento com o desenho pequeno num quadro
 // fosco, o nome e quantos guias, mais "Todos os prazos". Usado no início, no menu Guias do cabeçalho
 // e onde mais a pessoa precisar escolher por onde começar.
+// O nome leva `cola` (revisão final, 05/12/2026): a 1000 px, "trânsito" e "prazos" ficavam sozinhos na 2ª linha.
 import Desenho from "./Desenho.astro";
 import { categorias } from "../data/categorias";
 import { guias } from "../guias";
@@ -11,12 +12,12 @@ const porCat = (s: string) => guias.filter((g) => g.categoria === s).length;
   {categorias.filter((c) => porCat(c.slug)).map((c) => (
     <a class="cat" href={`/categoria/${c.slug}`}>
       <span class="quadro c-q" aria-hidden="true"><Desenho nome={c.desenho} /></span>
-      <span class="c-txt"><span class="c-n">{c.nome}</span><span class="c-num num">{porCat(c.slug)} {porCat(c.slug) === 1 ? "guia" : "guias"}</span></span>
+      <span class="c-txt"><span class="c-n cola">{c.nome}</span><span class="c-num num">{porCat(c.slug)} {porCat(c.slug) === 1 ? "guia" : "guias"}</span></span>
     </a>
   ))}
   <a class="cat cat-prazos" href="/prazos">
     <span class="quadro c-q" aria-hidden="true"><Desenho nome="calendario" /></span>
-    <span class="c-txt"><span class="c-n">Todos os prazos</span><span class="c-num">numa página só, com a lei</span></span>
+    <span class="c-txt"><span class="c-n cola">Todos os prazos</span><span class="c-num">numa página só, com a lei</span></span>
   </a>
 </div>
 <style>

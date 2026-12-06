@@ -34,7 +34,7 @@ export const guia: GuiaSite = {
     rotuloData: "Quando você pagou a taxa?",
     nota: "A data calculada é só a da validade da taxa, que conta do pagamento. Os outros prazos contam do atendimento no posto. Nada sai do seu aparelho.",
     marcos: [
-      { quando: "depois de compensar", titulo: "Pagamento compensado: já dá pra agendar", tipoPrazo: "sem_prazo", ancora: "taxa" },
+      { quando: "após compensar", titulo: "Pagamento compensado: já dá pra agendar", tipoPrazo: "sem_prazo", ancora: "taxa" },
       { quando: "6 dias úteis", titulo: "Passaporte pronto no posto, contados do atendimento", tipoPrazo: "regulamento", ancora: "passos" },
       { quando: "90 dias", titulo: "Não buscou: o passaporte é cancelado", tipoPrazo: "regulamento", ancora: "passos" },
       { quando: "5 anos", meses: 60, titulo: "Taxa paga e não usada deixa de valer", tipoPrazo: "regulamento", ancora: "taxa" },
