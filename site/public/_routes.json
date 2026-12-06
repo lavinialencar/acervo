@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/_astro/*",
+    "/og/*",
+    "/*.png",
+    "/*.svg",
+    "/*.ico",
+    "/*.txt",
+    "/*.md",
+    "/*.json",
+    "/*.xml",
+    "/*.js",
+    "/*.css",
+    "/*.woff2",
+    "/*.woff",
+    "/quem-faz",
+    "/quem-faz/"
+  ]
+}

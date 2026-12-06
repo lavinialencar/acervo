@@ -26,5 +26,18 @@ Toda correção de guia ganha uma entrada no topo de `src/data/novidades.ts` (ap
 ## Rodar e publicar
 - `npm install`, `npm run dev` (porta 4321) ou `npm run build`.
 - Publicar: `npx wrangler pages deploy dist --project-name acervo`.
+- `wrangler.toml` manda nas configurações do projeto `acervo` no Cloudflare desde 05/12/2026 (o painel só mostra). Hoje só liga o banco da contagem de visitas.
+
+## Contagem de visitas por origem
+Desde 05/12/2026 (`../DECISOES.md`, parte 71). A função `functions/_middleware.js` passa cada página servida por `src/lib/contagem.mjs` e soma, no banco D1 `acervo-visitas`, as visitas por dia (horário de Brasília), página, origem (domínio do Referer, "direto" ou "interno") e `utm_source`. Sem cookie, sem script na página, sem IP, user agent ou hora guardados; robô e leitor de IA (GPTBot, ChatGPT-User, ClaudeBot...) não contam. Imagem, CSS, JS, `.md` e `.txt` nem passam pela função (`public/_routes.json`).
+
+| O quê | Onde |
+|---|---|
+| Regras do que conta | `src/lib/contagem.mjs`, testes em `tests/contagem.test.mjs` |
+| Tabela do banco | `scripts/visitas.sql` |
+| Ler o número | `node scripts/visitas.mjs` (30 dias), `node scripts/visitas.mjs 7`, `--previa` pro banco de teste |
+| Banco da prévia | `acervo-visitas-previa`; na prévia a resposta ganha o cabeçalho `x-contagem` dizendo se contou |
+
+A contagem nunca atrapalha a página: grava depois de responder e engole erro. Os limites são os do plano grátis da Cloudflare, divididos com os outros Workers da conta: 100 mil chamadas de função e 100 mil linhas gravadas por dia.
 
 - Bing: depois de publicar, mandar as URLs pro IndexNow com a chave de `public/<chave>.txt`.

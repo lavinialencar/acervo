@@ -1,0 +1,27 @@
+# Configuração do projeto "acervo" no Cloudflare Pages (05/12/2026, DECISOES parte 70). Desde que este arquivo existe,
+# ele manda nas configurações do projeto: o painel só mostra. Publicar continua igual, de dentro de site/:
+#   npx wrangler pages deploy dist --project-name acervo
+# O único uso hoje é o banco da contagem de visitas por origem (functions/_middleware.js). A prévia grava num banco
+# separado, pra teste nunca sujar o número do site no ar.
+name = "acervo"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-29"
+
+# local (wrangler pages dev) e leitura com scripts/visitas.mjs
+[[d1_databases]]
+binding = "VISITAS"
+database_name = "acervo-visitas"
+database_id = "efc65563-65e3-498f-a36f-f6dee1d6413b"
+
+[env.preview]
+vars = { CONTAGEM_DEPURAR = "1" }
+
+[[env.preview.d1_databases]]
+binding = "VISITAS"
+database_name = "acervo-visitas-previa"
+database_id = "0df0101f-90de-44c8-8f08-e9a2f2b80dcf"
+
+[[env.production.d1_databases]]
+binding = "VISITAS"
+database_name = "acervo-visitas"
+database_id = "efc65563-65e3-498f-a36f-f6dee1d6413b"
