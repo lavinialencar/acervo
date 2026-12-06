@@ -1,3 +1,8 @@
 # /quem-faz virou /sobre em 04/12/2026 (a página saiu sem o nome da empresa)
 /quem-faz /sobre 301
 /quem-faz/ /sobre 301
+
+# A novidade "O app do Acervo abre no navegador" (06/12/2026) saiu quando o app voltou a "Em breve" (DECISOES parte 80).
+# A página ficou presa no cache da Cloudflare depois de removida; o redirecionamento vence o cache e leva pra lista.
+/novidades/app-do-acervo-abre-no-navegador /novidades 301
+/novidades/app-do-acervo-abre-no-navegador/ /novidades 301
