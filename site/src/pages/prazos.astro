@@ -110,11 +110,19 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
           bt.type = "button";
           bt.className = "abre-bloco";
           bt.setAttribute("aria-controls", g.querySelector("table")!.id);
-          bt.append(...h.childNodes);
+          // o nome do assunto e o + das perguntas dos guias, que gira e vira x quando abre (06/12/2026, DECISOES.md
+          // parte 78): fechado, o título sozinho não mostrava que abria
+          const nome = document.createElement("span");
+          nome.className = "ab-nome";
+          nome.append(...h.childNodes);
+          const mais = document.createElement("span");
+          mais.className = "mais";
+          mais.setAttribute("aria-hidden", "true");
+          bt.append(nome, mais);
           h.append(bt);
           bt.addEventListener("click", () => { if ("fechado" in g.dataset) delete g.dataset.fechado; else g.dataset.fechado = ""; pintar(); });
         } else if (!estreito.matches && bt) {
-          h.append(...bt.childNodes);
+          h.append(...bt.querySelector(".ab-nome")!.childNodes);
           bt.remove();
           bt = null;
         }
@@ -193,7 +201,12 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
   :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:56px}
   :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
   /* o botão nasce no script, fora do escopo do componente */
-  :global(.abre-bloco){display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
+  :global(.abre-bloco .mais){flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco-forte);position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+  :global(.abre-bloco .mais::before),:global(.abre-bloco .mais::after){content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
+  :global(.abre-bloco .mais::after){transform:rotate(90deg)}
+  :global(.abre-bloco[aria-expanded="true"] .mais){transform:rotate(45deg);background:var(--no-claro)}
   :global(.abre-bloco:focus-visible){outline-offset:4px}
   .faixa{align-items:flex-start;padding:14px 16px}
   .faixa svg{margin-top:1px}
@@ -203,4 +216,6 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
   .lin > td:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
   .lin > td:nth-child(2),.lin > .f{grid-column:1/-1}
 }
+/* menos movimento pedido: o + vira x sem girar, como nas perguntas dos guias */
+@media (max-width:760px) and (prefers-reduced-motion:reduce){:global(.abre-bloco .mais){transition:none}}
 </style>
