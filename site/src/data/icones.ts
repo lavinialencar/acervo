@@ -100,3 +100,9 @@ export const cadeadoSvg = (tam = 56) =>
   `<svg class="cadeado" viewBox="0 0 48 48" width="${tam}" height="${tam}" aria-hidden="true" focusable="false">` +
   G(`<path d="M16.2 21.4v-5.6c0-4.8 3.5-8.4 7.8-8.4s7.8 3.6 7.8 8.4v5.6"/><rect x="10.8" y="21.4" width="26.4" height="20.2" rx="3.6"/>`) +
   F(`<path d="M24 33v3.8"/>`) + no(24, 30.2) + `</svg>`;
+
+// Ícone pequeno de interface, desenhado na grade de 24 (faixa de aviso, visto da fonte oficial, ícones dos contadores
+// da home), com o traço à mão do site (06/12/2026, DECISOES.md parte 76): regra dela de 05/12, parte 70, "todo ícone,
+// de qualquer tamanho, leva o traço à mão do site, com tremida e grão". O desenho vai pra grade de 48 com escala 2, pra
+// tremida e grão do `seco-fino` caírem na mesma medida dos ícones de tema; traço e cor continuam vindo do CSS da página.
+export const traco24 = (d: string) => `<g filter="url(#seco-fino)"><g transform="scale(2)">${d}</g></g>`;

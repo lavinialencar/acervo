@@ -20,9 +20,9 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 
 const REPO = "https://github.com/lavinialencar/acervo";
 const nApp = guiasApp.length;
-// Guia que só existe no site, sem o campo `app` (05/12/2026): a frase do fim dizia "os 62 guias estão todos aqui no site,
-// com os mesmos prazos", como se o app tivesse 62. O app tem os seus, todos com página no site; o resto é só do site.
-const nSoSite = guias.filter((g) => !g.app).length;
+// A frase do fim (05/12/2026, revista em 06/12): dizia "os 62 guias estão todos aqui no site", como se o app tivesse 62;
+// depois virou "os 49 do app e mais 11 só do site", que soma 60 contra os 62 da faixa do topo (dois guias do app,
+// perda de documentos e pensão por morte, viram duas páginas cada no site). Agora diz o total do site, sem conta pra fechar.
 // Os passos do app com o link da fonte (04/12/2026): o app só mostra "Abrir a fonte oficial" quando o passo tem
 // endereço, e nem todos têm, então a página diz quantos, contados no build.
 const passosApp = guiasApp.flatMap((g) => g.passos);
@@ -255,7 +255,7 @@ const avisos = [
       ))}
     </div>
     <div class="fecho">
-      <p>Enquanto o app não chega, os {nApp}&nbsp;guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes, e mais {nSoSite} que só o site tem.</p>
+      <p>Enquanto o app não chega, os {nApp}&nbsp;guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes. O site tem {guias.length} no total.</p>
       <a class="botao" href="/guias">Ver os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
     </div>
   </section>

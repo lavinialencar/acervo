@@ -1,4 +1,5 @@
 ---
+import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 // a Rubik 400 só nos números em cartão do "Por que confiar"; o resto do site usa só a 600 (Base.astro)
 import "@fontsource/rubik/latin-400.css";
@@ -88,10 +89,10 @@ const dados = [
   <section class="miolo prova" aria-labelledby="prova-t">
     <h2 id="prova-t">Por que confiar</h2>
     <dl class="prova-n">
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.guias} /></span><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.passos} /></span><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.lidos} /></span><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ic.lei} /></span><dt>passos com prazo escrito em lei</dt><dd class="num">{milhar(nLei)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.guias)} /></span><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.passos)} /></span><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.lidos)} /></span><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.lei)} /></span><dt>passos com prazo escrito em lei</dt><dd class="num">{milhar(nLei)}</dd></div>
     </dl>
     <p class="prova-nota">Os outros {milhar(nPassos - nLidos)} passos avisam, no próprio guia, que são orientação.</p>
 
@@ -99,7 +100,7 @@ const dados = [
       <figure class="trecho">
         <div class="tr-cab"><a class="tr-guia cola" href={`/guias/${sus.slug}`}>{sus.pergunta}</a></div>
         <div class="tr-esq">
-          <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.visto} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
+          <div class="an-alvo tr-conf-w"><p class="tr-conf"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(ic.visto)} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={sus.conferidoEm}>{dataBR(sus.conferidoEm)}</time>.</span></p><span class="marcador an-m" aria-hidden="true">1</span></div>
         <p class="tr-sec">{susSecao.titulo}</p>
         <ol class="passos tr-passos" role="list">
           {susPassos.map((p, i) => <Passo p={p} n={i + 1} an={{ selo: 2, fonte: 3, data: 4 }} />)}
@@ -408,6 +409,14 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   /* o alvo fica só com o contorno, sem o número ao lado: o fio já mostra a nota (pedido dela em 04/12/2026, "talvez
      não precise do número, agora que tem essa linhazinha"). As notas da direita continuam com o número. */
   .trecho :global(.an-m){display:none}
+}
+/* celular e tablet (06/12/2026, DECISOES.md parte 76): a legenda vem logo embaixo do passo e a fileira de notas depois
+   dela, a mesma regra do computador ("mais perto do banner do SUS"). Na ordem do HTML as 4 notas ficavam no meio e
+   empurravam a legenda de 219 a 360 px pra baixo do cartão. */
+@media (max-width:999px){
+  .trecho{display:flex;flex-direction:column}
+  .trecho figcaption{order:1}
+  .tr-notas{order:2}
 }
 @media (min-width:1000px) and (prefers-reduced-motion:reduce){.trecho :global(.tr-fios path){transition:none}}
 

@@ -1,4 +1,5 @@
 ---
+import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 ---
 <Base titulo="Como o Acervo confere cada guia" descricao="Cada prazo dos guias do Acervo vem da lei ou da norma oficial lida na íntegra, com a data da conferência. O que não foi conferido aparece escrito." caminho="/como-fazemos">
@@ -20,7 +21,7 @@ import Base from "../layouts/Base.astro";
       <h2 class="h2b">Licença</h2>
       <p>O conteúdo dos guias é livre, sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença. A lei citada não tem dono (Lei 9.610/1998, art. 8º, IV).</p>
     </section>
-    <p class="faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 6.3c4.9-.1 9.9.1 14.8 0 .9 0 1.4.5 1.4 1.4.1 2.9-.1 5.8 0 8.7 0 .9-.5 1.4-1.4 1.4-4.9.1-9.9-.1-14.8 0-.9 0-1.4-.5-1.4-1.4-.1-2.9.1-5.8 0-8.7 0-.9.5-1.4 1.4-1.4z"/><path d="M4.1 7.2c2.6 2 5.2 4 7.9 5.9 2.6-2 5.3-3.9 7.9-5.9"/></svg><span>Achou um erro num guia? Mande o link e a fonte pra <a href="mailto:contato@acervodocs.com">contato@acervodocs.com</a>. Corrigido, o guia ganha data nova. O que o Acervo é e o que não é está em <a href="/sobre">Sobre o Acervo</a>.</span></p>
+    <p class="faixa"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M4.6 6.3c4.9-.1 9.9.1 14.8 0 .9 0 1.4.5 1.4 1.4.1 2.9-.1 5.8 0 8.7 0 .9-.5 1.4-1.4 1.4-4.9.1-9.9-.1-14.8 0-.9 0-1.4-.5-1.4-1.4-.1-2.9.1-5.8 0-8.7 0-.9.5-1.4 1.4-1.4z"/><path d="M4.1 7.2c2.6 2 5.2 4 7.9 5.9 2.6-2 5.3-3.9 7.9-5.9"/>`)} /><span>Achou um erro num guia? Mande o link e a fonte pra <a href="mailto:contato@acervodocs.com">contato@acervodocs.com</a>. Corrigido, o guia ganha data nova. O que o Acervo é e o que não é está em <a href="/sobre">Sobre o Acervo</a>.</span></p>
   </div>
 </Base>
 <style>
