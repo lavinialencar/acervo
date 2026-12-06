@@ -7,6 +7,7 @@ import { novidades, type Novidade } from "../../data/novidades";
 import { guiaPorSlug } from "../../guias";
 import { dataBR } from "../../data/tipos";
 import DataDia from "../../components/DataDia.astro";
+import BotaoApp from "../../components/BotaoApp.astro";
 import { comMarca } from "../../data/titulo";
 import { rotNovidade, seta, setaVolta, junta } from "../../lib/novidade";
 
@@ -60,6 +61,7 @@ const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((
       <div class="corpo">
         <h1>{junta(n.titulo)}</h1>
         <p class="texto">{junta(n.texto)}</p>
+        {n.app && <p class="acao-app"><BotaoApp principal /></p>}
         {guiasDela.length > 0 && (
           <section class="guias-dela" aria-labelledby="guias-dela">
             <h2 id="guias-dela">{guiasDela.length === 1 ? "O guia desta mudança" : `Os ${guiasDela.length} guias desta mudança`}</h2>
@@ -104,6 +106,7 @@ const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((
 /* título de topo a 60 px no computador, igual em toda página menos o início (item 11 da mesma prancha) */
 h1{font-size:clamp(32px,4.2vw,60px);line-height:1.08;letter-spacing:-.022em;margin-top:16px}
 .texto{font-size:18.5px;line-height:1.62;color:var(--tinta-2);margin:24px 0 0}
+.acao-app{margin:28px 0 0}
 .guias-dela{margin-top:80px} /* 80 px entre seções (item 11 da mesma prancha) */
 .guias-dela h2{font-size:22px;line-height:1.2;margin-bottom:8px}
 .linhas{list-style:none;margin:0;padding:0}

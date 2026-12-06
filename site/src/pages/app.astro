@@ -3,18 +3,17 @@
 // Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". Desde 06/12/2026 o app abre no navegador
 // (APP_WEB_URL, em src/data/config.ts) e a página não diz mais "em breve" em lugar nenhum (pedido dela: "tira o em breve").
 // O que ainda não existe fica sem data e sem preço (parte 30): as lojas só na pergunta do FAQ ("deixa apenas que não tem
-// nas lojas oficiais, ainda. No FAQ") e a sincronização no futuro ("vai ser").
+// nas lojas oficiais, ainda. No FAQ") e a sincronização no futuro ("vai ser"). A faixa de números do topo saiu
+// ("nao tem esse contador ai nao", 06/12/2026) e o par de botões do topo e do fecho é o grande (`botao grande`).
 // As telas são ilustrações feitas em HTML no visual do app, com datas de exemplo.
 // Roteiro das páginas de app premiadas (06/12/2026, DECISOES parte 75): referências escolhidas por ela no painel
 // https://claude.ai/artifact/KrdZenYqyQZB6HBCZWghjz ("1, 2, 4, 8": Flighty, Gentler Streak no topo e no bloco de
-// privacidade, Grail). Topo com o app avisando em volta do celular, prova logo abaixo do texto, funções em cartões
+// privacidade, Grail). Topo com o app avisando em volta do celular, funções em cartões
 // enxutos, "tudo fica no seu celular" em frase grande e perguntas frequentes no fim.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import { APP_WEB_URL } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
-import { guias } from "../guias";
-import { resolverPasso } from "../data/tipos";
 import { cadeadoSvg } from "../data/icones";
 // A Inter do texto pré-carregada só aqui (04/12/2026): sem ela, a abertura do topo quebra numa linha a menos com a fonte de
 // reserva e, quando a Inter chega, o celular logo abaixo desce 27 px (Lighthouse: CLS 0,12 no celular). Mesmo arquivo que o CSS pede.
@@ -26,11 +25,6 @@ const nApp = guiasApp.length;
 // endereço, e nem todos têm, então a página diz quantos, contados no build.
 const passosApp = guiasApp.flatMap((g) => g.passos);
 const nComLink = passosApp.filter((p) => p.url).length;
-// A prova do topo, contada no build com a mesma conta do fontes.json: links únicos de fonte oficial e passos, todos
-// com a fonte e a data em que foram conferidos (`consultadoEm` é obrigatório no tipo do passo).
-const passosSite = guias.flatMap((g) => g.secoes.flatMap((s) => s.passos.map((p) => resolverPasso(g, p))));
-const nLinks = new Set(passosSite.map((r) => r.fonte.url).filter(Boolean)).size;
-const nPassos = passosSite.length;
 
 // Perguntas do fim: o que a página deixava sem resposta (quando chega, quanto custa, onde roda, os dados, o site).
 // Sem o valor da sincronização: a página nasceu "sem data e sem preço" (parte 30) e mostrar o preço antes de a compra
@@ -50,7 +44,6 @@ const dados = [
   { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
 ];
-const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 // Documentos de exemplo, na ordem do app: o que vence primeiro em cima (DESIGN.md, cartão de documento).
 const carteira = [
   { fam: "viagem", tipo: "Viagem", nome: "Passaporte", val: "Venceu em 20/11" },
@@ -75,18 +68,11 @@ const avisos = [
       <h1>Sua papelada, em dia.</h1>
       <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido. Depois <b>avisa antes de vencer</b>.</p>
       <div class="topo-acao">
-        <BotaoApp principal />
-        <a class="botao" href="/guias">Ver os guias agora<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+        <BotaoApp principal grande />
+        <a class="botao grande" href="/guias">Ver os guias</a>
       </div>
     </div>
 
-    <!-- a prova que já existe hoje, no lugar dos prêmios do Flighty e do Gentler Streak -->
-    <ul class="prova" role="list">
-      <li><b class="num">{guias.length}</b><span>guias da vida adulta</span></li>
-      <li><b class="num">{nLinks}</b><span>links pra fonte oficial</span></li>
-      <li><b class="num">{nPassos.toLocaleString("pt-BR")}</b><span>passos com a fonte e a data conferida</span></li>
-      <li><b>Sem conta</b><span>nem <sem-quebra>e-mail</sem-quebra>, nem senha</span></li>
-    </ul>
 
     <figure class="palco" aria-label="Ilustração da Central do app e de três avisos do app, com datas de exemplo">
       {avisos.map((a) => (
@@ -261,14 +247,14 @@ const avisos = [
     <h2 id="fecho-t">Abre no navegador, sem instalar.</h2>
     <p>Sem conta, no celular ou no computador. Dá pra pôr o Acervo na tela de início do celular e abrir como um app.</p>
     <div class="fecho-acao">
-      <BotaoApp principal />
-      <a class="botao" href="/guias">Ver os guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      <BotaoApp principal grande />
+      <a class="botao grande" href="/guias">Ver os guias</a>
     </div>
   </section>
 </Base>
 <style>
 .botao svg{width:20px;height:20px;flex:none}
-/* topo no roteiro do Flighty (parte 75): título, abertura e ação no centro, a prova logo abaixo, e o celular com os
+/* topo no roteiro do Flighty (parte 75): título, abertura e ação no centro, e o celular com os
    avisos do app em volta. Título e abertura na escala da home aprovada (parte 64) */
 .topo-app{padding-top:64px;padding-bottom:104px}
 .topo-txt{text-align:center}
@@ -276,13 +262,6 @@ const avisos = [
 /* a abertura do topo é a exceção da regra do texto até a borda: centrada, ela quebra em linhas do mesmo tamanho */
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
-/* prova: o que é verdade hoje, no lugar dos selos de prêmio dos premiados */
-.prova{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.prova li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;padding:20px 14px}
-.prova li + li{border-left:1px solid var(--linha)}
-/* número de contagem em peso normal, como os cartões da home (checklist de página, item 17) */
-.prova b{font-family:var(--ft);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em;color:var(--tinta);font-variant-numeric:tabular-nums}
-.prova span{font-size:14.5px;line-height:1.35;color:var(--tinta-2)}
 /* palco: o celular no meio e os avisos do lado, cada um ligado ao celular por um fio reto com o nó no fim. Os fios e
    os nós são enfeite (aria-hidden); a posição mora toda aqui, o script só anima --g e o pouso */
 .palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:56px auto auto 1fr auto;column-gap:var(--vao)}
@@ -473,11 +452,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .cofre-lista li{padding:18px 0}
   .faq details p{padding-right:4px}
 }
+/* no celular o par de botões ocupa a largura toda: lado a lado a 390 e um por linha quando não cabe (360) */
+@media (max-width:499px){
+  .topo-acao :global(.botao),.fecho-acao :global(.botao){flex:1 1 auto;justify-content:center}
+}
 @media (max-width:699px){
-  .prova{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .prova li:nth-child(3){border-left:0}
-  .prova li:nth-child(n+3){border-top:1px solid var(--linha)}
-  .prova li{padding:16px 10px}
   /* no celular o título quebra em 2 linhas: centrado, ele se afastava do cadeado; à esquerda, os dois ficam juntos */
   .cofre-caixa{text-align:left}
   .cofre-cab{gap:12px;justify-content:flex-start}
