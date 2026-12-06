@@ -3,17 +3,11 @@
 // slug: endereço da página do post (/novidades/<slug>), escrito à mão pra não mudar quando o título for corrigido.
 // resumo: uma frase que completa o título, no item da lista e na descrição da página.
 // tituloSeo: só quando o título passa de 60 caracteres, pra aba e o Google não cortarem.
-// app: mostra o botão "Abrir o app" depois do texto (a novidade do app no ar, 06/12/2026).
+// app: mostra o botão do app depois do texto (pra novidade do dia em que o app for liberado; a de 06/12/2026 saiu
+// quando ela pediu o botão em "Em breve").
 export interface Novidade { data: string; slug: string; titulo: string; tituloSeo?: string; resumo: string; texto: string; guias?: string[]; app?: boolean; tipo: "correcao" | "novo" | "prazo" }
 
 export const novidades: Novidade[] = [
-  {
-    data: "2026-12-06", tipo: "novo", app: true,
-    slug: "app-do-acervo-abre-no-navegador",
-    titulo: "O app do Acervo abre no navegador",
-    resumo: "No celular e no computador, sem instalar e sem conta: você marca o que aconteceu e os prazos entram com a data de cada um.",
-    texto: "O app do Acervo está no ar em app.acervodocs.com e abre no navegador, no celular e no computador, sem instalar nada e sem criar conta. Você marca o que aconteceu (o bebê nasceu, chegou uma multa) e os prazos entram na Central com a data de cada um e a lei de onde saíram. Os documentos e a ficha de emergência ficam guardados no próprio aparelho. No celular, dá pra pôr o Acervo na tela de início e abrir como um app. No navegador ele não avisa sozinho no horário: os prazos vão pro calendário que você já usa, e o calendário avisa. Na App Store e no Google Play ele ainda não está.",
-  },
   {
     data: "2026-12-03", tipo: "novo",
     slug: "acao-de-despejo-e-declaracao-anual-do-mei",

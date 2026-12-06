@@ -1,7 +1,8 @@
 ---
 // Página do app: tudo o que o app faz, tirado do código do app (app/src, inventário de 29/11/2026).
-// Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". Desde 06/12/2026 o app abre no navegador
-// (APP_WEB_URL, em src/data/config.ts) e a página não diz mais "em breve" em lugar nenhum (pedido dela: "tira o em breve").
+// Pedido dela: "tudo que tu tá vendo no app vai ter que estar nesse site". O app está no ar no navegador
+// (APP_WEB_URL, em src/data/config.ts), mas o site ainda não leva a ele: desde 06/12/2026 o botão do app diz
+// "Em breve" (APP_EM_BREVE, pedido dela "no botao do app deixe: em breve?"), e o texto não promete o navegador.
 // O que ainda não existe fica sem data e sem preço (parte 30): as lojas só na pergunta do FAQ ("deixa apenas que não tem
 // nas lojas oficiais, ainda. No FAQ") e a sincronização no futuro ("vai ser"). A faixa de números do topo saiu
 // ("nao tem esse contador ai nao", 06/12/2026) e o par de botões do topo e do fecho é o grande (`botao grande`).
@@ -12,7 +13,7 @@
 // enxutos, "tudo fica no seu celular" em frase grande e perguntas frequentes no fim.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
-import { APP_WEB_URL } from "../data/config";
+import { APP_WEB_URL, APP_EM_BREVE } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
 import { cadeadoSvg } from "../data/icones";
 // A Inter do texto pré-carregada só aqui (04/12/2026): sem ela, a abertura do topo quebra numa linha a menos com a fonte de
@@ -30,16 +31,16 @@ const nComLink = passosApp.filter((p) => p.url).length;
 // Sem o valor da sincronização: a página nasceu "sem data e sem preço" (parte 30) e mostrar o preço antes de a compra
 // existir é decisão dela (parte 75, item 7).
 const faq = [
-  { p: "Está na App Store e no Google Play?", r: "Ainda não. Por enquanto o Acervo abre no navegador, no celular e no computador, sem instalar nada. No celular, dá pra pôr na tela de início e ele abre como um app." },
+  { p: "Está na App Store e no Google Play?", r: "Ainda não. O app chega em breve, primeiro no navegador e depois nas lojas, ainda sem data marcada. Enquanto isso, os guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes." },
   { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga, com plano por mês, por ano ou de uma vez só, e o preço sai junto com ela." },
-  { p: "Funciona no iPhone e no Android?", r: "Nos dois, pelo navegador, e no computador também. Só não tem aviso no horário: o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
+  { p: "Funciona no iPhone e no Android?", r: "Nos dois, e no navegador do computador também, com os mesmos guias. No navegador não tem aviso no horário: lá, o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
   { p: "Meus dados saem do celular?", r: "Não. Ficam num banco dentro do aparelho, e o app não manda nada pra internet. Só a sincronização, se você ligar, leva as pendências, cifradas com uma chave que só os seus aparelhos têm. Fotos, PDFs e a ficha de emergência nunca saem." },
   { p: "Qual a diferença pro site?", r: "O site mostra os guias pra quem chega com a dúvida. O app guarda a data do que aconteceu com você, calcula cada prazo, avisa antes de vencer e guarda os seus documentos." },
 ];
 
 const dados = [
   { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Acervo", applicationCategory: "LifestyleApplication",
-    operatingSystem: "Navegador (celular e computador)", url: APP_WEB_URL || undefined, inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+    operatingSystem: "Android, iOS, navegador", url: APP_EM_BREVE ? undefined : APP_WEB_URL || undefined, inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
     description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." },
   { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
@@ -242,10 +243,10 @@ const avisos = [
   </section>
 
   <!-- Fecho (06/12/2026): a moldura azul com a frase comprida e o botão claro ("isso tá horroroso") virou o fim no tom
-       do topo: frase grande no meio, uma linha de apoio e o botão cheio de abrir o app, sem caixa em volta. -->
+       do topo: frase grande no meio, uma linha de apoio e o par de botões, sem caixa em volta. -->
   <section class="miolo fecho" aria-labelledby="fecho-t">
-    <h2 id="fecho-t">Abre no navegador, sem instalar.</h2>
-    <p>Sem conta, no celular ou no computador. Dá pra pôr o Acervo na tela de início do celular e abrir como um app.</p>
+    <h2 id="fecho-t">Sem conta e sem nuvem.</h2>
+    <p>O app chega em breve. Enquanto isso, os {nApp}&nbsp;guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes.</p>
     <div class="fecho-acao">
       <BotaoApp principal grande />
       <a class="botao grande" href="/guias">Ver os guias</a>

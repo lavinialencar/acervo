@@ -4,6 +4,10 @@
 // Com o endereço aqui, as chamadas do app (início, guias e página do app) viram o botão "Abrir o app".
 // Vazio, elas voltam a levar pra página do app.
 export const APP_WEB_URL = "https://app.acervodocs.com";
+// Enquanto for true, o site não leva ao app: todo botão do app diz "Em breve" e não abre nada (pedido dela em
+// 06/12/2026, "no botao do app deixe: em breve?", escolha "Vira Em breve"). O app segue no endereço acima, sem link
+// no site. No dia de liberar, trocar pra false: os botões voltam a ser "Abrir o app".
+export const APP_EM_BREVE = true;
 
 // Cópia dos prazos guardada no Zenodo, com DOI (https://zenodo.org/records/24671108).
 // O DOI vale pra todas as versões e sempre leva à mais nova. Quando sair um depósito novo,
