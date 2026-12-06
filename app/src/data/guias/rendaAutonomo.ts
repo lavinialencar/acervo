@@ -65,9 +65,11 @@ export const guiaRendaAutonomo: Guia = {
       titulo: 'Nota fiscal é regra do seu município',
       tipoPrazo: 'regulamento',
       descricao: 'Não existe lei federal única obrigando autônomo pessoa física a emitir nota. Quem cadastra e autoriza a emissão é a prefeitura, varia de cidade pra cidade.',
-      fonte: 'FAQ oficial do Sistema Nacional NFS-e, v1.3',
-      url: 'https://www.gov.br/nfse/pt-br/perguntas-frequentes/perguntas-frequentes-nfs-e-v1-3-20261106.pdf',
-      consultadoEm: '2026-11-18',
+      // a FAQ saiu do PDF v1.3 (404 desde 30/11/2026) e virou página do gov.br, publicada em 24/11 e atualizada em
+      // 26/11/2026; o item 2.2 traz o mesmo texto sobre a pessoa física cadastrada pelo município
+      fonte: 'Perguntas frequentes do Sistema Nacional NFS-e, item 2.2',
+      url: 'https://www.gov.br/nfse/pt-br/perguntas-frequentes#p-2-2',
+      consultadoEm: '2026-12-05',
     },
     {
       id: 'declaracao-anual-de-ir',
