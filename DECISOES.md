@@ -826,6 +826,28 @@ Pergunta do coordenador: "Quer medir quem chega do ChatGPT e parecidos? Seria co
 11. **Limitação conhecida:** visita do Google que o Chrome pré-carregou pode não contar, e alguns apps abrem link sem Referer, que vira "direto". O número do Google segue vindo do Search Console; a contagem existe pelas IAs, que não têm painel.
 12. **Conferido na prévia:** ver o PR.
 
+## 05/12/2026, parte 72: contagem das leituras dos robôs de IA e de busca
+
+Pergunta dela: "e agora dara pra medir as buscas de IA ne?". Depois da resposta (a parte 71 só pega quem clica), a pergunta "Começo a contar também quantas vezes as IAs leem cada guia pra responder alguém?" e a resposta dela: "Sim, conta".
+
+1. **Por quê:** a parte 71 conta só quem clica no link que a IA mostrou. Quem lê a resposta e não clica some. A leitura do guia pela IA na hora da pergunta é o sinal que faltava de que o Acervo está servindo de fonte.
+2. **O que conta:** quando o pedido traz o nome de um robô da lista `LEITORES` (`site/src/lib/contagem.mjs`), soma na tabela `leituras` do mesmo banco D1 o dia, a página como foi pedida (`/guias/x`, `/guias/x.md`, `/llms.txt`) e o nome fixo do robô. Nunca o user agent, nunca IP. Gente nunca entra nessa tabela.
+3. **Três tipos de robô, pela fonte de cada empresa** ([OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers)):
+
+| Tipo | Robôs | Pra quê |
+|---|---|---|
+| Pra responder alguém agora | ChatGPT-User, Claude-User, Perplexity-User, Google-NotebookLM (e o nome novo, Google-GeminiNotebook), Google-Agent, MistralAI-User, DuckAssistBot, Meta-ExternalFetcher, agente do ChatGPT | alguém perguntou e a IA foi ler a página na hora |
+| Busca | OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, bingbot, Applebot, DuckDuckBot | monta o índice de onde a página sai na resposta depois |
+| Treino | GPTBot, ClaudeBot, CCBot, Meta-ExternalAgent, Bytespider, Amazonbot | coleta texto pra treinar modelo |
+
+4. **Gemini e Copilot não dá pra separar:** o Google-Extended é só uma palavra do robots.txt, sem pedido próprio; o Google lê com o Googlebot [li na fonte](https://developers.google.com/crawling/docs/google-extended) e a Microsoft com o bingbot. O leitor do número diz isso em vez de mostrar 0. A chegada de quem clicou no Gemini ou no Copilot segue contada (parte 71).
+5. **O agente do ChatGPT deixa de contar como gente:** ele abre a página num Chrome de verdade e só se identifica pelo cabeçalho `Signature-Agent: "https://chatgpt.com"` [li na fonte](https://help.openai.com/en/articles/11845367-chatgpt-agent-allowlisting). Até aqui contava como visita; agora vai pra `leituras` como `ChatGPT-agente`, e a contagem de gente cai esse tanto. A assinatura não é conferida: é contagem, não porta de entrada.
+6. **Rotas:** `.md` e `.txt` passam pela função (`public/_routes.json`), pra contar a leitura do texto puro dos guias e do `llms.txt`; `robots.txt` e a chave do IndexNow seguem fora. Conferido na prévia: `.md` e `llms.txt` mantêm o tipo e os cabeçalhos de segurança.
+7. **Limite:** robô que esconde o nome não aparece (a Cloudflare flagrou a Perplexity fazendo isso [li na fonte](https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/)), e robô que finge ser outro conta como o outro. É número de tendência, não auditoria. Os robôs já passavam pela função nas páginas; agora cada leitura grava uma linha, dentro dos limites grátis da parte 71, item 9.
+8. **Ler:** `node site/scripts/visitas.mjs` ganhou a parte "Leituras de robôs de IA e de busca": por tipo, por robô, lidas pra responder por página ao lado das chegadas vindas de IA, e por dia. O `.md` de um guia soma com o guia.
+9. **Privacidade:** o resumo do topo diz que se conta quais robôs de IA leram a página; a seção "Este site" ganhou um parágrafo sobre a conta separada dos robôs, e a frase do tipo do navegador agora diz que ele é lido só pra separar gente de robô e não fica guardado. A data segue 5 de dezembro. As 8 letras sozinhas que caíam no fim da linha (O, A) ganharam espaço que não quebra (conferido em 360, 390, 414, 768 e 1280 px).
+10. **Conferido na prévia:** ver o PR.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

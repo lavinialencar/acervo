@@ -29,14 +29,16 @@ Toda correção de guia ganha uma entrada no topo de `src/data/novidades.ts` (ap
 - `wrangler.toml` manda nas configurações do projeto `acervo` no Cloudflare desde 05/12/2026 (o painel só mostra). Hoje só liga o banco da contagem de visitas.
 
 ## Contagem de visitas por origem
-Desde 05/12/2026 (`../DECISOES.md`, parte 71). A função `functions/_middleware.js` passa cada página servida por `src/lib/contagem.mjs` e soma, no banco D1 `acervo-visitas`, as visitas por dia (horário de Brasília), página, origem (domínio do Referer, "direto" ou "interno") e `utm_source`. Sem cookie, sem script na página, sem IP, user agent ou hora guardados; robô e leitor de IA (GPTBot, ChatGPT-User, ClaudeBot...) não contam. Imagem, CSS, JS, `.md` e `.txt` nem passam pela função (`public/_routes.json`).
+Desde 05/12/2026 (`../DECISOES.md`, parte 71). A função `functions/_middleware.js` passa cada página servida por `src/lib/contagem.mjs` e soma, no banco D1 `acervo-visitas`, as visitas por dia (horário de Brasília), página, origem (domínio do Referer, "direto" ou "interno") e `utm_source`. Sem cookie, sem script na página, sem IP, user agent ou hora guardados; robô e leitor de IA (GPTBot, ChatGPT-User, ClaudeBot...) não contam. Imagem, CSS, JS, JSON, XML, `robots.txt` e a chave do IndexNow nem passam pela função (`public/_routes.json`).
+
+Desde a parte 72, a leitura de robô de IA ou de busca (ChatGPT-User, Claude-User, Perplexity-User, GPTBot, Googlebot...) vai pra outra tabela, `leituras`, com o dia, a página como foi pedida (inclusive o `.md` dos guias e o `llms.txt`) e o nome fixo do robô, tirado da lista `LEITORES`. O agente do ChatGPT, que navega num Chrome de verdade, é reconhecido pelo cabeçalho `Signature-Agent` e também vai pra lá.
 
 | O quê | Onde |
 |---|---|
 | Regras do que conta | `src/lib/contagem.mjs`, testes em `tests/contagem.test.mjs` |
-| Tabela do banco | `scripts/visitas.sql` |
+| Tabelas do banco (`visitas` e `leituras`) | `scripts/visitas.sql`, rodar em cada banco antes de publicar |
 | Ler o número | `node scripts/visitas.mjs` (30 dias), `node scripts/visitas.mjs 7`, `--previa` pro banco de teste |
-| Banco da prévia | `acervo-visitas-previa`; na prévia a resposta ganha o cabeçalho `x-contagem` dizendo se contou |
+| Banco da prévia | `acervo-visitas-previa`; na prévia a resposta ganha o cabeçalho `x-contagem` dizendo se contou visita (`google.com - /guias/x`), leitura (`leitura ChatGPT-User /guias/x`) ou nada (`nao`) |
 
 A contagem nunca atrapalha a página: grava depois de responder e engole erro. Os limites são os do plano grátis da Cloudflare, divididos com os outros Workers da conta: 100 mil chamadas de função e 100 mil linhas gravadas por dia.
 
