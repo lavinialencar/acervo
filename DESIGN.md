@@ -222,6 +222,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 **Ícone de tema dos cartões de guia** (05/12/2026, `site/src/data/icones.ts`, `DECISOES.md` parte 69): 18 objetos, um por tema, para os 62 guias. Cada guia tem o campo `tema`, e guia sem tema quebra o build. Grade de 48, traço 2,7 e 1,9 em `tinta` (2,1 e 1,45 até a parte 70), filtro `seco-fino`, com a tremida e o grão do marcador numerado, e um nó de raio 2 a 2,7: azul na maioria, verde em Documentos (documento conferido) e âmbar em Golpe e em Acidente (evento). Nenhum repete um dos 7 desenhos de categoria: mamadeira, ursinho, alianças, moedas, martelo de juiz, vela, chave, boleto, carteira de trabalho, cofrinho, cadeira de balanço, calculadora, identidade com digital, celular com alerta, estetoscópio, volante, triângulo de sinalização e sacola.
 
+**Cadeado da página do app** (06/12/2026, `DECISOES.md` parte 75): `cadeadoSvg` em `site/src/data/icones.ts`, na grade de 48 dos ícones de tema, traço 2,7 e 1,9 em `tinta`, filtro `seco-fino` e o nó azul no buraco da chave. Fica fora de `icones` pra não virar tema de guia, à esquerda do título "Tudo fica no seu celular.".
 **Desenho de 400 encolhido** (cabeçalho do grupo em Todos os guias, 48 px): `Desenho` com `pequeno` leva o traço de 8,5 a 15 e os outros a 1,8 vez (o fino de 5 vai a 9), uns 1,8 px e 1,1 px na tela, e troca `seco` e `seco-fino` pelo `seco-pequeno`.
 
 ## 9. Movimento
@@ -250,6 +251,8 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Guia, linha do tempo, de 641 px pra cima | cada ponto pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1), o mesmo pouso do início | 0,5 s | quando o traço chega nele, pela conta inversa da curva; o primeiro, junto com o começo do traço | `back.out(2.6)` | junto com o traço |
 | /app, topo, Central do celular | as 2 linhas entre os dias se desenham da esquerda pra direita | 0,8 s | 0,18 s | `power2.inOut` | ao abrir a página, depois de 0,2 s |
 | /app, topo, Central do celular | o + azul pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1) | 0,5 s | 0,35 s antes da última linha acabar | `back.out(2.6)` | depois das linhas |
+| /app, topo, de 1000 px pra cima | um fio reto de 1 px `no` sai do celular até cada um dos 3 avisos (`--g` de 0 pra 1) | 0,6 s | 0,24 s | `power2.inOut` | 0,2 s antes de o + acabar de pousar (parte 75) |
+| /app, topo, de 1000 px pra cima | o nó no fim de cada fio pousa (`y` de -10 pra 0, `scale` de 0,6 pra 1, opacidade de 0 pra 1) | 0,5 s | 0,45 s depois que o fio dele começa | `back.out(2.6)` | junto com o fio; abaixo de 1000 px não há fio nem nó |
 | /app, "Como funciona", de 900 px pra cima | a linha reta do centro do 1 ao centro do 3 se desenha | 1,2 s | | `power2.inOut` | uma vez, quando a lista chega a 60% da altura da tela |
 | /app, "Como funciona", de 900 px pra cima | cada marcador pousa quando a linha chega nele (pela conta inversa da curva: 0, 0,6 e 1,2 s) | 0,5 s | | `back.out(2.6)` | junto com a linha |
 | /app, "Como funciona", abaixo de 900 px | o 1 pousa; cada trecho vertical se desenha de cima pra baixo e o marcador de baixo pousa quando o trecho chega nele | 0,8 s por trecho | um trecho depois do outro | `power2.inOut` e `back.out(2.6)` | uma vez, quando a lista chega a 60% da altura da tela |
