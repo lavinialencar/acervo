@@ -72,6 +72,9 @@
 /* 80 px entre seções, a medida do DESIGN.md seção 5 (escolha dela em 05/12/2026, prancha da revisão geral, item 11) */
 .corpo > section,.corpo > aside{margin-top:80px}
 .corpo h2{font-size:clamp(28px,3.4vw,42px)}
+/* celular estreito (até 374 px): 26 px. A 28, "incapacidade permanente" media 344 px numa caixa de 328 e o título da
+   aposentadoria caía em 3 linhas com "permanente" sozinha; a 26 o par cabe (08/12/2026, DECISOES parte 82) */
+@media (max-width:374px){.corpo h2{font-size:26px}}
 
 /* com pressa */
 .pressa h2{font-size:20px;letter-spacing:-.015em;margin-bottom:14px}
