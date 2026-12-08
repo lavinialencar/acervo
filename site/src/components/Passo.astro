@@ -11,10 +11,15 @@ interface Props { p: PassoResolvido; n: number; an?: { selo: number; fonte: numb
 const { p, n, an } = Astro.props;
 // "Onde fazer" com link: a seta vem colada na última palavra, no fluxo do texto, e desce junto com ela quando o
 // rótulo quebra (04/12/2026, revisão das páginas: a seta ia pro canto oposto ou encolhia até virar um ponto)
+// O par final desce junto quando cabe (08/12/2026, DECISOES parte 82): com só a última palavra presa à seta, endereço
+// como "meususdigital.saude.gov.br)" ficava sozinho na última linha do 360 ao 600 px. Teto de 32 caracteres pro par,
+// que com a seta e o recuo ainda cabe na caixa de 360 px; par maior volta a prender só a última palavra.
 const ondeNome = p.onde?.nome ?? "";
-const corte = ondeNome.lastIndexOf(" ");
+const ult = ondeNome.lastIndexOf(" ");
+const penult = ult > 0 ? ondeNome.lastIndexOf(" ", ult - 1) : -1;
+const corte = penult >= 0 && ondeNome.length - penult - 1 <= 32 ? penult : ult;
 const ondeIni = corte >= 0 ? ondeNome.slice(0, corte + 1) : "";
-const ondeFim = corte >= 0 ? ondeNome.slice(corte + 1) : ondeNome;
+const ondeFim = (corte >= 0 ? ondeNome.slice(corte + 1) : ondeNome).replace(/ /g, "\u00a0");
 ---
 <li class="passo">
   <span class="bola marcador" aria-hidden="true">{n}</span>

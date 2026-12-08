@@ -952,6 +952,13 @@ Pergunta aberta desde a parte 75 (item 7): mostrar ou não o valor da sincroniza
 3. **Sem promessa de data:** a compra abre junto com a sincronização, "ainda sem data marcada", no mesmo tom da pergunta das lojas. O dado estruturado da /app segue com o app a R$ 0: a sincronização é compra dentro do app, não o preço dele.
 4. **Número sem negrito** (item 17 do checklist): os valores ficam no peso do texto.
 
+## 08/12/2026, parte 82: zero palavra sozinha no site ("eu preciso que tu suba algum PR de ajuste, literalmente agora")
+
+As 3 palavras sozinhas que sobravam desde a parte 74 ficavam por regra da ferramenta ("endereço sozinho na última linha não conta") e porque o título "já ficava", sem decisão dela por trás. Saem as 3.
+
+1. **"Onde fazer" com link (Cadastro Único e cartão do SUS, do 360 ao 600 px):** o par final desce junto com a seta, não só a última palavra (`Passo.astro`). "meususdigital.saude.gov.br)" e "cadunico.dataprev.gov.br" ficavam sozinhos; agora descem "(ou meususdigital.saude.gov.br)" e "site cadunico.dataprev.gov.br". Teto de 32 caracteres pro par, pra caber com a seta e o recuo a 360 px; acima disso volta a prender só a última palavra.
+2. **Título de seção dos guias a 360 px:** a 28 px, "incapacidade permanente" media 344 px numa caixa de 328, e "Aposentadoria por incapacidade permanente" caía em 3 linhas com "permanente" sozinha. Até 374 px o título de seção (`.corpo h2`) passa a 26 px; de 375 pra cima nada muda.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
