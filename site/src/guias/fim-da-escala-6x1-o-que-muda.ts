@@ -146,7 +146,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Diploma e salário alto: sem controle de jornada, com os 2 dias",
-          texto: "Pra quem tem diploma de nível superior e ganha por mês 2,5 vezes o teto dos benefícios do INSS ou mais, as regras de duração e controle de jornada não se aplicam, a não ser que a empresa queira ou que acordo ou convenção coletiva preveja. O repouso de 2 dias e a regra da compensação continuam valendo. A emenda diz que isso não vale pra empregado público, mas uma liminar do STF de 12/11/2026 estendeu a exceção aos empregados de empresa pública e de sociedade de economia mista que concorrem com empresas privadas, com os mesmos requisitos. A decisão é provisória.",
+          texto: "Pra quem tem diploma de nível superior e ganha por mês 2,5 vezes o teto dos benefícios do INSS ou mais, as regras de duração e controle de jornada não se aplicam, a não ser que a empresa queira ou que acordo ou convenção coletiva preveja. O repouso de 2 dias e a regra da compensação continuam valendo. Pela emenda, essa exceção não vale pra empregado público. Uma liminar do STF, de 12/11/2026, abriu a exceção pra quem trabalha em empresa pública ou sociedade de economia mista que concorre com empresas privadas, desde que tenha o diploma e o salário exigidos. A decisão é provisória.",
           tipoPrazo: "sem_prazo",
           fonte: EMENDA("art. 8º, caput e § 1º"),
         },
