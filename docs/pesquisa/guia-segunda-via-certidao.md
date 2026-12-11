@@ -72,3 +72,7 @@ Pesquisa nova (guia do site que não existe no app). Cada fato tem rótulo, URL 
 - Certidão de registro feito no exterior, em consulado: fora do escopo.
 - Redação atual do art. 45 da Lei 8.935/1994 (li só a redação dada pela Lei 9.534/1997).
 - Se todo órgão aceita a certidão eletrônica impressa pelo usuário: a lei diz que ela tem validade e fé pública, mas não conferi a prática de cada órgão.
+
+## Conferência de 11/12/2026
+
+- Prov. CNJ 221/2026, art. 2º, § 3º (https://atos.cnj.jus.br/atos/detalhar/6875): no ato gratuito deve constar "isento de emolumentos", sem menção à hipossuficiência. O cuidado que dizia que a certidão gratuita é igual às outras foi corrigido.

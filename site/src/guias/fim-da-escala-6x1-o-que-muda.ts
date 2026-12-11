@@ -24,7 +24,7 @@ export const guia: GuiaSite = {
   descricao: "A Emenda 141/2026 dá 2 dias de repouso e 42 horas desde dezembro de 2026, e 40 horas em dezembro de 2027, sem corte de salário. As exceções e a fonte.",
   resumo: "A Emenda Constitucional 141, publicada em 16/10/2026, trocou o repouso semanal de 1 dia por 2 dias, um de preferência no domingo, e baixou a jornada normal de 44 para até 40 horas por semana, sem redução de salário. Os 2 dias de repouso e o limite de 42 horas valem 2 meses depois da publicação, em dezembro de 2026. As 40 horas chegam 1 ano depois disso, em dezembro de 2027.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "calendario",
   tema: "emprego",
   pressa: [
@@ -146,7 +146,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Diploma e salário alto: sem controle de jornada, com os 2 dias",
-          texto: "Pra quem tem diploma de nível superior e ganha por mês 2,5 vezes o teto dos benefícios do INSS ou mais, as regras de duração e controle de jornada não se aplicam, a não ser que a empresa queira ou que acordo ou convenção coletiva preveja. O repouso de 2 dias e a regra da compensação continuam valendo. Isso não vale pra empregado público.",
+          texto: "Pra quem tem diploma de nível superior e ganha por mês 2,5 vezes o teto dos benefícios do INSS ou mais, as regras de duração e controle de jornada não se aplicam, a não ser que a empresa queira ou que acordo ou convenção coletiva preveja. O repouso de 2 dias e a regra da compensação continuam valendo. A emenda diz que isso não vale pra empregado público, mas uma liminar do STF de 12/11/2026 estendeu a exceção aos empregados de empresa pública e de sociedade de economia mista que concorrem com empresas privadas, com os mesmos requisitos. A decisão é provisória.",
           tipoPrazo: "sem_prazo",
           fonte: EMENDA("art. 8º, caput e § 1º"),
         },
@@ -187,6 +187,7 @@ export const guia: GuiaSite = {
   ajuda: "Procure o sindicato da sua categoria, o Ministério do Trabalho e Emprego ou um advogado trabalhista se a empresa não aplicar o repouso ou a jornada novos, ou se o salário cair.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a carteira de trabalho, os holerites e outros documentos do trabalho, e avisa o que vence.",
   naoVerificado: [
+    "O efeito de cada item da liminar do STF na ADI 8.041 (12/11/2026) sobre os passos deste guia, como a compensação dos repousos por acordo coletivo: o julgamento final está marcado pra 14 e 15/12/2026, e o guia vai ser conferido de novo depois dele.",
     "O dia exato em que terminam os 2 meses e o 1 ano: a emenda conta da publicação e não escreve o dia.",
     "Se já existe a lei complementar do art. 5º, com medidas de transição pra MEI, microempresa e empresa de pequeno porte.",
     "Lei nova que mude a CLT (arts. 58, 59-A e 67) pra combinar com a emenda: não achamos até 29/11/2026.",

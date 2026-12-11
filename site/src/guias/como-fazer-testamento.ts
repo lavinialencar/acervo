@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   descricao: "Público, cerrado ou particular: cada forma de testamento tem testemunhas e regras próprias. Quem pode fazer, a parte dos herdeiros e como saber se há um.",
   resumo: "Testamento pode ser feito no cartório ou escrito pela própria pessoa, mas cada forma tem exigências da lei. Aqui estão quem pode fazer, as três formas, as testemunhas, a parte que fica reservada à família e como descobrir se alguém deixou testamento.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "luto",
   pressa: [
@@ -108,7 +108,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Testamento vital é outra coisa", texto: "O testamento do Código Civil trata dos bens pra depois da morte. O chamado testamento vital trata de cuidados médicos pra quando a pessoa não puder mais se expressar. A norma sobre isso é do Conselho Federal de Medicina e usa o nome diretivas antecipadas de vontade. O Colégio Notarial trata os dois como atos diferentes." },
+    { titulo: "Testamento vital é outra coisa", texto: "O testamento do Código Civil trata dos bens pra depois da morte. O chamado testamento vital trata de cuidados médicos pra quando a pessoa não puder mais se expressar. Desde abril de 2026, uma lei federal, o Estatuto dos Direitos do Paciente (Lei 15.378/2026), trata disso com o nome diretivas antecipadas de vontade: a declaração escrita sobre os cuidados que a pessoa aceita ou recusa, que a família e os profissionais de saúde têm de respeitar quando ela não puder mais se expressar. O Colégio Notarial trata os dois como atos diferentes." },
     { titulo: "A metade da família não é livre", texto: "Quem tem descendentes, ascendentes ou cônjuge só pode deixar por testamento metade da herança. A outra metade é deles por lei." },
     { titulo: "Testamento particular depende das testemunhas", texto: "Depois da morte, o testamento particular é confirmado na Justiça a partir do que as testemunhas disserem sobre ele e sobre as assinaturas. E o Registro Central de Testamentos é feito pro testamento público e pro cerrado." },
     { titulo: "Testamento cerrado não se abre em casa", texto: "O testamento cerrado aberto ou rasgado por quem o fez, ou com o consentimento dele, é considerado revogado. Depois da morte, quem abre é o juiz." },

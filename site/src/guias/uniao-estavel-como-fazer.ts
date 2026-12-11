@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   descricao: "Por escritura no tabelionato ou termo no registro civil, e o registro vale perante terceiros. O regime de bens, a conversão em casamento e o fim da união.",
   resumo: "A união estável existe pelos fatos, sem papel. Formalizar e registrar é opcional, mas é o registro que dá efeito perante terceiros. Aqui estão os dois caminhos no cartório, o regime de bens, a conversão em casamento e o fim da união.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "aliancas",
   tema: "casamento",
   pressa: [
@@ -49,7 +49,7 @@ export const guia: GuiaSite = {
         { de: "Escritura pública no tabelionato de notas", onde: { nome: "Tabelionato de notas de sua escolha" } },
         { de: "Termo declaratório no registro civil", onde: REGISTRO_CIVIL },
         { de: "Registrar no Livro E", onde: { nome: "Cartório de Registro Civil da última residência do casal" } },
-        { de: "Pela internet, no e-Notariado", onde: { nome: "e-Notariado", url: "https://www.e-notariado.org.br" } },
+        { de: "Pela internet, no e-Notariado", onde: { nome: "e-Notariado", url: "https://www.notariado.org.br/e-notariado/" } },
         { de: "Quanto custa" },
         { de: "Usar o sobrenome do companheiro", onde: REGISTRO_CIVIL },
       ],

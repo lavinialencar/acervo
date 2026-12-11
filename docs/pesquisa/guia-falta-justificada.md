@@ -108,3 +108,7 @@ Fontes abertas:
 - Como a ordem dos atestados da Lei 605, art. 6º, § 2º, se aplica hoje (por exemplo, atestado de médico do SUS ou particular): não interpretei e não li súmula ou norma sobre isso.
 - Como o § 2º do art. 473 (Zika, 20 dias) convive com o novo inciso III a partir de 2027: a Lei 15.371 não reescreve o § 2º, e não interpretei.
 - Faltas do reservista convocado ou incorporado pro serviço militar (Lei 4.375, arts. 60 e 61): li só trechos e ficaram fora do guia.
+
+## Conferência de 11/12/2026
+
+- Lei 15.371/2026: a partir de 1º/01/2027 o nascimento sai dos "dias consecutivos" do art. 473 e vira o período da licença-paternidade. Atalho do topo, FAQ da lista, cuidado e FAQ dos dias consecutivos passaram a dizer "até 31/12/2026". A descrição da página ainda diz "5 por nascimento": não foi trocada agora porque está no teste de título e descrição (leitura em 08/01/2027); trocar em 31/12/2026.

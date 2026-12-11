@@ -41,3 +41,7 @@ Autocompletar do Google Brasil (script `docs/seo/dados/autocompletar.py`, 29/11/
 - Como fica a escala 12x36 (CLT, art. 59-A): a emenda não cita.
 - Como fica a proibição de começar as férias nos 2 dias antes do repouso (CLT, art. 134, § 3º).
 - Contratos com o poder público (art. 9º).
+
+## Conferência de 11/12/2026
+
+- STF, ADI 8.041, liminar de 12/11/2026 (íntegra no portal do STF, peça 15392248509), em vigor até o julgamento: o item VIII aplica o regime excepcional do art. 8º da EC 141 aos empregados de empresas públicas e sociedades de economia mista que atuam em regime concorrencial. A frase "Isso não vale pra empregado público" foi corrigida. O item IV mexe na compensação dos repousos por acordo coletivo e choca com a Portaria MTE 2.041/2026, art. 4º, § 3º; o mérito está pautado pra 14 e 15/12/2026. Entrou um item no naoVerificado e o guia deve ser conferido de novo em 16/12/2026.

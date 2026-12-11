@@ -32,7 +32,7 @@ export const guia: GuiaSite = {
   descricao: "Pode adotar quem é maior de 18 anos, casado ou não, e 16 anos mais velho que a criança. Não tem custas. O passo a passo na Vara da Infância e os prazos.",
   resumo: "Pode adotar quem é maior de 18 anos, de qualquer estado civil, e pelo menos 16 anos mais velho que a criança. O caminho começa na Vara da Infância e Juventude: pedido de habilitação com documentos, estudo da equipe técnica e curso obrigatório. Aprovada a habilitação, você entra no Sistema Nacional de Adoção e Acolhimento do CNJ e é chamado pela ordem e pelo perfil. Os processos da Justiça da Infância não têm custas.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "coracao",
   tema: "filhos",
   pressa: [
@@ -396,9 +396,9 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Licença-maternidade na adoção",
-          texto: "A empregada que adota ou obtém guarda judicial pra adoção tem licença-maternidade nos termos da CLT, com a apresentação do termo judicial de guarda. Na adoção em casal, só um dos dois tem a licença. A regra vale, no que couber, pro empregado que adota.",
+          texto: "A empregada que adota ou obtém guarda judicial pra adoção tem licença-maternidade nos termos da CLT, com a apresentação do termo judicial de guarda. Até 31/12/2026, na adoção em casal só um dos dois tem a licença-maternidade. A partir de 1º/01/2027 (Lei 15.371/2026), um tem licença-maternidade e o outro, licença-paternidade. A regra vale, no que couber, pro empregado que adota.",
           tipoPrazo: "sem_prazo",
-          fonte: CAMARA("CLT, arts. 392-A e 392-C", URL_CLT),
+          fonte: CAMARA("CLT, arts. 392-A e 392-C; Lei 15.371/2026, que muda o § 5º do art. 392-A em 2027", URL_CLT),
         },
         {
           titulo: "Salário-maternidade pago pelo INSS",

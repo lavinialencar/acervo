@@ -136,3 +136,7 @@ Resolução CNJ 35/2007, texto compilado: https://atos.cnj.jus.br/atos/detalhar/
 - Testamentos especiais (marítimo, aeronáutico, militar) e codicilo: fora do escopo.
 - Onde guardar um testamento particular: não achei norma que crie registro pra ele; o RCTO cobre público e cerrado.
 - Arts. 1.861 e 1.878, parágrafo único, do Código Civil: só na cópia local.
+
+## Conferência de 11/12/2026
+
+- Lei 15.378/2026 (Estatuto dos Direitos do Paciente, em vigor desde a publicação, DOU de 07/04/2026): art. 2º, II, define diretivas antecipadas de vontade, e o art. 20 manda a família e os profissionais de saúde respeitá-las. O cuidado que atribuía o tema só ao Conselho Federal de Medicina foi corrigido.

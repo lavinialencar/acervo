@@ -107,3 +107,8 @@ Texto do app hoje (`app/src/data/guias/filho.ts`, passo "Licenca paternidade", c
 - Se os servidores federais terão 10, 15 e 20 dias: a Lei 15.371 não altera a Lei 8.112, e não li norma sobre isso.
 - Qual ano é o "segundo ano" do art. 11, § 1º: não interpretei.
 - Valor do salário-paternidade e da indenização em dobro do art. 4º: regra lida, mas o guia não calcula valor.
+
+## Conferência de 11/12/2026
+
+- CLT, art. 473, § 1º (redação da Lei 15.156/2025): os 5 dias do inciso III contam da data de nascimento do filho. A FAQ que dizia que a lei não fixa o dia de início foi corrigida.
+- Lei 15.371/2026 (vigência em 1º/01/2027, art. 14) troca o inciso III do art. 473 por "pelo período de usufruto da licença-paternidade". As FAQs que diziam "Hoje" passaram a dizer "Até 31/12/2026".
