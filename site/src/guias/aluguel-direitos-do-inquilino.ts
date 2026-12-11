@@ -16,7 +16,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Aluguel: quais são os direitos do inquilino",
   tituloSeo: "Direitos do inquilino: multa, caução e reajuste",
-  descricao: "Uma garantia só, caução de até 3 aluguéis, multa proporcional, aviso de 30 dias pra sair e quem paga o condomínio. Cada regra com o artigo da lei.",
+  descricao: "Uma garantia só, caução de até 3 aluguéis e multa proporcional pra sair antes. Quem paga o condomínio e cada regra do aluguel com o artigo da lei.",
   resumo: "A Lei do Inquilinato diz o que o dono do imóvel pode pedir de garantia, quem paga cada despesa, como sair antes do fim do contrato e quais são os prazos do despejo. Aqui estão as regras que mais aparecem, com o artigo de cada uma.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

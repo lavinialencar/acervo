@@ -16,7 +16,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "CNH vencida: o que fazer e até quando pode dirigir",
   tituloSeo: "CNH vencida: pode dirigir? Prazo, multa e renovação",
-  descricao: "Dirigir com a CNH vencida há mais de 30 dias é infração gravíssima. Validade de 10, 5 ou 3 anos, a prorrogação de 2026 e o que pede a renovação.",
+  descricao: "Até 30 dias depois do vencimento não é infração; depois, é gravíssima. Ponha a validade da sua CNH e veja as datas, a prorrogação de 2026 e a renovação.",
   resumo: "A CNH vence junto com o exame médico. Nos primeiros 30 dias depois do vencimento não há a infração de dirigir com ela vencida. Depois disso, há. Aqui estão a validade por idade, a prorrogação de 2026 e o que a renovação exige.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Bolsa Família: quem tem direito e como se cadastrar",
   tituloSeo: "Bolsa Família 2026: quem tem direito, valores e cadastro",
-  descricao: "Renda de até R$ 218 por pessoa e Cadastro Único em dia. Desde outubro de 2026, R$ 164 por pessoa mais adicionais. Calendário de dezembro de 2026.",
+  descricao: "Tem direito a família com renda de até R$ 218 por pessoa e Cadastro Único em dia. O valor base é R$ 164 por pessoa desde outubro de 2026, mais adicionais.",
   resumo: "Tem direito a família inscrita no Cadastro Único com renda de até R$ 218 por pessoa por mês. Os valores foram corrigidos por decreto e valem desde outubro de 2026. O valor da sua família aparece no app Bolsa Família e no extrato: a gente não faz essa conta.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

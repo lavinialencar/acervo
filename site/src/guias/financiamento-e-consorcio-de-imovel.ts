@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Documentos para financiamento de imóvel e como funciona o consórcio",
   tituloSeo: "Financiamento e consórcio de imóvel: documentos e prazos",
-  descricao: "Contrato com força de escritura, registro no cartório em 10 dias, FGTS na compra, 15 dias pra pagar parcela atrasada e a contemplação no consórcio.",
+  descricao: "O contrato do banco vale como escritura, mas só o registro no cartório faz a compra valer. O FGTS, a parcela atrasada e o consórcio, com os prazos.",
   resumo: "O contrato do banco vale como escritura, mas a compra só passa a valer com o registro no cartório de imóveis. Aqui estão os prazos desse caminho, o uso do FGTS, o que acontece se a parcela atrasar e como funcionam a contemplação e a desistência no consórcio.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

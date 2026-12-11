@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Como tirar passaporte: passo a passo, documentos e valor",
   tituloSeo: "Como tirar passaporte: valor, documentos e agendamento",
-  descricao: "Formulário, taxa de R$ 257,25 e atendimento presencial na Polícia Federal. Entrega em até 6 dias úteis e cancelamento se não buscar em 90 dias.",
+  descricao: "Taxa de R$ 257,25, formulário pela internet e atendimento na Polícia Federal, com os documentos. Pronto em até 6 dias úteis e 90 dias pra buscar.",
   resumo: "Quem emite o passaporte no Brasil é a Polícia Federal. O pedido começa pela internet, com formulário, taxa e agendamento, mas o atendimento é sempre presencial, inclusive pra criança.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

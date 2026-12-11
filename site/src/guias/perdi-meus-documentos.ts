@@ -15,7 +15,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Perdi meus documentos: o que fazer",
   tituloSeo: "Perdi meus documentos: B.O., 2ª via de RG, CNH e CPF",
-  descricao: "B.O. sem prazo na lei e com validade igual pela internet, 2ª via de RG em SP por R$ 66,72 em até 26 dias úteis, CNH e CPF. Com a fonte de cada regra.",
+  descricao: "Bloqueie o que der, faça o B.O. pela internet e peça cada 2ª via no órgão certo: RG, CNH e CPF. A ordem certa e o preço da 2ª via do RG em SP.",
   resumo: "Perder a carteira não tem prazo de lei pra correr atrás. O que existe é uma ordem que ajuda: bloquear o que dá, registrar o B.O. e pedir cada segunda via no órgão certo.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

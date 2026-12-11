@@ -22,7 +22,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Nova carteira de identidade (CIN): como tirar, agendar e ter a digital",
   tituloSeo: "Nova carteira de identidade (CIN): como tirar e agendar",
-  descricao: "A CIN usa o CPF como número, a 1ª via em papel é gratuita e o RG antigo vale até 2032. Validade de 5 ou 10 anos, ou sem prazo a partir dos 60.",
+  descricao: "A CIN usa o CPF como número, a 1ª via em papel é grátis e o RG antigo vale até 2032. Ponha a data de expedição e veja até quando a sua vale.",
   resumo: "A Carteira de Identidade Nacional, a CIN, é a carteira de identidade no padrão novo, com o CPF como número. Quem emite é o órgão de identificação do seu estado. A primeira via em papel é gratuita, e depois dela você baixa a versão digital no app gov.br.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

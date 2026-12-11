@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Como dar entrada na aposentadoria pelo Meu INSS",
   tituloSeo: "Como dar entrada na aposentadoria pelo Meu INSS",
-  descricao: "Como simular e pedir pelo Meu INSS, o que cada aposentadoria exige pela lei e o prazo de 45 dias pro primeiro pagamento. A gente não calcula o seu caso.",
+  descricao: "O pedido é feito no Meu INSS, no site ou no app, e o primeiro pagamento tem prazo de 45 dias. O que cada aposentadoria exige pela lei e como simular.",
   resumo: "O pedido de aposentadoria é feito pelo Meu INSS, no site ou no aplicativo. Aqui está o caminho, o que cada tipo de aposentadoria exige pela lei e o que acontece depois do pedido. Quem diz se você já cumpre as regras é o simulador oficial.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",

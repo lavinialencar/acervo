@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Licença-paternidade: quantos dias, em 2026 e a partir de 2027",
   tituloSeo: "Licença-paternidade: quantos dias em 2026 e 2027",
-  descricao: "Até 31/12/2026, 5 dias. Pela Lei 15.371: 10 dias em 2027, 15 em 2028 e 20 em 2029, se a meta fiscal for cumprida. Empresa Cidadã soma 15 dias.",
+  descricao: "Até 31/12/2026 são 5 dias. A Lei 15.371 sobe pra 10 em 2027, 15 em 2028 e 20 em 2029, se a meta fiscal for cumprida. O Empresa Cidadã soma 15.",
   resumo: "Até o fim de 2026, a licença-paternidade é de 5 dias. Uma lei de 2026 aumenta a licença aos poucos a partir de 1º de janeiro de 2027 e cria o salário-paternidade. Servidor federal tem regra própria.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

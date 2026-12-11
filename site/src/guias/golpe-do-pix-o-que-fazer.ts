@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Caí no golpe do Pix: o que fazer",
   tituloSeo: "Golpe do Pix: o que fazer e o MED em 80 dias",
-  descricao: "Avise o banco e peça o MED: a transação pode ter até 80 dias. Análise em 7 dias, bloqueio de até 72 horas e reclamação no Banco Central em até 45 dias.",
+  descricao: "Avise o banco e peça o MED, que vale mesmo se você digitou a senha, pra Pix de até 80 dias. Ponha o dia do Pix e veja o prazo de cada passo.",
   resumo: "Quem caiu num golpe do Pix tem um caminho oficial pra tentar recuperar o dinheiro, o MED, e ele vale mesmo se você digitou a senha. Aqui estão os prazos, em ordem, com a regra do Banco Central.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",

@@ -15,7 +15,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Acidente de carro: o que fazer e como acionar o seguro",
   tituloSeo: "Acidente de carro: o que fazer e como acionar o seguro",
-  descricao: "Proteger as pessoas, avisar a seguradora logo, resposta em 30 dias, pagamento em mais 30 e 1 ano pra ir à Justiça se ela recusar. Com a lei.",
+  descricao: "A seguradora tem 30 dias pra responder e mais 30 pra pagar. Ponha a data em que o aviso ficou completo e veja o dia de cada prazo.",
   resumo: "Depois de uma batida, poucos prazos estão na lei, e a maioria é da seguradora: 30 dias pra responder e 30 pra pagar. Aqui está a ordem dos passos, do local do acidente até uma possível recusa.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-10-05",

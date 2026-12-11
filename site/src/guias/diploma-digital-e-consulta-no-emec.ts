@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Diploma digital: como baixar, validar e consultar o curso no e-MEC",
   tituloSeo: "Diploma digital: como validar e consultar curso no e-MEC",
-  descricao: "Obrigatório no Sistema Federal de Ensino desde 1º/07/2025 na graduação e 2/01/2026 no mestrado e doutorado. Como validar o XML e ver o curso no e-MEC.",
+  descricao: "Desde 1º/07/2025, o diploma de graduação do Sistema Federal de Ensino é digital. Como baixar, validar o arquivo e consultar o curso no e-MEC.",
   resumo: "As instituições do Sistema Federal de Ensino têm que emitir o diploma de graduação em formato digital desde 1º/07/2025. Aqui está o que ele é, onde baixar, como conferir e como saber se o curso é reconhecido pelo MEC.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",

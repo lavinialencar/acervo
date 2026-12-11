@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Auxílio-doença: quem tem direito e como funciona a perícia do INSS",
   tituloSeo: "Auxílio-doença: quem tem direito, perícia e Atestmed",
-  descricao: "A empresa paga os 15 primeiros dias, a carência é de 12 contribuições, o Atestmed troca a perícia pelo atestado e o recurso tem 30 dias. Com a lei.",
+  descricao: "A empresa paga os 15 primeiros dias, e a carência é de 12 contribuições. Ponha o primeiro dia de afastamento e veja cada prazo, do Atestmed ao recurso.",
   resumo: "O auxílio por incapacidade temporária, o antigo auxílio-doença, é pago pelo INSS a quem fica mais de 15 dias seguidos sem poder trabalhar. O pedido é feito no Meu INSS, e a incapacidade é avaliada pelo atestado, no Atestmed, ou numa perícia.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

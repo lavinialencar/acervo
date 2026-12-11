@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Inventário extrajudicial: documentos e passo a passo",
   tituloSeo: "Inventário extrajudicial: documentos e passo a passo",
-  descricao: "Quem pode fazer em cartório, por que precisa de advogado, abrir em 2 meses e terminar nos 12 meses seguintes, e o ITCMD. Cada regra com a lei.",
+  descricao: "Em cartório, quando a família concorda e tem advogado. Abre em 2 meses do óbito e termina em 12. Ponha a data do óbito e veja cada prazo e o ITCMD.",
   resumo: "O inventário em cartório é o caminho mais rápido quando a família está de acordo. Aqui estão as condições da lei, o que levar, os prazos e o imposto, em ordem.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

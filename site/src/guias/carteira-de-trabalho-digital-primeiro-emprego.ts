@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Carteira de trabalho digital: como fazer, entrar e usar no primeiro emprego",
   tituloSeo: "Carteira de trabalho digital: como fazer e entrar",
-  descricao: "Como entrar na carteira digital com a conta gov.br, o prazo de 5 dias úteis pra empresa registrar, o exame admissional e as regras do jovem aprendiz.",
+  descricao: "Já existe pra quem tem CPF: basta entrar com a conta gov.br. No 1º emprego, a empresa tem 5 dias úteis pra registrar, e o contrato aparece em 48 horas.",
   resumo: "A carteira de trabalho agora é digital e já existe pra quem tem CPF: é só entrar com a conta gov.br. No primeiro emprego, basta informar o CPF, e a empresa tem prazo pra registrar o contrato.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

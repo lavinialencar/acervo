@@ -15,7 +15,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Bebê nasceu: como fazer o registro de nascimento e os documentos",
   tituloSeo: "Registro de nascimento: prazo, custo e documentos",
-  descricao: "Registro em 15 dias (3 meses a mais de 30 km do cartório), certidão gratuita, plano de saúde em 30 dias e teste do pezinho até o 5º dia, com a fonte.",
+  descricao: "Registro grátis em até 15 dias, ou 3 meses longe do cartório, e o bebê no plano de saúde em 30. Ponha a data do nascimento e veja o dia de cada prazo.",
   resumo: "Nas primeiras semanas do bebê, poucos prazos têm data na lei: o registro no cartório e a inclusão no plano de saúde. Aqui estão eles, com o que é só recomendação e o que é benefício.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

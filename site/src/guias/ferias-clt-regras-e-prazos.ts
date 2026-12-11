@@ -28,7 +28,7 @@ export const guia: GuiaSite = {
   categoria: "trabalho-e-renda",
   pergunta: "Férias CLT: regras, prazos e como dividir",
   tituloSeo: "Férias CLT: regras, prazo de pagamento e divisão",
-  descricao: "Direito após 12 meses, dado nos 12 seguintes. Aviso 30 dias antes, pagamento até 2 dias antes, com 1/3 a mais. Até 3 períodos e venda de 1/3.",
+  descricao: "Férias depois de 12 meses, pagas até 2 dias antes, com 1/3 a mais, e divididas em até 3 períodos. Ponha o início do período e veja até quando a empresa dá.",
   resumo: "Pela CLT, a cada 12 meses de contrato você ganha direito a férias, que a empresa tem de dar nos 12 meses seguintes. São até 30 dias corridos, conforme as faltas, avisados 30 dias antes e pagos até 2 dias antes, com um terço a mais pela Constituição. Com a sua concordância, dá pra dividir em até 3 períodos. A gente mostra a regra e não calcula valor.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

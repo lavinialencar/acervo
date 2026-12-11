@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Falta justificada na CLT: quantos dias por falecimento, casamento e nascimento",
   tituloSeo: "Falta justificada na CLT: art. 473, dias e atestado",
-  descricao: "CLT, art. 473: até 2 dias por falecimento, 3 por casamento, 5 por nascimento, 1 por doação de sangue, sem desconto no salário. Atestado e férias.",
+  descricao: "Pelo art. 473 da CLT: até 2 dias por falecimento, 3 por casamento e 5 por nascimento, sem desconto. O atestado de doença e o que muda em 2027.",
   resumo: "A CLT lista os casos em que o empregado com carteira pode faltar sem perder o salário, como morte na família, casamento e nascimento de filho. A doença se comprova com atestado médico, numa ordem que a lei fixa. Em 2027, a regra do nascimento muda.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

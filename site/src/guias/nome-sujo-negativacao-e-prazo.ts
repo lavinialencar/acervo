@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Nome sujo: quanto tempo dura e quando sai do cadastro",
   tituloSeo: "Nome sujo: quanto tempo dura, aviso e prazo pra sair",
-  descricao: "Nome negativado fica no máximo 5 anos, com aviso por escrito antes. Pagou? O credor tem 5 dias úteis pra tirar. Com a lei e as súmulas do STJ.",
+  descricao: "A anotação fica no máximo 5 anos e precisa de aviso por escrito antes. Pagou a dívida? O credor tem 5 dias úteis pra tirar seu nome. Com as súmulas do STJ.",
   resumo: "Nome sujo é a dívida em atraso anotada num cadastro de proteção ao crédito, e a anotação fica no máximo 5 anos. Depois que a dívida é paga por inteiro, o credor tem 5 dias úteis pra tirar o nome do cadastro, pelo entendimento do STJ. A lei também exige aviso por escrito antes da anotação. Aqui estão as regras, cada uma com a fonte.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

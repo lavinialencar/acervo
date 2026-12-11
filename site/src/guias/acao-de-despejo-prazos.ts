@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   categoria: "casa",
   pergunta: "Ação de despejo: quando acontece e quais são os prazos",
   tituloSeo: "Ação de despejo: motivos e prazos da Lei do Inquilinato",
-  descricao: "Aviso de 30 dias, 15 dias pra pagar e evitar o despejo, liminar em 15 dias e 30 ou 15 dias pra sair depois da sentença. Cada prazo com o artigo da lei.",
+  descricao: "Quem deve tem 15 dias pra pagar e evitar o despejo. Depois da sentença, são 30 dias pra sair, ou 15. Todos os prazos em ordem, com o artigo da lei.",
   resumo: "Seja qual for o motivo, o dono só tira o inquilino do imóvel por ação de despejo na Justiça. A Lei do Inquilinato diz quando o dono pode pedir o imóvel, como o inquilino pode evitar a saída pagando o que deve em 15 dias e quanto tempo há pra sair depois da sentença: 30 dias, ou 15 em alguns casos. Aqui está cada prazo, pros dois lados, com o artigo.",
   publicadoEm: D,
   conferidoEm: D,

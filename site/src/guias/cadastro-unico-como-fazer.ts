@@ -32,7 +32,7 @@ export const guia: GuiaSite = {
   categoria: "familia",
   pergunta: "Cadastro Único: como fazer, quem pode e como atualizar",
   tituloSeo: "Cadastro Único: como fazer, documentos e atualização",
-  descricao: "Pra família com renda de até meio salário mínimo por pessoa. Feito de graça no posto da prefeitura ou CRAS, com o CPF de todos. Atualiza a cada 24 meses.",
+  descricao: "Família com renda de até meio salário mínimo por pessoa se inscreve de graça na prefeitura ou no CRAS. O que levar e a atualização a cada 24 meses.",
   resumo: "O Cadastro Único é o registro das famílias de baixa renda do governo federal, feito de graça pela prefeitura. Ele é a porta de entrada do Bolsa Família, do BPC, da Tarifa Social de energia e de outros programas. Pode se inscrever a família com renda de até meio salário mínimo por pessoa. Desde dezembro de 2025, o CPF de todos da família é obrigatório. A gente não calcula a renda de ninguém.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

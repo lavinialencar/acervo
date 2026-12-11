@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Pensão por morte: quem tem direito e por quanto tempo",
   tituloSeo: "Pensão por morte: quem tem direito, prazo e duração",
-  descricao: "Cônjuge e filhos vêm primeiro. Pedindo em até 90 dias (180 pro filho menor de 16), a pensão conta do óbito. Pro cônjuge, a duração vai pela idade.",
+  descricao: "Pedida em até 90 dias do óbito, ou 180 pro filho menor de 16, a pensão conta desde a morte. Ponha a data do óbito e veja o prazo e quanto tempo dura.",
   resumo: "É o benefício do INSS pra quem dependia de quem morreu. Pro filho, em regra, vai até os 21 anos. Pro cônjuge, dura 4 meses se faltavam 18 contribuições ou 2 anos de união; fora isso, depende da idade no dia do óbito e é vitalícia a partir dos 45 anos, pra óbitos desde 2021. Não exige carência, mas a pessoa precisava ser segurada no dia da morte. O valor aparece no Meu INSS: a gente não faz essa conta.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

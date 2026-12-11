@@ -14,7 +14,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Como recorrer de multa de trânsito",
   tituloSeo: "Como recorrer de multa de trânsito e os prazos",
-  descricao: "Defesa prévia e indicação do condutor (30 dias da notificação), recurso à JARI sem pagar antes e à segunda instância em 30 dias. Com a lei de cada prazo.",
+  descricao: "Defesa e indicação do condutor em 30 dias da notificação, recurso à JARI sem pagar antes. Ponha a data da notificação e veja o dia de cada prazo.",
   resumo: "A multa passa por duas notificações e até duas instâncias de recurso. Cada etapa tem um prazo, e quase todos estão escritos na própria notificação. Aqui está a ordem, com a lei de cada um.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-10-05",

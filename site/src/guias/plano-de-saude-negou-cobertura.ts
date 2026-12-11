@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "O que fazer quando o plano de saúde não autoriza um procedimento",
   tituloSeo: "Plano de saúde negou: negativa por escrito, prazos e NIP",
-  descricao: "Negativa por escrito e com motivo, resposta em até 5 ou 10 dias úteis, cirurgia eletiva em até 21 e reclamação na ANS pela NIP. Com a norma de cada regra.",
+  descricao: "A negativa do plano tem de vir por escrito, com o motivo. Resposta em até 5 ou 10 dias úteis, cirurgia eletiva em até 21 e como reclamar na ANS pela NIP.",
   resumo: "Quando o plano nega ou demora, as regras são da ANS e valem pra qualquer operadora: a negativa tem de vir por escrito, com o motivo, e há prazo máximo pra responder e pra atender. Se não resolver com o plano, a reclamação na ANS abre a NIP.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

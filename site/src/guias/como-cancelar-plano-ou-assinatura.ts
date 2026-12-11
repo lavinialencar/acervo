@@ -16,7 +16,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Como cancelar plano de celular, internet ou assinatura",
   tituloSeo: "Como cancelar plano ou assinatura: o que diz a lei",
-  descricao: "Telefone e internet: cancela a qualquer hora, efeito imediato com atendente ou em 2 dias úteis pelo app. Arrependimento em 7 dias. Fidelidade de até 12 meses.",
+  descricao: "Telefone e internet cancelam a qualquer hora: na hora com atendente ou em 2 dias úteis pelo app. Fidelidade de até 12 meses e 7 dias pra desistir.",
   resumo: "Pra telefone, internet e TV, a regra de cancelamento é da Anatel e vale pra qualquer operadora. Pra compra pela internet ou por telefone, o CDC dá 7 dias pra desistir. Aqui está cada regra, com a norma.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

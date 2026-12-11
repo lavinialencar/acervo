@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Quem precisa declarar Imposto de Renda",
   tituloSeo: "Quem precisa declarar Imposto de Renda em 2026 e 2027",
-  descricao: "Os critérios da declaração de 2026, o prazo que foi até 29/05/2026, a multa por atraso e o que a isenção até R$ 5 mil muda na declaração de 2027.",
+  descricao: "Quem declara depende do que recebeu e do que tinha, não da idade. Os critérios da declaração de 2026 e o que a isenção até R$ 5 mil muda em 2027.",
   resumo: "Quem é obrigado a declarar depende do que você recebeu e do que tinha no ano anterior, não da idade. As regras mudam todo ano: aqui estão as da declaração de 2026, sobre o ano de 2025, e o que já está na lei pra declaração de 2027.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
