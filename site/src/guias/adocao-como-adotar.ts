@@ -29,7 +29,7 @@ export const guia: GuiaSite = {
   categoria: "familia",
   pergunta: "Como adotar uma criança no Brasil: passo a passo",
   tituloSeo: "Como adotar uma criança no Brasil: quem pode e os prazos",
-  descricao: "Pode adotar quem tem mais de 18 anos, casado ou não, e 16 anos a mais que a criança. Não tem custas. O passo a passo na Vara da Infância e os prazos.",
+  descricao: "Pode adotar quem é maior de 18 anos, casado ou não, e 16 anos mais velho que a criança. Não tem custas. O passo a passo na Vara da Infância e os prazos.",
   resumo: "Pode adotar quem é maior de 18 anos, de qualquer estado civil, e pelo menos 16 anos mais velho que a criança. O caminho começa na Vara da Infância e Juventude: pedido de habilitação com documentos, estudo da equipe técnica e curso obrigatório. Aprovada a habilitação, você entra no Sistema Nacional de Adoção e Acolhimento do CNJ e é chamado pela ordem e pelo perfil. Os processos da Justiça da Infância não têm custas.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

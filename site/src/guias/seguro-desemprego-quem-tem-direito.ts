@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Seguro-desemprego: quem tem direito e como pedir",
   tituloSeo: "Seguro-desemprego: quem tem direito, parcelas e prazo",
-  descricao: "De 3 a 5 parcelas, conforme o pedido. O prazo vai do 7º ao 120º dia depois da dispensa: ponha a data e veja até quando pedir.",
+  descricao: "De 3 a 5 parcelas, conforme o tempo de trabalho. O prazo vai do 7º ao 120º dia depois da dispensa: ponha a data e veja até quando pedir.",
   resumo: "O seguro-desemprego é pra quem foi dispensado sem justa causa e não tem outra renda. O tempo de trabalho exigido muda conforme seja o primeiro, o segundo ou o terceiro pedido, e o prazo pra pedir conta da data da dispensa.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
