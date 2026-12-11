@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   categoria: "casa",
   app,
   pergunta: "Corte de energia por falta de pagamento: prazo, aviso e religação",
-  tituloSeo: "Corte de energia: com quantos dias cortam a luz e religação",
+  tituloSeo: "Corte de energia: aviso, quantos dias e religação da luz",
   descricao: "Pela regra da ANEEL, o aviso vem pelo menos 15 dias antes do corte. Ponha a data em que a conta venceu e veja o dia de cada prazo, até a religação.",
   resumo: "Pela regra da ANEEL, a distribuidora só corta a luz por conta atrasada depois de avisar com pelo menos 15 dias, em dia útil, das 8h às 18h. A lei proíbe começar o corte na sexta, no fim de semana, em feriado e na véspera. Passados 90 dias do vencimento, o corte por aquela conta não pode mais ser feito. Paga a conta, a religação normal tem prazo de 24 horas na cidade e 48 no campo.",
   publicadoEm: "2026-11-29",

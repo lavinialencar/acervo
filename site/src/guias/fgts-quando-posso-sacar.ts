@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "FGTS: quando posso sacar",
   tituloSeo: "FGTS: quando posso sacar, saque-aniversário e prazo",
-  descricao: "O FGTS só sai nos casos da lei. Quem está no saque-aniversário e é demitido não saca tudo: o bloqueio, a volta em 25 meses e o prazo pra cair.",
+  descricao: "O FGTS só sai nos casos da lei. Quem está no saque-aniversário e é demitido saca só a multa de 40%, e a volta leva 25 meses. E o prazo pra cair.",
   resumo: "O FGTS só sai da conta nos casos que a lei lista, como demissão sem justa causa, aposentadoria, casa própria e doença grave. Antes de tudo, veja se você está no saque-rescisão ou no saque-aniversário: isso muda o que você recebe se for demitido.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
