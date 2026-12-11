@@ -118,3 +118,7 @@ Fontes abertas:
 - Norma específica de adoção por casal do mesmo sexo.
 - Se os 15 dias do art. 19-A, § 7º, valem em toda adoção: a regra está no artigo da entrega voluntária; o CNJ a repete pra todos os pretendentes.
 - De quando contam os 120 dias da habilitação: o art. 197-F não diz.
+
+## Conferência de 11/12/2026
+
+- Lei 15.371/2026: a partir de 1º/01/2027, a nova redação do § 5º do art. 392-A da CLT dá licença-maternidade a um adotante e licença-paternidade ao outro. O passo passou a dizer as duas regras, com a data.

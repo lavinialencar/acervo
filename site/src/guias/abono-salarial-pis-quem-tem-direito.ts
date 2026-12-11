@@ -22,7 +22,7 @@ export const guia: GuiaSite = {
   descricao: "O abono de 2027 paga o trabalho de 2025: o ano trabalhado sai dois anos depois. Precisa de 30 dias de carteira no ano, 5 anos de PIS e renda até o limite.",
   resumo: "O abono salarial é pago uma vez por ano, até 1 salário mínimo, a quem trabalhou com carteira pelo menos 30 dias no ano-base e está no PIS/Pasep há 5 anos. Desde a Emenda 135, o limite de renda deixou de ser 2 salários mínimos: ele é corrigido pela inflação e nunca fica abaixo de 1,5 salário mínimo. O trabalho de um ano é pago dois anos depois.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "recibo",
   tema: "dinheiro",
   pressa: [

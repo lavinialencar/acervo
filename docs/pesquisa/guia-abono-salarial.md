@@ -88,3 +88,7 @@ Sim. A EC 135, de 20/12/2024, em vigor na publicação (art. 4º), reescreveu o 
 - Página do DOU da Resolução 1.032: devolveu 404 na leitura automatizada.
 - Lei 7.998, art. 9º-A, § 1º: a página do Planalto marca revogação pela MP 905/2019, que perdeu a vigência; não usei esse parágrafo (o guia usa a Resolução 1.032, arts. 11 e 12).
 - Valor do abono de cada pessoa e do salário mínimo de 2027: regra lida, o guia não calcula.
+
+## Conferência de 11/12/2026
+
+- O Portal do FAT está com o certificado vencido. Os 13 links da Resolução Codefat/MTE 1.032/2025 foram trocados pelo Manual do Empregador do MTE no gov.br, que traz a resolução inteira no anexo (o PDF cita a 1.032 dezoito vezes).

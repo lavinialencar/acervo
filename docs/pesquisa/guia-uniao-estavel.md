@@ -76,3 +76,7 @@ Pesquisa nova, feita pro guia do site `uniao-estavel-como-fazer`. O app Acervo a
 7. O acórdão do Tema 1.236 do STF: li só a tese na página de notícias do tribunal.
 8. Herança do companheiro, pensão por morte e inclusão em plano de saúde: fora do escopo, não pesquisado.
 9. Como os cartórios aplicam juntos o art. 1.726 do CC (pedido ao juiz) e o art. 70-A da Lei 6.015 (pedido no registro civil); registro só os dois textos.
+
+## Conferência de 11/12/2026
+
+- e-notariado.org.br devolve 403 (desafio anti-robô). O link do passo do e-Notariado foi trocado por https://www.notariado.org.br/e-notariado/, que abre e é o que os outros guias usam.

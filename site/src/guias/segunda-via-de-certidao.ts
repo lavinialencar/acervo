@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "Qualquer pessoa pede, em qualquer cartório ou pela internet, e sai em até 5 dias. É grátis pra quem declara pobreza. Nascimento, casamento e óbito.",
   resumo: "A segunda via sai no cartório onde está o registro, em qualquer outro cartório de registro civil ou pela internet. Aqui está quem pode pedir, quanto tempo leva, quando é de graça e o que quer dizer certidão atualizada.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "documentos",
   pressa: [
@@ -96,7 +96,7 @@ export const guia: GuiaSite = {
     { titulo: "A certidão digital não chega por e-mail comum", texto: "A norma do CNJ proíbe mandar a certidão eletrônica por e-mail comum. Ela fica disponível na central dos cartórios, pra baixar." },
     { titulo: "Confira o endereço da central", texto: "A central eletrônica dos cartórios é mantida pelo operador nacional do registro civil, e o site desse operador leva a registrocivil.org.br." },
     { titulo: "Pedir em outro cartório pode custar mais", texto: "Quando o pedido passa por um cartório diferente daquele que tem o registro, paga-se o valor dos cartórios envolvidos, salvo gratuidade." },
-    { titulo: "A gratuidade não marca a certidão", texto: "A certidão tirada de graça é igual às outras. A lei proíbe qualquer expressão que indique pobreza nela." },
+    { titulo: "A certidão gratuita não fala em pobreza", texto: "A certidão tirada de graça traz só a expressão \"isento de emolumentos\". A lei proíbe qualquer expressão que indique pobreza nela." },
   ],
   faq: [
     { p: "Como tirar segunda via da certidão de nascimento online?", r: "Pela central eletrônica dos cartórios de registro civil, a CRC. Pagos os valores, a certidão eletrônica fica pronta em até 5 dias úteis e fica 30 dias disponível pra baixar." },
