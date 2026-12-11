@@ -206,3 +206,7 @@ Fontes abertas via WebFetch (e lidas página a página) em 18/11/2026:
 - **CPF, cartão de banco (seção 5), phishing (seção 8), consumidor.gov.br/Procon (seção 9 exceto SAC/Ouvidoria):** não fizeram parte do escopo desta reconferência e continuam com os rótulos de 05/10/2026.
 
 Antes de qualquer regra ainda marcada `[terceiro]` ou `[não verifiquei]` virar "regra com fonte" dentro do app, alguém com acesso normal à internet precisa reabrir especificamente: a página da Anatel sobre celular roubado (sem usar captcha-solver, só tentando de novo mais tarde ou perguntando a um humano que tenha acesso), o site do Detran-SP e do Detran-PA fora de uma sessão expirada, a página da Polícia Civil do Pará com a tabela de taxas, e a Resolução BCB 222/2022 e a Resolução CMN/BCB 4.753/2019 na íntegra.
+
+## Conferência de 11/12/2026
+
+- Taxa da 2ª via do RG em SP: 1,5 UFESP (Lei SP 15.266/2013, anexo). A UFESP de 2026 é R$ 38,42 (Comunicado DICAR 88/2025), então R$ 57,63 só vale até 31/12/2026. O texto passou a dizer "em 2026" e que muda em 1º/01/2027. Trocar o valor quando a UFESP de 2027 sair.

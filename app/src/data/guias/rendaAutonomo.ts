@@ -46,10 +46,10 @@ export const guiaRendaAutonomo: Guia = {
       id: 'limite-de-faturamento-do-mei',
       titulo: 'Limite de faturamento do MEI',
       tipoPrazo: 'legal',
-      descricao: 'R$ 81.000,00 por ano-calendário, sem poder ser sócio de outra empresa e com no máximo 1 empregado. O app não diz se MEI é melhor que autônomo pessoa física, só descreve.',
-      fonte: 'LC 123/2006, art. 18-A',
+      descricao: 'R$ 81.000,00 por ano-calendário, sem poder ser sócio de outra empresa e com no máximo 1 empregado (2 a partir de 1º/01/2027). O app não diz se MEI é melhor que autônomo pessoa física, só descreve.',
+      fonte: 'LC 123/2006, arts. 18-A e 18-C; LC 238/2026',
       url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-12-11',
     },
     {
       id: 'contribuicao-ao-inss-dia-15',

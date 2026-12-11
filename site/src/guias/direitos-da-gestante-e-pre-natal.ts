@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   descricao: "Estabilidade até 5 meses após o parto, licença de 120 dias e folga pras consultas. Ponha a data do parto, ou a provável, e veja o dia de cada direito.",
   resumo: "Na gravidez, alguns direitos têm número e prazo na lei: estabilidade no emprego, licença-maternidade, folga pra consulta e limite de carência no plano. Aqui estão eles, com a fonte de cada um. O cuidado com a saúde fica com a sua equipe.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-12-11",
   desenho: "berco",
   tema: "bebe",
   pressa: [
@@ -68,7 +68,7 @@ export const guia: GuiaSite = {
         {
           de: "Direito a acompanhante no parto",
           titulo: "Acompanhante no parto, escolhido por você",
-          texto: "O SUS tem que permitir 1 acompanhante, escolhido pela própria gestante, durante todo o trabalho de parto, o parto e o pós-parto imediato.",
+          texto: "A gestante tem direito a 1 acompanhante, escolhido por ela, no pré-natal, no trabalho de parto e no pós-parto imediato. Em consulta, exame ou procedimento, em unidade pública ou particular, toda mulher pode levar um acompanhante maior de idade.",
         },
       ],
     },

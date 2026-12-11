@@ -4,12 +4,17 @@
 // LC 123/2006, arts. 18-A, 25-B, 36-A e 38, lida no texto vigente (cópia local de normas.leg.br e texto
 // atualizado da Câmara, conferidos com o Planalto); página do serviço DASN-Simei no gov.br; notícia da
 // Receita de 11/05/2026; Perguntas e Respostas MEI e Simei e Manual da DASN-Simei, da Receita.
-// O texto da Resolução CGSN 140/2018 não foi aberto (o sistema de normas da Receita só abre com JavaScript):
-// o prazo de maio, que a lei deixa pro CGSN, entra como "regulamento", pela página oficial que cita o art. 109.
+// Conferência de 11/12/2026: a Resolução CGSN 140/2018 foi lida no texto compilado do sistema de normas da
+// Receita (arts. 109, 117 e 118, com alterações até a CGSN 198/2026), e a LC 214/2025 no Planalto (arts. 517,
+// 542 e 544, na redação da LC 227/2026). O prazo de maio, que a lei deixa pro CGSN, entra como "regulamento".
 // Nenhum valor de imposto ou de multa é calculado. O teto do MEI fica no guia virei-autonomo-mei-e-carne-leao.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-03";
+const C = "2026-12-11";
+const URL_CGSN = "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278";
+const CGSN = (art: string) => ({ nome: `Resolução CGSN 140/2018, ${art}`, url: URL_CGSN, consultadoEm: C, status: "lido" as const });
+const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm";
 const URL_LC123 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm";
 const LC123 = (art: string) => ({ nome: `LC 123/2006, ${art}`, url: URL_LC123, consultadoEm: D, status: "lido" as const });
 const URL_SERVICO = "https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei";
@@ -30,7 +35,7 @@ export const guia: GuiaSite = {
   descricao: "Todo MEI entrega até o último dia de maio, mesmo sem faturar. Atraso: 2% ao mês, até 20%, com mínimo de R$ 50. E o que muda ao fechar ou sair do MEI.",
   resumo: "A DASN-Simei é a declaração anual do MEI, com o faturamento do ano anterior. Todo MEI entrega até o último dia de maio, mesmo que não tenha faturado nada. Entregar depois gera multa de 2% ao mês sobre os tributos declarados, até 20%, com mínimo de R$ 50. Quem fecha o MEI ou sai dele tem prazos próprios. Aqui está cada regra, com a fonte.",
   publicadoEm: D,
-  conferidoEm: D,
+  conferidoEm: C,
   desenho: "calendario",
   tema: "imposto",
   pressa: [
@@ -94,7 +99,7 @@ export const guia: GuiaSite = {
           prazo: "até 31 de maio",
           tipoPrazo: "regulamento",
           onde: ONDE,
-          fonte: F("Receita Federal, Perguntas e Respostas MEI e Simei, pergunta 3.9, que cita a Resolução CGSN 140/2018, art. 109; página do serviço no gov.br e notícia da Receita de 11/05/2026", URL_PERGUNTAS),
+          fonte: CGSN("art. 109, caput (redação da CGSN 183/2025)"),
         },
         {
           titulo: "Fim de semana não muda o prazo",
@@ -146,6 +151,13 @@ export const guia: GuiaSite = {
           texto: "Declaração com informação incorreta ou omitida dá multa de R$ 100 pra cada grupo de 10 informações.",
           tipoPrazo: "sem_prazo",
           fonte: LC123("art. 38, II"),
+        },
+        {
+          titulo: "Em 2027 o artigo muda, a multa por atraso não",
+          texto: "A reforma tributária reescreve o artigo da multa a partir de 1º de janeiro de 2027, só pro MEI. Continuam os 2% por mês, o limite de 20%, o mínimo de R$ 50 e a redução à metade ou a 75%. Sai da lei a multa de R$ 100 por grupo de 10 informações erradas, que a Resolução CGSN 140/2018 ainda traz no art. 118, II.",
+          prazo: "1º/01/2027",
+          tipoPrazo: "legal",
+          fonte: { nome: "LC 214/2025, arts. 517, 542, XXXVI, h, e 544, III (redação da LC 227/2026)", url: URL_LC214, consultadoEm: C, status: "lido" },
         },
       ],
     },
@@ -199,11 +211,11 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Declaração de extinção: até junho ou até o mês seguinte",
-          texto: "Quando o CNPJ do MEI é baixado, entra a declaração de situação especial, de extinção. Se a baixa foi no começo do ano, o prazo vai até o último dia de junho: a página do serviço no gov.br fala nos 3 primeiros meses do ano, e o Perguntas e Respostas e o manual da Receita falam no primeiro quadrimestre, os 4 primeiros meses. Nos outros casos, vai até o último dia do mês seguinte ao da baixa.",
+          texto: "Quando o CNPJ do MEI é baixado, entra a declaração de situação especial, de extinção. Se a baixa foi entre janeiro e abril, os 4 primeiros meses do ano, o prazo vai até o último dia de junho. Nos outros casos, vai até o último dia do mês seguinte ao da baixa. A página do serviço no gov.br fala em 3 meses, mas a regra da resolução é o primeiro quadrimestre.",
           prazo: "junho ou o mês seguinte",
           tipoPrazo: "regulamento",
           onde: ONDE,
-          fonte: { ...SERVICO, nome: "gov.br, serviço Declarar receita bruta anual para o MEI (DASN-Simei), atualizado em 27/07/2026; Receita Federal, Perguntas e Respostas MEI e Simei, pergunta 3.9, e Manual da DASN-Simei, item 2.2" },
+          fonte: CGSN("art. 109, § 1º (redação da CGSN 183/2025); Receita Federal, Perguntas e Respostas MEI e Simei, pergunta 3.9"),
         },
         {
           titulo: "Fechar não apaga o que ficou devendo",
@@ -238,15 +250,13 @@ export const guia: GuiaSite = {
     { p: "Quanto é a multa da declaração do MEI atrasada?", r: "2% por mês ou fração de atraso sobre os tributos informados na declaração, até 20%, com mínimo de R$ 50. Cai à metade quando a entrega é feita antes de qualquer procedimento da fiscalização, sem ficar abaixo do mínimo. A gente não calcula o valor." },
     { p: "Perdi o prazo da DASN-Simei: ainda dá pra entregar?", r: "Dá. Segundo a Receita, a multa é gerada na hora em que a declaração atrasada é transmitida. Pela lei, ela cai à metade quando a entrega vem antes de qualquer procedimento da fiscalização." },
     { p: "O que acontece se o MEI não entregar a declaração?", r: "A Receita pode intimar a entregar, e a multa corre até a entrega. A lei também permite cancelar a inscrição do MEI depois de 12 meses seguidos sem pagamento ou declarações." },
-    { p: "Fechei o MEI: ainda preciso declarar?", r: "Precisa. Na baixa entra a declaração de extinção, até o último dia de junho, se a baixa foi no começo do ano, ou até o último dia do mês seguinte à baixa, nos outros casos. As fontes oficiais divergem sobre o começo do ano: 3 meses na página do gov.br, 4 meses no Perguntas e Respostas e no manual da Receita." },
+    { p: "Fechei o MEI: ainda preciso declarar?", r: "Precisa. Na baixa entra a declaração de extinção: até o último dia de junho, se a baixa foi entre janeiro e abril, ou até o último dia do mês seguinte à baixa, nos outros casos. A regra é da Resolução CGSN 140/2018, art. 109, § 1º. A página do gov.br que fala em 3 meses está desatualizada." },
     { p: "Passei do limite do MEI: como fica a declaração?", r: "Você comunica o desenquadramento até o último dia útil do mês seguinte ao do excesso e entrega a DASN-Simei dos meses em que foi MEI até o último dia de maio do ano seguinte. Se passou até 20% do teto, a diferença do imposto é paga junto com a guia de janeiro." },
   ],
   ajuda: "Dúvidas sobre a declaração, a multa ou a saída do MEI vão pra Receita Federal, pelo Portal do Simples Nacional. Quando houve faturamento acima do teto, saída do MEI ou débito em aberto, um contador pode olhar o seu caso. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar da sua situação.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o certificado do MEI, os comprovantes do DAS e o recibo da declaração, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
-    "O texto da Resolução CGSN 140/2018, artigo por artigo: o sistema de normas da Receita só abre com JavaScript e não deu pra ler. O prazo de maio e as regras de extinção vêm das páginas oficiais da Receita e do gov.br, que citam a resolução.",
-    "Se a declaração de extinção vai até junho quando a baixa foi nos 3 ou nos 4 primeiros meses do ano: a página do serviço no gov.br (27/07/2026) diz 3; o Perguntas e Respostas (29/04/2025) e o Manual da DASN-Simei (setembro de 2024), da Receita, dizem 4.",
-    "A reforma tributária (Lei Complementar 214/2025) mexe no art. 38 da LC 123, o da multa: o texto no Planalto e na Câmara traz a nota \"Vide Lei Complementar 214\", com efeito futuro. Não lemos a redação nova nem a data em que ela vale; a multa pode mudar pras declarações entregues a partir de 2027.",
+    "Se a multa de R$ 100 por grupo de 10 informações erradas continua sendo aplicada em 2027, quando sai da lei mas segue escrita na Resolução CGSN 140/2018: a Receita ainda não disse.",
     "Se o CNPJ fica inapto por falta da declaração: não lemos a norma da Receita sobre inaptidão.",
     "O imposto sobre o faturamento acima do teto e o valor da multa de cada caso: a gente não calcula.",
   ],

@@ -96,3 +96,8 @@ As notícias 7 a 11 foram baixadas e lidas no texto. Elas são de órgãos públ
 - O que significa, no cadastro do TSE, a situação "suspenso" (a Constituição diz quando os direitos políticos são suspensos, mas não li a explicação do TSE sobre o status).
 - Se há decisão do STF sobre os incisos incluídos pela Lei 15.358/2026 nos arts. 5º e 71 do Código Eleitoral.
 - O texto da Lei 14.690/2023 em si (li só a nota de revogação no Código Eleitoral).
+
+## Conferência de 11/12/2026
+
+- A Emenda Constitucional 142, de 3/12/2026, incluiu o inciso III-A no art. 15 da Constituição (prisão provisória, durante o recolhimento). Agora são 6 casos de perda ou suspensão dos direitos políticos. Passo do app corrigido.
+- Lei 6.091/1974, art. 7º: o prazo de 60 dias do 1º turno de 2026 acabou em 3/12/2026. FAQ e passo do app passam a dizer que esse prazo acabou; o do 2º turno vai até 8/1/2027 (Agência Senado) e vira passado em 9/1/2027.

@@ -98,3 +98,7 @@ Bloqueou: a página do Bolsa Família na Caixa (`https://www.caixa.gov.br/progra
 - Página do Bolsa Família no site da Caixa: entrou em laço de redirecionamento.
 - O que mostra cada tela do app Bolsa Família e do CAIXA Tem: li só a descrição do MDS.
 - Exceções de manutenção das famílias unipessoais sem entrevista em domicílio (Decreto 12.064, art. 18, § 4º): ato do Ministro não lido além da Portaria 897 consolidada.
+
+## Conferência de 11/12/2026
+
+- Portaria MDS 1.232, de 30/11/2026, lida pelo Informe Bolsa Família nº 135 (07/12/2026): em dezembro de 2026 todas as famílias receberam no dia 10, qualquer que seja o final do NIS, com 180 dias pra saque. O calendário de 10, 11 e 14 da Portaria 1.221 deixou de valer pra dezembro. Passo, pressa e FAQ trocados.

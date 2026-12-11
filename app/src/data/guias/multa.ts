@@ -26,9 +26,9 @@ export const guiaMulta: Guia = {
       titulo: 'Indicar o condutor',
       tipoPrazo: 'legal',
       descricao:
-        'Prazo de 30 dias da NA para indicar quem dirigia. Pessoa jurídica que não indica paga a multa em dobro.',
+        'Prazo de 30 dias da NA para indicar quem dirigia. Pessoa jurídica que não indica recebe uma multa nova, de 2 vezes o valor da original, que continua valendo.',
       fonte: 'CTB art. 257, §7º e §8º',
-      consultadoEm: '2026-10-05',
+      consultadoEm: '2026-12-11',
     },
     {
       id: 'defesa-previa',

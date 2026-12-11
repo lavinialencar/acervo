@@ -66,3 +66,7 @@ Pesquisa nova (guia só do site, tipo 2). Toda norma e página abaixo foi aberta
 - Certidões da Justiça Eleitoral e da Justiça Militar: não lemos.
 - Incisos do art. 94 do Código Penal (condições da reabilitação) e o caminho do pedido na Justiça.
 - Qual certidão cada concurso, embaixada ou empresa aceita: depende de quem pede.
+
+## Conferência de 11/12/2026
+
+- A notícia do CJF mudou de endereço: https://www.cjf.jus.br/cjf/2024/06/cjf-lancara-sistema-de-certidao-unificada-da-justica-federal-durante-o-encontro-nacional-das-secoes-judiciarias. O conteúdo é o mesmo. Link trocado.

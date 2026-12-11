@@ -102,3 +102,7 @@ Data da consulta original: 05/10/2026. Data desta reconferência: 18/11/2026.
 - **Acórdão Anatel nº 389/2024**, citado como limitador da vedação de renovação automática da fidelidade (art. 36, §2º do RGC): não abri o acórdão em separado para confirmar o teor exato, só uma anotação na página do RGC.
 - Não pesquisei celular pré-pago, portabilidade numérica nem cancelamento de linha por falta de uso — ficou fora do recorte pedido, como no rascunho original.
 - Tramitação de PL muda com frequência: antes de publicar qualquer coisa sobre o PL 4734/2024 ou o PL 4983/2026 no app, reconferir de novo na API da Câmara ou no site oficial, especialmente o 4734/2024, que está em regime de urgência.
+
+## Conferência de 11/12/2026
+
+- PL 4.734/2024 (cancelamento imediato em contrato com renovação automática): a Câmara aprovou a redação final em 08/12/2026 e a matéria vai ao Senado (dados abertos da Câmara, proposição 2476625). O PL 4.983/2026 continua na Câmara. O cuidado "Lei de streaming ainda não existe" foi corrigido.

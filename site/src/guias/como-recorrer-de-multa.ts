@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   descricao: "Defesa e indicação do condutor em 30 dias da notificação, recurso à JARI sem pagar antes. Ponha a data da notificação e veja o dia de cada prazo.",
   resumo: "A multa passa por duas notificações e até duas instâncias de recurso. Cada etapa tem um prazo, e quase todos estão escritos na própria notificação. Aqui está a ordem, com a lei de cada um.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-10-05",
+  conferidoEm: "2026-12-11",
   desenho: "carro",
   tema: "dirigir",
   pressa: [
@@ -53,7 +53,7 @@ export const guia: GuiaSite = {
           de: "Indicar o condutor",
           titulo: "Indicar quem dirigia",
           prazo: "30 dias",
-          texto: "Se não era você ao volante, há 30 dias contados da NA pra indicar o condutor. Quando o carro é de empresa e ela não indica, a multa é cobrada em dobro.",
+          texto: "Se não era você ao volante, há 30 dias contados da NA pra indicar o condutor. Quando o carro é de empresa e ela não indica quem dirigia, recebe uma segunda multa, de 2 vezes o valor da original, e a original continua valendo.",
         },
         {
           de: "Defesa prévia",

@@ -94,3 +94,7 @@ Fontes abertas:
 - Plano de Ação de Transformação para a Saúde Digital do SUS, que a Portaria 12.301/2026 manda pactuar em até 180 dias: não saiu até 29/11/2026, que eu tenha achado.
 - Conclusão da troca dos sistemas do SUS pro CPF: a notícia de 2025 previa dezembro de 2026; não conferi.
 - Se o turista (visitante) tem a mesma garantia da Lei de Migração: a lei fala em "migrante"; não li norma específica do SUS sobre turista, fora o registro do país de residência (art. 272, § 2º).
+
+## Conferência de 11/12/2026
+
+- A notícia do Ministério da Saúde de 19/09/2025 sobre estrangeiros em trânsito sem CPF não foi achada de novo. A de 16/09/2025, lida, fala só em estrangeiros, indígenas e ribeirinhos identificados pelo CNS. Foi pro naoVerificado.

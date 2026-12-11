@@ -88,3 +88,7 @@ Na reconferência de 18/11/2026, o ambiente tinha acesso normal à rede. Abri de
 - **MEI/CNPJ:** nada reconferido hoje; seguem os mesmos pontos em aberto da versão de 05/10/2026 (prazo de 30 dias para CNPJ comum sem base legal identificada; prazo do MEI sem confirmação formal).
 - Não calculei a data exata dos "150 dias antes da eleição" para qualquer eleição além da de 2026 citada aqui; isso muda a cada pleito.
 - Não verifiquei se há diferença de prazo ou de multa entre estados para CNH/CRLV (o Detran é estadual); os arts. 123/241/258/282 são lei federal, mas o processo online pode variar por Detran.
+
+## Conferência de 11/12/2026
+
+- CTB, art. 258: a multa leve de R$ 88,38 é o inciso IV, não o I (gravíssima). Fonte do passo do app corrigida.

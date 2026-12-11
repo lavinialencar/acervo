@@ -86,3 +86,7 @@ Sobre **IGC** e **CI**, consegui confirmar a definição técnica em fonte ofici
 ## Próximo passo
 
 Principais pontos já confirmados por leitura direta de fonte oficial (Portaria MEC nº 70/2025, Resolução CNE/CES nº 2/2024, LDB, Lei do Sinaes, verificador de diploma digital). O que falta — sobretudo a navegação real do e-MEC e da Plataforma Carolina Bori — ficou bloqueado por proteção antibot (Cloudflare) e por captcha de imagem em duas tentativas (05/10/2026 e 18/11/2026), não por falta de acesso de rede. Se for essencial pro app, o caminho é tentar de novo mais adiante (o bloqueio pode não ser permanente) ou pedir pra alguém abrir manualmente essas duas páginas e copiar o que aparece, já que não devo tentar contornar verificação antibot nem resolver captcha.
+
+## Conferência de 11/12/2026
+
+- Portaria MEC 929, de 30/12/2025 (DOU de 31/12/2025, Seção 1, p. 248, lida na cópia da ABMES: https://abmes.org.br/arquivos/legislacoes/Portaria-mec-929-2025-12-30.pdf): a nova redação do art. 14, II, da Portaria MEC 554/2019 dá até 180 dias pra pós-graduação stricto sensu e Residência em Saúde, contados do ato técnico que vai alterar os Anexos I, II e III da IN SESU 1/2020. A data de 2/01/2026 caiu. Não deu pra saber se o ato já saiu: a busca do DOU estava em manutenção e o MEC caiu em captcha. Foi pro naoVerificado, junto com o verificador do MEC (403).

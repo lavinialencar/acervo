@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   descricao: "Telefone e internet cancelam a qualquer hora: na hora com atendente ou em 2 dias úteis pelo app. Fidelidade de até 12 meses e 7 dias pra desistir.",
   resumo: "Pra telefone, internet e TV, a regra de cancelamento é da Anatel e vale pra qualquer operadora. Pra compra pela internet ou por telefone, o CDC dá 7 dias pra desistir. Aqui está cada regra, com a norma.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "tesoura",
   tema: "compras",
   pressa: [
@@ -149,7 +149,7 @@ export const guia: GuiaSite = {
     { titulo: "Conta atrasada não impede cancelar", texto: "A regra da Anatel deixa cancelar mesmo com pagamento em atraso." },
     { titulo: "Cobrança depois do pedido com atendente", texto: "Pedido feito com atendente vale na hora. Serviço cobrado depois disso não pode entrar na conta." },
     { titulo: "Streaming já assistido", texto: "O CDC não traz exceção pros 7 dias quando o serviço digital já foi usado, mas há divergência e não há posição fechada da Justiça. Não tratamos isso como regra." },
-    { titulo: "Lei de streaming ainda não existe", texto: "Projetos de lei pra cancelar assinatura digital tão fácil quanto assinar estão na Câmara, mas ainda não são lei." },
+    { titulo: "Lei de streaming ainda não existe", texto: "Um projeto de lei pra cancelar assinatura digital tão fácil quanto assinar foi aprovado na Câmara em 08/12/2026 e segue pro Senado. Outro continua na Câmara. Nenhum dos dois é lei ainda." },
   ],
   faq: [
     { p: "Como cancelar plano da Vivo, da Claro ou de outra operadora?", r: "A regra é da Anatel e vale igual pra todas: dá pra cancelar a qualquer hora, por qualquer canal, mesmo com conta atrasada. Com atendente vale na hora; pelo app ou site, em até 2 dias úteis. Peça o comprovante e anote o protocolo." },
