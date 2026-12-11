@@ -112,7 +112,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Consecutivos quer dizer seguidos", texto: "Na morte e no casamento, a CLT fala em dias consecutivos. No nascimento, também, até 31/12/2026. Ela não fala em dias úteis. Só o alistamento eleitoral diz \"consecutivos ou não\"." },
+    { titulo: "Consecutivos quer dizer seguidos", texto: "Na morte e no casamento, a CLT fala em dias consecutivos. No nascimento também, até 31/12/2026. Em nenhum desses casos ela fala em dias úteis. Só o alistamento eleitoral diz \"consecutivos ou não\"." },
     { titulo: "Quem conta na morte", texto: "A CLT lista cônjuge, ascendente, descendente, irmão e a pessoa dependente declarada na carteira de trabalho. Sogro, sogra e cunhado não aparecem nessa lista." },
     { titulo: "A ordem dos atestados é antiga", texto: "Ela está numa lei de 1949, com texto de 1956. A gente não conferiu como ela é aplicada hoje, por exemplo com atestado do SUS ou de médico particular." },
     { titulo: "Em 2027 a regra do nascimento muda", texto: "Até 31/12/2026, são 5 dias consecutivos. A partir de 1º/01/2027, vale o período da [licença-paternidade](/guias/licenca-paternidade-quantos-dias) ou da licença-maternidade." },
@@ -124,7 +124,7 @@ export const guia: GuiaSite = {
     { p: "Quantos dias de licença casamento?", r: "Até 3 dias consecutivos pela CLT. Pro professor, 9 dias." },
     { p: "Atestado médico é falta justificada pela CLT?", r: "A lei do descanso semanal diz que a doença devidamente comprovada é motivo justificado e fixa a ordem dos atestados. Nos primeiros 15 dias de afastamento por doença, a empresa paga o salário integral." },
     { p: "Falta justificada pode ter desconto?", r: "Nos casos do art. 473, a CLT diz que a falta é sem prejuízo do salário. Essas faltas também não diminuem as [férias](/guias/ferias-clt-regras-e-prazos), e a lei do descanso semanal as conta como motivo justificado." },
-    { p: "Falta justificada: são dias corridos ou úteis?", r: "Na morte e no casamento, a CLT fala em dias consecutivos, ou seja, seguidos. No nascimento, também, até 31/12/2026. No alistamento eleitoral, consecutivos ou não. A lei não fala em dias úteis nesses casos." },
+    { p: "Falta justificada: são dias corridos ou úteis?", r: "Na morte e no casamento, a CLT fala em dias consecutivos, ou seja, seguidos. No nascimento também, até 31/12/2026. No alistamento eleitoral, consecutivos ou não. A lei não fala em dias úteis nesses casos." },
   ],
   ajuda: "Pergunte no RH da empresa ou no sindicato da sua categoria se tiver dúvida sobre a falta ou o desconto. Se a empresa descontar ou punir uma falta da lista, procure o sindicato, a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, atestados, comprovantes e outros documentos, e avisa o que vence, como a validade de um documento.",
