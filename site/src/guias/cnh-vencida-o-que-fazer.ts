@@ -3,6 +3,8 @@
 // aqui fica só o que é do site (onde, selo de prazo, seções, perguntas). Os fatos vêm de docs/pesquisa/guia-cnh-vencida.md (normas lidas na fonte
 // oficial em 29/11/2026: CTB compilado, Lei 14.071/2020 e Lei 15.428/2026 no Planalto; Resolução
 // Contran 1.020/2025, Deliberação Contran 279/2026 e Resolução Contran 1.033/2026 no site do Ministério dos Transportes).
+// Fim da prorrogação conferido em 11/12/2026: a lista de deliberações do Contran no site do Ministério dos Transportes
+// termina na 279/2026 (nada novo depois de 9/12), e o art. 2º, § 1º, dá 30 dias pra renovar, até 8/1/2027.
 // O que a pesquisa marcou como não verificado ficou em naoVerificado.
 import type { GuiaSite } from "../data/tipos";
 import { guiaCnhVencida as app } from "../../../app/src/data/guias/cnhVencida";
@@ -16,22 +18,22 @@ export const guia: GuiaSite = {
   app,
   pergunta: "CNH vencida: o que fazer e até quando pode dirigir",
   tituloSeo: "CNH vencida: pode dirigir? Prazo, multa e renovação",
-  descricao: "Até 30 dias depois do vencimento não é infração; depois, é gravíssima. Ponha a validade da sua CNH e veja as datas, a prorrogação de 2026 e a renovação.",
+  descricao: "Até 30 dias depois do vencimento não é infração; depois, é gravíssima. Venceu entre 5/6 e 8/12/2026? Renove até 8/1/2027. Ponha a validade e veja as datas.",
   resumo: "A CNH vence junto com o exame médico. Nos primeiros 30 dias depois do vencimento não há a infração de dirigir com ela vencida. Depois disso, há. Aqui estão a validade por idade, a prorrogação de 2026 e o que a renovação exige.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "cartao",
   tema: "dirigir",
   pressa: [
     { ancora: "dirigir", titulo: "Venceu. Posso dirigir?", sub: "os 30 dias e a multa" },
-    { ancora: "prorrogacao", titulo: "Venceu em 2026", sub: "a prorrogação até 9 de dezembro" },
+    { ancora: "prorrogacao", titulo: "Venceu em 2026", sub: "renovar até 8 de janeiro de 2027" },
     { ancora: "renovar", titulo: "Quero renovar", sub: "o que a renovação exige" },
     { ancora: "identidade", titulo: "Serve de identidade?", sub: "mesmo vencida" },
   ],
   linha: {
     titulo: "A linha do tempo, a partir da data de validade da CNH",
     rotuloData: "Qual é a data de validade da sua CNH?",
-    nota: "Use a data impressa na CNH ou no app. Se ela venceu entre 5 de junho e 8 de dezembro de 2026, vale a prorrogação explicada abaixo. Nada sai do seu aparelho.",
+    nota: "Use a data impressa na CNH ou no app. Se ela venceu entre 5 de junho e 8 de dezembro de 2026, o prazo pra renovar vai até 8 de janeiro de 2027, como explicado abaixo. Nada sai do seu aparelho.",
     marcos: [
       { quando: "30 dias antes", titulo: "O Detran manda o aviso de vencimento", tipoPrazo: "legal", ancora: "validade" },
       { quando: "no vencimento", titulo: "A validade acaba: hora de renovar", tipoPrazo: "legal", ancora: "renovar" },
@@ -64,9 +66,16 @@ export const guia: GuiaSite = {
       id: "prorrogacao",
       curto: "Prorrogação 2026",
       titulo: "CNH que venceu entre junho e dezembro de 2026",
-      intro: "O Contran prorrogou, de forma excepcional, a validade de quem tinha a CNH vencendo nesse período.",
+      intro: "O Contran prorrogou, de forma excepcional, a validade de quem tinha a CNH vencendo nesse período. A prorrogação acabou em 9/12/2026, e agora corre o prazo pra renovar.",
       passos: [
         { de: "Vencimento de 5/6 a 8/12/2026: vale até 9/12/2026", prazo: "até 9/12/2026" },
+        {
+          titulo: "Renovar até 8/1/2027",
+          texto: "Acabada a prorrogação, a deliberação dá 30 dias pra renovar: de 10/12/2026 a 8/1/2027. Depois disso vale a regra geral, e dirigir com a CNH vencida há mais de 30 dias é infração gravíssima.",
+          prazo: "até 8/1/2027",
+          tipoPrazo: "regulamento",
+          fonte: { nome: "Deliberação Contran 279/2026, art. 2º, § 1º", url: "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/deliberacoes/deliberacao2792026.pdf", consultadoEm: "2026-12-11", status: "lido" },
+        },
       ],
     },
     {
@@ -112,7 +121,7 @@ export const guia: GuiaSite = {
     { p: "CNH vencida serve como documento de identificação?", r: "Sim. A resolução do Contran diz que a CNH vencida deixa de valer só pra dirigir e continua valendo como documento oficial de identificação." },
     { p: "CNH vencida: como renovar?", r: "Pelo Detran do seu estado, com o exame de aptidão física e mental. Categoria C, D ou E faz também o toxicológico, e quem dirige por trabalho remunerado faz a avaliação psicológica. Débitos do prontuário precisam estar pagos." },
     { p: "CNH vencida há mais de 5 anos: ainda dá pra renovar?", r: "A resolução do Contran que regula a renovação pede os mesmos exames pra qualquer CNH vencida, e o vencimento não está entre os casos de cancelamento. Não achamos nela regra diferente pra quem venceu há mais de 5 anos. Confirme com o Detran do seu estado." },
-    { p: "A validade da CNH foi prorrogada em 2026?", r: "Sim, pra quem tinha vencimento entre 5 de junho e 8 de dezembro de 2026: a validade foi até 9 de dezembro de 2026, com mais 30 dias pra renovar depois disso." },
+    { p: "A validade da CNH foi prorrogada em 2026?", r: "Sim, pra quem tinha vencimento entre 5 de junho e 8 de dezembro de 2026: a validade foi até 9 de dezembro de 2026, com mais 30 dias pra renovar, ou seja, até 8 de janeiro de 2027. Até 11/12/2026, o Contran não publicou prorrogação nova." },
     { p: "Renovação automática da CNH precisa de exame médico?", r: "Precisa. A Lei 15.428/2026 manteve o exame de aptidão física e mental na renovação automática de quem está no cadastro de bom condutor." },
     { p: "Por quanto tempo a CNH vencida vale como documento de identidade?", r: "Não tem prazo. O Código de Trânsito diz que a CNH equivale a documento de identidade, e a resolução do Contran completa: o vencimento só tira o direito de dirigir, e a CNH só deixa de valer como identidade na baixa definitiva, que acontece só com o óbito." },
     { p: "CNH vencida há mais de 30 dias: paga multa pra renovar?", r: "Só se houver multa ou outro débito em aberto no seu prontuário, porque a renovação só sai depois de pagos esses débitos. A infração ligada à CNH vencida é dirigir com ela vencida há mais de 30 dias. Pra categoria C, D ou E, com menos de 70 anos, existe ainda outra multa: deixar de fazer o exame toxicológico periódico, passados 30 dias do prazo, é infração gravíssima." },

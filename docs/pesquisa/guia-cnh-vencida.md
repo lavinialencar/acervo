@@ -64,5 +64,5 @@ Fontes abertas:
 - Como a renovação automática com exame médico funciona na prática (onde fazer o exame, como o resultado entra no sistema): depende de regulamentação do Contran que não li.
 - O canal de renovação e o valor das taxas e do exame em cada Detran.
 - Se alguma norma depois da Resolução 1.020/2025 voltou a exigir curso ou prova para CNH vencida há muito tempo. Não achei.
-- Se há nova prorrogação depois da Deliberação 279/2026.
+- Se haverá nova prorrogação depois da Deliberação 279/2026. Conferido em 11/12/2026: a lista de deliberações do Contran no site do Ministério dos Transportes termina na 279/2026 (criada em 10/09/2026) e a de resoluções na 1.033/2026; nada novo depois do fim da prorrogação em 9/12. O art. 2º, § 1º, dá 30 dias pra renovar, o que leva a 8/1/2027 (mesma data nas notícias de 09/12/2026).
 - Se a CNH vencida é aceita como identidade em situação específica (embarque, eleição, banco): cada lugar tem sua regra, e não conferi.
