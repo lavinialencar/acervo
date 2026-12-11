@@ -16,7 +16,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Direitos da gestante: pré-natal, estabilidade e licença-maternidade",
   tituloSeo: "Direitos da gestante: estabilidade, licença e pré-natal",
-  descricao: "Estabilidade até 5 meses após o parto, licença de 120 dias (180 no Empresa Cidadã), folga pra 6 consultas e carência de parto de até 300 dias.",
+  descricao: "Estabilidade até 5 meses após o parto, licença de 120 dias e folga pras consultas. Ponha a data do parto, ou a provável, e veja o dia de cada direito.",
   resumo: "Na gravidez, alguns direitos têm número e prazo na lei: estabilidade no emprego, licença-maternidade, folga pra consulta e limite de carência no plano. Aqui estão eles, com a fonte de cada um. O cuidado com a saúde fica com a sua equipe.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",

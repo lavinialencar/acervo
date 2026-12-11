@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   categoria: "trabalho-e-renda",
   pergunta: "Fim da escala 6x1: o que muda e quando começa a valer",
   tituloSeo: "Fim da escala 6x1: o que muda e quando começa a valer",
-  descricao: "A Emenda 141/2026 traz 2 dias de repouso por semana e jornada de até 40 horas, em etapas, sem corte de salário. As datas, as exceções e a fonte.",
+  descricao: "A Emenda 141/2026 dá 2 dias de repouso e 42 horas desde dezembro de 2026, e 40 horas em dezembro de 2027, sem corte de salário. As exceções e a fonte.",
   resumo: "A Emenda Constitucional 141, publicada em 16/10/2026, trocou o repouso semanal de 1 dia por 2 dias, um de preferência no domingo, e baixou a jornada normal de 44 para até 40 horas por semana, sem redução de salário. Os 2 dias de repouso e o limite de 42 horas valem 2 meses depois da publicação, em dezembro de 2026. As 40 horas chegam 1 ano depois disso, em dezembro de 2027.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

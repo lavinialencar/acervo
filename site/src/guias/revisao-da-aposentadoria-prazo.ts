@@ -27,7 +27,7 @@ export const guia: GuiaSite = {
   categoria: "trabalho-e-renda",
   pergunta: "Revisão da aposentadoria: qual o prazo e como pedir no INSS",
   tituloSeo: "Revisão da aposentadoria: prazo de 10 anos e como pedir",
-  descricao: "Pela lei, 10 anos contados do mês seguinte à 1ª parcela. Como pedir no Meu INSS, o que pode ser revisto e o que o STF decidiu sobre a vida toda.",
+  descricao: "A lei dá 10 anos, contados do mês seguinte à 1ª parcela, e o pedido no Meu INSS é grátis. O que pode ser revisto e o que o STF decidiu sobre a vida toda.",
   resumo: "A revisão é o pedido pro INSS analisar de novo um benefício já concedido, como a aposentadoria. A lei dá 10 anos, contados do dia 1º do mês seguinte ao da primeira parcela. O pedido é feito no Meu INSS e é gratuito. A gente mostra a regra e onde pedir: não diz se o seu benefício tem erro nem calcula valor.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

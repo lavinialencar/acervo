@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Salário-maternidade: quem tem direito e como pedir",
   tituloSeo: "Salário-maternidade: quem tem direito, carência e prazo",
-  descricao: "120 dias, pagos pela empresa ou pelo INSS. Desde abril de 2024, nenhuma segurada precisa de carência, só da qualidade de segurada. Pedido em até 5 anos.",
+  descricao: "120 dias, pagos pela empresa ou pelo INSS. Desde 2024, nenhuma segurada precisa de carência. Ponha a data do parto e veja os prazos do pedido.",
   resumo: "É o benefício de 120 dias de quem se afasta do trabalho por parto, adoção ou guarda pra adoção. A empresa paga a empregada com carteira; o INSS paga as demais. Desde 2024, por uma decisão do STF que o INSS aplica, nenhuma segurada precisa de carência. O valor aparece no Meu INSS: a gente não faz essa conta.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

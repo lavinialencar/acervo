@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Casamento civil: documentos necessários e como marcar",
   tituloSeo: "Casamento civil: documentos, testemunhas e prazos",
-  descricao: "Documentos da habilitação, 2 testemunhas, certificado em até 5 dias e válido por 90, pacto antenupcial e religioso com efeito civil. Com a lei.",
+  descricao: "Documentos da habilitação, 2 testemunhas e certificado que vale 90 dias. Ponha a data em que ele saiu e veja até quando dá pra casar, e o regime de bens.",
   resumo: "Antes de casar no civil, os noivos passam pela habilitação no cartório. Aqui estão os documentos que a lei pede, as testemunhas, os prazos do certificado, o regime de bens e o caminho do casamento religioso com efeito civil.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

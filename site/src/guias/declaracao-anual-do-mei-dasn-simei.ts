@@ -27,7 +27,7 @@ export const guia: GuiaSite = {
   categoria: "trabalho-e-renda",
   pergunta: "Declaração anual do MEI (DASN-Simei): prazo, multa e quem entrega",
   tituloSeo: "Declaração anual do MEI (DASN-Simei): prazo e multa",
-  descricao: "Todo MEI entrega até o último dia de maio, mesmo sem faturamento. Atraso: 2% ao mês, até 20%, mínimo de R$ 50. E o que muda na baixa e no desenquadramento.",
+  descricao: "Todo MEI entrega até o último dia de maio, mesmo sem faturar. Atraso: 2% ao mês, até 20%, com mínimo de R$ 50. E o que muda ao fechar ou sair do MEI.",
   resumo: "A DASN-Simei é a declaração anual do MEI, com o faturamento do ano anterior. Todo MEI entrega até o último dia de maio, mesmo que não tenha faturado nada. Entregar depois gera multa de 2% ao mês sobre os tributos declarados, até 20%, com mínimo de R$ 50. Quem fecha o MEI ou sai dele tem prazos próprios. Aqui está cada regra, com a fonte.",
   publicadoEm: D,
   conferidoEm: D,

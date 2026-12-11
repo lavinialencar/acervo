@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Divórcio extrajudicial: como fazer o divórcio em cartório",
   tituloSeo: "Divórcio extrajudicial: requisitos, documentos e online",
-  descricao: "Divórcio em cartório sem tempo mínimo de casamento, com acordo e advogado, filho menor só com guarda e pensão resolvidas na Justiça, e online. Com a norma.",
+  descricao: "Com acordo e advogado, o divórcio sai em cartório, sem tempo mínimo de casamento, e até pela internet. O que levar, os bens, o nome e se tem filho menor.",
   resumo: "Quando o casal está de acordo, o divórcio pode ser feito em cartório, sem juiz e sem tempo mínimo de casamento. Aqui estão as condições, o que levar, como ficam os bens e o nome, e como fazer pela internet.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

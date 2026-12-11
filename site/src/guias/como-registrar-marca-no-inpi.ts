@@ -23,7 +23,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Como registrar marca no INPI, passo a passo",
   tituloSeo: "Como registrar marca no INPI: passo a passo e prazos",
-  descricao: "Exigência formal em 5 dias, oposição em 60 dias da publicação, recurso em 60 dias e registro que vale 10 anos. Cada prazo com a fonte do INPI ou da lei.",
+  descricao: "Oposição em 60 dias da publicação, recurso em 60 e registro que vale 10 anos. Ponha a data da publicação na Revista do INPI e veja cada prazo.",
   resumo: "O pedido de marca passa por exame, publicação e decisão do INPI, e cada etapa tem um prazo pra responder. Aqui está a ordem, com a fonte de cada prazo, e o que muda se você também vai abrir uma empresa.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",

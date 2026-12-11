@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Guarda compartilhada: como funciona",
   tituloSeo: "Guarda compartilhada: como funciona, pensão e mudança",
-  descricao: "É a regra quando não há acordo, salvo risco de violência doméstica. Tempo equilibrado, cidade-base, informação pros dois. Pensão e viagem à parte.",
+  descricao: "Quando pai e mãe não chegam a um acordo, a lei manda a guarda compartilhada, salvo risco de violência. Como fica o tempo, a cidade-base e a pensão.",
   resumo: "Na guarda compartilhada, pai e mãe que não moram juntos dividem a responsabilidade pelos filhos e o tempo de convívio, de forma equilibrada. Quando os dois não chegam a um acordo e ambos estão aptos, a lei manda aplicar a guarda compartilhada, salvo se um não quiser a guarda ou houver risco de violência doméstica ou familiar. A pensão é outro assunto.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

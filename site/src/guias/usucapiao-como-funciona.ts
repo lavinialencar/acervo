@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Usucapião: como funciona, quais os prazos e requisitos",
   tituloSeo: "Usucapião: prazos de cada tipo, cartório e documentos",
-  descricao: "Usucapião de imóvel: 15, 10, 5 ou 2 anos de posse, conforme o tipo. Como pedir no cartório ou na Justiça, os documentos e os prazos de 15 dias.",
+  descricao: "15, 10, 5 ou 2 anos de posse, conforme o tipo. Como pedir no cartório ou na Justiça, os documentos e os prazos de cada etapa.",
   resumo: "Usucapião é o jeito de virar dono de um imóvel, ou de uma coisa como um carro, pela posse longa, contínua e sem oposição, como se fosse seu. A lei tem vários tipos, com prazos de 2 a 15 anos. O pedido pode ser feito no cartório de registro de imóveis, com advogado ou defensor público, ou na Justiça. O guia mostra a regra; quem decide cada caso é o cartório ou o juiz.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

@@ -15,7 +15,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "O que fazer quando alguém da família morre",
   tituloSeo: "O que fazer quando alguém morre: prazos e passo a passo",
-  descricao: "Registro do óbito, aviso ao INSS e ao banco, pensão por morte (90 ou 180 dias) e inventário (2 meses). Cada prazo com a lei e a data em que conferimos.",
+  descricao: "Registro do óbito em 24 horas, pensão por morte pedida em 90 dias e inventário aberto em 2 meses. Ponha a data do óbito e veja o dia de cada prazo.",
   resumo: "Depois de uma perda, os prazos da lei que vêm primeiro são poucos: o registro do óbito no cartório, em até 24 horas; o pedido da pensão por morte, em até 90 dias pra ela ser paga desde o dia da morte (180 dias pro filho menor de 16); e a abertura do inventário, em até 2 meses. Aqui estão eles, em ordem, com o que levar e onde fazer.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

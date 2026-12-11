@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Virei autônomo: como pagar imposto e quando abrir MEI",
   tituloSeo: "Virei autônomo: carnê-leão, INSS e MEI, passo a passo",
-  descricao: "Carnê-leão até o último dia útil do mês seguinte, INSS até o dia 15 e teto do MEI de R$ 81 mil em 2026. Cada regra com a lei e a data em que conferimos.",
+  descricao: "Carnê-leão até o último dia útil do mês seguinte e INSS até o dia 15. Cada prazo do autônomo, com a lei, e o que muda se você abrir MEI.",
   resumo: "Quem passa a receber como autônomo ganha algumas obrigações todo mês e uma por ano. Aqui estão elas, com o prazo de cada uma, e o que muda se você abrir MEI.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-18",

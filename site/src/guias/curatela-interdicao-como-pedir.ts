@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Curatela: o que é, quem pode pedir e como fazer",
   tituloSeo: "Curatela (interdição): o que é, quem pede e como fazer",
-  descricao: "Pedido na Justiça pelo cônjuge, parente ou Ministério Público, com laudo médico. Entrevista, 15 dias úteis pra contestar, perícia e contas todo ano.",
+  descricao: "Pede o cônjuge, um parente ou o Ministério Público, com laudo médico. O passo a passo na Justiça, o que a curatela não alcança e a prestação de contas.",
   resumo: "Curatela é a decisão do juiz que nomeia um curador pra cuidar dos atos de patrimônio e de negócios de um adulto, nos casos da lei, como quem não consegue exprimir a vontade. O pedido se chama interdição e é feito na Justiça, com advogado ou Defensoria Pública. A curatela não alcança o voto, o casamento, a saúde nem o próprio corpo da pessoa.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

@@ -24,7 +24,7 @@ export const guia: GuiaSite = {
   categoria: "consumo",
   pergunta: "Juizado de pequenas causas: como funciona, até que valor e como entrar",
   tituloSeo: "Juizado de pequenas causas: valor, advogado e como entrar",
-  descricao: "Até 40 salários mínimos; até 20, sem advogado. Pedido escrito ou falado, conciliação em até 15 dias, sem custas no início e recurso em 10 dias úteis.",
+  descricao: "Causas de até 40 salários mínimos; até 20, sem advogado. O pedido pode ser falado, e o começo não tem custas. Como entrar e os prazos do processo.",
   resumo: "Juizado de pequenas causas é o nome popular do Juizado Especial Cível. Ele julga causas de até 40 salários mínimos e algumas outras pelo tipo, como batida de carro. Até 20 salários mínimos, dá pra ir sem advogado. O pedido pode ser escrito ou falado na Secretaria do Juizado, e a primeira fase não tem custas. O jeito de entrar, no balcão ou pela internet, é de cada tribunal.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Pensão alimentícia: como pedir",
   tituloSeo: "Pensão alimentícia: como pedir, valor e até quando",
-  descricao: "Quem pode pedir pensão, como pedir na Justiça ou na Defensoria, pensão na gravidez, revisão, até quando vale e se não pagar: 3 dias e prisão.",
+  descricao: "A pensão é pedida na Justiça, e quem não pode pagar advogado vai à Defensoria. Quem pode pedir, o que levar, a pensão na gravidez e o que acontece se não pagar.",
   resumo: "Pensão alimentícia é pedida na Justiça, e quem não pode pagar advogado tem a Defensoria Pública. Aqui estão quem pode pedir, o que levar, como o valor é decidido, a pensão na gravidez, até quando ela vale e o que acontece quando não é paga.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

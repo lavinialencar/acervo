@@ -16,7 +16,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "União estável: como fazer no cartório",
   tituloSeo: "União estável: como fazer no cartório e online",
-  descricao: "Escritura no tabelionato ou termo no registro civil, registro no Livro E, comunhão parcial sem contrato e conversão em casamento. Com a norma.",
+  descricao: "Por escritura no tabelionato ou termo no registro civil, e o registro vale perante terceiros. O regime de bens, a conversão em casamento e o fim da união.",
   resumo: "A união estável existe pelos fatos, sem papel. Formalizar e registrar é opcional, mas é o registro que dá efeito perante terceiros. Aqui estão os dois caminhos no cartório, o regime de bens, a conversão em casamento e o fim da união.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

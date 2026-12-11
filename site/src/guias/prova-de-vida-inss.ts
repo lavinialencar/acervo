@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Prova de vida do INSS: como fazer e quem precisa fazer em 2026",
   tituloSeo: "Prova de vida do INSS: como fazer e como consultar",
-  descricao: "O INSS faz a prova de vida cruzando dados. Quem recebe aviso faz no banco ou no Meu INSS, por biometria. No exterior, atestado de 90 dias. Os golpes.",
+  descricao: "Desde 2023, o próprio INSS faz a prova de vida cruzando dados. Só quem recebe aviso faz, no banco ou no Meu INSS. Como saber se é com você e os golpes.",
   resumo: "A prova de vida é anual, mas desde 2023 o próprio INSS faz a checagem, cruzando dados do governo, como o voto nas eleições. Quem não aparece em nenhuma base recebe aviso e faz a prova de vida no banco ou pelo Meu INSS.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

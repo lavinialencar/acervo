@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "BPC/LOAS: quem tem direito e como pedir",
   tituloSeo: "BPC/LOAS: quem tem direito, renda e como pedir",
-  descricao: "Idoso de 65 anos ou pessoa com deficiência, renda de até 1/4 do salário mínimo por pessoa e CadÚnico em dia. Não paga 13º nem deixa pensão. Com a lei.",
+  descricao: "Um salário mínimo por mês pra quem tem 65 anos ou deficiência, com renda de até 1/4 do mínimo por pessoa. Não precisa ter contribuído. Como pedir.",
   resumo: "O BPC é um salário mínimo por mês, pago pelo INSS a quem tem 65 anos ou mais ou tem deficiência e vive numa família de renda muito baixa. Não precisa ter contribuído. Não é aposentadoria: tem regras próprias de renda, de cadastro e de revisão.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

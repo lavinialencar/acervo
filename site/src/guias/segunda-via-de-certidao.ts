@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Segunda via de certidão de nascimento, casamento ou óbito: como pedir",
   tituloSeo: "Segunda via de certidão: nascimento, casamento e óbito",
-  descricao: "Qualquer pessoa pede, em qualquer cartório ou pela internet. Até 5 dias no cartório, a digital fica 30 dias pra baixar e é grátis pra quem declara pobreza.",
+  descricao: "Qualquer pessoa pede, em qualquer cartório ou pela internet, e sai em até 5 dias. É grátis pra quem declara pobreza. Nascimento, casamento e óbito.",
   resumo: "A segunda via sai no cartório onde está o registro, em qualquer outro cartório de registro civil ou pela internet. Aqui está quem pode pedir, quanto tempo leva, quando é de graça e o que quer dizer certidão atualizada.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

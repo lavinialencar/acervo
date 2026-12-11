@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "13º salário: quando cai, até quando a empresa paga e quem tem direito",
   tituloSeo: "13º salário: quando cai a 1ª e a 2ª parcela",
-  descricao: "1ª parcela entre fevereiro e novembro, 2ª até 20 de dezembro. INSS e imposto só na 2ª. Quem tem direito, proporcional, rescisão, doméstico e aposentado.",
+  descricao: "A 2ª parcela do décimo terceiro cai até 20 de dezembro, e a 1ª entre fevereiro e novembro. INSS e imposto só na 2ª. Quem tem direito e o proporcional.",
   resumo: "O 13º é pago em duas partes: a primeira entre fevereiro e novembro e o restante até 20 de dezembro. O imposto de renda e o INSS só aparecem na segunda. Tem direito todo empregado com carteira, inclusive o doméstico. Aposentado e pensionista do INSS recebem o abono anual, que em 2026 foi pago em abril e maio.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Direito de arrependimento e produto com defeito: os prazos do Código do Consumidor",
   tituloSeo: "Direito de arrependimento e produto com defeito: prazos",
-  descricao: "7 dias pra desistir da compra feita fora da loja. 30 ou 90 dias pra reclamar de defeito, até 30 dias pro conserto e onde reclamar.",
+  descricao: "7 dias pra desistir da compra pela internet. Defeito: 30 ou 90 dias pra reclamar e 30 pro conserto. Ponha a data em que recebeu e veja até quando vai.",
   resumo: "Na compra fora da loja, como pela internet ou por telefone, o Código de Defesa do Consumidor dá 7 dias pra desistir, sem dar motivo. Se o produto veio com defeito, o prazo pra reclamar é de 30 dias, no não durável, ou 90, no durável. O fornecedor tem até 30 dias pra consertar, e depois a escolha é sua.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

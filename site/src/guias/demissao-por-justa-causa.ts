@@ -28,7 +28,7 @@ export const guia: GuiaSite = {
   categoria: "trabalho-e-renda",
   pergunta: "Demissão por justa causa: o que recebe, motivos e prazo",
   tituloSeo: "Demissão por justa causa: o que recebe e os motivos",
-  descricao: "As faltas do art. 482 da CLT, o que entra na rescisão, 10 dias pra empresa pagar, a carteira sem anotação desabonadora e 2 anos pra ir à Justiça.",
+  descricao: "Na justa causa você recebe o saldo de salário e as férias vencidas, e a empresa tem 10 dias pra pagar. Ponha o último dia do contrato e veja cada prazo.",
   resumo: "Na justa causa, a empresa encerra o contrato por uma falta do empregado que está na lista da CLT, no art. 482. Pelo Ministério do Trabalho, quem sai assim recebe o saldo de salário e as férias vencidas, e fica sem aviso prévio, 13º e férias proporcionais, saque e multa do FGTS e seguro-desemprego. A empresa tem 10 dias pra pagar. Quem discorda tem até 2 anos pra entrar na Justiça do Trabalho.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",

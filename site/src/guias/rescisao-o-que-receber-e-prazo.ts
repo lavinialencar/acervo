@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Rescisão de contrato CLT: o que eu recebo e qual o prazo",
   tituloSeo: "Rescisão CLT: o que receber em cada saída e o prazo",
-  descricao: "O que entra na rescisão em cada tipo de saída, o prazo de 10 dias pra empresa pagar e entregar os documentos e o aviso prévio de 30 a 90 dias.",
+  descricao: "O que entra na rescisão em cada tipo de saída e os 10 dias pra empresa pagar. Ponha o último dia do contrato e veja o dia limite do pagamento.",
   resumo: "O que você recebe depende de como o contrato terminou: dispensa sem justa causa, pedido de demissão, justa causa, acordo ou rescisão indireta. Em todos os casos, a empresa tem 10 dias, contados do fim do contrato, pra pagar e entregar os documentos.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
