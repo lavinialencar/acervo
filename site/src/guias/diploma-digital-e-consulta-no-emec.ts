@@ -23,7 +23,7 @@ export const guia: GuiaSite = {
   descricao: "Desde 1º/07/2025, o diploma de graduação do Sistema Federal de Ensino é digital. Como baixar, validar o arquivo e consultar o curso no e-MEC.",
   resumo: "As instituições do Sistema Federal de Ensino têm que emitir o diploma de graduação em formato digital desde 1º/07/2025. Aqui está o que ele é, onde baixar, como conferir e como saber se o curso é reconhecido pelo MEC.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-12-11",
   desenho: "diploma",
   tema: "documentos",
   pressa: [
@@ -48,7 +48,7 @@ export const guia: GuiaSite = {
           de: "Obrigatório só pro Sistema Federal de Ensino",
           titulo: "Obrigatório só no Sistema Federal de Ensino",
           prazo: "graduação: desde 1º/07/2025",
-          texto: "A obrigação é da instituição emitir, não de quem se formou. Vale pras instituições do Sistema Federal de Ensino: as universidades federais e as particulares reguladas pelo MEC. Na graduação, desde 1º/07/2025. No mestrado, no doutorado e na Residência em Saúde, desde 2/01/2026.",
+          texto: "A obrigação é da instituição emitir, não de quem se formou. Vale pras instituições do Sistema Federal de Ensino: as universidades federais e as particulares reguladas pelo MEC. Na graduação, desde 1º/07/2025. No mestrado, no doutorado e na Residência em Saúde, a Portaria MEC 929/2025 adiou a data de 2/01/2026: o prazo passou a ser de até 180 dias depois que o MEC publicar a atualização técnica do padrão do diploma digital.",
         },
         {
           titulo: "Se a instituição não cumprir, a falha é dela",
@@ -176,7 +176,7 @@ export const guia: GuiaSite = {
     { p: "O que é o XML do diploma digital?", r: "É o arquivo assinado com certificado digital ICP-Brasil e carimbo de tempo. É essa assinatura que dá validade ao diploma. O PDF, chamado RVDD, é a parte visual." },
     { p: "Como validar diploma digital?", r: "Pelo QR Code ou pelo código de validação que estão no PDF. Eles levam ao ambiente da instituição que emitiu o diploma. O verificador do MEC confere só a estrutura do XML." },
     { p: "Como consultar curso no e-MEC?", r: "Segundo orientação de terceiros, pela Consulta Avançada do e-MEC, buscando por instituição ou por curso de graduação. O detalhe mostra se o curso tem autorização, reconhecimento ou renovação de reconhecimento. O site bloqueou a nossa leitura, então não conferimos a tela." },
-    { p: "Toda faculdade é obrigada a emitir diploma digital?", r: "A obrigação é das instituições do Sistema Federal de Ensino: universidades federais e particulares reguladas pelo MEC. Na graduação, desde 1º/07/2025. No mestrado, no doutorado e na Residência em Saúde, desde 2/01/2026. Estaduais e municipais podem ter sistema próprio." },
+    { p: "Toda faculdade é obrigada a emitir diploma digital?", r: "A obrigação é das instituições do Sistema Federal de Ensino: universidades federais e particulares reguladas pelo MEC. Na graduação, desde 1º/07/2025. No mestrado, no doutorado e na Residência em Saúde, a Portaria MEC 929/2025 adiou a data de 2/01/2026: o prazo passou a ser de até 180 dias depois que o MEC publicar a atualização técnica do padrão do diploma digital. Estaduais e municipais podem ter sistema próprio." },
     { p: "Meu diploma de papel perdeu a validade?", r: "Não. A portaria do diploma digital não invalida diploma de papel já emitido e não dá prazo pra trocar." },
     { p: "Pedir o diploma digital cancela o de papel?", r: "Pelo relato de três universidades a uma reportagem, normalmente sim: a instituição anula o de papel e emite o digital no lugar. Não conferimos uma norma sobre isso." },
     { p: "Diploma digital precisa ser autenticado em cartório?", r: "Na portaria do MEC sobre o diploma digital não achamos exigência de autenticar em cartório. A validade jurídica dele vem da assinatura digital com certificado ICP-Brasil e carimbo de tempo, e quem recebe o diploma confere pelo código de validação ou pelo QR Code, que levam ao XML assinado." },
@@ -195,6 +195,8 @@ export const guia: GuiaSite = {
     "Cadastro, documentos e custo da Plataforma Carolina Bori: a página bloqueou a nossa leitura.",
     "Se existe norma do CNE pra especialização (pós lato sensu) feita fora do país.",
     "O FAQ do MEC sobre diploma digital: caiu num captcha de imagem e não foi lido.",
+    "Se o MEC já publicou o ato técnico que altera os Anexos I, II e III da Instrução Normativa SESU 1/2020, que dispara os 180 dias da pós-graduação: em 11/12/2026 a busca do Diário Oficial estava em manutenção e as páginas do MEC caíram em captcha.",
+    "O texto do verificador de diploma do MEC: em 11/12/2026 a página bloqueou a nossa leitura.",
   ],
   relacionados: ["perdi-meus-documentos", "segunda-via-de-certidao"],
 };

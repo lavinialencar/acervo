@@ -13,7 +13,7 @@ const P = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: 
 const GOV_CAC = P("gov.br, Emitir Certidão de Antecedentes Criminais (Polícia Federal)", "https://www.gov.br/pt-br/servicos/emitir-certidao-de-antecedentes-criminais");
 const PF = P("Polícia Federal, página Antecedentes Criminais", "https://www.gov.br/pf/pt-br/assuntos/antecedentes-criminais");
 const VALIDAR = P("gov.br, Validar Certidão de Antecedentes Criminais (Polícia Federal)", "https://www.gov.br/pt-br/servicos/validar-certidao-de-antecedentes-criminais");
-const CJF = P("Conselho da Justiça Federal, notícia da certidão unificada (27/06/2024)", "https://www.cjf.jus.br/cjf/noticias/2024/junho/cjf-lancara-sistema-de-certidao-unificada-da-justica-federal-durante-o-encontro-nacional-das-secoes-judiciarias");
+const CJF = P("Conselho da Justiça Federal, notícia da certidão unificada (27/06/2024)", "https://www.cjf.jus.br/cjf/2024/06/cjf-lancara-sistema-de-certidao-unificada-da-justica-federal-durante-o-encontro-nacional-das-secoes-judiciarias");
 const L12037 = P("Lei 12.037/2009, art. 6º", "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12037.htm");
 const L9051 = P("Lei 9.051/1995, arts. 1º e 2º", "https://www.planalto.gov.br/ccivil_03/leis/l9051.htm");
 const LEP = P("Lei 7.210/1984 (Lei de Execução Penal), art. 202", "https://www.planalto.gov.br/ccivil_03/leis/l7210.htm");
@@ -35,7 +35,7 @@ export const guia: GuiaSite = {
   descricao: "Sai de graça pela internet, na Polícia Federal, e vale 90 dias. Ponha a data de emissão e veja até quando vale. Com homônimo, leva até 15 dias.",
   resumo: "A certidão de antecedentes criminais da Polícia Federal sai de graça, pela internet, e vale 90 dias. Ela diz nada consta quando não há condenação definitiva no nome da pessoa. Ela não reúne tudo dos estados: a Justiça Estadual e a Justiça Federal têm certidões próprias.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "documentos",
   pressa: [

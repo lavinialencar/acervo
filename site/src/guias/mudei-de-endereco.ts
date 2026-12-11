@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   descricao: "Só o carro e o título de eleitor têm prazo na lei. Ponha a data da mudança e veja até quando avisar cada um, e quem mais avisar, da CNH ao CPF.",
   resumo: "Quase nada na mudança de endereço tem prazo em lei. O que tem é o carro e o título de eleitor. O resto é aviso que evita problema: notificação que vai pro endereço velho, carta que não chega.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-12-11",
   desenho: "casa",
   tema: "moradia",
   pressa: [

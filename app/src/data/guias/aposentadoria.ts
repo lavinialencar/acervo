@@ -37,10 +37,10 @@ export const guiaAposentadoria: Guia = {
       id: 'regras-de-transicao-quem-ja-contribuia-antes-de-2019',
       titulo: 'Regras de transição, quem já contribuía antes de 2019',
       tipoPrazo: 'legal',
-      descricao: 'Por pontos: 93 (mulher) ou 103 (homem) em 2026. Por idade mínima progressiva: 59 anos e 6 meses (mulher) ou 64 anos e 6 meses (homem) em 2026. Esses números sobem todo 1º de janeiro.',
+      descricao: 'Por pontos: 93 (mulher) ou 103 (homem) em 2026, e 94 ou 104 em 2027. Por idade mínima progressiva: 59 anos e 6 meses (mulher) ou 64 anos e 6 meses (homem) em 2026, e 60 ou 65 anos em 2027. Esses números sobem todo 1º de janeiro, até 100 e 105 pontos e até 62 e 65 anos.',
       fonte: 'EC 103/2019, arts. 15 e 16',
       url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-12-11',
     },
     {
       id: 'aposentadoria-por-incapacidade-permanente',

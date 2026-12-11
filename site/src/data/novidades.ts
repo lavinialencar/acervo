@@ -9,6 +9,14 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-11", tipo: "correcao",
+    slug: "correcoes-de-dezembro-titulo-de-eleitor-mei",
+    titulo: "Correções de dezembro: título de eleitor, MEI e mais",
+    resumo: "A Emenda 142 mudou os casos de suspensão dos direitos políticos, o Bolsa Família de dezembro saiu num dia só e o MEI muda em 2027.",
+    texto: "Na conferência de 11/12/2026, a gente reabriu as fontes oficiais e corrigiu o que mudou ou estava errado. A Emenda Constitucional 142, de 3/12/2026, pôs a prisão provisória entre os casos de suspensão dos direitos políticos. O Bolsa Família de dezembro foi pago a todas as famílias no dia 10. A partir de 2027, o MEI pode ter até 2 empregados, e a multa por informação errada na declaração anual sai da lei. Também corrigimos o prazo do primeiro pagamento da aposentadoria, os 15 anos de contribuição de quem já contribuía antes de 2019, a multa da empresa que não indica quem dirigia, o prazo do diploma digital na pós-graduação e a declaração de quem fecha o MEI entre janeiro e abril.",
+    guias: ["titulo-de-eleitor-tirar-e-regularizar", "bolsa-familia-quem-tem-direito", "virei-autonomo-mei-e-carne-leao", "declaracao-anual-do-mei-dasn-simei", "como-dar-entrada-na-aposentadoria", "direitos-da-gestante-e-pre-natal", "como-recorrer-de-multa", "diploma-digital-e-consulta-no-emec", "perdi-meus-documentos", "como-cancelar-plano-ou-assinatura", "mudei-de-endereco"],
+  },
+  {
     data: "2026-12-03", tipo: "novo",
     slug: "acao-de-despejo-e-declaracao-anual-do-mei",
     titulo: "Guias novos: ação de despejo e declaração anual do MEI",

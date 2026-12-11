@@ -145,3 +145,9 @@ Classificação: **legal** quanto ao prazo geral de 30+30 dias da Lei 9.784/1999
 - Regras específicas de aposentadoria especial (atividade de risco/insalubre) e de trabalhador rural: não pesquisadas, fora do escopo pedido para esta rodada.
 - Regras de transição para servidor público (RPPS): fora do escopo, este guia trata só do Regime Geral (RGPS).
 - Qualquer mudança de regra publicada depois de 18/11/2026 não está refletida aqui.
+
+## Conferência de 11/12/2026
+
+- EC 103/2019, art. 18: quem já era filiado antes da emenda se aposenta por idade com 15 anos de contribuição, homem ou mulher. Os 20 anos do homem são do art. 19, pra quem se filiou depois de 13/11/2019. Cuidado e FAQ corrigidos.
+- Lei 8.213, art. 41-A, § 5º (redação da Lei 11.665/2008, texto riscado tirado antes de ler): o primeiro pagamento sai em até 45 dias da apresentação da documentação, não da aprovação. Cuidado corrigido.
+- EC 103, arts. 15, § 1º, e 16, § 1º: em 2027 são 94 e 104 pontos e 60 e 65 anos. Os valores de 2027 entraram ao lado dos de 2026.

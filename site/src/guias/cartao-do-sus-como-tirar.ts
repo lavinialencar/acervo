@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "O CPF virou o número do cartão do SUS. A 2ª via digital sai no app Meu SUS Digital; o cartão novo e o impresso, na unidade de saúde. Passo a passo.",
   resumo: "O Cartão Nacional de Saúde, o cartão do SUS, passou a usar o CPF como número principal. A versão digital fica no app Meu SUS Digital. Cartão novo, correção de dado e cartão impresso são feitos na unidade de saúde.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "coracao",
   tema: "saude",
   pressa: [
@@ -133,6 +133,7 @@ export const guia: GuiaSite = {
   naoVerificado: [
     "Lista nacional fechada de documentos pro cartão novo: não achamos. O Ministério fala em documentos pessoais e comprovante de endereço.",
     "Se dá pra imprimir o cartão sozinho a partir do app: as páginas lidas não dizem.",
+    "A notícia do Ministério da Saúde de 19/09/2025 sobre estrangeiros em trânsito sem CPF: na conferência de 11/12/2026 não achamos de novo o endereço dela. A de 16/09/2025, lida, fala só em estrangeiros, indígenas e ribeirinhos identificados pelo CNS.",
     "O prazo de 1 ano do cadastro temporário está numa notícia do Ministério de 2025, não nas portarias lidas.",
     "Nível da conta gov.br pra editar dados no app: uma página do Ministério fala em ouro; a do serviço no gov.br aceita bronze, prata ou ouro.",
     "Horário, agendamento e documentos que cada município pede pro cadastro.",

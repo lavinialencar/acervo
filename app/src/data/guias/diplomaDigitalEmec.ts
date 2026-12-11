@@ -28,10 +28,10 @@ export const guiaDiplomaDigitalEmec: Guia = {
       titulo: 'Obrigatório só pro Sistema Federal de Ensino',
       tipoPrazo: 'regulamento',
       descricao:
-        'A obrigação é da instituição emitir, não da pessoa formada. Vale pra instituições do Sistema Federal de Ensino (universidades federais e privadas reguladas pelo MEC): graduação desde 1º/07/2025, pós-graduação stricto sensu e Residência em Saúde desde 2/01/2026.',
-      fonte: 'Portaria MEC nº 70/2025, art. 14',
-      url: 'https://abmes.org.br/arquivos/legislacoes/Portaria-mec-070-2025-01-24.pdf',
-      consultadoEm: '2026-11-18',
+        'A obrigação é da instituição emitir, não da pessoa formada. Vale pra instituições do Sistema Federal de Ensino (universidades federais e privadas reguladas pelo MEC): graduação desde 1º/07/2025. Na pós-graduação stricto sensu e na Residência em Saúde, a Portaria MEC 929/2025 adiou a data de 2/01/2026: o prazo passou a ser de até 180 dias depois que o MEC publicar a atualização técnica do padrão do diploma digital.',
+      fonte: 'Portaria MEC nº 70/2025, art. 14, e Portaria MEC nº 929/2025 (DOU de 31/12/2025, cópia da ABMES)',
+      url: 'https://abmes.org.br/arquivos/legislacoes/Portaria-mec-929-2025-12-30.pdf',
+      consultadoEm: '2026-12-11',
     },
     {
       id: 'como-acessar-o-seu-diploma-digital',

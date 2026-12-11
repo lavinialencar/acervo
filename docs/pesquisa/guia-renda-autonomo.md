@@ -115,3 +115,9 @@ Fonte: [gov.br/fazenda, notícia "Receita Federal anuncia regras para declaraç�
 ## Próximo passo
 
 Reabrir a Instrução Normativa RFB 2.312/2026 diretamente (in.gov.br ou normas.receita.fazenda.gov.br com uma ferramenta que execute JavaScript, já que o acesso simples não carregou o texto) pra confirmar artigo por artigo os critérios de obrigatoriedade e promover essa parte de "resumo oficial" pra "texto da norma lido". Tentar de novo a página gov.br/mei em outro horário, caso o desafio anti-robô não apareça sempre. Buscar uma IN ou lei federal que nomeie o RPA, se existir, antes de decidir como o app vai descrever esse recibo.
+
+## Conferência de 11/12/2026
+
+- LC 238/2026 lida no Planalto: o art. 18-C da LC 123, na nova redação, permite ao MEI "até 2 (dois) empregados" com salário mínimo ou piso, com efeito em 1º/01/2027 (art. 10, II). A condição dos orçamentos do art. 3º vale só pros limites de receita. Ajustados o passo do limite, a FAQ do nome sujo e o passo do app.
+- LC 238/2026, art. 2º, parágrafo único: quem abrir o MEI em 2027 tem limite de R$ 9.166,67 por mês no primeiro ano, com a condição do art. 3º. Passo do primeiro ano ajustado.
+- O endereço gov.br/mei/pt-br redireciona pro Portal do Empreendedor em https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/pt-br. Link trocado.

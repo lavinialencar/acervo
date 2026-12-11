@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   descricao: "Faltou na eleição? A justificativa vai até 60 dias depois do turno. Ponha a data e veja o prazo, como tirar o título e o que trava sem quitação.",
   resumo: "O título é pedido à Justiça Eleitoral, pela internet ou no cartório eleitoral. Quem é obrigado a votar e faltou justifica ou paga a multa. Sem isso, fica sem quitação e não consegue, por exemplo, tirar passaporte ou tomar posse em concurso.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-11",
   desenho: "urna",
   tema: "documentos",
   pressa: [
@@ -117,7 +117,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "Como regularizar título de eleitor cancelado?", r: "Segundo a Agência Brasil, pelo Autoatendimento Eleitoral, no portal do TSE, ou num cartório eleitoral. O serviço voltou em 3 de novembro de 2026, com a reabertura do cadastro. Não conseguimos abrir as páginas do TSE pra conferir o passo a passo." },
-    { p: "Como regularizar título de eleitor por não votar?", r: "Justificando a falta em até 60 dias depois de cada turno, com documento que comprove o motivo, ou pagando a multa. Pra eleição de 2026, a Agência Senado informa os prazos de 3 de dezembro de 2026 (1º turno) e 8 de janeiro de 2027 (2º turno)." },
+    { p: "Como regularizar título de eleitor por não votar?", r: "Justificando a falta em até 60 dias depois de cada turno, com documento que comprove o motivo, ou pagando a multa. Pra eleição de 2026, o prazo pra justificar o 1º turno acabou em 3 de dezembro de 2026: quem faltou e não justificou regulariza pagando a multa. O do 2º turno vai até 8 de janeiro de 2027, segundo a Agência Senado." },
     { p: "Título de eleitor cancelado por biometria: o que fazer?", r: "O Código Eleitoral manda cancelar o título de quem não se apresenta à revisão do eleitorado da sua zona. A regularização, segundo a Agência Brasil, é pedida no Autoatendimento Eleitoral ou no cartório. Não conseguimos abrir as páginas do TSE sobre a revisão com biometria." },
     { p: "Título de eleitor suspenso: o que significa?", r: "Não conseguimos abrir a explicação do TSE sobre a situação \"suspenso\". A Constituição diz em que casos os direitos políticos são suspensos ou perdidos, como a condenação criminal definitiva, enquanto durarem os efeitos." },
     { p: "Dá pra tirar título de eleitor online?", r: "Segundo a Agência Brasil, sim: pelo Autoatendimento Eleitoral, no portal do TSE, preenchendo o requerimento e anexando os documentos. Em alguns casos, a Justiça Eleitoral pede que a pessoa vá ao cartório." },

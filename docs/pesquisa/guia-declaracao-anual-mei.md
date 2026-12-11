@@ -50,3 +50,9 @@ Como li:
 - A nova redação do art. 38 da LC 123 dada pela LC 214/2025 e a data em que vale: uma consolidação de terceiro (Legjur) diz que vale a partir de 01/01/2027, referida ao art. 25-B, com revogação do inciso II e do § 6º e mínimo de R$ 50 no § 3º. `[terceiro]`, não usado no guia.
 - Se o CNPJ fica inapto por falta da declaração: a norma de inaptidão da Receita não foi lida.
 - Regras da reforma tributária (IBS e CBS) pro MEI a partir de 2027.
+
+## Conferência de 11/12/2026
+
+- Resolução CGSN 140/2018 lida no texto compilado do sistema de normas da Receita (https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278, alterações até a CGSN 198/2026): art. 109, caput (último dia de maio), art. 109, § 1º, I (baixa no primeiro quadrimestre: até o último dia de junho), art. 117 (R$ 50 sem redução) e art. 118 (2% ao mês, até 20%, mínimo de R$ 50, redução à metade ou a 75%). O guia batia em tudo, menos na baixa.
+- Baixa: são 4 meses (primeiro quadrimestre). A página do serviço no gov.br que fala em 3 meses está desatualizada. Passo e FAQ trocados; saíram do naoVerificado o item da resolução e o dos 3 ou 4 meses.
+- LC 214/2025 lida no Planalto: o art. 517 reescreve o art. 38 da LC 123 a partir de 1º/01/2027, só pro MEI (2% ao mês, até 20%, mínimo de R$ 50 no novo § 3º; as reduções do § 2º ficam). O art. 542, XXXVI, h, revoga o inciso II (R$ 100 por grupo de 10 informações) e o § 6º; efeito pelo art. 544, III, na redação da LC 227/2026. Passo novo na seção da multa. Saiu do naoVerificado o item da LC 214; entrou o de saber se a Receita continua aplicando os R$ 100 da CGSN 140, art. 118, II, em 2027.

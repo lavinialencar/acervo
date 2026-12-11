@@ -66,3 +66,7 @@ Fontes reconferidas em 18/11/2026:
 ## Próximo passo
 
 Tentar de novo, com outra ferramenta ou em pedaços menores, abrir o ADCT art. 10 direto no Planalto pra fechar o único dispositivo legal citado neste guia que ainda não é `[li na fonte]`. Depois, buscar a página oficial do Ministério da Saúde sobre a Rede Alyne (fora do domínio que a ferramenta recusou) pra resolver a dúvida das 6 x 7 consultas.
+
+## Conferência de 11/12/2026
+
+- A Lei 14.737/2023 reescreveu o art. 19-J da Lei 8.080: hoje ele trata do acompanhante maior de idade em consulta, exame e procedimento, em unidade pública ou privada. O texto da Lei 11.108/2005 sobre o parto aparece riscado no Planalto. O direito da gestante e da parturiente a 1 acompanhante no pré-natal, no trabalho de parto e no pós-parto imediato está no ECA, art. 8º, § 6º. Passo do app e do site trocados, com a fonte nova. A nota de 18/11/2026 acima, que cita a Lei 11.108 como fonte vigente, fica como histórico.

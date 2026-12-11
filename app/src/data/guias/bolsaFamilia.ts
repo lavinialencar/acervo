@@ -287,12 +287,12 @@ export const guiaBolsaFamilia: Guia = {
     },
     {
       id: "dezembro-de-2026-dias-10-11-e-14",
-      titulo: "Dezembro de 2026: dias 10, 11 e 14",
+      titulo: "Dezembro de 2026: todos no dia 10",
       tipoPrazo: "regulamento",
-      descricao: "Por um calendário extraordinário do MDS pra outubro, novembro e dezembro de 2026, por causa do risco do El Niño, em dezembro recebe quem tem NIS final 1 no dia 10, final 2 no dia 11 e finais 3 a 0 no dia 14. Em cidade com emergência ou calamidade reconhecida, as famílias abrangidas recebem no primeiro dia.",
-      fonte: "MDS, Informe Bolsa Família nº 133 (19/10/2026), sobre a Portaria MDS 1.221/2026",
-      url: "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/informes/2026/informe_bolsa_familia_n_133.pdf",
-      consultadoEm: "2026-11-29",
+      descricao: "O MDS tinha um calendário extraordinário pra outubro, novembro e dezembro de 2026, por causa do risco do El Niño. Em dezembro, a Portaria MDS 1.232/2026 unificou o pagamento: todas as famílias receberam no dia 10/12/2026, qualquer que seja o final do NIS. A parcela fica disponível pra saque ou movimentação por 180 dias.",
+      fonte: "MDS, Informe Bolsa Família nº 135 (07/12/2026), sobre a Portaria MDS 1.232/2026",
+      url: "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/informes/2026/informe_bolsa_familia_n_135.pdf",
+      consultadoEm: "2026-12-11",
     },
     {
       id: "fora-disso-ultimos-10-dias-uteis-do-mes",

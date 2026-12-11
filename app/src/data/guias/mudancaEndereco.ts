@@ -39,9 +39,9 @@ export const guiaMudancaEndereco: Guia = {
       tipoPrazo: 'legal',
       descricao:
         'Deixar de atualizar o cadastro do veículo ou da CNH é infração leve, multa de R$ 88,38. O CTB não fixa um número de dias específico pra CNH, só pro veículo.',
-      fonte: 'CTB, arts. 241 e 258, I',
+      fonte: 'CTB, arts. 241 e 258, IV',
       url: 'http://www.planalto.gov.br/ccivil_03/leis/l9503.htm',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-12-11',
     },
     {
       id: 'notificacao-vale-mesmo-com-endereco-velho',

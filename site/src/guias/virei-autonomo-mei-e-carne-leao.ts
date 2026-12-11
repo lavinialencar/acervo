@@ -7,9 +7,9 @@ import type { GuiaSite } from "../data/tipos";
 import { guiaRendaAutonomo as app } from "../../../app/src/data/guias/rendaAutonomo";
 
 const LC123 = { nome: "LC 123/2006, art. 18-A", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm", consultadoEm: "2026-11-18", status: "lido" as const };
-const LC238 = { nome: "LC 238/2026, que altera o art. 18-A da LC 123/2006", url: "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm", consultadoEm: "2026-11-18", status: "lido" as const };
+const LC238 = { nome: "LC 238/2026, que altera o art. 18-A da LC 123/2006", url: "https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm", consultadoEm: "2026-12-11", status: "lido" as const };
 const RECEITA_CARNE = { nome: "Receita Federal, pagamento do carnê-leão", url: "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao" };
-const PORTAL_MEI = { nome: "Portal do Empreendedor (gov.br/mei)", url: "https://www.gov.br/mei/pt-br" };
+const PORTAL_MEI = { nome: "Portal do Empreendedor, no gov.br", url: "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/pt-br" };
 
 export const guia: GuiaSite = {
   slug: "virei-autonomo-mei-e-carne-leao",
@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "Carnê-leão até o último dia útil do mês seguinte e INSS até o dia 15. Cada prazo do autônomo, com a lei, e o que muda se você abrir MEI.",
   resumo: "Quem passa a receber como autônomo ganha algumas obrigações todo mês e uma por ano. Aqui estão elas, com o prazo de cada uma, e o que muda se você abrir MEI.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-18",
+  conferidoEm: "2026-12-11",
   desenho: "pasta",
   tema: "imposto",
   pressa: [
@@ -67,12 +67,12 @@ export const guia: GuiaSite = {
       titulo: "Se você abrir MEI",
       intro: "O MEI é uma empresa, com CNPJ, no Simples Nacional. O autônomo sem CNPJ continua pessoa física. O Acervo não diz qual caminho é melhor: mostra só as regras de cada um.",
       passos: [
-        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI em 2026", texto: "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. O MEI também não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado." },
+        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI em 2026", texto: "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. O MEI também não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado. A partir de 1º de janeiro de 2027, pode ter até 2, cada um ganhando um salário mínimo ou o piso da categoria." },
         {
           titulo: "No ano em que abre, o teto é por mês",
-          texto: "No primeiro ano, o limite é de R$ 6.750,00 por mês de atividade. Mês começado conta como mês inteiro.",
+          texto: "No primeiro ano, o limite é de R$ 6.750,00 por mês de atividade pra quem abriu em 2026. Pra quem abrir em 2027, a lei prevê R$ 9.166,67 por mês, com a mesma condição dos orçamentos do teto de R$ 110 mil. Mês começado conta como mês inteiro.",
           tipoPrazo: "legal",
-          fonte: { ...LC123, nome: "LC 123/2006, art. 18-A, §§ 1º e 2º" },
+          fonte: { ...LC238, nome: "LC 123/2006, art. 18-A, §§ 1º e 2º; LC 238/2026, arts. 2º, parágrafo único, e 3º" },
         },
         {
           titulo: "O teto sobe em 2027 e em 2028",
@@ -131,7 +131,7 @@ export const guia: GuiaSite = {
   faq: [
     { p: "Como abrir MEI pelo gov?", r: "Pelo Portal do Empreendedor, no gov.br. Segundo orientação de terceiros, o CNPJ e o certificado do MEI saem no mesmo ato. A página oficial bloqueou a nossa leitura, então o passo a passo confira lá." },
     { p: "Abrir MEI é de graça?", r: "Não conferimos. A página oficial do MEI bloqueou a nossa leitura. Confira direto no Portal do Empreendedor." },
-    { p: "Nome sujo pode abrir MEI?", r: "Os requisitos do MEI publicados pelo Comitê Gestor do Simples Nacional incluem faturar até o teto, exercer atividade permitida, ter um só estabelecimento, não participar de outra empresa como titular, sócio ou administrador e ter no máximo 1 empregado. Estar com o nome num cadastro de proteção ao crédito não aparece nessa lista." },
+    { p: "Nome sujo pode abrir MEI?", r: "Os requisitos do MEI publicados pelo Comitê Gestor do Simples Nacional incluem faturar até o teto, exercer atividade permitida, ter um só estabelecimento, não participar de outra empresa como titular, sócio ou administrador e ter no máximo 1 empregado (2 a partir de 1º de janeiro de 2027, pela LC 238/2026). Estar com o nome num cadastro de proteção ao crédito não aparece nessa lista." },
     { p: "Autônomo sem CNPJ paga imposto de renda?", r: "Paga pelo carnê-leão, quando recebe de pessoa física ou do exterior sem imposto retido. Vence no último dia útil do mês seguinte. Até R$ 5.000,00 de rendimento tributável no mês, não há imposto." },
     { p: "Imposto de renda autônomo: como declarar?", r: "Durante o ano, pelo carnê-leão mensal. Na declaração anual, a renda de autônomo entra no rendimento tributável: em 2026, quem passou de R$ 35.584,00 no ano anterior era obrigado a declarar." },
     { p: "Autônomo é obrigado a pagar INSS?", r: "Sim. Quem trabalha por conta própria é segurado obrigatório, como contribuinte individual, e paga até o dia 15 do mês seguinte." },
