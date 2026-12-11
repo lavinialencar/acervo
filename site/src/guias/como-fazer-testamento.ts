@@ -17,7 +17,7 @@ export const guia: GuiaSite = {
   app,
   pergunta: "Como fazer testamento",
   tituloSeo: "Como fazer testamento em vida: formas, testemunhas e regras",
-  descricao: "Público, cerrado ou particular: cada forma de testamento tem testemunhas e regras próprias. Quem pode fazer, a parte dos herdeiros e como achar um.",
+  descricao: "Público, cerrado ou particular: cada forma de testamento tem testemunhas e regras próprias. Quem pode fazer, a parte dos herdeiros e como saber se há um.",
   resumo: "Testamento pode ser feito no cartório ou escrito pela própria pessoa, mas cada forma tem exigências da lei. Aqui estão quem pode fazer, as três formas, as testemunhas, a parte que fica reservada à família e como descobrir se alguém deixou testamento.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
