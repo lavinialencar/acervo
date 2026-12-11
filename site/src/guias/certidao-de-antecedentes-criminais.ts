@@ -32,7 +32,7 @@ export const guia: GuiaSite = {
   categoria: "documentos-e-golpe",
   pergunta: "Certidão de antecedentes criminais: como tirar, validade e homônimo",
   tituloSeo: "Certidão de antecedentes criminais: como tirar e validade",
-  descricao: "Sai de graça pela internet, na Polícia Federal, e vale 90 dias. Ponha a data de emissão e veja até quando a sua vale. Homônimo, estado e Justiça Federal.",
+  descricao: "Sai de graça pela internet, na Polícia Federal, e vale 90 dias. Ponha a data de emissão e veja até quando vale. Com homônimo, leva até 15 dias.",
   resumo: "A certidão de antecedentes criminais da Polícia Federal sai de graça, pela internet, e vale 90 dias. Ela diz nada consta quando não há condenação definitiva no nome da pessoa. Ela não reúne tudo dos estados: a Justiça Estadual e a Justiça Federal têm certidões próprias.",
   publicadoEm: "2026-11-29",
   conferidoEm: "2026-11-29",
