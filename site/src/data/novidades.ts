@@ -9,6 +9,14 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-14", tipo: "novo",
+    slug: "guia-novo-contrato-de-experiencia",
+    titulo: "Guia novo: contrato de experiência",
+    resumo: "Até 90 dias com uma prorrogação, quem paga o quê na saída antes da data e o que se recebe no fim.",
+    texto: "O contrato de experiência dura no máximo 90 dias e só pode ser prorrogado uma vez, pela CLT. O guia novo mostra o que acontece quando a empresa ou o empregado encerra antes da data, o que se recebe no fim (férias e 13º proporcionais, saque do FGTS e pagamento em até 10 dias), a regra do contrato novo em até 6 meses e o que as súmulas do TST dizem sobre gravidez e acidente no contrato com prazo.",
+    guias: ["contrato-de-experiencia-prazo-e-direitos"],
+  },
+  {
     data: "2026-12-11", tipo: "correcao",
     slug: "correcoes-de-dezembro-titulo-de-eleitor-mei",
     titulo: "Correções de dezembro: título de eleitor, MEI e mais",
