@@ -69,3 +69,8 @@ Bloqueios e o que não abri:
 - O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026: li as respostas da Receita que citam cada artigo, não a IN publicada (ver bloqueios acima).
 - A situação do CPF de quem era obrigado e não declarou: não li norma sobre isso nesta rodada.
 - A Declaração Anual do MEI (DASN-Simei), que é da empresa e não da pessoa física: não li nesta rodada.
+
+## Conferência de 14/12/2026 (itens de 2027)
+
+- Receita Federal, notícias de dezembro de 2026 (https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro): nenhuma instrução normativa da declaração de 2027 até 14/12/2026. A de 2026 (IN RFB 2.312/2026) saiu em 16/03/2026.
+- Texto do guia: a data de "não achamos até" passou de 29/11/2026 pra 14/12/2026. Título e descrição sem mudança (teste de SEO).

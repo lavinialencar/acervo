@@ -96,3 +96,8 @@ Fontes abertas:
 - Outros descontos no 13º (pensão alimentícia, contribuição sindical, empréstimo consignado): não li norma.
 - Se o pagamento em parcela única é permitido: a lei descreve o adiantamento entre fevereiro e novembro e o restante até 20 de dezembro; não achei norma nem página oficial que fale em parcela única.
 - Valor do 13º, do imposto e do INSS de cada pessoa: regra lida, o guia não calcula.
+
+## Conferência de 14/12/2026 (itens de 2027)
+
+- Previdência Social, notícias de dezembro de 2026 (https://www.gov.br/previdencia/pt-br/noticias/2026/dezembro), e INSS, notícias (https://www.gov.br/inss/pt-br/noticias): nenhum decreto de antecipação do abono anual de 2027 até 14/12/2026. Em 2026, o decreto saiu em março.
+- Texto do guia: a data de "não achamos até" passou de 29/11/2026 pra 14/12/2026. Título e descrição sem mudança (teste de SEO).
