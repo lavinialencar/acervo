@@ -92,3 +92,8 @@ Sim. A EC 135, de 20/12/2024, em vigor na publicação (art. 4º), reescreveu o 
 ## Conferência de 11/12/2026
 
 - O Portal do FAT está com o certificado vencido. Os 13 links da Resolução Codefat/MTE 1.032/2025 foram trocados pelo Manual do Empregador do MTE no gov.br, que traz a resolução inteira no anexo (o PDF cita a 1.032 dezoito vezes).
+
+## Atualização de 14/12/2026
+
+- Ministério do Trabalho e Emprego, notícia de 09/12/2026 (atualizada em 12/12/2026), https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores: calendário do abono de 2027 (ano-base 2025), limite de remuneração média de R$ 2.874,00, consulta a partir de 5 de fevereiro, saque até 30/12/2027. Datas: janeiro 15/02/2027; fevereiro 15/03; março e abril 15/04; maio e junho 17/05; julho e agosto 15/06; setembro e outubro 15/07; novembro e dezembro 16/08/2027 (dia 15 que cai em fim de semana passa pro dia útil seguinte, como manda o art. 15 da Res. Codefat/MTE 1.032/2025).
+- Saíram do naoVerificado os dois itens do limite e da página oficial do calendário de 2027. Título e descrição da página não mudaram (teste de SEO até 08/01/2027).

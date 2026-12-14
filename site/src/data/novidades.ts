@@ -9,6 +9,14 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-14", tipo: "prazo",
+    slug: "pis-2027-calendario-do-abono-salarial",
+    titulo: "Calendário do PIS 2027: abono começa em 15 de fevereiro",
+    resumo: "Paga o trabalho de 2025 a quem recebeu média de até R$ 2.874,00, de 15/02 a 16/08/2027, pelo mês de nascimento.",
+    texto: "O Ministério do Trabalho divulgou em 09/12/2026 o calendário do abono salarial de 2027. Ele paga o ano-base 2025 a quem recebeu remuneração média de até R$ 2.874,00 naquele ano. Nascidos em janeiro recebem em 15/02/2027, e nascidos em novembro e dezembro, em 16/08/2027. A consulta abre em 5 de fevereiro, e o saque vai até 30/12/2027. O guia do abono traz a data de cada mês.",
+    guias: ["abono-salarial-pis-quem-tem-direito"],
+  },
+  {
     data: "2026-12-14", tipo: "novo",
     slug: "guia-novo-contrato-de-experiencia",
     titulo: "Guia novo: contrato de experiência",
