@@ -136,7 +136,7 @@ export const guia: GuiaSite = {
     { titulo: "Em 2026, o dia 20 de dezembro é domingo", texto: "A lei diz só \"até o dia 20 de dezembro\". A gente não achou norma que diga o que muda quando esse dia cai em fim de semana." },
     { titulo: "A lei fala em duas parcelas", texto: "A lei descreve o adiantamento entre fevereiro e novembro e o restante até 20 de dezembro. A gente não achou norma nem página oficial que fale em parcela única." },
     { titulo: "Justa causa fica de fora", texto: "O decreto do 13º manda pagar o proporcional em todo fim de contrato, menos na demissão por [justa causa](/guias/demissao-por-justa-causa)." },
-    { titulo: "O abono do INSS de 2026 já foi pago", texto: "Em 2026, o abono anual saiu com os benefícios de abril e maio. Pra 2027, a gente não achou decreto de antecipação até 29/11/2026." },
+    { titulo: "O abono do INSS de 2026 já foi pago", texto: "Em 2026, o abono anual saiu com os benefícios de abril e maio. Pra 2027, a gente não achou decreto de antecipação até 14/12/2026." },
   ],
   faq: [
     { p: "13º salário: quando cai?", r: "A 1ª parcela cai entre fevereiro e novembro, no mês que a empresa escolher. A 2ª, até 20 de dezembro. Quem pede em janeiro recebe a 1ª junto com as [férias](/guias/ferias-clt-regras-e-prazos)." },
@@ -152,7 +152,7 @@ export const guia: GuiaSite = {
   naoVerificado: [
     "O que muda quando o dia 20 de dezembro cai em fim de semana: não achamos norma nem página oficial.",
     "Se o 13º pode ser pago em parcela única: não achamos norma nem página oficial sobre isso.",
-    "Antecipação do abono anual do INSS em 2027: depende de decreto, que não achamos até 29/11/2026.",
+    "Antecipação do abono anual do INSS em 2027: depende de decreto, que não achamos até 14/12/2026.",
     "Regra do servidor público, do trabalhador avulso e do temporário.",
     "Valor da multa em reais: a lei fala em BTN, índice que não existe mais, e não lemos a conversão.",
     "Outros descontos no 13º, como pensão alimentícia e empréstimo consignado.",
