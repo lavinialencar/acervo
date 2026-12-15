@@ -122,17 +122,7 @@ export function SincronizacaoScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.topo}>
-        <View style={styles.desenho}>
-          <Desenho nome="celular" tamanho={120} />
-        </View>
-        <Text style={styles.titulo}>{semViuva('Os mesmos prazos em mais de um aparelho.')}</Text>
-        {modo !== 'escolher_entrar' ? (
-          <Text style={styles.explicacao}>
-            {semViuva('Opcional e pago. Sem isso, o Acervo continua funcionando neste aparelho, sem conta e sem internet.')}
-          </Text>
-        ) : null}
-
+      <View style={styles.palco}>
         {modo === 'pareado' && codigoGerado ? (
           <View style={styles.cartaoCodigo}>
             <Text style={styles.cartaoCodigoRotulo}>Mostre esse código pro outro aparelho</Text>
@@ -143,8 +133,19 @@ export function SincronizacaoScreen() {
               {semViuva('Guarde esse código: sem ele, ninguém recupera o acesso à sincronização.')}
             </Text>
           </View>
-        ) : null}
+        ) : (
+          <View style={styles.dupla} accessibilityRole="image" accessibilityLabel="Dois celulares com os mesmos prazos">
+            <View style={styles.celularAtras}>
+              <Desenho nome="celular" tamanho={190} />
+            </View>
+            <View style={styles.celularFrente}>
+              <Desenho nome="celular" tamanho={190} />
+            </View>
+          </View>
+        )}
       </View>
+
+      <Text style={styles.titulo}>{semViuva('Os mesmos prazos em mais de um aparelho.')}</Text>
 
       <View style={styles.rodape}>
         {modo === 'nao_pareado' ? (
@@ -198,9 +199,12 @@ export function SincronizacaoScreen() {
           </>
         ) : null}
 
-        <Pressable accessibilityRole="link" style={styles.linkPe} onPress={() => Linking.openURL(URL_PRIVACIDADE)}>
-          <Text style={styles.privacidade}>Política de privacidade</Text>
-        </Pressable>
+        <Text style={styles.pe}>
+          {'Opcional e pago, sem conta. '}
+          <Text accessibilityRole="link" style={styles.privacidade} onPress={() => Linking.openURL(URL_PRIVACIDADE)}>
+            Privacidade
+          </Text>
+        </Text>
       </View>
     </View>
   );
@@ -208,16 +212,18 @@ export function SincronizacaoScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 },
-  topo: { flex: 1, justifyContent: 'flex-end', gap: 12, paddingBottom: 28 },
-  desenho: { marginLeft: -8, marginBottom: 4 },
-  titulo: { fontSize: 26, lineHeight: 30, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.4 },
-  explicacao: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2, maxWidth: 340 },
+  palco: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  dupla: { width: 260, height: 210 },
+  celularAtras: { position: 'absolute', left: 0, top: 0, opacity: 0.35, transform: [{ rotate: '-8deg' }] },
+  celularFrente: { position: 'absolute', right: 0, top: 18, transform: [{ rotate: '6deg' }] },
+  titulo: { fontSize: 28, lineHeight: 32, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5, marginBottom: 20 },
+  pe: { fontSize: 12, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center', marginTop: 4 },
   rodape: { gap: 12 },
   opcao: { gap: 6 },
   etiqueta: { alignSelf: 'center', fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.no },
   linkPe: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   linkPeTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
-  privacidade: { color: cor.fraco, fontFamily: fonte.regular, fontSize: 12, textDecorationLine: 'underline' },
+  privacidade: { textDecorationLine: 'underline' },
   input: { borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   botaoPrimario: botaoPadrao,
   botaoPrimarioTexto: botaoPadraoTexto,
