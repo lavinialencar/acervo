@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator, Linking } from 'react-native';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -10,7 +10,18 @@ import {
   desparear,
 } from '../sync/clienteSync';
 import { atualizarAvisos } from '../avisos';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { lerConfig, salvarConfig } from '../db';
+import { Desenho } from '../components/Desenhos';
+import { semViuva } from '../logic/texto';
+import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '../theme/tokens';
+
+// Desde 14/12/2026, no padrão do reel de tela de entrada (helvio.dev, 13/12):
+// desenho de verdade em cima, nada de texto de bastidor, as ações embaixo ao
+// alcance do polegar, a etiqueta "você entrou assim da última vez" e o link
+// de privacidade no pé. O Acervo não tem conta: esta é a única tela de entrar.
+const CHAVE_ULTIMO_JEITO = 'sync_ultimo_jeito';
+type Jeito = 'primeiro' | 'codigo';
+const URL_PRIVACIDADE = 'https://acervodocs.com/privacidade';
 
 type Modo = 'carregando' | 'nao_pareado' | 'escolher_entrar' | 'pareado';
 
@@ -20,10 +31,18 @@ export function SincronizacaoScreen() {
   const [codigoDigitado, setCodigoDigitado] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [ultimoResultado, setUltimoResultado] = useState<string | null>(null);
+  const [ultimoJeito, setUltimoJeito] = useState<Jeito | null>(null);
 
   const checar = useCallback(async () => {
+    const jeito = await lerConfig(CHAVE_ULTIMO_JEITO);
+    setUltimoJeito(jeito === 'primeiro' || jeito === 'codigo' ? jeito : null);
     setModo((await estaPareado()) ? 'pareado' : 'nao_pareado');
   }, []);
+
+  async function lembrarJeito(jeito: Jeito) {
+    setUltimoJeito(jeito);
+    await salvarConfig(CHAVE_ULTIMO_JEITO, jeito);
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -36,6 +55,7 @@ export function SincronizacaoScreen() {
     try {
       const { codigoParaCompartilhar } = await parearComoPrimeiroAparelho();
       setCodigoGerado(codigoParaCompartilhar);
+      await lembrarJeito('primeiro');
       setModo('pareado');
     } catch (e) {
       alerta('Não deu', (e as Error).message);
@@ -49,6 +69,7 @@ export function SincronizacaoScreen() {
     try {
       await parearComCodigo(codigoDigitado);
       setCodigoDigitado('');
+      await lembrarJeito('codigo');
       setModo('pareado');
     } catch (e) {
       alerta('Código não funcionou', (e as Error).message);
@@ -96,77 +117,107 @@ export function SincronizacaoScreen() {
     );
   }
 
+  const etiqueta = (jeito: Jeito) =>
+    ultimoJeito === jeito ? <Text style={styles.etiqueta}>Você entrou assim da última vez</Text> : null;
+
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>Sincronização entre aparelhos</Text>
-      <Text style={styles.explicacao}>
-        O Acervo funciona sozinho, sem conta e sem internet. Sincronizar é opcional e pago (ver a
-        ficha de loja): deixa a mesma pendência aparecendo em mais de um aparelho da família.
-      </Text>
-
-      {modo === 'nao_pareado' ? (
-        <View style={styles.bloco}>
-          <Pressable style={styles.botaoPrimario} onPress={serPrimeiroAparelho} disabled={ocupado}>
-            <Text style={styles.botaoPrimarioTexto}>Sou o primeiro aparelho</Text>
-          </Pressable>
-          <Pressable style={styles.botaoSecundario} onPress={() => setModo('escolher_entrar')} disabled={ocupado}>
-            <Text style={styles.botaoSecundarioTexto}>Já tenho um código</Text>
-          </Pressable>
+      <View style={styles.topo}>
+        <View style={styles.desenho}>
+          <Desenho nome="celular" tamanho={120} />
         </View>
-      ) : null}
+        <Text style={styles.titulo}>{semViuva('Os mesmos prazos em mais de um aparelho.')}</Text>
+        {modo !== 'escolher_entrar' ? (
+          <Text style={styles.explicacao}>
+            {semViuva('Opcional e pago. Sem isso, o Acervo continua funcionando neste aparelho, sem conta e sem internet.')}
+          </Text>
+        ) : null}
 
-      {modo === 'escolher_entrar' ? (
-        <View style={styles.bloco}>
-          <Text style={styles.rotulo}>Código do outro aparelho</Text>
-          <TextInput
-            accessibilityLabel="Código do outro aparelho"
-            style={styles.input}
-            value={codigoDigitado}
-            onChangeText={setCodigoDigitado}
-            placeholder="ACV-XXXXXXXX-..."
-            autoCapitalize="characters"
-            autoCorrect={false}
-          />
-          <Pressable style={styles.botaoPrimario} onPress={entrarComCodigo} disabled={ocupado}>
-            <Text style={styles.botaoPrimarioTexto}>Entrar</Text>
-          </Pressable>
-        </View>
-      ) : null}
+        {modo === 'pareado' && codigoGerado ? (
+          <View style={styles.cartaoCodigo}>
+            <Text style={styles.cartaoCodigoRotulo}>Mostre esse código pro outro aparelho</Text>
+            <Text style={styles.cartaoCodigoTexto} selectable>
+              {codigoGerado}
+            </Text>
+            <Text style={styles.cartaoCodigoAviso}>
+              {semViuva('Guarde esse código: sem ele, ninguém recupera o acesso à sincronização.')}
+            </Text>
+          </View>
+        ) : null}
+      </View>
 
-      {modo === 'pareado' ? (
-        <View style={styles.bloco}>
-          {codigoGerado ? (
-            <View style={styles.cartaoCodigo}>
-              <Text style={styles.cartaoCodigoRotulo}>Mostre esse código pro outro aparelho</Text>
-              <Text style={styles.cartaoCodigoTexto} selectable>
-                {codigoGerado}
-              </Text>
-              <Text style={styles.cartaoCodigoAviso}>
-                Guarde esse código: sem ele, ninguém recupera o acesso à sincronização.
-              </Text>
+      <View style={styles.rodape}>
+        {modo === 'nao_pareado' ? (
+          <>
+            <View style={styles.opcao}>
+              {etiqueta('primeiro')}
+              <Pressable accessibilityRole="button" style={styles.botaoPrimario} onPress={serPrimeiroAparelho} disabled={ocupado}>
+                <Text style={styles.botaoPrimarioTexto}>Sou o primeiro aparelho</Text>
+              </Pressable>
             </View>
-          ) : null}
+            <View style={styles.opcao}>
+              {etiqueta('codigo')}
+              <Pressable accessibilityRole="button" style={styles.botaoSecundario} onPress={() => setModo('escolher_entrar')} disabled={ocupado}>
+                <Text style={styles.botaoSecundarioTexto}>Já tenho um código</Text>
+              </Pressable>
+            </View>
+          </>
+        ) : null}
 
-          <Pressable style={styles.botaoPrimario} onPress={sincronizarAgora} disabled={ocupado}>
-            <Text style={styles.botaoPrimarioTexto}>{ocupado ? 'Sincronizando…' : 'Sincronizar agora'}</Text>
-          </Pressable>
-          {ultimoResultado ? <Text style={styles.resultado}>{ultimoResultado}</Text> : null}
+        {modo === 'escolher_entrar' ? (
+          <>
+            <TextInput
+              accessibilityLabel="Código do outro aparelho"
+              style={styles.input}
+              value={codigoDigitado}
+              onChangeText={setCodigoDigitado}
+              placeholder="Código do outro aparelho"
+              placeholderTextColor={cor.fraco}
+              autoCapitalize="characters"
+              autoCorrect={false}
+              autoFocus
+            />
+            <Pressable accessibilityRole="button" style={styles.botaoPrimario} onPress={entrarComCodigo} disabled={ocupado}>
+              <Text style={styles.botaoPrimarioTexto}>Entrar</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" style={styles.linkPe} onPress={() => setModo('nao_pareado')}>
+              <Text style={styles.linkPeTexto}>Voltar</Text>
+            </Pressable>
+          </>
+        ) : null}
 
-          <Pressable style={styles.botaoPerigo} onPress={desparearConfirmando} disabled={ocupado}>
-            <Text style={styles.botaoPerigoTexto}>Desparear este aparelho</Text>
-          </Pressable>
-        </View>
-      ) : null}
+        {modo === 'pareado' ? (
+          <>
+            {ultimoResultado ? <Text style={styles.resultado}>{ultimoResultado}</Text> : null}
+            <Pressable accessibilityRole="button" style={styles.botaoPrimario} onPress={sincronizarAgora} disabled={ocupado}>
+              <Text style={styles.botaoPrimarioTexto}>{ocupado ? 'Sincronizando…' : 'Sincronizar agora'}</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" style={styles.botaoPerigo} onPress={desparearConfirmando} disabled={ocupado}>
+              <Text style={styles.botaoPerigoTexto}>Desparear este aparelho</Text>
+            </Pressable>
+          </>
+        ) : null}
+
+        <Pressable accessibilityRole="link" style={styles.linkPe} onPress={() => Linking.openURL(URL_PRIVACIDADE)}>
+          <Text style={styles.privacidade}>Política de privacidade</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 32 },
-  titulo: tituloDeTela,
-  explicacao: { fontSize: 14, color: cor.fraco, marginTop: 8, marginBottom: 24, lineHeight: 20 },
-  bloco: { gap: 12 },
-  rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 },
+  topo: { flex: 1, justifyContent: 'flex-end', gap: 12, paddingBottom: 28 },
+  desenho: { marginLeft: -8, marginBottom: 4 },
+  titulo: { fontSize: 26, lineHeight: 30, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.4 },
+  explicacao: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2, maxWidth: 340 },
+  rodape: { gap: 12 },
+  opcao: { gap: 6 },
+  etiqueta: { alignSelf: 'center', fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.no },
+  linkPe: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
+  linkPeTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  privacidade: { color: cor.fraco, fontFamily: fonte.regular, fontSize: 12, textDecorationLine: 'underline' },
   input: { borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   botaoPrimario: botaoPadrao,
   botaoPrimarioTexto: botaoPadraoTexto,
