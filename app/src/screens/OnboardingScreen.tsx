@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Linking } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Linking, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Desenho } from '../components/Desenhos';
 import { Simbolo } from '../components/Simbolo';
@@ -48,19 +48,13 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
 
   return (
     <View style={[estiloCapa.container, { paddingBottom: insets.bottom + 20 }]}>
-      <View style={estiloCapa.imagem} accessibilityRole="image" accessibilityLabel="Calendário, documento, casa e carro desenhados à mão">
-        <View style={[estiloCapa.peca, { left: -46, top: 60, transform: [{ rotate: '-10deg' }] }]}>
-          <Desenho nome="documento" tamanho={150} />
-        </View>
-        <View style={[estiloCapa.peca, { right: -54, top: 30, transform: [{ rotate: '9deg' }] }]}>
-          <Desenho nome="casa" tamanho={160} />
-        </View>
-        <View style={[estiloCapa.peca, { right: 10, bottom: -36, transform: [{ rotate: '6deg' }] }]}>
-          <Desenho nome="carro" tamanho={140} />
-        </View>
-        <View style={estiloCapa.centro}>
-          <Desenho nome="calendario" tamanho={210} />
-        </View>
+      <View style={estiloCapa.imagem}>
+        <Image
+          source={require('../../assets/capa-abertura.jpg')}
+          style={estiloCapa.foto}
+          resizeMode="cover"
+          accessibilityLabel="Calendário, documento, casa, carro, chave e flor desenhados à mão"
+        />
       </View>
 
       <View style={estiloCapa.marca}>
@@ -100,8 +94,7 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
 const estiloCapa = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   imagem: { flex: 1, backgroundColor: cor.noClaro, overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
-  peca: { position: 'absolute' },
-  centro: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 24 },
+  foto: { width: '100%', height: '100%' },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
   nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
