@@ -52,7 +52,7 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
         <Image
           source={require('../../assets/capa-abertura.jpg')}
           style={estiloCapa.foto}
-          resizeMode="cover"
+          resizeMode="contain"
           accessibilityLabel="Calendário, documento, casa, carro, chave e flor desenhados à mão"
         />
       </View>
@@ -93,7 +93,9 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
 
 const estiloCapa = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  imagem: { flex: 1, backgroundColor: cor.noClaro, overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+  // Fundo medido na própria imagem (#EBEDFA), pra a capa aparecer inteira
+  // (contain) sem emenda em tela mais estreita que 4:3.
+  imagem: { flex: 1, backgroundColor: '#EBEDFA', overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   foto: { width: '100%', height: '100%' },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
