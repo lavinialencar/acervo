@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, Pressable, StyleSheet, Linking, Image } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Desenho } from '../components/Desenhos';
+import { Simbolo } from '../components/Simbolo';
+import { lerConfig } from '../db';
+import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
 import { semViuva } from '../logic/texto';
 import { botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
@@ -30,10 +34,89 @@ const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
   },
 ];
 
+// Capa (15/12/2026, reel de tela de entrada do helvio.dev, pedido dela "monta
+// a abertura"): imagem de ponta a ponta em cima, símbolo e nome no meio, os
+// botões cheios embaixo ao alcance do polegar, a etiqueta "Último" em quem já
+// usou outro aparelho e a privacidade no pé. Os 3 passos continuam em
+// "Como funciona".
+function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunciona: () => void }) {
+  const insets = useSafeAreaInsets();
+  const [jaSincronizou, setJaSincronizou] = useState(false);
+  useEffect(() => {
+    lerConfig('sync_ultimo_jeito').then((v) => setJaSincronizou(Boolean(v)));
+  }, []);
+
+  return (
+    <View style={[estiloCapa.container, { paddingBottom: insets.bottom + 20 }]}>
+      <View style={estiloCapa.imagem}>
+        <Image
+          source={require('../../assets/capa-abertura.jpg')}
+          style={estiloCapa.foto}
+          resizeMode="cover"
+          accessibilityLabel="Calendário, documento, casa, carro, chave e flor desenhados à mão"
+        />
+      </View>
+
+      <View style={estiloCapa.marca}>
+        <View style={estiloCapa.logo}>
+          <Simbolo tamanho={34} />
+          <Text style={estiloCapa.nome}>acervo</Text>
+        </View>
+        <Text style={estiloCapa.frase}>{semViuva('Os prazos da vida adulta, com a lei de cada um.')}</Text>
+      </View>
+
+      <View style={estiloCapa.acoes}>
+        <Pressable accessibilityRole="button" style={({ pressed }) => [estiloCapa.botaoCheio, pressed && { opacity: 0.85 }]} onPress={onComecar}>
+          <Text style={estiloCapa.botaoCheioTexto}>Começar</Text>
+        </Pressable>
+        {SYNC_NO_AR ? (
+          <View>
+            <Pressable accessibilityRole="button" style={({ pressed }) => [estiloCapa.botaoClaro, pressed && { opacity: 0.85 }]} onPress={onComecar}>
+              <Text style={estiloCapa.botaoClaroTexto}>Já uso em outro aparelho</Text>
+            </Pressable>
+            {jaSincronizou ? <Text style={estiloCapa.ultimo}>Último</Text> : null}
+          </View>
+        ) : null}
+        <Pressable accessibilityRole="button" style={estiloCapa.link} onPress={onComoFunciona}>
+          <Text style={estiloCapa.linkTexto}>Como funciona</Text>
+        </Pressable>
+        <Text style={estiloCapa.pe}>
+          {'Sem conta. Tudo fica neste aparelho. '}
+          <Text accessibilityRole="link" style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL('https://acervodocs.com/privacidade')}>
+            Privacidade
+          </Text>
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+const estiloCapa = StyleSheet.create({
+  container: { flex: 1, backgroundColor: cor.papel },
+  imagem: { flex: 1, backgroundColor: cor.noClaro, overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+  foto: { width: '100%', height: '100%' },
+  logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
+  nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
+  frase: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', maxWidth: 250 },
+  acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10 },
+  botaoCheio: { minHeight: 52, borderRadius: 999, backgroundColor: cor.tinta, alignItems: 'center', justifyContent: 'center' },
+  botaoCheioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 16 },
+  botaoClaro: { minHeight: 52, borderRadius: 999, backgroundColor: cor.fosco, alignItems: 'center', justifyContent: 'center' },
+  botaoClaroTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 16 },
+  ultimo: { position: 'absolute', right: 14, top: -9, backgroundColor: cor.no, color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 11, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, overflow: 'hidden' },
+  link: { alignItems: 'center', justifyContent: 'center', minHeight: 36 },
+  linkTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  pe: { fontSize: 12, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
+});
+
 export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
+  const [naCapa, setNaCapa] = useState(true);
   const [passo, setPasso] = useState(0);
   const ultimo = passo === PASSOS.length - 1;
   const atual = PASSOS[passo];
+
+  if (naCapa) return <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />;
 
   return (
     <View style={styles.container}>
