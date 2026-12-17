@@ -17,10 +17,13 @@ export function textoUltimaCopia(ultimaIso: string | null, hoje: Date = new Date
 }
 
 // Valor de agora à direita da linha "Pôr no calendário" (R54, Fantastical:
-// "7 Calendars", "None"): quantos prazos o arquivo leva hoje.
+// "7 Calendars", "None"): quantos prazos o arquivo leva hoje. "Por vir"
+// (17/12/2026, parte 87) porque o arquivo só leva o que ainda vem, e a linha
+// de Apagar conta todos: "5 por vir" aqui e "6 prazos" lá não brigam. Zero
+// fica "Nenhum": "Nenhum por vir" quebrava "Pôr no calendário" a 360 px.
 export function textoPrazosNoCalendario(quantos: number): string {
   if (quantos <= 0) return 'Nenhum';
-  return quantos === 1 ? '1 prazo' : `${quantos} prazos`;
+  return `${quantos} por vir`;
 }
 
 export function textoApagarTudo(prazos: number, documentos: number): string {

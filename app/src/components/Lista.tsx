@@ -5,11 +5,18 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { semViuva } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
+import { IconeFora } from './Icones';
 
 // Lista agrupada do app (DESIGN.md seção 7): a da aba Acervo (17/12/2026,
 // direção 2) e a dos Ajustes (17/12/2026, R54 e R56). Um grupo `card` raio
 // 14, fio reto de 1 px `linha` entre as linhas, o desenho de 30 px à esquerda
-// do nome, o valor de agora à direita e a seta só quando a linha faz algo.
+// do nome e o valor de agora à direita.
+//
+// O que vem na ponta direita (17/12/2026, parte 87, revisão do impeccable):
+// a seta "›" só quando o toque abre outra tela do app, como no iPhone; a
+// seta pra fora quando o toque sai do app (abre o navegador); e nada quando a
+// linha faz a ação ali mesmo (baixa o arquivo, importa, apaga).
+export type Indicador = 'tela' | 'fora' | 'nenhum';
 
 // Título do grupo em Rubik 600 18 px e caixa normal (nunca o rótulo miúdo em
 // caixa alta). Com frase, ela diz em uma linha o que o grupo faz, como nos
@@ -37,6 +44,7 @@ export function Linha({
   aoTocar,
   primeira,
   perigo,
+  indicador,
 }: {
   icone?: React.ReactNode;
   titulo: string;
@@ -46,7 +54,10 @@ export function Linha({
   primeira?: boolean;
   // Só "Apagar todos os dados": título em âmbar, nunca vermelho (seção 2).
   perigo?: boolean;
+  // Sem dizer, a linha que se toca abre outra tela (a aba Acervo inteira).
+  indicador?: Indicador;
 }) {
+  const ponta: Indicador = indicador ?? (aoTocar ? 'tela' : 'nenhum');
   const conteudo = (
     <>
       {icone}
@@ -55,13 +66,14 @@ export function Linha({
         {frase ? <Text style={estilos.linhaFrase}>{semViuva(frase)}</Text> : null}
       </View>
       {valor ? <Text style={estilos.linhaValor}>{valor}</Text> : null}
-      {aoTocar ? <Text style={estilos.linhaSeta}>›</Text> : null}
+      {ponta === 'tela' ? <Text style={estilos.linhaSeta}>›</Text> : null}
+      {ponta === 'fora' ? <IconeFora corTraco={cor.fraco} tamanho={18} /> : null}
     </>
   );
   const fio = !primeira && estilos.linhaComFio;
   return aoTocar ? (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={ponta === 'fora' ? 'link' : 'button'}
       style={({ pressed }) => [estilos.linha, fio, pressed && estilos.linhaApertada]}
       onPress={aoTocar}
     >

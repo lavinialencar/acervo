@@ -30,6 +30,11 @@ import { cor, fonte, tituloDeTela } from '../theme/tokens';
 // dizendo o que ele faz e o valor de agora à direita. Os avisos do app de loja
 // não têm interruptor (o horário é fixo), então o horário vai na frase do
 // grupo, não numa linha que não faz nada.
+//
+// Revisão do impeccable (17/12/2026, parte 87, "Aplicar os três"): a seta
+// "›" sai das linhas que fazem a ação ali mesmo (só Sincronizar abre outra
+// tela), o Sobre ganha a seta pra fora porque abre o GitHub, o título "Sobre"
+// em cima de "Sobre o Acervo" sai, e o valor do calendário diz "por vir".
 const NO_NAVEGADOR = Platform.OS === 'web';
 
 export function AjustesScreen() {
@@ -167,6 +172,7 @@ export function AjustesScreen() {
           frase={NO_NAVEGADOR ? 'Baixa um arquivo com os avisos' : 'Gera um arquivo com os mesmos avisos'}
           valor={textoPrazosNoCalendario(contagem.noCalendario)}
           aoTocar={porNoCalendario}
+          indicador="nenhum"
         />
       </Grupo>
 
@@ -178,6 +184,7 @@ export function AjustesScreen() {
           titulo="Importar uma cópia"
           frase="Traz de volta os prazos e os documentos"
           aoTocar={importar}
+          indicador="nenhum"
         />
         {SYNC_NO_AR ? (
           <Linha
@@ -189,25 +196,29 @@ export function AjustesScreen() {
         ) : null}
       </Grupo>
 
-      <TituloDeGrupo titulo="Sobre" />
-      <Grupo>
-        <Linha
-          primeira
-          icone={<Simbolo tamanho={30} />}
-          titulo="Sobre o Acervo"
-          // Hífen que não quebra (U+2011): com o valor à direita, a 360 px
-          // o "3.0" descia sozinho pra linha de baixo; com "licença", a
-          // quebra cai depois da vírgula e as duas linhas ficam inteiras.
-          frase={'Código aberto, licença GPL‑3.0'}
-          valor="Versão 0.1"
-          aoTocar={() => Linking.openURL('https://github.com/lavinialencar/acervo')}
-        />
-      </Grupo>
+      {/* Sobre sem título de grupo: "Sobre" em cima de "Sobre o Acervo"
+          repetia a palavra só pra todo grupo ter título. */}
+      <View style={styles.respiro}>
+        <Grupo>
+          <Linha
+            primeira
+            icone={<Simbolo tamanho={30} />}
+            titulo="Sobre o Acervo"
+            // Hífen que não quebra (U+2011): com o valor à direita, a 360 px
+            // o "3.0" descia sozinho pra linha de baixo; com "licença", a
+            // quebra cai depois da vírgula e as duas linhas ficam inteiras.
+            frase={'Código aberto, licença GPL‑3.0'}
+            valor="Versão 0.1"
+            aoTocar={() => Linking.openURL('https://github.com/lavinialencar/acervo')}
+            indicador="fora"
+          />
+        </Grupo>
+      </View>
 
       {/* Apagar fica sozinho no fim, longe de Importar, como nos Ajustes do
           iPhone. Sem desenho: a lixeira ainda não existe no traço à mão e
           sai do gerador junto com o ícone da aba Acervo. */}
-      <View style={styles.respiroApagar}>
+      <View style={styles.respiro}>
         <Grupo>
           <Linha
             primeira
@@ -215,6 +226,7 @@ export function AjustesScreen() {
             titulo="Apagar todos os dados"
             frase={textoApagarTudo(contagem.prazos, contagem.documentos)}
             aoTocar={apagarConfirmando}
+            indicador="nenhum"
           />
         </Grupo>
       </View>
@@ -253,5 +265,5 @@ const styles = StyleSheet.create({
   },
   miniBotaoApertado: { backgroundColor: cor.noClaro2 },
   miniBotaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
-  respiroApagar: { marginTop: 28 },
+  respiro: { marginTop: 28 },
 });

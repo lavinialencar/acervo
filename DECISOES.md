@@ -997,6 +997,15 @@ Ela pediu os Ajustes que tinham ficado de fora da parte 85, a proposta "Ajustes 
 5. **O texto que ela aprovou em 01/12 fica:** quando foi a última cópia e quantos itens saem ao apagar. Em "Sobre", "Código aberto, GPL-3.0" virou "Código aberto, licença GPL‑3.0", com hífen que não quebra: com o valor à direita, a 360 px o "3.0" descia sozinho.
 6. **Cartão do topo:** sai o `fosco` e o botão de contorno; entra o fundo `card` da lista e o botão secundário sem contorno (seção 7).
 
+## 17/12/2026, parte 87: Ajustes depois da revisão do impeccable ("Aplicar os três")
+
+A revisão do impeccable nos Ajustes da parte 86 deu 28 de 40. Três dos pontos vinham do mock que ela aprovou, então a decisão foi dela: "Aplicar os três".
+1. **Seta só onde abre tela:** "›" no iPhone promete outra tela, e nenhuma das 4 linhas abria uma (baixa arquivo, abre o seletor, sai pro GitHub, abre a confirmação). Calendário, Importar e Apagar vão sem seta; o Sobre leva a seta pra fora (`IconeFora`, no traço dos ícones) e o papel de link; Sincronizar, que abre outra tela, segue com "›". A `Linha` ganhou `indicador` (`tela`, `fora`, `nenhum`); sem dizer, a linha que se toca abre tela, então a aba Acervo não muda.
+2. **Sem o título "Sobre":** ele repetia a palavra em cima de "Sobre o Acervo" só pra todo grupo ter título. A linha fica sozinha no fim, como o Apagar.
+3. **"5 por vir":** a linha do calendário dizia "5 prazos" e a do Apagar "6 prazos", sem dizer por quê. O arquivo só leva o que ainda vem; o Apagar conta tudo. Agora "5 por vir"; com zero, "Nenhum" ("Nenhum por vir" partia "Pôr no calendário" em duas linhas a 360 px).
+
+Fica pro gerador: o celular do cartão do topo (o traço e o ponto parecem "!" a 44 px), junto com a lixeira e o ícone da aba Acervo.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
