@@ -155,7 +155,13 @@ export function AcervoScreen() {
                 desenho="caixaAberta"
                 numero={resumo.guiasAbertos}
                 nome="Guias abertos"
-                aoTocar={() => rolagem.current?.scrollTo({ y: yDosGuias, animated: true })}
+                // Sem guia aberto a tela é curta e não rola: o bloco leva pra aba
+                // Guias, como a linha vazia de "Seus guias".
+                aoTocar={() =>
+                  seusGuias.length > 0
+                    ? rolagem.current?.scrollTo({ y: yDosGuias, animated: true })
+                    : navigation.navigate('Guias')
+                }
               />
               <Bloco
                 desenho="calendario"
