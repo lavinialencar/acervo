@@ -17,6 +17,7 @@ export const cor = {
   no: '#4051B5', // marca: ponto do símbolo, contorno de botão, ícone ativo, o +
   noEscuro: '#2D3980', // texto sobre noClaro, aba ativa, botão apertado
   noClaro: '#ECEEF8', // pílula da aba ativa, botão apertado, desenho de guia de coisa boa
+  noClaro2: '#DFE2F4', // botão secundário apertado (DESIGN.md seção 2, `no-claro-2`)
   verde: '#1F9D6C', // nó de recomendação, documento conferido (só forma)
   verdeClaro: '#E4F5EE',
   verdeTexto: '#13714D',

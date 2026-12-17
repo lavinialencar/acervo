@@ -10,6 +10,7 @@ import { guias } from '../data/guias';
 import { Desenho } from '../components/Desenhos';
 import type { NomeDesenho } from '../components/desenhosGerados';
 import { TelaErro } from '../components/TelaErro';
+import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { NavegacaoAba } from '../navigation/types';
 import { cor, corFamiliaDocumento, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
@@ -173,9 +174,7 @@ export function AcervoScreen() {
           </View>
 
           <View onLayout={(e) => setYDosGuias(e.nativeEvent.layout.y)}>
-            <Text style={estilos.secao} accessibilityRole="header">
-              Seus guias
-            </Text>
+            <TituloDeGrupo titulo="Seus guias" />
             <Grupo>
               {seusGuias.length > 0 ? (
                 seusGuias.map((g, i) => (
@@ -200,9 +199,7 @@ export function AcervoScreen() {
             </Grupo>
           </View>
 
-          <Text style={estilos.secao} accessibilityRole="header">
-            Documentos por família
-          </Text>
+          <TituloDeGrupo titulo="Documentos por família" />
           <Grupo>
             {familias.length > 0 ? (
               familias.map((f, i) => (
@@ -263,9 +260,7 @@ function Resultados({
     <>
       {achados.documentos.length > 0 ? (
         <>
-          <Text style={estilos.secao} accessibilityRole="header">
-            Documentos
-          </Text>
+          <TituloDeGrupo titulo="Documentos" />
           <Grupo>
             {achados.documentos.map((d, i) => (
               <Linha
@@ -282,9 +277,7 @@ function Resultados({
       ) : null}
       {achados.prazos.length > 0 ? (
         <>
-          <Text style={estilos.secao} accessibilityRole="header">
-            Prazos
-          </Text>
+          <TituloDeGrupo titulo="Prazos" />
           <Grupo>
             {achados.prazos.map((p, i) => (
               <Linha
@@ -301,9 +294,7 @@ function Resultados({
       ) : null}
       {achados.guias.length > 0 ? (
         <>
-          <Text style={estilos.secao} accessibilityRole="header">
-            Guias
-          </Text>
+          <TituloDeGrupo titulo="Guias" />
           <Grupo>
             {achados.guias.map((g, i) => (
               <Linha
@@ -339,42 +330,6 @@ function Bloco({ desenho, numero, nome, aoTocar }: { desenho: NomeDesenho; numer
             meio em 360; só junta as últimas quando há 3 ou mais. */}
         <Text style={estilos.blocoNome}>{nome.split(' ').length > 2 ? semViuva(nome) : nome}</Text>
       </View>
-    </Pressable>
-  );
-}
-
-function Grupo({ children }: { children: React.ReactNode }) {
-  return <View style={estilos.grupo}>{children}</View>;
-}
-
-function Linha({
-  icone,
-  titulo,
-  frase,
-  valor,
-  aoTocar,
-  primeira,
-}: {
-  icone: React.ReactNode;
-  titulo: string;
-  frase?: string;
-  valor?: string;
-  aoTocar: () => void;
-  primeira?: boolean;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      style={({ pressed }) => [estilos.linha, !primeira && estilos.linhaComFio, pressed && estilos.linhaApertada]}
-      onPress={aoTocar}
-    >
-      {icone}
-      <View style={estilos.linhaTexto}>
-        <Text style={estilos.linhaTitulo}>{semViuva(titulo)}</Text>
-        {frase ? <Text style={estilos.linhaFrase}>{semViuva(frase)}</Text> : null}
-      </View>
-      {valor ? <Text style={estilos.linhaValor}>{valor}</Text> : null}
-      <Text style={estilos.linhaSeta}>›</Text>
     </Pressable>
   );
 }
@@ -439,39 +394,6 @@ const estilos = StyleSheet.create({
     marginTop: 2,
   },
   blocoNome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 2 },
-  secao: {
-    fontSize: 18,
-    lineHeight: 22,
-    fontFamily: fonte.titulo,
-    color: cor.tinta,
-    paddingHorizontal: 24,
-    paddingTop: 28,
-    paddingBottom: 10,
-  },
-  grupo: {
-    marginHorizontal: 24,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    backgroundColor: cor.card,
-    overflow: 'hidden',
-  },
-  linha: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    minHeight: 56,
-    paddingVertical: 11,
-    paddingLeft: 14,
-    paddingRight: 12,
-  },
-  linhaComFio: { borderTopWidth: 1, borderTopColor: cor.linha },
-  linhaApertada: { backgroundColor: cor.fosco },
-  linhaTexto: { flex: 1, gap: 1 },
-  linhaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  linhaFrase: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco },
-  linhaValor: { fontSize: 14, fontFamily: fonte.medio, color: cor.fraco, fontVariant: ['tabular-nums'] },
-  linhaSeta: { fontSize: 20, color: cor.fraco },
   amostra: { width: 30, height: 30, borderRadius: 8 },
   amostraNo: { position: 'absolute', right: 5, bottom: 5, width: 7, height: 7, borderRadius: 3.5 },
   semAchado: { alignItems: 'center', paddingHorizontal: 32, paddingTop: 24, gap: 6 },

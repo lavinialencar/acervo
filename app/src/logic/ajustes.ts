@@ -16,6 +16,13 @@ export function textoUltimaCopia(ultimaIso: string | null, hoje: Date = new Date
   return `Faça uma cópia de vez em quando. A última foi há ${dias} dias.`;
 }
 
+// Valor de agora à direita da linha "Pôr no calendário" (R54, Fantastical:
+// "7 Calendars", "None"): quantos prazos o arquivo leva hoje.
+export function textoPrazosNoCalendario(quantos: number): string {
+  if (quantos <= 0) return 'Nenhum';
+  return quantos === 1 ? '1 prazo' : `${quantos} prazos`;
+}
+
 export function textoApagarTudo(prazos: number, documentos: number): string {
   if (prazos === 0 && documentos === 0) return 'Não tem prazo nem documento guardado neste aparelho.';
   const r = resumoCopia({ prazos, documentos });
