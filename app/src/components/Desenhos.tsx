@@ -14,6 +14,8 @@ import { DESENHOS, NomeDesenho, PapelDoNo } from './desenhosGerados';
 //
 // Desenho pequeno (até 96 px) pede traço mais grosso, cerca de 1,8 px na
 // tela (seção 8); o grande usa a espessura do desenho original.
+// Em tamanho de ícone (até 36 px) o nó cresce 2,2 vezes, como no mock da
+// direção 2 da Central (17/12/2026): sem isso o ponto azul some (1 px).
 
 type PropsDesenho = {
   nome: NomeDesenho;
@@ -34,6 +36,7 @@ export function Desenho({ nome, tamanho = 190, corTraco = cor.tinta, corNo }: Pr
   const desenho = DESENHOS[nome];
   const base = desenho.grupos[0]?.largura ?? 8.5;
   const escala = tamanho <= 96 ? (1.8 * 400) / tamanho / base : 1;
+  const escalaNo = tamanho <= 36 ? 2.2 : 1;
   return (
     <Svg width={tamanho} height={tamanho} viewBox="0 0 400 400">
       {desenho.grupos.map((g, i) => (
@@ -51,7 +54,7 @@ export function Desenho({ nome, tamanho = 190, corTraco = cor.tinta, corNo }: Pr
         </G>
       ))}
       {desenho.nos.map((n, i) => (
-        <Circle key={i} cx={n.cx} cy={n.cy} r={n.r} fill={corNo ?? COR_DO_PAPEL[n.papel]} />
+        <Circle key={i} cx={n.cx} cy={n.cy} r={n.r * escalaNo} fill={corNo ?? COR_DO_PAPEL[n.papel]} />
       ))}
     </Svg>
   );

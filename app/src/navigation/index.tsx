@@ -4,8 +4,9 @@ import { NavigationContainer, createNavigationContainerRef } from '@react-naviga
 import * as Notifications from 'expo-notifications';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
+import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
 import { CentralScreen } from '../screens/CentralScreen';
+import { AcervoScreen } from '../screens/AcervoScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
 import { GuiaDetalheScreen } from '../screens/GuiaDetalheScreen';
 import { FichaEmergenciaScreen } from '../screens/FichaEmergenciaScreen';
@@ -21,6 +22,7 @@ import { cor, fonte } from '../theme/tokens';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 const PilhaCentral = createNativeStackNavigator<RootStackParamList>();
+const PilhaAcervo = createNativeStackNavigator<RootStackParamList>();
 const PilhaGuias = createNativeStackNavigator<RootStackParamList>();
 const PilhaFicha = createNativeStackNavigator<RootStackParamList>();
 const PilhaAjustes = createNativeStackNavigator<RootStackParamList>();
@@ -32,6 +34,7 @@ type NomeAba = keyof TabParamList;
 // depender só da cor (auditoria de 30/11/2026, P35).
 const ICONE: Record<NomeAba, typeof IconeCentral> = {
   Central: IconeCentral,
+  Acervo: IconeAcervo,
   Guias: IconeGuias,
   FichaEmergencia: IconeFicha,
   Ajustes: IconeAjustes,
@@ -39,6 +42,7 @@ const ICONE: Record<NomeAba, typeof IconeCentral> = {
 
 const ROTULO: Record<NomeAba, string> = {
   Central: 'Central',
+  Acervo: 'Acervo',
   Guias: 'Guias',
   FichaEmergencia: 'Ficha',
   Ajustes: 'Ajustes',
@@ -58,17 +62,35 @@ const semCabecalho = { headerShown: false };
 // Cada aba com a própria pilha (01/12/2026): a barra de abas fica visível no
 // guia, na pendência e em Documentos, e a pessoa sabe em que aba está
 // (auditoria de 30/11/2026, P34). Tocar na aba de novo volta pro começo dela.
+// Desde 17/12/2026 Documentos mora na aba Acervo; o Documento (um só) fica
+// também na Central, porque a pendência de validade e a grade do + abrem ele.
 function AbaCentral() {
   return (
     <PilhaCentral.Navigator screenOptions={opcoesDaPilha}>
       <PilhaCentral.Screen name="CentralInicio" component={CentralScreen} options={semCabecalho} />
       <PilhaCentral.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
-      <PilhaCentral.Screen name="Documentos" component={DocumentosScreen} />
       <PilhaCentral.Screen name="Documento" component={DocumentoScreen} />
       <PilhaCentral.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaCentral.Screen name="OQueAconteceu" component={OQueAconteceuScreen} />
       <PilhaCentral.Screen name="MarcarEvento" component={MarcarEventoScreen} />
     </PilhaCentral.Navigator>
+  );
+}
+
+// Aba Acervo (17/12/2026, direção 2): tudo o que a pessoa guardou num lugar
+// só. Os blocos abrem Documentos (inteiro, por família ou o que vence em
+// breve) e os prazos da lei; a busca abre documento, guia e prazo.
+function AbaAcervo() {
+  return (
+    <PilhaAcervo.Navigator screenOptions={opcoesDaPilha}>
+      <PilhaAcervo.Screen name="AcervoInicio" component={AcervoScreen} options={semCabecalho} />
+      <PilhaAcervo.Screen name="Documentos" component={DocumentosScreen} />
+      <PilhaAcervo.Screen name="Documento" component={DocumentoScreen} />
+      <PilhaAcervo.Screen name="Prazos" component={CentralScreen} />
+      <PilhaAcervo.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
+      <PilhaAcervo.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
+      <PilhaAcervo.Screen name="MarcarEvento" component={MarcarEventoScreen} />
+    </PilhaAcervo.Navigator>
   );
 }
 
@@ -103,9 +125,10 @@ function AbaAjustes() {
   );
 }
 
-// Barra de baixo: 4 abas fixas (decisão de 24/11/2026, ela apontou a falta
+// Barra de baixo: abas fixas (decisão de 24/11/2026, ela apontou a falta
 // dela). Sincronização saiu da barra e virou item dentro de Ajustes
 // (mapa de navegação de 24/11/2026: "Ajustes gerais" era só a aba Sync).
+// Desde 17/12/2026 são 5: a aba Acervo entrou em segundo, com a direção 2.
 function Abas() {
   return (
     <Tab.Navigator
@@ -134,6 +157,7 @@ function Abas() {
       })}
     >
       <Tab.Screen name="Central" component={AbaCentral} options={{ tabBarLabel: ROTULO.Central }} />
+      <Tab.Screen name="Acervo" component={AbaAcervo} options={{ tabBarLabel: ROTULO.Acervo }} />
       <Tab.Screen name="Guias" component={AbaGuias} options={{ tabBarLabel: ROTULO.Guias }} />
       <Tab.Screen
         name="FichaEmergencia"

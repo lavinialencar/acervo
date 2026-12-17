@@ -1,36 +1,46 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, SectionList, Pressable, StyleSheet, RefreshControl } from 'react-native';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { listarPendencias, PendenciaRow } from '../db';
+import { listarDocumentos } from '../db/documentos';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
+import { Desenho } from '../components/Desenhos';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
 import { TelaVazia } from '../components/TelaVazia';
-import { NavegacaoAba } from '../navigation/types';
-import { cor, corResumoCentral, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { NavegacaoAba, RootStackParamList } from '../navigation/types';
+import { cor, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { contarQuePassaram, situacaoPrazo, subtituloCentral } from '../logic/prazo';
-import {
-  comMaiuscula,
-  diaNaLinha,
-  hojePorExtenso,
-  proximoPrazo,
-  ROTULO_GRUPO,
-  separarEmGrupos,
-  GrupoCentral,
-} from '../logic/central';
+import { comMaiuscula, diaNaLinha, hojePorExtenso, ROTULO_GRUPO, separarEmGrupos, GrupoCentral } from '../logic/central';
+import { desenhoDaPendencia, ehValidadeDeDocumento, tituloNaLinha } from '../logic/acervo';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
 //
-// Desde 01/12/2026, a Central da camada "Cartões com Traço" (DESIGN.md seção
-// 7, M1, e a tela final aprovada): a data por extenso acima do título, os
-// atalhos logo abaixo, o resumo do próximo prazo da lei num cartão da cor da
-// identidade e os dias em grupos, cada um com o número do dia grande. O que
-// passou diz "Passou há 6 dias, em 24/11/2026", sem vermelho.
+// Desde 17/12/2026 (direção 2 do painel de direções, escolhida por ela): a
+// Central é só o dia, numa linha do tempo como a do R08 ("este funciona bem
+// demais para o calendario/timeline"). O resumo do próximo prazo e os dois
+// atalhos de cima saíram: Documentos e o resto do que foi guardado moram na
+// aba Acervo. Cada prazo tem a data à esquerda (número, dia da semana e, fora
+// desta semana, o mês), um nó redondo com o desenho de onde ele veio, ligado
+// ao próximo por um fio reto azul de 1 px, e à direita o passo, o selo e a
+// fonte. Os grupos têm título normal, nunca rótulo em caixa alta (vetado em
+// 05/12/2026 como cara de IA). O que passou diz "Passou há 6 dias, em
+// 24/11/2026", sem vermelho.
+//
+// A mesma tela abre a lista "Prazos da lei" da aba Acervo (filtro 'legal'):
+// sem a data de hoje e sem o +.
+const COLUNA_DATA = 44;
+const NO = 38;
+const VAO = 10;
+
 export function CentralScreen() {
   const navigation = useNavigation<NavegacaoAba<'Central'>>();
+  const route = useRoute<RouteProp<RootStackParamList, 'Prazos'>>();
+  const soDaLei = route.params?.filtro === 'legal';
   const [pendencias, setPendencias] = useState<PendenciaRow[]>([]);
+  const [tipoDoDocumento, setTipoDoDocumento] = useState<Map<string, string | null | undefined>>(new Map());
   const [carregando, setCarregando] = useState(false);
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
@@ -39,7 +49,9 @@ export function CentralScreen() {
     setCarregando(true);
     setErro(false);
     try {
-      setPendencias(await listarPendencias());
+      const [lista, documentos] = await Promise.all([listarPendencias(), listarDocumentos()]);
+      setPendencias(lista);
+      setTipoDoDocumento(new Map(documentos.map((d) => [d.id, d.tipoDocumento])));
     } catch {
       setErro(true);
     } finally {
@@ -54,67 +66,29 @@ export function CentralScreen() {
     }, [carregar])
   );
 
-  const secoes = useMemo(
-    () => separarEmGrupos(pendencias).map((g) => ({ grupo: g.grupo, data: g.itens })),
-    [pendencias]
+  const visiveis = useMemo(
+    () => (soDaLei ? pendencias.filter((p) => p.tipo_prazo === 'legal') : pendencias),
+    [pendencias, soDaLei]
   );
-  const resumo = useMemo(() => proximoPrazo(pendencias), [pendencias]);
+  const secoes = useMemo(
+    () => separarEmGrupos(visiveis).map((g) => ({ grupo: g.grupo, data: g.itens })),
+    [visiveis]
+  );
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
-  const passaram = contarQuePassaram(pendencias.map((p) => p.data_vencimento));
+  const passaram = contarQuePassaram(visiveis.map((p) => p.data_vencimento));
 
-  const cabecalho = (
-    <View>
-      <View style={styles.cabecalho}>
-        <Text style={styles.data}>{hojePorExtenso()}</Text>
-        <Text style={styles.titulo}>Central</Text>
-        <Text style={styles.subtitulo}>{subtituloCentral(pendencias.length, passaram)}</Text>
-      </View>
-
-      <View style={styles.atalhos}>
-        <Pressable
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.atalho, styles.atalhoPrimario, pressed && styles.atalhoPrimarioApertado]}
-          onPress={() => navigation.navigate('Guias')}
-        >
-          <Text style={styles.atalhoTextoPrimario}>Guias por evento</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.atalho, styles.atalhoSecundario, pressed && styles.atalhoSecundarioApertado]}
-          onPress={() => navigation.navigate('Documentos')}
-        >
-          <Text style={styles.atalhoTextoSecundario}>Documentos</Text>
-        </Pressable>
-      </View>
-
-      {resumo ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${resumo.rotulo}: ${resumo.pendencia.titulo}, ${
-            resumo.dias === 0 ? 'vence hoje' : `faltam ${resumo.dias} ${resumo.dias === 1 ? 'dia' : 'dias'}`
-          }`}
-          style={({ pressed }) => [styles.resumo, pressed && styles.resumoApertado]}
-          onPress={() => navigation.navigate('PendenciaDetalhe', { id: resumo.pendencia.id })}
-        >
-          <Text style={styles.resumoRotulo}>{resumo.rotulo}</Text>
-          <Text style={styles.resumoPasso}>{semViuva(resumo.pendencia.titulo)}</Text>
-          <View style={styles.resumoDias}>
-            {resumo.dias === 0 ? (
-              <Text style={styles.resumoNumero}>hoje</Text>
-            ) : (
-              <>
-                <Text style={styles.resumoNumero}>{resumo.dias}</Text>
-                <Text style={styles.resumoUnidade}>{resumo.dias === 1 ? 'dia' : 'dias'}</Text>
-              </>
-            )}
-          </View>
-          {resumo.pendencia.descricao ? (
-            <Text style={styles.resumoFonte}>{semViuva(resumo.pendencia.descricao)}</Text>
-          ) : null}
-        </Pressable>
-      ) : null}
+  const cabecalho = soDaLei ? (
+    <View style={[styles.cabecalho, styles.cabecalhoDentro]}>
+      <Text style={styles.titulo}>Prazos da lei</Text>
+      <Text style={styles.subtitulo}>{semViuva('Os prazos escritos em lei, do mais perto pro mais longe.')}</Text>
+    </View>
+  ) : (
+    <View style={styles.cabecalho}>
+      <Text style={styles.data}>{hojePorExtenso()}</Text>
+      <Text style={styles.titulo}>Central</Text>
+      <Text style={styles.subtitulo}>{subtituloCentral(visiveis.length, passaram)}</Text>
     </View>
   );
 
@@ -125,46 +99,78 @@ export function CentralScreen() {
         keyExtractor={(item) => item.id}
         stickySectionHeadersEnabled={false}
         refreshControl={<RefreshControl refreshing={carregando} onRefresh={carregar} />}
-        contentContainerStyle={styles.lista}
+        contentContainerStyle={[styles.lista, soDaLei && styles.listaSemMais]}
         ListHeaderComponent={cabecalho}
         ListEmptyComponent={
           carregado ? (
             <View style={styles.vazio}>
-              <TelaVazia
-                desenho="calendario"
-                tamanhoDesenho={140}
-                titulo="Nada pendente ainda."
-                frase="Marque o que aconteceu num guia por evento e os prazos aparecem aqui, com a data de cada um."
-                acao="Abrir os guias"
-                aoTocar={() => navigation.navigate('Guias')}
-              />
+              {soDaLei ? (
+                <TelaVazia
+                  desenho="calendario"
+                  tamanhoDesenho={140}
+                  titulo="Nenhum prazo da lei agora."
+                  frase="Quando um guia marcar um prazo escrito em lei, ele aparece aqui com a fonte."
+                  acao="Abrir os guias"
+                  aoTocar={() => navigation.navigate('Guias')}
+                />
+              ) : (
+                <TelaVazia
+                  desenho="calendario"
+                  tamanhoDesenho={140}
+                  titulo="Nada pendente ainda."
+                  frase="Marque o que aconteceu num guia por evento e os prazos aparecem aqui, com a data de cada um."
+                  acao="Abrir os guias"
+                  aoTocar={() => navigation.navigate('Guias')}
+                />
+              )}
             </View>
           ) : undefined
         }
         renderSectionHeader={({ section }) => (
-          <Text style={styles.grupo}>{ROTULO_GRUPO[(section as { grupo: GrupoCentral }).grupo].toUpperCase()}</Text>
+          <Text style={styles.grupo} accessibilityRole="header">
+            {ROTULO_GRUPO[(section as { grupo: GrupoCentral }).grupo]}
+          </Text>
         )}
-        renderItem={({ item, section }) => {
+        renderItem={({ item, index, section }) => {
           const grupo = (section as { grupo: GrupoCentral }).grupo;
           const dia = diaNaLinha(item.data_vencimento, grupo);
           const passou = grupo === 'passou';
+          const ultimo = index === section.data.length - 1;
+          const deDocumento = ehValidadeDeDocumento(item);
+          const titulo = tituloNaLinha(item);
           return (
             <Pressable
               accessibilityRole="button"
+              accessibilityLabel={`${titulo}, ${dia.numero} ${dia.mes || dia.semana}`}
               style={({ pressed }) => [styles.linha, pressed && styles.linhaApertada]}
               onPress={() => navigation.navigate('PendenciaDetalhe', { id: item.id })}
             >
+              {ultimo ? null : <View style={styles.fio} />}
               <View style={styles.dia}>
-                <Text style={[styles.diaNumero, passou && styles.diaNumeroPassou]}>{dia.numero}</Text>
-                <Text style={styles.diaEmbaixo}>{dia.embaixo}</Text>
+                <Text style={styles.diaNumero}>{dia.numero}</Text>
+                <Text style={styles.diaEmbaixo}>{dia.semana}</Text>
+                {/* Em outro ano, mês e ano em linhas separadas, os dois à direita. */}
+                {dia.mes
+                  ? dia.mes.split(' ').map((parte) => (
+                      <Text key={parte} style={styles.diaEmbaixo}>
+                        {parte}
+                      </Text>
+                    ))
+                  : null}
+              </View>
+              <View style={styles.no}>
+                <Desenho nome={desenhoDaPendencia(item, (id) => tipoDoDocumento.get(id))} tamanho={28} />
               </View>
               <View style={styles.linhaTexto}>
-                <Text style={styles.passo}>{semViuva(item.titulo)}</Text>
+                <Text style={styles.passo}>{semViuva(titulo)}</Text>
                 {passou ? (
-                  <Text style={styles.passouTexto}>{comMaiuscula(situacaoPrazo(item.data_vencimento).texto)}</Text>
+                  <Text style={styles.passouTexto}>{semViuva(comMaiuscula(situacaoPrazo(item.data_vencimento).texto))}</Text>
                 ) : null}
-                <View style={styles.selo}>
-                  <BadgeTipoPrazo tipo={item.tipo_prazo} />
+                <View style={styles.meta}>
+                  {deDocumento ? null : <BadgeTipoPrazo tipo={item.tipo_prazo} />}
+                  <Text style={styles.fonte}>
+                    {deDocumento ? 'Documento guardado no Acervo' : semViuva(item.descricao ?? '')}
+                  </Text>
                 </View>
               </View>
             </Pressable>
@@ -174,15 +180,17 @@ export function CentralScreen() {
 
       {/* O + é a marca em ação (DESIGN.md seções 7 e 9): abre a grade "O que
           aconteceu?" (X1). Azul cheio, sem sombra, o único botão cheio da
-          tela, com o + desenhado à mão em branco. */}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Marcar algo que aconteceu"
-        style={({ pressed }) => [styles.mais, pressed && { backgroundColor: cor.noEscuro }]}
-        onPress={() => navigation.navigate('OQueAconteceu')}
-      >
-        <IconeMais corTraco={cor.papel} tamanho={30} />
-      </Pressable>
+          tela, com o + desenhado à mão em branco. Só na Central. */}
+      {soDaLei ? null : (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Marcar algo que aconteceu"
+          style={({ pressed }) => [styles.mais, pressed && { backgroundColor: cor.noEscuro }]}
+          onPress={() => navigation.navigate('OQueAconteceu')}
+        >
+          <IconeMais corTraco={cor.papel} tamanho={30} />
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -190,82 +198,72 @@ export function CentralScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   lista: { paddingBottom: 104, flexGrow: 1 },
-  cabecalho: { paddingHorizontal: 24, paddingTop: 48, paddingBottom: 4 },
+  listaSemMais: { paddingBottom: 40 },
+  cabecalho: { paddingHorizontal: 24, paddingTop: 48, paddingBottom: 2 },
+  cabecalhoDentro: { paddingTop: 8 },
   data: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, letterSpacing: 0.2, marginBottom: 4 },
   titulo: tituloDeTela,
-  subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular },
-  atalhos: { flexDirection: 'row', gap: 10, paddingHorizontal: 24, paddingTop: 16 },
-  atalho: {
-    flex: 1,
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    minHeight: 52,
-    justifyContent: 'flex-end',
-  },
-  atalhoPrimario: { backgroundColor: cor.papel, borderWidth: 1.5, borderColor: cor.no },
-  atalhoPrimarioApertado: { backgroundColor: cor.noClaro },
-  atalhoSecundario: { backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
-  atalhoSecundarioApertado: { backgroundColor: cor.fosco },
-  atalhoTextoPrimario: { color: cor.noEscuro, fontFamily: fonte.semiNegrito, fontSize: 13.5 },
-  atalhoTextoSecundario: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 13.5 },
-  // Resumo do próximo prazo (DESIGN.md seção 7): raio 20, a cor da identidade,
-  // texto em tinta; os dias em Rubik 600 48 tabular.
-  resumo: {
-    marginHorizontal: 24,
-    marginTop: 14,
-    borderRadius: raio.bloco,
-    backgroundColor: corResumoCentral,
-    padding: 16,
-    gap: 2,
-  },
-  resumoApertado: { opacity: 0.92 },
-  resumoRotulo: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.tinta2 },
-  resumoPasso: { fontSize: 17, fontFamily: fonte.negrito, color: cor.tinta, lineHeight: 22 },
-  resumoDias: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 6 },
-  resumoNumero: {
-    fontSize: 48,
-    lineHeight: 50,
+  subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular, lineHeight: 20 },
+  // Título do grupo (17/12/2026): Rubik 600 18, como os títulos de seção da
+  // aba Acervo; nunca o rótulo miúdo em caixa alta espaçada.
+  grupo: {
+    fontSize: 18,
+    lineHeight: 22,
     fontFamily: fonte.titulo,
     color: cor.tinta,
-    fontVariant: ['tabular-nums'],
-  },
-  resumoUnidade: { fontSize: 15, fontFamily: fonte.medio, color: cor.tinta },
-  resumoFonte: { fontSize: 12, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 2 },
-  grupo: {
-    fontSize: 11,
-    fontFamily: fonte.negrito,
-    letterSpacing: 1.3,
-    color: cor.fraco,
     paddingHorizontal: 24,
-    paddingTop: 22,
-    paddingBottom: 4,
+    // Como no mock da direção 2: o título do grupo encosta no grupo de
+    // cima (18 do último item + 12), sem o vão de 42 que sobrava.
+    paddingTop: 12,
+    paddingBottom: 10,
   },
-  // Dia na Central (DESIGN.md seção 7): número do dia em Rubik 600 30 à
-  // esquerda, o passo e o selo à direita, separados por linha reta.
+  // Um prazo na linha do tempo (DESIGN.md seção 7, "Dia na Central").
   linha: {
     flexDirection: 'row',
-    gap: 10,
-    marginHorizontal: 24,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: cor.linha,
+    gap: VAO,
+    paddingHorizontal: 24,
+    paddingBottom: 18,
   },
   linhaApertada: { backgroundColor: cor.card },
-  dia: { width: 58 },
+  // O fio sai do centro do nó e desce até o centro do nó seguinte.
+  fio: {
+    position: 'absolute',
+    left: 24 + COLUNA_DATA + VAO + NO / 2,
+    top: NO / 2,
+    bottom: -NO / 2,
+    width: 1,
+    backgroundColor: cor.no,
+  },
+  dia: { width: COLUNA_DATA, alignItems: 'flex-end' },
   diaNumero: {
-    fontSize: 30,
-    lineHeight: 32,
+    fontSize: 24,
+    lineHeight: 26,
     fontFamily: fonte.titulo,
     color: cor.tinta,
     fontVariant: ['tabular-nums'],
   },
-  diaNumeroPassou: { color: cor.fraco },
-  diaEmbaixo: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco },
-  linhaTexto: { flex: 1, gap: 4, paddingTop: 2 },
+  diaEmbaixo: { fontSize: 12, lineHeight: 15, fontFamily: fonte.semiNegrito, color: cor.fraco, textAlign: 'right' },
+  no: {
+    width: NO,
+    height: NO,
+    borderRadius: NO / 2,
+    borderWidth: 1,
+    borderColor: cor.linha,
+    backgroundColor: cor.papel,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  linhaTexto: { flex: 1, paddingTop: 2 },
   passo: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 20 },
-  passouTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
-  selo: { flexDirection: 'row' },
+  passouTexto: {
+    fontSize: 13,
+    fontFamily: fonte.semiNegrito,
+    color: cor.tinta,
+    marginTop: 2,
+    fontVariant: ['tabular-nums'],
+  },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4, marginTop: 6 },
+  fonte: { fontSize: 12.5, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco, flexShrink: 1 },
   vazio: { paddingTop: 24 },
   mais: {
     position: 'absolute',

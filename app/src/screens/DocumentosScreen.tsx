@@ -3,7 +3,7 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { TelaErro } from '../components/TelaErro';
@@ -13,6 +13,7 @@ import { TelaVazia } from '../components/TelaVazia';
 import { RootStackParamList } from '../navigation/types';
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
+import { ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
 import { semViuva } from '../logic/texto';
 import { cor, corFamiliaDocumento, fonte, raio, tituloDeTela } from '../theme/tokens';
 
@@ -25,8 +26,16 @@ import { cor, corFamiliaDocumento, fonte, raio, tituloDeTela } from '../theme/to
 const ALTURA_CARTAO = 196;
 const FAIXA_A_VISTA = 92;
 
+// Desde 17/12/2026 a tela abre pela aba Acervo: inteira (bloco Documentos),
+// só uma família (linha de "Documentos por família") ou só o que vence nos
+// próximos 30 dias (bloco "Vence em breve").
+
 export function DocumentosScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const filtro = useRoute<RouteProp<RootStackParamList, 'Documentos'>>().params;
+  const familiaFiltro = filtro?.familia;
+  const soVencendo = filtro?.vencendo === true;
+  const filtrado = Boolean(familiaFiltro || soVencendo);
   const [documentos, setDocumentos] = useState<Documento[]>([]);
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
@@ -49,7 +58,20 @@ export function DocumentosScreen() {
     }, [carregar])
   );
 
-  const achados = useMemo(() => buscarDocumentos(documentos, busca), [documentos, busca]);
+  const daLista = useMemo(
+    () =>
+      documentos.filter(
+        (d) =>
+          (!familiaFiltro || familiaDoDocumento(d.tipoDocumento) === familiaFiltro) &&
+          (!soVencendo || vencePerto(d.validade))
+      ),
+    [documentos, familiaFiltro, soVencendo]
+  );
+  const achados = useMemo(() => buscarDocumentos(daLista, busca), [daLista, busca]);
+  const titulo = familiaFiltro ? ROTULO_FAMILIA[familiaFiltro] : soVencendo ? 'Vence em breve' : 'Seus documentos.';
+  const subtitulo = soVencendo
+    ? 'Validade nos próximos 30 dias, quando o Acervo avisa.'
+    : 'Foto, PDF e validade, guardados só neste aparelho.';
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
@@ -62,9 +84,9 @@ export function DocumentosScreen() {
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={estilos.cabecalho}>
-            <Text style={estilos.titulo}>Seus documentos.</Text>
-            <Text style={estilos.subtitulo}>{semViuva('Foto, PDF e validade, guardados só neste aparelho.')}</Text>
-            {documentos.length > 0 ? (
+            <Text style={estilos.titulo}>{titulo}</Text>
+            <Text style={estilos.subtitulo}>{semViuva(subtitulo)}</Text>
+            {daLista.length > 0 ? (
               <TextInput
                 accessibilityLabel="Buscar documento"
                 style={estilos.busca}
@@ -78,8 +100,10 @@ export function DocumentosScreen() {
           </View>
         }
         ListEmptyComponent={
-          !carregado ? undefined : documentos.length > 0 ? (
+          !carregado ? undefined : daLista.length > 0 ? (
             <Text style={estilos.semAchado}>Nenhum documento com esse nome.</Text>
+          ) : filtrado ? (
+            <Text style={estilos.semAchado}>Nenhum documento nesta lista agora.</Text>
           ) : (
             <TelaVazia
               desenho="caixaAberta"

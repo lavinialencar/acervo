@@ -115,7 +115,7 @@ export function AjustesScreen() {
       <View style={styles.cartaoCopia}>
         <Desenho nome="celular" tamanho={64} />
         <View style={styles.cartaoCopiaTexto}>
-          <Text style={styles.cartaoCopiaTitulo}>Seu Acervo mora neste aparelho</Text>
+          <Text style={styles.cartaoCopiaTitulo}>{semViuva('Seu Acervo mora neste aparelho')}</Text>
           <Text style={styles.cartaoCopiaFrase}>{semViuva(textoUltimaCopia(ultimaCopia))}</Text>
           <Pressable
             accessibilityRole="button"

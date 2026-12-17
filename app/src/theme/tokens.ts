@@ -63,10 +63,6 @@ export const corFamiliaDocumento = {
   outros: { fundo: '#FFFFFF', no: '#7A7D85', contorno: '#E4E4E8' },
 } as const;
 
-// Resumo do próximo prazo na Central (DESIGN.md seção 7): a cor da
-// identidade nos cartões, com texto em tinta.
-export const corResumoCentral = '#C8D2EA';
-
 export const raio = {
   botao: 12,
   selo: 6,

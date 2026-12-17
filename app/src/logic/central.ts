@@ -3,10 +3,10 @@
 
 import { diasAte } from './prazo';
 
-// A conta da Central nova (DESIGN.md seção 7, M1, camada de telas de
-// 30/11/2026): o resumo do próximo prazo no topo e os dias em grupos
-// ("Passou do prazo", "Esta semana", "Mais pra frente"), cada um com o número
-// do dia grande. Só conta e texto; a tela desenha.
+// A conta da Central (DESIGN.md seção 7): os dias em grupos ("Passou do
+// prazo", "Esta semana", "Mais pra frente") numa linha do tempo, cada um com o
+// número do dia. O resumo do próximo prazo no topo saiu em 17/12/2026, com a
+// direção 2 que ela escolheu. Só conta e texto; a tela desenha.
 
 export type GrupoCentral = 'passou' | 'semana' | 'depois';
 
@@ -31,25 +31,21 @@ export function grupoDoPrazo(dias: number): GrupoCentral {
   return 'depois';
 }
 
-// O que fica embaixo do número do dia: o dia da semana quando é esta semana
-// (como na tela aprovada, "04 sex"); o mês nos outros grupos ("24 nov"),
-// porque fora da semana o dia da semana não situa ninguém. Em outro ano, o
-// ano vem junto ("mar 2031"), pra validade longa não parecer deste ano.
+// Embaixo do número do dia, na linha do tempo da Central (17/12/2026, a do
+// R08 que ela escolheu): o dia da semana sempre e, fora desta semana, o mês
+// ("01 / sex / jan"). Em outro ano, o ano vem junto do mês ("mar 2031"), pra
+// validade longa não parecer deste ano.
 export function diaNaLinha(
   iso: string,
   grupo: GrupoCentral,
   hoje: Date = new Date()
-): { numero: string; embaixo: string } {
+): { numero: string; semana: string; mes: string } {
   const d = new Date(iso);
   const mes = MES_CURTO[d.getMonth()];
   return {
     numero: String(d.getDate()).padStart(2, '0'),
-    embaixo:
-      grupo === 'semana'
-        ? SEMANA_CURTA[d.getDay()]
-        : d.getFullYear() === hoje.getFullYear()
-          ? mes
-          : `${mes} ${d.getFullYear()}`,
+    semana: SEMANA_CURTA[d.getDay()],
+    mes: grupo === 'semana' ? '' : d.getFullYear() === hoje.getFullYear() ? mes : `${mes} ${d.getFullYear()}`,
   };
 }
 
@@ -73,29 +69,6 @@ export function separarEmGrupos<T extends { data_vencimento: string }>(
   return (['passou', 'semana', 'depois'] as GrupoCentral[])
     .filter((g) => grupos[g].length > 0)
     .map((g) => ({ grupo: g, itens: grupos[g] }));
-}
-
-export interface ResumoProximo<T> {
-  pendencia: T;
-  dias: number;
-  rotulo: string;
-}
-
-// O cartão do topo: o próximo prazo da lei que ainda não passou. Sem prazo da
-// lei pela frente, o próximo de qualquer tipo ("Próximo prazo"). Se tudo já
-// passou, não tem resumo: o grupo "Passou do prazo" mostra.
-export function proximoPrazo<T extends { data_vencimento: string; tipo_prazo: string }>(
-  pendencias: T[],
-  hoje: Date = new Date()
-): ResumoProximo<T> | null {
-  const futuras = pendencias
-    .map((p) => ({ p, dias: diasAte(p.data_vencimento, hoje) }))
-    .filter((x) => x.dias >= 0)
-    .sort((a, b) => a.dias - b.dias);
-  const daLei = futuras.find((x) => x.p.tipo_prazo === 'legal');
-  if (daLei) return { pendencia: daLei.p, dias: daLei.dias, rotulo: 'Próximo prazo da lei' };
-  if (futuras[0]) return { pendencia: futuras[0].p, dias: futuras[0].dias, rotulo: 'Próximo prazo' };
-  return null;
 }
 
 // "Passou há 6 dias, em 24/11/2026" numa linha só, com maiúscula no começo.

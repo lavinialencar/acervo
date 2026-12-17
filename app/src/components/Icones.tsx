@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
+import { Desenho } from './Desenhos';
 
 // Ícones com traço à mão (DESIGN.md, seções 7 e 8). No site o tremor vem do
 // filtro `ico` (feTurbulence + feDisplacementMap, deslocamento 1,3 numa grade
@@ -62,6 +63,14 @@ export const IconeFicha = desenho([
   'M12.0 20.1C9.0 18.0 5.8 15.6 4.2 12.7C2.5 9.6 3.7 5.5 7.3 5.0C9.3 4.7 11.0 5.9 12.1 7.7C13.1 5.8 14.9 4.6 17.0 5.0C20.5 5.6 21.4 9.8 19.7 12.8C18.1 15.6 15.0 17.9 12.0 20.1Z',
   'M5.6 12.2C6.5 12.4 7.4 12.0 8.3 12.2L9.7 9.7L11.7 14.7L13.3 10.7L14.4 12.3C15.6 12.0 16.9 12.4 18.2 12.1',
 ]);
+
+// Acervo (17/12/2026): a pasta dos desenhos do app (seção 8), a mesma que
+// apareceu na barra das direções que ela escolheu. Traço e nó na cor da aba,
+// pra pasta não parecer ativa quando a aba não está. Um ícone próprio no
+// desenho dos outros, se vier, sai do gerador.
+export function IconeAcervo({ corTraco, tamanho = 26 }: PropsIcone) {
+  return <Desenho nome="pasta" tamanho={tamanho} corTraco={corTraco} corNo={corTraco} />;
+}
 
 // Sync: duas setas em volta. A aba de hoje chama Ajustes (decisão de
 // 24/11/2026, sincronização mora dentro dela); este fica pronto caso a aba
