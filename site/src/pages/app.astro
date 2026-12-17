@@ -14,6 +14,7 @@
 // enxutos, "tudo fica no seu celular" em frase grande e perguntas frequentes no fim.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
+import Desenho from "../components/Desenho.astro";
 import { APP_WEB_URL, APP_EM_BREVE } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
 import { cadeadoSvg } from "../data/icones";
@@ -89,17 +90,14 @@ const avisos = [
         <div class="cel-tela">
           <p class="cel-k">Segunda, 30 de novembro</p>
           <p class="cel-t">Central</p>
-          <p class="cel-s">3 coisas pra resolver, 1 prazo já passou</p>
-          <div class="resumo">
-            <span class="r-rot">Próximo prazo da lei</span>
-            <b class="cola">Registrar o bebê no cartório</b>
-            <span class="r-n"><strong class="num">4</strong> dias</span>
-            <small>Lei 6.015/1973, art. 50</small>
-          </div>
+          <p class="cel-s">4 coisas pra resolver, 1 prazo já passou</p>
           <p class="grupo-t">Passou do prazo</p>
-          <div class="dia passou"><span class="dn"><b class="num">24</b><span>nov</span></span><span class="dc"><b class="cola">Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
+          <div class="dia ultimo"><span class="dn"><b class="num">24</b><span>ter</span><span>nov</span></span><span class="nd"><Desenho nome="berco" pequeno /></span><span class="dc"><b class="cola">Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
           <p class="grupo-t">Esta semana</p>
-          <div class="dia"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="dc"><b class="cola">Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
+          <div class="dia ultimo"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="nd"><Desenho nome="berco" pequeno /></span><span class="dc"><b class="cola">Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
+          <p class="grupo-t">Mais pra frente</p>
+          <div class="dia"><span class="dn"><b class="num">15</b><span>ter</span><span>dez</span></span><span class="nd"><Desenho nome="carro" pequeno /></span><span class="dc"><b class="cola">CNH vence</b><span class="dd">Documento guardado no Acervo</span></span></div>
+          <div class="dia ultimo"><span class="dn"><b class="num">19</b><span>sáb</span><span>dez</span></span><span class="nd"><Desenho nome="berco" pequeno /></span><span class="dc"><b class="cola">Incluir no plano de saúde</b><span class="selo legal">prazo da lei</span></span></div>
           <span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
         </div>
       </div>
@@ -120,8 +118,8 @@ const avisos = [
     <h2 id="rec-t">Tudo o que o app faz</h2>
     <div class="grade-rec">
       <article class="rec">
-        <h3>Central, com o próximo prazo no topo</h3>
-        <p>O que você tem pra resolver em três grupos: passou do prazo, esta semana e mais pra frente. No topo, o próximo prazo da lei e quantos dias faltam.</p>
+        <h3>Central, o que vence dia a dia</h3>
+        <p>O que você tem pra resolver em três grupos: passou do prazo, esta semana e mais pra frente. Cada prazo vem com a data, o desenho do assunto e a lei de onde ele saiu.</p>
         <div class="rec-ilu" aria-hidden="true">
           <div class="mini">
             <p class="mini-t">Registrar o bebê no cartório</p>
@@ -206,6 +204,7 @@ const avisos = [
       <ul class="mais-lista" role="list">
         <li>Da pendência: concluir, adiar 7 dias ou voltar pro guia de onde ela veio</li>
         <li>Busca pelo nome do guia</li>
+        <li>Aba Acervo: uma busca só pra documentos, prazos e guias, e os documentos por família</li>
         <li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li>
         <li>Pedido de guia que não existe, guardado no aparelho</li>
         <li>Aviso de documento 30 dias antes, 7 dias antes e no dia</li>
@@ -290,25 +289,24 @@ const avisos = [
 .cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 14px}
 .cel-mais{position:absolute;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--no);display:grid;place-items:center}
 .cel-mais svg{width:24px;height:24px}
-/* Central nova (M1): o resumo na cor da identidade (#C8D2EA), os dias com o número grande, em grupos */
-.resumo{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:20px;background:#C8D2EA;color:var(--tinta);margin-bottom:6px}
-.r-rot{font-size:12px;font-weight:600;color:var(--tinta-2)}
-.resumo b{font-size:16px;line-height:1.3}
-.r-n{font-size:15px;font-weight:500;margin-top:6px}
-.r-n strong{font-family:var(--ft);font-weight:600;font-size:44px;line-height:1;margin-right:4px}
-.resumo small{font-size:11.5px;color:var(--tinta-2)}
-.grupo-t{margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fraco)}
-.dia{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--linha)}
-/* a linha entre os dias da Central mora num ::after, pra se desenhar na entrada (--f, de 0 a 1, pelo script); sem
-   script, na impressão e com menos movimento ela fica inteira */
-.cel .dia{position:relative;border-bottom:0}
-.cel .dia::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--linha);transform:scaleX(var(--f,1));transform-origin:left center}
-.dn{display:flex;flex-direction:column}
-.dn b{font-family:var(--ft);font-weight:600;font-size:28px;line-height:1}
-.dn span{font-size:12px;font-weight:600;color:var(--fraco)}
-.dia.passou .dn b{color:var(--fraco)}
-.dc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}
+/* Central da direção 2 (17/12/2026, DECISOES parte 85): sem o cartão do próximo prazo, a linha do tempo do app.
+   A data à direita da sua coluna (número em 22 px, dia da semana e mês embaixo), o nó redondo com o desenho do
+   assunto e o título do grupo em caixa normal */
+.grupo-t{margin:14px 0 8px;font-family:var(--ft);font-weight:600;font-size:15px;line-height:1.2;color:var(--tinta)}
+.dia{display:grid;grid-template-columns:34px 32px minmax(0,1fr);gap:8px;padding:0 0 12px}
+/* o fio reto entre os nós do mesmo grupo mora num ::after, pra se desenhar na entrada (--f, de 0 a 1, pelo script);
+   sem script, na impressão e com menos movimento ele fica inteiro. O último do grupo não tem fio */
+.cel .dia{position:relative}
+.cel .dia::after{content:"";position:absolute;left:58px;top:16px;bottom:-16px;width:1px;background:var(--no);transform:scaleY(var(--f,1));transform-origin:center top}
+.cel .dia.ultimo::after{display:none}
+.dn{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.dn b{font-family:var(--ft);font-weight:600;font-size:22px;line-height:1.05}
+.dn span{font-size:11px;font-weight:600;line-height:1.3;color:var(--fraco)}
+.nd{position:relative;z-index:1;width:32px;height:32px;border:1px solid var(--linha);border-radius:50%;background:var(--papel);display:grid;place-items:center}
+.nd svg{width:24px;height:24px}
+.dc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;padding-top:4px}
 .dc b{font-size:14.5px;line-height:1.3}
+.dd{font-size:12px;color:var(--fraco)}
 .atraso{font-size:12.5px;font-weight:600;color:var(--tinta)}
 .cel .selo{font-size:11px}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}

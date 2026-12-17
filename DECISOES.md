@@ -985,6 +985,7 @@ Ela respondeu o painel "Acervo, direções da Central" (https://claude.ai/artifa
 3. **O que valia pras três direções, aplicado:** ícone à esquerda do nome, contagem em 24 px, só o azul do Acervo, títulos dos grupos em caixa normal, fio reto de 1 px.
 4. **Dois ajustes de leitura:** o nó azul dos desenhos de até 36 px cresce 2,2 vezes, como no mock (sem isso ficava com 1 px e sumia); a data de um prazo que passou fica em `tinta` (item 22 do checklist, data que abre um grupo não se apaga).
 5. **Fica pra depois:** Ajustes (R54 e R56) esperam a resposta dela; ícone próprio da aba Acervo, se ela quiser, sai do gerador.
+6. **A /app acompanha no mesmo dia:** o celular do topo desenha a Central nova (sem o cartão do próximo prazo, com nó, desenho e fio, 4 coisas pra resolver com a CNH e o plano de saúde em "Mais pra frente"); o cartão da função vira "Central, o que vence dia a dia"; o "E mais" ganha a aba Acervo. A animação do topo segue a mesma: o fio entre os nós se desenha no lugar da linha entre os dias.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
