@@ -977,6 +977,15 @@ Sessão dos reels do Instagram de 13/12. Um reel (cofre com SEO, US$ 41 mil por 
 2. **Guia `contrato-de-experiencia-prazo-e-direitos`:** 90 dias, uma prorrogação, saída antes da data pros dois lados, cláusula de saída antecipada, o que se recebe no fim, 10 dias pra pagar, contrato novo em até 6 meses, doméstico e gravidez e acidente pelas Súmulas 244 e 378 do TST (entendimento do tribunal, nunca prazo da lei). Normas lidas no texto compilado do Planalto; súmulas no livro do TST, edição de 2016 (a página de hoje não abriu, fica em "não verificado"). Sem calculadora de datas: a lei não fixa como dividir os 90 dias.
 3. **Links de chegada:** rescisão (texto e "Veja também"), aviso prévio, carteira de trabalho e gestante. Novidade do dia. Pesquisa em `docs/pesquisa/guia-contrato-de-experiencia.md`. Site com 63 guias.
 
+## 17/12/2026, parte 85: Central só com o dia e aba Acervo ("Direção 2")
+
+Ela respondeu o painel "Acervo, direções da Central" (https://claude.ai/artifact/SQqsH55U4KXktdbyivwhQ8), com 3 direções montadas em cima das duas rodadas de referências de app, com "Direção 2".
+1. **Central:** só a linha do tempo do dia, como o R08. Saem o cartão azul do próximo prazo da lei e os 2 botões de cima.
+2. **Aba nova "Acervo"**, a segunda da barra (5 abas): busca em todo o Acervo, blocos 2x2 (Documentos, Prazos da lei, Guias abertos, Vence em breve), "Seus guias" e "Documentos por família". Documentos sai da pilha da Central e passa a abrir por aqui: inteira, por família ou só com o que vence nos próximos 30 dias. "Prazos da lei" abre a linha do tempo só com prazo da lei.
+3. **O que valia pras três direções, aplicado:** ícone à esquerda do nome, contagem em 24 px, só o azul do Acervo, títulos dos grupos em caixa normal, fio reto de 1 px.
+4. **Dois ajustes de leitura:** o nó azul dos desenhos de até 36 px cresce 2,2 vezes, como no mock (sem isso ficava com 1 px e sumia); a data de um prazo que passou fica em `tinta` (item 22 do checklist, data que abre um grupo não se apaga).
+5. **Fica pra depois:** Ajustes (R54 e R56) esperam a resposta dela; ícone próprio da aba Acervo, se ela quiser, sai do gerador.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
