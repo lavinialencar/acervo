@@ -19,9 +19,9 @@ describe('Ajustes que explicam (DESIGN.md seção 7, X3)', () => {
     expect(textoApagarTudo(0, 0)).toBe('Não tem prazo nem documento guardado neste aparelho.');
   });
 
-  it('o valor da linha do calendário diz quantos prazos vão no arquivo (R54)', () => {
+  it('o valor da linha do calendário diz quantos prazos ainda vêm, os que vão no arquivo (R54)', () => {
     expect(textoPrazosNoCalendario(0)).toBe('Nenhum');
-    expect(textoPrazosNoCalendario(1)).toBe('1 prazo');
-    expect(textoPrazosNoCalendario(4)).toBe('4 prazos');
+    expect(textoPrazosNoCalendario(1)).toBe('1 por vir');
+    expect(textoPrazosNoCalendario(4)).toBe('4 por vir');
   });
 });

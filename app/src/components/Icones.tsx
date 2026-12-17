@@ -92,6 +92,14 @@ export const IconeAjustes = desenho([
   'M17.2 16.5C18.1 16.3 19.1 16.7 20.1 16.4',
 ]);
 
+// Seta pra fora (17/12/2026, parte 87): na ponta da linha que sai do app e
+// abre o navegador, no lugar do "›", que fica só pra linha que abre outra
+// tela. Haste na diagonal e a ponta em canto, com o mesmo tremor dos outros.
+export const IconeFora = desenho([
+  'M7.1 16.9C9.9 14.2 13.6 10.7 16.6 7.4',
+  'M9.4 7.2C11.9 7.5 14.3 6.9 16.8 7.2C17.1 9.7 16.6 12.1 16.9 14.6',
+]);
+
 // O + do botão de marcar evento. Traço mais grosso, como na tela aprovada.
 export const IconeMais = desenho(
   ['M12.2 4.9C11.7 9.6 12.4 14.4 11.8 19.1', 'M4.9 12.2C9.6 11.7 14.4 12.4 19.1 11.8'],
