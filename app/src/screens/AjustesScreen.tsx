@@ -5,9 +5,12 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { Desenho } from '../components/Desenhos';
-import { textoApagarTudo, textoUltimaCopia } from '../logic/ajustes';
+import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
+import { Simbolo } from '../components/Simbolo';
+import { textoApagarTudo, textoPrazosNoCalendario, textoUltimaCopia } from '../logic/ajustes';
 import { semViuva } from '../logic/texto';
 import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
+import { contarNoCalendario } from '../avisos/calendario';
 import { exportarDados } from '../logic/exportarDados';
 import { textoCopiaImportada, textoCopiaPronta } from '../logic/resumoCopia';
 import { aplicarCopia } from '../logic/copia';
@@ -20,14 +23,24 @@ import { cor, fonte, tituloDeTela } from '../theme/tokens';
 // Mapa de navegação, 24/11/2026: "hoje é só a aba Sync; não tem tema, sobre
 // o app, exportar dado". Essa tela vira o hub de config; Sincronização
 // passa a ser um item dentro dela, não a aba inteira.
+//
+// Ajustes em grupos (17/12/2026, R54 Fantastical e R56 Craft, proposta do
+// painel de direções da Central, que ela abriu depois da direção 2): linhas
+// agrupadas na mesma lista da aba Acervo, uma frase no topo de cada grupo
+// dizendo o que ele faz e o valor de agora à direita. Os avisos do app de loja
+// não têm interruptor (o horário é fixo), então o horário vai na frase do
+// grupo, não numa linha que não faz nada.
+const NO_NAVEGADOR = Platform.OS === 'web';
+
 export function AjustesScreen() {
   const navigation = useNavigation<NavegacaoAba<'Ajustes'>>();
   const [exportando, setExportando] = useState(false);
   const [ultimaCopia, setUltimaCopia] = useState<string | null>(null);
-  const [contagem, setContagem] = useState({ prazos: 0, documentos: 0 });
+  const [contagem, setContagem] = useState({ prazos: 0, documentos: 0, noCalendario: 0 });
 
   // Cada vez que a aba aparece: quando foi a última cópia e quanto tem
-  // guardado, pras frases das linhas dizerem a verdade (DESIGN.md, X3).
+  // guardado, pras frases e os valores das linhas dizerem a verdade
+  // (DESIGN.md, X3).
   const carregar = useCallback(async () => {
     try {
       const [ultima, pendencias, documentos] = await Promise.all([
@@ -36,7 +49,11 @@ export function AjustesScreen() {
         listarDocumentos(),
       ]);
       setUltimaCopia(ultima);
-      setContagem({ prazos: pendencias.length, documentos: documentos.length });
+      setContagem({
+        prazos: pendencias.length,
+        documentos: documentos.length,
+        noCalendario: contarNoCalendario(pendencias, new Date()),
+      });
     } catch {
       // Sem a contagem, as linhas seguem funcionando com o texto geral.
     }
@@ -69,6 +86,7 @@ export function AjustesScreen() {
       if (texto == null) return;
       const r = await aplicarCopia(texto);
       await atualizarAvisos();
+      await carregar();
       alerta('Cópia importada', textoCopiaImportada({ prazos: r.pendencias, documentos: r.documentos }));
     } catch (e) {
       alerta('Não deu pra importar', (e as Error).message);
@@ -108,18 +126,23 @@ export function AjustesScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
-      <Text style={styles.titulo}>Ajustes</Text>
+      <View style={styles.cabecalho}>
+        <Text style={styles.titulo} accessibilityRole="header">
+          Ajustes
+        </Text>
+      </View>
 
-      {/* Cartão do topo (DESIGN.md seção 7, X3): fosco, com o desenho do
-          celular, lembra da cópia e diz quando foi a última. */}
+      {/* Cartão do topo (DESIGN.md seção 7, X3): o desenho do celular, onde
+          os dados moram, quando foi a última cópia e o botão de fazer uma.
+          A ideia do R49 (dizer onde os dados ficam) mora aqui. */}
       <View style={styles.cartaoCopia}>
-        <Desenho nome="celular" tamanho={64} />
+        <Desenho nome="celular" tamanho={44} />
         <View style={styles.cartaoCopiaTexto}>
           <Text style={styles.cartaoCopiaTitulo}>{semViuva('Seu Acervo mora neste aparelho')}</Text>
           <Text style={styles.cartaoCopiaFrase}>{semViuva(textoUltimaCopia(ultimaCopia))}</Text>
           <Pressable
             accessibilityRole="button"
-            style={({ pressed }) => [styles.miniBotao, pressed && { backgroundColor: cor.noClaro }]}
+            style={({ pressed }) => [styles.miniBotao, pressed && styles.miniBotaoApertado]}
             onPress={exportar}
             disabled={exportando}
           >
@@ -128,105 +151,107 @@ export function AjustesScreen() {
         </View>
       </View>
 
-      {Platform.OS !== 'web' ? (
-        <Linha titulo="Avisos de prazo" frase="Às 9h, 7 dias antes, na véspera e no dia. A validade de documento avisa 30 dias antes." />
-      ) : null}
-      {SYNC_NO_AR ? (
+      <TituloDeGrupo
+        titulo="Avisos"
+        frase={
+          NO_NAVEGADOR
+            ? 'No navegador, o Acervo avisa pelo seu calendário.'
+            : 'Às 9h, 7 dias antes, na véspera e no dia. A validade de documento avisa 30 dias antes.'
+        }
+      />
+      <Grupo>
         <Linha
-          titulo="Sincronizar entre aparelhos"
-          frase="Pago, cifrado de ponta a ponta. Ninguém lê, nem o Acervo."
-          aoTocar={() => navigation.navigate('Sincronizacao')}
+          primeira
+          icone={<Desenho nome="calendario" tamanho={30} />}
+          titulo="Pôr no calendário"
+          frase={NO_NAVEGADOR ? 'Baixa um arquivo com os avisos' : 'Gera um arquivo com os mesmos avisos'}
+          valor={textoPrazosNoCalendario(contagem.noCalendario)}
+          aoTocar={porNoCalendario}
         />
-      ) : null}
-      <Linha titulo="Pôr os prazos no meu calendário" frase="Gera um arquivo com os mesmos avisos." aoTocar={porNoCalendario} />
-      <Linha titulo="Importar uma cópia" frase="Traz de volta os prazos e os documentos de uma cópia feita antes." aoTocar={importar} />
-      <Linha
-        titulo="Sobre o Acervo"
-        frase="Código aberto, GPL-3.0. Versão 0.1."
-        aoTocar={() => Linking.openURL('https://github.com/lavinialencar/acervo')}
-      />
-      <Linha
-        titulo="Apagar todos os dados"
-        frase={textoApagarTudo(contagem.prazos, contagem.documentos)}
-        perigo
-        aoTocar={apagarConfirmando}
-      />
-    </ScrollView>
-  );
-}
+      </Grupo>
 
-// Linha de ajuste (DESIGN.md seção 7): título em Inter 600 14,5 e uma frase do
-// que acontece em fraco. Linha sem ação não tem seta.
-function Linha({
-  titulo,
-  frase,
-  aoTocar,
-  perigo,
-}: {
-  titulo: string;
-  frase: string;
-  aoTocar?: () => void;
-  perigo?: boolean;
-}) {
-  const conteudo = (
-    <>
-      <View style={styles.linhaTextos}>
-        <Text style={[styles.linhaTitulo, perigo && { color: cor.ambarTexto }]}>{titulo}</Text>
-        <Text style={styles.linhaFrase}>{semViuva(frase)}</Text>
+      <TituloDeGrupo titulo="Seus dados" frase="A cópia é um arquivo seu. Guarde onde quiser." />
+      <Grupo>
+        <Linha
+          primeira
+          icone={<Desenho nome="pasta" tamanho={30} />}
+          titulo="Importar uma cópia"
+          frase="Traz de volta os prazos e os documentos"
+          aoTocar={importar}
+        />
+        {SYNC_NO_AR ? (
+          <Linha
+            icone={<Desenho nome="celular" tamanho={30} />}
+            titulo="Sincronizar entre aparelhos"
+            frase="Pago, cifrado de ponta a ponta. Ninguém lê, nem o Acervo."
+            aoTocar={() => navigation.navigate('Sincronizacao')}
+          />
+        ) : null}
+      </Grupo>
+
+      <TituloDeGrupo titulo="Sobre" />
+      <Grupo>
+        <Linha
+          primeira
+          icone={<Simbolo tamanho={30} />}
+          titulo="Sobre o Acervo"
+          // Hífen que não quebra (U+2011): com o valor à direita, a 360 px
+          // o "3.0" descia sozinho pra linha de baixo; com "licença", a
+          // quebra cai depois da vírgula e as duas linhas ficam inteiras.
+          frase={'Código aberto, licença GPL‑3.0'}
+          valor="Versão 0.1"
+          aoTocar={() => Linking.openURL('https://github.com/lavinialencar/acervo')}
+        />
+      </Grupo>
+
+      {/* Apagar fica sozinho no fim, longe de Importar, como nos Ajustes do
+          iPhone. Sem desenho: a lixeira ainda não existe no traço à mão e
+          sai do gerador junto com o ícone da aba Acervo. */}
+      <View style={styles.respiroApagar}>
+        <Grupo>
+          <Linha
+            primeira
+            perigo
+            titulo="Apagar todos os dados"
+            frase={textoApagarTudo(contagem.prazos, contagem.documentos)}
+            aoTocar={apagarConfirmando}
+          />
+        </Grupo>
       </View>
-      {aoTocar ? <Text style={styles.linhaSeta}>›</Text> : null}
-    </>
-  );
-  return aoTocar ? (
-    <Pressable
-      accessibilityRole="button"
-      style={({ pressed }) => [styles.linha, pressed && { backgroundColor: cor.card }]}
-      onPress={aoTocar}
-    >
-      {conteudo}
-    </Pressable>
-  ) : (
-    <View style={styles.linha}>{conteudo}</View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 40 },
-  titulo: { ...tituloDeTela, marginBottom: 14 },
+  conteudo: { paddingBottom: 40 },
+  cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 14 },
+  titulo: tituloDeTela,
+  // Mesmo fundo e contorno da lista (era `fosco` até 17/12/2026), com o
+  // botão secundário sem contorno (seção 7).
   cartaoCopia: {
     flexDirection: 'row',
+    alignItems: 'flex-start',
     gap: 12,
+    marginHorizontal: 24,
     padding: 14,
-    borderRadius: 18,
-    backgroundColor: cor.fosco,
-    marginBottom: 6,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: cor.linha,
+    backgroundColor: cor.card,
   },
   cartaoCopiaTexto: { flex: 1, gap: 2, alignItems: 'flex-start' },
-  cartaoCopiaTitulo: { fontSize: 15, fontFamily: fonte.negrito, color: cor.tinta },
-  cartaoCopiaFrase: { fontSize: 13, fontFamily: fonte.regular, color: cor.tinta2, lineHeight: 18 },
+  cartaoCopiaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  cartaoCopiaFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },
   miniBotao: {
     marginTop: 8,
-    minHeight: 34,
+    minHeight: 36,
     paddingHorizontal: 12,
-    borderWidth: 1.5,
-    borderColor: cor.no,
     borderRadius: 10,
     justifyContent: 'center',
-    backgroundColor: cor.papel,
+    backgroundColor: cor.noClaro,
   },
-  miniBotaoTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
-  linha: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingVertical: 12,
-    minHeight: 56,
-    borderBottomWidth: 1,
-    borderBottomColor: cor.linha,
-  },
-  linhaTextos: { flex: 1, gap: 2 },
-  linhaTitulo: { fontSize: 14.5, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  linhaFrase: { fontSize: 12.5, fontFamily: fonte.regular, color: cor.fraco, lineHeight: 17 },
-  linhaSeta: { fontSize: 20, color: cor.fraco },
+  miniBotaoApertado: { backgroundColor: cor.noClaro2 },
+  miniBotaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
+  respiroApagar: { marginTop: 28 },
 });

@@ -81,8 +81,25 @@ function uid(id: string): string {
   return `${id.replace(/[^A-Za-z0-9._:-]/g, '-')}@acervo`;
 }
 
+function inicioDoDia(d: Date): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+// Quem vai pro arquivo: pendência não concluída, com data válida, de hoje em
+// diante. A mesma regra conta o valor da linha "Pôr no calendário" nos
+// Ajustes, pra linha nunca prometer mais prazos do que o arquivo leva.
+export function entraNoCalendario(p: PendenciaParaCalendario, agora: Date): boolean {
+  if (p.concluida_em) return false;
+  const v = new Date(p.data_vencimento);
+  if (Number.isNaN(v.getTime())) return false;
+  return inicioDoDia(v).getTime() >= inicioDoDia(agora).getTime();
+}
+
+export function contarNoCalendario(pendencias: PendenciaParaCalendario[], agora: Date): number {
+  return pendencias.filter((p) => entraNoCalendario(p, agora)).length;
+}
+
 export function gerarIcs(pendencias: PendenciaParaCalendario[], agora: Date): string {
-  const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
   const linhas: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -92,11 +109,8 @@ export function gerarIcs(pendencias: PendenciaParaCalendario[], agora: Date): st
     'X-WR-CALNAME:Prazos do Acervo',
   ];
   for (const p of pendencias) {
-    if (p.concluida_em) continue;
-    const v = new Date(p.data_vencimento);
-    if (Number.isNaN(v.getTime())) continue;
-    const dia = new Date(v.getFullYear(), v.getMonth(), v.getDate());
-    if (dia.getTime() < hoje.getTime()) continue;
+    if (!entraNoCalendario(p, agora)) continue;
+    const dia = inicioDoDia(new Date(p.data_vencimento));
     const fim = new Date(dia);
     fim.setDate(fim.getDate() + 1);
     const descricao = [p.descricao, 'Do Acervo. Os detalhes e a fonte estão no app.'].filter(Boolean).join('\n');

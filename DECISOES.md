@@ -987,6 +987,16 @@ Ela respondeu o painel "Acervo, direções da Central" (https://claude.ai/artifa
 5. **Fica pra depois:** Ajustes (R54 e R56) esperam a resposta dela; ícone próprio da aba Acervo, se ela quiser, sai do gerador.
 6. **A /app acompanha no mesmo dia:** o celular do topo desenha a Central nova (sem o cartão do próximo prazo, com nó, desenho e fio, 4 coisas pra resolver com a CNH e o plano de saúde em "Mais pra frente"); o cartão da função vira "Central, o que vence dia a dia"; o "E mais" ganha a aba Acervo. A animação do topo segue a mesma: o fio entre os nós se desenha no lugar da linha entre os dias.
 
+## 17/12/2026, parte 86: Ajustes em grupos ("Abrir os Ajustes")
+
+Ela pediu os Ajustes que tinham ficado de fora da parte 85, a proposta "Ajustes em grupos, com explicação" do mesmo painel, montada com o R54 (Fantastical: lista agrupada com o valor de agora à direita) e o R56 (Craft: cada grupo com título e uma frase do que faz).
+1. **Três grupos na lista da aba Acervo:** Avisos, Seus dados e Sobre. A lista (grupo `card`, fio de 1 px, desenho de 30 px à esquerda, valor e seta à direita) saiu da aba Acervo pra `app/src/components/Lista.tsx` e as duas telas usam a mesma. As 42 fotos da aba Acervo nas 6 larguras ficaram iguais byte a byte.
+2. **O valor à direita diz a verdade:** "Pôr no calendário" mostra quantos prazos o arquivo leva hoje, contados pela mesma regra do arquivo (`entraNoCalendario` em `app/src/avisos/calendario.ts`: sem os concluídos, sem os que passaram e sem data inválida). Antes, a conta de prazos da tela incluía os que não vão pro arquivo. O roteiro baixa o arquivo e confere: 5 prazos na linha, 5 eventos no arquivo, nas 6 larguras.
+3. **Os avisos do app de loja não têm interruptor:** o horário é fixo, então ele vai na frase do grupo, e a linha "Avisos de prazo", que não fazia nada, saiu. No navegador a frase diz que o aviso vem pelo calendário.
+4. **Apagar sozinho no fim**, longe de Importar, como nos Ajustes do iPhone. Sem desenho: a lixeira não existe no traço à mão e não entra círculo tracejado nem desenho feito à mão por código. Ela sai do gerador junto com o ícone da aba Acervo.
+5. **O texto que ela aprovou em 01/12 fica:** quando foi a última cópia e quantos itens saem ao apagar. Em "Sobre", "Código aberto, GPL-3.0" virou "Código aberto, licença GPL‑3.0", com hífen que não quebra: com o valor à direita, a 360 px o "3.0" descia sozinho.
+6. **Cartão do topo:** sai o `fosco` e o botão de contorno; entra o fundo `card` da lista e o botão secundário sem contorno (seção 7).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

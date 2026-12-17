@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { dobrarLinha, escaparTexto, gatilhoAlarme, gerarIcs } from './calendario';
+import { contarNoCalendario, dobrarLinha, escaparTexto, gatilhoAlarme, gerarIcs } from './calendario';
 
 const agora = new Date(2026, 11, 1, 12, 0);
 const pendencia = {
@@ -77,6 +77,21 @@ describe('gerarIcs', () => {
   it('vencimento hoje ainda entra', () => {
     const hoje = gerarIcs([{ ...pendencia, data_vencimento: new Date(2026, 11, 1).toISOString() }], agora);
     expect(hoje).toContain('DTSTART;VALUE=DATE:20261201');
+  });
+});
+
+describe('contarNoCalendario (valor da linha nos Ajustes)', () => {
+  it('conta o mesmo que o arquivo leva: fora a concluída, a que passou e a data inválida', () => {
+    const lista = [
+      pendencia,
+      { ...pendencia, id: 'hoje', data_vencimento: new Date(2026, 11, 1).toISOString() },
+      { ...pendencia, id: 'feita', concluida_em: '2026-12-01T10:00:00.000Z' },
+      { ...pendencia, id: 'velha', data_vencimento: new Date(2026, 10, 20).toISOString() },
+      { ...pendencia, id: 'sem-data', data_vencimento: 'não é data' },
+    ];
+    const eventos = (gerarIcs(lista, agora).match(/BEGIN:VEVENT/g) ?? []).length;
+    expect(contarNoCalendario(lista, agora)).toBe(2);
+    expect(contarNoCalendario(lista, agora)).toBe(eventos);
   });
 });
 
