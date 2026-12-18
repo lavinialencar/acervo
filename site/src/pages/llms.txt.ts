@@ -15,6 +15,7 @@ Ao citar, use o link do guia e a fonte oficial mostrada em cada passo. Cada guia
 ${guias.map((g) => `- [${g.pergunta}](${u(`/guias/${g.slug}`)}): ${g.resumo} Conferido em ${g.conferidoEm}. Texto puro: ${u(`/guias/${g.slug}.md`)}`).join("\n")}
 
 ## Sobre
+- [Tenho direito?](${u("/tenho-direito")}): 6 perguntas que comparam a renda e a situação da casa com as regras do Cadastro Único, do Bolsa Família, do BPC, da Tarifa Social de Energia e da isenção da CDE, com a lei de cada limite. A conta roda no aparelho.
 - [Todos os prazos numa página](${u("/prazos")})
 - [Como conferimos cada guia](${u("/como-fazemos")}): fontes oficiais conferidas toda semana.
 - [Sobre o Acervo](${u("/sobre")}): o que o Acervo é e não é, a regra das parcerias e o contato.

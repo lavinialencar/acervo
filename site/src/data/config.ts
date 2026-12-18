@@ -20,3 +20,16 @@ export const ZENODO = {
   data: "2026-11-30",
   titulo: "Prazos da vida adulta no Brasil, com a fonte oficial de cada um (Acervo)",
 };
+
+// "Tenho direito?" (/tenho-direito, 18/12/2026): o cofre opcional na Terminal 3. Com false, a página fica só com a conta
+// no aparelho e o cofre some sem deixar buraco; pra tirar de vez, apagar também components/CofreDireito.astro,
+// public/tenho-direito/cofre/ e as funções functions/t3n e functions/api/tenho-direito. O código do cofre mora no
+// repositório lavinialencar/tenho-direito. Nada aqui é segredo: são endereços públicos da rede da Terminal 3.
+export const TENHO_DIREITO_COFRE = true;
+export const COFRE_T3N = {
+  modulo: "/tenho-direito/cofre/cofre.js",
+  prefixo: "/t3n",
+  orgDid: "did:t3n:494fe7d3bb5ef5e84d4a7d07ba5af6c7576c2d2b",
+  agenteDid: "did:t3n:37ede489ce4ce265d500083cb791e082cba40b5b",
+  contrato: "z:0ebb6f21ba7240d8d503d3ab1fcaead6da63a4ce:tenho-direito",
+};

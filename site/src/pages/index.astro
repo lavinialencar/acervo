@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import "@fontsource/rubik/latin-400.css";
 import Desenho from "../components/Desenho.astro";
 import BlocoApp from "../components/BlocoApp.astro";
+import ChamadaDireito from "../components/ChamadaDireito.astro";
 import Momentos from "../components/Momentos.astro";
 import Passo from "../components/Passo.astro";
 import { resolverPasso, dataBR } from "../data/tipos";
@@ -88,6 +89,8 @@ const dados = [
     </div>
     <div class="m-cats"><Momentos /></div>
   </section>
+
+  <ChamadaDireito />
 
   <section class="miolo prova" aria-labelledby="prova-t">
     <h2 id="prova-t">Por que confiar</h2>
