@@ -25,6 +25,8 @@ import { ArquivoEscolhido, escolherArquivoDeDocumento } from '../logic/escolherA
 import { abrirArquivo } from '../logic/salvarArquivo';
 import { formatarTamanho, rotuloArquivo } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
+import { ehLista } from '../logic/computador';
+import { useNoPainel } from '../navigation/PilhaDividida';
 import { botaoApertado, botaoNeutro, botaoNeutroApertado, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Documento'>;
@@ -37,6 +39,7 @@ type ArquivoNaTela = (ArquivoInfo & { novo?: false }) | (ArquivoEscolhido & { id
 // cancelar com o voltar não deixa documento pela metade nem arquivo solto.
 export function DocumentoScreen({ route, navigation }: Props) {
   const idInicial = route.params?.id;
+  const noPainel = useNoPainel();
   const [carregado, setCarregado] = useState(!idInicial);
   const [erro, setErro] = useState(false);
   const [tipo, setTipo] = useState<string>('');
@@ -141,7 +144,12 @@ export function DocumentoScreen({ route, navigation }: Props) {
       // Permissão de aviso só quando nasce uma data pra avisar.
       if (validade) await pedirPermissaoAvisos();
       await atualizarAvisos();
-      navigation.goBack();
+      // No computador, aberto da lista de documentos, o documento salvo continua
+      // aberto à direita (e marcado na lista); voltar abriria o primeiro da lista.
+      const estado = navigation.getState();
+      const anterior = estado.routes[estado.index - 1]?.name;
+      if (noPainel && anterior && ehLista(anterior)) navigation.replace('Documento', { id });
+      else navigation.goBack();
     } catch (e) {
       alerta('Não deu pra salvar', e instanceof Error ? e.message : undefined);
       setSalvando(false);

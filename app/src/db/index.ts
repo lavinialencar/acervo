@@ -3,6 +3,7 @@
 
 import * as SQLite from 'expo-sqlite';
 import { TipoPrazo } from '../types/modelo';
+import { avisarMudanca } from './mudancas';
 
 // Banco local, sem cifra na v0.1 (a decisão de 05/10/2026 pede SQLCipher ou
 // equivalente antes de dado real do usuário entrar; ver docs/pesquisa/hub-vida-adulta-v1.md,
@@ -16,10 +17,28 @@ export function getDb(): Promise<SQLite.SQLiteDatabase> {
     dbPromise = SQLite.openDatabaseAsync(DB_NAME).then(async (db) => {
       await db.execAsync('PRAGMA journal_mode = WAL;');
       await migrar(db);
+      avisarAoGravar(db);
       return db;
     });
   }
   return dbPromise;
+}
+
+// Toda gravação passa por runAsync ou execAsync (as leituras usam getAllAsync
+// e getFirstAsync): depois de cada uma, o aviso de mudança (db/mudancas.ts).
+// Fica aqui, num lugar só, pra nenhuma gravação nova esquecer de avisar.
+function avisarAoGravar(db: SQLite.SQLiteDatabase): void {
+  const run = db.runAsync.bind(db) as (...args: unknown[]) => Promise<unknown>;
+  const exec = db.execAsync.bind(db);
+  db.runAsync = (async (...args: unknown[]) => {
+    const resultado = await run(...args);
+    avisarMudanca();
+    return resultado;
+  }) as typeof db.runAsync;
+  db.execAsync = async (sql: string) => {
+    await exec(sql);
+    avisarMudanca();
+  };
 }
 
 async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {

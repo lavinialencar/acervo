@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
+import { usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { guias } from '../data/guias';
@@ -74,6 +75,7 @@ export function AcervoScreen() {
       carregar();
     }, [carregar])
   );
+  useRecarregarAoMudar(carregar);
 
   const abertas = useMemo(() => pendencias.filter((p) => !p.concluida_em), [pendencias]);
   const seusGuias = useMemo(() => guiasAbertos(guias, pendencias, passos), [pendencias, passos]);
@@ -94,6 +96,17 @@ export function AcervoScreen() {
       prazos: buscarPrazos(abertas, busca),
     };
   }, [buscando, documentos, busca, indexados, abertas]);
+
+  // No computador (D3): à direita, o guia em andamento tocado; sem nada aberto,
+  // o primeiro deles. Documentos, prazos e famílias trocam a lista do meio.
+  const painel = usePainelDaLista();
+  const focada = useIsFocused();
+  const primeiroGuia = seusGuias[0]?.guia.id;
+  const guiaAberto =
+    painel?.aberto?.nome === 'GuiaDetalhe' ? (painel.aberto.params?.guiaId as string | undefined) : undefined;
+  useEffect(() => {
+    if (focada && painel && !painel.aberto && primeiroGuia) navigation.navigate('GuiaDetalhe', { guiaId: primeiroGuia });
+  }, [focada, painel, primeiroGuia, navigation]);
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
@@ -184,6 +197,7 @@ export function AcervoScreen() {
                     icone={<Desenho nome={desenhoDoGuia(g.guia.id)} tamanho={30} />}
                     titulo={g.nome}
                     frase={textoFeitos(g.feitos, g.total)}
+                    aberta={painel ? g.guia.id === guiaAberto : undefined}
                     aoTocar={() => navigation.navigate('GuiaDetalhe', { guiaId: g.guia.id })}
                   />
                 ))

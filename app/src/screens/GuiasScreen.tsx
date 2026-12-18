@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { marcaAberta, usePainelDaLista } from '../navigation/PilhaDividida';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
@@ -23,6 +24,16 @@ export function GuiasScreen() {
     () => (filtrados.length === 0 ? guiaMaisPerto(indexados, busca) : null),
     [filtrados, indexados, busca]
   );
+
+  // No computador (D3): o guia tocado abre à direita; sem nada aberto, o primeiro.
+  const painel = usePainelDaLista();
+  const focada = useIsFocused();
+  const primeiroId = filtrados[0]?.id;
+  const abertoId =
+    painel?.aberto?.nome === 'GuiaDetalhe' ? (painel.aberto.params?.guiaId as string | undefined) : undefined;
+  useEffect(() => {
+    if (focada && painel && !painel.aberto && primeiroId) navigation.navigate('GuiaDetalhe', { guiaId: primeiroId });
+  }, [focada, painel, primeiroId, navigation]);
 
   // O pedido leva o que a pessoa buscou, nas palavras dela.
   async function guardarPedido() {
@@ -95,11 +106,13 @@ export function GuiasScreen() {
           keyExtractor={(g) => g.id}
           renderItem={({ item }) => (
             <Pressable
-              style={styles.cartao}
+              accessibilityRole="button"
+              {...marcaAberta(painel ? item.id === abertoId : undefined)}
+              style={[styles.cartao, item.id === abertoId && styles.cartaoAberto]}
               onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: item.id })}
             >
               <Text style={styles.cartaoTitulo}>{semViuva(item.titulo)}</Text>
-              <Text style={styles.cartaoResumo}>{item.resumo}</Text>
+              <Text style={styles.cartaoResumo}>{semViuva(item.resumo)}</Text>
               <Text style={styles.cartaoPassos}>{item.passos.length} passos</Text>
             </Pressable>
           )}
@@ -116,6 +129,7 @@ const styles = StyleSheet.create({
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6 },
   busca: { marginHorizontal: 16, marginBottom: 8, borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   cartao: { padding: 16, marginHorizontal: 16, marginVertical: 6, borderRadius: raio.card, backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
+  cartaoAberto: { backgroundColor: cor.noClaro, borderColor: cor.no },
   cartaoTitulo: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },
   cartaoResumo: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
   cartaoPassos: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, marginTop: 8 },
