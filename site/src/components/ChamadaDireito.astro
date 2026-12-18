@@ -1,0 +1,32 @@
+---
+// Chamada da home pro "Tenho direito?" (18/12/2026): bloco fosco com o desenho das moedas num quadro papel, a
+// pergunta, uma frase e o botão. Mora entre "Escolha o momento" e "Por que confiar". Componente próprio pra mexer
+// em só 2 linhas do index.astro.
+import Desenho from "./Desenho.astro";
+const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+---
+<section class="miolo cd" aria-labelledby="cd-t">
+  <div class="cd-caixa em-fosco">
+    <span class="quadro cd-q" aria-hidden="true"><Desenho nome="moedas" /></span>
+    <div class="cd-txt">
+      <h2 id="cd-t">Tenho direito?</h2>
+      <p>Responda 6 perguntas e veja se a sua casa pode ter <b>Bolsa Família, BPC ou Tarifa Social</b> de energia, com a lei de cada limite. A conta é feita no seu celular.</p>
+      <a class="botao" href="/tenho-direito">Responder as 6 perguntas<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+    </div>
+  </div>
+</section>
+<style>
+.cd{margin-top:96px}
+.cd-caixa{background:var(--fosco-forte);border-radius:22px;padding:40px 48px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px;align-items:center}
+.cd-q{width:168px;height:168px;border-radius:20px;background:var(--papel)}
+.cd-q :global(svg){width:82%}
+.cd h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.cd p{margin:14px 0 22px;font-size:18px;color:var(--tinta-2)}
+.cd .botao svg{width:20px;height:20px;flex:none}
+@media (max-width:720px){
+  .cd{margin-top:80px}
+  .cd-caixa{grid-template-columns:1fr;gap:20px;padding:28px 22px}
+  .cd-q{width:88px;height:88px;border-radius:18px}
+  .cd .botao{width:100%;justify-content:center}
+}
+</style>

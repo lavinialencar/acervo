@@ -1,0 +1,664 @@
+---
+// "Tenho direito?" (18/12/2026, feature do grant Terminal 3, DECISOES.md parte 91): 6 perguntas e, na hora, o que as
+// regras da lei dizem pra casa da pessoa em 5 benefícios federais. Duas camadas:
+// 1. Permanente: perguntas, regras e fontes saem de lib/tenho-direito/regras.json no build (o Google e as IAs leem a
+//    página inteira, sem JS); o motor (lib/tenho-direito/motor.ts) roda no aparelho e nada sai do celular.
+// 2. Opcional: o cofre (components/CofreDireito.astro), ligado por TENHO_DIREITO_COFRE em data/config.ts. Desligado,
+//    some da página sem deixar buraco; o adaptador e as funções do cofre moram no repositório lavinialencar/tenho-direito.
+// Voz: o Acervo não calcula valor de benefício (como-fazemos, #nao-faz). A página compara as respostas com o limite de
+// cada lei e diz "pelas regras, sim", nunca "tem direito": quem decide é o órgão.
+import Base from "../layouts/Base.astro";
+import Desenho from "../components/Desenho.astro";
+import Momentos from "../components/Momentos.astro";
+import CofreDireito from "../components/CofreDireito.astro";
+import { traco24 } from "../data/icones";
+import { dataBR } from "../data/tipos";
+import { guias, guiaPorSlug } from "../guias";
+import { TENHO_DIREITO_COFRE } from "../data/config";
+import regras from "../lib/tenho-direito/regras.json";
+import { avaliar, type Regras } from "../lib/tenho-direito/motor";
+
+const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const reais = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+const sm = regras.salario_minimo.centavos;
+const meio = reais(sm / 2);
+const quarto = reais(sm / 4);
+const bf = regras.beneficios.find((b) => b.id === "bolsa_familia")!.requisitos[0] as { centavos: number };
+
+// O guia do Acervo de cada benefício. Slug que sumir quebra o build. A isenção da CDE não tem guia que trate dela:
+// fica só com a fonte.
+const guiaDe: Record<string, string | null> = {
+  cadunico: "cadastro-unico-como-fazer",
+  bolsa_familia: "bolsa-familia-quem-tem-direito",
+  bpc: "bpc-loas-quem-tem-direito",
+  tarifa_social: "corte-de-energia-falta-de-pagamento",
+  isencao_cde: null,
+};
+// A regra de cada um em uma frase, com os números tirados do regras.json e do salário mínimo do ano.
+const regraDe: Record<string, string> = {
+  cadunico: `Renda por pessoa de até meio salário mínimo (${meio}). Família com renda maior entra quando um programa social pede o cadastro. A inscrição é de graça, na prefeitura ou no CRAS.`,
+  bolsa_familia: `Renda por pessoa de até ${reais(bf.centavos)} por mês e a família no Cadastro Único. A entrada também depende do orçamento do programa e da cidade.`,
+  bpc: `65 anos ou mais, ou deficiência de longo prazo, e renda por pessoa de até 1/4 do salário mínimo (${quarto}). Com deficiência, o INSS pode aceitar até meio salário mínimo, pelo grau da deficiência e pelos gastos com saúde. Não precisa ter contribuído pro INSS.`,
+  tarifa_social: `Renda por pessoa de até meio salário mínimo (${meio}), ou alguém da casa no BPC. A conta de luz tem 100% de desconto até 80 kWh por mês, e a inclusão sai automática do Cadastro Único.`,
+  isencao_cde: `Renda por pessoa entre meio e 1 salário mínimo (${meio} a ${reais(sm)}), com Cadastro Único. Desde 01/01/2026, a casa não paga as quotas da CDE, um encargo que vem embutido na conta de luz, no consumo até 120 kWh por mês.`,
+};
+const beneficios = regras.beneficios.map((b) => {
+  const slug = guiaDe[b.id];
+  const g = slug ? guiaPorSlug(slug) : null;
+  if (slug && !g) throw new Error(`tenho-direito: o guia ${slug} não existe`);
+  if (!regraDe[b.id]) throw new Error(`tenho-direito: falta a regra de ${b.id}`);
+  return { id: b.id, nome: b.nome, regra: regraDe[b.id], fonte: b.fonte, guia: g ? { href: `/guias/${g.slug}`, nome: g.pergunta } : null };
+});
+const nLeis = new Set(regras.beneficios.map((b) => b.fonte.url)).size;
+
+type Pergunta = { id: string; tipo: string; texto: string; ajuda?: string; min?: number; max?: number; opcoes?: string[] };
+const perguntas = regras.perguntas as Pergunta[];
+const sufixo: Record<string, string> = { pessoas: "pessoas", idade: "anos" };
+const rotuloOpcao: Record<string, string> = { sim: "Sim", nao: "Não", nao_sei: "Não sei", true: "Sim", false: "Não" };
+const opcoes = (p: Pergunta) => (p.tipo === "sim_nao" ? ["true", "false"] : p.opcoes ?? []);
+
+const faq = [
+  { p: "O resultado garante o benefício?", r: "Não. A página compara as suas respostas com o limite de cada lei. Quem decide é o órgão do benefício, olhando o cadastro da família: a prefeitura no Cadastro Único, o governo federal no Bolsa Família, o INSS no BPC e a distribuidora na conta de luz." },
+  { p: "O que entra na renda da casa?", r: "Salário, bico, pensão, aposentadoria e BPC entram. Bolsa Família e auxílio que acaba logo não entram. A página soma o que a casa ganha no mês e divide pelo número de pessoas: é essa renda por pessoa que as leis usam." },
+  { p: "O Acervo calcula o valor do benefício?", r: "Não. Mostra a regra, o limite e a lei de onde ele saiu. O valor depende do órgão e do cadastro da família." },
+  { p: "O Acervo guarda as minhas respostas?", r: TENHO_DIREITO_COFRE
+      ? "Não. A conta é feita no seu celular e nada é enviado. Só se você escolher o cofre, depois do resultado, as respostas vão cifradas pra um cofre que nem o Acervo consegue abrir, e você apaga quando quiser."
+      : "Não. A conta é feita no seu celular e nada é enviado." },
+  { p: "De onde vêm os limites?", r: `Das ${nLeis} leis e decretos citados em cada benefício, lidos no site do Planalto, e do salário mínimo de 2026, ${reais(sm)}. Quando a lei ou o salário mínimo mudam, a página muda junto.` },
+];
+
+const url = new URL("/tenho-direito", Astro.site).toString();
+const dados = [
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "Tenho direito?", url, inLanguage: "pt-BR", applicationCategory: "UtilitiesApplication", operatingSystem: "Qualquer navegador", isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" }, publisher: { "@id": `${Astro.site}#acervo` },
+    description: "Seis perguntas que comparam a renda e a situação da casa com as regras do Cadastro Único, do Bolsa Família, do BPC, da Tarifa Social de Energia e da isenção da CDE, com a lei de cada limite." },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
+];
+const icAviso = `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7"/>`;
+
+// O celular do topo mostra a conta de verdade, feita no build pelo mesmo motor da página, com respostas de exemplo.
+const exemplo = { renda_casa_centavos: 80000, pessoas: 4, idade: 34, deficiencia: false, cadunico: "sim" as const, bpc_na_casa: false };
+const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia: "moedas", bpc: "estetoscopio", tarifa_social: "lampada", isencao_cde: "recibo" };
+const SELO: Record<string, [string, string]> = { sim: ["pelas regras, sim", "pratica"], talvez: ["talvez", "regulamento"], nao: ["pelas regras, não", "sem_prazo"] };
+const telaExemplo = avaliar(regras as unknown as Regras, exemplo).map((a) => ({ id: a.id, nome: a.nome, selo: SELO[a.resultado] }));
+const nSim = telaExemplo.filter((a) => a.selo[1] === "pratica").length;
+// as leis em volta do celular, ligadas a ele por fio: o limite em poucas palavras e a fonte lida
+const bDe = (id: string) => beneficios.find((b) => b.id === id)!;
+const leis = [
+  { c: "a1", b: bDe("cadunico"), t: `Renda por pessoa de até ${meio}.` },
+  { c: "a2", b: bDe("tarifa_social"), t: "Conta de luz com 100% de desconto até 80 kWh por mês." },
+  { c: "a3", b: bDe("bpc"), t: `Renda por pessoa de até ${quarto}, com 65 anos ou mais ou deficiência.` },
+];
+---
+<Base titulo="Tenho direito? Bolsa Família, BPC e Tarifa Social" descricao="Responda 6 perguntas e veja se a sua casa pode ter Bolsa Família, BPC e Tarifa Social de energia, com a lei de cada limite. A conta é feita no celular." caminho="/tenho-direito" dados={dados}>
+  <section class="miolo td-topo">
+    <div class="topo-txt">
+      <h1>Tenho direito?</h1>
+      <p>Responda 6 perguntas e veja, pelas regras da lei, se a sua casa pode ter <b>Bolsa Família, BPC, Tarifa Social de energia</b> e o Cadastro Único. Cada limite vem com a lei de onde saiu. A conta é feita no seu celular.</p>
+      <div class="topo-acao">
+        <a class="botao principal grande" href="#perguntas">Responder as 6 perguntas<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+        <a class="botao grande" href="#regras">Ver as regras</a>
+      </div>
+    </div>
+
+    <figure class="palco" aria-label="Ilustração de um resultado com respostas de exemplo e de três leis lidas na fonte">
+      {leis.map((l) => (
+        <div class={`aviso ${l.c}`}>
+          <p class="av-cab"><span class="av-ok" aria-hidden="true"></span><span>Lemos a fonte</span><span class="av-h num">{dataBR(l.b.fonte.consultadoEm)}</span></p>
+          <p class="av-t">{l.b.nome}</p>
+          <p class="av-c">{l.t}</p>
+          <p class="av-f">{l.b.fonte.nome}</p>
+          <i class="fio" aria-hidden="true"></i><i class="no-av" aria-hidden="true"></i>
+        </div>
+      ))}
+      <div class="cel">
+        <div class="cel-tela">
+          <p class="cel-k">Resultado</p>
+          <p class="cel-t">Pelas regras, {nSim} sim</p>
+          <p class="cel-s">4 pessoas, R$ 800 por mês, no Cadastro Único</p>
+          {telaExemplo.map((a, i) => (
+            <div class={`linha-b${i === telaExemplo.length - 1 ? " ultimo" : ""}`}>
+              <span class="nd"><Desenho nome={desenhoDe[a.id] ?? "moedas"} pequeno /></span>
+              <span class="dc"><b class="cola">{a.nome}</b><span class={`selo ${a.selo[1]}`}>{a.selo[0]}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <figcaption>Ilustração com respostas de exemplo. A conta é a mesma da página.</figcaption>
+    </figure>
+  </section>
+
+  <section class="miolo passos" aria-labelledby="passos-t">
+    <h2 id="passos-t">Como funciona</h2>
+    <ol class="trilho-passos" role="list">
+      <li><span class="marcador" aria-hidden="true">1</span><h3>Responda 6 perguntas</h3><p>A renda da casa, quantas pessoas moram nela, a sua idade e três de sim ou não. Leva uns 2 minutos.</p></li>
+      <li><span class="marcador" aria-hidden="true">2</span><h3>A conta é feita no celular</h3><p>As respostas são comparadas com o limite de cada lei <b>no seu aparelho</b>, com o salário mínimo de 2026.</p></li>
+      <li><span class="marcador" aria-hidden="true">3</span><h3>Veja a regra e a lei</h3><p>Cada benefício diz sim, talvez ou não, com o motivo, a lei de onde o limite saiu e o guia que explica como pedir.</p></li>
+    </ol>
+  </section>
+
+  <section class="miolo td-perg" aria-labelledby="perg-t" id="perguntas">
+    <div class="pg-caixa">
+      <div class="pg-cab">
+        <h2 id="perg-t">As 6 perguntas</h2>
+        <p class="pg-conta num" id="pg-conta" aria-live="polite"></p>
+      </div>
+      <div class="pg-prog" aria-hidden="true">
+        <span class="pp-trilho"><i class="pp-feito"></i></span>
+        {perguntas.map((_, i) => <span class="pp-pt num">{i + 1}</span>)}
+      </div>
+      <form id="td-form" novalidate>
+        <ol class="pg-lista" role="list">
+          {perguntas.map((p, i) => (
+            <li class="pg" role="group" aria-labelledby={`pg-${p.id}`} data-tipo={p.tipo} data-min={p.min} data-max={p.max}>
+              <span class="marcador" aria-hidden="true">{i + 1}</span>
+              <div class="pg-corpo">
+                <h3 id={`pg-${p.id}`}>{p.tipo === "dinheiro" || p.tipo === "inteiro" ? <label for={`c-${p.id}`}>{p.texto}</label> : p.texto}</h3>
+                {p.ajuda && <p class="pg-ajuda">{p.ajuda}</p>}
+                {p.tipo === "dinheiro" && (
+                  <div class="campo dinheiro"><span aria-hidden="true">R$</span><input id={`c-${p.id}`} name={p.id} inputmode="decimal" autocomplete="off" placeholder="0,00" required /></div>
+                )}
+                {p.tipo === "inteiro" && (
+                  <div class="campo curto"><input id={`c-${p.id}`} name={p.id} type="number" inputmode="numeric" min={p.min} max={p.max} required /><span aria-hidden="true">{sufixo[p.id] ?? ""}</span></div>
+                )}
+                {(p.tipo === "sim_nao" || p.tipo === "opcao") && (
+                  <div class="opcoes">
+                    {opcoes(p).map((v) => <label class="op"><input type="radio" name={p.id} value={v} required /><span>{rotuloOpcao[v] ?? v}</span></label>)}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="td-erro" id="td-erro" role="alert" hidden></p>
+        <div class="td-enviar">
+          <button class="botao grande pg-volta" type="button" id="pg-volta" hidden>Voltar</button>
+          <button class="botao principal grande pg-segue" type="button" id="pg-segue" hidden>Continuar<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></button>
+          <button class="botao principal grande pg-ver" type="submit" id="pg-ver">Ver o resultado<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="miolo td-res" id="resultado" aria-labelledby="res-t" hidden>
+    <h2 id="res-t" tabindex="-1">O que as regras dizem pra sua casa</h2>
+    <p class="res-resumo" id="res-resumo"></p>
+    <p class="faixa"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(icAviso)} /><span><b>Estimativa pelas regras da lei.</b> Quem decide é o órgão do benefício, olhando o cadastro da família.</span></p>
+    <ul class="grade-b" id="res-lista" role="list"></ul>
+    <a class="botao" href="#perguntas" id="res-mudar">Mudar as respostas</a>
+  </section>
+
+  {TENHO_DIREITO_COFRE && <CofreDireito />}
+
+  <section class="miolo td-regras" aria-labelledby="regras-t" id="regras">
+    <h2 id="regras-t">As regras de cada benefício</h2>
+    <p class="td-lead">Os limites de 2026, com o salário mínimo de <span class="num">{reais(sm)}</span>. Cada regra traz a lei de onde saiu e o dia em que a gente leu.</p>
+    <ul class="grade-b" role="list">
+      {beneficios.map((b) => (
+        <li class="regra" id={`regra-${b.id}`}>
+          <span class="r-ico" aria-hidden="true"><Desenho nome={desenhoDe[b.id] ?? "moedas"} pequeno /></span>
+          <h3>{b.nome}</h3>
+          <p>{b.regra}</p>
+          <div class="c-pe">
+            {b.guia && <a class="onde" href={b.guia.href}>{b.guia.nome}<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>}
+            <p class="fonte lido"><span class="f-ico" aria-hidden="true"></span>Lemos a fonte: <a href={b.fonte.url} rel="noopener" target="_blank">{b.fonte.nome}</a>, em <span class="num">{dataBR(b.fonte.consultadoEm)}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="miolo td-faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">Perguntas frequentes</h2>
+    <div class="faq-lista">
+      {faq.map((f) => (
+        <details>
+          <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="miolo td-fecho" aria-labelledby="fecho-t">
+    <h2 id="fecho-t">O Acervo tem muito mais.</h2>
+    <p>São {guias.length}&nbsp;guias da vida adulta, cada prazo com a lei de onde saiu e a data em que a gente conferiu. E o app, que transforma cada guia em pendências com data.</p>
+    <div class="fecho-cats"><Momentos /></div>
+    <div class="fecho-acao">
+      <a class="botao principal grande" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      <a class="botao grande" href="/app">Conhecer o app</a>
+    </div>
+  </section>
+
+  {/* modelo do cartão de resultado: o script copia, preenche e põe na lista. O mesmo desenho do cartão das regras. */}
+  <template id="modelo-cartao">
+    <li class="cartao">
+      <div class="c-cab"><span class="r-ico" aria-hidden="true"></span><h3></h3><span class="selo"></span></div>
+      <ul class="c-motivos" role="list"></ul>
+      <div class="c-pe">
+        <a class="onde"><span class="onde-t"></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+        <a class="c-regra" href="#">A regra e a lei</a>
+      </div>
+    </li>
+  </template>
+</Base>
+
+<script>
+  import { gsap } from "gsap";
+  import { avaliar, validar, type Respostas, type Avaliacao } from "../lib/tenho-direito/motor";
+  import regras from "../lib/tenho-direito/regras.json";
+
+  // A assinatura da marca (DESIGN.md seção 9), com as curvas do /app: a linha reta se desenha (power2.inOut) e o ponto
+  // azul pousa (back.out(2.6)). Animam o topo, o "Como funciona" e o trilho das perguntas. Texto nenhum some: só
+  // linhas, fios e pontos (aria-hidden). Sem script, impresso ou com menos movimento, tudo aparece pronto.
+  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
+
+  // Topo: as linhas entre os benefícios do celular se desenham e, de 1000 px pra cima, um fio sai do celular até cada lei
+  const cel = document.querySelector<HTMLElement>(".cel-tela");
+  if (cel && !reduz) {
+    const linhas = [...cel.querySelectorAll<HTMLElement>(".linha-b")];
+    const fios = [...document.querySelectorAll<HTMLElement>(".palco .fio")].filter((f) => f.offsetWidth > 0);
+    const nos = [...document.querySelectorAll<HTMLElement>(".palco .no-av")].filter((n) => n.offsetWidth > 0);
+    const fim = () => {
+      linhas.forEach((l) => l.style.removeProperty("--f"));
+      fios.forEach((f) => f.style.removeProperty("--g"));
+      gsap.set(nos, { clearProps: "transform,opacity,visibility" });
+      window.removeEventListener("beforeprint", pronto);
+    };
+    const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
+    tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.6, stagger: 0.14 });
+    if (fios.length) {
+      tl.addLabel("fios", "-=0.2");
+      tl.fromTo(fios, { "--g": 0 }, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
+      nos.forEach((n, i) => tl.fromTo(n, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
+    }
+    const pronto = () => { tl.progress(1).kill(); fim(); };
+    window.addEventListener("beforeprint", pronto);
+  }
+
+  // Como funciona: a linha liga os 3 passos e cada marcador pousa quando ela chega nele. Toca uma vez, a 60% da tela.
+  const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
+  if (ol && !reduz && "IntersectionObserver" in window && ol.getBoundingClientRect().bottom >= 0) {
+    const itens = [...ol.querySelectorAll<HTMLLIElement>(":scope > li")];
+    const marcas = itens.map((li) => li.querySelector<HTMLElement>(".marcador")!).filter(Boolean);
+    const largo = window.matchMedia("(min-width: 900px)").matches;
+    const curva = gsap.parseEase("power2.inOut");
+    const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
+    let feito = false;
+    const pronto = () => {
+      if (feito) return; feito = true;
+      ol.style.removeProperty("--x"); itens.forEach((li) => li.style.removeProperty("--y"));
+      gsap.set(marcas, { clearProps: "transform,opacity,visibility" });
+      io.disconnect(); window.removeEventListener("beforeprint", pronto);
+    };
+    ol.style.setProperty("--x", "0");
+    itens.forEach((li) => li.style.setProperty("--y", "0"));
+    gsap.set(marcas, { y: -10, scale: 0.6, autoAlpha: 0 });
+    const io = new IntersectionObserver((vistos) => {
+      const v = vistos[vistos.length - 1];
+      if (!v.isIntersecting) { if (v.boundingClientRect.bottom < 0) pronto(); return; }
+      if (v.boundingClientRect.top < 0) { pronto(); return; }
+      io.disconnect();
+      const tl = gsap.timeline({ onComplete: pronto });
+      if (largo) {
+        tl.to(ol, { "--x": 1, duration: 1.2, ease: "power2.inOut" }, 0);
+        marcas.forEach((m, i) => tl.to(m, pousa, i === 0 ? 0 : 1.2 * chega(i / (marcas.length - 1))));
+      } else {
+        tl.to(marcas[0], pousa, 0);
+        itens.slice(0, -1).forEach((li, i) => { tl.to(li, { "--y": 1, duration: 0.8, ease: "power2.inOut" }, i * 0.8); if (marcas[i + 1]) tl.to(marcas[i + 1], pousa, (i + 1) * 0.8); });
+      }
+    }, { rootMargin: "0px 0px -40% 0px" });
+    io.observe(ol);
+    window.addEventListener("beforeprint", pronto);
+  }
+
+  // ---------- A conta, no aparelho ----------
+  const form = document.getElementById("td-form") as HTMLFormElement;
+  const erro = document.getElementById("td-erro")!;
+  const secao = document.getElementById("resultado")!;
+  const lista = document.getElementById("res-lista")!;
+  const resumo = document.getElementById("res-resumo")!;
+  const modelo = document.getElementById("modelo-cartao") as HTMLTemplateElement;
+
+  const SELO: Record<string, [string, string]> = { sim: ["pelas regras, sim", "pratica"], talvez: ["talvez", "regulamento"], nao: ["pelas regras, não", "sem_prazo"] };
+
+  // Monta os cartões de uma lista de avaliações (do aparelho ou, no cofre, do agente) dentro de `alvo`. O desenho e o
+  // guia de cada benefício vêm do cartão da regra, que já está na página.
+  function mostrar(avaliacoes: Pick<Avaliacao, "id" | "nome" | "resultado" | "motivos" | "fonte">[], alvo: HTMLElement) {
+    alvo.replaceChildren();
+    for (const a of avaliacoes) {
+      const li = modelo.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      const regra = document.getElementById(`regra-${a.id}`);
+      li.querySelector("h3")!.textContent = a.nome;
+      const ico = li.querySelector(".r-ico")!;
+      const icoRegra = regra?.querySelector(".r-ico");
+      if (icoRegra) ico.innerHTML = icoRegra.innerHTML; else ico.remove();
+      const [rot, cls] = SELO[a.resultado] ?? [a.resultado, "sem_prazo"];
+      const selo = li.querySelector(".selo")!; selo.textContent = rot; selo.classList.add(cls);
+      li.classList.add(`r-${a.resultado}`);
+      const ul = li.querySelector(".c-motivos")!;
+      for (const m of a.motivos) { const x = document.createElement("li"); x.textContent = m; ul.append(x); }
+      const g = regra?.querySelector<HTMLAnchorElement>(".onde");
+      const onde = li.querySelector<HTMLAnchorElement>(".onde")!;
+      if (g) { onde.href = g.href; onde.querySelector(".onde-t")!.textContent = g.textContent!.trim(); } else onde.remove();
+      const link = li.querySelector<HTMLAnchorElement>(".c-regra")!;
+      if (regra) link.href = `#regra-${a.id}`; else link.remove();
+      alvo.append(li);
+    }
+  }
+
+  // "1.200,50", "1200.50", "R$ 1.200" viram centavos inteiros
+  const centavos = (s: string) => {
+    const limpo = s.replace(/[^\d,.]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
+    const n = limpo ? Number(limpo) : NaN;
+    return Number.isFinite(n) ? Math.round(n * 100) : NaN;
+  };
+  const ler = (): Respostas => {
+    const f = new FormData(form);
+    return {
+      renda_casa_centavos: centavos(String(f.get("renda_casa_centavos") ?? "")),
+      pessoas: Number(f.get("pessoas") || NaN),
+      idade: Number(f.get("idade") || NaN),
+      deficiencia: f.get("deficiencia") === "true",
+      cadunico: String(f.get("cadunico")) as Respostas["cadunico"],
+      bpc_na_casa: f.get("bpc_na_casa") === "true",
+    };
+  };
+
+  // ---------- Uma pergunta por vez ----------
+  // Sem script, as 6 aparecem em lista e o botão "Ver o resultado" manda tudo de uma vez. Com script, o form vira passo
+  // a passo: um trilho de 6 pontos em cima, a linha anda até a pergunta da vez e o ponto dela pousa.
+  const passos = [...form.querySelectorAll<HTMLLIElement>(".pg")];
+  const conta = document.getElementById("pg-conta")!;
+  const volta = document.getElementById("pg-volta") as HTMLButtonElement;
+  const segue = document.getElementById("pg-segue") as HTMLButtonElement;
+  const ver = document.getElementById("pg-ver") as HTMLButtonElement;
+  const caixa = document.querySelector<HTMLElement>(".pg-caixa")!;
+  const pontos = [...document.querySelectorAll<HTMLElement>(".pp-pt")];
+  const feitoLinha = document.querySelector<HTMLElement>(".pp-feito")!;
+  let atual = 0;
+
+  // o passo i está respondido? devolve a mensagem do que falta, ou null
+  const falta = (i: number): string | null => {
+    const li = passos[i];
+    const tipo = li.dataset.tipo;
+    if (tipo === "sim_nao" || tipo === "opcao") return li.querySelector("input:checked") ? null : "Escolha uma das respostas.";
+    const v = li.querySelector<HTMLInputElement>("input")!.value.trim();
+    if (!v) return tipo === "dinheiro" ? "Escreva a renda da casa em reais. Sem renda, escreva 0." : "Escreva um número.";
+    if (tipo === "dinheiro") return Number.isFinite(centavos(v)) ? null : "Escreva só números, como 1.200,00.";
+    const n = Number(v), min = Number(li.dataset.min), max = Number(li.dataset.max);
+    return Number.isInteger(n) && n >= min && n <= max ? null : `Escreva um número de ${min} a ${max}.`;
+  };
+  const avisa = (msg: string | null) => { erro.textContent = msg ?? ""; erro.hidden = !msg; };
+
+  function ir(i: number, foco = true) {
+    atual = Math.max(0, Math.min(passos.length - 1, i));
+    passos.forEach((li, k) => li.classList.toggle("atual", k === atual));
+    conta.textContent = `Pergunta ${atual + 1} de ${passos.length}`;
+    volta.hidden = atual === 0;
+    const ultimo = atual === passos.length - 1;
+    segue.hidden = ultimo;
+    ver.hidden = !ultimo;
+    avisa(null);
+    const p = atual / (passos.length - 1);
+    pontos.forEach((pt, k) => { pt.classList.toggle("feito", k < atual); pt.classList.toggle("agora", k === atual); });
+    if (reduz) feitoLinha.style.transform = `scaleX(${p})`;
+    else {
+      gsap.to(feitoLinha, { scaleX: p, duration: 0.5, ease: "power2.inOut" });
+      gsap.fromTo(pontos[atual], { y: -8, scale: 0.6 }, { y: 0, scale: 1, duration: 0.5, delay: 0.25, ease: "back.out(2.6)" });
+    }
+    if (foco) {
+      const alvo = passos[atual].querySelector<HTMLInputElement>("input[type=radio]:checked, input");
+      alvo?.focus({ preventScroll: true });
+      if (caixa.getBoundingClientRect().top < 0) caixa.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+    }
+  }
+  const avanca = () => { const m = falta(atual); if (m) { avisa(m); return; } ir(atual + 1); };
+
+  form.classList.add("um-a-um");
+  document.querySelector(".pg-prog")!.classList.add("ligado");
+  segue.addEventListener("click", avanca);
+  volta.addEventListener("click", () => ir(atual - 1));
+  // tocar numa resposta de sim ou não já passa pra próxima; Enter num campo também
+  form.addEventListener("change", (ev) => {
+    const t = ev.target as HTMLInputElement;
+    if (t.type === "radio" && passos[atual].contains(t) && atual < passos.length - 1) setTimeout(() => ir(atual + 1), 260);
+  });
+  form.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && (ev.target as HTMLElement).tagName === "INPUT" && atual < passos.length - 1) { ev.preventDefault(); avanca(); }
+  });
+  ir(0, false);
+
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const primeira = passos.findIndex((_, i) => falta(i));
+    if (primeira >= 0) { ir(primeira); avisa(falta(primeira)); return; }
+    const r = ler();
+    const invalido = validar(r);
+    if (invalido) { avisa("Confira os números: a renda em reais, as pessoas da casa e a idade."); return; }
+    avisa(null);
+    const avaliacoes = avaliar(regras as never, r);
+    mostrar(avaliacoes, lista);
+    const n = (x: string) => avaliacoes.filter((a) => a.resultado === x).length;
+    const fr = (k: number, s: string, p: string) => `${k} ${k === 1 ? s : p}`;
+    resumo.textContent = `Pelas regras, ${fr(n("sim"), "benefício diz sim", "benefícios dizem sim")}, ${fr(n("talvez"), "diz talvez", "dizem talvez")} e ${fr(n("nao"), "diz não", "dizem não")}.`;
+    secao.hidden = false;
+    // o cofre (se estiver ligado) recebe as respostas por evento e nunca pela página
+    window.dispatchEvent(new CustomEvent("tenho-direito:resultado", { detail: r }));
+    secao.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+    document.getElementById("res-t")?.focus({ preventScroll: true });
+  });
+  document.getElementById("res-mudar")!.addEventListener("click", () => setTimeout(() => ir(0), 50));
+
+  // o cofre usa o mesmo cartão pra mostrar o que o agente conferiu
+  (window as unknown as { tenhoDireito: unknown }).tenhoDireito = { mostrar };
+</script>
+
+<style>
+.botao svg{width:20px;height:20px;flex:none}
+h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.td-lead{font-size:18px;color:var(--tinta-2);margin:14px 0 0}
+
+/* topo no roteiro do /app (parte 75): título, abertura e ação no centro; embaixo, o resultado de exemplo num celular
+   e três leis em volta, cada uma ligada a ele por um fio reto com o nó no fim */
+.td-topo{padding-top:64px;padding-bottom:104px}
+.topo-txt{text-align:center}
+.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px auto 0;line-height:1.5;text-wrap:balance;max-width:760px}
+.topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
+.palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:40px auto auto 1fr auto;column-gap:var(--vao)}
+.cel{grid-column:2;grid-row:1/5;position:relative;z-index:1}
+.palco figcaption{grid-column:1/-1;grid-row:5;font-size:13px;color:var(--fraco);margin-top:24px;text-align:center}
+.aviso{position:relative;width:100%;max-width:330px;background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:12px 16px 14px}
+.aviso.a1{grid-column:1;grid-row:2;justify-self:end}
+.aviso.a2{--recuo:44px;grid-column:1;grid-row:3;justify-self:end;width:calc(100% - var(--recuo));margin:18px var(--recuo) 0 0}
+.aviso.a3{grid-column:3;grid-row:3/5;justify-self:start;align-self:start}
+.av-cab{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--fraco)}
+.av-ok{width:16px;height:16px;border-radius:50%;flex:none;background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+.av-h{margin-left:auto;font-weight:500}
+.av-t{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:var(--tinta)}
+.av-c{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--tinta-2)}
+.av-f{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--fraco)}
+.fio{position:absolute;top:50%;height:1px;background:var(--no);width:calc(var(--vao) + var(--recuo,0px));transform:scaleX(var(--g,1))}
+.a1 .fio,.a2 .fio{left:100%;transform-origin:right center}
+.a3 .fio{right:100%;transform-origin:left center}
+.no-av{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--no)}
+.a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
+.a3 .no-av{right:calc(100% - 5px)}
+.cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:28px 20px 26px;box-shadow:0 0 0 10px var(--fosco-forte)}
+.cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
+.cel-t{font-family:var(--ft);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
+.cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 18px}
+/* cada benefício na linha do tempo do app: o nó redondo com o desenho, o fio reto até o próximo, o nome e o selo */
+.linha-b{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:0 0 14px}
+.linha-b::after{content:"";position:absolute;left:18px;top:36px;bottom:0;width:1px;background:var(--no);transform:scaleY(var(--f,1));transform-origin:center top}
+.linha-b.ultimo{padding-bottom:0}
+.linha-b.ultimo::after{display:none}
+.nd{position:relative;z-index:1;width:36px;height:36px;border:1px solid var(--linha);border-radius:50%;background:var(--papel);display:grid;place-items:center}
+.nd :global(svg),.r-ico :global(svg){width:26px;height:26px}
+.dc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;padding-top:1px}
+.dc b{font-size:14.5px;line-height:1.3}
+.cel .selo{font-size:11px}
+
+/* Como funciona: a trilha do /app, a linha reta do centro do 1 ao centro do 3 */
+.passos{margin-top:8px}
+.trilho-passos{--vao:28px;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao);position:relative}
+.trilho-passos::before{content:"";position:absolute;top:20px;left:calc((100% - 2 * var(--vao)) / 6);right:calc((100% - 2 * var(--vao)) / 6);height:2px;background:var(--tinta);transform:scaleX(var(--x,1));transform-origin:left center}
+.trilho-passos li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.trilho-passos .marcador{margin-bottom:22px}
+.trilho-passos h3{font-size:21px;margin-bottom:8px}
+.trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
+
+/* as perguntas: a caixa fosca do bloco de privacidade do /app, uma pergunta por vez, com o trilho de 6 pontos */
+.td-perg{margin-top:120px;scroll-margin-top:80px}
+.pg-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:48px 56px 44px;scroll-margin-top:80px}
+.pg-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.pg-cab h2{margin:0}
+.pg-conta{margin:0;font-size:15px;font-weight:600;color:var(--fraco)}
+.pg-conta:empty{display:none}
+.pg-prog{display:none}
+.pg-prog.ligado{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;position:relative;margin:30px 0 8px}
+.pp-trilho{position:absolute;left:14px;right:14px;top:50%;height:2px;margin-top:-1px;background:var(--linha)}
+.pp-feito{position:absolute;inset:0;background:var(--no);transform-origin:left center;transform:scaleX(0)}
+.pp-pt{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--papel);border:1.5px solid var(--linha);color:var(--fraco);transition:background .2s,border-color .2s,color .2s}
+.pp-pt.feito{background:var(--no);border-color:var(--no);color:#fff}
+.pp-pt.agora{border-color:var(--no);color:var(--no-escuro);box-shadow:0 0 0 4px var(--no-claro)}
+.pg-lista{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:26px 28px;border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
+.pg .marcador{margin-top:-2px}
+.pg h3{font-size:clamp(19px,1.9vw,22px);letter-spacing:-.015em!important;line-height:1.3}
+.pg h3 label{cursor:pointer}
+.pg-ajuda{margin:8px 0 0;color:var(--fraco);font-size:15.5px;line-height:1.5}
+/* passo a passo: só a pergunta da vez, maior, sem a moldura do cartão (a caixa fosca já é a moldura) */
+.um-a-um .pg-lista{margin-top:8px}
+.um-a-um .pg:not(.atual){display:none}
+.um-a-um .pg{grid-template-columns:minmax(0,1fr);padding:28px 32px 32px;min-height:236px;align-content:start}
+.um-a-um .pg .marcador{display:none}
+.um-a-um .pg h3{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.02em!important;line-height:1.2}
+.um-a-um .pg-ajuda{font-size:16.5px}
+.campo{display:flex;align-items:center;gap:10px;margin-top:20px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.campo:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.campo span{font-weight:600;color:var(--fraco);font-size:18px}
+.campo input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:22px;font-variant-numeric:tabular-nums;color:var(--tinta);padding:14px 0}
+.campo input::placeholder{color:#9A9DA5}
+.campo input::-webkit-outer-spin-button,.campo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.campo input[type=number]{-moz-appearance:textfield}
+.dinheiro{max-width:340px}
+.curto{max-width:220px}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.op{position:relative;display:inline-flex}
+.op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.op span{display:inline-flex;align-items:center;justify-content:center;min-width:120px;min-height:56px;padding:0 24px;border:1.5px solid var(--linha);border-radius:14px;font-weight:600;font-size:17px;color:var(--tinta);background:var(--papel);transition:border-color .15s,color .15s,background .15s}
+.op:hover span{border-color:var(--no);color:var(--no-escuro)}
+.op input:checked + span{border-color:var(--no);background:var(--no-claro);color:var(--no-escuro)}
+.op input:focus-visible + span{outline:3px solid var(--no);outline-offset:3px}
+.td-erro{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--ambar-claro);color:var(--ambar-texto);font-weight:600}
+.td-enviar{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+.um-a-um .td-enviar{justify-content:flex-end}
+.um-a-um .pg-volta{margin-right:auto}
+.td-enviar .botao[hidden]{display:none}
+.pg-volta{background:var(--no-claro-2)}
+
+/* resultado e regras em grade de 2, como "Tudo o que o app faz"; o último cartão sozinho ocupa a linha */
+.td-res{margin-top:96px;scroll-margin-top:96px}
+.td-res h2:focus{outline:none}
+.res-resumo{margin:14px 0 0;font-size:19px;color:var(--tinta-2)}
+.faixa{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.grade-b{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grade-b > :global(li:last-child:nth-child(odd)){grid-column:1/-1}
+.td-res > .botao{margin-top:28px}
+:global(.cartao),.regra{display:flex;flex-direction:column;padding:28px 30px 24px;border:1px solid var(--linha);border-radius:22px;background:var(--papel);scroll-margin-top:96px}
+.regra{background:var(--fosco)}
+.regra:target{border-color:var(--no)}
+:global(.cartao.r-sim){border-color:#BfE3D2}
+:global(.cartao h3),.regra h3{font-size:clamp(20px,1.8vw,23px);letter-spacing:-.02em!important;line-height:1.2;margin:0}
+.regra > p{margin:10px 0 0;font-size:16.5px;line-height:1.6;color:var(--tinta-2)}
+.r-ico,:global(.cartao .r-ico){width:48px;height:48px;border-radius:14px;background:var(--papel);border:1px solid var(--linha);display:grid;place-items:center;margin-bottom:16px}
+:global(.cartao .r-ico){background:var(--fosco);margin:0}
+:global(.cartao .r-ico svg){width:28px;height:28px}
+:global(.c-cab){display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:6px;align-items:center}
+:global(.c-cab .r-ico){grid-row:1/3}
+:global(.c-cab .selo){justify-self:start}
+:global(.c-motivos){margin:16px 0 0;padding:0 0 0 20px;font-size:16.5px;line-height:1.6;color:var(--tinta-2);list-style:disc}
+:global(.c-motivos li::marker){color:var(--no)}
+:global(.c-motivos li + li){margin-top:6px}
+:global(.c-pe){margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+:global(.c-pe)::before{content:"";flex:1 0 100%;height:1px;background:var(--linha);margin-bottom:8px}
+:global(.c-pe .onde){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+.regra :global(.c-pe .onde){background:var(--no-claro-2)}
+:global(.c-pe .onde:hover){background:var(--no-claro-forte)}
+:global(.c-pe .onde svg){width:16px;height:16px;flex:none}
+:global(.c-pe .fonte){margin:0;font-size:13.5px;line-height:1.5;color:var(--fraco)}
+:global(.c-pe .fonte a){color:var(--fraco);font-weight:600}
+:global(.c-pe .fonte a:hover){color:var(--no-escuro)}
+:global(.c-pe .f-ico){display:inline-block;vertical-align:-3px;margin-right:6px;width:16px;height:16px;border-radius:50%;background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+:global(.c-regra){font-size:14.5px;font-weight:600;color:var(--no-escuro)}
+
+.td-regras{margin-top:120px;scroll-margin-top:80px}
+.td-faq{margin-top:120px}
+.faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
+.td-faq details{border-bottom:1px solid var(--linha)}
+.td-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-size:clamp(17px,1.7vw,19.5px);font-weight:700;letter-spacing:-.015em}
+.td-faq summary::-webkit-details-marker{display:none}
+.td-faq summary:hover{color:var(--no-escuro)}
+.mais{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco-forte);transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s}
+.mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
+.mais::after{transform:rotate(90deg)}
+.td-faq details[open] .mais{transform:rotate(45deg);background:var(--no-claro)}
+.td-faq details p{margin:0;padding:0 56px 24px 4px;font-size:17px;line-height:1.6;color:var(--tinta-2)}
+
+.td-fecho{margin-top:120px;padding-top:96px;border-top:1px solid var(--linha);text-align:center}
+.td-fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
+.td-fecho > p{margin:20px auto 0;font-size:19px;color:var(--tinta-2);max-width:760px;text-wrap:balance}
+.fecho-cats{margin-top:40px;text-align:left}
+.fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:36px}
+
+@media (max-width:999px){
+  .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
+  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;max-width:360px;margin:0}
+  .aviso.a3,.fio,.no-av{display:none}
+  .cel{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:340px;margin-top:26px}
+  .palco figcaption{grid-row:auto;margin-top:22px}
+}
+@media (max-width:899px){
+  .td-topo{padding-top:36px;padding-bottom:72px}
+  .td-perg,.td-regras,.td-faq{margin-top:96px}
+  .td-fecho{margin-top:96px;padding-top:72px}
+  .trilho-passos{grid-template-columns:1fr;gap:0}
+  .trilho-passos::before{content:none}
+  .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}
+  .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta);transform:scaleY(var(--y,1));transform-origin:center top}
+  .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
+  .trilho-passos h3{padding-top:8px}
+  .grade-b{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pg-caixa{padding:30px 18px 22px;border-radius:22px}
+}
+@media (max-width:640px){
+  .pg{grid-template-columns:1fr;gap:12px;padding:22px 20px}
+  .pg .marcador{margin:4px 0 0 4px}
+  .um-a-um .pg{padding:22px 20px 24px;min-height:0}
+  .pp-pt{width:26px;height:26px;font-size:12px}
+  .dinheiro,.curto{max-width:none}
+  .op{flex:1 1 0}
+  .op span{width:100%;min-width:0;padding:0 12px}
+  .td-enviar .botao{flex:1 1 auto;justify-content:center}
+  .um-a-um .pg-volta{margin-right:0;flex:0 1 auto}
+  :global(.cartao),.regra{padding:22px 20px 20px}
+  .faixa{align-items:flex-start;padding:14px 16px}
+  .td-faq details p{padding-right:4px}
+  .fecho-cats :global(.grade-cats){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fecho-cats :global(.cat){grid-template-columns:1fr;gap:8px;padding:12px;align-items:start;align-content:start}
+  .fecho-cats :global(.c-q){width:44px;height:44px}
+  .fecho-cats :global(.c-n){font-size:16px}
+}
+@media (max-width:499px){
+  .topo-acao .botao,.fecho-acao .botao{flex:1 1 auto;justify-content:center}
+}
+@media print{
+  .td-perg,.td-res,.td-fecho,.palco{display:none}
+  .trilho-passos::before,.trilho-passos li::after,.linha-b::after{transform:none!important}
+  .trilho-passos .marcador{opacity:1!important;visibility:visible!important;transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){.mais,.pp-pt{transition:none}}
+</style>

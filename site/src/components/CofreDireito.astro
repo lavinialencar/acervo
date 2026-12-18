@@ -1,0 +1,120 @@
+---
+// Cofre opcional do "Tenho direito?" (18/12/2026), ligado por TENHO_DIREITO_COFRE (data/config.ts). Aparece só depois
+// do resultado. A pessoa entra com e-mail e código, as respostas vão cifradas pro cofre da Terminal 3 e o agente do
+// Acervo confere em nome dela, vendo só sim, talvez ou não. O código que fala com a Terminal 3 é o módulo
+// COFRE_T3N.modulo (1,6 MB), que só baixa quando a pessoa pede o código: quem não usa o cofre não paga esse peso.
+// Desenho da caixa "Tudo fica no seu celular" da página do app; passos com o marcador desenhado.
+import { cadeadoSvg } from "../data/icones";
+import { COFRE_T3N } from "../data/config";
+---
+<section class="miolo cofre" id="cofre" aria-labelledby="cofre-t" hidden
+  data-modulo={COFRE_T3N.modulo} data-prefixo={COFRE_T3N.prefixo} data-org={COFRE_T3N.orgDid} data-agente={COFRE_T3N.agenteDid} data-contrato={COFRE_T3N.contrato}>
+  <div class="cofre-caixa em-fosco">
+    <div class="cofre-cab">
+      <Fragment set:html={cadeadoSvg()} />
+      <h2 id="cofre-t">Guardar as respostas num cofre</h2>
+    </div>
+    <p class="cofre-sub">Se quiser, as respostas vão cifradas (embaralhadas, só abrem com o seu acesso) pra um cofre da Terminal 3, <b>que nem o Acervo consegue abrir</b>. O agente do Acervo, um programa que aplica as mesmas regras, confere em seu nome e só fica sabendo o sim, o talvez ou o não. Você apaga tudo quando quiser.</p>
+    <ol class="cofre-passos" role="list">
+      <li><span class="marcador" aria-hidden="true">1</span><p>Seu <sem-quebra>e-mail</sem-quebra>, pra receber um código. <b>O código chega em inglês e vale 1 minuto.</b></p></li>
+      <li><span class="marcador" aria-hidden="true">2</span><p>Nome e sobrenome, que o cofre pede pra criar a sua conta.</p></li>
+      <li><span class="marcador" aria-hidden="true">3</span><p>Uns 2 minutos pro cofre ficar pronto, com a página aberta.</p></li>
+    </ol>
+
+    <form class="cofre-form" id="cf-email">
+      <label for="cf-email-c">Seu <sem-quebra>e-mail</sem-quebra></label>
+      <div class="cf-linha"><input id="cf-email-c" type="email" autocomplete="email" required /><button class="botao" type="submit">Mandar o código</button></div>
+    </form>
+    <form class="cofre-form" id="cf-codigo" hidden>
+      <label for="cf-codigo-c">Código de 6 números que chegou no <sem-quebra>e-mail</sem-quebra></label>
+      <div class="cf-linha"><input id="cf-codigo-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /><button class="botao" type="submit">Entrar no cofre</button></div>
+    </form>
+    <form class="cofre-form" id="cf-nome" hidden>
+      <div class="cf-dois">
+        <div><label for="cf-nome-c">Nome</label><input id="cf-nome-c" autocomplete="given-name" required /></div>
+        <div><label for="cf-sobrenome-c">Sobrenome</label><input id="cf-sobrenome-c" autocomplete="family-name" required /></div>
+      </div>
+      <button class="botao" type="submit">Criar o cofre</button>
+    </form>
+    <div class="cf-preparando" id="cf-preparando" hidden><span class="girando" aria-hidden="true"></span></div>
+    <div id="cf-pronto" hidden>
+      <h3>O que o agente do Acervo conferiu no cofre</h3>
+      <ul class="cartoes" id="cf-lista" role="list"></ul>
+      <button class="botao" id="cf-esquecer" type="button">Apagar minhas respostas do cofre</button>
+    </div>
+    <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  // Liga a página ao módulo do cofre. Até a pessoa pedir o código, nada da Terminal 3 é baixado.
+  const secao = document.getElementById("cofre") as HTMLElement | null;
+  if (secao) {
+    let respostas: unknown = null;
+    window.addEventListener("tenho-direito:resultado", (ev) => {
+      respostas = (ev as CustomEvent).detail;
+      secao.hidden = false;
+    });
+    const formEmail = document.getElementById("cf-email") as HTMLFormElement;
+    const status = document.getElementById("cf-status")!;
+    let pronto: Promise<{ enviarEmail: (email: string) => void }> | null = null;
+    formEmail.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const email = (document.getElementById("cf-email-c") as HTMLInputElement).value.trim();
+      if (!email) return;
+      status.textContent = "Abrindo uma conexão segura com o cofre...";
+      try {
+        const d = secao.dataset;
+        pronto ??= import(/* @vite-ignore */ d.modulo!).then((m) => m.iniciar({
+          prefixo: d.prefixo, orgDid: d.org, agenteDid: d.agente, contrato: d.contrato,
+          respostas: () => respostas,
+          mostrar: (lista: unknown[], alvo: HTMLElement) => (window as unknown as { tenhoDireito: { mostrar: (l: unknown[], a: HTMLElement) => void } }).tenhoDireito.mostrar(lista, alvo),
+        }));
+        (await pronto).enviarEmail(email);
+      } catch {
+        pronto = null;
+        status.textContent = "Não deu pra abrir o cofre agora. O resultado lá em cima continua valendo.";
+      }
+    });
+  }
+</script>
+
+<style>
+.cofre{margin-top:96px}
+.cofre-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:44px 48px}
+.cofre-cab{display:flex;align-items:flex-start;gap:16px}
+.cofre-cab :global(svg){flex:none;width:48px;height:48px;margin-top:-4px}
+.cofre-cab h2{font-size:clamp(26px,2.8vw,36px)}
+.cofre-sub{margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
+.cofre-passos{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.cofre-passos li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center}
+.cofre-passos p{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-2)}
+.cofre-form{margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
+.cofre-form label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.cofre-form input{width:100%;min-width:0;font:inherit;font-size:17px;color:var(--tinta);padding:12px 16px;min-height:52px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.cofre-form input:focus{outline:0;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.cf-linha{display:flex;gap:12px;max-width:620px}
+.cf-linha input{flex:1}
+.cf-linha .botao{min-height:52px;flex:none}
+.cf-dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin-bottom:16px}
+.cf-preparando{margin-top:28px}
+.girando{display:block;width:28px;height:28px;border-radius:50%;border:3px solid var(--no-claro-2);border-top-color:var(--no);animation:girar 1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.girando{animation-duration:3s}}
+#cf-pronto{margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
+#cf-pronto h3{font-size:22px}
+#cf-pronto .cartoes{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+#cf-pronto > .botao{margin-top:20px}
+.cf-status{margin:20px 0 0;font-size:16px;color:var(--tinta-2);min-height:1.5em}
+.cf-status:global(.erro){color:var(--ambar-texto);font-weight:600}
+@media (max-width:640px){
+  .cofre-caixa{padding:28px 20px;border-radius:20px}
+  .cofre-cab{gap:12px;align-items:center}
+  .cofre-cab :global(svg){width:40px;height:40px;margin-top:0}
+  .cofre-cab h2{font-size:24px}
+  .cofre-passos li{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .cf-linha{flex-direction:column}
+  .cf-dois{grid-template-columns:1fr}
+  .cofre-form .botao{width:100%;justify-content:center}
+}
+</style>
