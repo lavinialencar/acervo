@@ -4,8 +4,23 @@
 // Acervo confere em nome dela, vendo só sim, talvez ou não. O código que fala com a Terminal 3 é o módulo
 // COFRE_T3N.modulo (1,6 MB), que só baixa quando a pessoa pede o código: quem não usa o cofre não paga esse peso.
 // Desenho da caixa "Tudo fica no seu celular" da página do app; passos com o marcador desenhado.
+//
+// Espera refeita em 18/12 (pedido dela: "o design tá muito ruim depois que põe o e-mail e fica rodando"). Em vez de
+// um círculo girando, a trilha mostra as 5 etapas reais do cofre, cada uma marcada quando acontece de verdade (estudo
+// da "ilusão do trabalho", Buell e Norton, Management Science 2011: espera que mostra o trabalho é melhor aceita).
+// O movimento é a assinatura da marca: o traço se desenha (power2.inOut), o ponto pousa (back.out(2.6)), a linha liga
+// uma etapa à outra e, no fim, a alça do cadeado fecha. O código vale 1 minuto no servidor da Terminal 3 (o SDK não
+// deixa mudar), então a tela do código mostra o relógio, entra sozinha com os 6 números e pede outro sem o e-mail.
 import { cadeadoSvg } from "../data/icones";
 import { COFRE_T3N } from "../data/config";
+
+const etapas = [
+  { t: "E-mail confirmado", p: "Pelo código de 6 números." },
+  { t: "Conta no cofre", p: "Com o nome e o sobrenome." },
+  { t: "Liberação do Acervo", p: "Costuma levar de 30 segundos a 2 minutos.", tempo: true },
+  { t: "Respostas cifradas no cofre", p: "Embaralhadas, só abrem com o seu acesso." },
+  { t: "Conferência do agente", p: "Ele só fica sabendo o sim, o talvez ou o não." },
+];
 ---
 <section class="miolo cofre" id="cofre" aria-labelledby="cofre-t" hidden
   data-modulo={COFRE_T3N.modulo} data-prefixo={COFRE_T3N.prefixo} data-org={COFRE_T3N.orgDid} data-agente={COFRE_T3N.agenteDid} data-contrato={COFRE_T3N.contrato}>
@@ -23,20 +38,43 @@ import { COFRE_T3N } from "../data/config";
 
     <form class="cofre-form" id="cf-email">
       <label for="cf-email-c">Seu <sem-quebra>e-mail</sem-quebra></label>
-      <div class="cf-linha"><input id="cf-email-c" type="email" autocomplete="email" required /><button class="botao" type="submit">Mandar o código</button></div>
+      <div class="cf-linha"><input id="cf-email-c" type="email" autocomplete="email" required /><button class="botao principal" type="submit">Mandar o código</button></div>
     </form>
     <form class="cofre-form" id="cf-codigo" hidden>
       <label for="cf-codigo-c">Código de 6 números que chegou no <sem-quebra>e-mail</sem-quebra></label>
-      <div class="cf-linha"><input id="cf-codigo-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /><button class="botao" type="submit">Entrar no cofre</button></div>
+      <div class="cf-linha"><input id="cf-codigo-c" class="cf-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required /><button class="botao principal" type="submit">Entrar no cofre</button></div>
+      <div class="cf-relogio" id="cf-relogio">
+        <span class="cf-barra" aria-hidden="true"><i id="cf-barra-i"></i></span>
+        <span class="cf-resta"><b id="cf-resta">1:00</b> pra usar o código</span>
+      </div>
+      <p class="cf-dica">Abra o seu <sem-quebra>e-mail</sem-quebra> agora. Se o código não estiver na caixa de entrada, olhe em Promoções ou Spam. Com os 6 números, a página entra sozinha.</p>
+      <button class="botao" type="button" id="cf-reenviar" disabled>Mandar outro código</button>
     </form>
     <form class="cofre-form" id="cf-nome" hidden>
       <div class="cf-dois">
         <div><label for="cf-nome-c">Nome</label><input id="cf-nome-c" autocomplete="given-name" required /></div>
         <div><label for="cf-sobrenome-c">Sobrenome</label><input id="cf-sobrenome-c" autocomplete="family-name" required /></div>
       </div>
-      <button class="botao" type="submit">Criar o cofre</button>
+      <button class="botao principal" type="submit">Criar o cofre</button>
     </form>
-    <div class="cf-preparando" id="cf-preparando" hidden><span class="girando" aria-hidden="true"></span></div>
+    <div class="cf-preparando" id="cf-preparando" hidden>
+      <ol class="cf-trilho" id="cf-trilho" role="list" aria-label="Etapas do cofre">
+        {etapas.map((e, i) => (
+          <li data-estado="espera">
+            <span class="marcador cf-no" aria-hidden="true">
+              <svg class="cf-arco" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" pathLength="100" /></svg>
+              <span class="cf-num">{i + 1}</span>
+              <svg class="cf-ok" viewBox="0 0 24 24"><path d="M6.2 12.6l3.9 3.9 7.7-8.6" pathLength="100" /></svg>
+            </span>
+            <div class="cf-txt">
+              <h3>{e.t}</h3>
+              <p>{e.p}{e.tempo && <span class="cf-tempo" id="cf-tempo" />}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="sr-only" id="cf-etapa-sr" aria-live="polite"></p>
+    </div>
     <div id="cf-pronto" hidden>
       <h3>O que o agente do Acervo conferiu no cofre</h3>
       <ul class="cartoes" id="cf-lista" role="list"></ul>
@@ -47,35 +85,140 @@ import { COFRE_T3N } from "../data/config";
 </section>
 
 <script>
+  import { gsap } from "gsap";
   // Liga a página ao módulo do cofre. Até a pessoa pedir o código, nada da Terminal 3 é baixado.
   const secao = document.getElementById("cofre") as HTMLElement | null;
   if (secao) {
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const status = $("cf-status");
+    const aviso = (t: string, erro = false) => { status.textContent = t; status.classList.toggle("erro", erro); };
     let respostas: unknown = null;
     window.addEventListener("tenho-direito:resultado", (ev) => {
       respostas = (ev as CustomEvent).detail;
       secao.hidden = false;
     });
-    const formEmail = document.getElementById("cf-email") as HTMLFormElement;
-    const status = document.getElementById("cf-status")!;
+
+    // ---------- O código: relógio de 1 minuto, entra sozinho com 6 números, pede outro sem o e-mail ----------
+    const formCod = $<HTMLFormElement>("cf-codigo");
+    const campoCod = $<HTMLInputElement>("cf-codigo-c");
+    const reenviar = $<HTMLButtonElement>("cf-reenviar");
+    const relogio = $("cf-relogio");
+    const resta = $("cf-resta");
+    const barra = $("cf-barra-i");
+    let relogioId = 0;
+    let barraTw: gsap.core.Tween | null = null;
+    const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    const pararRelogio = () => { window.clearInterval(relogioId); barraTw?.kill(); barraTw = null; };
+    const venceu = () => {
+      pararRelogio();
+      relogio.classList.add("venceu");
+      resta.textContent = "0:00";
+      gsap.set(barra, { scaleX: 0 });
+      reenviar.disabled = false;
+      reenviar.textContent = "Mandar outro código";
+    };
+    function codigo(fase: "enviado" | "venceu" | "errado") {
+      if (fase !== "enviado") { venceu(); reenviar.focus(); return; }
+      pararRelogio();
+      relogio.classList.remove("venceu");
+      const t0 = Date.now();
+      const tique = () => {
+        const passou = Math.floor((Date.now() - t0) / 1000);
+        const s = Math.max(0, 60 - passou);
+        const falta = Math.max(0, 30 - passou);
+        resta.textContent = mmss(s);
+        reenviar.disabled = falta > 0;
+        reenviar.textContent = falta > 0 ? `Mandar outro código (em ${falta} s)` : "Mandar outro código";
+        if (s === 0) { venceu(); if (!formCod.hidden) aviso("O código venceu. Peça outro: ele vai pro mesmo e-mail.", true); }
+      };
+      tique();
+      relogioId = window.setInterval(tique, 250);
+      barraTw = gsap.fromTo(barra, { scaleX: 1 }, { scaleX: 0, duration: 60, ease: "none" });
+    }
+    campoCod.addEventListener("input", () => {
+      const d = campoCod.value.replace(/\D/g, "").slice(0, 6);
+      if (campoCod.value !== d) campoCod.value = d;
+      if (d.length === 6) formCod.requestSubmit();
+    });
+    formCod.addEventListener("submit", () => { if (campoCod.value.replace(/\D/g, "").length === 6) { pararRelogio(); reenviar.disabled = true; } });
+
+    // ---------- A espera: as 5 etapas reais do cofre ----------
+    const itens = [...document.querySelectorAll<HTMLLIElement>("#cf-trilho > li")];
+    const sr = $("cf-etapa-sr");
+    const tempo = document.getElementById("cf-tempo");
+    const alca = secao.querySelector<SVGPathElement>(".cofre-cab svg.cadeado path");
+    const giros = new Map<number, gsap.core.Tween>();
+    let tempoId = 0;
+    const cadeado = (fecha: boolean) => {
+      if (!alca || reduz) return;
+      gsap.to(alca, fecha ? { y: 0, duration: 0.5, ease: "back.out(2.6)", delay: 0.35 } : { y: -4.5, duration: 0.45, ease: "power2.inOut" });
+    };
+    function etapa(n: number, estado: "agora" | "feito" | "erro") {
+      const li = itens[n - 1];
+      if (!li) return;
+      if (n === 1 && estado === "feito") {
+        // começo (ou recomeço depois de um erro): tudo volta pra espera e o cadeado abre pra receber
+        giros.forEach((t) => t.kill()); giros.clear();
+        itens.forEach((x) => { x.dataset.estado = "espera"; x.removeAttribute("aria-current"); x.style.setProperty("--y", "0"); });
+        cadeado(false);
+      }
+      const no = li.querySelector<HTMLElement>(".cf-no")!;
+      const arco = li.querySelector<SVGCircleElement>(".cf-arco circle")!;
+      const ok = li.querySelector<SVGPathElement>(".cf-ok path")!;
+      const titulo = li.querySelector("h3")!.textContent;
+      giros.get(n)?.kill(); giros.delete(n);
+      li.dataset.estado = estado;
+      if (estado === "agora") {
+        li.setAttribute("aria-current", "step");
+        sr.textContent = `Etapa ${n} de ${itens.length}: ${titulo}.`;
+        if (!reduz) {
+          gsap.fromTo(no, { y: -8, scale: 0.6 }, { y: 0, scale: 1, duration: 0.5, ease: "back.out(2.6)" });
+          // o traço do marcador se desenha e se desfaz em volta do número enquanto a etapa acontece
+          giros.set(n, gsap.fromTo(arco, { strokeDashoffset: 100 }, { strokeDashoffset: -100, duration: 2, ease: "power2.inOut", repeat: -1 }));
+        }
+        if (tempo && n === 3) {
+          const t0 = Date.now();
+          const conta = () => { const s = Math.floor((Date.now() - t0) / 1000); tempo.textContent = s < 5 ? "" : ` Esperando há ${s < 60 ? `${s} s` : mmss(s)}.`; };
+          conta(); tempoId = window.setInterval(conta, 1000);
+        }
+        return;
+      }
+      li.removeAttribute("aria-current");
+      if (n === 3) { window.clearInterval(tempoId); if (tempo) tempo.textContent = ""; }
+      if (estado === "erro") { sr.textContent = `A etapa ${n}, ${titulo}, não terminou.`; return; }
+      if (reduz) { li.style.setProperty("--y", "1"); }
+      else {
+        gsap.timeline()
+          .fromTo(ok, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.inOut" }, 0)
+          .fromTo(no, { scale: 0.72 }, { scale: 1, duration: 0.5, ease: "back.out(2.6)" }, 0)
+          .fromTo(li, { "--y": 0 }, { "--y": 1, duration: 0.6, ease: "power2.inOut" }, 0.15);
+      }
+      if (n === itens.length) { cadeado(true); sr.textContent = "Cofre pronto."; }
+    }
+
+    // ---------- Abrir o módulo ----------
     let pronto: Promise<{ enviarEmail: (email: string) => void }> | null = null;
-    formEmail.addEventListener("submit", async (ev) => {
-      ev.preventDefault();
-      const email = (document.getElementById("cf-email-c") as HTMLInputElement).value.trim();
+    const abrir = async () => {
+      const email = $<HTMLInputElement>("cf-email-c").value.trim();
       if (!email) return;
-      status.textContent = "Abrindo uma conexão segura com o cofre...";
+      aviso("Abrindo uma conexão segura com o cofre...");
       try {
         const d = secao.dataset;
         pronto ??= import(/* @vite-ignore */ d.modulo!).then((m) => m.iniciar({
           prefixo: d.prefixo, orgDid: d.org, agenteDid: d.agente, contrato: d.contrato,
           respostas: () => respostas,
           mostrar: (lista: unknown[], alvo: HTMLElement) => (window as unknown as { tenhoDireito: { mostrar: (l: unknown[], a: HTMLElement) => void } }).tenhoDireito.mostrar(lista, alvo),
+          etapa, codigo,
         }));
         (await pronto).enviarEmail(email);
       } catch {
         pronto = null;
-        status.textContent = "Não deu pra abrir o cofre agora. O resultado lá em cima continua valendo.";
+        aviso("Não deu pra abrir o cofre agora. O resultado lá em cima continua valendo.", true);
       }
-    });
+    };
+    $<HTMLFormElement>("cf-email").addEventListener("submit", (ev) => { ev.preventDefault(); abrir(); });
+    reenviar.addEventListener("click", () => { reenviar.disabled = true; campoCod.value = ""; abrir(); });
   }
 </script>
 
@@ -83,7 +226,7 @@ import { COFRE_T3N } from "../data/config";
 .cofre{margin-top:96px}
 .cofre-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:44px 48px}
 .cofre-cab{display:flex;align-items:flex-start;gap:16px}
-.cofre-cab :global(svg){flex:none;width:48px;height:48px;margin-top:-4px}
+.cofre-cab :global(svg){flex:none;width:48px;height:48px;margin-top:-4px;overflow:visible}
 .cofre-cab h2{font-size:clamp(26px,2.8vw,36px)}
 .cofre-sub{margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
 .cofre-passos{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
@@ -97,16 +240,56 @@ import { COFRE_T3N } from "../data/config";
 .cf-linha input{flex:1}
 .cf-linha .botao{min-height:52px;flex:none}
 .cf-dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin-bottom:16px}
-.cf-preparando{margin-top:28px}
-.girando{display:block;width:28px;height:28px;border-radius:50%;border:3px solid var(--no-claro-2);border-top-color:var(--no);animation:girar 1s linear infinite}
-@keyframes girar{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.girando{animation-duration:3s}}
+
+/* o código: 6 números grandes e espaçados, relógio de 1 minuto em baixo */
+.cofre-form .cf-otp{font-family:var(--ft);font-size:26px;font-weight:600;letter-spacing:.32em;font-variant-numeric:tabular-nums;padding-left:20px}
+.cf-relogio{display:flex;align-items:center;gap:14px;max-width:620px;margin-top:16px}
+.cf-barra{position:relative;flex:1;height:4px;border-radius:4px;background:var(--no-claro-2);overflow:hidden}
+.cf-barra i{position:absolute;inset:0;background:var(--no);transform-origin:left center;border-radius:4px}
+.cf-resta{flex:none;font-size:15px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.cf-resta b{color:var(--tinta);font-weight:700}
+.cf-relogio.venceu .cf-resta b{color:var(--ambar-texto)}
+.cf-dica{margin:14px 0 0;max-width:620px;font-size:15.5px;line-height:1.55;color:var(--tinta-2)}
+#cf-reenviar{margin-top:16px}
+
+/* a espera: a trilha vertical das 5 etapas, com o marcador da marca e a linha que liga uma à outra */
+.cf-preparando{margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
+.cf-trilho{list-style:none;margin:0;padding:0}
+.cf-trilho li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:20px;padding-bottom:26px}
+.cf-trilho li:last-child{padding-bottom:0}
+.cf-trilho li:not(:last-child)::before{content:"";position:absolute;left:20px;top:48px;bottom:6px;width:2px;background:var(--linha)}
+.cf-trilho li:not(:last-child)::after{content:"";position:absolute;left:20px;top:48px;bottom:6px;width:2px;background:var(--no);transform:scaleY(var(--y,0));transform-origin:center top}
+.cf-no{transition:opacity .3s,background-color .3s,color .3s}
+.cf-arco,.cf-ok{position:absolute;pointer-events:none}
+.cf-arco{inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg);opacity:0}
+.cf-arco circle{fill:none;stroke:var(--no);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.cf-ok{inset:9px;width:24px;height:24px;opacity:0}
+.cf-ok path{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}
+.cf-txt h3{font-size:18px;line-height:1.3;padding-top:9px;transition:color .3s}
+.cf-txt p{margin:4px 0 0;font-size:15.5px;line-height:1.5;color:var(--tinta-2)}
+.cf-tempo{font-variant-numeric:tabular-nums}
+.cf-trilho [data-estado="espera"] .cf-no{opacity:.38}
+.cf-trilho [data-estado="espera"] h3{color:var(--tinta-2)}
+.cf-trilho [data-estado="agora"] .cf-no::after{opacity:.22}
+.cf-trilho [data-estado="agora"] .cf-arco{opacity:1}
+.cf-trilho [data-estado="feito"] .cf-no{background:var(--no);color:#fff}
+.cf-trilho [data-estado="feito"] .cf-no::after{opacity:0}
+.cf-trilho [data-estado="feito"] .cf-num{opacity:0}
+.cf-trilho [data-estado="feito"] .cf-ok{opacity:1}
+.cf-trilho [data-estado="erro"] .cf-no{background:var(--ambar-claro);color:var(--ambar-texto)}
+.cf-trilho [data-estado="erro"] .cf-no::after{opacity:0}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 #cf-pronto{margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
 #cf-pronto h3{font-size:22px}
 #cf-pronto .cartoes{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
 #cf-pronto > .botao{margin-top:20px}
 .cf-status{margin:20px 0 0;font-size:16px;color:var(--tinta-2);min-height:1.5em}
 .cf-status:global(.erro){color:var(--ambar-texto);font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .cf-trilho [data-estado="agora"] .cf-arco circle{stroke-dashoffset:0}
+  .cf-trilho [data-estado="feito"] .cf-ok path{stroke-dashoffset:0}
+}
 @media (max-width:640px){
   .cofre-caixa{padding:28px 20px;border-radius:20px}
   .cofre-cab{gap:12px;align-items:center}
@@ -116,5 +299,7 @@ import { COFRE_T3N } from "../data/config";
   .cf-linha{flex-direction:column}
   .cf-dois{grid-template-columns:1fr}
   .cofre-form .botao{width:100%;justify-content:center}
+  .cf-trilho li{gap:14px}
+  .cf-txt h3{font-size:17px}
 }
 </style>
