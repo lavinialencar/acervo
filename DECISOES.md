@@ -1006,6 +1006,14 @@ A revisão do impeccable nos Ajustes da parte 86 deu 28 de 40. Três dos pontos 
 
 Fica pro gerador: o celular do cartão do topo (o traço e o ponto parecem "!" a 44 px), junto com a lixeira e o ícone da aba Acervo.
 
+## 18/12/2026, parte 88: "Ver os 63 guias" no canto do título, em secundário
+
+Pedido dela, olhando a home no computador: "esse botão no lado direito superior e com uma cor mais discreta, seria MUITO melhor". Desfaz o item 1 da parte 78, que tinha levado o botão pra baixo dos cartões por causa do vão entre título e botão.
+1. **Na linha do título, à direita:** de 600 px pra cima o botão divide a linha com "Escolha o momento" e termina na borda direita da grade (584, 744, 976 e 1256 px, iguais à grade). A 360 e 390 não cabe: desce pra logo abaixo do título, no tamanho do texto e alinhado à esquerda com a grade, 28 px antes dos cartões. Saiu a largura toda no celular.
+2. **Secundário:** `no-claro` com texto `no-escuro`, no lugar do `no` cheio. O início ficou sem botão principal.
+3. **Regra geral** (DESIGN.md seção 7, "Ver todos de uma seção"): botão que leva à lista inteira fica no canto do título, nunca cheio embaixo da grade. No site, só a home tinha esse caso; os outros "Ver todos os guias" (busca vazia, 404, menu) são a ação da própria tela.
+4. **Conferido:** home nas 6 larguras com 0 palavra sozinha e 0 estouro; build com 0 erro na trava; 30 de 30 testes do site.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
