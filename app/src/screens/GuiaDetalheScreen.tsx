@@ -10,7 +10,7 @@ import { estadosDoGuia, idPendenciaDoPasso, marcarPassoFeito, progresso, temPraz
 import { blocoDoPrazo, dataDoEvento, diasDesde, fraseDoPasso, passoDeAgora, passosNaOrdem } from '../logic/guiaCartoes';
 import { nomeDoEvento, textoDoDia } from '../logic/eventosGrade';
 import { atualizarAvisos } from '../avisos';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, botaoPequeno, botaoPequenoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
@@ -182,7 +182,7 @@ export function GuiaDetalheScreen({ route }: Props) {
                     <Pressable
                       accessibilityRole="button"
                       accessibilityLabel={`${feito ? 'Desmarcar' : 'Marcar feito'}: ${passo.titulo}`}
-                      style={({ pressed }) => [styles.miniBotao, pressed && { backgroundColor: cor.noClaro }]}
+                      style={({ pressed }) => [styles.miniBotao, pressed && botaoApertado]}
                       onPress={() => alternarFeito(passo.id, !feito)}
                     >
                       <Text style={styles.miniBotaoTexto}>{feito ? 'Desmarcar' : 'Marcar feito'}</Text>
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   botaoMarcarTexto: botaoPadraoTexto,
   botaoTexto: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', paddingHorizontal: 4, marginTop: 4 },
   botaoTextoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
-  botaoApertado: { backgroundColor: cor.noClaro },
+  botaoApertado,
   cartoes: { gap: 10, marginTop: 12, marginBottom: 20 },
   // Passo do guia (DESIGN.md seção 7): fundo card, contorno linha, raio 16;
   // à esquerda o prazo em Rubik 600 26 num bloco fosco.
@@ -289,16 +289,8 @@ const styles = StyleSheet.create({
   acoes: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
   acaoTexto: { minHeight: 44, justifyContent: 'center' },
   acaoTextoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
-  miniBotao: {
-    minHeight: 36,
-    paddingHorizontal: 12,
-    borderWidth: 1.5,
-    borderColor: cor.no,
-    borderRadius: 10,
-    justifyContent: 'center',
-    backgroundColor: cor.papel,
-  },
-  miniBotaoTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
+  miniBotao: botaoPequeno,
+  miniBotaoTexto: botaoPequenoTexto,
   fonteOficial: { fontSize: 13, color: cor.fraco, lineHeight: 19, marginBottom: 8, paddingHorizontal: 4 },
   secao: { marginTop: 24, paddingHorizontal: 4 },
   secaoTitulo: { fontSize: 16, fontFamily: fonte.titulo, marginBottom: 10, color: cor.tinta },

@@ -330,7 +330,7 @@ const dados = [
 .h-atalhos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .h-atalhos a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s,background .15s}
 .h-atalhos a:hover{border-color:var(--no);color:var(--no-escuro);background:var(--no-claro)}
-.h-desenho{background:var(--fosco-forte);border-radius:24px;height:clamp(360px,36vw,460px);display:grid;place-items:center}
+.h-desenho{background:var(--fosco);border-radius:24px;height:clamp(360px,36vw,460px);display:grid;place-items:center}
 .h-desenho :global(svg){width:min(86%,380px);height:auto;overflow:visible}
 
 /* momentos (M6): um cartão por momento, desenho pequeno num quadro fosco, o nome e quantos guias */
@@ -344,7 +344,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    desenho, número e prova (C24, C35, E16) */
 .prova{margin-top:120px}
 .prova-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0 0}
-.prova-n div{container-type:inline-size;display:flex;flex-direction:column;gap:10px;background:var(--fosco);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 24px}
+.prova-n div{container-type:inline-size;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 24px}
 .p-ic{order:-2;display:block;width:26px;height:26px;color:var(--no);margin-bottom:8px}
 .p-ic svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga.

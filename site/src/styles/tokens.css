@@ -1,0 +1,26 @@
+/* Gerado por design/gerar-tokens.mjs a partir de design/tokens.json. Não edite aqui: mude o JSON e rode o gerador. */
+:root{
+  --tinta:#15171C; /* texto, linha, contorno do símbolo, prazo da lei */
+  --tinta-2:#33363D; /* texto de apoio em parágrafo */
+  --papel:#FFFFFF; /* fundo, sempre */
+  --card:#FAFAFB; /* fundo de card */
+  --fosco:#F4F4F6; /* fundo padrão do desenho, chamada pro app, selo de lei */
+  --linha:#E4E4E8; /* borda de card, divisor */
+  --fraco:#5B5F68; /* legenda, data, fonte do prazo, aba inativa */
+  --fraco-mais:#7A7D85; /* só forma (ícone, separador): reprova como texto (4,1:1) */
+  --no:#4051B5; /* marca: ponto do símbolo, botão principal do site, ícone ativo, o + */
+  --no-escuro:#2D3980; /* texto do botão secundário, hover do principal, texto sobre no-claro */
+  --no-claro:#ECEEF8; /* fundo do botão secundário, desenho de guia de coisa boa */
+  --no-claro-2:#DFE2F4; /* botão secundário apertado; fundo dele em bloco fosco */
+  --verde:#1F9D6C; /* nó de recomendação, documento conferido (só forma) */
+  --verde-claro:#E4F5EE; /* fundo do selo de recomendação */
+  --verde-texto:#13714D; /* texto do selo de recomendação */
+  --ambar:#E2A33B; /* nó de evento, regulamento (só forma) */
+  --ambar-claro:#FBF1DE; /* fundo do selo de regulamento */
+  --ambar-texto:#8A5A0B; /* texto do selo de regulamento */
+  --raio-botao:12px; /* botão de 48 px */
+  --raio-botao-pequeno:10px; /* botão pequeno dentro de cartão, 30 a 36 px */
+  --raio-selo:6px; /* selo de prazo */
+  --raio-card:16px; /* card do app */
+  --raio-bloco:20px; /* bloco grande, cartão de guia na lista do site */
+}

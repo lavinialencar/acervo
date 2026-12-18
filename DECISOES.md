@@ -1014,6 +1014,17 @@ Pedido dela, olhando a home no computador: "esse botão no lado direito superior
 3. **Regra geral** (DESIGN.md seção 7, "Ver todos de uma seção"): botão que leva à lista inteira fica no canto do título, nunca cheio embaixo da grade. No site, só a home tinha esse caso; os outros "Ver todos os guias" (busca vazia, 404, menu) são a ação da própria tela.
 4. **Conferido:** home nas 6 larguras com 0 palavra sozinha e 0 estouro; build com 0 erro na trava; 30 de 30 testes do site.
 
+## 18/12/2026, parte 89: cor e raio num arquivo só, e o botão do app igual ao do site
+
+Pergunta dela: "vejo que o design do app avançou mas não está em sincronia com o site, o que indicarias?". Indiquei um arquivo só de tokens e o botão do app no desenho do site, e depois o app com cara própria no computador. Resposta: "Pode seguir assim". Esta parte é a primeira metade; o computador vem com painel de referências.
+1. **Um arquivo só:** `design/tokens.json` guarda as 18 cores e os 5 raios, cada um com o seu papel. `node design/gerar-tokens.mjs` escreve `site/src/styles/tokens.css` (importado no topo do `global.css`) e `app/src/theme/tokensGerados.ts` (espalhado em `cor` e `raio` do `tokens.ts`). Nenhum dos dois se edita à mão. No site, o raio do botão e do selo já sai do token; os outros raios seguem escritos no CSS.
+2. **Trava:** `site/tests/tokens.test.mjs` e `app/src/theme/tokens.test.ts` reprovam se o gerado ficar diferente do JSON, e rodam nos 2 jobs do CI. Conferido trocando o `--fosco` à mão: o teste reprova.
+3. **Nomes do site desfeitos:** o site chamava de `--fosco` o que o DESIGN.md chama de `card` (#FAFAFB) e de `--fosco-forte` o `fosco` (#F4F4F6). As 40 linhas em 19 arquivos passaram pros nomes do DESIGN.md, com a mesma cor em cada lugar.
+4. **`fraco-mais` volta a ser só forma:** o site tinha escurecido o token pra #6B6E76 porque o rodapé usava ele em texto. O rodapé passou pro `fraco` (#5B5F68, contraste maior) e o `fraco-mais` voltou ao #7A7D85, que no site só sobra no "/" da trilha, escondido do leitor de tela. Na comparação de 10 páginas a 390 e 1440 px, essas duas são as únicas diferenças de pixel do site.
+5. **Botão do app sem contorno:** o DESIGN.md tirou o contorno em 04/12 e o app ficou pra trás. Agora o padrão do app é o secundário do site (`no-claro`, texto `no-escuro`, apertado `no-claro-2`) em todas as telas, inclusive o "Marcar feito" do guia aberto (só o botão; o resto do guia segue em espera). A segunda ação embaixo dele, que tinha contorno `linha`, ficou `fosco` com texto `tinta`.
+6. **Raio de 20 nos cartões de lista do site fica:** o DESIGN.md diz cartão de 14 a 16, mas esses foram aprovados com 20 nas partes 69 e 70. É outro papel, não desvio.
+7. **Conferido:** 264 testes do app e 33 do site; tipos sem erro; build do site com 0 erro na trava; app nas 6 larguras sem problema novo (os 2 avisos do guia de FGTS a 360 e 390 px, "saque-" partido e "Causa" sozinha, já estavam lá antes).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

@@ -73,6 +73,8 @@
 
 ## 2. Cor
 
+**De onde vêm os valores** (18/12/2026, `DECISOES.md` parte 89): as cores desta tabela e os raios da seção 6 moram em `design/tokens.json`, que gera os do site (`site/src/styles/tokens.css`) e os do app (`app/src/theme/tokensGerados.ts`) com `node design/gerar-tokens.mjs`. Mudou uma cor? Muda aqui e no JSON, roda o gerador; o teste dos dois lados reprova se ficar diferente. Os nomes são os desta tabela nos dois lados (no site, `--no-claro-2`; no app, `noClaro2`).
+
 | Token | Hex | Papel |
 |---|---|---|
 | **`tinta`** | `#15171C` | texto, linha, contorno do símbolo, prazo da lei |
@@ -189,7 +191,8 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
   - **Ver todos de uma seção** (18/12/2026, pedido dela, `DECISOES.md` parte 88: "no lado direito superior e com uma cor mais discreta"): o botão que leva à lista inteira do que a seção mostra em parte fica na linha do título, no canto direito, alinhado à borda direita da grade, em botão secundário. Onde não cabe na linha do título (na home, abaixo de uns 560 px), desce pra logo abaixo dele, no tamanho do texto, antes da grade. Nunca cheio, nunca embaixo da grade.
   - **Grande, o par de ação do topo e do fecho de página** (06/12/2026, `.botao.grande`, `DECISOES.md` parte 79): altura 56, raio 14, Inter 600 17 px. O principal cheio é o único com seta; o secundário vai sem seta e com rótulo mais curto, nunca mais largo que o principal. No celular os dois ocupam a largura toda.
   - **Em breve** (06/12/2026, `.botao.em-breve`, `DECISOES.md` parte 80): enquanto o app não é liberado, o botão do app diz "Em breve" no mesmo desenho, sem seta, sem link e sem hover.
-  - **No app** nenhum botão é cheio além do +.
+  - **No app** nenhum botão é cheio além do +. Desde 18/12/2026 (parte 89) o padrão do app é o secundário do site (`botaoPadrao` em `app/src/theme/tokens.ts`, apertado `no-claro-2`), e o pequeno dentro de cartão é o mesmo desenho com altura 30 a 36 e raio 10 (`botaoPequeno`). Até essa data o app ainda tinha o contorno azul que o site largou em 04/12.
+  - **Neutro, só no app** (18/12/2026, parte 89): a segunda ação logo embaixo do padrão ("Adiar 7 dias", "Anexar foto ou PDF", "Já tenho um código") vai em `fosco` com texto `tinta` (16,3:1), apertado `linha`, sem contorno (`botaoNeutro`). Fica um degrau abaixo do azul claro sem virar link. Era `papel` com contorno `linha`.
 - **Botão +:** círculo de 56 a 58, `no` cheio, ícone + branco desenhado à mão, sem sombra. **Um por tela, e é o único botão cheio do app.** Abre a folha "O que aconteceu?" (Grade do +). A lista embaixo dele tem respiro de pelo menos 96 px no fim, pra ele nunca cobrir o último cartão.
 - **Cards de atalho (Central)** (saíram em 17/12/2026, direção 2; Documentos e os guias abertos agora estão na aba Acervo): "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada. Na Central nova o lugar deles ainda está aberto (seção 11).
 - **Resumo da Central** (30/11/2026; saiu em 17/12/2026, direção 2: o próximo prazo da lei já é a primeira linha do grupo dele, e a contagem fica no bloco "Prazos da lei" da aba Acervo): cartão raio 20 com o rótulo "Próximo prazo da lei", o passo em Inter 700 17 px, os dias que faltam em Rubik 600 48 px tabular e a fonte embaixo. Um por tela, só na Central. Fundo `#C8D2EA` (a cor da identidade nos cartões), texto `tinta`; texto azul ali só em `no-escuro`.

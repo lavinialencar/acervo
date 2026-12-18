@@ -7,7 +7,7 @@ import { lerConfig } from '../db';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
 import { semViuva } from '../logic/texto';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
 
 // Primeira abertura (mapa de navegação, 24/11/2026: "hoje cai direto numa
 // Central vazia, sem explicar nada"). 3 passos, sem conta, sem permissão
@@ -138,7 +138,7 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
         </View>
         <Pressable
           accessibilityRole="button"
-          style={({ pressed }) => [styles.botao, pressed && { backgroundColor: cor.noClaro }]}
+          style={({ pressed }) => [styles.botao, pressed && botaoApertado]}
           onPress={() => (ultimo ? onConcluir() : setPasso((p) => p + 1))}
         >
           <Text style={styles.botaoTexto}>{ultimo ? 'Começar' : 'Continuar'}</Text>

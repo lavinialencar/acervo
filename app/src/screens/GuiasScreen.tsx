@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { buscarGuias, guiaMaisPerto, prepararBusca } from '../logic/buscaGuias';
 import { Desenho } from '../components/Desenhos';
@@ -81,7 +81,7 @@ export function GuiasScreen() {
               <Text style={styles.pedirTexto}>{maisPerto ? 'Não é isso?' : 'Ainda não temos esse guia.'}</Text>
               <Pressable
                 accessibilityRole="button"
-                style={({ pressed }) => [styles.botaoPedir, pressed && { backgroundColor: cor.noClaro }]}
+                style={({ pressed }) => [styles.botaoPedir, pressed && botaoApertado]}
                 onPress={guardarPedido}
               >
                 <Text style={styles.botaoPedirTexto}>Pedir esse guia</Text>

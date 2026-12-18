@@ -12,7 +12,7 @@ import { camposDeData, lerTresCampos, textoNaPrevia } from '../logic/dataTresCam
 import { nomeDoEvento, perguntaDaData } from '../logic/eventosGrade';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { semViuva } from '../logic/texto';
-import { botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MarcarEvento'>;
 type Atalho = 'hoje' | 'ontem' | 'outro';
@@ -184,7 +184,7 @@ export function MarcarEventoScreen({ route }: Props) {
         accessibilityRole="button"
         accessibilityState={{ disabled: !lida.iso || salvando }}
         disabled={!lida.iso || salvando}
-        style={({ pressed }) => [estilos.botao, (!lida.iso || salvando) && estilos.botaoParado, pressed && { backgroundColor: cor.noClaro }]}
+        style={({ pressed }) => [estilos.botao, (!lida.iso || salvando) && estilos.botaoParado, pressed && botaoApertado]}
         onPress={criar}
       >
         <Text style={estilos.botaoTexto}>{rotuloCriarPrazos(contarPrazos(guia))}</Text>

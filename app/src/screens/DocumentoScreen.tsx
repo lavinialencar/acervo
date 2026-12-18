@@ -25,7 +25,7 @@ import { ArquivoEscolhido, escolherArquivoDeDocumento } from '../logic/escolherA
 import { abrirArquivo } from '../logic/salvarArquivo';
 import { formatarTamanho, rotuloArquivo } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoNeutro, botaoNeutroApertado, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Documento'>;
 
@@ -307,19 +307,11 @@ const estilos = StyleSheet.create({
   acao: { paddingHorizontal: 12, minHeight: 44, justifyContent: 'center' },
   acaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.no },
   acaoTextoFraco: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.fraco },
-  botaoSecundario: {
-    minHeight: 48,
-    borderRadius: raio.botao,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    backgroundColor: cor.papel,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  botaoSecundarioApertado: { backgroundColor: cor.fosco },
-  botaoSecundarioTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 15 },
+  botaoSecundario: botaoNeutro,
+  botaoSecundarioApertado: botaoNeutroApertado,
+  botaoSecundarioTexto: botaoNeutroTexto,
   botaoSalvar: { ...botaoPadrao, marginTop: 32 },
-  botaoSalvarApertado: { backgroundColor: cor.noClaro },
+  botaoSalvarApertado: botaoApertado,
   botaoSalvarTexto: botaoPadraoTexto,
   botaoApagar: { paddingVertical: 14, alignItems: 'center', marginTop: 8 },
   botaoApagarTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },

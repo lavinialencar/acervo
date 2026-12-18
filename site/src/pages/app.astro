@@ -283,7 +283,7 @@ const avisos = [
 .no-av{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--no)}
 .a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
 .a3 .no-av{right:calc(100% - 5px)}
-.cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:28px 18px 78px;box-shadow:0 0 0 10px var(--fosco-forte)}
+.cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:28px 18px 78px;box-shadow:0 0 0 10px var(--fosco)}
 .cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
 .cel-t{font-family:var(--ft);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
 .cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 14px}
@@ -323,7 +323,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 /* funções enxutas (parte 75): cada uma num cartão, com título, uma frase e a tela embaixo, alinhada pelo pé do cartão.
    O que era tópico de cada função foi pra lista do "E mais" */
 .grade-rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
-.rec{display:flex;flex-direction:column;background:var(--fosco);border:1px solid var(--linha);border-radius:22px;padding:30px 30px 34px}
+.rec{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:30px 30px 34px}
 .rec h3{font-size:clamp(20px,1.8vw,23px);margin:0 0 10px;line-height:1.2}
 .rec > p{margin:0;color:var(--tinta-2);font-size:16.5px;line-height:1.55}
 .rec-ilu{flex:1;padding-top:28px;display:grid;place-items:center}
@@ -340,10 +340,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-guia{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px}
 .mg-t{font-family:var(--ft);font-weight:600;font-size:22px;margin:0;letter-spacing:-.015em}
 .mg-prog{display:flex;justify-content:space-between;font-size:13px;color:var(--tinta-2)}
-.mg-barra{height:6px;border-radius:3px;background:var(--fosco-forte);overflow:hidden;margin-bottom:4px}
+.mg-barra{height:6px;border-radius:3px;background:var(--fosco);overflow:hidden;margin-bottom:4px}
 .mg-barra i{display:block;width:12.5%;height:100%;background:var(--no)}
 .passo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px;border:1px solid var(--linha);border-radius:16px;background:var(--papel)}
-.pz{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--fosco-forte);padding:6px 0}
+.pz{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--fosco);padding:6px 0}
 .pz b{font-family:var(--ft);font-weight:600;font-size:24px;line-height:1}
 .pz span{font-size:11px;color:var(--fraco)}
 .pc{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
@@ -353,7 +353,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 /* a fonte embaixo do selo, como no cartão do passo no app (GuiaDetalheScreen, fonteTexto) */
 .pc > .pf{font-size:11.5px;color:var(--fraco);line-height:1.35;margin-top:1px}
 /* passo feito: apagado pela cor, não pela transparência, pra o texto pequeno passar no contraste */
-.passo.feito{background:var(--fosco)}
+.passo.feito{background:var(--card)}
 .passo.feito .pc b{color:var(--fraco)}
 .passo.feito .pc > span:not(.pf){color:#13714D;font-weight:600}
 .passo.feito .pz{background:var(--papel)}
@@ -399,7 +399,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 /* privacidade em frase grande, como o meio da página do Gentler Streak (escolha 04 dela), sem gradiente e sem sombra:
    fundo fosco e contorno de 1 px. O cadeado fica à esquerda do título (parte 70) */
 .cofre{margin-top:120px}
-.cofre-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:64px 56px 48px;text-align:center}
+.cofre-caixa{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:64px 56px 48px;text-align:center}
 .cofre-cab{display:flex;align-items:flex-start;justify-content:center;gap:16px}
 .cadeado{flex:none;margin-top:-4px}
 .cofre-cab h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
@@ -416,7 +416,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-size:clamp(17px,1.7vw,19.5px);font-weight:700;letter-spacing:-.015em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{color:var(--no-escuro)}
-.mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco-forte);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
+.mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
 .mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
 .mais::after{transform:rotate(90deg)}
 .faq details[open] .mais{transform:rotate(45deg);background:var(--no-claro)}

@@ -1,38 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-// Tokens de identidade do Acervo, V2 (29/11/2026). Fonte da verdade: DESIGN.md,
-// na raiz do repositório. Mudou a cor? Muda lá primeiro, depois aqui.
+import { corBase, raioBase } from './tokensGerados';
+
+// Tokens de identidade do Acervo, V2 (29/11/2026). Desde 18/12/2026 as cores e
+// os raios vêm de design/tokens.json, o mesmo arquivo que gera os do site
+// (DECISOES.md parte 89): mudou a cor? Muda no JSON e roda
+// node design/gerar-tokens.mjs na raiz. O teste tokens.test.ts reprova se
+// tokensGerados.ts ficar diferente do JSON.
 export const cor = {
-  tinta: '#15171C', // texto, linha, contorno, prazo da lei
-  tinta2: '#33363D', // texto de apoio em parágrafo
-  papel: '#FFFFFF', // fundo, sempre
-  card: '#FAFAFB', // fundo de card
-  fosco: '#F4F4F6', // fundo de desenho, bloco de chamada
-  linha: '#E4E4E8', // borda de card, divisor
-  fraco: '#5B5F68', // legenda, fonte do prazo, aba inativa
-  fracoMais: '#7A7D85', // SÓ forma (ícone): reprova como texto (4,1:1)
-  // Azul de 01/12/2026 (DESIGN.md seção 2): mesmo matiz, menos saturado.
-  // Era #3A4DE8, #2433B8 e #E9ECFD.
-  no: '#4051B5', // marca: ponto do símbolo, contorno de botão, ícone ativo, o +
-  noEscuro: '#2D3980', // texto sobre noClaro, aba ativa, botão apertado
-  noClaro: '#ECEEF8', // pílula da aba ativa, botão apertado, desenho de guia de coisa boa
-  noClaro2: '#DFE2F4', // botão secundário apertado (DESIGN.md seção 2, `no-claro-2`)
-  verde: '#1F9D6C', // nó de recomendação, documento conferido (só forma)
-  verdeClaro: '#E4F5EE',
-  verdeTexto: '#13714D',
-  ambar: '#E2A33B', // nó de evento, regulamento (só forma)
-  ambarClaro: '#FBF1DE',
-  ambarTexto: '#8A5A0B',
+  ...corBase,
 
   // Nomes da V1, mantidos como apelido pra não quebrar tela que ainda usa.
   // Todos apontam pra um valor da V2; texto nunca usa fracoMais.
-  papelFosco: '#FAFAFB',
-  papelFoscoForte: '#F4F4F6',
-  textoFraco: '#5B5F68',
-  textoFracoMais: '#5B5F68',
-  noConfirmado: '#1F9D6C',
-  noAtencao: '#E2A33B',
+  papelFosco: corBase.card,
+  papelFoscoForte: corBase.fosco,
+  textoFraco: corBase.fraco,
+  textoFracoMais: corBase.fraco,
+  noConfirmado: corBase.verde,
+  noAtencao: corBase.ambar,
 } as const;
 
 // Selo de tipo de prazo (DESIGN.md, seção 2, regra 4): sem vermelho, prazo não
@@ -65,12 +51,9 @@ export const corFamiliaDocumento = {
 } as const;
 
 export const raio = {
-  botao: 12,
-  selo: 6,
-  card: 16,
-  bloco: 20,
+  ...raioBase,
   // V1
-  pequeno: 12,
+  pequeno: raioBase.botao,
   mockup: 36,
 } as const;
 
@@ -95,16 +78,43 @@ export const tituloDeTela = {
   color: '#15171C',
 };
 
-// Botão padrão (DESIGN.md seção 7): contorno azul, fundo papel. O único botão
-// cheio da tela é o +.
+// Botão padrão: o secundário do site (DESIGN.md seção 7, "Botões, sem
+// contorno", 04/12/2026), fundo no-claro e texto no-escuro, sem contorno.
+// Até 18/12/2026 era contorno azul sobre papel (DECISOES.md parte 89). O único
+// botão cheio da tela é o +.
 export const botaoPadrao = {
   minHeight: 48,
-  borderRadius: 12,
-  borderWidth: 1.5,
-  borderColor: cor.no,
-  backgroundColor: '#FFFFFF',
+  borderRadius: raio.botao,
+  backgroundColor: cor.noClaro,
   alignItems: 'center' as const,
   justifyContent: 'center' as const,
   paddingHorizontal: 18,
 };
-export const botaoPadraoTexto = { color: cor.no, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
+export const botaoPadraoTexto = { color: cor.noEscuro, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
+export const botaoApertado = { backgroundColor: cor.noClaro2 };
+
+// Botão pequeno, dentro de cartão (DESIGN.md seção 7: altura 30 a 36): o mesmo
+// desenho do padrão, menor. Era o miniBotao dos Ajustes, de 17/12/2026.
+export const botaoPequeno = {
+  minHeight: 36,
+  paddingHorizontal: 12,
+  borderRadius: raio.botaoPequeno,
+  backgroundColor: cor.noClaro,
+  justifyContent: 'center' as const,
+};
+export const botaoPequenoTexto = { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: cor.noEscuro };
+
+// Botão neutro, só no app: a segunda ação embaixo do botão padrão ("Adiar 7
+// dias", "Anexar foto ou PDF", "Já tenho um código"). Fundo fosco e texto
+// tinta, sem contorno, pra ficar um degrau abaixo do azul claro. Era papel com
+// contorno linha até 18/12/2026 (DECISOES.md parte 89).
+export const botaoNeutro = {
+  minHeight: 48,
+  borderRadius: raio.botao,
+  backgroundColor: cor.fosco,
+  alignItems: 'center' as const,
+  justifyContent: 'center' as const,
+  paddingHorizontal: 18,
+};
+export const botaoNeutroTexto = { color: cor.tinta, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
+export const botaoNeutroApertado = { backgroundColor: cor.linha };

@@ -175,7 +175,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .tabela th,.tabela td{display:block;padding:0;text-align:left;font-weight:inherit}
 /* 1ª coluna de 160 px: em 130, "até 90 dias do reconhecimento", "até o fim do benefício original" e "graduação: desde 1º/07/2025" passavam até 22 px da caixa e encostavam na coluna do lado (impeccable detect, 04/12/2026) */
 .cab,.lin{display:grid;grid-template-columns:160px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
-.cab{background:var(--fosco);font-size:13px;font-weight:700;color:var(--fraco)}
+.cab{background:var(--card);font-size:13px;font-weight:700;color:var(--fraco)}
 .lin{border-top:1px solid var(--linha)}
 .lin > th{font-size:16px;font-weight:700}
 .lin a{color:var(--tinta);font-weight:600;text-decoration:none}
@@ -184,7 +184,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .f{font-size:13.5px;color:var(--fraco)}
 .f a{color:var(--fraco);font-weight:500;text-decoration:underline}
 .f i{font-style:normal;color:var(--fraco)} /* data em fraco: o fraco-mais reprova como texto (DESIGN.md seção 2) */
-.faixa{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:16px 22px;background:var(--fosco-forte);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.faixa{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:16px 22px;background:var(--fosco);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .topo-p .faixa{color:var(--tinta-2);font-size:16px;margin:22px 0 0}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .citar .botao{color:var(--no-escuro);margin:18px 0 6px}
@@ -192,7 +192,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .citar p{color:var(--fraco);font-size:16px;margin:0}
 .citar a{color:var(--tinta);font-weight:600}
 .citar .doi{margin-top:12px}
-.citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--fosco);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
+.citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--card);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
 @media (max-width:760px){
   /* assunto fechado no celular: só o título (o script fecha; sem ele, tudo aberto). Depois de um assunto fechado,
@@ -203,7 +203,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
   /* o botão nasce no script, fora do escopo do componente */
   :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
   /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
-  :global(.abre-bloco .mais){flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco-forte);position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+  :global(.abre-bloco .mais){flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
   :global(.abre-bloco .mais::before),:global(.abre-bloco .mais::after){content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
   :global(.abre-bloco .mais::after){transform:rotate(90deg)}
   :global(.abre-bloco[aria-expanded="true"] .mais){transform:rotate(45deg);background:var(--no-claro)}
