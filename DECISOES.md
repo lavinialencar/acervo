@@ -1026,6 +1026,16 @@ Pergunta dela: "vejo que o design do app avançou mas não está em sincronia co
 7. **Conferido:** 264 testes do app e 33 do site; tipos sem erro; build do site com 0 erro na trava; app nas 6 larguras sem problema novo (os 2 avisos do guia de FGTS a 360 e 390 px, "saque-" partido e "Causa" sozinha, já estavam lá antes). Antes e depois a 390 px em 9 telas com botão: Central vazia, guia aberto, pendência, + (O que aconteceu), marcar evento, documento novo, Ficha, busca sem resultado e capa de abertura. Todo botão novo fica sobre `papel` ou `card`; nenhum sobre `no-claro`. A Sincronização não abre enquanto o sync não está no ar, mas usa os mesmos dois botões da pendência.
 8. **Fica pra ela:** o "Começar" da capa de abertura (15/12, referência do helvio.dev) é pílula preta cheia, e a parte das regras de sempre diz "nunca botão preto". Não mexi sem ela.
 
+## 18/12/2026, parte 90: botão do app liberado e contador de aberturas do app
+
+O app precisa de número de uso pro Prêmio Sebrae Startups 2027. Respostas dela: "Pode liberar" (botão) e "Sim, pode criar. [...] O site não é mentir" (contador).
+1. **Botão liberado (PR #126):** `APP_EM_BREVE` = false. Todo botão do app volta a ser "Abrir o app" e leva a app.acervodocs.com. Na /app, a pergunta das lojas e o fecho dizem que o app abre no navegador; os textos de em breve ficam atrás da mesma chave.
+2. **Contador no servidor, não no app:** um script pequeno (`app/worker/contador.js`) roda na frente da página do app (`run_worker_first`; código, imagem e fonte passam direto) e soma 1 por dia e origem na tabela `aberturas_app` do banco `acervo-visitas`, o mesmo do site. As regras são as do contador do site (`site/src/lib/contagem.mjs`, partes 71 e 72): só navegação de verdade, sem robô, sem pré-carregamento. O app não manda nada, não ganha identificador e o que a pessoa guarda (prazos, avisos, documentos) fica fora.
+3. **Origem:** "site" quando veio do acervodocs.com, "direto", "interno" (recarregou o app) ou o domínio de quem mandou. O endereço dentro do app não é gravado.
+4. **O número é abertura por dia, não pessoa:** quem abre duas vezes conta duas. No formulário do prêmio vai como "aberturas do app", nunca como "usuários".
+5. **Privacidade:** a página diz, no resumo e na parte do site, que o app no navegador conta só quantas vezes foi aberto por dia, sem cookie e sem nada de quem abriu.
+6. **Conferido:** 5 testes novos (`site/tests/contador-app.test.mjs`, rodam no job do site), 264 do app, tipos sem erro. No `wrangler dev` local: a abertura vinda do site e a direta contaram 1 cada; curl sem navegador, o JS e o navegador com "Claude" no user agent não contaram; COOP e COEP seguem na resposta e o app abre na capa.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
