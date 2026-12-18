@@ -1044,6 +1044,14 @@ Pedido dela pro grant da Terminal 3 (DoraHacks): uma função nova do Acervo, no
 4. **Busca e IA:** título e descrição próprios, JSON-LD (WebApplication e FAQPage), sitemap, llms.txt e link no rodapé.
 5. **Privacidade:** o cofre é a única coisa do site que manda dado (e-mail, nome e as respostas cifradas) e guarda um cookie técnico (GCLB, só em /t3n). A página de privacidade ganhou a seção.
 
+## 18/12/2026, parte 92: as três ações da pendência numa linha só
+
+Pedido dela, olhando a direção D3 do app no computador: "estes botoes no final da pagina precisam melhorar urgente kkkkk. poderia ser linha unica com 3 colunas ja nao?"
+1. **Com largura, uma linha:** a partir de 540 px de largura da tela (computador, tablet, celular deitado), "Marcar concluída", "Adiar 7 dias" e "Apagar" ficam lado a lado, em três colunas iguais, logo abaixo do conteúdo, e não mais no pé da tela. O Apagar vira botão neutro (fundo fosco) com o texto âmbar, da mesma altura dos outros dois.
+2. **No celular em pé, como estava:** um embaixo do outro, no pé, perto do polegar. Num terço de 342 px, "Marcar concluída" quebraria em duas linhas.
+3. **A tela mede a si mesma, não a janela:** no computador o app ocupa uma coluna de 760 px e, na D3, vai ocupar um painel; por isso a medida é a da própria tela (`onLayout`). No navegador o `onLayout` precisa estar na View desde a primeira montagem: a tela vazia do carregamento também mede, senão a medida nunca chega.
+4. **Conferido:** 264 testes do app em UTC e em Belém, tipos sem erro. No app gerado, com a cópia de exemplo: em uma linha a 1440, 600 e 540 px; empilhados a 520 e 390 px; cada rótulo em uma linha só nas cinco larguras.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
