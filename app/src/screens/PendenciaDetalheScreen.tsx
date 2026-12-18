@@ -9,7 +9,7 @@ import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
 import { RootStackParamList } from '../navigation/types';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoNeutro, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { situacaoPrazo } from '../logic/prazo';
 import { comMaiuscula } from '../logic/central';
@@ -137,8 +137,8 @@ const styles = StyleSheet.create({
   cartaoGuiaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.no },
   botaoCheio: botaoPadrao,
   botaoChetoTexto: botaoPadraoTexto,
-  botaoFundoFraco: { minHeight: 48, borderRadius: raio.botao, borderWidth: 1, borderColor: cor.linha, backgroundColor: cor.papel, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
-  botaoFundoFracoTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 15 },
+  botaoFundoFraco: { ...botaoNeutro, marginTop: 8 },
+  botaoFundoFracoTexto: botaoNeutroTexto,
   botaoPerigo: { paddingVertical: 14, alignItems: 'center' },
   botaoPerigoTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },
 });

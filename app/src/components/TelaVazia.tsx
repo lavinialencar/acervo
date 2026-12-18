@@ -5,7 +5,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Desenho } from './Desenhos';
 import { NomeDesenho } from './desenhosGerados';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 
 // Tela vazia (DESIGN.md seção 7, 30/11/2026): desenho grande (cerca de 190
@@ -38,7 +38,7 @@ export function TelaVazia({
       {acao && aoTocar ? (
         <Pressable
           accessibilityRole="button"
-          style={({ pressed }) => [estilos.botao, pressed && { backgroundColor: cor.noClaro }]}
+          style={({ pressed }) => [estilos.botao, pressed && botaoApertado]}
           onPress={aoTocar}
         >
           <Text style={estilos.botaoTexto}>{acao}</Text>

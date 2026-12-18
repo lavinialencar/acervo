@@ -18,7 +18,7 @@ import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
 import { NavegacaoAba } from '../navigation/types';
 import { SYNC_NO_AR } from '../sync/clienteSync';
-import { cor, fonte, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoPequeno, botaoPequenoTexto, cor, fonte, tituloDeTela } from '../theme/tokens';
 
 // Mapa de navegação, 24/11/2026: "hoje é só a aba Sync; não tem tema, sobre
 // o app, exportar dado". Essa tela vira o hub de config; Sincronização
@@ -255,15 +255,8 @@ const styles = StyleSheet.create({
   cartaoCopiaTexto: { flex: 1, gap: 2, alignItems: 'flex-start' },
   cartaoCopiaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
   cartaoCopiaFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },
-  miniBotao: {
-    marginTop: 8,
-    minHeight: 36,
-    paddingHorizontal: 12,
-    borderRadius: 10,
-    justifyContent: 'center',
-    backgroundColor: cor.noClaro,
-  },
-  miniBotaoApertado: { backgroundColor: cor.noClaro2 },
-  miniBotaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
+  miniBotao: { ...botaoPequeno, marginTop: 8 },
+  miniBotaoApertado: botaoApertado,
+  miniBotaoTexto: { ...botaoPequenoTexto, fontSize: 14 },
   respiro: { marginTop: 28 },
 });

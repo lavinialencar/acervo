@@ -8,7 +8,7 @@
 .p-prazo{display:inline-flex;align-items:center;gap:10px}
 .p-prazo strong{font-size:16px;font-weight:800}
 .p-corpo > p{font-size:17px;line-height:1.62;margin:0}
-.p-docs{margin-top:18px;background:var(--fosco);border-radius:14px;padding:14px 18px}
+.p-docs{margin-top:18px;background:var(--card);border-radius:14px;padding:14px 18px}
 .p-docs h4{font-size:14px;font-weight:700;margin-bottom:6px}
 /* bolinha cheia azul, a mesma das listas do pé do guia (item 4 do checklist: uma bolinha só por página);
    sem isto, a lista dentro do passo herdava o círculo vazado de lista aninhada */

@@ -8,7 +8,7 @@ import { Desenho } from '../components/Desenhos';
 import { NavegacaoAba } from '../navigation/types';
 import { getGuia } from '../data/guias';
 import { acaoDoEvento, EVENTOS_DA_GRADE } from '../logic/eventosGrade';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, botaoPequeno, botaoPequenoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 // O + abre a grade do que aconteceu (DESIGN.md seção 7, X1, tela final
 // aprovada em 01/12/2026): duas colunas de cartões com o desenho pequeno, o
@@ -64,7 +64,7 @@ export function OQueAconteceuScreen() {
 
       <Pressable
         accessibilityRole="button"
-        style={({ pressed }) => [estilos.outros, pressed && { backgroundColor: cor.noClaro }]}
+        style={({ pressed }) => [estilos.outros, pressed && botaoApertado]}
         onPress={() => navigation.navigate('Guias')}
       >
         <Text style={estilos.outrosTexto}>Ver todos os guias</Text>
@@ -95,16 +95,8 @@ const estilos = StyleSheet.create({
   tipoApertado: { backgroundColor: cor.card },
   tipoNome: { fontSize: 14, fontFamily: fonte.negrito, color: cor.tinta, marginTop: 4 },
   tipoFrase: { fontSize: 12, fontFamily: fonte.regular, color: cor.fraco, lineHeight: 16 },
-  miniBotao: {
-    marginTop: 8,
-    minHeight: 30,
-    paddingHorizontal: 12,
-    borderWidth: 1.5,
-    borderColor: cor.no,
-    borderRadius: 10,
-    justifyContent: 'center',
-  },
-  miniBotaoTexto: { fontSize: 12.5, fontFamily: fonte.semiNegrito, color: cor.no },
+  miniBotao: { ...botaoPequeno, marginTop: 8, minHeight: 30 },
+  miniBotaoTexto: { ...botaoPequenoTexto, fontSize: 12.5 },
   linhaDoc: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -35,12 +35,12 @@
 /* barra presa = cabeçalho enxuto: símbolo, seção atual, Guias e Buscar numa linha; toque de 44 px */
 .sum-in{position:relative;display:flex;align-items:center;gap:6px;min-height:58px}
 .sum-casa{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-7px;border-radius:12px;transition:background .15s}
-.sum-casa:hover{background:var(--fosco-forte)}
+.sum-casa:hover{background:var(--fosco)}
 .sum-casa svg{width:30px;height:30px}
 .sum-sec{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;border-left:1px solid var(--linha);padding-left:12px;margin-left:4px}
 .sum-bt{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:var(--tinta);cursor:pointer;text-align:left}
 .sum-acao{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;color:var(--fraco);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.sum-acao:hover{background:var(--fosco-forte);color:var(--tinta)}
+.sum-acao:hover{background:var(--fosco);color:var(--tinta)}
 .sum-acao svg{flex:none;width:18px;height:18px}
 .sum-guias svg{transition:transform .2s ease}
 .sum-guias[aria-expanded=true]{background:var(--no-claro);color:var(--no-escuro)}
@@ -78,7 +78,7 @@
 
 /* com pressa */
 .pressa h2{font-size:20px;letter-spacing:-.015em;margin-bottom:14px}
-.pressa ul{list-style:none;margin:0;padding:4px 22px;background:var(--fosco);border:1px solid var(--linha);border-radius:18px}
+.pressa ul{list-style:none;margin:0;padding:4px 22px;background:var(--card);border:1px solid var(--linha);border-radius:18px}
 .pressa li + li{border-top:1px solid var(--linha)}
 .pressa a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 22px;gap:20px;align-items:center;padding:16px 2px;text-decoration:none;color:var(--tinta)}
 .pressa a:hover strong{color:var(--no-escuro)}
@@ -102,7 +102,7 @@
 .calc p{margin-top:10px;margin-bottom:0;margin-right:0}
 .trilho{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:16px}
 .marco{display:flex;min-width:0}
-.marco a{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;padding:22px 20px 20px;border:1px solid var(--linha);border-radius:20px;background:var(--fosco);text-decoration:none;color:var(--tinta);transition:border-color .2s,background .2s}
+.marco a{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;padding:22px 20px 20px;border:1px solid var(--linha);border-radius:20px;background:var(--card);text-decoration:none;color:var(--tinta);transition:border-color .2s,background .2s}
 .marco a:hover{border-color:var(--no);background:var(--papel)}
 .marco a:focus-visible{outline:2px solid var(--no);outline-offset:3px}
 .tempo{display:flex;flex-direction:column;justify-content:flex-end;min-height:84px}
@@ -168,7 +168,7 @@
 .check li:nth-child(even){border-left:1px solid var(--linha)}
 .check li:last-child:nth-child(odd){grid-column:1 / -1}
 .check label{display:flex;gap:14px;align-items:flex-start;padding:15px 20px;cursor:pointer;font-size:16px;line-height:1.45;transition:background .15s}
-.check label:hover{background:var(--fosco)}
+.check label:hover{background:var(--card)}
 .check input{position:absolute;opacity:0;width:1px;height:1px}
 .caixa{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #BFC2CA;display:grid;place-items:center;color:#fff;transition:background .18s,border-color .18s;margin-top:-1px}
 .caixa svg{width:16px;height:16px;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s cubic-bezier(.3,.8,.3,1)}
@@ -192,13 +192,13 @@
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-size:clamp(17px,1.7vw,19.5px);font-weight:700;letter-spacing:-.015em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{color:var(--no-escuro)}
-.mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco-forte);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
+.mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
 .mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
 .mais::after{transform:rotate(90deg)}
 .faq details[open] .mais{transform:rotate(45deg);background:var(--no-claro)}
 /* menos movimento pedido: o + vira x sem girar (mesma trava das setas, 04/12/2026) */
 @media (prefers-reduced-motion:reduce){.mais{transition:none}}
-.faq details p{margin:0;padding:0 56px 24px 4px;font-size:17px;line-height:1.6;color:#33363D}
+.faq details p{margin:0;padding:0 56px 24px 4px;font-size:17px;line-height:1.6;color:var(--tinta-2)}
 
 /* ajuda */
 /* uma coluna: título em cima e texto embaixo até a borda, como no celular. Em 2 colunas, o título de 1 linha
@@ -235,7 +235,7 @@
   .trilho{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .marco:last-child:nth-child(odd){grid-column:1/-1}
   .marco a{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start;gap:14px;padding:12px;border-radius:16px}
-  .tempo{min-height:0;justify-content:center;align-items:center;text-align:center;background:var(--fosco-forte);border-radius:12px;padding:10px 4px}
+  .tempo{min-height:0;justify-content:center;align-items:center;text-align:center;background:var(--fosco);border-radius:12px;padding:10px 4px}
   .t-num{font-size:32px}
   .t-num small{display:block;font-size:12px;margin:0 0 2px}
   .t-uni{font-size:12px;margin-top:4px;line-height:1.25;text-wrap:balance}

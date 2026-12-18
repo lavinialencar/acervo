@@ -1,11 +1,11 @@
-/* Tokens do Acervo, identidade V2 (DESIGN.md, seção 2). Papel branco, tinta, um azul de nó em pouca dose. */
+/* Tokens do Acervo, identidade V2 (DESIGN.md, seção 2). Papel branco, tinta, um azul de nó em pouca dose.
+   Cores e raios vêm de design/tokens.json, o mesmo arquivo que gera os do app (18/12/2026, DECISOES.md parte 89):
+   mude lá e rode node design/gerar-tokens.mjs. Aqui ficam só os que existem apenas no site. */
+@import "./tokens.css";
 :root{
-  --tinta:#15171C; --papel:#FFFFFF; --fosco:#FAFAFB; --fosco-forte:#F4F4F6;
-  --linha:#E4E4E8; --fraco:#5B5F68; --fraco-mais:#6B6E76; --tinta-2:#33363D;
-  --no:#4051B5; --no-escuro:#2D3980; --no-claro:#ECEEF8; --no-claro-2:#DFE2F4; --no-claro-forte:#E3E6F5;
-  --verde:#1F9D6C; --verde-claro:#E4F5EE; --ambar:#E2A33B; --ambar-claro:#FBF1DE; --ambar-texto:#8A5A0B;
+  --no-claro-forte:#E3E6F5;
   /* prazo da lei: tinta com contorno, sem vermelho (V2). O vermelho #B3261E saiu. */
-  --legal:#15171C; --legal-claro:#F4F4F6;
+  --legal:var(--tinta); --legal-claro:var(--fosco);
   --ff:"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ft:"Rubik","Inter Variable","Inter",system-ui,sans-serif;
 }
@@ -51,10 +51,10 @@ html{scrollbar-color:#C9CBD2 transparent}
    texto no-escuro (9,0:1), hover no-claro-2. Em bloco fosco o no-claro quase some: ali o fundo é no-claro-2.
    Principal no cheio, texto branco (6,9:1), hover no-escuro: no máximo um à vista. Nunca preto. */
 .botao{display:inline-flex;align-items:center;gap:10px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;
-  padding:0 20px;min-height:48px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
+  padding:0 20px;min-height:48px;border-radius:var(--raio-botao);text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
   transition:background .18s ease, color .18s ease}
 /* foco do botão: anel `no` de 2 px a 3 px de distância (DESIGN.md seção 7) */
-.botao:focus-visible{outline-width:2px;outline-offset:3px;border-radius:12px}
+.botao:focus-visible{outline-width:2px;outline-offset:3px;border-radius:var(--raio-botao)}
 .botao:hover{background:var(--no-claro-2);color:var(--no-escuro)}
 .botao:active{background:#D5DAF1}
 .botao.principal{background:var(--no);color:#fff}
@@ -74,14 +74,14 @@ html{scrollbar-color:#C9CBD2 transparent}
 
 /* selo de tipo de prazo: paleta semântica própria (DESIGN.md, seção 2) */
 .selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;
-  padding:2px 9px;border-radius:6px;white-space:nowrap;line-height:1.5;border:1px solid transparent}
-.selo.legal{background:var(--fosco-forte);color:var(--tinta);border-color:var(--tinta)}
+  padding:2px 9px;border-radius:var(--raio-selo);white-space:nowrap;line-height:1.5;border:1px solid transparent}
+.selo.legal{background:var(--fosco);color:var(--tinta);border-color:var(--tinta)}
 .selo.regulamento{background:var(--ambar-claro);color:var(--ambar-texto)}
-.selo.pratica{background:var(--verde-claro);color:#13714D}
-.selo.sem_prazo{background:var(--fosco-forte);color:var(--fraco)}
+.selo.pratica{background:var(--verde-claro);color:var(--verde-texto)}
+.selo.sem_prazo{background:var(--fosco);color:var(--fraco)}
 
 /* desenho de traço seco: sempre sobre o fosco, nunca solto em branco puro */
-.quadro{background:var(--fosco-forte);border-radius:22px;display:grid;place-items:center;overflow:hidden}
+.quadro{background:var(--fosco);border-radius:22px;display:grid;place-items:center;overflow:hidden}
 .quadro svg{width:78%;height:auto;display:block}
 
 @media print{
