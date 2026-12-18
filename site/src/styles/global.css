@@ -77,7 +77,7 @@ html{scrollbar-color:#C9CBD2 transparent}
   padding:2px 9px;border-radius:var(--raio-selo);white-space:nowrap;line-height:1.5;border:1px solid transparent}
 .selo.legal{background:var(--fosco);color:var(--tinta);border-color:var(--tinta)}
 .selo.regulamento{background:var(--ambar-claro);color:var(--ambar-texto)}
-.selo.pratica{background:var(--verde-claro);color:#13714D}
+.selo.pratica{background:var(--verde-claro);color:var(--verde-texto)}
 .selo.sem_prazo{background:var(--fosco);color:var(--fraco)}
 
 /* desenho de traço seco: sempre sobre o fosco, nunca solto em branco puro */

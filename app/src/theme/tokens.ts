@@ -25,18 +25,18 @@ export const cor = {
 // é alarme. Lei em tinta com contorno; regulamento em âmbar; recomendação em
 // verde; sem prazo em cinza.
 export const corSeloPrazo = {
-  legal: { texto: '#15171C', fundo: '#F4F4F6', borda: '#15171C' },
-  regulamento: { texto: '#8A5A0B', fundo: '#FBF1DE', borda: null },
-  pratica: { texto: '#13714D', fundo: '#E4F5EE', borda: null },
-  sem_prazo: { texto: '#5B5F68', fundo: '#F4F4F6', borda: null },
+  legal: { texto: cor.tinta, fundo: cor.fosco, borda: cor.tinta },
+  regulamento: { texto: cor.ambarTexto, fundo: cor.ambarClaro, borda: null },
+  pratica: { texto: cor.verdeTexto, fundo: cor.verdeClaro, borda: null },
+  sem_prazo: { texto: cor.fraco, fundo: cor.fosco, borda: null },
 } as const;
 
 // Cor do nó de cada tipo de passo (linha do tempo do guia, card da Central).
 export const corNoPrazo = {
-  legal: '#15171C',
-  regulamento: '#E2A33B',
-  pratica: '#1F9D6C',
-  sem_prazo: '#7A7D85',
+  legal: cor.tinta,
+  regulamento: cor.ambar,
+  pratica: cor.verde,
+  sem_prazo: cor.fracoMais,
 } as const;
 
 // Cartão de documento pela família (DESIGN.md seção 2, regra 6, 01/12/2026):
@@ -44,10 +44,10 @@ export const corNoPrazo = {
 // nó na cor forte da família. Os outros ficam em papel com contorno.
 export const corFamiliaDocumento = {
   identidade: { fundo: '#C8D2EA', no: '#5B6478', contorno: null },
-  transito: { fundo: '#EADEC8', no: '#8A5A0B', contorno: null },
+  transito: { fundo: '#EADEC8', no: cor.ambarTexto, contorno: null },
   viagem: { fundo: '#EAD1C8', no: '#9A5B44', contorno: null },
   registro: { fundo: '#C8EAD2', no: '#5A7562', contorno: null },
-  outros: { fundo: '#FFFFFF', no: '#7A7D85', contorno: '#E4E4E8' },
+  outros: { fundo: cor.papel, no: cor.fracoMais, contorno: cor.linha },
 } as const;
 
 export const raio = {
@@ -75,7 +75,7 @@ export const tituloDeTela = {
   fontSize: 27,
   letterSpacing: -0.4,
   lineHeight: 30,
-  color: '#15171C',
+  color: cor.tinta,
 };
 
 // Botão padrão: o secundário do site (DESIGN.md seção 7, "Botões, sem
