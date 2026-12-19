@@ -1068,10 +1068,11 @@ Ela escolheu a D3 das três direções (artifact https://claude.ai/artifact/H3sY
 ## 19/12/2026, parte 94: o Começar da capa de abertura sai do preto
 
 Pedido dela: "Tirar o Começar preto". O botão "Começar" da capa de abertura (15/12/2026) era `tinta` cheio, contra a regra do DESIGN.md "O Acervo nunca usa: botão ou pílula preta".
-1. **Agora é o botão principal do site:** `no` cheio com texto branco (6,9:1), apertado `no-escuro` (10,5:1, o mesmo do hover do botão principal do site). Antes, apertado só baixava a opacidade.
+1. **Agora é o botão principal do site:** `no` cheio com texto branco (6,9:1), apertado ou com o mouse em cima `no-escuro` (10,5:1, o mesmo do hover do botão principal do site). Antes, apertado só baixava a opacidade, e o mouse em cima não mudava nada.
 2. **Por que cheio e não secundário:** a capa é a porta do app, como o topo da home é a do site, e lá o principal é cheio. A capa não tem +, então continua um botão cheio só por tela. "Já uso em outro aparelho" segue neutro (fosco), um degrau abaixo.
-3. **O resto, igual:** o "Começar" do último passo de "Como funciona" já era secundário e ficou como estava.
-4. **Conferido:** tipos sem erro e os testes do app em UTC e em Belém. No app gerado, a capa a 390 e a 1440 px antes e depois, com a cor medida no botão.
+3. **Largura no computador (achado da crítica de design, skill impeccable):** desde a D3 (parte 93), de 1178 px pra cima o app usa a tela toda, e a capa foi junto: a 1440 o Começar virava uma faixa de 1.740 px de ponta a ponta. As ações da capa ficam agora com até 400 px no meio, a largura de um celular grande. A imagem de cima segue de ponta a ponta. No celular nada muda.
+4. **O resto, igual:** o "Começar" do último passo de "Como funciona" já era secundário e ficou como estava.
+5. **Conferido:** tipos sem erro e os testes do app em UTC e em Belém. No app gerado, a capa a 390, 1000 e 1440 px antes e depois, com a cor e a largura medidas no botão.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

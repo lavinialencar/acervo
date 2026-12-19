@@ -41,7 +41,8 @@ const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
 // "Como funciona".
 // Desde 19/12/2026 (DECISOES parte 94, pedido dela "Tirar o Começar preto") o
 // Começar é o botão principal do site, `no` cheio com texto branco (6,9:1),
-// apertado `no-escuro` (10,5:1). Era `tinta`, e o Acervo nunca usa botão preto.
+// apertado ou com o mouse em cima `no-escuro` (10,5:1). Era `tinta`, e o
+// Acervo nunca usa botão preto.
 // A capa não tem +, então segue um botão cheio só por tela.
 function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunciona: () => void }) {
   const insets = useSafeAreaInsets();
@@ -70,7 +71,7 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
       </View>
 
       <View style={estiloCapa.acoes}>
-        <Pressable accessibilityRole="button" style={({ pressed }) => [estiloCapa.botaoCheio, pressed && estiloCapa.botaoCheioApertado]} onPress={onComecar}>
+        <Pressable accessibilityRole="button" style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [estiloCapa.botaoCheio, (pressed || hovered) && estiloCapa.botaoCheioApertado]} onPress={onComecar}>
           <Text style={estiloCapa.botaoCheioTexto}>Começar</Text>
         </Pressable>
         {SYNC_NO_AR ? (
@@ -105,7 +106,10 @@ const estiloCapa = StyleSheet.create({
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
   nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
   frase: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', maxWidth: 250 },
-  acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10 },
+  // De 1178 px pra cima o app usa a tela toda (D3, parte 93) e o botão ia de
+  // ponta a ponta, 1.740 px a 1440. As ações ficam com até 400 px no meio, a
+  // largura de um celular grande; no celular nada muda.
+  acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10, width: '100%', maxWidth: 448, alignSelf: 'center' },
   botaoCheio: { minHeight: 52, borderRadius: 999, backgroundColor: cor.no, alignItems: 'center', justifyContent: 'center' },
   botaoCheioApertado: { backgroundColor: cor.noEscuro },
   botaoCheioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 16 },
