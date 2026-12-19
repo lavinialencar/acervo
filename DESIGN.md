@@ -296,7 +296,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | Peça | Assinatura | Fundo |
 |---|---|---|
 | Ícone do app (lojas) | "a." sem o bloco desenhado (a máscara é o bloco) | `papel` |
-| Favicon e tamanhos até 32 px | "a." no bloco, contorno grosso; no tema escuro do navegador (19/12/2026, parte 95) contorno e letra em `fosco` e o ponto em `#8C9AEC`. Como imagem numa página, `simbolo.svg`, que não muda com o tema | `papel` (no escuro, a aba do navegador) |
+| Favicon e tamanhos até 32 px | "a." no bloco, contorno grosso; no tema escuro do navegador (19/12/2026, parte 95) contorno e letra em `fosco` e o ponto em `#8C9AEC`. Como imagem numa página, `simbolo.svg`, que não muda com o tema. Site e app servem os mesmos arquivos, travados por teste (parte 101) | `papel` (no escuro, a aba do navegador) |
 | Cabeçalho do site | símbolo de 30 px e "acervo" | `papel` |
 | Tela do app | sem símbolo solto; o + é a marca em ação | `papel` |
 | Central do app (30/11/2026) | resumo do próximo prazo na cor da identidade (`#C8D2EA`); dias com o número grande, em grupos | `papel` |
