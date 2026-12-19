@@ -1105,6 +1105,7 @@ Ela pediu "mas eu quero nota 30 de 32 irmao" depois da crítica de design da cap
 5. **Foco do teclado:** anel de 2 px em `no-escuro` com 2 px de folga, só na navegação pelo teclado (`:focus-visible`, no index.html). Vale pra todo botão, link e aba do app; antes era o padrão do navegador, 1 px.
 6. **No computador o desenho do passo cresce com o painel:** metade do lado menor do painel (426 px a 1440, 516 a 1920), nunca menor que os 200 do celular.
 7. **Conferido:** tipos sem erro, 283 testes em UTC e em Belém. A 360, 390, 1000, 1178, 1440 e 1920 px, os 3 passos sem erro no console e sem palavra partida; a seta volta do passo 2 pro 1 e do 1 pra capa; no Tab o anel aparece em Começar, Como funciona e Privacidade. A capa ficou igual pixel a pixel à de antes a 390 e 1440. Crítica de novo: 30 de 32.
+
 ## 19/12/2026, parte 98: a divisória acende sem piscar, o dedo pega e o Tab fica na aba da frente
 
 Depois da revisão de design da divisória da parte 96 (33 de 36, sem cara de IA, com dois ajustes de prioridade média e dois menores), ela respondeu "Corrige tudo aqui", junto com o foco do Tab que a parte 96 item 6 deixou pra uma correção própria.
