@@ -173,8 +173,28 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   const [passo, setPasso] = useState(0);
   const ultimo = passo === PASSOS.length - 1;
   const atual = PASSOS[passo];
+  const { width } = useWindowDimensions();
+  const largo = Platform.OS === 'web' && ehComputador(width);
 
   if (naCapa) return <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />;
+
+  // No computador "Como funciona" segue o desenho da capa (parte 94): texto e
+  // botões na coluna de 400 px à esquerda, o desenho do passo no painel claro
+  // à direita, no lugar da imagem. Antes o Continuar ia de ponta a ponta.
+  if (largo) {
+    return (
+      <View style={[estiloCapa.container, estiloCapa.containerLargo]}>
+        <View style={estiloCapa.colunaTexto}>
+          <Text style={styles.titulo}>{semViuva(atual.titulo)}</Text>
+          <Text style={[styles.texto, styles.textoLargo]}>{semViuva(atual.texto)}</Text>
+          <View style={[styles.rodape, styles.rodapeLargo]}>{rodape()}</View>
+        </View>
+        <View style={[estiloCapa.imagem, estiloCapa.imagemLarga, styles.painelDesenho]}>
+          <Desenho nome={atual.desenho} tamanho={320} />
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -186,7 +206,13 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
         <Text style={styles.texto}>{semViuva(atual.texto)}</Text>
       </View>
 
-      <View style={styles.rodape}>
+      <View style={styles.rodape}>{rodape()}</View>
+    </View>
+  );
+
+  function rodape() {
+    return (
+      <>
         <View style={styles.pontos} accessibilityRole="image" accessibilityLabel={`Tela ${passo + 1} de ${PASSOS.length}`}>
           {PASSOS.map((_, i) => (
             <View key={i} style={[styles.ponto, i === passo && styles.pontoAtivo]} />
@@ -206,9 +232,9 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
         ) : (
           <View style={styles.pular} />
         )}
-      </View>
-    </View>
-  );
+      </>
+    );
+  }
 }
 
 const styles = StyleSheet.create({
@@ -225,4 +251,8 @@ const styles = StyleSheet.create({
   botaoTexto: botaoPadraoTexto,
   pular: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   pularTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  // Computador (ver o comentário de "Como funciona").
+  textoLargo: { marginTop: 14 },
+  rodapeLargo: { marginTop: 32, maxWidth: 400 },
+  painelDesenho: { alignItems: 'center', justifyContent: 'center' },
 });
