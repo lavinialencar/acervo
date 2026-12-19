@@ -5,12 +5,60 @@ import {
   ehComputador,
   itemAtivoDaBarra,
   larguraDaLista,
+  limitarLarguras,
+  limitesDasLarguras,
   paineisDaPilha,
   telasQueFicam,
+  BARRA_MAXIMA,
+  BARRA_MINIMA,
   LARGURA_COMPUTADOR,
   LARGURA_BARRA,
   LARGURA_MINIMA_DO_ITEM,
+  LISTA_MAXIMA_ARRASTADA,
 } from './computador';
+
+describe('limitarLarguras (divisórias arrastadas)', () => {
+  it('sem escolha, fica como antes: barra 248 e a lista pela conta', () => {
+    expect(limitarLarguras({}, 1440)).toEqual({ barra: LARGURA_BARRA, lista: larguraDaLista(1440) });
+    expect(limitarLarguras({}, 1178)).toEqual({ barra: 248, lista: 390 });
+  });
+
+  it('respeita a escolha dentro dos limites de cada coluna', () => {
+    expect(limitarLarguras({ barra: 300, lista: 500 }, 1600)).toEqual({ barra: 300, lista: 500 });
+    expect(limitarLarguras({ barra: 100, lista: 100 }, 1600)).toEqual({ barra: BARRA_MINIMA, lista: 390 });
+    expect(limitarLarguras({ barra: 900, lista: 900 }, 2560)).toEqual({ barra: BARRA_MAXIMA, lista: LISTA_MAXIMA_ARRASTADA });
+  });
+
+  it('com a janela estreitando, a lista cede antes da barra, e o item nunca fica abaixo de 540', () => {
+    expect(limitarLarguras({ barra: 360, lista: 640 }, 1300)).toEqual({ barra: 360, lista: 400 });
+    expect(limitarLarguras({ barra: 360, lista: 640 }, 1178)).toEqual({ barra: 248, lista: 390 });
+    for (let w = LARGURA_COMPUTADOR; w <= 2560; w += 7) {
+      for (const escolha of [{}, { barra: 360 }, { lista: 640 }, { barra: 360, lista: 640 }, { barra: 216, lista: 390 }]) {
+        const l = limitarLarguras(escolha, w);
+        expect(w - l.barra - l.lista).toBeGreaterThanOrEqual(LARGURA_MINIMA_DO_ITEM);
+        expect(l.lista).toBeGreaterThanOrEqual(390);
+        expect(l.barra).toBeGreaterThanOrEqual(BARRA_MINIMA);
+      }
+    }
+  });
+});
+
+describe('limitesDasLarguras', () => {
+  it('cada divisória só vai até onde o item aberto ainda tem 540', () => {
+    const l = limitesDasLarguras({ barra: 248, lista: 420 }, 1440);
+    expect(l.barra).toEqual({ minimo: BARRA_MINIMA, maximo: BARRA_MAXIMA });
+    expect(l.lista).toEqual({ minimo: 390, maximo: LISTA_MAXIMA_ARRASTADA });
+    const larga = limitesDasLarguras({ barra: 360, lista: 420 }, 1440);
+    expect(larga.lista.maximo).toBe(1440 - 540 - 360);
+    expect(limitesDasLarguras({ barra: 248, lista: 480 }, 1300).barra.maximo).toBe(1300 - 540 - 480);
+  });
+
+  it('na menor janela de computador, nenhuma das duas cresce', () => {
+    const l = limitesDasLarguras({ barra: 248, lista: 390 }, 1178);
+    expect(l.barra.maximo).toBe(248);
+    expect(l.lista.maximo).toBe(390);
+  });
+});
 
 describe('ehComputador', () => {
   it('vira computador a partir de 1178 px', () => {

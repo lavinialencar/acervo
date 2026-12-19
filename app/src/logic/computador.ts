@@ -69,10 +69,50 @@ export function telasQueFicam(nomes: readonly string[], indice: number, alvo: st
   return origem + 1;
 }
 
-// Largura da lista do meio: uns 36% do que sobra da barra, entre 340 e 420.
-export function larguraDaLista(larguraDaJanela: number): number {
-  const sobra = larguraDaJanela - LARGURA_BARRA;
+// Largura da lista do meio, quando a pessoa não escolheu outra: uns 36% do que
+// sobra da barra, entre 390 e 420.
+export function larguraDaLista(larguraDaJanela: number, barra: number = LARGURA_BARRA): number {
+  const sobra = larguraDaJanela - barra;
   return Math.max(LISTA_MINIMA, Math.min(LISTA_MAXIMA, Math.round(sobra * 0.36)));
+}
+
+// Larguras que a pessoa escolhe arrastando as divisórias (19/12/2026, pedido
+// dela: "coloque a opção do usuário arrastar para definir o tamanho em largura de
+// cada barra/coluna"). A barra vai de 216 a 360; a lista, de 390 (a mesma conta
+// da linha órfã) a 640. O item aberto nunca fica abaixo de 540: quando a janela
+// estreita, quem cede é a lista e depois a barra, e cada divisória só vai até
+// onde o item ainda cabe. Sem escolha, fica o de antes (barra 248, lista pela
+// conta de cima).
+export const BARRA_MINIMA = 216;
+export const BARRA_MAXIMA = 360;
+export const LISTA_MAXIMA_ARRASTADA = 640;
+
+export type Larguras = { barra: number; lista: number };
+export type EscolhaDeLarguras = { barra?: number; lista?: number };
+type Limite = { minimo: number; maximo: number };
+
+const entre = (valor: number, minimo: number, maximo: number) => Math.min(maximo, Math.max(minimo, Math.round(valor)));
+
+export function limitarLarguras(escolha: EscolhaDeLarguras, janela: number): Larguras {
+  const cabe = janela - LARGURA_MINIMA_DO_ITEM;
+  let barra = entre(escolha.barra ?? LARGURA_BARRA, BARRA_MINIMA, BARRA_MAXIMA);
+  let lista =
+    escolha.lista === undefined
+      ? larguraDaLista(janela, barra)
+      : entre(escolha.lista, LISTA_MINIMA, LISTA_MAXIMA_ARRASTADA);
+  if (barra + lista > cabe) lista = Math.max(LISTA_MINIMA, cabe - barra);
+  if (barra + lista > cabe) barra = Math.max(BARRA_MINIMA, cabe - lista);
+  return { barra, lista };
+}
+
+// Até onde cada divisória vai agora, com a janela e a outra coluna como estão:
+// arrastar uma nunca empurra a outra, só tira largura do item aberto.
+export function limitesDasLarguras(atual: Larguras, janela: number): { barra: Limite; lista: Limite } {
+  const cabe = janela - LARGURA_MINIMA_DO_ITEM;
+  return {
+    barra: { minimo: BARRA_MINIMA, maximo: Math.max(BARRA_MINIMA, Math.min(BARRA_MAXIMA, cabe - atual.lista)) },
+    lista: { minimo: LISTA_MINIMA, maximo: Math.max(LISTA_MINIMA, Math.min(LISTA_MAXIMA_ARRASTADA, cabe - atual.barra)) },
+  };
 }
 
 export type PilhaNaBarra = {
