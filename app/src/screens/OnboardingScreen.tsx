@@ -182,6 +182,18 @@ function tituloDoPasso(titulo: string): string {
 
 export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   const [naCapa, setNaCapa] = useState(true);
+  if (naCapa) return <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />;
+  return <ComoFunciona onSair={() => setNaCapa(true)} onConcluir={onConcluir} />;
+}
+
+// Os 3 passos de "Como funciona". Na primeira abertura vêm da capa: a seta do
+// primeiro passo volta pra capa, e Pular e Começar abrem o app. Desde
+// 19/12/2026 (parte 99, pedido dela "põe o Como funciona nos Ajustes") eles
+// também abrem dos Ajustes, pra quem pulou rever o que o Acervo faz
+// (`revendo`): a seta do primeiro passo e o "Fechar" voltam pros Ajustes, e o
+// último botão diz "Entendi", porque a pessoa já começou.
+export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: () => void; onConcluir: () => void; revendo?: boolean }) {
+  const insets = useSafeAreaInsets();
   const [passo, setPasso] = useState(0);
   const ultimo = passo === PASSOS.length - 1;
   const atual = PASSOS[passo];
@@ -190,10 +202,10 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   // O desenho do passo ocupa metade do painel (que cresce com a tela) e nunca
   // fica menor que no celular.
   const tamanhoDesenho = Math.max(200, Math.round(Math.min(width - 568, height - 48) * 0.5));
-  const voltar = () => (passo === 0 ? setNaCapa(true) : setPasso((p) => p - 1));
+  const voltar = () => (passo === 0 ? onSair() : setPasso((p) => p - 1));
   // Seta de voltar no alto, como a do cabeçalho do resto do app (os passos
-  // ficam fora da navegação): do primeiro passo volta pra capa, dos outros pro
-  // anterior.
+  // ficam fora da navegação): do primeiro passo volta pra capa (ou pros
+  // Ajustes), dos outros pro anterior.
   const botaoVoltar = (
     <Pressable
       accessibilityRole="button"
@@ -204,8 +216,6 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
       <IconeVoltar corTraco={cor.tinta} tamanho={26} />
     </Pressable>
   );
-
-  if (naCapa) return <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />;
 
   // No computador "Como funciona" segue o desenho da capa (parte 94): texto e
   // botões na coluna de 400 px à esquerda, o desenho do passo no painel claro
@@ -227,7 +237,9 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   }
 
   return (
-    <View style={styles.container}>
+    // A folga de cima e de baixo soma a área da câmera e da barra do sistema no
+    // celular; no navegador ela é zero e nada muda.
+    <View style={[styles.container, { paddingTop: 12 + insets.top, paddingBottom: 32 + insets.bottom }]}>
       {botaoVoltar}
       <View style={styles.conteudo}>
         <View style={styles.desenho}>
@@ -261,11 +273,11 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
         >
           {/* O Começar do último passo é o mesmo botão cheio da capa (parte 97):
               mesmo rótulo e mesma ação, mesma cara. Continuar segue secundário. */}
-          <Text style={ultimo ? estiloCapa.botaoCheioTexto : styles.botaoTexto}>{ultimo ? 'Começar' : 'Continuar'}</Text>
+          <Text style={ultimo ? estiloCapa.botaoCheioTexto : styles.botaoTexto}>{ultimo ? (revendo ? 'Entendi' : 'Começar') : 'Continuar'}</Text>
         </Pressable>
         {!ultimo ? (
           <Pressable accessibilityRole="button" style={styles.pular} onPress={onConcluir}>
-            <Text style={styles.pularTexto}>Pular</Text>
+            <Text style={styles.pularTexto}>{revendo ? 'Fechar' : 'Pular'}</Text>
           </Pressable>
         ) : (
           <View style={styles.pular} />
@@ -278,7 +290,7 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
 const styles = StyleSheet.create({
   // A seta de voltar (44 de altura) entra no alto: 12 + 44 dá os mesmos 56 de
   // antes. O -18 alinha o traço da seta com o começo do texto.
-  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 32 },
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24 },
   voltar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginLeft: -18 },
   voltarApertado: { backgroundColor: cor.fosco },
   conteudo: { flex: 1, justifyContent: 'center', gap: 14 },
