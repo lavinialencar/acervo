@@ -190,7 +190,7 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
           <View style={[styles.rodape, styles.rodapeLargo]}>{rodape()}</View>
         </View>
         <View style={[estiloCapa.imagem, estiloCapa.imagemLarga, styles.painelDesenho]}>
-          <Desenho nome={atual.desenho} tamanho={320} />
+          <Desenho nome={atual.desenho} tamanho={420} />
         </View>
       </View>
     );
@@ -220,7 +220,7 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
         </View>
         <Pressable
           accessibilityRole="button"
-          style={({ pressed }) => [styles.botao, pressed && botaoApertado]}
+          style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [styles.botao, (pressed || hovered) && botaoApertado]}
           onPress={() => (ultimo ? onConcluir() : setPasso((p) => p + 1))}
         >
           <Text style={styles.botaoTexto}>{ultimo ? 'Começar' : 'Continuar'}</Text>
