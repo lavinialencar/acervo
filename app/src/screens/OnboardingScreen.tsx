@@ -39,6 +39,10 @@ const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
 // botões cheios embaixo ao alcance do polegar, a etiqueta "Último" em quem já
 // usou outro aparelho e a privacidade no pé. Os 3 passos continuam em
 // "Como funciona".
+// Desde 19/12/2026 (DECISOES parte 94, pedido dela "Tirar o Começar preto") o
+// Começar é o botão principal do site, `no` cheio com texto branco (6,9:1),
+// apertado `no-escuro` (10,5:1). Era `tinta`, e o Acervo nunca usa botão preto.
+// A capa não tem +, então segue um botão cheio só por tela.
 function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunciona: () => void }) {
   const insets = useSafeAreaInsets();
   const [jaSincronizou, setJaSincronizou] = useState(false);
@@ -66,7 +70,7 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
       </View>
 
       <View style={estiloCapa.acoes}>
-        <Pressable accessibilityRole="button" style={({ pressed }) => [estiloCapa.botaoCheio, pressed && { opacity: 0.85 }]} onPress={onComecar}>
+        <Pressable accessibilityRole="button" style={({ pressed }) => [estiloCapa.botaoCheio, pressed && estiloCapa.botaoCheioApertado]} onPress={onComecar}>
           <Text style={estiloCapa.botaoCheioTexto}>Começar</Text>
         </Pressable>
         {SYNC_NO_AR ? (
@@ -102,7 +106,8 @@ const estiloCapa = StyleSheet.create({
   nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
   frase: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', maxWidth: 250 },
   acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10 },
-  botaoCheio: { minHeight: 52, borderRadius: 999, backgroundColor: cor.tinta, alignItems: 'center', justifyContent: 'center' },
+  botaoCheio: { minHeight: 52, borderRadius: 999, backgroundColor: cor.no, alignItems: 'center', justifyContent: 'center' },
+  botaoCheioApertado: { backgroundColor: cor.noEscuro },
   botaoCheioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 16 },
   botaoClaro: { minHeight: 52, borderRadius: 999, backgroundColor: cor.fosco, alignItems: 'center', justifyContent: 'center' },
   botaoClaroTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 16 },

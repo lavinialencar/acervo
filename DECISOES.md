@@ -1065,6 +1065,14 @@ Ela escolheu a D3 das três direções (artifact https://claude.ai/artifact/H3sY
 8. **Ficou de fora:** o formulário do documento não avisa de edição não salva. No computador, tocar noutro documento da lista com o formulário mexido perde a edição, como hoje acontece ao voltar no celular.
 9. **Conferido:** 278 testes do app em UTC e em Belém, tipos sem erro. No app gerado, com a cópia de exemplo: 390 e 900 px iguais ao app de hoje, pixel a pixel, menos a aba Guias (item 6); 1000 e 1177 iguais menos a pendência (parte 92); 1178, 1440 e 1920 fotografados em todas as abas, sem linha órfã nas quatro listas a 1178. A 1440, quatro gravações pelo item aberto (criar os prazos pelo +, adiar uma pendência que não é a primeira, guardar um documento novo, editar o último documento da lista): a lista e a barra se atualizam, o item tocado continua aberto e marcado, sem erro no console. Atravessar 1178 px nos dois sentidos com um item aberto na Central e uma família aberta no Acervo mantém o que estava aberto. Num perfil novo, importar a cópia pelos Ajustes não puxa a tela pra Central. Depois das correções do item 7: 278 testes e tipos sem erro de novo; a 390 e 900 px mudam só a pendência e o cartão de documento, e o cartão empilhado continua mostrando o nome inteiro; a 1440, as oito telas sem erro no console.
 
+## 19/12/2026, parte 94: o Começar da capa de abertura sai do preto
+
+Pedido dela: "Tirar o Começar preto". O botão "Começar" da capa de abertura (15/12/2026) era `tinta` cheio, contra a regra do DESIGN.md "O Acervo nunca usa: botão ou pílula preta".
+1. **Agora é o botão principal do site:** `no` cheio com texto branco (6,9:1), apertado `no-escuro` (10,5:1, o mesmo do hover do botão principal do site). Antes, apertado só baixava a opacidade.
+2. **Por que cheio e não secundário:** a capa é a porta do app, como o topo da home é a do site, e lá o principal é cheio. A capa não tem +, então continua um botão cheio só por tela. "Já uso em outro aparelho" segue neutro (fosco), um degrau abaixo.
+3. **O resto, igual:** o "Começar" do último passo de "Como funciona" já era secundário e ficou como estava.
+4. **Conferido:** tipos sem erro e os testes do app em UTC e em Belém. No app gerado, a capa a 390 e a 1440 px antes e depois, com a cor medida no botão.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
