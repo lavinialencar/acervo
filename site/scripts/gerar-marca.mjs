@@ -20,7 +20,19 @@ const noQuadro = (conteudo, lado, x = 0, y = 0) => `<svg x="${x}" y="${y}" width
 const simbolo = (px) => `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">${simboloConteudo(px)}</svg>`;
 writeFileSync(`${PROD}/simbolo-acervo.svg`, simbolo(400));
 writeFileSync(`${PROD}/simbolo-acervo-pequeno.svg`, simbolo(32));
-writeFileSync(`${PUB}/favicon.svg`, simbolo(32));
+// favicon que acompanha o tema (19/12/2026, DECISOES parte 95, pedido dela "ajustar o favicon de acordo com o tema do
+// navegador"): no tema escuro o contorno e a letra viram #F4F4F6 e o ponto #8C9AEC (6,1:1 sobre a aba escura #202124;
+// o #4051B5 dava 2,4:1). O Safari ignora a regra e mostra o desenho claro, como antes. Site e app usam o mesmo arquivo;
+// o símbolo fixo, sem tema, fica em simbolo.svg pra quando entra como imagem numa página clara.
+const ESCURO = { tinta: "#F4F4F6", no: "#8C9AEC" };
+const favicon = simbolo(32)
+  .replace('viewBox="0 0 400 400">', `viewBox="0 0 400 400"><style>.t{fill:${TINTA}}.c{stroke:${TINTA}}.p{fill:${NO}}@media (prefers-color-scheme:dark){.t{fill:${ESCURO.tinta}}.c{stroke:${ESCURO.tinta}}.p{fill:${ESCURO.no}}}</style>`)
+  .replace(`fill="none" stroke="${TINTA}"`, 'class="c" fill="none"')
+  .replace(`Z" fill="${TINTA}"/>`, 'Z" class="t"/>')
+  .replace(`r="26" fill="${NO}"/>`, 'r="26" class="p"/>');
+writeFileSync(`${PUB}/favicon.svg`, favicon);
+writeFileSync(`../app/public/favicon.svg`, favicon);
+writeFileSync(`${PUB}/simbolo.svg`, simbolo(32));
 
 // 2. assinatura: símbolo à esquerda e o nome em minúscula
 const tamNome = 348, xNome = 500, xh = (RUBIK.tables.os2.sxHeight / RUBIK.unitsPerEm) * tamNome;
