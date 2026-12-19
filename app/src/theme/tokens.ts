@@ -81,7 +81,8 @@ export const tituloDeTela = {
 // Botão padrão: o secundário do site (DESIGN.md seção 7, "Botões, sem
 // contorno", 04/12/2026), fundo no-claro e texto no-escuro, sem contorno.
 // Até 18/12/2026 era contorno azul sobre papel (DECISOES.md parte 89). O único
-// botão cheio da tela é o +.
+// botão cheio da tela é o + (na capa de abertura, que não tem +, é o Começar,
+// DECISOES.md parte 94).
 export const botaoPadrao = {
   minHeight: 48,
   borderRadius: raio.botao,
