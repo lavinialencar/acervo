@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet, LayoutChangeEvent } from 'react-native';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps, NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -23,6 +23,13 @@ export function PendenciaDetalheScreen({ route }: Props) {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [pendencia, setPendencia] = useState<PendenciaRow | null>(null);
   const [erro, setErro] = useState(false);
+  // Com largura (computador, tablet, celular deitado), as três ações ficam
+  // numa linha só, logo depois do conteúdo, em três colunas iguais. No
+  // celular em pé "Marcar concluída" não cabe num terço da tela, e elas
+  // continuam uma embaixo da outra, no pé, perto do polegar (pedido dela em
+  // 18/12/2026: "poderia ser linha única com 3 colunas").
+  const [largura, setLargura] = useState(0);
+  const emLinha = largura >= LARGURA_ACOES_EM_LINHA;
 
   const carregar = useCallback(async () => {
     setErro(false);
@@ -47,7 +54,11 @@ export function PendenciaDetalheScreen({ route }: Props) {
   );
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
-  if (!pendencia) return <View style={styles.container} />;
+  // O onLayout vai também na tela vazia do carregamento: no navegador
+  // (react-native-web) a medida só é observada se o onLayout já existe
+  // quando a View nasce, e esta View é a mesma depois de carregar.
+  const medir = (e: LayoutChangeEvent) => setLargura(e.nativeEvent.layout.width);
+  if (!pendencia) return <View style={styles.container} onLayout={medir} />;
 
   const guia = pendencia.origem_guia_id ? getGuia(pendencia.origem_guia_id) : null;
 
@@ -81,7 +92,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={medir}>
       <Text style={styles.titulo}>{semViuva(pendencia.titulo)}</Text>
       <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />
       <Text style={styles.data}>{comMaiuscula(situacaoPrazo(pendencia.data_vencimento).texto)}</Text>
@@ -111,21 +122,27 @@ export function PendenciaDetalheScreen({ route }: Props) {
         </Pressable>
       ) : null}
 
-      <View style={{ flex: 1 }} />
+      {emLinha ? null : <View style={{ flex: 1 }} />}
 
-      <Pressable style={styles.botaoCheio} onPress={marcarConcluida}>
-        <Text style={styles.botaoChetoTexto}>Marcar concluída</Text>
-      </Pressable>
-      <Pressable style={styles.botaoFundoFraco} onPress={adiarUmaSemana}>
-        <Text style={styles.botaoFundoFracoTexto}>Adiar 7 dias</Text>
-      </Pressable>
-      <Pressable style={styles.botaoPerigo} onPress={apagarConfirmando}>
-        <Text style={styles.botaoPerigoTexto}>Apagar</Text>
-      </Pressable>
+      <View style={emLinha ? styles.acoesEmLinha : undefined}>
+        <Pressable style={[styles.botaoCheio, emLinha && styles.naLinha]} onPress={marcarConcluida}>
+          <Text style={styles.botaoChetoTexto}>Marcar concluída</Text>
+        </Pressable>
+        <Pressable style={[styles.botaoFundoFraco, emLinha && styles.naLinha]} onPress={adiarUmaSemana}>
+          <Text style={styles.botaoFundoFracoTexto}>Adiar 7 dias</Text>
+        </Pressable>
+        <Pressable style={emLinha ? [styles.botaoPerigoNaLinha, styles.naLinha] : styles.botaoPerigo} onPress={apagarConfirmando}>
+          <Text style={styles.botaoPerigoTexto}>Apagar</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
+
+// Largura da tela (com o respiro de 24 dos lados) a partir da qual as três
+// ações cabem lado a lado sem quebrar "Marcar concluída" em duas linhas.
+export const LARGURA_ACOES_EM_LINHA = 540;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 24, gap: 8 },
@@ -140,5 +157,9 @@ const styles = StyleSheet.create({
   botaoFundoFraco: { ...botaoNeutro, marginTop: 8 },
   botaoFundoFracoTexto: botaoNeutroTexto,
   botaoPerigo: { paddingVertical: 14, alignItems: 'center' },
+  // Na linha, o Apagar vira botão neutro como o Adiar, com o texto âmbar.
+  botaoPerigoNaLinha: botaoNeutro,
+  acoesEmLinha: { flexDirection: 'row', gap: 8, marginTop: 24, paddingBottom: 24 },
+  naLinha: { flex: 1, marginTop: 0, paddingHorizontal: 10 },
   botaoPerigoTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },
 });
