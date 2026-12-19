@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Linking, Image } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Linking, Image, Platform, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Desenho } from '../components/Desenhos';
 import { Simbolo } from '../components/Simbolo';
@@ -7,6 +7,7 @@ import { lerConfig } from '../db';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
 import { semViuva } from '../logic/texto';
+import { ehComputador } from '../logic/computador';
 import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
 
 // Primeira abertura (mapa de navegação, 24/11/2026: "hoje cai direto numa
@@ -44,33 +45,51 @@ const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
 // apertado ou com o mouse em cima `no-escuro` (10,5:1). Era `tinta`, e o
 // Acervo nunca usa botão preto.
 // A capa não tem +, então segue um botão cheio só por tela.
+// No computador (19/12/2026, parte 94, pedido dela olhando a entrada da
+// Hotmart: "Elas usam 2 colunas") a capa vira duas colunas, como as telas de
+// entrada da Hotmart, do Todoist e do Nu Empresas: à esquerda uma coluna de
+// 400 px com a marca, a frase e os botões, no meio da altura; à direita a
+// imagem num painel de cantos redondos, com 24 px de margem, como o desenho do
+// Todoist. Começa no mesmo ponto da D3 (1178 px, `ehComputador`): abaixo disso
+// o app fica na coluna de 760 do index.html, estreita demais pra duas colunas
+// (a imagem ficaria com uns 330 px). Só no navegador; no celular e no app
+// instalado, nada muda.
 function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunciona: () => void }) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const largo = Platform.OS === 'web' && ehComputador(width);
   const [jaSincronizou, setJaSincronizou] = useState(false);
   useEffect(() => {
     lerConfig('sync_ultimo_jeito').then((v) => setJaSincronizou(Boolean(v)));
   }, []);
 
-  return (
-    <View style={[estiloCapa.container, { paddingBottom: insets.bottom + 20 }]}>
-      <View style={estiloCapa.imagem}>
-        <Image
-          source={require('../../assets/capa-abertura.jpg')}
-          style={estiloCapa.foto}
-          resizeMode="contain"
-          accessibilityLabel="Calendário, documento, casa, carro, chave e flor desenhados à mão"
-        />
-      </View>
+  const imagem = (
+    <View style={[estiloCapa.imagem, largo && estiloCapa.imagemLarga]}>
+      <Image
+        source={require('../../assets/capa-abertura.jpg')}
+        style={estiloCapa.foto}
+        resizeMode="contain"
+        accessibilityLabel="Calendário, documento, casa, carro, chave e flor desenhados à mão"
+      />
+    </View>
+  );
 
-      <View style={estiloCapa.marca}>
+  const texto = (
+    <>
+      <View style={[estiloCapa.marca, largo && estiloCapa.marcaLarga]}>
         <View style={estiloCapa.logo}>
-          <Simbolo tamanho={34} />
-          <Text style={estiloCapa.nome}>acervo</Text>
+          <Simbolo tamanho={largo ? 28 : 34} />
+          <Text style={[estiloCapa.nome, largo && estiloCapa.nomeLargo]}>acervo</Text>
         </View>
-        <Text style={estiloCapa.frase}>{semViuva('Os prazos da vida adulta, com a lei de cada um.')}</Text>
+        {/* No computador a frase é o título da coluna, no tamanho do primeiro
+            passo de "Como funciona" (Rubik 600 30), quebrada na vírgula: solta
+            na largura, ela partia em "com a lei de / cada um." */}
+        <Text style={[estiloCapa.frase, largo && estiloCapa.fraseLarga]}>
+          {largo ? 'Os prazos da vida adulta,\ncom a lei de cada um.' : semViuva('Os prazos da vida adulta, com a lei de cada um.')}
+        </Text>
       </View>
 
-      <View style={estiloCapa.acoes}>
+      <View style={[estiloCapa.acoes, largo && estiloCapa.acoesLargas]}>
         <Pressable accessibilityRole="button" style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [estiloCapa.botaoCheio, (pressed || hovered) && estiloCapa.botaoCheioApertado]} onPress={onComecar}>
           <Text style={estiloCapa.botaoCheioTexto}>Começar</Text>
         </Pressable>
@@ -82,16 +101,34 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
             {jaSincronizou ? <Text style={estiloCapa.ultimo}>Último</Text> : null}
           </View>
         ) : null}
-        <Pressable accessibilityRole="button" style={estiloCapa.link} onPress={onComoFunciona}>
+        <Pressable accessibilityRole="button" style={[estiloCapa.link, largo && estiloCapa.linkLargo]} onPress={onComoFunciona}>
           <Text style={estiloCapa.linkTexto}>Como funciona</Text>
         </Pressable>
-        <Text style={estiloCapa.pe}>
+        <Text style={[estiloCapa.pe, largo && estiloCapa.peLargo]}>
           {'Sem conta. Tudo fica neste aparelho. '}
           <Text accessibilityRole="link" style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL('https://acervodocs.com/privacidade')}>
             Privacidade
           </Text>
         </Text>
       </View>
+    </>
+  );
+
+  // No computador o texto vem primeiro, à esquerda, e quem lê com leitor de
+  // tela ouve a marca e os botões antes da descrição da imagem.
+  if (largo) {
+    return (
+      <View style={[estiloCapa.container, estiloCapa.containerLargo]}>
+        <View style={estiloCapa.colunaTexto}>{texto}</View>
+        {imagem}
+      </View>
+    );
+  }
+
+  return (
+    <View style={[estiloCapa.container, { paddingBottom: insets.bottom + 20 }]}>
+      {imagem}
+      {texto}
     </View>
   );
 }
@@ -106,10 +143,20 @@ const estiloCapa = StyleSheet.create({
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
   nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
   frase: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', maxWidth: 250 },
-  // De 1178 px pra cima o app usa a tela toda (D3, parte 93) e o botão ia de
-  // ponta a ponta, 1.740 px a 1440. As ações ficam com até 400 px no meio, a
-  // largura de um celular grande; no celular nada muda.
+  // Entre 800 e 1177 px o app fica na coluna de 760 do index.html e o botão
+  // esticava nela toda; com até 400 px de conteúdo ele fica do tamanho de um
+  // celular grande. No celular nada muda.
   acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10, width: '100%', maxWidth: 448, alignSelf: 'center' },
+  // Duas colunas, de 1178 px pra cima (ver o comentário da Capa).
+  containerLargo: { flexDirection: 'row', padding: 24, gap: 24 },
+  colunaTexto: { width: 496, paddingHorizontal: 48, justifyContent: 'center' },
+  imagemLarga: { borderRadius: 28 },
+  marcaLarga: { alignItems: 'flex-start', paddingTop: 0, paddingHorizontal: 0, gap: 28 },
+  nomeLargo: { fontSize: 25, lineHeight: 28, letterSpacing: -0.5 },
+  fraseLarga: { fontSize: 30, lineHeight: 36, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5, textAlign: 'left', maxWidth: 400 },
+  acoesLargas: { paddingHorizontal: 0, paddingTop: 32, maxWidth: 400, alignSelf: 'flex-start' },
+  linkLargo: { alignItems: 'flex-start' },
+  peLargo: { textAlign: 'left', marginTop: 4 },
   botaoCheio: { minHeight: 52, borderRadius: 999, backgroundColor: cor.no, alignItems: 'center', justifyContent: 'center' },
   botaoCheioApertado: { backgroundColor: cor.noEscuro },
   botaoCheioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 16 },
