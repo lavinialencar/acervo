@@ -1115,6 +1115,15 @@ Ela pediu "põe o Como funciona nos Ajustes". Era o que faltava na crítica de d
 4. **Celular:** os passos passaram a somar a área da câmera e da barra do sistema no alto e embaixo. No navegador essa área é zero, e a primeira abertura ficou igual pixel a pixel.
 5. **Conferido:** tipos sem erro, 283 testes em UTC e em Belém. A 390, 1000 e 1440 px: abre pela linha, fecha pela seta, pelo Esc e pelo Entendi, sem erro no console. Capa e passos da primeira abertura iguais pixel a pixel aos da main.
 
+## 19/12/2026, parte 100: o desenho do "Tenho direito?" sai do quadro branco
+
+Pedido dela, olhando a home a 1440 px: "esse fundo branco so no icone ta terrivel."
+
+1. **O problema.** Na parte 95 o "Tenho direito?" ganhou a faixa `fosco`, mas o desenho das moedas continuou num quadrado `papel` de 168 px. Branco só ali, no meio da faixa cinza, parecia um buraco. Nos cartões de "Escolha o momento", logo acima, é o contrário: o ícone fica num quadro `fosco` dentro do cartão branco.
+2. **O que mudou.** As moedas ficam direto no `fosco`, sem quadro. No computador o desenho cresceu (o svg ocupa 128% da coluna de 168 px, sem mudar a altura da faixa); no celular, 104 px, alinhado com o texto.
+3. **A mesma regra na chamada pro app** (`BlocoApp`, na home e no início e no fim de cada guia): o celular também saiu do quadro `papel` de 88 px e fica direto no `fosco`, com 96 px. Ali o branco continua só na lista do que o app faz, que é conteúdo. Regra no DESIGN.md: dentro de faixa `fosco`, `papel` só em conteúdo, nunca num quadrado só de ícone.
+4. **Conferido:** 38 testes do site, build com 0 erro. Antes (no ar) e depois (site gerado) a 1440 e a 390 px, na home e num guia: o fundo do quadro passou de rgb(255,255,255) a transparente, sem erro no console.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
