@@ -29,14 +29,14 @@ const { noGuia = false } = Astro.props;
 <style>
 /* bloco fosco: o celular ao lado do título, a frase com o botão e a lista do app. 19/12/2026 (DECISOES parte 100): saiu o
    quadro papel do desenho ("esse fundo branco so no icone ta terrivel"; na faixa cinza, branco só em conteúdo) e o celular
-   foi pro lado do título ("estou achando este icone largasao"). A partir de 900 px a frase e o botão ficam numa linha e a
-   lista vira 3 colunas, com os títulos numa linha de grade só (subgrid), então nenhuma coluna fica mais alta que a outra */
+   foi pro lado do título ("estou achando este icone largasao"). A frase ocupa a largura toda, com o botão logo embaixo
+   (junto do que ele fecha, como no "Tenho direito?"), e a partir de 900 px a lista vira 3 colunas, com os títulos numa linha de grade só (subgrid), então nenhuma coluna fica mais alta que a outra */
 .appb{background:var(--fosco);border-radius:22px;padding:48px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
 .appb-q{grid-column:1;grid-row:1;align-self:center;width:76px;height:76px;background:none;margin:-12px 8px -12px -16px}
 .appb-q :global(svg){width:100%}
 .appb h2{grid-column:2;grid-row:1;align-self:center;margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-.appb-txt{grid-column:1/-1;margin-top:20px;display:flex;align-items:center;gap:40px}
-.appb-txt p{flex:1;color:var(--tinta-2);font-size:18px;margin:0}
+.appb-txt{grid-column:1/-1;margin-top:20px}
+.appb-txt p{color:var(--tinta-2);font-size:18px;margin:0 0 20px}
 .appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
 .appb-lista{grid-column:1/-1;list-style:none;margin:32px 0 0;background:var(--papel);border:1px solid var(--linha);border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 24px;padding:22px 24px}
 /* a partir de 900 px a bolinha cai pra 8 px e o vão pra 10, pra os 3 títulos caberem numa linha de 1180 px pra cima */
@@ -48,7 +48,7 @@ const { noGuia = false } = Astro.props;
 @media (max-width:899px){
   .appb{padding:32px 22px}
   .appb-q{width:64px;height:64px;margin:-8px 6px -8px -12px}
-  .appb-txt{display:block;margin-top:0}
+  .appb-txt{margin-top:0}
   .appb-txt p{margin:16px 0 24px}
   .appb-lista{display:block;padding:6px 24px}
   .appb-lista li{grid-template-columns:10px minmax(0,1fr);column-gap:14px;grid-template-rows:none;grid-row:auto;padding:16px 0}
