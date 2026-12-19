@@ -158,7 +158,7 @@ export function DocumentosScreen() {
               <View style={estilos.faixa}>
                 <View style={estilos.faixaTexto}>
                   <Text style={estilos.tipo} numberOfLines={1}>
-                    {tipo.toUpperCase()}
+                    {tipo}
                   </Text>
                   <Text style={estilos.nome} numberOfLines={2}>
                     {semViuva(item.nome)}
@@ -230,7 +230,7 @@ const estilos = StyleSheet.create({
   cartaoAberto: { borderWidth: 2, borderColor: cor.no },
   faixa: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, minHeight: FAIXA_A_VISTA - 28 },
   faixaTexto: { flex: 1 },
-  tipo: { fontSize: 10.5, fontFamily: fonte.negrito, letterSpacing: 1.1, color: cor.tinta2 },
+  tipo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta2 },
   nome: { fontSize: 17, fontFamily: fonte.negrito, color: cor.tinta, marginTop: 4, lineHeight: 22 },
   validade: {
     fontSize: 13,

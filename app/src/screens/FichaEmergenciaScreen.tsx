@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   inputMultilinha: { minHeight: 60, textAlignVertical: 'top' },
   previa: { backgroundColor: cor.fosco, borderRadius: raio.card, padding: 16, marginTop: 8, marginBottom: 20 },
-  previaTitulo: { color: cor.fraco, fontSize: 11, fontFamily: fonte.negrito, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 },
+  previaTitulo: { color: cor.fraco, fontSize: 13, fontFamily: fonte.semiNegrito, marginBottom: 8 },
   previaTexto: { color: cor.tinta, fontSize: 14, marginBottom: 2, lineHeight: 20 },
   botaoSalvar: botaoPadrao,
   botaoSalvarTexto: botaoPadraoTexto,

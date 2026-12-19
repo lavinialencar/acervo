@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   botaoPerigo: { paddingVertical: 14, alignItems: 'center' },
   botaoPerigoTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },
   cartaoCodigo: { backgroundColor: cor.fosco, borderRadius: raio.card, padding: 16 },
-  cartaoCodigoRotulo: { color: cor.fraco, fontSize: 11, fontFamily: fonte.negrito, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 },
+  cartaoCodigoRotulo: { color: cor.fraco, fontSize: 13, fontFamily: fonte.semiNegrito, marginBottom: 8 },
   cartaoCodigoTexto: { color: cor.tinta, fontSize: 18, fontFamily: fonte.negrito, letterSpacing: 0.5, fontVariant: ['tabular-nums'] },
   cartaoCodigoAviso: { color: cor.fraco, fontSize: 12, marginTop: 10, lineHeight: 17 },
   resultado: { fontSize: 13, color: cor.fraco, textAlign: 'center' },
