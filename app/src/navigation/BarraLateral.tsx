@@ -277,10 +277,11 @@ function Amostra({ familia }: { familia: FamiliaDocumento }) {
 }
 
 const estilos = StyleSheet.create({
-  // A linha da direita é a da Divisoria, que a pessoa arrasta. zIndex pra área de
-  // pegar passar por cima da lista ao lado.
+  // zIndex pra área de pegar da Divisoria passar por cima da lista ao lado.
   barra: {
     backgroundColor: cor.card,
+    borderRightWidth: 1,
+    borderRightColor: cor.linha,
     zIndex: 1,
   },
   conteudo: { paddingHorizontal: 12, paddingTop: 20, paddingBottom: 24 },

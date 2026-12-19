@@ -78,12 +78,14 @@ export function larguraDaLista(larguraDaJanela: number, barra: number = LARGURA_
 
 // Larguras que a pessoa escolhe arrastando as divisórias (19/12/2026, pedido
 // dela: "coloque a opção do usuário arrastar para definir o tamanho em largura de
-// cada barra/coluna"). A barra vai de 216 a 360; a lista, de 390 (a mesma conta
-// da linha órfã) a 640. O item aberto nunca fica abaixo de 540: quando a janela
-// estreita, quem cede é a lista e depois a barra, e cada divisória só vai até
-// onde o item ainda cabe. Sem escolha, fica o de antes (barra 248, lista pela
-// conta de cima).
-export const BARRA_MINIMA = 216;
+// cada barra/coluna"). A barra vai de 232 a 360 (232 é onde "Vence em breve",
+// o nome mais comprido da barra, ainda cabe inteiro em negrito com um número
+// de dois dígitos ao lado); a lista, de 390 (a mesma conta da linha órfã) a
+// 640. O item aberto nunca fica abaixo de 540: quando a janela estreita, quem
+// cede é a lista e depois a barra, e cada divisória só vai até onde o item
+// ainda cabe. Sem escolha, fica o de antes (barra 248, lista pela conta de
+// cima).
+export const BARRA_MINIMA = 232;
 export const BARRA_MAXIMA = 360;
 export const LISTA_MAXIMA_ARRASTADA = 640;
 

@@ -7,6 +7,7 @@ import {
   createNavigatorFactory,
   StackActions,
   StackRouter,
+  useIsFocused,
   useNavigationBuilder,
   type EventArg,
   type NavigatorTypeBagBase,
@@ -142,6 +143,9 @@ function PilhaDivididaNavigator({
   // Largura da lista: a que a pessoa arrastou, ou a conta de larguraDaLista.
   const larguras = useLarguras();
   const limites = limitesDasLarguras(larguras, width).lista;
+  // As abas que não estão na frente continuam montadas: a divisória delas sai
+  // do Tab do teclado e não responde a tecla.
+  const abaNaFrente = useIsFocused();
 
   // Tocar de novo na aba volta pro começo dela, como na pilha do celular.
   useEffect(() => {
@@ -189,6 +193,7 @@ function PilhaDivididaNavigator({
           <PainelContexto.Provider value={painelDaLista}>{descriptors[rotaLista.key].render()}</PainelContexto.Provider>
         </View>
         <Divisoria
+          ativa={abaNaFrente}
           rotulo="Largura da lista"
           valor={larguras.lista}
           minimo={limites.minimo}
@@ -239,9 +244,8 @@ function Topo({ aoVoltar, titulo }: { aoVoltar?: () => void; titulo?: string }) 
 
 const estilos = StyleSheet.create({
   linha: { flex: 1, flexDirection: 'row', backgroundColor: cor.papel },
-  // A linha da direita é a da Divisoria, que a pessoa arrasta; zIndex pra área
-  // de pegar passar por cima do item aberto.
-  lista: { zIndex: 1 },
+  // zIndex pra área de pegar da Divisoria passar por cima do item aberto.
+  lista: { borderRightWidth: 1, borderRightColor: cor.linha, zIndex: 1 },
   tela: { flex: 1 },
   // O item aberto fica no meio do painel da direita, com até 760 de largura.
   detalhe: { flex: 1, alignItems: 'center' },

@@ -6,10 +6,11 @@ import { StyleSheet, View } from 'react-native';
 import { cor } from '../theme/tokens';
 
 // A divisória que a pessoa arrasta pra mudar a largura da coluna à esquerda
-// (19/12/2026, pedido dela). Ocupa o lugar da linha de 1 px da borda direita da
-// coluna, com 10 px de área de pegar (5 de cada lado). Com o mouse em cima, ao
-// arrastar e com o foco do teclado, a linha vira azul de 2 px. Clique duplo
-// volta à largura padrão, como na barra do VS Code e do Finder.
+// (19/12/2026, pedido dela). A linha de 1 px continua sendo a borda da coluna;
+// a área de pegar tem 10 px e começa nessa linha, pra fora, sobre a margem da
+// coluna seguinte: assim não cobre a barra de rolagem da própria coluna. Com o
+// mouse em cima, ao arrastar e com o foco do teclado, a linha vira azul de 2 px.
+// Clique duplo volta à largura padrão, como na barra do VS Code e do Finder.
 // Teclado, no padrão de divisória de janela do WAI-ARIA (role separator): setas
 // andam 16 px, Home e End vão ao mínimo e ao máximo, Enter volta ao padrão.
 // Só existe no computador, no navegador: os eventos são os do DOM.
@@ -19,6 +20,8 @@ type Props = {
   valor: number;
   minimo: number;
   maximo: number;
+  // Falso quando a aba dela não está na frente: sai do Tab e não ouve tecla.
+  ativa?: boolean;
   // Durante o arrasto, sem gravar.
   aoArrastar: (valor: number) => void;
   // Ao soltar e no teclado: grava a escolha.
@@ -29,10 +32,12 @@ type Props = {
 const PASSO_DO_TECLADO = 16;
 
 export function Divisoria(props: Props) {
+  const ativa = props.ativa !== false;
   const ref = useRef<React.ComponentRef<typeof View>>(null);
   const atual = useRef(props);
   atual.current = props;
   const [sobre, setSobre] = useState(false);
+  const [focada, setFocada] = useState(false);
   const [arrastando, setArrastando] = useState(false);
 
   useEffect(() => {
@@ -40,11 +45,13 @@ export function Divisoria(props: Props) {
     if (!el || typeof el.addEventListener !== 'function') return;
     el.setAttribute('role', 'separator');
     el.setAttribute('aria-orientation', 'vertical');
-    el.setAttribute('tabindex', '0');
-    // O destaque do foco é a própria linha azul; o cursor de redimensionar não
-    // existe no tipo do React Native, por isso vai direto no elemento.
+    // O destaque do foco é a própria linha azul. O cursor de redimensionar e o
+    // touch-action não existem no tipo do React Native, por isso vão direto no
+    // elemento; sem touch-action o navegador rola a página em vez de arrastar
+    // no toque (iPad deitado, notebook com tela de toque).
     el.style.outline = 'none';
     el.style.cursor = 'col-resize';
+    el.style.touchAction = 'none';
 
     let inicioX = 0;
     let inicioValor = 0;
@@ -85,6 +92,7 @@ export function Divisoria(props: Props) {
     const duplo = () => atual.current.aoPadrao();
     const tecla = (e: KeyboardEvent) => {
       const p = atual.current;
+      if (p.ativa === false) return;
       if (e.key === 'Enter') {
         e.preventDefault();
         p.aoPadrao();
@@ -104,8 +112,6 @@ export function Divisoria(props: Props) {
       e.preventDefault();
       p.aoSoltar(limitar(novo));
     };
-    const entrar = () => setSobre(true);
-    const sair = () => setSobre(false);
 
     const ouvir: [string, EventListener][] = [
       ['pointerdown', descer as EventListener],
@@ -114,14 +120,21 @@ export function Divisoria(props: Props) {
       ['pointercancel', soltar as EventListener],
       ['dblclick', duplo],
       ['keydown', tecla as EventListener],
-      ['pointerenter', entrar],
-      ['pointerleave', sair],
-      ['focus', entrar],
-      ['blur', sair],
+      ['pointerenter', () => setSobre(true)],
+      ['pointerleave', () => setSobre(false)],
+      ['focus', () => setFocada(true)],
+      ['blur', () => setFocada(false)],
     ];
     ouvir.forEach(([tipo, f]) => el.addEventListener(tipo, f));
     return () => ouvir.forEach(([tipo, f]) => el.removeEventListener(tipo, f));
   }, []);
+
+  useEffect(() => {
+    const el = ref.current as unknown as HTMLElement | null;
+    if (!el || typeof el.setAttribute !== 'function') return;
+    el.setAttribute('tabindex', ativa ? '0' : '-1');
+    if (!ativa && document.activeElement === el) el.blur();
+  }, [ativa]);
 
   useEffect(() => {
     const el = ref.current as unknown as HTMLElement | null;
@@ -132,7 +145,7 @@ export function Divisoria(props: Props) {
     el.setAttribute('aria-valuemax', String(props.maximo));
   }, [props.rotulo, props.valor, props.minimo, props.maximo]);
 
-  const acesa = sobre || arrastando;
+  const acesa = sobre || focada || arrastando;
   return (
     <View ref={ref} style={estilos.pega}>
       <View style={[estilos.linha, acesa && estilos.linhaAcesa]} />
@@ -141,8 +154,11 @@ export function Divisoria(props: Props) {
 }
 
 const estilos = StyleSheet.create({
-  // A linha fica exatamente onde era a borda da coluna (o último pixel dela).
-  pega: { position: 'absolute', top: 0, bottom: 0, right: -5, width: 10, zIndex: 2 },
-  linha: { position: 'absolute', top: 0, bottom: 0, left: 4, width: 1, backgroundColor: cor.linha },
-  linhaAcesa: { width: 2, backgroundColor: cor.no },
+  // De cima a baixo da coluna: começa no pixel da borda (right -9, largura 10)
+  // e avança 9 px sobre a coluna seguinte.
+  pega: { position: 'absolute', top: 0, bottom: 0, right: -9, width: 10, zIndex: 2 },
+  // Apagada, a linha é a própria borda da coluna; acesa, cobre a borda e o
+  // pixel seguinte.
+  linha: { position: 'absolute', top: 0, bottom: 0, left: 0, width: 2 },
+  linhaAcesa: { backgroundColor: cor.no },
 });

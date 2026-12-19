@@ -33,7 +33,7 @@ describe('limitarLarguras (divisórias arrastadas)', () => {
     expect(limitarLarguras({ barra: 360, lista: 640 }, 1300)).toEqual({ barra: 360, lista: 400 });
     expect(limitarLarguras({ barra: 360, lista: 640 }, 1178)).toEqual({ barra: 248, lista: 390 });
     for (let w = LARGURA_COMPUTADOR; w <= 2560; w += 7) {
-      for (const escolha of [{}, { barra: 360 }, { lista: 640 }, { barra: 360, lista: 640 }, { barra: 216, lista: 390 }]) {
+      for (const escolha of [{}, { barra: 360 }, { lista: 640 }, { barra: 360, lista: 640 }, { barra: 232, lista: 390 }]) {
         const l = limitarLarguras(escolha, w);
         expect(w - l.barra - l.lista).toBeGreaterThanOrEqual(LARGURA_MINIMA_DO_ITEM);
         expect(l.lista).toBeGreaterThanOrEqual(390);
