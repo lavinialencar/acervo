@@ -10,10 +10,9 @@ interface Props { noGuia?: boolean }
 const { noGuia = false } = Astro.props;
 ---
 <section class:list={["appb", "em-fosco", noGuia ? "appb-guia nao-imprime" : "miolo appb-inicio"]} aria-labelledby="appb-t">
-  {/* de 900 px pra cima o título passa por cima das duas colunas, numa linha, e o quadro do celular desce pra coluna
-      da esquerda, em cima da frase (06/12/2026, DECISOES.md parte 78): preso na coluna da esquerda, o título quebrava
-      em 2 linhas com o bloco sobrando ao lado (item 19 do checklist); com o quadro em cima dele, a frase e o botão
-      ficavam com metade da altura da lista (item 3). No celular a ordem é a de antes: quadro, título, frase, botão, lista */}
+  {/* o celular fica ao lado esquerdo do título, nas duas larguras (19/12/2026, DECISOES parte 100). Antes ficava sozinho
+      em cima da frase, na coluna da esquerda, só pra ela chegar na altura da lista (parte 78); ela achou "largasao".
+      O título continua numa linha só a partir de 900 px (item 19 do checklist) */}
   <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
   <h2 id="appb-t">E depois do guia, o Acervo</h2>
   <div class="appb-txt">
@@ -28,31 +27,33 @@ const { noGuia = false } = Astro.props;
   </ul>
 </section>
 <style>
-/* bloco fosco, desenho direto no fosco, uma frase e um botão. 19/12/2026 (DECISOES parte 97): saiu o quadro papel do
-   desenho, pela mesma regra do "Tenho direito?" ("esse fundo branco so no icone ta terrivel"): na faixa cinza, branco
-   só em conteúdo (a lista), nunca num quadrado só de ícone */
-.appb{background:var(--fosco);border-radius:22px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 56px;align-items:start}
-.appb h2{grid-column:1/-1;grid-row:1;margin-bottom:28px}
-.appb-q{grid-column:1;grid-row:2}
-.appb-txt{grid-column:1;grid-row:3}
-.appb-lista{grid-column:2;grid-row:2/span 2}
-.appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
-.appb h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-.appb-q{width:96px;height:96px;background:none;margin:-8px 0 14px -12px}
+/* bloco fosco: o celular ao lado do título, a frase com o botão e a lista do app. 19/12/2026 (DECISOES parte 100): saiu o
+   quadro papel do desenho ("esse fundo branco so no icone ta terrivel"; na faixa cinza, branco só em conteúdo) e o celular
+   foi pro lado do título ("estou achando este icone largasao"). A partir de 900 px a frase e o botão ficam numa linha e a
+   lista vira 3 colunas, com os títulos numa linha de grade só (subgrid), então nenhuma coluna fica mais alta que a outra */
+.appb{background:var(--fosco);border-radius:22px;padding:48px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.appb-q{grid-column:1;grid-row:1;align-self:center;width:76px;height:76px;background:none;margin:-12px 8px -12px -16px}
 .appb-q :global(svg){width:100%}
-.appb-txt p{color:var(--tinta-2);font-size:18px;margin:0 0 24px}
-.appb-lista{list-style:none;margin:0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:18px}
-.appb-lista li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:14px;padding:16px 0}
-.appb-lista li + li{border-top:1px solid var(--linha)}
-.appb-lista li::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--no);margin-top:8px}
+.appb h2{grid-column:2;grid-row:1;align-self:center;margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.appb-txt{grid-column:1/-1;margin-top:20px;display:flex;align-items:center;gap:40px}
+.appb-txt p{flex:1;color:var(--tinta-2);font-size:18px;margin:0}
+.appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
+.appb-lista{grid-column:1/-1;list-style:none;margin:32px 0 0;background:var(--papel);border:1px solid var(--linha);border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 24px;padding:22px 24px}
+/* a partir de 900 px a bolinha cai pra 8 px e o vão pra 10, pra os 3 títulos caberem numa linha de 1180 px pra cima */
+.appb-lista li{display:grid;grid-template-columns:8px minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 2;column-gap:10px;row-gap:0}
+.appb-lista li + li{border-left:1px solid var(--linha);padding-left:24px}
+.appb-lista li::before{content:"";grid-row:1/span 2;width:8px;height:8px;border-radius:50%;background:var(--no);margin-top:9px}
 .appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
 .appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 @media (max-width:899px){
-  .appb{grid-template-columns:1fr;grid-template-rows:none;padding:32px 22px}
-  .appb h2,.appb-q,.appb-txt,.appb-lista{grid-column:1;grid-row:auto}
-  .appb h2{margin-bottom:0}
-  .appb-txt p{margin-top:16px}
-  .appb-lista{margin-top:32px}
+  .appb{padding:32px 22px}
+  .appb-q{width:64px;height:64px;margin:-8px 6px -8px -12px}
+  .appb-txt{display:block;margin-top:0}
+  .appb-txt p{margin:16px 0 24px}
+  .appb-lista{display:block;padding:6px 24px}
+  .appb-lista li{grid-template-columns:10px minmax(0,1fr);column-gap:14px;grid-template-rows:none;grid-row:auto;padding:16px 0}
+  .appb-lista li::before{width:10px;height:10px;margin-top:8px}
+  .appb-lista li + li{border-left:0;padding-left:0;border-top:1px solid var(--linha)}
   .appb-inicio{margin-top:96px}
 }
 </style>
