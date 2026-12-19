@@ -20,6 +20,7 @@ import { MarcarEventoScreen } from '../screens/MarcarEventoScreen';
 import { RootStackParamList, TabParamList } from './types';
 import { createPilhaDividida, useComputador } from './PilhaDividida';
 import { BarraLateral } from './BarraLateral';
+import { SoNaFrente } from './SoNaFrente';
 import { LARGURA_MAXIMA_CONTEUDO } from '../logic/computador';
 import { cor, fonte } from '../theme/tokens';
 
@@ -162,6 +163,8 @@ function Abas() {
     <Tab.Navigator
       // No computador, a barra lateral com o acervo (navigation/BarraLateral.tsx).
       tabBar={computador ? (props) => <BarraLateral {...props} /> : undefined}
+      // A aba que não está na frente sai do Tab do teclado (navigation/SoNaFrente.tsx).
+      screenLayout={({ children, navigation }) => <SoNaFrente navigation={navigation}>{children}</SoNaFrente>}
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarPosition: computador ? 'left' : 'bottom',
