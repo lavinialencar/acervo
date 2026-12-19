@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   data: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 4, fontVariant: ['tabular-nums'] },
   descricao: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
   cartaoGuia: { marginTop: 16, backgroundColor: cor.card, borderRadius: raio.card, borderWidth: 1, borderColor: cor.linha, padding: 14 },
-  cartaoGuiaRotulo: { fontSize: 11, fontFamily: fonte.negrito, letterSpacing: 1.2, textTransform: 'uppercase', color: cor.fraco, marginBottom: 6 },
+  cartaoGuiaRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.fraco, marginBottom: 4 },
   cartaoGuiaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.no },
   botaoCheio: botaoPadrao,
   botaoChetoTexto: botaoPadraoTexto,

@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { semViuva } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
 import { IconeFora } from './Icones';
+import { marcaAberta } from '../navigation/PilhaDividida';
 
 // Lista agrupada do app (DESIGN.md seção 7): a da aba Acervo (17/12/2026,
 // direção 2) e a dos Ajustes (17/12/2026, R54 e R56). Um grupo `card` raio
@@ -45,6 +46,7 @@ export function Linha({
   primeira,
   perigo,
   indicador,
+  aberta,
 }: {
   icone?: React.ReactNode;
   titulo: string;
@@ -56,6 +58,8 @@ export function Linha({
   perigo?: boolean;
   // Sem dizer, a linha que se toca abre outra tela (a aba Acervo inteira).
   indicador?: Indicador;
+  // No computador (D3), a linha do item aberto no painel da direita.
+  aberta?: boolean;
 }) {
   const ponta: Indicador = indicador ?? (aoTocar ? 'tela' : 'nenhum');
   const conteudo = (
@@ -74,7 +78,8 @@ export function Linha({
   return aoTocar ? (
     <Pressable
       accessibilityRole={ponta === 'fora' ? 'link' : 'button'}
-      style={({ pressed }) => [estilos.linha, fio, pressed && estilos.linhaApertada]}
+      {...marcaAberta(aberta)}
+      style={({ pressed }) => [estilos.linha, fio, pressed && estilos.linhaApertada, aberta && estilos.linhaAberta]}
       onPress={aoTocar}
     >
       {conteudo}
@@ -107,6 +112,7 @@ const estilos = StyleSheet.create({
   },
   linhaComFio: { borderTopWidth: 1, borderTopColor: cor.linha },
   linhaApertada: { backgroundColor: cor.fosco },
+  linhaAberta: { backgroundColor: cor.noClaro },
   linhaTexto: { flex: 1, gap: 1 },
   linhaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
   linhaTituloPerigo: { color: cor.ambarTexto },

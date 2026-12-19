@@ -1,0 +1,294 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { CommonActions, type NavigationState, type PartialState } from '@react-navigation/native';
+import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
+import { Documento, listarDocumentos } from '../db/documentos';
+import { aoMudarDados } from '../db/mudancas';
+import { guias } from '../data/guias';
+import { Desenho } from '../components/Desenhos';
+import type { NomeDesenho } from '../components/desenhosGerados';
+import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
+import { Simbolo } from '../components/Simbolo';
+import { documentosPorFamilia, guiasAbertos, resumoDoAcervo, ROTULO_FAMILIA } from '../logic/acervo';
+import type { FamiliaDocumento } from '../logic/familiaDocumento';
+import { itemAtivoDaBarra, LARGURA_BARRA } from '../logic/computador';
+import { cor, corFamiliaDocumento, fonte } from '../theme/tokens';
+
+// Barra lateral do computador (direção D3, 18/12/2026): no lugar da barra de
+// abas de baixo, as cinco abas com o nome e, embaixo, o acervo da pessoa (os
+// blocos e as famílias de documentos da aba Acervo), como as coleções na barra
+// do Things, do Sunsama, do Day One, do Bear e do TickTick, as cinco escolhas
+// dela. Fundo `card`, a linha marcada em `noClaro` com o texto em `noEscuro`.
+
+const ICONE: Record<string, typeof IconeCentral> = {
+  Central: IconeCentral,
+  Acervo: IconeAcervo,
+  Guias: IconeGuias,
+  FichaEmergencia: IconeFicha,
+  Ajustes: IconeAjustes,
+};
+
+const ROTULO: Record<string, string> = {
+  Central: 'Central',
+  Acervo: 'Acervo',
+  Guias: 'Guias',
+  FichaEmergencia: 'Ficha',
+  Ajustes: 'Ajustes',
+};
+
+type Dados = { documentos: Documento[]; pendencias: PendenciaRow[]; passos: PassoFeitoRow[] };
+
+type Pilha = NavigationState | PartialState<NavigationState> | undefined;
+
+function pilhaDaAba(pilha: Pilha) {
+  if (!pilha || !pilha.routes || pilha.routes.length === 0) return undefined;
+  return {
+    nomes: pilha.routes.map((r) => r.name),
+    indice: pilha.index ?? pilha.routes.length - 1,
+    params: pilha.routes.map((r) => r.params as Record<string, unknown> | undefined),
+  };
+}
+
+export function BarraLateral({ state, navigation }: BottomTabBarProps) {
+  const [dados, setDados] = useState<Dados | null>(null);
+
+  const carregar = useCallback(async () => {
+    try {
+      const [documentos, pendencias, passos] = await Promise.all([
+        listarDocumentos(),
+        listarPendencias({ incluirConcluidas: true }),
+        listarPassosFeitos(),
+      ]);
+      setDados({ documentos, pendencias, passos });
+    } catch {
+      // A barra fica sem os números; as telas mostram o erro.
+    }
+  }, []);
+
+  useEffect(() => {
+    carregar();
+    return aoMudarDados(carregar);
+  }, [carregar]);
+
+  const numeros = useMemo(() => {
+    if (!dados) return null;
+    const abertas = dados.pendencias.filter((p) => !p.concluida_em);
+    const seusGuias = guiasAbertos(guias, dados.pendencias, dados.passos);
+    return {
+      central: abertas.length,
+      resumo: resumoDoAcervo(dados.documentos, abertas, seusGuias.length),
+      familias: documentosPorFamilia(dados.documentos),
+    };
+  }, [dados]);
+
+  const abaFocada = state.routes[state.index];
+  const ativo = itemAtivoDaBarra(abaFocada.name, pilhaDaAba(abaFocada.state as Pilha));
+
+  // Os blocos e as famílias abrem na aba Acervo, com o começo dela embaixo
+  // (initial: false), pra seta de voltar e a aba levarem ao Acervo inteiro.
+  const abrirNoAcervo = (screen: string, params?: object) =>
+    navigation.navigate('Acervo', { screen, params, initial: false });
+
+  return (
+    <View style={estilos.barra} accessibilityRole="navigation">
+      <ScrollView contentContainerStyle={estilos.conteudo}>
+        <View style={estilos.marca}>
+          <Simbolo tamanho={28} />
+          <Text style={estilos.marcaTexto}>Acervo</Text>
+        </View>
+
+        <View accessibilityRole="tablist">
+          {state.routes.map((route, i) => {
+            const Icone = ICONE[route.name];
+            const marcado = ativo === `aba:${route.name}`;
+            const focada = state.index === i;
+            return (
+              <Item
+                key={route.key}
+                papel="tab"
+                selecionado={focada}
+                marcado={marcado}
+                icone={<Icone corTraco={marcado ? cor.noEscuro : cor.fraco} tamanho={22} />}
+                nome={ROTULO[route.name] ?? route.name}
+                numero={route.name === 'Central' ? numeros?.central : undefined}
+                aoTocar={() => {
+                  const evento = navigation.emit({
+                    type: 'tabPress',
+                    target: route.key,
+                    canPreventDefault: true,
+                    data: { behavior: { scrollToTop: focada, popToTop: focada } },
+                  });
+                  if (focada || evento.defaultPrevented) return;
+                  // A aba Acervo abre sempre no começo dela: a família que estava
+                  // aberta tem a própria linha logo abaixo, na barra.
+                  if (route.name === 'Acervo') abrirNoAcervo('AcervoInicio');
+                  else navigation.dispatch({ ...CommonActions.navigate(route.name, route.params), target: state.key });
+                }}
+              />
+            );
+          })}
+        </View>
+
+        <Text style={estilos.secao} accessibilityRole="header">
+          Seu acervo
+        </Text>
+        <Bloco
+          desenho="pasta"
+          nome="Documentos"
+          numero={numeros?.resumo.documentos}
+          marcado={ativo === 'documentos'}
+          aoTocar={() => abrirNoAcervo('Documentos')}
+        />
+        <Bloco
+          desenho="documento"
+          nome="Prazos da lei"
+          numero={numeros?.resumo.prazosDaLei}
+          marcado={ativo === 'prazos'}
+          aoTocar={() => abrirNoAcervo('Prazos', { filtro: 'legal' })}
+        />
+        {/* Os guias abertos estão no começo da aba Acervo, em "Seus guias". */}
+        <Bloco
+          desenho="caixaAberta"
+          nome="Guias abertos"
+          numero={numeros?.resumo.guiasAbertos}
+          marcado={false}
+          aoTocar={() => abrirNoAcervo('AcervoInicio')}
+        />
+        <Bloco
+          desenho="calendario"
+          nome="Vence em breve"
+          numero={numeros?.resumo.venceEmBreve}
+          marcado={ativo === 'vence'}
+          aoTocar={() => abrirNoAcervo('Documentos', { vencendo: true })}
+        />
+
+        {numeros && numeros.familias.length > 0 ? (
+          <>
+            <Text style={estilos.secao} accessibilityRole="header">
+              Documentos por família
+            </Text>
+            {numeros.familias.map((f) => (
+              <Item
+                key={f.familia}
+                papel="button"
+                marcado={ativo === `familia:${f.familia}`}
+                icone={<Amostra familia={f.familia} />}
+                nome={ROTULO_FAMILIA[f.familia]}
+                numero={f.documentos.length}
+                aoTocar={() => abrirNoAcervo('Documentos', { familia: f.familia })}
+              />
+            ))}
+          </>
+        ) : null}
+      </ScrollView>
+    </View>
+  );
+}
+
+function Bloco({
+  desenho,
+  nome,
+  numero,
+  marcado,
+  aoTocar,
+}: {
+  desenho: NomeDesenho;
+  nome: string;
+  numero?: number;
+  marcado: boolean;
+  aoTocar: () => void;
+}) {
+  return (
+    <Item
+      papel="button"
+      marcado={marcado}
+      icone={<Desenho nome={desenho} tamanho={22} />}
+      nome={nome}
+      numero={numero}
+      aoTocar={aoTocar}
+    />
+  );
+}
+
+function Item({
+  papel,
+  selecionado,
+  marcado,
+  icone,
+  nome,
+  numero,
+  aoTocar,
+}: {
+  papel: 'tab' | 'button';
+  selecionado?: boolean;
+  marcado: boolean;
+  icone: React.ReactNode;
+  nome: string;
+  numero?: number;
+  aoTocar: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole={papel}
+      aria-selected={papel === 'tab' ? Boolean(selecionado) : undefined}
+      accessibilityLabel={numero !== undefined ? `${nome}, ${numero}` : nome}
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
+        estilos.item,
+        (hovered || pressed) && !marcado && estilos.itemSobre,
+        marcado && estilos.itemMarcado,
+      ]}
+      onPress={aoTocar}
+    >
+      <View style={estilos.icone}>{icone}</View>
+      <Text style={[estilos.nome, marcado && estilos.nomeMarcado]} numberOfLines={1}>
+        {nome}
+      </Text>
+      {numero !== undefined ? <Text style={[estilos.numero, marcado && estilos.numeroMarcado]}>{numero}</Text> : null}
+    </Pressable>
+  );
+}
+
+// A cor da família, como na aba Acervo, no tamanho do ícone da barra.
+function Amostra({ familia }: { familia: FamiliaDocumento }) {
+  const c = corFamiliaDocumento[familia];
+  return (
+    <View style={[estilos.amostra, { backgroundColor: c.fundo }, c.contorno ? { borderWidth: 1, borderColor: c.contorno } : null]}>
+      <View style={[estilos.amostraNo, { backgroundColor: c.no }]} />
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  barra: {
+    width: LARGURA_BARRA,
+    backgroundColor: cor.card,
+    borderRightWidth: 1,
+    borderRightColor: cor.linha,
+  },
+  conteudo: { paddingHorizontal: 12, paddingTop: 20, paddingBottom: 24 },
+  marca: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingTop: 2, paddingBottom: 22 },
+  marcaTexto: { fontSize: 19, fontFamily: fonte.titulo, color: cor.tinta },
+  item: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    height: 40,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    marginBottom: 2,
+  },
+  itemSobre: { backgroundColor: cor.fosco },
+  itemMarcado: { backgroundColor: cor.noClaro },
+  icone: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center' },
+  nome: { flex: 1, fontSize: 15, fontFamily: fonte.medio, color: cor.tinta },
+  nomeMarcado: { fontFamily: fonte.semiNegrito, color: cor.noEscuro },
+  numero: { fontSize: 13, fontFamily: fonte.medio, color: cor.fraco, fontVariant: ['tabular-nums'] },
+  numeroMarcado: { color: cor.noEscuro },
+  secao: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.fraco, paddingHorizontal: 10, paddingTop: 20, paddingBottom: 8 },
+  amostra: { width: 20, height: 20, borderRadius: 6 },
+  amostraNo: { position: 'absolute', right: 3, bottom: 3, width: 5, height: 5, borderRadius: 2.5 },
+});

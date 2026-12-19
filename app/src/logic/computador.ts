@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+// O app no computador (direção D3, escolhida por ela em 18/12/2026): de 1178 px
+// de largura pra cima, as abas viram uma barra à esquerda com o acervo da
+// pessoa (blocos e famílias de documentos) e cada aba mostra a lista no meio e
+// o item aberto à direita. Abaixo disso, o app é o do celular, sem mudança.
+// As regras ficam aqui, sem React, pra ter teste.
+
+export const LARGURA_BARRA = 248;
+// A lista do meio nunca fica mais estreita que o celular em que as listas foram
+// conferidas linha a linha (390): mais estreita, quebrava em linha órfã
+// ("Documento guardado no / Acervo").
+const LISTA_MINIMA = 390;
+const LISTA_MAXIMA = 420;
+// O item aberto à direita nunca fica mais estreito que isto: é a largura em que
+// as três ações da pendência (Marcar concluída, Adiar 7 dias, Apagar) cabem numa
+// linha só (LARGURA_ACOES_EM_LINHA, em screens/PendenciaDetalheScreen.tsx; o
+// rótulo maior, "Marcar concluída", mede 127 px). Mais estreito, elas empilhavam
+// no pé do painel, o que ela vetou em 18/12/2026. Por isso o computador começa
+// em 248 + 390 + 540 = 1178 px; entre 800 e 1177 fica a coluna de 760 do celular.
+export const LARGURA_MINIMA_DO_ITEM = 540;
+export const LARGURA_COMPUTADOR = LARGURA_BARRA + LISTA_MINIMA + LARGURA_MINIMA_DO_ITEM;
+// O conteúdo do item aberto, e das telas que não se dividem (Ficha, Ajustes),
+// não passa disto numa tela muito larga.
+export const LARGURA_MAXIMA_CONTEUDO = 760;
+
+export function ehComputador(largura: number): boolean {
+  return largura >= LARGURA_COMPUTADOR;
+}
+
+// Telas que mostram uma lista e ficam no meio; o resto (pendência, documento,
+// guia, a grade do +) abre à direita.
+const LISTAS: ReadonlySet<string> = new Set([
+  'CentralInicio',
+  'AcervoInicio',
+  'GuiasInicio',
+  'AjustesInicio',
+  'FichaInicio',
+  'Documentos',
+  'Prazos',
+]);
+
+export function ehLista(nome: string): boolean {
+  return LISTAS.has(nome);
+}
+
+// A lista do meio é a última lista até a tela de cima; o que está acima dela
+// abre à direita (só a tela de cima aparece; as do meio ficam pro voltar).
+export function paineisDaPilha(nomes: readonly string[], indice: number): { lista: number; detalhe: number | null } {
+  const topo = Math.max(0, Math.min(indice, nomes.length - 1));
+  let lista = 0;
+  for (let i = topo; i >= 0; i--) {
+    if (ehLista(nomes[i])) {
+      lista = i;
+      break;
+    }
+  }
+  return { lista, detalhe: topo > lista ? topo : null };
+}
+
+// Quantas telas da pilha ficam antes de abrir `alvo`, pra pilha não crescer a
+// cada clique: um item tocado na lista troca o que está aberto à direita; uma
+// lista nova troca a do meio. `origem` é a posição de quem pediu (nula quando
+// veio da barra lateral ou de um aviso).
+export function telasQueFicam(nomes: readonly string[], indice: number, alvo: string, origem: number | null): number {
+  if (origem === null) return ehLista(alvo) ? 1 : paineisDaPilha(nomes, indice).lista + 1;
+  if (ehLista(alvo)) return ehLista(nomes[origem] ?? '') ? origem + 1 : 1;
+  return origem + 1;
+}
+
+// Largura da lista do meio: uns 36% do que sobra da barra, entre 340 e 420.
+export function larguraDaLista(larguraDaJanela: number): number {
+  const sobra = larguraDaJanela - LARGURA_BARRA;
+  return Math.max(LISTA_MINIMA, Math.min(LISTA_MAXIMA, Math.round(sobra * 0.36)));
+}
+
+export type PilhaNaBarra = {
+  nomes: readonly string[];
+  indice: number;
+  params: readonly (Record<string, unknown> | undefined)[];
+};
+
+// Qual linha da barra fica marcada: a aba, ou, na aba Acervo, o bloco ou a
+// família que está na lista do meio.
+export function itemAtivoDaBarra(aba: string, pilha?: PilhaNaBarra): string {
+  if (aba !== 'Acervo' || !pilha || pilha.nomes.length === 0) return `aba:${aba}`;
+  const { lista } = paineisDaPilha(pilha.nomes, pilha.indice);
+  const nome = pilha.nomes[lista];
+  const params = pilha.params[lista] ?? {};
+  if (nome === 'Prazos') return 'prazos';
+  if (nome === 'Documentos') {
+    if (typeof params.familia === 'string') return `familia:${params.familia}`;
+    if (params.vencendo === true) return 'vence';
+    return 'documentos';
+  }
+  return 'aba:Acervo';
+}

@@ -1,6 +1,6 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, SectionList, Pressable, StyleSheet, RefreshControl } from 'react-native';
-import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { listarPendencias, PendenciaRow } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
@@ -8,6 +8,8 @@ import { Desenho } from '../components/Desenhos';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
 import { TelaVazia } from '../components/TelaVazia';
+import { MaisNoTitulo } from '../components/MaisNoTitulo';
+import { marcaAberta, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
@@ -65,6 +67,7 @@ export function CentralScreen() {
       carregar();
     }, [carregar])
   );
+  useRecarregarAoMudar(carregar);
 
   const visiveis = useMemo(
     () => (soDaLei ? pendencias.filter((p) => p.tipo_prazo === 'legal') : pendencias),
@@ -74,6 +77,18 @@ export function CentralScreen() {
     () => separarEmGrupos(visiveis).map((g) => ({ grupo: g.grupo, data: g.itens })),
     [visiveis]
   );
+
+  // No computador (D3) a lista fica no meio e o prazo tocado abre à direita;
+  // sem nada aberto, abre o primeiro, pra o painel da direita nunca ficar vazio.
+  const painel = usePainelDaLista();
+  const focada = useIsFocused();
+  const primeiroId = secoes[0]?.data[0]?.id;
+  const abertoId =
+    painel?.aberto?.nome === 'PendenciaDetalhe' ? (painel.aberto.params?.id as string | undefined) : undefined;
+  // Só com a aba à vista: um navigate de uma aba escondida traria ela pra frente.
+  useEffect(() => {
+    if (focada && painel && !painel.aberto && primeiroId) navigation.navigate('PendenciaDetalhe', { id: primeiroId });
+  }, [focada, painel, primeiroId, navigation]);
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
@@ -87,7 +102,14 @@ export function CentralScreen() {
   ) : (
     <View style={styles.cabecalho}>
       <Text style={styles.data}>{hojePorExtenso()}</Text>
-      <Text style={styles.titulo}>Central</Text>
+      {painel ? (
+        <View style={styles.tituloComMais}>
+          <Text style={styles.titulo}>Central</Text>
+          <MaisNoTitulo rotulo="Marcar algo que aconteceu" aoTocar={() => navigation.navigate('OQueAconteceu')} />
+        </View>
+      ) : (
+        <Text style={styles.titulo}>Central</Text>
+      )}
       <Text style={styles.subtitulo}>{subtituloCentral(visiveis.length, passaram)}</Text>
     </View>
   );
@@ -138,13 +160,19 @@ export function CentralScreen() {
           const ultimo = index === section.data.length - 1;
           const deDocumento = ehValidadeDeDocumento(item);
           const titulo = tituloNaLinha(item);
+          const aberta = item.id === abertoId;
           return (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`${titulo}, ${dia.numero} ${dia.mes || dia.semana}`}
+              {...marcaAberta(painel ? aberta : undefined)}
               style={({ pressed }) => [styles.linha, pressed && styles.linhaApertada]}
               onPress={() => navigation.navigate('PendenciaDetalhe', { id: item.id })}
             >
+              {/* O prazo aberto à direita (computador): fundo noClaro, e o fio
+                  que vem de cima redesenhado por cima do fundo. */}
+              {aberta ? <View style={styles.fundoAberto} /> : null}
+              {aberta && index > 0 ? <View style={styles.fioDeCima} /> : null}
               {ultimo ? null : <View style={styles.fio} />}
               <View style={styles.dia}>
                 <Text style={styles.diaNumero}>{dia.numero}</Text>
@@ -169,7 +197,7 @@ export function CentralScreen() {
                 <View style={styles.meta}>
                   {deDocumento ? null : <BadgeTipoPrazo tipo={item.tipo_prazo} />}
                   <Text style={styles.fonte}>
-                    {deDocumento ? 'Documento guardado no Acervo' : semViuva(item.descricao ?? '')}
+                    {semViuva(deDocumento ? 'Documento guardado no Acervo' : (item.descricao ?? ''))}
                   </Text>
                 </View>
               </View>
@@ -181,7 +209,7 @@ export function CentralScreen() {
       {/* O + é a marca em ação (DESIGN.md seções 7 e 9): abre a grade "O que
           aconteceu?" (X1). Azul cheio, sem sombra, o único botão cheio da
           tela, com o + desenhado à mão em branco. Só na Central. */}
-      {soDaLei ? null : (
+      {soDaLei || painel ? null : (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Marcar algo que aconteceu"
@@ -203,6 +231,7 @@ const styles = StyleSheet.create({
   cabecalhoDentro: { paddingTop: 8 },
   data: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, letterSpacing: 0.2, marginBottom: 4 },
   titulo: tituloDeTela,
+  tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular, lineHeight: 20 },
   // Título do grupo (17/12/2026): Rubik 600 18, como os títulos de seção da
   // aba Acervo; nunca o rótulo miúdo em caixa alta espaçada.
@@ -231,6 +260,23 @@ const styles = StyleSheet.create({
     left: 24 + COLUNA_DATA + VAO + NO / 2,
     top: NO / 2,
     bottom: -NO / 2,
+    width: 1,
+    backgroundColor: cor.no,
+  },
+  fundoAberto: {
+    position: 'absolute',
+    left: 8,
+    right: 8,
+    top: -8,
+    bottom: 8,
+    borderRadius: 12,
+    backgroundColor: cor.noClaro,
+  },
+  fioDeCima: {
+    position: 'absolute',
+    left: 24 + COLUNA_DATA + VAO + NO / 2,
+    top: -8,
+    height: 8 + NO / 2,
     width: 1,
     backgroundColor: cor.no,
   },

@@ -18,6 +18,9 @@ import { DocumentoScreen } from '../screens/DocumentoScreen';
 import { OQueAconteceuScreen } from '../screens/OQueAconteceuScreen';
 import { MarcarEventoScreen } from '../screens/MarcarEventoScreen';
 import { RootStackParamList, TabParamList } from './types';
+import { createPilhaDividida, useComputador } from './PilhaDividida';
+import { BarraLateral } from './BarraLateral';
+import { LARGURA_MAXIMA_CONTEUDO } from '../logic/computador';
 import { cor, fonte } from '../theme/tokens';
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -26,6 +29,12 @@ const PilhaAcervo = createNativeStackNavigator<RootStackParamList>();
 const PilhaGuias = createNativeStackNavigator<RootStackParamList>();
 const PilhaFicha = createNativeStackNavigator<RootStackParamList>();
 const PilhaAjustes = createNativeStackNavigator<RootStackParamList>();
+// No computador (D3, 18/12/2026), Central, Acervo e Guias mostram a mesma pilha
+// em dois painéis: a lista no meio e o item aberto à direita
+// (navigation/PilhaDividida.tsx). As telas são as mesmas.
+const DivididaCentral = createPilhaDividida<RootStackParamList>();
+const DivididaAcervo = createPilhaDividida<RootStackParamList>();
+const DivididaGuias = createPilhaDividida<RootStackParamList>();
 
 type NomeAba = keyof TabParamList;
 
@@ -65,15 +74,16 @@ const semCabecalho = { headerShown: false };
 // Desde 17/12/2026 Documentos mora na aba Acervo; o Documento (um só) fica
 // também na Central, porque a pendência de validade e a grade do + abrem ele.
 function AbaCentral() {
+  const Navegador = useComputador() ? DivididaCentral.Navigator : PilhaCentral.Navigator;
   return (
-    <PilhaCentral.Navigator screenOptions={opcoesDaPilha}>
+    <Navegador screenOptions={opcoesDaPilha}>
       <PilhaCentral.Screen name="CentralInicio" component={CentralScreen} options={semCabecalho} />
       <PilhaCentral.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
       <PilhaCentral.Screen name="Documento" component={DocumentoScreen} />
       <PilhaCentral.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaCentral.Screen name="OQueAconteceu" component={OQueAconteceuScreen} />
       <PilhaCentral.Screen name="MarcarEvento" component={MarcarEventoScreen} />
-    </PilhaCentral.Navigator>
+    </Navegador>
   );
 }
 
@@ -81,8 +91,9 @@ function AbaCentral() {
 // só. Os blocos abrem Documentos (inteiro, por família ou o que vence em
 // breve) e os prazos da lei; a busca abre documento, guia e prazo.
 function AbaAcervo() {
+  const Navegador = useComputador() ? DivididaAcervo.Navigator : PilhaAcervo.Navigator;
   return (
-    <PilhaAcervo.Navigator screenOptions={opcoesDaPilha}>
+    <Navegador screenOptions={opcoesDaPilha}>
       <PilhaAcervo.Screen name="AcervoInicio" component={AcervoScreen} options={semCabecalho} />
       <PilhaAcervo.Screen name="Documentos" component={DocumentosScreen} />
       <PilhaAcervo.Screen name="Documento" component={DocumentoScreen} />
@@ -90,38 +101,54 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
       <PilhaAcervo.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaAcervo.Screen name="MarcarEvento" component={MarcarEventoScreen} />
-    </PilhaAcervo.Navigator>
+    </Navegador>
   );
 }
 
 function AbaGuias() {
+  const Navegador = useComputador() ? DivididaGuias.Navigator : PilhaGuias.Navigator;
   return (
-    <PilhaGuias.Navigator screenOptions={opcoesDaPilha}>
+    <Navegador screenOptions={opcoesDaPilha}>
       <PilhaGuias.Screen name="GuiasInicio" component={GuiasScreen} options={semCabecalho} />
       <PilhaGuias.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaGuias.Screen name="MarcarEvento" component={MarcarEventoScreen} />
-    </PilhaGuias.Navigator>
+    </Navegador>
   );
 }
 
 function AbaFicha() {
   return (
-    <PilhaFicha.Navigator screenOptions={opcoesDaPilha}>
-      <PilhaFicha.Screen name="FichaInicio" component={FichaEmergenciaScreen} options={semCabecalho} />
-    </PilhaFicha.Navigator>
+    <ConteudoLimitado>
+      <PilhaFicha.Navigator screenOptions={opcoesDaPilha}>
+        <PilhaFicha.Screen name="FichaInicio" component={FichaEmergenciaScreen} options={semCabecalho} />
+      </PilhaFicha.Navigator>
+    </ConteudoLimitado>
   );
 }
 
 function AbaAjustes() {
   return (
-    <PilhaAjustes.Navigator screenOptions={opcoesDaPilha}>
-      <PilhaAjustes.Screen name="AjustesInicio" component={AjustesScreen} options={semCabecalho} />
-      <PilhaAjustes.Screen
-        name="Sincronizacao"
-        component={SincronizacaoScreen}
-        options={{ title: 'Sincronização' }}
-      />
-    </PilhaAjustes.Navigator>
+    <ConteudoLimitado>
+      <PilhaAjustes.Navigator screenOptions={opcoesDaPilha}>
+        <PilhaAjustes.Screen name="AjustesInicio" component={AjustesScreen} options={semCabecalho} />
+        <PilhaAjustes.Screen
+          name="Sincronizacao"
+          component={SincronizacaoScreen}
+          options={{ title: 'Sincronização' }}
+        />
+      </PilhaAjustes.Navigator>
+    </ConteudoLimitado>
+  );
+}
+
+// Ficha e Ajustes não se dividem: no computador o conteúdo fica com até 760
+// de largura, no meio do espaço ao lado da barra, em vez de esticar a tela toda.
+function ConteudoLimitado({ children }: { children: React.ReactNode }) {
+  if (!useComputador()) return <>{children}</>;
+  return (
+    <View style={estilosAba.fundo}>
+      <View style={estilosAba.limitado}>{children}</View>
+    </View>
   );
 }
 
@@ -130,10 +157,14 @@ function AbaAjustes() {
 // (mapa de navegação de 24/11/2026: "Ajustes gerais" era só a aba Sync).
 // Desde 17/12/2026 são 5: a aba Acervo entrou em segundo, com a direção 2.
 function Abas() {
+  const computador = useComputador();
   return (
     <Tab.Navigator
+      // No computador, a barra lateral com o acervo (navigation/BarraLateral.tsx).
+      tabBar={computador ? (props) => <BarraLateral {...props} /> : undefined}
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarPosition: computador ? 'left' : 'bottom',
         tabBarActiveTintColor: cor.noEscuro,
         tabBarInactiveTintColor: cor.fraco,
         tabBarLabelStyle: { fontFamily: fonte.semiNegrito, fontSize: 11, lineHeight: 15, flexShrink: 0 },
@@ -172,6 +203,8 @@ function Abas() {
 const estilosAba = StyleSheet.create({
   pilula: { width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   pilulaAtiva: { backgroundColor: cor.noClaro },
+  fundo: { flex: 1, alignItems: 'center', backgroundColor: cor.papel },
+  limitado: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
 });
 
 const navegacaoRef = createNavigationContainerRef<TabParamList>();

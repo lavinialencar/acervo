@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
 import { DesenhoDocumento } from '../components/Desenhos';
 import { TelaVazia } from '../components/TelaVazia';
+import { MaisNoTitulo } from '../components/MaisNoTitulo';
+import { marcaAberta, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
@@ -57,6 +59,7 @@ export function DocumentosScreen() {
       carregar();
     }, [carregar])
   );
+  useRecarregarAoMudar(carregar);
 
   const daLista = useMemo(
     () =>
@@ -73,6 +76,16 @@ export function DocumentosScreen() {
     ? 'Validade nos próximos 30 dias, quando o Acervo avisa.'
     : 'Foto, PDF e validade, guardados só neste aparelho.';
 
+  // No computador (D3): o documento tocado abre à direita, e sem nada aberto
+  // abre o primeiro da lista.
+  const painel = usePainelDaLista();
+  const focada = useIsFocused();
+  const primeiroId = achados[0]?.id;
+  const abertoId = painel?.aberto?.nome === 'Documento' ? (painel.aberto.params?.id as string | undefined) : undefined;
+  useEffect(() => {
+    if (focada && painel && !painel.aberto && primeiroId) navigation.navigate('Documento', { id: primeiroId });
+  }, [focada, painel, primeiroId, navigation]);
+
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
   return (
@@ -84,7 +97,14 @@ export function DocumentosScreen() {
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={estilos.cabecalho}>
-            <Text style={estilos.titulo}>{titulo}</Text>
+            {painel ? (
+              <View style={estilos.tituloComMais}>
+                <Text style={estilos.titulo}>{titulo}</Text>
+                <MaisNoTitulo rotulo="Guardar documento" aoTocar={() => navigation.navigate('Documento', {})} />
+              </View>
+            ) : (
+              <Text style={estilos.titulo}>{titulo}</Text>
+            )}
             <Text style={estilos.subtitulo}>{semViuva(subtitulo)}</Text>
             {daLista.length > 0 ? (
               <TextInput
@@ -119,23 +139,26 @@ export function DocumentosScreen() {
           const validade = validadeNoCartao(item.validade);
           const qtd = item.arquivos.length;
           const tipo = item.tipoDocumento && item.tipoDocumento !== 'Outro' ? item.tipoDocumento : 'Documento';
+          const aberto = item.id === abertoId;
           return (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`${item.nome}, ${tipo}, ${validade}`}
+              {...marcaAberta(painel ? aberto : undefined)}
               style={({ pressed }) => [
                 estilos.cartao,
                 { backgroundColor: familia.fundo },
                 familia.contorno ? { borderWidth: 1, borderColor: familia.contorno } : null,
                 index > 0 && estilos.cartaoEmpilhado,
                 pressed && estilos.cartaoApertado,
+                aberto && estilos.cartaoAberto,
               ]}
               onPress={() => navigation.navigate('Documento', { id: item.id })}
             >
               <View style={estilos.faixa}>
                 <View style={estilos.faixaTexto}>
                   <Text style={estilos.tipo} numberOfLines={1}>
-                    {tipo.toUpperCase()}
+                    {tipo}
                   </Text>
                   <Text style={estilos.nome} numberOfLines={2}>
                     {semViuva(item.nome)}
@@ -155,15 +178,17 @@ export function DocumentosScreen() {
       />
 
       {/* O + desta tela guarda um documento novo (DESIGN.md seção 7: um por
-          tela, o único botão cheio). */}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Guardar documento"
-        style={({ pressed }) => [estilos.mais, pressed && { backgroundColor: cor.noEscuro }]}
-        onPress={() => navigation.navigate('Documento', {})}
-      >
-        <IconeMais corTraco={cor.papel} tamanho={30} />
-      </Pressable>
+          tela, o único botão cheio). No computador ele fica no título. */}
+      {painel ? null : (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Guardar documento"
+          style={({ pressed }) => [estilos.mais, pressed && { backgroundColor: cor.noEscuro }]}
+          onPress={() => navigation.navigate('Documento', {})}
+        >
+          <IconeMais corTraco={cor.papel} tamanho={30} />
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -173,6 +198,7 @@ const estilos = StyleSheet.create({
   lista: { paddingBottom: 104, flexGrow: 1 },
   cabecalho: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16 },
   titulo: tituloDeTela,
+  tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, lineHeight: 20 },
   busca: {
     marginTop: 16,
@@ -199,9 +225,12 @@ const estilos = StyleSheet.create({
   // só a faixa de cima dele.
   cartaoEmpilhado: { marginTop: FAIXA_A_VISTA - ALTURA_CARTAO },
   cartaoApertado: { opacity: 0.92 },
+  // O documento aberto à direita (computador): contorno azul, como a
+  // sugestão de guia na busca.
+  cartaoAberto: { borderWidth: 2, borderColor: cor.no },
   faixa: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, minHeight: FAIXA_A_VISTA - 28 },
   faixaTexto: { flex: 1 },
-  tipo: { fontSize: 10.5, fontFamily: fonte.negrito, letterSpacing: 1.1, color: cor.tinta2 },
+  tipo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta2 },
   nome: { fontSize: 17, fontFamily: fonte.negrito, color: cor.tinta, marginTop: 4, lineHeight: 22 },
   validade: {
     fontSize: 13,
