@@ -24,6 +24,9 @@
       html, body { height: 100%; margin: 0; background: #FFFFFF; }
       body { overflow: hidden; }
       #root { display: flex; height: 100%; flex: 1; }
+      /* Foco do teclado (19/12/2026, parte 97): anel de 2 px em no-escuro, só
+         quando se navega pelo teclado; o padrão do navegador era 1 px. */
+      [role="button"]:focus-visible, [role="link"]:focus-visible, [role="tab"]:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #2D3980; outline-offset: 2px; }
       /* Entre 800 e 1177 px o app fica numa coluna de 760 px no meio da tela, com a linha do card dos
          lados: com a largura toda, a lista de guias virava linha de 1.400 px, difícil de ler. De 1178 px
          pra cima (LARGURA_COMPUTADOR em src/logic/computador.ts) ele usa a tela toda, com a barra

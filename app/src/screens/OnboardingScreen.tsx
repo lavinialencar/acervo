@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet, Linking, Image, Platform, useWindowD
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Desenho } from '../components/Desenhos';
 import { Simbolo } from '../components/Simbolo';
+import { IconeVoltar } from '../components/Icones';
 import { lerConfig } from '../db';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
@@ -16,11 +17,15 @@ import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte } from '../the
 // Desde 01/12/2026, a primeira entrada da camada "Cartões com Traço"
 // (DESIGN.md seção 7, M5): desenho grande em cima, título em Rubik 600 30
 // alinhado à esquerda, uma frase, os pontos de progresso, o botão de contorno
-// e "Pular". A primeira tela usa o texto da tela final aprovada.
+// e "Pular". A primeira tela usava o texto da tela final aprovada; desde
+// 19/12/2026 (parte 97) a frase "Os prazos da vida adulta..." fica só na capa,
+// e o primeiro passo começa pela ação, com a frase que já estava embaixo.
 const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
   {
-    titulo: 'Os prazos da vida adulta, com a lei de cada um.',
-    texto: 'Marque o que aconteceu. O Acervo mostra o que fazer, até quando e onde está escrito.',
+    // "o que aconteceu." colado à mão (e sem semViuva, ver tituloDoPasso): no
+    // celular a linha partia em "Marque o / que aconteceu."
+    titulo: 'Marque o\u00A0que\u00A0aconteceu.',
+    texto: 'O Acervo mostra o que fazer, até quando e onde está escrito.',
     desenho: 'calendario',
   },
   {
@@ -168,13 +173,37 @@ const estiloCapa = StyleSheet.create({
   pe: { fontSize: 12, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
 });
 
+// Título que já vem com as palavras coladas à mão (espaço que não quebra) fica
+// como está; o semViuva colaria também o espaço que sobrou e a palavra partiria
+// no meio ("acontece / u.").
+function tituloDoPasso(titulo: string): string {
+  return titulo.includes('\u00A0') ? titulo : semViuva(titulo);
+}
+
 export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   const [naCapa, setNaCapa] = useState(true);
   const [passo, setPasso] = useState(0);
   const ultimo = passo === PASSOS.length - 1;
   const atual = PASSOS[passo];
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const largo = Platform.OS === 'web' && ehComputador(width);
+  // O desenho do passo ocupa metade do painel (que cresce com a tela) e nunca
+  // fica menor que no celular.
+  const tamanhoDesenho = Math.max(200, Math.round(Math.min(width - 568, height - 48) * 0.5));
+  const voltar = () => (passo === 0 ? setNaCapa(true) : setPasso((p) => p - 1));
+  // Seta de voltar no alto, como a do cabeçalho do resto do app (os passos
+  // ficam fora da navegação): do primeiro passo volta pra capa, dos outros pro
+  // anterior.
+  const botaoVoltar = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Voltar"
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [styles.voltar, (pressed || hovered) && styles.voltarApertado]}
+      onPress={voltar}
+    >
+      <IconeVoltar corTraco={cor.tinta} tamanho={26} />
+    </Pressable>
+  );
 
   if (naCapa) return <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />;
 
@@ -185,12 +214,13 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
     return (
       <View style={[estiloCapa.container, estiloCapa.containerLargo]}>
         <View style={estiloCapa.colunaTexto}>
-          <Text style={styles.titulo}>{semViuva(atual.titulo)}</Text>
+          {botaoVoltar}
+          <Text style={styles.titulo}>{tituloDoPasso(atual.titulo)}</Text>
           <Text style={[styles.texto, styles.textoLargo]}>{semViuva(atual.texto)}</Text>
           <View style={[styles.rodape, styles.rodapeLargo]}>{rodape()}</View>
         </View>
         <View style={[estiloCapa.imagem, estiloCapa.imagemLarga, styles.painelDesenho]}>
-          <Desenho nome={atual.desenho} tamanho={420} />
+          <Desenho nome={atual.desenho} tamanho={tamanhoDesenho} />
         </View>
       </View>
     );
@@ -198,11 +228,12 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
 
   return (
     <View style={styles.container}>
+      {botaoVoltar}
       <View style={styles.conteudo}>
         <View style={styles.desenho}>
           <Desenho nome={atual.desenho} tamanho={200} />
         </View>
-        <Text style={styles.titulo}>{semViuva(atual.titulo)}</Text>
+        <Text style={styles.titulo}>{tituloDoPasso(atual.titulo)}</Text>
         <Text style={styles.texto}>{semViuva(atual.texto)}</Text>
       </View>
 
@@ -217,13 +248,20 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
           {PASSOS.map((_, i) => (
             <View key={i} style={[styles.ponto, i === passo && styles.pontoAtivo]} />
           ))}
+          <Text style={styles.pontosTexto}>{`${passo + 1} de ${PASSOS.length}`}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
-          style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [styles.botao, (pressed || hovered) && botaoApertado]}
+          style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) =>
+            ultimo
+              ? [estiloCapa.botaoCheio, (pressed || hovered) && estiloCapa.botaoCheioApertado]
+              : [styles.botao, (pressed || hovered) && botaoApertado]
+          }
           onPress={() => (ultimo ? onConcluir() : setPasso((p) => p + 1))}
         >
-          <Text style={styles.botaoTexto}>{ultimo ? 'Começar' : 'Continuar'}</Text>
+          {/* O Começar do último passo é o mesmo botão cheio da capa (parte 97):
+              mesmo rótulo e mesma ação, mesma cara. Continuar segue secundário. */}
+          <Text style={ultimo ? estiloCapa.botaoCheioTexto : styles.botaoTexto}>{ultimo ? 'Começar' : 'Continuar'}</Text>
         </Pressable>
         {!ultimo ? (
           <Pressable accessibilityRole="button" style={styles.pular} onPress={onConcluir}>
@@ -238,13 +276,18 @@ export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 56, paddingBottom: 32 },
+  // A seta de voltar (44 de altura) entra no alto: 12 + 44 dá os mesmos 56 de
+  // antes. O -18 alinha o traço da seta com o começo do texto.
+  container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 32 },
+  voltar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginLeft: -18 },
+  voltarApertado: { backgroundColor: cor.fosco },
   conteudo: { flex: 1, justifyContent: 'center', gap: 14 },
   desenho: { marginLeft: -10, marginBottom: 6 },
   titulo: { fontSize: 30, lineHeight: 33, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5 },
   texto: { fontSize: 16, lineHeight: 24, fontFamily: fonte.regular, color: cor.tinta2, maxWidth: 340 },
   rodape: { gap: 12 },
-  pontos: { flexDirection: 'row', gap: 6, marginBottom: 6 },
+  pontos: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },
+  pontosTexto: { marginLeft: 4, fontSize: 13, lineHeight: 16, fontFamily: fonte.regular, color: cor.fraco },
   ponto: { width: 6, height: 6, borderRadius: 3, backgroundColor: cor.linha },
   pontoAtivo: { width: 18, backgroundColor: cor.no },
   botao: botaoPadrao,
