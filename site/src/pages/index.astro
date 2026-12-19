@@ -148,7 +148,6 @@ const dados = [
         <a class="botao p-prova" href="/como-fazemos#nao-faz">O que o Acervo não faz<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
       </li>
     </ul>
-    <a class="botao prova-bt" href="/como-fazemos">Como a gente confere cada guia<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
   </section>
 
   <BlocoApp />
@@ -452,11 +451,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .p-txt p b{color:var(--tinta)}
 /* o número das páginas abertas no tamanho do texto, só em azul (pedido dela: "ele pode ter o tamanho normal") */
 .p-txt .p-n{color:var(--no)}
-/* os 3 links viram o botão secundário pequeno do DESIGN.md (seção 7: dentro de cartão, altura 30 a 36), com a seta do
-   "Como a gente confere cada guia" no lugar do visto ("um botãozinho mais agradável"); nenhum vira principal */
+/* os 3 links viram o botão secundário pequeno do DESIGN.md (seção 7: dentro de cartão, altura 30 a 36), com seta no
+   lugar do visto ("um botãozinho mais agradável"); nenhum vira principal. O botão solto "Como a gente confere cada
+   guia" embaixo do cartão saiu em 19/12/2026 (parte 95, "tira esse"); a página segue ligada pelo "O que o Acervo não
+   faz", pelo /sobre e pelo pé */
 .p-prova{justify-self:start;min-height:36px;padding:0 14px;gap:8px;font-size:14.5px;white-space:nowrap}
 .p-prova svg{width:18px;height:18px}
-.prova-bt{margin-top:24px}
 
 /* chamada pro app: components/BlocoApp.astro (o mesmo bloco fecha o guia desde 05/12/2026) */
 
@@ -493,6 +493,5 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .p-quadro{width:84px;height:84px;grid-row:auto}
   .p-txt,.promessas .p-prova{grid-column:1}
   .p-txt p{font-size:16.5px}
-  .prova-bt{width:100%;justify-content:space-between}
 }
 </style>
