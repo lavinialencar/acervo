@@ -1106,6 +1106,15 @@ Ela pediu "mas eu quero nota 30 de 32 irmao" depois da crítica de design da cap
 6. **No computador o desenho do passo cresce com o painel:** metade do lado menor do painel (426 px a 1440, 516 a 1920), nunca menor que os 200 do celular.
 7. **Conferido:** tipos sem erro, 283 testes em UTC e em Belém. A 360, 390, 1000, 1178, 1440 e 1920 px, os 3 passos sem erro no console e sem palavra partida; a seta volta do passo 2 pro 1 e do 1 pra capa; no Tab o anel aparece em Começar, Como funciona e Privacidade. A capa ficou igual pixel a pixel à de antes a 390 e 1440. Crítica de novo: 30 de 32.
 
+## 19/12/2026, parte 99: "Como funciona" nos Ajustes
+
+Ela pediu "põe o Como funciona nos Ajustes". Era o que faltava na crítica de design da parte 97: quem apertava Pular na primeira abertura não tinha como rever os 3 passos.
+1. **Onde:** uma linha "Como funciona" no grupo do Sobre o Acervo, em cima dele, com o desenho do documento (o do passo "Prazo com fonte"), a frase "O que o Acervo faz, em 3 telas" e o "›", porque abre outra tela.
+2. **Como abre:** os mesmos 3 passos da primeira abertura, por cima do app e na tela inteira (Modal). No computador ficam as duas colunas da capa; numa tela da pilha eles cairiam dentro de uma coluna da navegação, onde as duas colunas não cabem. Entre 800 e 1177 px ficam na mesma coluna de 760 do resto do app.
+3. **O que muda nos passos quando abrem dos Ajustes:** a seta do primeiro passo volta pros Ajustes, o "Pular" vira "Fechar", o Esc também fecha, e o último botão diz "Entendi" em vez de "Começar", porque a pessoa já começou. O foco do teclado fica preso nos passos e volta pra linha ao fechar.
+4. **Celular:** os passos passaram a somar a área da câmera e da barra do sistema no alto e embaixo. No navegador essa área é zero, e a primeira abertura ficou igual pixel a pixel.
+5. **Conferido:** tipos sem erro, 283 testes em UTC e em Belém. A 390, 1000 e 1440 px: abre pela linha, fecha pela seta, pelo Esc e pelo Entendi, sem erro no console. Capa e passos da primeira abertura iguais pixel a pixel aos da main.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Linking, Platform, ScrollView } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Linking, Platform, ScrollView, Modal, useWindowDimensions } from 'react-native';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
@@ -16,6 +16,8 @@ import { textoCopiaImportada, textoCopiaPronta } from '../logic/resumoCopia';
 import { aplicarCopia } from '../logic/copia';
 import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
+import { ComoFunciona } from './OnboardingScreen';
+import { ehComputador } from '../logic/computador';
 import { NavegacaoAba } from '../navigation/types';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { botaoApertado, botaoPequeno, botaoPequenoTexto, cor, fonte, tituloDeTela } from '../theme/tokens';
@@ -37,11 +39,33 @@ import { botaoApertado, botaoPequeno, botaoPequenoTexto, cor, fonte, tituloDeTel
 // em cima de "Sobre o Acervo" sai, e o valor do calendário diz "por vir".
 const NO_NAVEGADOR = Platform.OS === 'web';
 
+// "Como funciona" nos Ajustes (19/12/2026, parte 99, pedido dela "põe o Como
+// funciona nos Ajustes"): quem apertou Pular na primeira abertura não tinha
+// como rever os 3 passos. Eles abrem por cima do app, na tela inteira, como na
+// primeira abertura (no computador, as duas colunas da capa); dentro de uma
+// coluna da navegação as duas colunas não caberiam. Por isso Modal e não uma
+// tela da pilha. Entre 800 e 1177 px o navegador mostra o app numa coluna de
+// 760 (index.html), e os passos ficam nessa mesma coluna.
+function ComoFuncionaPorCima({ visivel, aoFechar }: { visivel: boolean; aoFechar: () => void }) {
+  const { width } = useWindowDimensions();
+  const naColuna = NO_NAVEGADOR && width >= 800 && !ehComputador(width);
+  return (
+    <Modal visible={visivel} animationType="fade" onRequestClose={aoFechar}>
+      <View style={[styles.porCima, naColuna && styles.porCimaFundo]}>
+        <View style={[styles.porCima, naColuna && styles.porCimaColuna]}>
+          <ComoFunciona revendo onSair={aoFechar} onConcluir={aoFechar} />
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 export function AjustesScreen() {
   const navigation = useNavigation<NavegacaoAba<'Ajustes'>>();
   const [exportando, setExportando] = useState(false);
   const [ultimaCopia, setUltimaCopia] = useState<string | null>(null);
   const [contagem, setContagem] = useState({ prazos: 0, documentos: 0, noCalendario: 0 });
+  const [vendoComoFunciona, setVendoComoFunciona] = useState(false);
 
   // Cada vez que a aba aparece: quando foi a última cópia e quanto tem
   // guardado, pras frases e os valores das linhas dizerem a verdade
@@ -197,11 +221,19 @@ export function AjustesScreen() {
       </Grupo>
 
       {/* Sobre sem título de grupo: "Sobre" em cima de "Sobre o Acervo"
-          repetia a palavra só pra todo grupo ter título. */}
+          repetia a palavra só pra todo grupo ter título. "Como funciona"
+          entra em cima dele (parte 99), com o desenho do documento, o mesmo do
+          passo "Prazo com fonte", e o "›" porque abre outra tela. */}
       <View style={styles.respiro}>
         <Grupo>
           <Linha
             primeira
+            icone={<Desenho nome="documento" tamanho={30} />}
+            titulo="Como funciona"
+            frase="O que o Acervo faz, em 3 telas"
+            aoTocar={() => setVendoComoFunciona(true)}
+          />
+          <Linha
             icone={<Simbolo tamanho={30} />}
             titulo="Sobre o Acervo"
             // Hífen que não quebra (U+2011): com o valor à direita, a 360 px
@@ -230,6 +262,7 @@ export function AjustesScreen() {
           />
         </Grupo>
       </View>
+      <ComoFuncionaPorCima visivel={vendoComoFunciona} aoFechar={() => setVendoComoFunciona(false)} />
     </ScrollView>
   );
 }
@@ -259,4 +292,8 @@ const styles = StyleSheet.create({
   miniBotaoApertado: botaoApertado,
   miniBotaoTexto: { ...botaoPequenoTexto, fontSize: 14 },
   respiro: { marginTop: 28 },
+  porCima: { flex: 1, backgroundColor: cor.papel },
+  // As mesmas cores da coluna do index.html: `fosco` dos lados, `linha` na borda.
+  porCimaFundo: { backgroundColor: cor.fosco },
+  porCimaColuna: { width: '100%', maxWidth: 760, alignSelf: 'center', borderLeftWidth: 1, borderRightWidth: 1, borderColor: cor.linha },
 });
