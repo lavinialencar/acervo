@@ -219,6 +219,25 @@ function abrirPendenciaDoAviso(resposta: Notifications.NotificationResponse | nu
   else setTimeout(ir, 300);
 }
 
+// Nome da aba do navegador (19/12/2026, pedido dela "arrume este nome aqui"). As
+// telas de dentro têm título vazio (o título fica na própria tela), e o
+// React Navigation punha esse vazio na aba: o navegador mostrava o endereço,
+// "app.acervodocs.com". Agora é a parte do app e o nome, "Central · Acervo"; na
+// aba Acervo, só "Acervo". Nunca o nome de um documento ou de uma pendência,
+// que ficaria no histórico do navegador.
+function tituloDaAba(aba: string | undefined): string {
+  const parte = aba ? ROTULO[aba as NomeAba] : undefined;
+  return parte && parte !== 'Acervo' ? `${parte} · Acervo` : 'Acervo';
+}
+
+const tituloDoNavegador = {
+  formatter: () => {
+    if (!navegacaoRef.isReady()) return 'Acervo';
+    const raiz = navegacaoRef.getRootState();
+    return tituloDaAba(raiz?.routes[raiz.index ?? 0]?.name);
+  },
+};
+
 export function Navegacao() {
   useEffect(() => {
     if (Platform.OS === 'web') return;
@@ -228,7 +247,7 @@ export function Navegacao() {
   }, []);
 
   return (
-    <NavigationContainer ref={navegacaoRef}>
+    <NavigationContainer ref={navegacaoRef} documentTitle={tituloDoNavegador}>
       <Abas />
     </NavigationContainer>
   );

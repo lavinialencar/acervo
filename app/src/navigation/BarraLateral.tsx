@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CommonActions, type NavigationState, type PartialState } from '@react-navigation/native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
@@ -15,8 +15,10 @@ import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from 
 import { Simbolo } from '../components/Simbolo';
 import { documentosPorFamilia, guiasAbertos, resumoDoAcervo, ROTULO_FAMILIA } from '../logic/acervo';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
-import { itemAtivoDaBarra, LARGURA_BARRA } from '../logic/computador';
+import { itemAtivoDaBarra, limitesDasLarguras } from '../logic/computador';
 import { cor, corFamiliaDocumento, fonte } from '../theme/tokens';
+import { Divisoria } from './Divisoria';
+import { escolherLargura, useLarguras } from './larguras';
 
 // Barra lateral do computador (direção D3, 18/12/2026): no lugar da barra de
 // abas de baixo, as cinco abas com o nome e, embaixo, o acervo da pessoa (os
@@ -55,6 +57,9 @@ function pilhaDaAba(pilha: Pilha) {
 
 export function BarraLateral({ state, navigation }: BottomTabBarProps) {
   const [dados, setDados] = useState<Dados | null>(null);
+  // Largura da barra: a que a pessoa arrastou, ou 248 (navigation/larguras.ts).
+  const larguras = useLarguras();
+  const limites = limitesDasLarguras(larguras, useWindowDimensions().width).barra;
 
   const carregar = useCallback(async () => {
     try {
@@ -94,7 +99,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
     navigation.navigate('Acervo', { screen, params, initial: false });
 
   return (
-    <View style={estilos.barra} accessibilityRole="navigation">
+    <View style={[estilos.barra, { width: larguras.barra }]} accessibilityRole="navigation">
       <ScrollView contentContainerStyle={estilos.conteudo}>
         <View style={estilos.marca}>
           <Simbolo tamanho={28} />
@@ -185,6 +190,15 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
           </>
         ) : null}
       </ScrollView>
+      <Divisoria
+        rotulo="Largura da barra"
+        valor={larguras.barra}
+        minimo={limites.minimo}
+        maximo={limites.maximo}
+        aoArrastar={(v) => escolherLargura('barra', v, false)}
+        aoSoltar={(v) => escolherLargura('barra', v, true)}
+        aoPadrao={() => escolherLargura('barra', undefined, true)}
+      />
     </View>
   );
 }
@@ -263,11 +277,12 @@ function Amostra({ familia }: { familia: FamiliaDocumento }) {
 }
 
 const estilos = StyleSheet.create({
+  // zIndex pra área de pegar da Divisoria passar por cima da lista ao lado.
   barra: {
-    width: LARGURA_BARRA,
     backgroundColor: cor.card,
     borderRightWidth: 1,
     borderRightColor: cor.linha,
+    zIndex: 1,
   },
   conteudo: { paddingHorizontal: 12, paddingTop: 20, paddingBottom: 24 },
   marca: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingTop: 2, paddingBottom: 22 },

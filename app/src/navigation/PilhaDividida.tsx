@@ -7,6 +7,7 @@ import {
   createNavigatorFactory,
   StackActions,
   StackRouter,
+  useIsFocused,
   useNavigationBuilder,
   type EventArg,
   type NavigatorTypeBagBase,
@@ -27,12 +28,14 @@ import { HeaderBackButton } from '@react-navigation/elements';
 import { aoMudarDados } from '../db/mudancas';
 import {
   ehComputador,
-  larguraDaLista,
   LARGURA_MAXIMA_CONTEUDO,
+  limitesDasLarguras,
   paineisDaPilha,
   telasQueFicam,
 } from '../logic/computador';
 import { cor, fonte } from '../theme/tokens';
+import { Divisoria } from './Divisoria';
+import { escolherLargura, useLarguras } from './larguras';
 
 // Pilha dividida (direção D3, 18/12/2026): a mesma pilha de telas de cada aba,
 // mostrada em dois painéis no computador. A lista fica no meio e a tela de cima
@@ -137,6 +140,12 @@ function PilhaDivididaNavigator({
     screenLayout,
   });
   const { width } = useWindowDimensions();
+  // Largura da lista: a que a pessoa arrastou, ou a conta de larguraDaLista.
+  const larguras = useLarguras();
+  const limites = limitesDasLarguras(larguras, width).lista;
+  // As abas que não estão na frente continuam montadas: a divisória delas sai
+  // do Tab do teclado e não responde a tecla.
+  const abaNaFrente = useIsFocused();
 
   // Tocar de novo na aba volta pro começo dela, como na pilha do celular.
   useEffect(() => {
@@ -176,13 +185,23 @@ function PilhaDivididaNavigator({
 
   return render(
     <View style={estilos.linha}>
-      <View style={[estilos.lista, { width: larguraDaLista(width) }]}>
+      <View style={[estilos.lista, { width: larguras.lista }]}>
         {lista > 0 ? (
           <Topo aoVoltar={() => voltarPara(lista - 1)} titulo={descriptors[rotaLista.key].options.title} />
         ) : null}
         <View style={estilos.tela}>
           <PainelContexto.Provider value={painelDaLista}>{descriptors[rotaLista.key].render()}</PainelContexto.Provider>
         </View>
+        <Divisoria
+          ativa={abaNaFrente}
+          rotulo="Largura da lista"
+          valor={larguras.lista}
+          minimo={limites.minimo}
+          maximo={limites.maximo}
+          aoArrastar={(v) => escolherLargura('lista', v, false)}
+          aoSoltar={(v) => escolherLargura('lista', v, true)}
+          aoPadrao={() => escolherLargura('lista', undefined, true)}
+        />
       </View>
       <View style={estilos.detalhe}>
         {rotaDetalhe && detalhe !== null ? (
@@ -225,7 +244,8 @@ function Topo({ aoVoltar, titulo }: { aoVoltar?: () => void; titulo?: string }) 
 
 const estilos = StyleSheet.create({
   linha: { flex: 1, flexDirection: 'row', backgroundColor: cor.papel },
-  lista: { borderRightWidth: 1, borderRightColor: cor.linha },
+  // zIndex pra área de pegar da Divisoria passar por cima do item aberto.
+  lista: { borderRightWidth: 1, borderRightColor: cor.linha, zIndex: 1 },
   tela: { flex: 1 },
   // O item aberto fica no meio do painel da direita, com até 760 de largura.
   detalhe: { flex: 1, alignItems: 'center' },
