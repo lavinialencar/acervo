@@ -19,6 +19,9 @@ img,svg{max-width:100%}
 a{color:var(--no-escuro);text-underline-offset:.18em;text-decoration-thickness:1.5px}
 a:hover{color:var(--tinta)}
 :focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:6px}
+/* elemento que só recebe foco por script ou pelo "Pular para o conteúdo" (o <main> e o título do resultado do Tenho direito?)
+   não ganha contorno: clicar num texto e rolar com a seta acendia um traço azul de 3px no fim de toda página (21/12/2026) */
+[tabindex="-1"]:focus{outline:none}
 h1,h2,h3,h4{margin:0;letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
 /* título em Rubik 600 em todo o site (V2): vale por cima do peso que cada página escolheu */
 h1,h2,h3{font-family:var(--ft)!important;font-weight:600!important}
