@@ -226,16 +226,14 @@ test("rota /api/tenho-direito/visto: grava só dia e evento, nunca lê o corpo, 
   const r = await visto(ctx(pedidoComCorpo));
   await Promise.all(espera);
   assert.equal(r.status, 204);
-  assert.equal(r.headers.get("x-contagem"), null);
   assert.equal(gravado.length, 1);
   assert.equal(gravado[0][0], SQL_EVENTO);
   assert.equal(gravado[0][1].length, 2);
   assert.equal(gravado[0][1][1], EVENTO_RESULTADO);
   assert.match(gravado[0][1][0], /^\d{4}-\d{2}-\d{2}$/);
-  // robô: 204 também, nada gravado; na prévia o cabeçalho diz que não contou
-  const r2 = await visto(ctx(beacon({ "user-agent": "curl/8.7.1" }), { CONTAGEM_DEPURAR: "1" }));
+  // robô: 204 também, nada gravado
+  const r2 = await visto(ctx(beacon({ "user-agent": "curl/8.7.1" })));
   assert.equal(r2.status, 204);
-  assert.equal(r2.headers.get("x-contagem"), "nao");
   assert.equal(gravado.length, 1);
   // banco fora do ar não derruba a resposta
   const quebrado = { prepare: () => { throw new Error("D1 fora"); } };

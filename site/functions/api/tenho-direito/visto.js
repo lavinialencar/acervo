@@ -10,8 +10,8 @@ export async function onRequestPost(ctx) {
     const banco = ctx.env.VISITAS;
     const e = banco ? resultadoVisto(ctx.request) : null;
     if (e) ctx.waitUntil(banco.prepare(SQL_EVENTO).bind(e.dia, e.evento).run().catch(() => {}));
-    // Só na prévia (CONTAGEM_DEPURAR em env.preview do wrangler.toml), igual ao _middleware.js
-    if (ctx.env.CONTAGEM_DEPURAR === "1") resposta.headers.set("x-contagem", e ? `${e.evento} ${e.dia}` : "nao");
+    // Sem cabeçalho x-contagem aqui: na prévia o _middleware.js reescreve esse cabeçalho em toda resposta. Pra conferir,
+    // ler a tabela eventos do banco da prévia (node scripts/visitas.mjs 1 --previa).
   } catch {
     // a pessoa já viu o resultado; a contagem perde este e segue
   }
