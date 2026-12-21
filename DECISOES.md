@@ -1251,16 +1251,16 @@ Conferido no ar: site a 360, 390, 1000, 1181 e 1440, app a 390, 800, 1000, 1177,
 4. **Onde mudou:** /app (pergunta "Quanto custa?" e cartão da sincronização), /privacidade, `docs/loja/` (descrição das lojas, código de acesso e lançamento). No app, o preço vem da loja; nenhum produto foi criado na Hotmart nem nas lojas ainda, então não há preço a trocar lá.
 
 ## 21/12/2026, parte 113: o Acervo vira o arquivo da vida, de pessoas e pets
-Decisão dela, por voz: tudo da vida burocrática da pessoa e do pet num lugar só, digital, pra acabar com o papel. "A pessoa não se preocupa com mais nada, a não ser abrir o acervo e ter tudo lá." Ela mandou fazer todos os caminhos.
-1. **Pet como membro da família:** documentos (RG Animal do SinPatinhas, carteira de vacina, plano de saúde) e QR code pra coleira. O modelo de dados já tem o perfil "pet" desde outubro; falta a tela.
+Decisão dela: tudo da vida burocrática da pessoa e do pet num lugar só, digital, pra acabar com o papel. "A pessoa não se preocupa com mais nada, a não ser abrir o acervo e ter tudo lá." Ela mandou fazer todos os caminhos.
+1. **Pet como membro da família:** documentos (RG Animal do SinPatinhas, carteira de vacina, plano de saúde) e QR code pra coleira. O modelo de dados já tem o perfil "pet" desde 18/11; falta a tela.
 2. **Ficha de saúde por pessoa e por pet**, além da ficha de emergência: alergias, condições, implantes com os dados que o profissional pede, cirurgias com data, remédios em uso e os que já foram tomados, com o que funcionou. Uma linha do tempo da saúde, sem consultas, que vai pro médico em um toque. Hoje a ficha de emergência é uma só por aparelho; vai precisar ser uma por perfil.
 3. **Carteira de vacina** pra pessoa e pet, mesmo com app parecido no mercado: o que eles fazem bem vira referência de tela, no estilo do Acervo.
 4. **Papel da casa:** contas pagas mês a mês com a data do pagamento, notas fiscais e contratos com aviso de vencimento.
 5. **Importar muitos arquivos de uma vez,** com o Acervo separando cada um e a pessoa confirmando. Retoma os redutores de atrito de 05/10 (OCR com tela de confirmação, QR, boleto e nota).
 6. **Descobrir o que a pessoa nem sabe** com o que é aberto na internet: quantas multas levou no ano, processos, pendências na Receita.
-7. **Guia pra cada tema no site,** que ensina e também traz busca.
+7. **Guia pra cada tema no site,** que ensina e traz gente pela busca do Google.
 
-Continuam valendo as regras de 05/10: dado de saúde fica no aparelho; o Acervo não vira controle financeiro (a conta paga é comprovante guardado, sem total de gastos); registro, nunca conselho. A "largura fechada em 17 áreas" se abre por decisão dela. Próximo passo: pesquisa de concorrentes e de dados abertos, depois um painel numerado de telas pra ela escolher, e só então a construção por fases.
+Continuam valendo duas regras de 05/10: dado de saúde fica no aparelho, e o Acervo não vira controle financeiro (a conta paga é comprovante guardado, sem total de gastos). Remédio e saúde entram como registro da pessoa, nunca como conselho. A "largura fechada em 17 áreas" se abre por decisão dela. Próximo passo: pesquisa de concorrentes e de dados abertos, depois um painel numerado de telas pra ela escolher, e só então a construção por fases.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
