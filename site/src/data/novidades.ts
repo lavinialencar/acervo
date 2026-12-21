@@ -9,6 +9,30 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-21", tipo: "novo",
+    slug: "guia-novo-feriados-nacionais-2027",
+    titulo: "Guia novo: feriados nacionais de 2027",
+    resumo: "As 9 datas fixas da lei, com o dia da semana, e a regra da Paixão, do Carnaval e de Corpus Christi.",
+    texto: "As leis federais marcam 9 feriados nacionais de data fixa. Em 2027, 6 caem de segunda a sexta e 3 no sábado: 1º de maio, 20 de novembro e 25 de dezembro. O guia novo traz a data e o dia da semana de cada um, o que a lei diz da Sexta-feira da Paixão (26 de março), do Carnaval (8 e 9 de fevereiro) e de Corpus Christi (27 de maio), quem pode criar feriado no estado e na cidade e o que a Lei 605/1949 diz de quem trabalha no feriado. A lista de pontos facultativos do governo federal de 2027 não achamos publicada até 21/12/2026.",
+    guias: ["feriados-nacionais-2027"],
+  },
+  {
+    data: "2026-12-21", tipo: "novo",
+    slug: "guia-novo-calendario-do-inss-2027",
+    titulo: "Guia novo: calendário de pagamento do INSS 2027",
+    resumo: "O benefício de janeiro começa a cair em 25/01 pra quem recebe até um salário mínimo e em 01/02 pra quem recebe mais, conforme o final.",
+    texto: "O INSS publicou em 08/12/2026 as datas de pagamento de 2027. Até um salário mínimo, cada final do número do benefício tem uma data, e o benefício de janeiro cai de 25/01 a 05/02/2027. Acima do salário mínimo, dois finais recebem no mesmo dia, de 01/02 a 05/02/2027. O guia novo traz a tabela de cada final, do benefício de dezembro de 2026 ao de dezembro de 2027, e o que a lei diz do reajuste, que não tinha índice publicado até 21/12/2026.",
+    guias: ["calendario-inss-2027-pagamento"],
+  },
+  {
+    data: "2026-12-21", tipo: "novo",
+    slug: "guia-novo-lista-de-material-escolar",
+    titulo: "Guia novo: lista de material escolar e matrícula",
+    resumo: "Material de uso coletivo não pode ser cobrado à parte, o valor é divulgado 45 dias antes do fim da matrícula e o reajuste é anual.",
+    texto: "A Lei 9.870/1999 proíbe a escola de obrigar a família a pagar a mais ou a levar material escolar de uso coletivo: esse custo tem de entrar no valor da anuidade. O guia novo junta o que o Procon de São Paulo cita (papel higiênico e produtos de limpeza, loja e marca que a escola não pode determinar), o prazo de 45 dias pra escola divulgar a proposta de contrato e o valor, o limite de um reajuste por ano, os 5 anos do modelo do uniforme e o que a escola não pode fazer quando a mensalidade atrasa.",
+    guias: ["lista-de-material-escolar-e-matricula"],
+  },
+  {
     data: "2026-12-14", tipo: "prazo",
     slug: "pis-2027-calendario-do-abono-salarial",
     titulo: "Calendário do PIS 2027: abono começa em 15 de fevereiro",

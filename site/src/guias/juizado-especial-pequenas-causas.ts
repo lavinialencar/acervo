@@ -339,5 +339,5 @@ export const guia: GuiaSite = {
     "Se os 15 dias da sessão de conciliação contam em dias úteis.",
     "Valor do preparo do recurso: cada tribunal tem a sua tabela.",
   ],
-  relacionados: ["compra-arrependimento-e-produto-com-defeito", "golpe-do-pix-o-que-fazer", "acidente-de-carro-o-que-fazer", "nome-sujo-negativacao-e-prazo", "como-cancelar-plano-ou-assinatura", "aluguel-direitos-do-inquilino"],
+  relacionados: ["compra-arrependimento-e-produto-com-defeito", "golpe-do-pix-o-que-fazer", "lista-de-material-escolar-e-matricula", "acidente-de-carro-o-que-fazer", "nome-sujo-negativacao-e-prazo", "como-cancelar-plano-ou-assinatura", "aluguel-direitos-do-inquilino"],
 };

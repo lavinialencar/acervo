@@ -25,6 +25,7 @@ export interface PassoSite {
   prazo?: string;         // como o prazo aparece no selo: "até 90 dias"
   tipoPrazo?: TipoPrazo;  // obrigatório quando não há `de`
   fonte?: Fonte;          // obrigatório quando não há `de`
+  tabela?: TabelaPasso;   // só no passo sem `de` (21/12/2026): o mesmo desenho da tabela que vem do app
 }
 
 export interface MarcoLinha {
@@ -103,7 +104,7 @@ export function resolverPasso(g: GuiaSite, p: PassoSite): PassoResolvido {
   }
   if (!p.titulo || !p.texto || !p.tipoPrazo || !p.fonte)
     throw new Error(`[${g.slug}] passo sem "de" precisa de titulo, texto, tipoPrazo e fonte`);
-  return { titulo: p.titulo, texto: p.texto, onde: p.onde, documentos: p.documentos, prazo: p.prazo, tipoPrazo: p.tipoPrazo, fonte: p.fonte };
+  return { titulo: p.titulo, texto: p.texto, tabela: p.tabela, onde: p.onde, documentos: p.documentos, prazo: p.prazo, tipoPrazo: p.tipoPrazo, fonte: p.fonte };
 }
 
 export const rotuloPrazo: Record<TipoPrazo, string> = {
