@@ -1153,6 +1153,27 @@ Pedido dela, com a foto do "Responder as 6 perguntas": "onde tiver botao com est
 2. **Ficaram, por não serem botão:** a seta de cada linha da lista do /novidades e dos guias de uma novidade, o "Mais antiga" e o "Mais nova" entre novidades, a seta de voltar da trilha, o ↗ do "Onde fazer" (avisa que abre outro site) e a seta pra baixo do "Ir direto aos prazos" no topo do guia (leva pra baixo na própria página). O app não tinha botão com seta; o `›` das listas é o de linha que abre tela, como no iPhone.
 3. **Regra nova** no `DESIGN.md` seção 7: botão é só o rótulo. Desfaz a "seta opcional à direita" de 04/12 e o "principal cheio é o único com seta" de 06/12 (parte 79).
 
+## 21/12/2026, parte 103: as 6 perguntas do Tenho direito? de novo, no padrão de pergunta por página
+
+Pedido dela: "o questionario de perguntas esta com design e interatividade ruim". Base: o padrão de pergunta por página do GOV.UK (uma pergunta por vez, a pergunta como título, "Continuar" à esquerda logo embaixo da resposta, "Voltar" no alto, progresso só em texto), o de radios (empilhados, o círculo à esquerda) e o de conferir as respostas ("Change" em cada linha).
+
+O que estava ruim, nas fotos de 1440 e 390 do site no ar:
+1. Cartão branco dentro da caixa fosca, e o progresso três vezes (o título, "Pergunta 1 de 6" e 6 pontos numerados que pareciam clicáveis).
+2. No computador, um campo de 340 px numa caixa de 1.000 px, com o "Continuar" lá na ponta direita e o vazio no meio.
+3. No celular, "Não sei" quebrava em duas linhas dentro do botão.
+4. **Erro de teclado:** andar pelas respostas com as setas disparava a troca e pulava de pergunta sozinho.
+5. "Voltar" era um bloco lilás embaixo, do lado do "Continuar".
+
+O que ficou:
+1. **No computador, duas colunas:** o título "As 6 perguntas" e uma linha de apoio à esquerda ("Na dúvida, responda o mais perto do que é"), a caixa à direita em dois terços. Abaixo de 1000 px, uma coluna só e sem a linha de apoio, pra pergunta subir na tela do celular; a cada pergunta, se a caixa não cabe inteira na tela, ela rola pro alto.
+2. **Uma superfície só,** a caixa fosca, sem cartão dentro. No alto, "Voltar" (link) e "Pergunta 2 de 6" em texto, e embaixo deles a linha reta que anda até a pergunta da vez com o ponto azul na ponta (a assinatura da seção 9 do `DESIGN.md`).
+3. **Respostas de escolher em linhas largas,** uma embaixo da outra, com a bolinha à esquerda e 60 px de altura. "Continuar" logo embaixo da resposta, à esquerda; a caixa abraça a pergunta (com altura fixa, as curtas ficavam com 140 px de vazio antes do botão).
+4. **Tocar numa resposta passa pra próxima só com dedo ou mouse.** Com o teclado, as setas escolhem e o Enter segue.
+5. **Pessoas com − e +** dos lados do campo, desenhados com traço reto; **a renda vira "1.200,00"** quando a pessoa sai do campo.
+6. **Depois do resultado, a caixa vira "Suas respostas":** cada uma com "Mudar", mais a renda por pessoa, que é o número que as leis comparam. "Mudar" abre só aquela pergunta e volta direto pro resultado. Sem "Começar de novo": o cofre ficaria com as respostas de antes, e o "Mudar" de cada linha já cobre.
+7. **Contratos mantidos:** `#perguntas`, `#resultado`, `#res-lista`, o evento `tenho-direito:resultado` (o cofre), `window.tenhoDireito.mostrar` e as 6 perguntas em lista quando não há script.
+8. **O vídeo da entrega do hackathon (18/12) mostra o desenho antigo** das perguntas. A conta e o resultado são os mesmos.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
