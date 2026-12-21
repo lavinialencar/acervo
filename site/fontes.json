@@ -1,6 +1,6 @@
 {
   "sobre": "Fontes oficiais dos guias do Acervo. conferidoEm = data em que a fonte foi lida. Licença do conteúdo: CC BY-SA 4.0.",
-  "geradoEm": "2026-12-14",
+  "geradoEm": "2026-12-21",
   "linksUnicos": [
     {
       "link": "https://www.anoreg.org.br/site/atos-extrajudiciais/registro-civil/obito/",
@@ -3169,6 +3169,10 @@
         {
           "guia": "revisao-da-aposentadoria-prazo",
           "passo": "O CNIS pode ser corrigido a qualquer momento"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Uma vez por ano, junto com o salário mínimo"
         }
       ]
     },
@@ -4543,6 +4547,14 @@
         {
           "guia": "falta-justificada-licencas-clt",
           "passo": "O descanso semanal também fica"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "O feriado é descanso pago"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Trabalhou no feriado: em dobro ou outra folga"
         }
       ]
     },
@@ -7302,10 +7314,6 @@
         },
         {
           "guia": "abono-salarial-pis-quem-tem-direito",
-          "passo": "Em 2027, vale a mesma regra"
-        },
-        {
-          "guia": "abono-salarial-pis-quem-tem-direito",
           "passo": "Quem paga: Caixa (PIS) ou Banco do Brasil (Pasep)"
         },
         {
@@ -7383,6 +7391,289 @@
         {
           "guia": "contrato-de-experiencia-prazo-e-direitos",
           "passo": "Acidente do trabalho também garante o emprego"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores",
+      "fonte": "Ministério do Trabalho e Emprego, notícia \"Abono Salarial 2027 começa a ser pago em 15 de fevereiro a 25,4 milhões de trabalhadores\" (09/12/2026)",
+      "conferidoEm": "2026-12-14",
+      "usadaEm": [
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "No calendário de 2027: até R$ 2.874,00"
+        },
+        {
+          "guia": "abono-salarial-pis-quem-tem-direito",
+          "passo": "Calendário de 2027: de 15/02 a 16/08/2027"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+      "fonte": "Lei 662/1949, art. 1º (as 7 datas da lei)",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "As 9 datas em 2027"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "No feriado nacional, só o indispensável é permitido"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Ponto facultativo de estado e cidade não suspende aula nem cartório"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
+      "fonte": "Lei 6.802/1980, art. 1º",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "12 de outubro: Nossa Senhora Aparecida"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+      "fonte": "Lei 14.759/2023, art. 1º",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "20 de novembro: Dia Nacional de Zumbi e da Consciência Negra"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+      "fonte": "Lei 9.093/1995, art. 2º",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Sexta-feira da Paixão: 26 de março de 2027"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Estado e município: data magna e centenário"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Cidade: até 4 feriados religiosos"
+        }
+      ]
+    },
+    {
+      "link": "https://atos.cnj.jus.br/files/original171025202512106939a981ed01c.pdf",
+      "fonte": "CNJ, Portaria SG 81/2025, feriados e pontos facultativos de janeiro de 2026 a setembro de 2027",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Carnaval: 8 e 9 de fevereiro de 2027"
+        },
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Corpus Christi: 27 de maio de 2027"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+      "fonte": "Lei 5.010/1966, art. 62",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Na Justiça Federal, há feriados próprios"
+        }
+      ]
+    },
+    {
+      "link": "https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026",
+      "fonte": "Agência Gov, via Ministério da Gestão, notícia sobre a Portaria MGI 11.460/2025 (calendário de 2026)",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "feriados-nacionais-2027",
+          "passo": "Pontos facultativos federais de 2027: não achamos até 21/12/2026"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel",
+      "fonte": "INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "O que vale é o último número antes do traço"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Até um salário mínimo ou acima"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "A tabela mostra o mês do benefício"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Onde ver o número e os pagamentos: Meu INSS e 135"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Índice de 2027: não achamos até 21/12/2026"
+        }
+      ]
+    },
+    {
+      "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+      "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Janeiro de 2027, final por final"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Dezembro de 2027 cai em janeiro de 2028"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 1"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 2"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 3"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 4"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 5"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 6"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 7"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 8"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 9"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Final 0"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Finais 1 e 6"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Finais 2 e 7"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Finais 3 e 8"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Finais 4 e 9"
+        },
+        {
+          "guia": "calendario-inss-2027-pagamento",
+          "passo": "Finais 5 e 0"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      "fonte": "Lei 9.870/1999, art. 1º, § 7º (incluído pela Lei 12.886/2013)",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Material de uso coletivo: nem na lista, nem cobrado à parte"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Contrato e valor divulgados 45 dias antes do fim da matrícula"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "O valor do ano em 12 ou 6 parcelas iguais"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Reajuste: uma vez por ano, no máximo"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "De onde sai o valor do ano novo"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Renovação garantida, salvo atraso"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Nada de suspender prova ou segurar documento"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Desligamento só no fim do ano letivo"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Documento de transferência a qualquer momento"
+        }
+      ]
+    },
+    {
+      "link": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf",
+      "fonte": "Procon-SP, folheto \"Material escolar\" (fevereiro de 2026, versão corrigida em julho de 2026), orientação do órgão de São Paulo",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Exemplos que o Procon-SP dá"
+        },
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Loja e marca: a escola não escolhe, diz o Procon-SP"
+        }
+      ]
+    },
+    {
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8907.htm",
+      "fonte": "Lei 8.907/1994, art. 1º",
+      "conferidoEm": "2026-12-21",
+      "usadaEm": [
+        {
+          "guia": "lista-de-material-escolar-e-matricula",
+          "passo": "Uniforme: o modelo vale por pelo menos 5 anos"
         }
       ]
     }
@@ -12292,7 +12583,7 @@
         }
       ],
       "naoVerificado": [
-        "Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 29/11/2026.",
+        "Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 14/12/2026.",
         "Se o limite de R$ 35.584,00 de rendimentos tributáveis pra ser obrigado muda em 2027. A Lei 15.270/2025 não trata disso nos artigos que lemos.",
         "O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026: lemos as respostas oficiais da Receita que citam cada artigo, não a norma publicada no Diário Oficial.",
         "O que acontece com o CPF de quem era obrigado e não declarou.",
@@ -14127,7 +14418,7 @@
       "naoVerificado": [
         "O que muda quando o dia 20 de dezembro cai em fim de semana: não achamos norma nem página oficial.",
         "Se o 13º pode ser pago em parcela única: não achamos norma nem página oficial sobre isso.",
-        "Antecipação do abono anual do INSS em 2027: depende de decreto, que não achamos até 29/11/2026.",
+        "Antecipação do abono anual do INSS em 2027: depende de decreto, que não achamos até 14/12/2026.",
         "Regra do servidor público, do trabalhador avulso e do temporário.",
         "Valor da multa em reais: a lei fala em BTN, índice que não existe mais, e não lemos a conversão.",
         "Outros descontos no 13º, como pensão alimentícia e empréstimo consignado."
@@ -14137,7 +14428,7 @@
       "guia": "abono-salarial-pis-quem-tem-direito",
       "titulo": "Abono salarial (PIS/Pasep): quem tem direito em 2026 e 2027",
       "url": "https://acervodocs.com/guias/abono-salarial-pis-quem-tem-direito",
-      "conferidoEm": "2026-12-11",
+      "conferidoEm": "2026-12-14",
       "fontes": [
         {
           "passo": "Quatro condições no ano-base",
@@ -14221,13 +14512,23 @@
         },
         {
           "passo": "No calendário de 2026: até R$ 2.766,00",
-          "sustenta": "O Ministério do Trabalho diz que, no calendário de 2026, tem direito quem recebeu remuneração média de até R$ 2.766,00 no ano-base 2024. O limite do calendário de 2027 (ano-base 2025) a gente não achou publicado até 29/11/2026.",
+          "sustenta": "O Ministério do Trabalho diz que, no calendário de 2026, tem direito quem recebeu remuneração média de até R$ 2.766,00 no ano-base 2024.",
           "prazo": null,
           "tipoPrazo": "sem_prazo",
           "fonte": "Ministério do Trabalho e Emprego, página \"Abono Salarial\"",
           "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial",
           "status": "lido",
           "conferidoEm": "2026-11-29"
+        },
+        {
+          "passo": "No calendário de 2027: até R$ 2.874,00",
+          "sustenta": "No calendário de 2027, tem direito quem recebeu remuneração média de até R$ 2.874,00 no ano-base 2025. O Ministério do Trabalho divulgou o valor em 09/12/2026.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Ministério do Trabalho e Emprego, notícia \"Abono Salarial 2027 começa a ser pago em 15 de fevereiro a 25,4 milhões de trabalhadores\" (09/12/2026)",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores",
+          "status": "lido",
+          "conferidoEm": "2026-12-14"
         },
         {
           "passo": "A estimativa do governo: 1,5 salário mínimo por volta de 2035",
@@ -14280,14 +14581,14 @@
           "conferidoEm": "2026-12-11"
         },
         {
-          "passo": "Em 2027, vale a mesma regra",
-          "sustenta": "O ano-base 2025 é pago no calendário que começa em fevereiro de 2027, com as datas fixas da resolução. A gente não achou, até 29/11/2026, página oficial com o calendário de 2027.",
-          "prazo": null,
-          "tipoPrazo": "sem_prazo",
-          "fonte": "Ministério do Trabalho e Emprego, Abono Salarial, Manual de Orientação para o Empregador (maio de 2026)",
-          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial/manual-de-orientacao-para-o-empregador-atualizado-22-05.pdf",
+          "passo": "Calendário de 2027: de 15/02 a 16/08/2027",
+          "sustenta": "O calendário de 2027 paga o ano-base 2025, e o Ministério do Trabalho divulgou as datas em 09/12/2026. Nascidos em janeiro recebem em 15/02/2027; fevereiro, em 15/03; março e abril, em 15/04; maio e junho, em 17/05; julho e agosto, em 15/06; setembro e outubro, em 15/07; novembro e dezembro, em 16/08/2027. A consulta abre em 5 de fevereiro, e o saque vai até 30/12/2027.",
+          "prazo": "até 30/12/2027",
+          "tipoPrazo": "regulamento",
+          "fonte": "Ministério do Trabalho e Emprego, notícia \"Abono Salarial 2027 começa a ser pago em 15 de fevereiro a 25,4 milhões de trabalhadores\" (09/12/2026)",
+          "link": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores",
           "status": "lido",
-          "conferidoEm": "2026-12-11"
+          "conferidoEm": "2026-12-14"
         },
         {
           "passo": "Quem paga: Caixa (PIS) ou Banco do Brasil (Pasep)",
@@ -14381,8 +14682,6 @@
         }
       ],
       "naoVerificado": [
-        "Limite de renda do calendário de 2027 (ano-base 2025): não achamos valor oficial até 29/11/2026.",
-        "Página oficial com as datas do calendário de 2027: a resolução diz que o resultado sai em 5 de fevereiro.",
         "Passo a passo pra pedir um abono de ano anterior que não foi sacado.",
         "Páginas da Caixa sobre o abono: não abriram na leitura automatizada.",
         "Valor do salário mínimo de 2027 e o valor do abono de cada pessoa: o guia não calcula."
@@ -16541,7 +16840,7 @@
         },
         {
           "passo": "A tabela pela idade, pra óbitos desde 2021",
-          "sustenta": "Com 18 contribuições e 2 anos de casamento ou união, a duração depende da idade do cônjuge no dia do óbito. Pra óbitos desde 1º de janeiro de 2021: menos de 22 anos, 3 anos; de 22 a 27, 6 anos; de 28 a 30, 10 anos; de 31 a 41, 15 anos; de 42 a 44, 20 anos; 45 anos ou mais, vitalícia. A contagem começa no dia do óbito.",
+          "sustenta": "Com 18 contribuições e 2 anos de casamento ou união, a duração depende da idade do cônjuge no dia do óbito, e a contagem começa nesse dia. A tabela vale pra óbitos desde 1º de janeiro de 2021.\nMenos de 22 anos: 3 anos\nDe 22 a 27 anos: 6 anos\nDe 28 a 30 anos: 10 anos\nDe 31 a 41 anos: 15 anos\nDe 42 a 44 anos: 20 anos\n45 anos ou mais: Vitalícia",
           "prazo": null,
           "tipoPrazo": "regulamento",
           "fonte": "IN PRES/INSS 128/2022, art. 375, §§ 6º e 8º, citando a Portaria ME 424/2020, e página Pensão por morte do INSS",
@@ -16551,7 +16850,7 @@
         },
         {
           "passo": "Óbito até 31/12/2020: a tabela antiga da lei",
-          "sustenta": "Pra óbitos de 1º/03/2015 a 31/12/2020, vale a tabela escrita na lei: menos de 21 anos, 3 anos; de 21 a 26, 6 anos; de 27 a 29, 10 anos; de 30 a 40, 15 anos; de 41 a 43, 20 anos; 44 ou mais, vitalícia. A lei deixa o governo subir essas idades por ato do ministro, depois de pelo menos 3 anos e se a expectativa de vida aumentar; foi o que fez a portaria de 2020.",
+          "sustenta": "Pra óbitos de 1º/03/2015 a 31/12/2020, vale a tabela escrita na lei. A lei deixa o governo subir as idades da tabela por ato do ministro, depois de pelo menos 3 anos e se a expectativa de vida aumentar; foi o que fez a portaria de 2020.\nMenos de 21 anos: 3 anos\nDe 21 a 26 anos: 6 anos\nDe 27 a 29 anos: 10 anos\nDe 30 a 40 anos: 15 anos\nDe 41 a 43 anos: 20 anos\n44 anos ou mais: Vitalícia",
           "prazo": null,
           "tipoPrazo": "legal",
           "fonte": "Lei 8.213/1991, art. 77, § 2º, V, c, e § 2º-B; IN PRES/INSS 128/2022, art. 375, caput; página Pensão por morte do INSS",
@@ -22151,6 +22450,537 @@
         "Como atestado médico e afastamento pelo INSS afetam a contagem dos 90 dias.",
         "Se o fim normal do contrato de experiência conta como dispensa pro seguro-desemprego de quem já tem o tempo mínimo somando outros empregos.",
         "Se o contrato de experiência precisa ser escrito pra valer: não lemos norma específica."
+      ]
+    },
+    {
+      "guia": "feriados-nacionais-2027",
+      "titulo": "Feriados 2027: datas e dias da semana dos feriados nacionais",
+      "url": "https://acervodocs.com/guias/feriados-nacionais-2027",
+      "conferidoEm": "2026-12-21",
+      "fontes": [
+        {
+          "passo": "As 9 datas em 2027",
+          "sustenta": "A tabela junta as 7 datas da Lei 662/1949 e as 2 dos passos seguintes. Em 2027, 6 caem de segunda a sexta e 3 caem no sábado: 1º de maio, 20 de novembro e 25 de dezembro. Nenhuma cai no domingo. O dia da semana é conta do calendário de 2027.\n1º de janeiro, sexta: Confraternização Universal\n21 de abril, quarta: Tiradentes\n1º de maio, sábado: Dia Mundial do Trabalho\n7 de setembro, terça: Independência do Brasil\n12 de outubro, terça: Nossa Senhora Aparecida\n2 de novembro, terça: Finados\n15 de novembro, segunda: Proclamação da República\n20 de novembro, sábado: Dia Nacional de Zumbi e da Consciência Negra\n25 de dezembro, sábado: Natal",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 662/1949, art. 1º (as 7 datas da lei)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "12 de outubro: Nossa Senhora Aparecida",
+          "sustenta": "A Lei 6.802/1980 declarou feriado nacional o dia 12 de outubro, de Nossa Senhora Aparecida. Em 2027, cai numa terça.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 6.802/1980, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l6802.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "20 de novembro: Dia Nacional de Zumbi e da Consciência Negra",
+          "sustenta": "A Lei 14.759/2023 declarou feriado nacional o dia 20 de novembro, Dia Nacional de Zumbi e da Consciência Negra. Em 2027, cai num sábado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 14.759/2023, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "No feriado nacional, só o indispensável é permitido",
+          "sustenta": "Nos feriados nacionais, a lei só permite as atividades absolutamente indispensáveis, privadas e administrativas.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 662/1949, art. 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Sexta-feira da Paixão: 26 de março de 2027",
+          "sustenta": "Pela Lei 9.093/1995, a Sexta-feira da Paixão é feriado religioso, declarado em lei municipal. Cada município pode ter até 4 feriados religiosos, contando a Paixão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.093/1995, art. 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Carnaval: 8 e 9 de fevereiro de 2027",
+          "sustenta": "O Conselho Nacional de Justiça (CNJ) divulgou 8 e 9 de fevereiro de 2027 como feriado nas unidades dele. Esse feriado vem da lei da Justiça Federal, não da lista dos feriados nacionais. A Quarta-feira de Cinzas (10 de fevereiro) é ponto facultativo até as 14h.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CNJ, Portaria SG 81/2025, feriados e pontos facultativos de janeiro de 2026 a setembro de 2027",
+          "link": "https://atos.cnj.jus.br/files/original171025202512106939a981ed01c.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Corpus Christi: 27 de maio de 2027",
+          "sustenta": "No mesmo calendário do CNJ, Corpus Christi (27 de maio de 2027, uma quinta-feira) é ponto facultativo, não feriado.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "CNJ, Portaria SG 81/2025, feriados e pontos facultativos de janeiro de 2026 a setembro de 2027",
+          "link": "https://atos.cnj.jus.br/files/original171025202512106939a981ed01c.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Na Justiça Federal, há feriados próprios",
+          "sustenta": "Além dos feriados da lei, são feriados na Justiça Federal: de 20 de dezembro a 6 de janeiro, a Semana Santa (de quarta-feira ao Domingo de Páscoa), a segunda e a terça de Carnaval e os dias 11 de agosto, 1º e 2 de novembro e 8 de dezembro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 5.010/1966, art. 62",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l5010.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Pontos facultativos federais de 2027: não achamos até 21/12/2026",
+          "sustenta": "Para 2026, o Ministério da Gestão publicou uma portaria com os feriados e os pontos facultativos dos órgãos federais, no Diário Oficial de 30/12/2025. Nela, a Paixão de Cristo apareceu como feriado nacional e a segunda e a terça de Carnaval como ponto facultativo. Os nomes das datas na tabela de cima são os dessa lista. A portaria de 2027 não achamos publicada até 21/12/2026.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Agência Gov, via Ministério da Gestão, notícia sobre a Portaria MGI 11.460/2025 (calendário de 2026)",
+          "link": "https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Ponto facultativo de estado e cidade não suspende aula nem cartório",
+          "sustenta": "Os pontos facultativos que estados, Distrito Federal e municípios decretam não suspendem as aulas, nem o trabalho da Justiça, dos tabeliães e dos cartórios de registro.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 662/1949, art. 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "O feriado é descanso pago",
+          "sustenta": "É proibido trabalhar nos feriados civis e religiosos, salvo quando a empresa não pode parar por exigência técnica. O dia é pago mesmo sem trabalho. A lei só tira esse pagamento de quem, sem motivo justificado, não trabalhou a semana anterior inteira, no horário completo.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 605/1949, arts. 6º e 8º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0605.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Trabalhou no feriado: em dobro ou outra folga",
+          "sustenta": "Na atividade que não pode parar, o feriado trabalhado é pago em dobro, a menos que a empresa dê outro dia de folga no lugar.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 605/1949, art. 9º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l0605.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Estado e município: data magna e centenário",
+          "sustenta": "Cada estado pode ter um feriado civil próprio, a data magna, que é a data principal do estado, fixada em lei estadual. O município pode ter feriado civil no dia em que começa e no dia em que termina o ano do centenário da sua fundação.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.093/1995, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Cidade: até 4 feriados religiosos",
+          "sustenta": "Os feriados religiosos são os dias de guarda da tradição local, declarados em lei municipal. São no máximo 4 por município, contando a Sexta-feira da Paixão.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.093/1995, art. 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        }
+      ],
+      "naoVerificado": [
+        "Os pontos facultativos federais de 2027: a portaria do Ministério da Gestão não achamos publicada até 21/12/2026 (a de 2026 saiu em 30/12/2025).",
+        "Os feriados de cada estado e de cada município: o guia não lista.",
+        "Regras de trabalho em feriado no comércio e nas convenções coletivas de cada categoria: não lemos."
+      ]
+    },
+    {
+      "guia": "calendario-inss-2027-pagamento",
+      "titulo": "Calendário do INSS 2027: datas de pagamento por final do benefício",
+      "url": "https://acervodocs.com/guias/calendario-inss-2027-pagamento",
+      "conferidoEm": "2026-12-21",
+      "fontes": [
+        {
+          "passo": "O que vale é o último número antes do traço",
+          "sustenta": "O número do benefício termina com um dígito depois do traço. Esse dígito não conta: vale o último número antes dele. No exemplo do INSS, no benefício 010.123.456-8, o final é 6.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Até um salário mínimo ou acima",
+          "sustenta": "Até um salário mínimo, o benefício de janeiro cai de 25/01 a 05/02/2027, conforme o final. Acima do salário mínimo, cai de 01/02 a 05/02/2027.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Janeiro de 2027, final por final",
+          "sustenta": "A data do benefício de janeiro de cada final, nas duas faixas. Os outros meses estão nas tabelas abaixo.\nFinal 1: 25/01 (até 1 mínimo) ou 01/02 (acima)\nFinal 2: 26/01 (até 1 mínimo) ou 02/02 (acima)\nFinal 3: 27/01 (até 1 mínimo) ou 03/02 (acima)\nFinal 4: 28/01 (até 1 mínimo) ou 04/02 (acima)\nFinal 5: 29/01 (até 1 mínimo) ou 05/02 (acima)\nFinal 6: 01/02 (nas duas faixas)\nFinal 7: 02/02 (nas duas faixas)\nFinal 8: 03/02 (nas duas faixas)\nFinal 9: 04/02 (nas duas faixas)\nFinal 0: 05/02 (nas duas faixas)",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "A tabela mostra o mês do benefício",
+          "sustenta": "Nas tabelas deste guia, a primeira coluna é o mês a que o benefício se refere. É assim que o INSS fala: os pagamentos referentes a janeiro, de quem recebe até um salário mínimo, começam em 25 de janeiro.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Dezembro de 2027 cai em janeiro de 2028",
+          "sustenta": "Quem recebe acima do salário mínimo, e os finais 6 a 0 de quem recebe até ele, recebem no começo do mês seguinte ao do benefício. Por isso o benefício de dezembro de 2027 desses finais cai de 03/01 a 07/01/2028. O PDF traz só o dia e o mês; o ano é deduzido da coluna do mês.",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Onde ver o número e os pagamentos: Meu INSS e 135",
+          "sustenta": "O número do benefício e os pagamentos aparecem no site ou no aplicativo Meu INSS, na opção Extrato de Pagamento. A Central 135 atende de segunda a sábado, das 7h às 22h.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 1",
+          "sustenta": "O benefício de janeiro cai em 25/01/2027. O de dezembro de 2027, em 23/12/2027.\nDezembro de 2026: 22/12/2026\nJaneiro de 2027: 25/01/2027\nFevereiro de 2027: 22/02/2027\nMarço de 2027: 24/03/2027\nAbril de 2027: 26/04/2027\nMaio de 2027: 24/05/2027\nJunho de 2027: 24/06/2027\nJulho de 2027: 26/07/2027\nAgosto de 2027: 25/08/2027\nSetembro de 2027: 24/09/2027\nOutubro de 2027: 25/10/2027\nNovembro de 2027: 24/11/2027\nDezembro de 2027: 23/12/2027",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 2",
+          "sustenta": "O benefício de janeiro cai em 26/01/2027. O de dezembro de 2027, em 27/12/2027.\nDezembro de 2026: 23/12/2026\nJaneiro de 2027: 26/01/2027\nFevereiro de 2027: 23/02/2027\nMarço de 2027: 25/03/2027\nAbril de 2027: 27/04/2027\nMaio de 2027: 25/05/2027\nJunho de 2027: 25/06/2027\nJulho de 2027: 27/07/2027\nAgosto de 2027: 26/08/2027\nSetembro de 2027: 27/09/2027\nOutubro de 2027: 26/10/2027\nNovembro de 2027: 25/11/2027\nDezembro de 2027: 27/12/2027",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 3",
+          "sustenta": "O benefício de janeiro cai em 27/01/2027. O de dezembro de 2027, em 28/12/2027.\nDezembro de 2026: 28/12/2026\nJaneiro de 2027: 27/01/2027\nFevereiro de 2027: 24/02/2027\nMarço de 2027: 29/03/2027\nAbril de 2027: 28/04/2027\nMaio de 2027: 26/05/2027\nJunho de 2027: 28/06/2027\nJulho de 2027: 28/07/2027\nAgosto de 2027: 27/08/2027\nSetembro de 2027: 28/09/2027\nOutubro de 2027: 27/10/2027\nNovembro de 2027: 26/11/2027\nDezembro de 2027: 28/12/2027",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 4",
+          "sustenta": "O benefício de janeiro cai em 28/01/2027. O de dezembro de 2027, em 29/12/2027.\nDezembro de 2026: 29/12/2026\nJaneiro de 2027: 28/01/2027\nFevereiro de 2027: 25/02/2027\nMarço de 2027: 30/03/2027\nAbril de 2027: 29/04/2027\nMaio de 2027: 28/05/2027\nJunho de 2027: 29/06/2027\nJulho de 2027: 29/07/2027\nAgosto de 2027: 30/08/2027\nSetembro de 2027: 29/09/2027\nOutubro de 2027: 28/10/2027\nNovembro de 2027: 29/11/2027\nDezembro de 2027: 29/12/2027",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 5",
+          "sustenta": "O benefício de janeiro cai em 29/01/2027. O de dezembro de 2027, em 30/12/2027.\nDezembro de 2026: 30/12/2026\nJaneiro de 2027: 29/01/2027\nFevereiro de 2027: 26/02/2027\nMarço de 2027: 31/03/2027\nAbril de 2027: 30/04/2027\nMaio de 2027: 31/05/2027\nJunho de 2027: 30/06/2027\nJulho de 2027: 30/07/2027\nAgosto de 2027: 31/08/2027\nSetembro de 2027: 30/09/2027\nOutubro de 2027: 29/10/2027\nNovembro de 2027: 30/11/2027\nDezembro de 2027: 30/12/2027",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 6",
+          "sustenta": "O benefício de janeiro cai em 01/02/2027. O de dezembro de 2027, em 03/01/2028.\nDezembro de 2026: 04/01/2027\nJaneiro de 2027: 01/02/2027\nFevereiro de 2027: 01/03/2027\nMarço de 2027: 01/04/2027\nAbril de 2027: 03/05/2027\nMaio de 2027: 01/06/2027\nJunho de 2027: 01/07/2027\nJulho de 2027: 02/08/2027\nAgosto de 2027: 01/09/2027\nSetembro de 2027: 01/10/2027\nOutubro de 2027: 01/11/2027\nNovembro de 2027: 01/12/2027\nDezembro de 2027: 03/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 7",
+          "sustenta": "O benefício de janeiro cai em 02/02/2027. O de dezembro de 2027, em 04/01/2028.\nDezembro de 2026: 05/01/2027\nJaneiro de 2027: 02/02/2027\nFevereiro de 2027: 02/03/2027\nMarço de 2027: 02/04/2027\nAbril de 2027: 04/05/2027\nMaio de 2027: 02/06/2027\nJunho de 2027: 02/07/2027\nJulho de 2027: 03/08/2027\nAgosto de 2027: 02/09/2027\nSetembro de 2027: 04/10/2027\nOutubro de 2027: 03/11/2027\nNovembro de 2027: 02/12/2027\nDezembro de 2027: 04/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 8",
+          "sustenta": "O benefício de janeiro cai em 03/02/2027. O de dezembro de 2027, em 05/01/2028.\nDezembro de 2026: 06/01/2027\nJaneiro de 2027: 03/02/2027\nFevereiro de 2027: 03/03/2027\nMarço de 2027: 05/04/2027\nAbril de 2027: 05/05/2027\nMaio de 2027: 03/06/2027\nJunho de 2027: 05/07/2027\nJulho de 2027: 04/08/2027\nAgosto de 2027: 03/09/2027\nSetembro de 2027: 05/10/2027\nOutubro de 2027: 04/11/2027\nNovembro de 2027: 03/12/2027\nDezembro de 2027: 05/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 9",
+          "sustenta": "O benefício de janeiro cai em 04/02/2027. O de dezembro de 2027, em 06/01/2028.\nDezembro de 2026: 07/01/2027\nJaneiro de 2027: 04/02/2027\nFevereiro de 2027: 04/03/2027\nMarço de 2027: 06/04/2027\nAbril de 2027: 06/05/2027\nMaio de 2027: 04/06/2027\nJunho de 2027: 06/07/2027\nJulho de 2027: 05/08/2027\nAgosto de 2027: 06/09/2027\nSetembro de 2027: 06/10/2027\nOutubro de 2027: 05/11/2027\nNovembro de 2027: 06/12/2027\nDezembro de 2027: 06/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Final 0",
+          "sustenta": "O benefício de janeiro cai em 05/02/2027. O de dezembro de 2027, em 07/01/2028.\nDezembro de 2026: 08/01/2027\nJaneiro de 2027: 05/02/2027\nFevereiro de 2027: 05/03/2027\nMarço de 2027: 07/04/2027\nAbril de 2027: 07/05/2027\nMaio de 2027: 07/06/2027\nJunho de 2027: 07/07/2027\nJulho de 2027: 06/08/2027\nAgosto de 2027: 08/09/2027\nSetembro de 2027: 07/10/2027\nOutubro de 2027: 08/11/2027\nNovembro de 2027: 07/12/2027\nDezembro de 2027: 07/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Finais 1 e 6",
+          "sustenta": "O benefício de janeiro cai em 01/02/2027. O de dezembro de 2027, em 03/01/2028.\nDezembro de 2026: 04/01/2027\nJaneiro de 2027: 01/02/2027\nFevereiro de 2027: 01/03/2027\nMarço de 2027: 01/04/2027\nAbril de 2027: 03/05/2027\nMaio de 2027: 01/06/2027\nJunho de 2027: 01/07/2027\nJulho de 2027: 02/08/2027\nAgosto de 2027: 01/09/2027\nSetembro de 2027: 01/10/2027\nOutubro de 2027: 01/11/2027\nNovembro de 2027: 01/12/2027\nDezembro de 2027: 03/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Finais 2 e 7",
+          "sustenta": "O benefício de janeiro cai em 02/02/2027. O de dezembro de 2027, em 04/01/2028.\nDezembro de 2026: 05/01/2027\nJaneiro de 2027: 02/02/2027\nFevereiro de 2027: 02/03/2027\nMarço de 2027: 02/04/2027\nAbril de 2027: 04/05/2027\nMaio de 2027: 02/06/2027\nJunho de 2027: 02/07/2027\nJulho de 2027: 03/08/2027\nAgosto de 2027: 02/09/2027\nSetembro de 2027: 04/10/2027\nOutubro de 2027: 03/11/2027\nNovembro de 2027: 02/12/2027\nDezembro de 2027: 04/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Finais 3 e 8",
+          "sustenta": "O benefício de janeiro cai em 03/02/2027. O de dezembro de 2027, em 05/01/2028.\nDezembro de 2026: 06/01/2027\nJaneiro de 2027: 03/02/2027\nFevereiro de 2027: 03/03/2027\nMarço de 2027: 05/04/2027\nAbril de 2027: 05/05/2027\nMaio de 2027: 03/06/2027\nJunho de 2027: 05/07/2027\nJulho de 2027: 04/08/2027\nAgosto de 2027: 03/09/2027\nSetembro de 2027: 05/10/2027\nOutubro de 2027: 04/11/2027\nNovembro de 2027: 03/12/2027\nDezembro de 2027: 05/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Finais 4 e 9",
+          "sustenta": "O benefício de janeiro cai em 04/02/2027. O de dezembro de 2027, em 06/01/2028.\nDezembro de 2026: 07/01/2027\nJaneiro de 2027: 04/02/2027\nFevereiro de 2027: 04/03/2027\nMarço de 2027: 06/04/2027\nAbril de 2027: 06/05/2027\nMaio de 2027: 04/06/2027\nJunho de 2027: 06/07/2027\nJulho de 2027: 05/08/2027\nAgosto de 2027: 06/09/2027\nSetembro de 2027: 06/10/2027\nOutubro de 2027: 05/11/2027\nNovembro de 2027: 06/12/2027\nDezembro de 2027: 06/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Finais 5 e 0",
+          "sustenta": "O benefício de janeiro cai em 05/02/2027. O de dezembro de 2027, em 07/01/2028.\nDezembro de 2026: 08/01/2027\nJaneiro de 2027: 05/02/2027\nFevereiro de 2027: 05/03/2027\nMarço de 2027: 07/04/2027\nAbril de 2027: 07/05/2027\nMaio de 2027: 07/06/2027\nJunho de 2027: 07/07/2027\nJulho de 2027: 06/08/2027\nAgosto de 2027: 08/09/2027\nSetembro de 2027: 07/10/2027\nOutubro de 2027: 08/11/2027\nNovembro de 2027: 07/12/2027\nDezembro de 2027: 07/01/2028",
+          "prazo": null,
+          "tipoPrazo": "regulamento",
+          "fonte": "INSS, Tabela de pagamento de benefícios 2027 (PDF)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Uma vez por ano, junto com o salário mínimo",
+          "sustenta": "A lei manda reajustar os benefícios uma vez por ano, na mesma data do reajuste do salário mínimo, pelo INPC, o índice de inflação do IBGE, proporcional à data de início ou do último reajuste. E o benefício que substitui o salário do segurado não pode ficar abaixo do salário mínimo.",
+          "prazo": null,
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.213/1991, arts. 33 e 41-A",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Índice de 2027: não achamos até 21/12/2026",
+          "sustenta": "Até 21/12/2026, não achamos publicados o índice de reajuste dos benefícios de 2027 nem o decreto do salário mínimo de 2027. Por isso o guia não traz percentual nem valor. Os pagamentos de cada benefício aparecem no Extrato de Pagamento do Meu INSS.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)",
+          "link": "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        }
+      ],
+      "naoVerificado": [
+        "O percentual do reajuste de 2027 e o valor do salário mínimo de 2027: não achamos publicados até 21/12/2026.",
+        "As datas do 13º do INSS em 2027: não achamos ato publicado até 21/12/2026.",
+        "Se o BPC e outros benefícios pagos pelo INSS seguem exatamente esta tabela: a notícia do INSS fala em aposentados, pensionistas e beneficiários de auxílios.",
+        "O que mudou entre a primeira tabela e a versão \"Corrigido\" do PDF: só lemos a versão que está no ar (a imagem da notícia traz as mesmas datas)."
+      ]
+    },
+    {
+      "guia": "lista-de-material-escolar-e-matricula",
+      "titulo": "Lista de material escolar abusiva: o que a escola particular pode pedir",
+      "url": "https://acervodocs.com/guias/lista-de-material-escolar-e-matricula",
+      "conferidoEm": "2026-12-21",
+      "fontes": [
+        {
+          "passo": "Material de uso coletivo: nem na lista, nem cobrado à parte",
+          "sustenta": "É nula (não vale) a cláusula do contrato que obriga a pagar a mais ou a levar material escolar de uso coletivo, dos alunos ou da escola, necessário ao serviço educacional contratado. Esse custo tem de estar dentro do valor da anuidade ou da semestralidade (o valor do ano ou do semestre).",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.870/1999, art. 1º, § 7º (incluído pela Lei 12.886/2013)",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Exemplos que o Procon-SP dá",
+          "sustenta": "Segundo o Procon de São Paulo, a escola não pode exigir itens de uso coletivo como papel higiênico, copos descartáveis, produtos de limpeza e material de escritório. Também não pode cobrar taxa pra pagar despesas como água, luz e telefone.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Procon-SP, folheto \"Material escolar\" (fevereiro de 2026, versão corrigida em julho de 2026), orientação do órgão de São Paulo",
+          "link": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Loja e marca: a escola não escolhe, diz o Procon-SP",
+          "sustenta": "Segundo o Procon de São Paulo, a escola não pode determinar a loja ou o site da compra nem especificar marca. A exceção são as apostilas do sistema de ensino que a escola adota.",
+          "prazo": null,
+          "tipoPrazo": "pratica",
+          "fonte": "Procon-SP, folheto \"Material escolar\" (fevereiro de 2026, versão corrigida em julho de 2026), orientação do órgão de São Paulo",
+          "link": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Uniforme: o modelo vale por pelo menos 5 anos",
+          "sustenta": "A escola pública ou particular que obriga o uniforme não pode mudar o modelo antes de 5 anos da adoção.",
+          "prazo": "5 anos",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 8.907/1994, art. 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l8907.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Contrato e valor divulgados 45 dias antes do fim da matrícula",
+          "sustenta": "A escola tem de divulgar, em lugar de fácil acesso, o texto da proposta de contrato, o valor apurado e o número de vagas por sala. O mínimo é 45 dias antes da data final da matrícula do calendário da escola.",
+          "prazo": "45 dias antes",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.870/1999, art. 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "O valor do ano em 12 ou 6 parcelas iguais",
+          "sustenta": "O valor total vale por um ano e é dividido em 12 ou 6 parcelas mensais iguais. A escola pode oferecer outros planos de pagamento, desde que não passem do valor total.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.870/1999, art. 1º, § 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Reajuste: uma vez por ano, no máximo",
+          "sustenta": "É nula a cláusula de revisão ou reajuste do valor das parcelas em menos de um ano, contado da data em que o valor foi fixado, salvo previsão expressa em lei.",
+          "prazo": "1 ano",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.870/1999, art. 1º, § 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "De onde sai o valor do ano novo",
+          "sustenta": "A base é a última parcela do ano anterior multiplicada pelo número de parcelas. A escola pode somar a variação do custo com pessoal e com as despesas de funcionamento da escola (custeio), desde que comprove com uma planilha de custos.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.870/1999, art. 1º, §§ 1º e 3º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Renovação garantida, salvo atraso",
+          "sustenta": "O aluno já matriculado tem direito de renovar a matrícula, seguindo o calendário e as regras da escola. A exceção, pela lei, é o aluno inadimplente.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.870/1999, art. 5º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Nada de suspender prova ou segurar documento",
+          "sustenta": "São proibidas a suspensão de provas, a retenção de documentos escolares e qualquer outra punição pedagógica por causa de mensalidade atrasada.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.870/1999, art. 6º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Desligamento só no fim do ano letivo",
+          "sustenta": "O aluno só pode ser desligado por atraso no fim do ano letivo. Na faculdade com regime semestral, no fim do semestre.",
+          "prazo": "Fim do ano letivo",
+          "tipoPrazo": "legal",
+          "fonte": "Lei 9.870/1999, art. 6º, § 1º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        },
+        {
+          "passo": "Documento de transferência a qualquer momento",
+          "sustenta": "A escola de ensino fundamental, médio ou superior tem de entregar os documentos de transferência a qualquer tempo, esteja o pagamento em dia ou não, mesmo durante uma cobrança na Justiça.",
+          "prazo": null,
+          "tipoPrazo": "sem_prazo",
+          "fonte": "Lei 9.870/1999, art. 6º, § 2º",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+          "status": "lido",
+          "conferidoEm": "2026-12-21"
+        }
+      ],
+      "naoVerificado": [
+        "As listas de itens permitidos e proibidos dos Procons de cada estado: só lemos o folheto do Procon-SP de fevereiro de 2026.",
+        "Se a escola pode pedir material individual em quantidade maior que o uso do aluno: não achamos regra federal.",
+        "O ato do Poder Executivo que define a planilha de custos da Lei 9.870/1999 (art. 1º, § 4º): não lemos.",
+        "Regras de material e uniforme de cada rede pública (estadual e municipal) e o dever do Estado de manter programas suplementares de material didático-escolar na educação básica (Constituição, art. 208, VII): não lemos."
       ]
     }
   ]

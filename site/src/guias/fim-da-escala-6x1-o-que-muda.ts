@@ -195,5 +195,5 @@ export const guia: GuiaSite = {
     "Como fica a proibição de começar as férias nos 2 dias antes do repouso semanal (CLT, art. 134, § 3º).",
     "Contratos de empresas com o poder público (art. 9º da emenda): não detalhamos.",
   ],
-  relacionados: ["ferias-clt-regras-e-prazos", "falta-justificada-licencas-clt", "rescisao-o-que-receber-e-prazo", "carteira-de-trabalho-digital-primeiro-emprego", "aviso-previo-e-pedido-de-demissao", "demissao-por-justa-causa"],
+  relacionados: ["ferias-clt-regras-e-prazos", "falta-justificada-licencas-clt", "feriados-nacionais-2027", "rescisao-o-que-receber-e-prazo", "carteira-de-trabalho-digital-primeiro-emprego", "aviso-previo-e-pedido-de-demissao", "demissao-por-justa-causa"],
 };

@@ -411,5 +411,5 @@ export const guia: GuiaSite = {
     "Desconto de empréstimo consignado nas férias, e INSS e imposto de renda sobre férias e abono.",
     "Regras da convenção coletiva de cada categoria.",
   ],
-  relacionados: ["falta-justificada-licencas-clt", "decimo-terceiro-salario-quando-cai", "rescisao-o-que-receber-e-prazo", "licenca-paternidade-quantos-dias", "demissao-por-justa-causa", "aviso-previo-e-pedido-de-demissao"],
+  relacionados: ["falta-justificada-licencas-clt", "decimo-terceiro-salario-quando-cai", "feriados-nacionais-2027", "rescisao-o-que-receber-e-prazo", "licenca-paternidade-quantos-dias", "demissao-por-justa-causa", "aviso-previo-e-pedido-de-demissao"],
 };
