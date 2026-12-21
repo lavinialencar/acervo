@@ -61,7 +61,7 @@ const etapas = [
         {etapas.map((e, i) => (
           <li data-estado="espera">
             <span class="marcador cf-no" aria-hidden="true">
-              <svg class="cf-arco" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" pathLength="100" /></svg>
+              <svg class="cf-arco" viewBox="0 0 48 48"><circle class="cf-fundo" cx="24" cy="24" r="21" /><circle class="cf-gira" cx="24" cy="24" r="21" pathLength="100" /></svg>
               <span class="cf-num">{i + 1}</span>
               <svg class="cf-ok" viewBox="0 0 24 24"><path d="M6.2 12.6l3.9 3.9 7.7-8.6" pathLength="100" /></svg>
             </span>
@@ -163,7 +163,7 @@ const etapas = [
         cadeado(false);
       }
       const no = li.querySelector<HTMLElement>(".cf-no")!;
-      const arco = li.querySelector<SVGCircleElement>(".cf-arco circle")!;
+      const arco = li.querySelector<SVGCircleElement>(".cf-arco .cf-gira")!;
       const ok = li.querySelector<SVGPathElement>(".cf-ok path")!;
       const titulo = li.querySelector("h3")!.textContent;
       giros.get(n)?.kill(); giros.delete(n);
@@ -260,8 +260,11 @@ const etapas = [
 .cf-trilho li:not(:last-child)::after{content:"";position:absolute;left:20px;top:48px;bottom:6px;width:2px;background:var(--no);transform:scaleY(var(--y,0));transform-origin:center top}
 .cf-no{transition:opacity .3s,background-color .3s,color .3s}
 .cf-arco,.cf-ok{position:absolute;pointer-events:none}
-.cf-arco{inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg);opacity:0}
-.cf-arco circle{fill:none;stroke:var(--no);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+/* max-width:none: o max-width:100% global das imagens cortava a largura pra 42 px e o anel saía oval e fora do centro */
+.cf-arco{inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);max-width:none;transform:rotate(-90deg);opacity:0}
+.cf-arco circle{fill:none;stroke-width:2.6}
+.cf-arco .cf-fundo{stroke:var(--no-claro-2)}
+.cf-arco .cf-gira{stroke:var(--no);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
 .cf-ok{inset:9px;width:24px;height:24px;opacity:0}
 .cf-ok path{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}
 .cf-txt h3{font-size:18px;line-height:1.3;padding-top:9px;transition:color .3s}
@@ -269,7 +272,8 @@ const etapas = [
 .cf-tempo{font-variant-numeric:tabular-nums}
 .cf-trilho [data-estado="espera"] .cf-no{opacity:.38}
 .cf-trilho [data-estado="espera"] h3{color:var(--tinta-2)}
-.cf-trilho [data-estado="agora"] .cf-no::after{opacity:.22}
+/* na vez da etapa, o círculo desenhado à mão sai e fica só o anel redondo, centrado no número */
+.cf-trilho [data-estado="agora"] .cf-no::after{opacity:0}
 .cf-trilho [data-estado="agora"] .cf-arco{opacity:1}
 .cf-trilho [data-estado="feito"] .cf-no{background:var(--no);color:#fff}
 .cf-trilho [data-estado="feito"] .cf-no::after{opacity:0}
@@ -286,7 +290,7 @@ const etapas = [
 .cf-status{margin:20px 0 0;font-size:16px;color:var(--tinta-2);min-height:1.5em}
 .cf-status:global(.erro){color:var(--ambar-texto);font-weight:600}
 @media (prefers-reduced-motion:reduce){
-  .cf-trilho [data-estado="agora"] .cf-arco circle{stroke-dashoffset:0}
+  .cf-trilho [data-estado="agora"] .cf-arco .cf-gira{stroke-dashoffset:0}
   .cf-trilho [data-estado="feito"] .cf-ok path{stroke-dashoffset:0}
 }
 @media (max-width:640px){
