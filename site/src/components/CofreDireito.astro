@@ -1,7 +1,7 @@
 ---
 // Cofre opcional do "Tenho direito?" (18/12/2026), ligado por TENHO_DIREITO_COFRE (data/config.ts). Aparece só depois
-// do resultado. A pessoa entra com e-mail e código, as respostas vão cifradas pro cofre da Terminal 3 e o agente do
-// Acervo confere em nome dela, vendo só sim, talvez ou não. O código que fala com a Terminal 3 é o módulo
+// do resultado. A pessoa entra com e-mail e código, só o resultado (sim, talvez ou não por benefício) vai cifrado pro
+// cofre da Terminal 3 e o agente do Acervo lê esse resultado. Desde 21/12 as respostas nunca saem da página. O código que fala com a Terminal 3 é o módulo
 // COFRE_T3N.modulo (1,6 MB), que só baixa quando a pessoa pede o código: quem não usa o cofre não paga esse peso.
 // Desenho da caixa "Tudo fica no seu celular" da página do app; passos com o marcador desenhado.
 //
@@ -18,8 +18,8 @@ const etapas = [
   { t: "E-mail confirmado", p: "Pelo código de 6 números." },
   { t: "Conta no cofre", p: "Com o nome e o sobrenome." },
   { t: "Liberação do Acervo", p: "Costuma levar de 30 segundos a 2 minutos.", tempo: true },
-  { t: "Respostas cifradas no cofre", p: "Embaralhadas, só abrem com o seu acesso." },
-  { t: "Conferência do agente", p: "Ele só fica sabendo o sim, o talvez ou o não." },
+  { t: "Resultado cifrado no cofre", p: "Só o sim, o talvez ou o não. As respostas ficam no celular." },
+  { t: "Leitura do agente", p: "Ele lê o resultado e nada das respostas." },
 ];
 ---
 <section class="miolo cofre" id="cofre" aria-labelledby="cofre-t" hidden
@@ -27,9 +27,9 @@ const etapas = [
   <div class="cofre-caixa em-fosco">
     <div class="cofre-cab">
       <Fragment set:html={cadeadoSvg()} />
-      <h2 id="cofre-t">Guardar as respostas num cofre</h2>
+      <h2 id="cofre-t">Guardar o resultado num cofre</h2>
     </div>
-    <p class="cofre-sub">Se quiser, as respostas vão cifradas (embaralhadas, só abrem com o seu acesso) pra um cofre da Terminal 3, <b>que nem o Acervo consegue abrir</b>. O agente do Acervo, um programa que aplica as mesmas regras, confere em seu nome e só fica sabendo o sim, o talvez ou o não. Você apaga tudo quando quiser.</p>
+    <p class="cofre-sub">Se quiser, o resultado (o sim, o talvez ou o não de cada benefício) vai pra um cofre da Terminal 3, cifrado: só abre com o seu acesso, <b>e nem o Acervo consegue abrir</b>. <b>As suas respostas não saem do celular.</b> O agente do Acervo, um programa, só consegue ler esse resultado. Você apaga tudo quando quiser.</p>
     <ol class="cofre-passos" role="list">
       <li><span class="marcador" aria-hidden="true">1</span><p>Seu <sem-quebra>e-mail</sem-quebra>, pra receber um código. <b>O código chega em inglês e vale 1 minuto.</b></p></li>
       <li><span class="marcador" aria-hidden="true">2</span><p>Nome e sobrenome, que o cofre pede pra criar a sua conta.</p></li>
@@ -76,9 +76,9 @@ const etapas = [
       <p class="sr-only" id="cf-etapa-sr" aria-live="polite"></p>
     </div>
     <div id="cf-pronto" hidden>
-      <h3>O que o agente do Acervo conferiu no cofre</h3>
+      <h3>O que o agente do Acervo leu no cofre</h3>
       <ul class="cartoes" id="cf-lista" role="list"></ul>
-      <button class="botao" id="cf-esquecer" type="button">Apagar minhas respostas do cofre</button>
+      <button class="botao" id="cf-esquecer" type="button">Apagar o resultado do cofre</button>
     </div>
     <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
   </div>
@@ -93,9 +93,9 @@ const etapas = [
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const status = $("cf-status");
     const aviso = (t: string, erro = false) => { status.textContent = t; status.classList.toggle("erro", erro); };
-    let respostas: unknown = null;
+    let resultado: unknown = null;
     window.addEventListener("tenho-direito:resultado", (ev) => {
-      respostas = (ev as CustomEvent).detail;
+      resultado = (ev as CustomEvent).detail;
       secao.hidden = false;
     });
 
@@ -207,7 +207,7 @@ const etapas = [
         const d = secao.dataset;
         pronto ??= import(/* @vite-ignore */ d.modulo!).then((m) => m.iniciar({
           prefixo: d.prefixo, orgDid: d.org, agenteDid: d.agente, contrato: d.contrato,
-          respostas: () => respostas,
+          resultado: () => resultado,
           mostrar: (lista: unknown[], alvo: HTMLElement) => (window as unknown as { tenhoDireito: { mostrar: (l: unknown[], a: HTMLElement) => void } }).tenhoDireito.mostrar(lista, alvo),
           etapa, codigo,
         }));
