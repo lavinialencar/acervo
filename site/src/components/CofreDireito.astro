@@ -15,11 +15,11 @@ import { cadeadoSvg } from "../data/icones";
 import { COFRE_T3N } from "../data/config";
 
 const etapas = [
-  { t: "E-mail confirmado", p: "Pelo código de 6 números." },
-  { t: "Conta no cofre", p: "Com o nome e o sobrenome." },
-  { t: "Liberação do Acervo", p: "Costuma levar de 30 segundos a 2 minutos.", tempo: true },
-  { t: "Resultado cifrado no cofre", p: "Só o sim, o talvez ou o não. As respostas ficam no celular." },
-  { t: "Leitura do agente", p: "Ele lê o resultado e nada das respostas." },
+  { t: "E-mail confirmado", p: "Pelo código." },
+  { t: "Conta criada", p: "Com o seu nome." },
+  { t: "Conta liberada", p: "Leva de 30 segundos a 2 minutos.", tempo: true },
+  { t: "Resultado guardado", p: "Só o sim, o talvez ou o não." },
+  { t: "Tudo certo", p: "O Acervo confere o que ficou guardado." },
 ];
 ---
 <section class="miolo cofre" id="cofre" aria-labelledby="cofre-t" hidden
@@ -27,13 +27,12 @@ const etapas = [
   <div class="cofre-caixa em-fosco">
     <div class="cofre-cab">
       <Fragment set:html={cadeadoSvg()} />
-      <h2 id="cofre-t">Guardar o resultado num cofre</h2>
+      <h2 id="cofre-t">Guardar o resultado</h2>
     </div>
-    <p class="cofre-sub">Se quiser, o resultado (o sim, o talvez ou o não de cada benefício) vai pra um cofre da Terminal 3, cifrado: só abre com o seu acesso, <b>e nem o Acervo consegue abrir</b>. <b>As suas respostas não saem do celular.</b> O agente do Acervo, um programa, só consegue ler esse resultado. Você apaga tudo quando quiser.</p>
+    <p class="cofre-sub">Se quiser ver de novo depois, dá pra guardar o resultado numa conta sua. Vai só o sim, o talvez ou o não de cada benefício. <b>As respostas ficam no seu celular.</b> Você apaga quando quiser.</p>
     <ol class="cofre-passos" role="list">
-      <li><span class="marcador" aria-hidden="true">1</span><p>Seu <sem-quebra>e-mail</sem-quebra>, pra receber um código. <b>O código chega em inglês e vale 1 minuto.</b></p></li>
-      <li><span class="marcador" aria-hidden="true">2</span><p>Nome e sobrenome, que o cofre pede pra criar a sua conta.</p></li>
-      <li><span class="marcador" aria-hidden="true">3</span><p>Uns 2 minutos pro cofre ficar pronto, com a página aberta.</p></li>
+      <li><span class="marcador" aria-hidden="true">1</span><p>Um código no seu <sem-quebra>e-mail</sem-quebra>. <b>Ele vem da Terminal 3, em inglês, e vale 1 minuto.</b></p></li>
+      <li><span class="marcador" aria-hidden="true">2</span><p>Seu nome e sobrenome. Depois, uns 2 minutos com a página aberta.</p></li>
     </ol>
 
     <form class="cofre-form" id="cf-email">
@@ -42,7 +41,7 @@ const etapas = [
     </form>
     <form class="cofre-form" id="cf-codigo" hidden>
       <label for="cf-codigo-c">Código de 6 números que chegou no <sem-quebra>e-mail</sem-quebra></label>
-      <div class="cf-linha"><input id="cf-codigo-c" class="cf-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required /><button class="botao principal" type="submit">Entrar no cofre</button></div>
+      <div class="cf-linha"><input id="cf-codigo-c" class="cf-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required /><button class="botao principal" type="submit">Confirmar</button></div>
       <div class="cf-relogio" id="cf-relogio">
         <span class="cf-barra" aria-hidden="true"><i id="cf-barra-i"></i></span>
         <span class="cf-resta"><b id="cf-resta">1:00</b> pra usar o código</span>
@@ -55,10 +54,10 @@ const etapas = [
         <div><label for="cf-nome-c">Nome</label><input id="cf-nome-c" autocomplete="given-name" required /></div>
         <div><label for="cf-sobrenome-c">Sobrenome</label><input id="cf-sobrenome-c" autocomplete="family-name" required /></div>
       </div>
-      <button class="botao principal" type="submit">Criar o cofre</button>
+      <button class="botao principal" type="submit">Criar a conta</button>
     </form>
     <div class="cf-preparando" id="cf-preparando" hidden>
-      <ol class="cf-trilho" id="cf-trilho" role="list" aria-label="Etapas do cofre">
+      <ol class="cf-trilho" id="cf-trilho" role="list" aria-label="Etapas pra guardar o resultado">
         {etapas.map((e, i) => (
           <li data-estado="espera">
             <span class="marcador cf-no" aria-hidden="true">
@@ -76,9 +75,9 @@ const etapas = [
       <p class="sr-only" id="cf-etapa-sr" aria-live="polite"></p>
     </div>
     <div id="cf-pronto" hidden>
-      <h3>O que o agente do Acervo leu no cofre</h3>
+      <h3>Seu resultado guardado</h3>
       <ul class="cartoes" id="cf-lista" role="list"></ul>
-      <button class="botao" id="cf-esquecer" type="button">Apagar o resultado do cofre</button>
+      <button class="botao" id="cf-esquecer" type="button">Apagar o resultado guardado</button>
     </div>
     <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
   </div>
@@ -194,7 +193,7 @@ const etapas = [
           .fromTo(no, { scale: 0.72 }, { scale: 1, duration: 0.5, ease: "back.out(2.6)" }, 0)
           .fromTo(li, { "--y": 0 }, { "--y": 1, duration: 0.6, ease: "power2.inOut" }, 0.15);
       }
-      if (n === itens.length) { cadeado(true); sr.textContent = "Cofre pronto."; }
+      if (n === itens.length) { cadeado(true); sr.textContent = "Conta pronta."; }
     }
 
     // ---------- Abrir o módulo ----------
@@ -202,7 +201,7 @@ const etapas = [
     const abrir = async () => {
       const email = $<HTMLInputElement>("cf-email-c").value.trim();
       if (!email) return;
-      aviso("Abrindo uma conexão segura com o cofre...");
+      aviso("Mandando o código...");
       try {
         const d = secao.dataset;
         pronto ??= import(/* @vite-ignore */ d.modulo!).then((m) => m.iniciar({
@@ -214,7 +213,7 @@ const etapas = [
         (await pronto).enviarEmail(email);
       } catch {
         pronto = null;
-        aviso("Não deu pra abrir o cofre agora. O resultado lá em cima continua valendo.", true);
+        aviso("Não deu pra continuar agora. O resultado lá em cima continua valendo.", true);
       }
     };
     $<HTMLFormElement>("cf-email").addEventListener("submit", (ev) => { ev.preventDefault(); abrir(); });
