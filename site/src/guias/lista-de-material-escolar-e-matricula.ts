@@ -86,7 +86,7 @@ export const guia: GuiaSite = {
       intro: "A Lei 9.870/1999 vale pras anuidades e semestralidades da pré-escola à faculdade. Ela trata do valor contratado na matrícula ou na renovação.",
       passos: [
         {
-          titulo: "Contrato e valor divulgados 45 dias antes do fim da matrícula",
+          titulo: "Contrato e valor divulgados no mínimo 45 dias antes do fim da matrícula",
           texto: "A escola tem de divulgar, em lugar de fácil acesso, o texto da proposta de contrato, o valor apurado e o número de vagas por sala. O mínimo é 45 dias antes da data final da matrícula do calendário da escola.",
           prazo: "45 dias antes",
           tipoPrazo: "legal",
