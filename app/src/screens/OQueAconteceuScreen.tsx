@@ -38,8 +38,8 @@ export function OQueAconteceuScreen() {
   // "Alguém / morreu"; a 375 e a 390, "Saí do emprego" cabia com 2 px de
   // folga. Abaixo de 400 px o desenho vai a 28, o vão a 6 e o nome a 13 px;
   // abaixo de 375 o cartão também perde 2 px de respiro de cada lado. Assim
-  // todo nome de duas palavras cabe numa linha com folga de 4 px ou mais
-  // (21/12/2026).
+  // todo nome cabe numa linha com folga de 4 px ou mais, menos "Recebi uma
+  // multa", que quebra em "Recebi / uma multa" abaixo de 390 (21/12/2026).
   const largura = useWindowDimensions().width;
   const compacto = largura < 400;
   const estreito = largura < 375;

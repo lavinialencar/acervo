@@ -45,9 +45,10 @@ function sumario() {
   let pedido = false;
   let anterior = -2;
   // Solta, a barra começa "Neste guia" na borda do texto; presa, o símbolo
-  // entra à esquerda e empurra a seção uns 56 px. Em vez de pular, a seção
-  // desliza até o lugar novo e o símbolo aparece junto (FLIP com GSAP,
-  // 21/12/2026). Na primeira leitura, e com movimento reduzido, só troca.
+  // entra à esquerda e empurra a seção uns 45 px. Em vez de pular, a seção
+  // desliza até o lugar novo e o símbolo acende depois (FLIP com GSAP,
+  // 21/12/2026). É troca de estado, então segue o tempo de abrir e fechar
+  // do DESIGN.md (0,2 s). Na primeira leitura, e com movimento reduzido, só troca.
   const secao = nav?.querySelector<HTMLElement>(".sum-sec");
   const casa = nav?.querySelector<HTMLElement>(".sum-casa");
   const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,9 +62,9 @@ function sumario() {
         nav.classList.toggle("solta", solta);
         if (secao && !primeira && !semMovimento) {
           const dx = antes - secao.getBoundingClientRect().left;
-          if (dx) gsap.fromTo(secao, { x: dx }, { x: 0, duration: 0.3, ease: "power2.out", overwrite: true, clearProps: "transform" });
+          if (dx) gsap.fromTo(secao, { x: dx }, { x: 0, duration: 0.2, ease: "power3.out", overwrite: true, clearProps: "transform" });
           // O símbolo só acende quando a seção já saiu da frente dele.
-          if (!solta && casa) gsap.fromTo(casa, { autoAlpha: 0 }, { autoAlpha: 1, delay: 0.14, duration: 0.2, ease: "power1.out", overwrite: true, clearProps: "opacity,visibility" });
+          if (!solta && casa) gsap.fromTo(casa, { autoAlpha: 0 }, { autoAlpha: 1, delay: 0.1, duration: 0.15, ease: "power1.out", overwrite: true, clearProps: "opacity,visibility" });
         }
       }
       primeira = false;
