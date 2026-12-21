@@ -53,10 +53,12 @@
 .sum-busca svg{width:19px;height:19px}
 .sum-casa:focus-visible,.sum-acao:focus-visible{outline:2px solid var(--no);outline-offset:2px}
 /* barra ainda no fluxo, embaixo do topo do guia: símbolo, Guias e Buscar repetiam o cabeçalho logo acima. Somem até ela
-   grudar, guardando o lugar pra barra não pular. A classe vem do guia.ts: sem script, tudo aparece (21/12/2026) */
-.sumario.solta :is(.sum-casa,.sum-guias,.sum-busca){visibility:hidden}
-/* sem o símbolo ao lado, a linha que separa a seção ficava solta no vazio */
-.sumario.solta .sum-sec{border-left-color:transparent}
+   grudar. A classe vem do guia.ts: sem script, tudo aparece (21/12/2026). Guias e Buscar guardam o lugar à direita; o
+   símbolo sai do fluxo, pra "Neste guia" começar na borda do texto do guia e não 60 px pra dentro, e volta quando a
+   barra gruda */
+.sumario.solta :is(.sum-guias,.sum-busca){visibility:hidden}
+.sumario.solta .sum-casa{display:none}
+.sumario.solta .sum-sec{border-left-color:transparent;padding-left:0!important;margin-left:0!important}
 .sum-rot{font-size:13.5px;font-weight:600;color:var(--fraco);white-space:nowrap}
 .sum-atual{font-family:var(--ft);font-weight:600;font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sum-bt svg{flex:none;width:20px;height:20px;margin-left:-4px;color:var(--no);transition:transform .2s ease}
