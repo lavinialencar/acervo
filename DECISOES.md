@@ -1230,15 +1230,25 @@ Mesmo pedido da parte 108, agora no app (app.acervodocs.com). Auditoria sem jane
 2. **Grade do + no celular:** abaixo de 400 px, desenho de 28, vão de 6 e nome de 13 px; abaixo de 375, o cartão perde 2 px de respiro de cada lado. Folga do nome mais longo que cabe numa linha: 4 px a 360, 8 a 375, 15 a 390 (antes 2 px a 375 e a 390). "Recebi uma multa" quebra em "Recebi / uma multa" abaixo de 390.
 3. **Aviso do Salvar:** mexer na data depois do aviso de validade tira o aviso, e o erro do campo volta a aparecer só com os três campos cheios.
 
+## 21/12/2026, parte 111: 23 recomendações da revisão de design aplicadas ("Aplica todas")
+Ela respondeu "Aplica todas" à lista de 26 itens das partes 108 a 110. Entraram 23. O grão nos ícones, o "Lemos a fonte" à mão e o "Ver o resultado guardado" só pra quem guardou ficaram pra depois (Decisões abertas, item 4). PRs lavinialencar/acervo#159 a #164, no ar em 21/12/2026.
+1. **Uma pergunta por vez no app:** Novo documento (tipo, validade, arquivo, nome, observação) e Ficha (7 campos, cada um com Pular) seguem o ritmo do Marcar evento. Nada avança sozinho e nada é gravado antes do Salvar da última pergunta. Documento já salvo abre a lista das respostas, e cada resposta se muda sozinha (#164).
+2. **Cofre do Tenho direito?:** o código não envia mais sozinho no 6º número; quem envia é o botão "Abrir" (#162).
+3. **Setas fora:** da pílula "Onde fazer" do passo, que ganhou 44 px de altura, e do "Com pressa? Pule pra cá", onde o título virou azul-escuro sublinhado (#162); do "Sobre o Acervo" nos Ajustes, que continua sendo link pro leitor de tela (#160).
+4. **Linhas fora:** acima do exemplo do SUS no início e acima do fecho do /app e do /tenho-direito, que ficou com 120 px de vão no computador e 96 no celular. Os fios até os avisos ficam (#162).
+5. **Contraste no app:** o passo feito perdeu a transparência de 60%, e o texto mais fraco foi de 2,5:1 pra 5,3:1 (#160). O contorno de campo e de chip passou de `linha` (1,27:1) pra `fraco-mais` (4,1:1) (#159).
+6. **Detalhes do app:** "Começar" com raio 12, como os outros botões; o zero sai da barra lateral, no número e no nome falado; na Central vazia, "Marcar o que aconteceu" abre a folha do "O que aconteceu?" (#160).
+7. **Barra lateral a partir de 800 px:** entre 800 e 1177 ela tem 232 px, sem arrastar, e ao lado fica uma pilha só, numa coluna de até 760. Os dois painéis continuam em 1178. As linhas da barra têm 44 px de toque (#163).
+8. **Ícone do tema na lista de Guias do app**, gerado do desenho do site, com a tremida e ainda sem o grão (#163).
+9. **Site:** idade e duração da pensão por morte em tabela (passos 20 e 21); busca do cabeçalho com até 8 guias e a linha "Ver os N guias"; Prazos no celular com todo assunto fechado e a contagem ao lado (a página foi de 16.309 pra 2.959 px a 390); "Veja também" com ícone; flor do início com 140 px no celular; busca e atalhos do início até a borda do parágrafo; perguntas frequentes em Rubik 600; resultado do Tenho direito? com os "sim" primeiro (#161, #162).
+
+Conferido no ar: site a 360, 390, 1000, 1181 e 1440, app a 390, 800, 1000, 1177, 1178 e 1440, sem rolagem lateral nas 120 páginas do site. iOS e Android só passaram no typecheck.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
 3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora. Na prancha da parte 64, escolha 16, como marcador numerado na lista e na tela; ela escolheu 16A (sem marcadores, parte 68), então no /app fica fechada.
-4. **Revisão de design de 21/12 (partes 108 a 110), o que espera a palavra dela.** Relatórios `design-site1.md`, `design-site2.md` e `design-app.md` na pasta de notas do chat "[Acervo] App".
-   - Regra dela em choque: Novo documento com 5 perguntas numa tela e Ficha com 7 campos (uma pergunta por vez); código do cofre do Tenho direito? que envia sozinho no 6º número (`CofreDireito.astro`); seta ↗ na pílula "Onde fazer" do passo; setas → do "Com pressa? Pule pra cá"; linha acima do exemplo do SUS no início.
-   - App, sim ou não: passo feito a 60% (cinco textos abaixo de 4,5:1); borda dos campos de `linha` (1,27:1) pra `fracoMais` (4,1:1); "Começar" em pílula, único botão de raio 999; seta pra fora do "Sobre o Acervo"; zero na barra lateral.
-   - Propostas do app: barra lateral já a partir de 800 px; Central vazia abre direto o "O que aconteceu?"; grão nos ícones no navegador; ícone do tema na lista de Guias.
-   - Propostas do site: idade da pensão em tabela; busca com "Ver os N guias"; contagem nos assuntos fechados dos Prazos; "Veja também" com ícone; flor do início menor no celular; busca do início na largura da coluna; primeiro assunto dos Prazos fechado no celular; perguntas do FAQ em Rubik 600; resultado do Tenho direito? com os "sim" primeiro; sem os fios do fecho; ícone "Lemos a fonte" à mão; "Ver o resultado guardado" só pra quem guardou.
+4. **Revisão de design de 21/12, o que ficou pra depois (parte 111).** Das 26 recomendações, 23 entraram. Ficaram: grão nos ícones no navegador (item 13; os ícones de tema do app têm só a tremida), o ícone "Lemos a fonte" desenhado à mão (item 25) e o "Ver o resultado guardado" só pra quem guardou (item 26). Relatórios `design-site1.md`, `design-site2.md` e `design-app.md` na pasta de notas do chat "[Acervo] App".
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).
