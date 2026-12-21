@@ -473,8 +473,14 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 /* entre 900 e 1180 px a coluna do título estreita: os 4 atalhos em 2 por 2, nenhum sozinho */
 @media (min-width:900px) and (max-width:1180px){
-  .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
-  /* cada atalho na largura da coluna, pra as bordas direitas alinharem (21/12/2026) */
+  .h-atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* cada atalho na largura da coluna, pra as bordas direitas alinharem com a busca e o parágrafo (21/12/2026) */
+  .h-atalhos li{display:flex}
+  .h-atalhos a{flex:1}
+}
+/* a partir de 1181 px os 4 atalhos numa fileira que vai até a borda da busca e do parágrafo (21/12/2026) */
+@media (min-width:1181px){
+  .h-atalhos{display:grid;grid-template-columns:repeat(4,auto)}
   .h-atalhos li{display:flex}
   .h-atalhos a{flex:1}
 }
