@@ -189,7 +189,20 @@ export const guiaPensaoPorMorte: Guia = {
       id: "a-tabela-pela-idade-pra-obitos-desde-2021",
       titulo: "A tabela pela idade, pra óbitos desde 2021",
       tipoPrazo: "regulamento",
-      descricao: "Com 18 contribuições e 2 anos de casamento ou união, a duração depende da idade do cônjuge no dia do óbito. Pra óbitos desde 1º de janeiro de 2021: menos de 22 anos, 3 anos; de 22 a 27, 6 anos; de 28 a 30, 10 anos; de 31 a 41, 15 anos; de 42 a 44, 20 anos; 45 anos ou mais, vitalícia. A contagem começa no dia do óbito.",
+      descricao: "Com 18 contribuições e 2 anos de casamento ou união, a duração depende da idade do cônjuge no dia do óbito, e a contagem começa nesse dia. A tabela vale pra óbitos desde 1º de janeiro de 2021.",
+      // Tabela em vez da frase corrida (21/12/2026, item 15 da revisão de design): as faixas e as durações
+      // são as da frase anterior, copiadas na mesma ordem; a fonte é a mesma.
+      tabela: {
+        colunas: ["Idade no dia do óbito", "Duração"],
+        linhas: [
+          ["Menos de 22 anos", "3 anos"],
+          ["De 22 a 27 anos", "6 anos"],
+          ["De 28 a 30 anos", "10 anos"],
+          ["De 31 a 41 anos", "15 anos"],
+          ["De 42 a 44 anos", "20 anos"],
+          ["45 anos ou mais", "Vitalícia"],
+        ],
+      },
       fonte: "IN PRES/INSS 128/2022, art. 375, §§ 6º e 8º, citando a Portaria ME 424/2020, e página Pensão por morte do INSS",
       url: "https://portalin.inss.gov.br/in/113",
       consultadoEm: "2026-11-29",
@@ -198,7 +211,19 @@ export const guiaPensaoPorMorte: Guia = {
       id: "obito-ate-31-12-2020-a-tabela-antiga-da-lei",
       titulo: "Óbito até 31/12/2020: a tabela antiga da lei",
       tipoPrazo: "legal",
-      descricao: "Pra óbitos de 1º/03/2015 a 31/12/2020, vale a tabela escrita na lei: menos de 21 anos, 3 anos; de 21 a 26, 6 anos; de 27 a 29, 10 anos; de 30 a 40, 15 anos; de 41 a 43, 20 anos; 44 ou mais, vitalícia. A lei deixa o governo subir essas idades por ato do ministro, depois de pelo menos 3 anos e se a expectativa de vida aumentar; foi o que fez a portaria de 2020.",
+      descricao: "Pra óbitos de 1º/03/2015 a 31/12/2020, vale a tabela escrita na lei. A lei deixa o governo subir as idades da tabela por ato do ministro, depois de pelo menos 3 anos e se a expectativa de vida aumentar; foi o que fez a portaria de 2020.",
+      // Tabela em vez da frase corrida (21/12/2026, item 15): copiada da frase anterior, na mesma ordem.
+      tabela: {
+        colunas: ["Idade no dia do óbito", "Duração"],
+        linhas: [
+          ["Menos de 21 anos", "3 anos"],
+          ["De 21 a 26 anos", "6 anos"],
+          ["De 27 a 29 anos", "10 anos"],
+          ["De 30 a 40 anos", "15 anos"],
+          ["De 41 a 43 anos", "20 anos"],
+          ["44 anos ou mais", "Vitalícia"],
+        ],
+      },
       fonte: "Lei 8.213/1991, art. 77, § 2º, V, c, e § 2º-B; IN PRES/INSS 128/2022, art. 375, caput; página Pensão por morte do INSS",
       url: "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
       consultadoEm: "2026-11-29",

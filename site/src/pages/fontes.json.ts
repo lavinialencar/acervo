@@ -5,6 +5,7 @@
 import type { APIRoute } from "astro";
 import { guias } from "../guias";
 import { resolverPasso } from "../data/tipos";
+import { textoComTabela } from "../../../app/src/logic/tabelaDoPasso";
 
 export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(p, site).toString();
@@ -18,7 +19,7 @@ export const GET: APIRoute = ({ site }) => {
         const r = resolverPasso(g, p);
         return {
           passo: r.titulo,
-          sustenta: r.texto,
+          sustenta: textoComTabela(r.texto, r.tabela), // com a tabela do passo, que a mesma fonte sustenta
           prazo: r.prazo ?? null,
           tipoPrazo: r.tipoPrazo,
           fonte: r.fonte.nome,

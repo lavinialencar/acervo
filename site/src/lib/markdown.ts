@@ -26,7 +26,10 @@ export function guiaEmMarkdown(g: GuiaSite, site: URL | undefined): string {
     if (s.intro) L.push(s.intro, "");
     s.passos.forEach((p) => {
       const r = resolverPasso(g, p);
-      L.push(`### ${r.titulo}`, "", r.texto, "", `- Tipo de prazo: ${rotuloPrazo[r.tipoPrazo]}${r.prazo ? ` (${r.prazo})` : ""}`);
+      L.push(`### ${r.titulo}`, "", r.texto, "");
+      // tabela do passo (21/12/2026) como tabela de Markdown, logo depois do texto, como na página
+      if (r.tabela) L.push(`| ${r.tabela.colunas.join(" | ")} |`, "|---|---|", ...r.tabela.linhas.map((l) => `| ${l.join(" | ")} |`), "");
+      L.push(`- Tipo de prazo: ${rotuloPrazo[r.tipoPrazo]}${r.prazo ? ` (${r.prazo})` : ""}`);
       if (r.onde) L.push(`- Onde: ${r.onde.nome}${r.onde.url ? ` (${r.onde.url})` : ""}`);
       if (r.documentos?.length) L.push(`- Documentos: ${r.documentos.join("; ")}`);
       L.push(`- Fonte: ${r.fonte.nome}${r.fonte.url ? ` (${r.fonte.url})` : ""}, ${r.fonte.status === "lido" ? "lida na íntegra" : "orientação, sem lei lida"} em ${r.fonte.consultadoEm}`, "");

@@ -31,6 +31,14 @@ const ondeFim = (corte >= 0 ? ondeNome.slice(corte + 1) : ondeNome).replace(/ /g
         : <span class={`selo ${p.tipoPrazo}`}>{rotuloPrazo[p.tipoPrazo]}</span>}</span>
     </div>
     <p>{realce(p.texto).map((x) => x.b ? <b>{x.texto}</b> : x.texto)}</p>
+    {/* tabela do passo (21/12/2026, item 15 da revisão de design): faixa e valor em 2 colunas, no lugar da frase corrida
+        com os números em negrito. Sem realce: a coluna da direita já tem o peso dos números */}
+    {p.tabela && (
+      <table class="p-tab">
+        <thead><tr><th scope="col">{p.tabela.colunas[0]}</th><th scope="col">{p.tabela.colunas[1]}</th></tr></thead>
+        <tbody>{p.tabela.linhas.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+      </table>
+    )}
     {p.documentos && p.documentos.length > 0 && (
       <div class="p-docs"><h4>Leve</h4><ul>{p.documentos.map((d) => <li>{d}</li>)}</ul></div>
     )}

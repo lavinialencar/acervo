@@ -6,7 +6,10 @@ export function preparar(itens) {
   return itens.map((d) => ({ ...d, x: tira(`${d.t} ${d.c} ${d.r} ${d.k}`), tt: tira(d.t) }));
 }
 
-export function buscar(preparados, texto, limite = 8) {
+// quantos guias o painel mostra de uma vez
+export const LIMITE = 8;
+
+export function buscar(preparados, texto, limite = LIMITE) {
   const termos = tira(texto).trim().split(/\s+/).filter(Boolean);
   if (!termos.length) return [];
   return preparados
@@ -16,3 +19,13 @@ export function buscar(preparados, texto, limite = 8) {
     .slice(0, limite)
     .map((a) => a.it);
 }
+
+// Os que cabem no painel e quantos guias acharam ao todo (21/12/2026, item 16 da revisão de design): com mais do que
+// os mostrados, o painel termina na linha "Ver os N guias com ..." que abre Todos os guias já filtrado.
+export function buscarComTotal(preparados, texto, limite = LIMITE) {
+  const todos = buscar(preparados, texto, Infinity);
+  return { achados: todos.slice(0, limite), total: todos.length };
+}
+
+// Todos os guias já filtrado pelo que a pessoa digitou (a página lê o ?q= e filtra com os mesmos campos)
+export const linkDaLista = (texto) => `/guias?q=${encodeURIComponent(String(texto).trim())}`;

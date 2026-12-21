@@ -12,6 +12,7 @@ import { nomeDoEvento, textoDoDia } from '../logic/eventosGrade';
 import { atualizarAvisos } from '../avisos';
 import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
+import { textoComTabela } from '../logic/tabelaDoPasso';
 import { BotaoPequeno } from '../components/BotaoPequeno';
 import { useComputador } from '../navigation/PilhaDividida';
 
@@ -159,7 +160,8 @@ export function GuiaDetalheScreen({ route }: Props) {
 
                 {aberto ? (
                   <View style={styles.detalhe}>
-                    <Text style={styles.passoDescricao}>{semViuva(passo.descricao)}</Text>
+                    {/* passo com tabela (21/12/2026): o app mostra o texto com as fileiras embaixo, uma por linha */}
+                    <Text style={styles.passoDescricao}>{semViuva(textoComTabela(passo.descricao, passo.tabela))}</Text>
                     {passo.documentos && passo.documentos.length > 0 ? (
                       <Text style={styles.passoDocumentos}>Documentos: {passo.documentos.join(', ')}</Text>
                     ) : null}

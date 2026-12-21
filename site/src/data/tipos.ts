@@ -2,10 +2,10 @@
 // tipo de prazo e data de consulta. O jeito mais seguro é apontar pro passo do app
 // (`de`), que já foi conferido; só o que o app ainda não tem entra inline, com a
 // fonte completa. O build quebra se um `de` não existir no guia do app.
-import type { Guia, TipoPrazo } from "../../../app/src/types/modelo";
+import type { Guia, TabelaPasso, TipoPrazo } from "../../../app/src/types/modelo";
 import type { Tema } from "./icones";
 
-export type { Guia, TipoPrazo };
+export type { Guia, TabelaPasso, TipoPrazo };
 
 export type Status = "lido" | "orientacao";
 
@@ -72,6 +72,7 @@ export interface GuiaSite {
 export interface PassoResolvido {
   titulo: string;
   texto: string;
+  tabela?: TabelaPasso;   // vem do passo do app (21/12/2026); o Passo.astro desenha embaixo do texto
   onde?: { nome: string; url?: string };
   documentos?: string[];
   prazo?: string;
@@ -86,6 +87,8 @@ export function resolverPasso(g: GuiaSite, p: PassoSite): PassoResolvido {
     return {
       titulo: p.titulo ?? base.titulo,
       texto: p.texto ?? base.descricao,
+      // a tabela é parte do texto do app: quando o site escreve o próprio texto, ela fica de fora junto
+      tabela: p.texto ? undefined : base.tabela,
       onde: p.onde,
       documentos: p.documentos ?? base.documentos,
       prazo: p.prazo,

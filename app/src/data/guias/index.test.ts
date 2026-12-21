@@ -71,6 +71,25 @@ describe('integridade dos guias cadastrados', () => {
     }
   });
 
+  it('tabela de passo tem 2 colunas com nome e toda fileira tem 2 células preenchidas (21/12/2026)', () => {
+    let comTabela = 0;
+    for (const guia of guias) {
+      for (const passo of guia.passos) {
+        if (!passo.tabela) continue;
+        comTabela++;
+        expect(passo.tabela.colunas).toHaveLength(2);
+        for (const c of passo.tabela.colunas) expect(c.trim().length).toBeGreaterThan(0);
+        expect(passo.tabela.linhas.length).toBeGreaterThan(0);
+        for (const linha of passo.tabela.linhas) {
+          expect(linha).toHaveLength(2);
+          for (const c of linha) expect(c.trim().length).toBeGreaterThan(0);
+        }
+      }
+    }
+    // as duas tabelas de idade da pensão por morte (item 15 da revisão de design)
+    expect(comTabela).toBeGreaterThanOrEqual(2);
+  });
+
   it('concluir o inventário não vence a partir do óbito (CPC art. 611: 12 meses depois de aberto)', () => {
     const guia = guias.find((g) => g.id === 'pensao-morte-inventario');
     const concluir = guia?.passos.find((p) => p.titulo === 'Concluir o inventário');

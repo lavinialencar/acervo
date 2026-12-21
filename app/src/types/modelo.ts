@@ -72,6 +72,17 @@ export interface OrgaoOficial extends No {
   conferidoEm: string;
 }
 
+// Tabela de 2 colunas dentro de um passo (21/12/2026, item 15 da revisão de
+// design): faixa e valor que, em frase corrida, viravam uma fila de números em
+// negrito (idade e duração da pensão por morte). A tabela é parte do texto do
+// passo: os números moram só nela, não se repetem na descricao, e quem lê só
+// texto (o app, o Markdown, os dados estruturados) usa textoComTabela, de
+// app/src/logic/tabelaDoPasso.ts. A fonte do passo vale pra tabela também.
+export interface TabelaPasso {
+  colunas: [string, string];
+  linhas: [string, string][];
+}
+
 // Passo de um guia por evento. Cada passo é uma Regra em espírito,
 // por isso carrega os mesmos campos de proveniência.
 export interface PassoGuia {
@@ -83,6 +94,7 @@ export interface PassoGuia {
   titulo: string;
   tipoPrazo: TipoPrazo;
   descricao: string;
+  tabela?: TabelaPasso;
   documentos?: string[];
   fonte: string;
   url?: string;
