@@ -321,7 +321,8 @@ const dados = [
 .topo-h{padding-top:64px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5}
-.h-busca{display:flex;align-items:center;gap:10px;max-width:520px;margin-top:32px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+/* a busca vai até a borda da coluna, como o parágrafo de cima (21/12/2026; parava em 520 px) */
+.h-busca{display:flex;align-items:center;gap:10px;margin-top:32px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
 .h-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
 .h-busca svg{width:22px;height:22px;flex:none;color:var(--fraco)}
 .h-busca input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--tinta);padding:15px 0}
@@ -359,10 +360,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 /* respiro antes e depois do exemplo do cartão do SUS: "dá uma outra quebra de linha ... mais respiro" (04/12/2026, parte 61) */
 .prova-nota{margin:20px 0 80px;color:var(--fraco);font-size:15px}
 
-/* o trecho do guia: o começo da página do guia, sem caixa em volta (os passos já são cartões), aberto por
-   uma linha reta e fechado pela legenda */
+/* o trecho do guia: o começo da página do guia, sem caixa em volta (os passos já são cartões), aberto pelo título do
+   guia e fechado pela legenda. A linha reta que abria o trecho saiu em 21/12/2026: não separava dado, e o espaço já
+   separa a nota dos números do título */
 .trecho{margin:0 0 96px}
-.tr-cab{border-top:1px solid var(--linha);padding-top:32px}
+.tr-cab{padding-top:32px}
 .tr-guia{font-family:var(--ft);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;text-wrap:balance}
 .tr-guia:hover{color:var(--no-escuro);text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
 .tr-conf{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;max-width:none;font-size:15px;line-height:1.5;color:var(--tinta-2)}
@@ -471,8 +473,14 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 /* entre 900 e 1180 px a coluna do título estreita: os 4 atalhos em 2 por 2, nenhum sozinho */
 @media (min-width:900px) and (max-width:1180px){
-  .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
-  /* cada atalho na largura da coluna, pra as bordas direitas alinharem (21/12/2026) */
+  .h-atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* cada atalho na largura da coluna, pra as bordas direitas alinharem com a busca e o parágrafo (21/12/2026) */
+  .h-atalhos li{display:flex}
+  .h-atalhos a{flex:1}
+}
+/* a partir de 1181 px os 4 atalhos numa fileira que vai até a borda da busca e do parágrafo (21/12/2026) */
+@media (min-width:1181px){
+  .h-atalhos{display:grid;grid-template-columns:repeat(4,auto)}
   .h-atalhos li{display:flex}
   .h-atalhos a{flex:1}
 }
@@ -488,8 +496,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
   .topo-txt h1{}
   .h-busca{margin-top:24px}
-  .h-desenho{height:200px;border-radius:20px}
-  .h-desenho :global(svg){width:170px}
+  /* quadro de 140 px (era 200), pra "Escolha o momento" subir na primeira tela do celular (21/12/2026); a flor encolhe
+     junto, na mesma proporção do quadro (170 de 200), pra não encostar na borda do quadro, que corta o que passa */
+  .h-desenho{height:140px;border-radius:20px}
+  .h-desenho :global(svg){width:119px}
   .prova{margin-top:96px}
   .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .prova-n div{padding:16px 16px 18px}

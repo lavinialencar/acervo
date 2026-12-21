@@ -86,11 +86,12 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     campo.addEventListener("input", () => { filtrar(); pintar(); });
     if (q) filtrar();
 
-    // No celular cada assunto fica fechado, menos o primeiro, e abre pelo atalho do topo ou tocando no título (escolha
-    // dela em 05/12/2026, prancha da revisão geral, item 12: a página aberta tinha uns 76 mil px a 390). Quem fecha é este
-    // script: sem ele, tudo fica aberto. Filtrando, todo assunto com resultado aparece aberto. No computador nada fecha.
+    // No celular todo assunto abre fechado e abre pelo atalho do topo ou tocando no título (escolha dela em 05/12/2026,
+    // prancha da revisão geral, item 12: a página aberta tinha uns 76 mil px a 390). Até 21/12/2026 o primeiro abria
+    // sozinho: "Família", com 69 prazos, empurrava os outros títulos uns 9 mil px pra baixo. Quem fecha é este script:
+    // sem ele, tudo fica aberto. Filtrando, todo assunto com resultado aparece aberto. No computador nada fecha.
     const estreito = window.matchMedia("(max-width: 760px)");
-    grupos.forEach((g, i) => { if (i > 0) g.dataset.fechado = ""; });
+    grupos.forEach((g) => { g.dataset.fechado = ""; });
     const abrir = (id: string) => {
       const g = grupos.find((x) => x.id === id);
       if (!g || !("fechado" in g.dataset)) return false;
@@ -115,10 +116,25 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
           const nome = document.createElement("span");
           nome.className = "ab-nome";
           nome.append(...h.childNodes);
+          // ao lado do nome, quantos prazos o assunto tem, no desenho da contagem dos atalhos do topo (21/12/2026): o
+          // título fechado já diz o tamanho. Nome e número no mesmo texto corrido (.ab-txt), pra o número nunca descer
+          // sozinho. O espaço escondido e o "prazos" vão pro leitor de tela, que lê "Família 69 prazos"; na tela, o número
+          const conta = document.createElement("span");
+          conta.className = "ab-n num";
+          const sp = document.createElement("span");
+          sp.className = "vis";
+          sp.textContent = " ";
+          const rot = document.createElement("span");
+          rot.className = "vis";
+          rot.textContent = " prazos";
+          conta.append(sp, String(g.querySelectorAll("tr[data-busca]").length), rot);
+          const txt = document.createElement("span");
+          txt.className = "ab-txt";
+          txt.append(nome, conta);
           const mais = document.createElement("span");
           mais.className = "mais";
           mais.setAttribute("aria-hidden", "true");
-          bt.append(nome, mais);
+          bt.append(txt, mais);
           h.append(bt);
           bt.addEventListener("click", () => { if ("fechado" in g.dataset) delete g.dataset.fechado; else g.dataset.fechado = ""; pintar(); });
         } else if (!estreito.matches && bt) {
@@ -194,6 +210,9 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
   :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
   /* o botão nasce no script, fora do escopo do componente */
   :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:48px;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  /* a contagem ao lado do nome, no desenho da dos atalhos do topo (FaixaFiltro): Inter 600, fraco, número tabular
+     (21/12/2026). O botão herda a Rubik do título, então a letra vai escrita aqui */
+  :global(.abre-bloco .ab-n){margin-left:10px;font-family:var(--ff);font-weight:600;font-size:17px;letter-spacing:0;color:var(--fraco);font-variant-numeric:tabular-nums;white-space:nowrap}
   /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
   :global(.abre-bloco .mais){flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
   :global(.abre-bloco .mais::before),:global(.abre-bloco .mais::after){content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}

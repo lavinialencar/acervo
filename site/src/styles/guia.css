@@ -90,12 +90,13 @@
 .pressa h2{font-size:20px;letter-spacing:-.015em;margin-bottom:14px}
 .pressa ul{list-style:none;margin:0;padding:4px 22px;background:var(--card);border:1px solid var(--linha);border-radius:18px}
 .pressa li + li{border-top:1px solid var(--linha)}
-.pressa a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 22px;gap:20px;align-items:center;padding:16px 2px;text-decoration:none;color:var(--tinta)}
-.pressa a:hover strong{color:var(--no-escuro)}
-.pressa strong{font-size:16.5px;letter-spacing:-.01em;transition:color .15s}
+/* sem a seta → desde 21/12/2026 (a linha desce na mesma página): título e texto em 2 colunas, sem a terceira de 22 px.
+   Sem a seta a lista lia como tabela de dado; o título ganha o desenho de link do site (no-escuro sublinhado, global.css),
+   que no hover vai pra tinta, como todo link */
+.pressa a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:16px 2px;text-decoration:none;color:var(--tinta)}
+.pressa strong{font-size:16.5px;letter-spacing:-.01em;color:var(--no-escuro);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em;transition:color .15s}
+.pressa a:hover strong{color:var(--tinta)}
 .pressa span{font-size:15.5px;color:var(--tinta-2)}
-.pressa svg{width:20px;height:20px;color:var(--no);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.pressa a:hover svg{transform:translateX(3px)}
 
 /* prazos em cartões (M7, DESIGN.md seção 7): um cartão por prazo, na ordem do tempo, o tempo em número grande */
 /* título na largura toda e numa linha, a calculadora embaixo dele (item 19 do checklist, 04/12/2026: com a calculadora
@@ -201,7 +202,10 @@
 /* perguntas: abre e fecha com o + que gira, nada do triângulo nativo */
 .faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
 .faq details{border-bottom:1px solid var(--linha)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-size:clamp(17px,1.7vw,19.5px);font-weight:700;letter-spacing:-.015em}
+/* a pergunta é título: Rubik 600, de 18 px no celular (título de grupo, DESIGN.md seção 7) a 21 no computador (título do
+   cartão de guia), com entrelinha de título (21/12/2026; era Inter 700 de 17 a 19,5 px, com a entrelinha 1,6 do texto).
+   O mesmo nas perguntas do /app e do /tenho-direito, que têm cópia deste estilo */
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{color:var(--no-escuro)}
 .mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
@@ -237,8 +241,15 @@
    largura variável deixavam a fileira torta; no celular, uma coluna, como as outras grades de 2 do site */
 .rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rel li{display:flex}
-.rel a{flex:1 1 auto;display:block;padding:10px 16px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600;color:var(--tinta);line-height:1.35}
+/* o ícone do tema em 44 px à esquerda do título, alinhado pelo topo, a 14 px, o mesmo desenho dos cartões de Todos os guias
+   (ListaGuias.astro, .lg-cab; regra do ícone ao lado do título, DESIGN.md seção 8; 21/12/2026). O cartão que sobra fica
+   na coluna dele, do tamanho dos outros */
+.rel a{flex:1 1 auto;display:flex;align-items:flex-start;gap:14px;padding:12px 16px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600;color:var(--tinta);line-height:1.35}
 .rel a:hover{border-color:var(--no);color:var(--no-escuro)}
+.rel-i{flex:none;line-height:0}
+.rel-i svg{display:block;width:44px;height:44px}
+.rel-t{min-width:0}
+@media (max-width:400px){.rel a{gap:12px}}
 
 /* prazos entre o celular e o computador largo: 4 colunas apertam, então 2 colunas de cartão deitado
    (o tempo num bloco à esquerda, o passo à direita, como o M7 a 390 px); o cartão que sobra fica do tamanho dos
@@ -285,10 +296,8 @@
   .sum-busca-t{display:none}
   .abre h1{font-size:clamp(34px,10vw,44px)}
   .corpo > section,.corpo > aside{margin-top:80px}
-  .pressa a{grid-template-columns:minmax(0,1fr) 22px;gap:4px 14px}
-  .pressa strong{grid-column:1}
-  .pressa span{grid-column:1;font-size:15px}
-  .pressa svg{grid-column:2;grid-row:1/span 2}
+  .pressa a{grid-template-columns:minmax(0,1fr);gap:4px}
+  .pressa span{font-size:15px}
   .pressa ul{padding:2px 16px}
   .faq details p{padding-right:4px}
   .nv-bt{width:100%;justify-content:space-between}

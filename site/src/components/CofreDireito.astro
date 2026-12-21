@@ -10,7 +10,8 @@
 // da "ilusão do trabalho", Buell e Norton, Management Science 2011: espera que mostra o trabalho é melhor aceita).
 // O movimento é a assinatura da marca: o traço se desenha (power2.inOut), o ponto pousa (back.out(2.6)), a linha liga
 // uma etapa à outra e, no fim, a alça do cadeado fecha. O código vale 1 minuto no servidor da Terminal 3 (o SDK não
-// deixa mudar), então a tela do código mostra o relógio, entra sozinha com os 6 números e pede outro sem o e-mail.
+// deixa mudar), então a tela do código mostra o relógio e pede outro sem o e-mail. Com os 6 números a pessoa toca em
+// Abrir ou aperta Enter: desde 21/12/2026 a página não entra mais sozinha no sexto número (o teclado nunca pula sozinho).
 import { cadeadoSvg } from "../data/icones";
 import { COFRE_T3N } from "../data/config";
 
@@ -41,12 +42,12 @@ const etapas = [
     </form>
     <form class="cofre-form" id="cf-codigo" hidden>
       <label for="cf-codigo-c">Código de 6 números que chegou no <sem-quebra>e-mail</sem-quebra></label>
-      <div class="cf-linha"><input id="cf-codigo-c" class="cf-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required /><button class="botao principal" type="submit">Confirmar</button></div>
+      <div class="cf-linha"><input id="cf-codigo-c" class="cf-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required /><button class="botao principal" type="submit">Abrir</button></div>
       <div class="cf-relogio" id="cf-relogio">
         <span class="cf-barra" aria-hidden="true"><i id="cf-barra-i"></i></span>
         <span class="cf-resta"><b id="cf-resta">1:00</b> pra usar o código</span>
       </div>
-      <p class="cf-dica">Abra o seu <sem-quebra>e-mail</sem-quebra> agora. Se o código não estiver na caixa de entrada, olhe em Promoções ou Spam. Com os 6 números, a página entra sozinha.</p>
+      <p class="cf-dica">Abra o seu <sem-quebra>e-mail</sem-quebra> agora. Se o código não estiver na caixa de entrada, olhe em Promoções ou Spam. Com os 6 números, toque em Abrir.</p>
       <button class="botao" type="button" id="cf-reenviar" disabled>Mandar outro código</button>
     </form>
     <form class="cofre-form" id="cf-nome" hidden>
@@ -124,7 +125,7 @@ const etapas = [
       });
     }
 
-    // ---------- O código: relógio de 1 minuto, entra sozinho com 6 números, pede outro sem o e-mail ----------
+    // ---------- O código: relógio de 1 minuto, Abrir ou Enter manda, pede outro sem o e-mail ----------
     const formCod = $<HTMLFormElement>("cf-codigo");
     const campoCod = $<HTMLInputElement>("cf-codigo-c");
     const reenviar = $<HTMLButtonElement>("cf-reenviar");
@@ -161,10 +162,10 @@ const etapas = [
       relogioId = window.setInterval(tique, 250);
       barraTw = gsap.fromTo(barra, { scaleX: 1 }, { scaleX: 0, duration: 60, ease: "none" });
     }
+    // só números, até 6; o sexto não manda nada sozinho (21/12/2026): quem manda é o Abrir ou o Enter
     campoCod.addEventListener("input", () => {
       const d = campoCod.value.replace(/\D/g, "").slice(0, 6);
       if (campoCod.value !== d) campoCod.value = d;
-      if (d.length === 6) formCod.requestSubmit();
     });
     formCod.addEventListener("submit", () => { if (campoCod.value.replace(/\D/g, "").length === 6) { pararRelogio(); reenviar.disabled = true; } });
 
