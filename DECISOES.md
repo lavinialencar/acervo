@@ -1262,6 +1262,16 @@ Decisão dela: tudo da vida burocrática da pessoa e do pet num lugar só, digit
 
 Continuam valendo duas regras de 05/10: dado de saúde fica no aparelho, e o Acervo não vira controle financeiro (a conta paga é comprovante guardado, sem total de gastos). Remédio e saúde entram como registro da pessoa, nunca como conselho. A "largura fechada em 17 áreas" se abre por decisão dela. Próximo passo: pesquisa de concorrentes e de dados abertos, depois um painel numerado de telas pra ela escolher, e só então a construção por fases.
 
+## 21/12/2026, parte 114: só o Acervo e o gov.br, e o que o Acervo nunca faz
+Decisões dela depois das primeiras pesquisas da parte 113.
+1. **Só o Acervo e o gov.br.** A pessoa não precisa de um app pra cada coisa (CNH, título, vacina). Os outros apps servem pra baixar ou cadastrar uma vez e sair, e o resultado fica guardado no Acervo. Como cada documento chega até aqui está sendo pesquisado.
+2. **O QR da coleira é o do governo.** O RG Animal do SinPatinhas já traz um QR com o telefone que o tutor autoriza. O Acervo guarda a carteirinha e não cria QR próprio.
+3. **Nunca cobrar por pet nem por pessoa a mais.** O app é grátis, e a sincronização é cobrada por casa, não por perfil.
+4. **Nenhum lembrete depois da morte.** Pet ou pessoa marcado como falecido para de gerar aviso de vacina, de prazo e de documento.
+5. **Aviso de campanha de vacinação** do governo, pra gente e pra pet, pelo estado da pessoa, sem mandar dado dela pra fora.
+6. **A ficha de saúde é o prontuário que a própria pessoa alimenta:** alergia a remédio, remédios que já tomou (com destaque pros de uso contínuo ou de efeito mais forte) e diagnóstico novo com a data em que o médico deu. Ela encaminha pro médico que quiser.
+7. **Reclamação de concorrente vira regra.** Toda pesquisa de concorrente lê as avaliações ruins e transforma o que acha em "o que o Acervo nunca faz".
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
