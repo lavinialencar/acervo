@@ -4,9 +4,10 @@
 //   node scripts/visitas.mjs 7            últimos 7 dias
 //   node scripts/visitas.mjs 30 --previa  banco da prévia (testes)
 // "Chegada" é visita que veio de fora (busca, IA, rede, link, direto); "Dentro do site" é quem já estava navegando.
-// Depois vêm as leituras por robô (DECISOES parte 72): quantas vezes cada IA leu cada guia, separado de gente.
+// Depois vêm o Tenho direito? (aberturas e resultados vistos, parte 105) e as leituras por robô (DECISOES parte 72):
+// quantas vezes cada IA leu cada guia, separado de gente.
 import { execFileSync } from "node:child_process";
-import { grupo, leitor, diaDeBrasilia } from "../src/lib/contagem.mjs";
+import { grupo, leitor, diaDeBrasilia, EVENTO_RESULTADO } from "../src/lib/contagem.mjs";
 
 const args = process.argv.slice(2);
 const previa = args.includes("--previa");
@@ -86,6 +87,36 @@ for (const l of chegadas) {
   porDia.set(l.dia, d);
 }
 console.log(tabela(["Dia", "Chegadas", "De IA"], [...porDia].sort((a, b) => b[0].localeCompare(a[0])).map(([d, v]) => [d, fmt(v.total), fmt(v.IA)])));
+
+// Tenho direito? (DECISOES parte 105): quantas vezes a página abriu e quantas vezes o resultado apareceu, por dia.
+// Abertura conta toda visita de gente à página, de fora ou de dentro do site; o resultado conta uma vez por abertura.
+let eventos = null;
+try {
+  eventos = sql(`SELECT dia, evento, n FROM eventos WHERE dia >= '${desde}'`);
+} catch {
+  // banco sem a tabela eventos: rodar scripts/visitas.sql nele
+}
+console.log("\n# Tenho direito?\n");
+if (!eventos) {
+  console.log("A tabela eventos não existe neste banco. Criar com scripts/visitas.sql.");
+} else {
+  const td = new Map();
+  for (const l of linhas.filter((x) => x.pagina === "/tenho-direito")) {
+    const d = td.get(l.dia) || { abriu: 0, viu: 0 };
+    d.abriu += l.n;
+    td.set(l.dia, d);
+  }
+  for (const e of eventos.filter((x) => x.evento === EVENTO_RESULTADO)) {
+    const d = td.get(e.dia) || { abriu: 0, viu: 0 };
+    d.viu += e.n;
+    td.set(e.dia, d);
+  }
+  const t = [...td.values()].reduce((s, d) => ({ abriu: s.abriu + d.abriu, viu: s.viu + d.viu }), { abriu: 0, viu: 0 });
+  console.log(`No período: ${fmt(t.abriu)} aberturas da página e ${fmt(t.viu)} resultados vistos (${pct(t.viu, t.abriu)}).`);
+  console.log("O resultado só é contado desde 21/12/2026; antes disso a coluna fica em zero.\n");
+  console.log(tabela(["Dia", "Aberturas", "Resultados vistos", "Parte"], [...td].sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([d, v]) => [d, fmt(v.abriu), fmt(v.viu), pct(v.viu, v.abriu)])));
+}
 
 // Leituras por robô (DECISOES parte 72). A versão .md de um guia soma com o guia.
 let leituras = null;
