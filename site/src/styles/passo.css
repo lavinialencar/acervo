@@ -26,16 +26,24 @@
 .p-tab th:last-child,.p-tab td:last-child{padding-right:0}
 .p-tab thead th{padding-top:0;font-size:14px;font-weight:600;color:var(--fraco)}
 .p-tab tbody th{font-weight:400;color:var(--tinta)}
-.p-tab td{font-weight:600;color:var(--tinta);white-space:nowrap}
+/* o valor quebra linha quando não cabe: com nowrap, "Dia Nacional de Zumbi e da Consciência Negra" (feriados 2027)
+   empurrava a página 159 px pro lado a 390 px e 33 px a 700 px (21/12/2026); no computador largo continua numa linha só */
+.p-tab td{font-weight:600;color:var(--tinta)}
 .p-tab thead th,.p-tab tbody tr:not(:last-child) > *{border-bottom:1px solid var(--linha)}
 .p-tab tbody tr:last-child > *{padding-bottom:0}
 /* no celular o corpo do passo vira parte da grade do cartão (display:contents, mais abaixo): a tabela ocupa a largura toda */
-@media (max-width:640px){.p-tab{grid-column:1/-1;margin-top:14px;font-size:15.5px}
-  /* no celular o valor pode quebrar linha: com nowrap, "Dia Nacional de Zumbi e da Consciência Negra" (feriados 2027)
-     empurrava a página 159 px pro lado a 390 px (21/12/2026). Valor curto continua numa linha só, porque cabe;
-     palavra longa ("Confraternização") hifeniza a 320 px em vez de vazar */
-  .p-tab td{white-space:normal;hyphens:auto}}
-@media (max-width:360px){.p-tab th,.p-tab td{padding-right:12px}}
+@media (max-width:640px){.p-tab{grid-column:1/-1;margin-top:14px;font-size:15.5px}}
+/* até 480 px cada linha da tabela empilha: o rótulo (data, "Final 1") em cima e o valor embaixo, na largura toda.
+   Lado a lado, a 390 px "Final 1" quebrava em "Final" e "1" e a 320 px "Confraternização" só cabia partida (21/12/2026).
+   O cabeçalho some da tela e continua pro leitor de tela */
+@media (max-width:480px){
+  .p-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .p-tab tbody tr{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--linha)}
+  .p-tab tbody tr:last-child{border-bottom:0;padding-bottom:0}
+  .p-tab tbody tr:first-child{padding-top:0}
+  .p-tab tbody tr > *,.p-tab tbody tr:not(:last-child) > *{display:block;padding:0;border:0}
+  .p-tab tbody th{font-size:14px;color:var(--fraco)}
+}
 /* a linha complementar embaixo do texto, separada por um fio reto de 1 px: "Onde fazer", a fonte lida e a data,
    lado a lado com divisória; o que não couber desce um nível (pedido dela em 04/12/2026, DECISOES.md parte 61) */
 .p-pe{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
