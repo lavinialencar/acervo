@@ -278,6 +278,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 | /app, "Como funciona", de 900 px pra cima | a linha reta do centro do 1 ao centro do 3 se desenha | 1,2 s | | `power2.inOut` | uma vez, quando a lista chega a 60% da altura da tela |
 | /app, "Como funciona", de 900 px pra cima | cada marcador pousa quando a linha chega nele (pela conta inversa da curva: 0, 0,6 e 1,2 s) | 0,5 s | | `back.out(2.6)` | junto com a linha |
 | /app, "Como funciona", abaixo de 900 px | o 1 pousa; cada trecho vertical se desenha de cima pra baixo e o marcador de baixo pousa quando o trecho chega nele | 0,8 s por trecho | um trecho depois do outro | `power2.inOut` e `back.out(2.6)` | uma vez, quando a lista chega a 60% da altura da tela |
+| Tenho direito?, as 6 perguntas | a linha reta anda até a pergunta da vez (`scaleX` de n/6) e o ponto azul vai junto, pousando no fim (`scale` de 0,6 pra 1) | 0,5 s a linha; 0,45 s o pouso | o pouso começa 0,4 s depois | `power2.inOut` e `back.out(2.6)` | a cada pergunta; com menos movimento, já no lugar (`DECISOES.md` parte 103) |
 
 **Gatilho:** `IntersectionObserver` (margem de baixo de -40%), um só por bloco (o "Por que confiar" no início, o trilho no guia, a lista do "Como funciona" no /app), sem ScrollTrigger. No guia ele saiu em 04/12/2026 e o script caiu de 47,5 KB pra 6,1 KB, sem gzip (partes 59 e 62).
 

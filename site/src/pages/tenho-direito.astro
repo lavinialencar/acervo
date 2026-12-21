@@ -153,7 +153,7 @@ const leis = [
   <section class="miolo td-perg" aria-labelledby="perg-t" id="perguntas">
     <div class="pg-lado">
       <h2 id="perg-t">As 6 perguntas</h2>
-      <p class="pg-intro">Leva uns 2 minutos e não pede nome nem CPF. A conta é feita no seu aparelho, com o salário mínimo de 2026.</p>
+      <p class="pg-intro">Na dúvida, responda o mais perto do que é. Depois do resultado, dá pra mudar qualquer resposta.</p>
     </div>
     <div class="pg-caixa">
       <div class="pg-topo" hidden>
@@ -198,10 +198,7 @@ const leis = [
         </div>
       </form>
       <div class="pg-resumo" id="pg-resumo" hidden>
-        <div class="rs-cab">
-          <h3 id="rs-t">Suas respostas</h3>
-          <button class="lk rs-zera" type="button" id="rs-zera">Começar de novo</button>
-        </div>
+        <h3 class="rs-t" id="rs-t">Suas respostas</h3>
         <dl class="rs-lista" aria-labelledby="rs-t">
           {perguntas.map((p, i) => (
             <div class="rs-l">
@@ -460,7 +457,9 @@ const leis = [
       const li = passos[atual];
       const alvo = li.querySelector<HTMLInputElement>("input:checked") ?? li.querySelector<HTMLInputElement>("input");
       alvo?.focus({ preventScroll: true });
-      if (caixa.getBoundingClientRect().top < 0) caixa.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+      // a caixa inteira na tela: no celular, a resposta e o "Continuar" não ficam escondidos embaixo
+      const r = caixa.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) window.scrollTo({ top: scrollY + r.top - 16, behavior: reduz ? "auto" : "smooth" });
     }
   }
   const avanca = () => {
@@ -490,6 +489,7 @@ const leis = [
   form.addEventListener("change", (ev) => {
     const t = ev.target as HTMLInputElement;
     if (t.type !== "radio" || !passos[atual].contains(t) || Date.now() - toque > 1500) return;
+    toque = 0;
     if (doResumo) setTimeout(enviar, 280);
     else if (atual < passos.length - 1) setTimeout(() => ir(atual + 1), 280);
   });
@@ -551,20 +551,14 @@ const leis = [
   }
   form.addEventListener("submit", (ev) => { ev.preventDefault(); enviar(); });
 
-  // no resumo: "Mudar" abre só aquela pergunta; "Começar de novo" limpa tudo e esconde o resultado
+  // no resumo, "Mudar" abre só aquela pergunta e volta direto pro resultado (sem "Começar de novo": o cofre guardaria
+  // as respostas de antes, e "Mudar" em cada linha já cobre)
   quadroResumo.addEventListener("click", (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>(".rs-mudar");
     if (!b) return;
     doResumo = true;
     modoResumo(false);
     ir(Number(b.dataset.i));
-  });
-  document.getElementById("rs-zera")!.addEventListener("click", () => {
-    form.reset();
-    doResumo = false;
-    secao.hidden = true;
-    modoResumo(false);
-    ir(0);
   });
 
   // o cofre usa o mesmo cartão pra mostrar o que o agente conferiu
@@ -634,7 +628,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .pg-intro{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
 .pg-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:36px 44px 40px;scroll-margin-top:96px}
 .pg-caixa [hidden]{display:none!important}
-/* botão com cara de link: Voltar, Mudar e Começar de novo */
+/* botão com cara de link: Voltar e Mudar */
 .lk{background:none;border:0;padding:10px 0;margin:-10px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
 .lk:hover{color:var(--tinta);text-decoration-thickness:2.5px}
 .lk:focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:4px}
@@ -671,6 +665,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 /* pessoas: o menos e o mais dos dois lados do campo, desenhados com dois traços retos */
 .contador{display:flex;align-items:center;gap:10px;margin-top:22px}
 .contador .campo{margin-top:0;flex:0 1 200px}
+.contador .ct{display:none}
+.um-a-um .contador .ct{display:block}
 .ct{position:relative;flex:none;width:58px;height:58px;border:1.5px solid var(--linha);border-radius:14px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
 .ct:hover{border-color:var(--no);background:var(--no-claro)}
 .ct:focus-visible{outline:3px solid var(--no);outline-offset:3px}
@@ -692,8 +688,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .td-erro{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--ambar-claro);color:var(--ambar-texto);font-weight:600}
 .td-enviar{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
 /* depois do resultado, a caixa vira o resumo: cada resposta com "Mudar", e a renda por pessoa que as leis comparam */
-.rs-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
-.rs-cab h3{margin:0;font-size:clamp(22px,2.1vw,26px);letter-spacing:-.02em!important}
+.rs-t{margin:0;font-size:clamp(22px,2.1vw,26px);letter-spacing:-.02em!important}
 .rs-lista{margin:20px 0 0;border-top:1px solid var(--linha)}
 .rs-l{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linha)}
 .rs-l dt{font-size:16px;line-height:1.4;color:var(--tinta-2)}
@@ -760,6 +755,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 @media (max-width:999px){
   .td-perg{grid-template-columns:minmax(0,1fr)}
   .pg-lado{position:static}
+  .pg-intro{display:none}
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
   .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;max-width:360px;margin:0}
   .aviso.a3,.fio,.no-av{display:none}
@@ -783,6 +779,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .pg{grid-template-columns:1fr;gap:12px}
   .pg .marcador{margin:0}
   .pg-caixa{padding:24px 18px 26px}
+  /* quem chega pelo "Responder as 6 perguntas" vê a pergunta e o "Continuar" sem rolar, mesmo num celular de 640 px */
+  .td-perg{scroll-margin-top:0}
   .dinheiro,.curto{max-width:none}
   .opcoes{max-width:none}
   .contador .campo{flex:1 1 auto}

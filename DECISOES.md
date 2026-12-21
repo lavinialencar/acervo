@@ -1165,12 +1165,12 @@ O que estava ruim, nas fotos de 1440 e 390 do site no ar:
 5. "Voltar" era um bloco lilás embaixo, do lado do "Continuar".
 
 O que ficou:
-1. **No computador, duas colunas:** o título "As 6 perguntas" e uma linha de apoio à esquerda, a caixa à direita em dois terços. Abaixo de 1000 px, uma coluna só.
+1. **No computador, duas colunas:** o título "As 6 perguntas" e uma linha de apoio à esquerda ("Na dúvida, responda o mais perto do que é"), a caixa à direita em dois terços. Abaixo de 1000 px, uma coluna só e sem a linha de apoio, pra pergunta subir na tela do celular; a cada pergunta, se a caixa não cabe inteira na tela, ela rola pro alto.
 2. **Uma superfície só,** a caixa fosca, sem cartão dentro. No alto, "Voltar" (link) e "Pergunta 2 de 6" em texto, e embaixo deles a linha reta que anda até a pergunta da vez com o ponto azul na ponta (a assinatura da seção 9 do `DESIGN.md`).
 3. **Respostas de escolher em linhas largas,** uma embaixo da outra, com a bolinha à esquerda e 60 px de altura. "Continuar" logo embaixo da resposta, à esquerda; a caixa abraça a pergunta (com altura fixa, as curtas ficavam com 140 px de vazio antes do botão).
 4. **Tocar numa resposta passa pra próxima só com dedo ou mouse.** Com o teclado, as setas escolhem e o Enter segue.
 5. **Pessoas com − e +** dos lados do campo, desenhados com traço reto; **a renda vira "1.200,00"** quando a pessoa sai do campo.
-6. **Depois do resultado, a caixa vira "Suas respostas":** cada uma com "Mudar", mais a renda por pessoa, que é o número que as leis comparam. "Mudar" abre só aquela pergunta e volta direto pro resultado; "Começar de novo" limpa tudo.
+6. **Depois do resultado, a caixa vira "Suas respostas":** cada uma com "Mudar", mais a renda por pessoa, que é o número que as leis comparam. "Mudar" abre só aquela pergunta e volta direto pro resultado. Sem "Começar de novo": o cofre ficaria com as respostas de antes, e o "Mudar" de cada linha já cobre.
 7. **Contratos mantidos:** `#perguntas`, `#resultado`, `#res-lista`, o evento `tenho-direito:resultado` (o cofre), `window.tenhoDireito.mostrar` e as 6 perguntas em lista quando não há script.
 8. **O vídeo da entrega do hackathon (18/12) mostra o desenho antigo** das perguntas. A conta e o resultado são os mesmos.
 
