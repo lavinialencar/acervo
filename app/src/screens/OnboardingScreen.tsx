@@ -9,6 +9,7 @@ import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
 import { semViuva } from '../logic/texto';
 import { ehComputador } from '../logic/computador';
+import { ColunaDaFaixa } from '../components/ColunaDaFaixa';
 import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '../theme/tokens';
 
 // Primeira abertura (mapa de navegação, 24/11/2026: "hoje cai direto numa
@@ -56,9 +57,9 @@ const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
 // 400 px com a marca, a frase e os botões, no meio da altura; à direita a
 // imagem num painel de cantos redondos, com 24 px de margem, como o desenho do
 // Todoist. Começa no mesmo ponto da D3 (1178 px, `ehComputador`): abaixo disso
-// o app fica na coluna de 760 do index.html, estreita demais pra duas colunas
-// (a imagem ficaria com uns 330 px). Só no navegador; no celular e no app
-// instalado, nada muda.
+// a capa fica numa coluna de 760 (components/ColunaDaFaixa.tsx; até 21/12/2026
+// era a do index.html), estreita demais pra duas colunas (a imagem ficaria com
+// uns 330 px). Só no navegador; no celular e no app instalado, nada muda.
 function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunciona: () => void }) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -148,7 +149,7 @@ const estiloCapa = StyleSheet.create({
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
   nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
   frase: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', maxWidth: 250 },
-  // Entre 800 e 1177 px o app fica na coluna de 760 do index.html e o botão
+  // Entre 800 e 1177 px a capa fica na coluna de 760 (ColunaDaFaixa) e o botão
   // esticava nela toda; com até 400 px de conteúdo ele fica do tamanho de um
   // celular grande. No celular nada muda.
   acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10, width: '100%', maxWidth: 448, alignSelf: 'center' },
@@ -186,8 +187,15 @@ function tituloDoPasso(titulo: string): string {
 
 export function OnboardingScreen({ onConcluir }: { onConcluir: () => void }) {
   const [naCapa, setNaCapa] = useState(true);
-  if (naCapa) return <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />;
-  return <ComoFunciona onSair={() => setNaCapa(true)} onConcluir={onConcluir} />;
+  return (
+    <ColunaDaFaixa>
+      {naCapa ? (
+        <Capa onComecar={onConcluir} onComoFunciona={() => setNaCapa(false)} />
+      ) : (
+        <ComoFunciona onSair={() => setNaCapa(true)} onConcluir={onConcluir} />
+      )}
+    </ColunaDaFaixa>
+  );
 }
 
 // Os 3 passos de "Como funciona". Na primeira abertura vêm da capa: a seta do

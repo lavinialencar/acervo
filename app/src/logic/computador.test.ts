@@ -9,10 +9,12 @@ import {
   limitesDasLarguras,
   paineisDaPilha,
   telasQueFicam,
+  temBarraLateral,
   BARRA_MAXIMA,
   BARRA_MINIMA,
   LARGURA_COMPUTADOR,
   LARGURA_BARRA,
+  LARGURA_BARRA_LATERAL,
   LARGURA_MINIMA_DO_ITEM,
   LISTA_MAXIMA_ARRASTADA,
 } from './computador';
@@ -64,6 +66,28 @@ describe('ehComputador', () => {
   it('vira computador a partir de 1178 px', () => {
     expect(ehComputador(1177)).toBe(false);
     expect(ehComputador(1178)).toBe(true);
+  });
+});
+
+describe('temBarraLateral (21/12/2026, parte 111)', () => {
+  it('a barra lateral aparece a partir de 800 px', () => {
+    expect(LARGURA_BARRA_LATERAL).toBe(800);
+    expect(temBarraLateral(799)).toBe(false);
+    expect(temBarraLateral(800)).toBe(true);
+    expect(temBarraLateral(1177)).toBe(true);
+  });
+
+  it('os dois painéis continuam começando em 1178, com a barra já ali', () => {
+    expect(LARGURA_COMPUTADOR).toBe(1178);
+    for (let w = 360; w <= 2560; w++) {
+      if (ehComputador(w)) expect(temBarraLateral(w)).toBe(true);
+      expect(temBarraLateral(w) && !ehComputador(w)).toBe(w >= 800 && w <= 1177);
+    }
+  });
+
+  it('na faixa sem os dois painéis, a barra mínima e uma tela de pelo menos 390', () => {
+    expect(BARRA_MINIMA).toBe(232);
+    expect(LARGURA_BARRA_LATERAL - BARRA_MINIMA).toBeGreaterThanOrEqual(390);
   });
 });
 

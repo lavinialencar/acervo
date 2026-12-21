@@ -32,6 +32,7 @@ import {
   limitesDasLarguras,
   paineisDaPilha,
   telasQueFicam,
+  temBarraLateral,
 } from '../logic/computador';
 import { cor, fonte } from '../theme/tokens';
 import { Divisoria } from './Divisoria';
@@ -42,6 +43,10 @@ import { escolherLargura, useLarguras } from './larguras';
 // abre à direita (R72 Day One, R74 Bear, R75 TickTick, as escolhas dela no
 // painel de referências). No celular a aba usa a pilha de sempre; as duas
 // guardam o mesmo estado, então nada se perde ao mudar a largura da janela.
+// Entre 800 e 1177 px (21/12/2026, parte 111) a barra lateral já aparece, mas
+// os dois painéis não cabem: a pilha dividida mostra uma tela só, como a do
+// celular, numa coluna de até 760, e o roteador continua cortando o que não
+// aparece, pra a barra não empilhar telas a cada clique.
 
 export type ItemAberto = { nome: string; params: Record<string, unknown> | undefined };
 type Painel = { papel: 'lista' | 'detalhe'; aberto: ItemAberto | null };
@@ -72,6 +77,14 @@ export function useNoPainel(): boolean {
 export function useComputador(): boolean {
   const { width } = useWindowDimensions();
   return Platform.OS === 'web' && ehComputador(width);
+}
+
+// A barra lateral no lugar da barra de baixo: no navegador, de 800 px pra cima
+// (logic/computador.ts, temBarraLateral). Os dois painéis seguem em 1178
+// (useComputador).
+export function useBarraLateral(): boolean {
+  const { width } = useWindowDimensions();
+  return Platform.OS === 'web' && temBarraLateral(width);
 }
 
 // A tela recarrega quando algo é gravado no banco (db/mudancas.ts).
@@ -183,6 +196,30 @@ function PilhaDivididaNavigator({
   const voltarPara = (indice: number) =>
     navigation.dispatch({ ...StackActions.pop(state.index - indice), target: state.key });
 
+  // Entre 800 e 1177 px: uma tela só, a de cima, com a seta de voltar quando há
+  // pra onde voltar, como a pilha do celular. As de baixo continuam montadas e
+  // escondidas, pra a busca e a rolagem da lista estarem lá ao voltar.
+  if (!ehComputador(width)) {
+    return render(
+      <View style={estilos.unica}>
+        <View style={estilos.unicaColuna}>
+          {state.routes.map((rota, i) => {
+            const opcoes = descriptors[rota.key].options;
+            const naFrente = i === state.index;
+            return (
+              <View key={rota.key} style={[estilos.tela, !naFrente && estilos.escondida]} aria-hidden={!naFrente}>
+                {opcoes.headerShown === false ? null : (
+                  <Topo aoVoltar={i > 0 ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />
+                )}
+                <View style={estilos.tela}>{descriptors[rota.key].render()}</View>
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    );
+  }
+
   return render(
     <View style={estilos.linha}>
       <View style={[estilos.lista, { width: larguras.lista }]}>
@@ -256,6 +293,11 @@ const estilos = StyleSheet.create({
   topoTitulo: { flex: 1, fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, paddingHorizontal: 10 },
   vazio: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   vazioTexto: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
+  // Entre 800 e 1177: a coluna de até 760 no meio do espaço ao lado da barra,
+  // com papel dos lados (era o cinza do index.html até 21/12/2026).
+  unica: { flex: 1, alignItems: 'center', backgroundColor: cor.papel },
+  unicaColuna: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
+  escondida: { display: 'none' },
 });
 
 export type PilhaDivididaTypeBag<
