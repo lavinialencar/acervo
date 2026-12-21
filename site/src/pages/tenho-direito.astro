@@ -18,7 +18,6 @@ import { TENHO_DIREITO_COFRE } from "../data/config";
 import regras from "../lib/tenho-direito/regras.json";
 import { avaliar, type Regras } from "../lib/tenho-direito/motor";
 
-const seta = `<path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 const reais = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 const sm = regras.salario_minimo.centavos;
 const meio = reais(sm / 2);
@@ -96,7 +95,7 @@ const leis = [
       <h1>Tenho direito?</h1>
       <p>Responda 6 perguntas e veja, pelas regras da lei, se a sua casa pode ter <b>Bolsa Família, BPC, Tarifa Social de energia</b> e o Cadastro Único. Cada limite vem com a lei de onde saiu. A conta é feita no seu celular.</p>
       <div class="topo-acao">
-        <a class="botao principal grande" href="#perguntas">Responder as 6 perguntas<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+        <a class="botao principal grande" href="#perguntas">Responder as 6 perguntas</a>
         <a class="botao grande" href="#regras">Ver as regras</a>
       </div>
     </div>
@@ -173,8 +172,8 @@ const leis = [
         <p class="td-erro" id="td-erro" role="alert" hidden></p>
         <div class="td-enviar">
           <button class="botao grande pg-volta" type="button" id="pg-volta" hidden>Voltar</button>
-          <button class="botao principal grande pg-segue" type="button" id="pg-segue" hidden>Continuar<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></button>
-          <button class="botao principal grande pg-ver" type="submit" id="pg-ver">Ver o resultado<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></button>
+          <button class="botao principal grande pg-segue" type="button" id="pg-segue" hidden>Continuar</button>
+          <button class="botao principal grande pg-ver" type="submit" id="pg-ver">Ver o resultado</button>
         </div>
       </form>
     </div>
@@ -200,7 +199,7 @@ const leis = [
           <h3>{b.nome}</h3>
           <p>{b.regra}</p>
           <div class="c-pe">
-            {b.guia && <a class="onde" href={b.guia.href}>{b.guia.nome}<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>}
+            {b.guia && <a class="onde" href={b.guia.href}>{b.guia.nome}</a>}
             <p class="fonte lido"><span class="f-ico" aria-hidden="true"></span>Lemos a fonte: <a href={b.fonte.url} rel="noopener" target="_blank">{b.fonte.nome}</a>, em <span class="num">{dataBR(b.fonte.consultadoEm)}</span></p>
           </div>
         </li>
@@ -224,7 +223,7 @@ const leis = [
     <p>São {guias.length}&nbsp;guias da vida adulta, cada prazo com a lei de onde saiu e a data em que a gente conferiu. E o app, que transforma cada guia em pendências com data.</p>
     <div class="fecho-cats"><Momentos /></div>
     <div class="fecho-acao">
-      <a class="botao principal grande" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+      <a class="botao principal grande" href="/guias">Ver os {guias.length} guias</a>
       <a class="botao grande" href="/app">Conhecer o app</a>
     </div>
   </section>
@@ -235,7 +234,7 @@ const leis = [
       <div class="c-cab"><span class="r-ico" aria-hidden="true"></span><h3></h3><span class="selo"></span></div>
       <ul class="c-motivos" role="list"></ul>
       <div class="c-pe">
-        <a class="onde"><span class="onde-t"></span><svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+        <a class="onde"><span class="onde-t"></span></a>
         <a class="c-regra" href="#">A regra e a lei</a>
       </div>
     </li>
@@ -455,7 +454,6 @@ const leis = [
 </script>
 
 <style>
-.botao svg{width:20px;height:20px;flex:none}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
 .td-lead{font-size:18px;color:var(--tinta-2);margin:14px 0 0}
 
@@ -588,7 +586,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 :global(.c-pe .onde){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
 .regra :global(.c-pe .onde){background:var(--no-claro-2)}
 :global(.c-pe .onde:hover){background:var(--no-claro-forte)}
-:global(.c-pe .onde svg){width:16px;height:16px;flex:none}
 :global(.c-pe .fonte){margin:0;font-size:13.5px;line-height:1.5;color:var(--fraco)}
 :global(.c-pe .fonte a){color:var(--fraco);font-weight:600}
 :global(.c-pe .fonte a:hover){color:var(--no-escuro)}

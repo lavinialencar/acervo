@@ -21,7 +21,7 @@ const emGuias = atual.startsWith("/guias") || atual.startsWith("/categoria");
           <div class="miolo pg-in">
             <div class="pg-cab">
               <p class="pg-t">Escolha o momento</p>
-              <a class="botao" href="/guias">Ver os {guias.length} guias<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="botao" href="/guias">Ver os {guias.length} guias</a>
             </div>
             <Momentos />
           </div>
@@ -71,7 +71,6 @@ summary:focus-visible{outline:2px solid var(--no);outline-offset:2px}
 .pg-in{padding-block:24px 28px}
 .pg-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .pg-t{margin:0;font-family:var(--ft);font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--tinta)}
-.pg-cab .botao svg{width:20px;height:20px}
 @media (max-width:860px){nav > a[href="/como-fazemos"]{display:none}}
 @media (max-width:560px){.in{gap:6px} nav{gap:0} nav > a,summary{padding:8px 8px;font-size:14.5px}.pg-cab{flex-direction:column;align-items:stretch}.pg-cab .botao{justify-content:space-between}}
 /* no celular, "Prazos" sai do cabeçalho: ele está no menu Guias, como "Todos os prazos" */

@@ -144,8 +144,8 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
   <section class="miolo citar" aria-labelledby="p-citar">
     <h2 id="p-citar">Baixar e citar</h2>
     <p>Uma cópia desta lista em planilha (CSV), com todos os passos dos guias e as fontes, fica guardada no Zenodo, o repositório de dados abertos do CERN. A cópia é de {dataBR(ZENODO.data)}; a versão sempre atualizada é esta página.</p>
-    {/* a ação da seção é um botão pequeno com seta, não só o DOI no meio da frase (item 15 do checklist) */}
-    <a class="botao citar-bt" href={doiUrl}>Ver a planilha no Zenodo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    {/* a ação da seção é um botão pequeno, não só o DOI no meio da frase (item 15 do checklist; sem seta desde 21/12/2026, parte 102) */}
+    <a class="botao citar-bt" href={doiUrl}>Ver a planilha no Zenodo</a>
     <p class="doi">DOI, o endereço permanente pra citar: <a href={doiUrl}>{ZENODO.doi}</a>. Licença <sem-quebra>CC BY-SA 4.0</sem-quebra>.</p>
     <p class="ref">Acervo ({ano}). <cite>{ZENODO.titulo}</cite>. Zenodo. <a href={doiUrl}>{doiUrl}</a></p>
   </section>
@@ -188,7 +188,6 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .topo-p .faixa{color:var(--tinta-2);font-size:16px;margin:22px 0 0}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .citar .botao{color:var(--no-escuro);margin:18px 0 6px}
-.citar .botao svg{flex:none;width:20px;height:20px}
 .citar p{color:var(--fraco);font-size:16px;margin:0}
 .citar a{color:var(--tinta);font-weight:600}
 .citar .doi{margin-top:12px}

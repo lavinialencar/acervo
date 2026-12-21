@@ -1145,6 +1145,14 @@ Pedido dela: "o favicon precisa ser o mesmo no site e app viu?".
 3. **Trava nova:** `app/src/theme/icones.test.ts` compara os três arquivos do `app/public` com os do `site/public`, e os links de ícone do `app/public/index.html` com os do `site/src/layouts/Base.astro`. O `site/scripts/gerar-marca.mjs` escreve o `favicon.svg` nos dois, mas os PNG só no site; a cópia do app é feita à mão, e o teste falha quando ela fica pra trás. Conferido: passa hoje e falha com um espaço a mais no `favicon.svg` do app.
 4. **Fora desta parte:** o `/favicon.ico` não existe em nenhum dos dois (404 no site, a página do app no app). Só pesa em navegador que ignora o link do SVG. O ícone do app instalado (`manifest.webmanifest`) é a letra sem o bloco, de propósito, e não é o favicon.
 
+## 21/12/2026, parte 102: nenhum botão do site leva a seta
+
+Pedido dela, com a foto do "Responder as 6 perguntas": "onde tiver botao com esta seta . pode tirar de TODOS".
+
+1. **Saiu a seta → de todo `.botao` do site:** o par grande do topo e do fecho (início, Tenho direito?, app), "Continuar" e "Ver o resultado" das perguntas, os botões pequenos de cartão (os três de "Por que confiar", "Como a gente confere cada guia", "Ver a planilha no Zenodo", "Ver tudo o que mudou"), o "Ver os guias" do menu, da busca e da 404, o botão do app (`BotaoApp.astro`) e as pílulas azuis de guia nos cartões do Tenho direito? (`.onde`), que têm desenho de botão. O CSS de tamanho da seta dentro do botão saiu junto.
+2. **Ficaram, por não serem botão:** a seta de cada linha da lista do /novidades e dos guias de uma novidade, o "Mais antiga" e o "Mais nova" entre novidades, a seta de voltar da trilha, o ↗ do "Onde fazer" (avisa que abre outro site) e a seta pra baixo do "Ir direto aos prazos" no topo do guia (leva pra baixo na própria página). O app não tinha botão com seta; o `›` das listas é o de linha que abre tela, como no iPhone.
+3. **Regra nova** no `DESIGN.md` seção 7: botão é só o rótulo. Desfaz a "seta opcional à direita" de 04/12 e o "principal cheio é o único com seta" de 06/12 (parte 79).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
