@@ -235,7 +235,12 @@ export function DocumentoScreen({ route, navigation }: Props) {
       <View style={computador && campoNoComputador}>
         <CampoData
           valor={validade}
-          aoMudar={setValidade}
+          aoMudar={(v) => {
+            setValidade(v);
+            // Mexeu na data depois do aviso: o aviso sai e o erro volta a
+            // aparecer só com os três campos cheios.
+            if (faltou === 'validade') setFaltou(null);
+          }}
           aoMudarValida={setValidadeOk}
           mostrarErro={faltou === 'validade'}
           rotulo="Validade do documento"
