@@ -71,7 +71,7 @@ export function DocumentosScreen() {
     [documentos, familiaFiltro, soVencendo]
   );
   const achados = useMemo(() => buscarDocumentos(daLista, busca), [daLista, busca]);
-  const titulo = familiaFiltro ? ROTULO_FAMILIA[familiaFiltro] : soVencendo ? 'Vence em breve' : 'Seus documentos.';
+  const titulo = familiaFiltro ? ROTULO_FAMILIA[familiaFiltro] : soVencendo ? 'Vence em breve' : 'Seus documentos';
   const subtitulo = soVencendo
     ? 'Validade nos próximos 30 dias, quando o Acervo avisa.'
     : 'Foto, PDF e validade, guardados só neste aparelho.';
@@ -215,7 +215,8 @@ const estilos = StyleSheet.create({
   semAchado: { fontSize: 14, color: cor.fraco, paddingHorizontal: 24, paddingTop: 8 },
   cartao: {
     height: ALTURA_CARTAO,
-    marginHorizontal: 16,
+    // Na borda de 24 do título (auditoria de 21/12/2026, item 13; eram 16).
+    marginHorizontal: 24,
     borderRadius: raio.bloco,
     paddingVertical: 14,
     paddingHorizontal: 16,

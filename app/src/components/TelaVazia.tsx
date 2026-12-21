@@ -50,7 +50,10 @@ export function TelaVazia({
 
 const estilos = StyleSheet.create({
   vazio: { paddingHorizontal: 24, paddingTop: 16, gap: 10, alignItems: 'flex-start' },
-  desenho: { alignSelf: 'center', marginBottom: 6 },
+  // Desenho à esquerda, no eixo do título, da frase e do botão (auditoria de
+  // 21/12/2026, item 18; era no meio), com o -10 da primeira entrada, que
+  // tira parte do respiro do próprio desenho.
+  desenho: { marginLeft: -10, marginBottom: 6 },
   titulo: { fontSize: 20, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.2 },
   frase: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2 },
   botao: { ...botaoPadrao, alignSelf: 'stretch', marginTop: 6 },

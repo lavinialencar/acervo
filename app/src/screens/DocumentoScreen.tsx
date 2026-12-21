@@ -26,8 +26,21 @@ import { abrirArquivo } from '../logic/salvarArquivo';
 import { formatarTamanho, rotuloArquivo } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
 import { ehLista } from '../logic/computador';
-import { useNoPainel } from '../navigation/PilhaDividida';
-import { botaoApertado, botaoNeutro, botaoNeutroApertado, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { useComputador, useNoPainel } from '../navigation/PilhaDividida';
+import {
+  botaoApertado,
+  botaoNeutro,
+  botaoNeutroApertado,
+  botaoNeutroTexto,
+  botaoNoComputador,
+  botaoPadrao,
+  botaoPadraoTexto,
+  campoNoComputador,
+  cor,
+  fonte,
+  raio,
+  tituloDeTela,
+} from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Documento'>;
 
@@ -40,11 +53,18 @@ type ArquivoNaTela = (ArquivoInfo & { novo?: false }) | (ArquivoEscolhido & { id
 export function DocumentoScreen({ route, navigation }: Props) {
   const idInicial = route.params?.id;
   const noPainel = useNoPainel();
+  const computador = useComputador();
   const [carregado, setCarregado] = useState(!idInicial);
   const [erro, setErro] = useState(false);
   const [tipo, setTipo] = useState<string>('');
   const [nome, setNome] = useState('');
   const [validade, setValidade] = useState<string | null>(null);
+  // No navegador a validade é digitada em três campos; pela metade, não salva.
+  const [validadeOk, setValidadeOk] = useState(true);
+  // O que faltou no último toque em Salvar. O aviso fica escrito em cima do
+  // botão, onde a pessoa está olhando, e some quando ela resolve; nunca em
+  // janela do navegador (21/12/2026).
+  const [faltou, setFaltou] = useState<'tipo' | 'validade' | null>(null);
   const [observacao, setObservacao] = useState('');
   const [arquivos, setArquivos] = useState<ArquivoNaTela[]>([]);
   const [removidos, setRemovidos] = useState<string[]>([]);
@@ -125,9 +145,14 @@ export function DocumentoScreen({ route, navigation }: Props) {
   async function salvar() {
     if (salvando) return;
     if (!tipo) {
-      alerta('Qual documento é?', 'Escolha um tipo na lista. Se não estiver lá, use "Outro".');
+      setFaltou('tipo');
       return;
     }
+    if (!validadeOk) {
+      setFaltou('validade');
+      return;
+    }
+    setFaltou(null);
     setSalvando(true);
     try {
       const id = await salvarDocumento({
@@ -173,7 +198,9 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   return (
     <ScrollView style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
-      <Text style={estilos.titulo}>{idInicial ? 'Editar documento.' : 'Novo documento.'}</Text>
+      {/* Sem ponto, como os outros títulos de tela (auditoria de 21/12/2026,
+          item 21). */}
+      <Text style={estilos.titulo}>{idInicial ? 'Editar documento' : 'Novo documento'}</Text>
 
       <Text style={estilos.rotulo}>Qual documento</Text>
       <View style={estilos.tipos}>
@@ -196,7 +223,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
       <Text style={estilos.rotulo}>Nome</Text>
       <TextInput
-        style={estilos.input}
+        style={[estilos.input, computador && campoNoComputador]}
         value={nome}
         onChangeText={setNome}
         placeholder="Ex.: CNH da Ana"
@@ -205,7 +232,16 @@ export function DocumentoScreen({ route, navigation }: Props) {
       />
 
       <Text style={estilos.rotulo}>Validade</Text>
-      <CampoData valor={validade} aoMudar={setValidade} rotulo="Validade do documento" textoVazio="Sem validade" />
+      <View style={computador && campoNoComputador}>
+        <CampoData
+          valor={validade}
+          aoMudar={setValidade}
+          aoMudarValida={setValidadeOk}
+          mostrarErro={faltou === 'validade'}
+          rotulo="Validade do documento"
+          textoVazio="Sem validade"
+        />
+      </View>
       <Text style={estilos.ajuda}>
         {semViuva('Com a data, o documento entra na Central e o Acervo avisa 30 dias antes, 7 dias antes e no dia.')}
       </Text>
@@ -231,7 +267,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
       ))}
       <Pressable
         accessibilityRole="button"
-        style={({ pressed }) => [estilos.botaoSecundario, pressed && estilos.botaoSecundarioApertado]}
+        style={({ pressed }) => [estilos.botaoSecundario, computador && botaoNoComputador, pressed && estilos.botaoSecundarioApertado]}
         onPress={anexar}
       >
         <Text style={estilos.botaoSecundarioTexto}>Anexar foto ou PDF</Text>
@@ -240,7 +276,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
       <Text style={estilos.rotulo}>Observação</Text>
       <TextInput
-        style={[estilos.input, estilos.inputMultilinha]}
+        style={[estilos.input, estilos.inputMultilinha, computador && campoNoComputador]}
         value={observacao}
         onChangeText={setObservacao}
         placeholder="Onde está o original, protocolo de renovação..."
@@ -249,9 +285,25 @@ export function DocumentoScreen({ route, navigation }: Props) {
         accessibilityLabel="Observação"
       />
 
+      {faltou === 'tipo' && !tipo ? (
+        <Text style={estilos.faltou} accessibilityLiveRegion="polite">
+          {semViuva('Falta dizer qual documento é: escolha um tipo na lista lá em cima. Se não estiver lá, use "Outro".')}
+        </Text>
+      ) : null}
+      {faltou === 'validade' && !validadeOk ? (
+        <Text style={estilos.faltou} accessibilityLiveRegion="polite">
+          {semViuva('Confira a validade: preencha dia, mês e ano com uma data que existe, ou toque em "Tirar a data".')}
+        </Text>
+      ) : null}
+
       <Pressable
         accessibilityRole="button"
-        style={({ pressed }) => [estilos.botaoSalvar, pressed && estilos.botaoSalvarApertado, salvando && { opacity: 0.6 }]}
+        style={({ pressed }) => [
+          estilos.botaoSalvar,
+          computador && botaoNoComputador,
+          pressed && estilos.botaoSalvarApertado,
+          salvando && { opacity: 0.6 },
+        ]}
         onPress={salvar}
         disabled={salvando}
       >
@@ -273,16 +325,22 @@ const estilos = StyleSheet.create({
   titulo: { ...tituloDeTela, marginBottom: 8 },
   rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 20, marginBottom: 8 },
   ajuda: { fontSize: 13, color: cor.fraco, marginTop: 6, lineHeight: 18 },
+  // Em tinta, sem vermelho, como os erros do Marcar evento; 12 px acima do Salvar.
+  faltou: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 24, marginBottom: -20 },
   tipos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 37). A
+  // altura é fixa e o texto fica no meio, então o contorno de 1,5 do escolhido
+  // não mexe no tamanho do chip.
   tipo: {
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: raio.botao,
     borderWidth: 1,
     borderColor: cor.linha,
     backgroundColor: cor.papel,
     paddingHorizontal: 12,
-    paddingVertical: 9,
   },
-  tipoAtivo: { borderColor: cor.no, borderWidth: 1.5, backgroundColor: cor.noClaro, paddingHorizontal: 11.5, paddingVertical: 8.5 },
+  tipoAtivo: { borderColor: cor.no, borderWidth: 1.5, backgroundColor: cor.noClaro, paddingHorizontal: 11.5 },
   tipoTexto: { fontSize: 14, fontFamily: fonte.medio, color: cor.tinta },
   tipoTextoAtivo: { color: cor.noEscuro, fontFamily: fonte.semiNegrito },
   input: {

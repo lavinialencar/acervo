@@ -20,7 +20,7 @@ export function TelaErro({
       </View>
       <Text style={styles.titulo}>Não deu pra carregar</Text>
       <Text style={styles.mensagem}>{mensagem}</Text>
-      <Pressable style={styles.botao} onPress={onTentarDeNovo}>
+      <Pressable accessibilityRole="button" style={styles.botao} onPress={onTentarDeNovo}>
         <Text style={styles.botaoTexto}>Tentar de novo</Text>
       </Pressable>
     </View>

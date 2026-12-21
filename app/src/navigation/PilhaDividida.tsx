@@ -24,7 +24,7 @@ import type {
   NativeStackNavigationProp,
   NativeStackNavigatorProps,
 } from '@react-navigation/native-stack';
-import { HeaderBackButton } from '@react-navigation/elements';
+import { BotaoVoltar } from '../components/BotaoVoltar';
 import { aoMudarDados } from '../db/mudancas';
 import {
   ehComputador,
@@ -229,10 +229,11 @@ function PilhaDivididaNavigator({
 // A faixa de cima de cada painel, da altura do cabeçalho da pilha do celular
 // (64 no navegador), com a seta de voltar quando há pra onde voltar e o título
 // que a tela pôs no cabeçalho, quando pôs (Marcar evento põe o nome do evento).
+// A seta é a mesma das pilhas do celular (components/BotaoVoltar.tsx).
 function Topo({ aoVoltar, titulo }: { aoVoltar?: () => void; titulo?: string }) {
   return (
     <View style={estilos.topo}>
-      {aoVoltar ? <HeaderBackButton onPress={aoVoltar} tintColor={cor.tinta} displayMode="minimal" /> : null}
+      {aoVoltar ? <BotaoVoltar aoVoltar={aoVoltar} /> : null}
       {titulo ? (
         <Text style={estilos.topoTitulo} numberOfLines={1}>
           {titulo}
@@ -250,8 +251,9 @@ const estilos = StyleSheet.create({
   // O item aberto fica no meio do painel da direita, com até 760 de largura.
   detalhe: { flex: 1, alignItems: 'center' },
   detalheConteudo: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
-  topo: { height: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 },
-  topoTitulo: { flex: 1, fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, paddingHorizontal: 12 },
+  // 6 dos lados: a ponta da seta cai nos 24 do texto da tela, como no celular.
+  topo: { height: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6 },
+  topoTitulo: { flex: 1, fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, paddingHorizontal: 10 },
   vazio: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   vazioTexto: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
 });

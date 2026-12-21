@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Linking, Pressable } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Linking, Pressable, useWindowDimensions } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
@@ -10,8 +10,10 @@ import { estadosDoGuia, idPendenciaDoPasso, marcarPassoFeito, progresso, temPraz
 import { blocoDoPrazo, dataDoEvento, diasDesde, fraseDoPasso, passoDeAgora, passosNaOrdem } from '../logic/guiaCartoes';
 import { nomeDoEvento, textoDoDia } from '../logic/eventosGrade';
 import { atualizarAvisos } from '../avisos';
-import { botaoApertado, botaoPadrao, botaoPadraoTexto, botaoPequeno, botaoPequenoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
-import { semViuva } from '../logic/texto';
+import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
+import { BotaoPequeno } from '../components/BotaoPequeno';
+import { useComputador } from '../navigation/PilhaDividida';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 
@@ -28,6 +30,10 @@ export function GuiaDetalheScreen({ route }: Props) {
   const [pendencias, setPendencias] = useState<PendenciaRow[]>([]);
   const [feitosSemPrazo, setFeitosSemPrazo] = useState<PassoFeitoRow[]>([]);
   const [abertos, setAbertos] = useState<Set<string>>(new Set());
+  const computador = useComputador();
+  // Abaixo de 380 px o quadro do tempo encolhe pra o título do passo ter mais
+  // largura ("Licença e salário-maternidade" partia no hífen a 360).
+  const estreito = useWindowDimensions().width < 380;
 
   const carregar = useCallback(async () => {
     if (!guia) return;
@@ -103,7 +109,11 @@ export function GuiaDetalheScreen({ route }: Props) {
       {temPassoComPrazo ? (
         <Pressable
           accessibilityRole="button"
-          style={({ pressed }) => [eventoMarcado ? styles.botaoTexto : styles.botaoMarcar, pressed && styles.botaoApertado]}
+          style={({ pressed }) => [
+            eventoMarcado ? styles.botaoTexto : styles.botaoMarcar,
+            !eventoMarcado && computador && botaoNoComputador,
+            pressed && styles.botaoApertado,
+          ]}
           onPress={() => navigation.navigate('MarcarEvento', { guiaId: guia.id })}
         >
           <Text style={eventoMarcado ? styles.botaoTextoRotulo : styles.botaoMarcarTexto}>
@@ -124,25 +134,28 @@ export function GuiaDetalheScreen({ route }: Props) {
           return (
             <View
               key={passo.id}
-              style={[styles.cartao, ehAgora && styles.cartaoAgora, feito && styles.cartaoFeito]}
+              style={[styles.cartao, estreito && styles.cartaoEstreito, ehAgora && styles.cartaoAgora, feito && styles.cartaoFeito]}
             >
-              <View style={[styles.prazo, ehAgora && styles.prazoAgora]}>
+              <View style={[styles.prazo, estreito && styles.prazoEstreito, ehAgora && styles.prazoAgora]}>
                 {bloco ? (
                   <>
                     <Text style={[styles.prazoNumero, ehAgora && { color: cor.noEscuro }]}>{bloco.numero}</Text>
                     <Text style={[styles.prazoUnidade, ehAgora && { color: cor.noEscuro }]}>{bloco.unidade}</Text>
                   </>
                 ) : (
-                  <Text style={styles.prazoSem}>sem{'\n'}prazo</Text>
+                  // "sem prazo" só no passo que não tem prazo; o de prazo da lei
+                  // que não conta em dias do evento diz "sem data" (auditoria
+                  // de 21/12/2026, item 7: o selo do lado dizia "prazo da lei").
+                  <Text style={styles.prazoSem}>{passo.tipoPrazo === 'sem_prazo' ? 'sem\nprazo' : 'sem\ndata'}</Text>
                 )}
               </View>
               <View style={styles.cartaoCorpo}>
-                <Text style={styles.passoTitulo}>{semViuva(passo.titulo)}</Text>
+                <Text style={styles.passoTitulo}>{semViuva(hifenQueNaoQuebra(passo.titulo))}</Text>
                 {frase ? <Text style={[styles.frase, pend && !feito && estado !== 'feito' && styles.fraseData]}>{frase}</Text> : null}
                 <View style={styles.selo}>
                   <BadgeTipoPrazo tipo={passo.tipoPrazo} />
                 </View>
-                <Text style={styles.fonteTexto}>{passo.fonte}</Text>
+                <Text style={styles.fonteTexto}>{semViuva(passo.fonte)}</Text>
 
                 {aberto ? (
                   <View style={styles.detalhe}>
@@ -179,14 +192,11 @@ export function GuiaDetalheScreen({ route }: Props) {
                     <Text style={styles.acaoTextoRotulo}>{aberto ? 'Fechar' : 'Ver o passo'}</Text>
                   </Pressable>
                   {estado === 'sem-evento' ? null : (
-                    <Pressable
-                      accessibilityRole="button"
+                    <BotaoPequeno
+                      rotulo={feito ? 'Desmarcar' : 'Marcar feito'}
                       accessibilityLabel={`${feito ? 'Desmarcar' : 'Marcar feito'}: ${passo.titulo}`}
-                      style={({ pressed }) => [styles.miniBotao, pressed && botaoApertado]}
-                      onPress={() => alternarFeito(passo.id, !feito)}
-                    >
-                      <Text style={styles.miniBotaoTexto}>{feito ? 'Desmarcar' : 'Marcar feito'}</Text>
-                    </Pressable>
+                      aoTocar={() => alternarFeito(passo.id, !feito)}
+                    />
                   )}
                 </View>
               </View>
@@ -204,7 +214,7 @@ export function GuiaDetalheScreen({ route }: Props) {
         {guia.documentosProcurados.map((d, i) => (
           <View key={i} style={styles.itemLinha}>
             <View style={styles.itemPonto} />
-            <Text style={styles.item}>{d}</Text>
+            <Text style={styles.item}>{semViuva(d)}</Text>
           </View>
         ))}
       </View>
@@ -215,7 +225,7 @@ export function GuiaDetalheScreen({ route }: Props) {
           {guia.naoVerificado.map((d, i) => (
             <View key={i} style={styles.itemLinha}>
               <View style={[styles.itemPonto, { backgroundColor: cor.ambar }]} />
-              <Text style={styles.item}>{d}</Text>
+              <Text style={styles.item}>{semViuva(d)}</Text>
             </View>
           ))}
         </View>
@@ -231,18 +241,20 @@ function formatarData(iso: string): string {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 56 },
-  titulo: { ...tituloDeTela, fontSize: 26, lineHeight: 30, paddingHorizontal: 4 },
-  tituloGuia: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 6, paddingHorizontal: 4 },
-  resumo: { fontSize: 14, color: cor.tinta2, marginTop: 6, lineHeight: 21, paddingHorizontal: 4 },
-  progresso: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16, paddingHorizontal: 4 },
+  // Borda de 24, a mesma do título e dos cartões (auditoria de 21/12/2026,
+  // item 13; eram 20 com 4 a mais só no texto).
+  conteudo: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 56 },
+  titulo: { ...tituloDeTela, fontSize: 26, lineHeight: 30 },
+  tituloGuia: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 6 },
+  resumo: { fontSize: 14, color: cor.tinta2, marginTop: 6, lineHeight: 21 },
+  progresso: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
   progressoTexto: { fontSize: 13, fontFamily: fonte.regular, color: cor.tinta2 },
   progressoNumero: { fontFamily: fonte.negrito, color: cor.tinta2 },
-  barra: { height: 6, borderRadius: 3, backgroundColor: cor.fosco, overflow: 'hidden', marginTop: 8, marginHorizontal: 4 },
+  barra: { height: 6, borderRadius: 3, backgroundColor: cor.fosco, overflow: 'hidden', marginTop: 8 },
   barraCheia: { height: '100%', backgroundColor: cor.no },
   botaoMarcar: { ...botaoPadrao, marginTop: 14 },
   botaoMarcarTexto: botaoPadraoTexto,
-  botaoTexto: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', paddingHorizontal: 4, marginTop: 4 },
+  botaoTexto: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', marginTop: 4 },
   botaoTextoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
   botaoApertado,
   cartoes: { gap: 10, marginTop: 12, marginBottom: 20 },
@@ -257,6 +269,7 @@ const styles = StyleSheet.create({
     borderRadius: raio.card,
     backgroundColor: cor.card,
   },
+  cartaoEstreito: { gap: 10 },
   cartaoAgora: { borderWidth: 1.5, borderColor: cor.no },
   cartaoFeito: { opacity: 0.6 },
   prazo: {
@@ -269,6 +282,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     alignSelf: 'flex-start',
   },
+  prazoEstreito: { width: 54 },
   prazoAgora: { backgroundColor: cor.noClaro },
   prazoNumero: { fontSize: 26, lineHeight: 28, fontFamily: fonte.titulo, color: cor.tinta, fontVariant: ['tabular-nums'] },
   prazoUnidade: { fontSize: 11, fontFamily: fonte.medio, color: cor.fraco },
@@ -278,7 +292,9 @@ const styles = StyleSheet.create({
   frase: { fontSize: 13, fontFamily: fonte.regular, color: cor.tinta2, lineHeight: 18 },
   fraseData: { fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
   selo: { flexDirection: 'row', marginTop: 3 },
-  fonteTexto: { fontSize: 11.5, color: cor.fraco, marginTop: 4, lineHeight: 16 },
+  // A linha que prova o prazo no mesmo tamanho da fonte na Central (auditoria
+  // de 21/12/2026, item 23; era 11,5, o menor texto do app).
+  fonteTexto: { fontSize: 12.5, color: cor.fraco, marginTop: 4, lineHeight: 17 },
   detalhe: { marginTop: 6, gap: 4 },
   passoDescricao: { fontSize: 14, color: cor.tinta2, lineHeight: 21 },
   passoDocumentos: { fontSize: 13, color: cor.fraco, lineHeight: 19 },
@@ -289,10 +305,8 @@ const styles = StyleSheet.create({
   acoes: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
   acaoTexto: { minHeight: 44, justifyContent: 'center' },
   acaoTextoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
-  miniBotao: botaoPequeno,
-  miniBotaoTexto: botaoPequenoTexto,
-  fonteOficial: { fontSize: 13, color: cor.fraco, lineHeight: 19, marginBottom: 8, paddingHorizontal: 4 },
-  secao: { marginTop: 24, paddingHorizontal: 4 },
+  fonteOficial: { fontSize: 13, color: cor.fraco, lineHeight: 19, marginBottom: 8 },
+  secao: { marginTop: 24 },
   secaoTitulo: { fontSize: 16, fontFamily: fonte.titulo, marginBottom: 10, color: cor.tinta },
   itemLinha: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 8 },
   itemPonto: { width: 6, height: 6, borderRadius: 3, backgroundColor: cor.fraco, marginTop: 8 },

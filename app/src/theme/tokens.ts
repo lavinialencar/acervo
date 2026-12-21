@@ -104,6 +104,17 @@ export const botaoPequeno = {
   justifyContent: 'center' as const,
 };
 export const botaoPequenoTexto = { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: cor.noEscuro };
+// O toque do botão pequeno (auditoria de 21/12/2026, item 12): a pílula
+// continua com 36, e um Pressable de 44 por fora dá a altura de toque do
+// celular (o hitSlop não vale no navegador). Ver components/BotaoPequeno.tsx.
+export const alvoDoBotaoPequeno = { minHeight: 44, justifyContent: 'center' as const };
+
+// No computador (useComputador), o painel do item vai até 760 e campo e botão
+// iam de ponta a ponta (auditoria de 21/12/2026, item 14): campo até 480, botão
+// do tamanho do rótulo, com pelo menos 280, à esquerda. Lista continua na
+// largura toda.
+export const campoNoComputador = { maxWidth: 480 };
+export const botaoNoComputador = { alignSelf: 'flex-start' as const, minWidth: 280 };
 
 // Botão neutro, só no app: a segunda ação embaixo do botão padrão ("Adiar 7
 // dias", "Anexar foto ou PDF", "Já tenho um código"). Fundo fosco e texto

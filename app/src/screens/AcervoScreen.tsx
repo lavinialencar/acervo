@@ -327,8 +327,12 @@ function Resultados({
   );
 }
 
-// Bloco do topo (R39 e R40): o desenho à esquerda do nome (ela pediu o ícone
-// à esquerda em 05/12/2026), a contagem em Rubik 600 24 tabular e o nome.
+// Bloco do topo (R39 e R40): o desenho à esquerda (ela pediu o ícone à
+// esquerda em 05/12/2026), a contagem em Rubik 600 24 tabular e o nome.
+// Desde 21/12/2026 (auditoria, item 9) o desenho divide a linha só com o
+// número, e o nome desce pra largura toda do bloco, como os números em
+// cartões do site (parte 100): ao lado do desenho sobravam 90 px a 360 e
+// "Guias abertos" partia em duas linhas.
 function Bloco({ desenho, numero, nome, aoTocar }: { desenho: NomeDesenho; numero: number; nome: string; aoTocar: () => void }) {
   return (
     <Pressable
@@ -337,13 +341,13 @@ function Bloco({ desenho, numero, nome, aoTocar }: { desenho: NomeDesenho; numer
       style={({ pressed }) => [estilos.bloco, pressed && estilos.blocoApertado]}
       onPress={aoTocar}
     >
-      <Desenho nome={desenho} tamanho={30} />
-      <View style={estilos.blocoTexto}>
+      <View style={estilos.blocoTopo}>
+        <Desenho nome={desenho} tamanho={30} />
         <Text style={estilos.blocoNumero}>{numero}</Text>
-        {/* Com 2 palavras o semViuva colaria as duas e partiria "abertos" no
-            meio em 360; só junta as últimas quando há 3 ou mais. */}
-        <Text style={estilos.blocoNome}>{nome.split(' ').length > 2 ? semViuva(nome) : nome}</Text>
       </View>
+      {/* Com 2 palavras o semViuva colaria as duas numa só; só junta as
+          últimas quando há 3 ou mais. */}
+      <Text style={estilos.blocoNome}>{nome.split(' ').length > 2 ? semViuva(nome) : nome}</Text>
     </Pressable>
   );
 }
@@ -384,13 +388,8 @@ const estilos = StyleSheet.create({
   fileira: { flexDirection: 'row', gap: 10 },
   bloco: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    // Em 360 sobram uns 90 px pro texto: o bastante pra "Documentos"
-    // inteira numa linha (sem partir a palavra no meio).
-    gap: 8,
+    gap: 4,
     padding: 12,
-    paddingRight: 8,
     minHeight: 76,
     borderRadius: 14,
     borderWidth: 1,
@@ -398,16 +397,15 @@ const estilos = StyleSheet.create({
     backgroundColor: cor.card,
   },
   blocoApertado: { backgroundColor: cor.fosco },
-  blocoTexto: { flex: 1 },
+  blocoTopo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   blocoNumero: {
     fontSize: 24,
-    lineHeight: 26,
+    lineHeight: 30,
     fontFamily: fonte.titulo,
     color: cor.tinta,
     fontVariant: ['tabular-nums'],
-    marginTop: 2,
   },
-  blocoNome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 2 },
+  blocoNome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   amostra: { width: 30, height: 30, borderRadius: 8 },
   amostraNo: { position: 'absolute', right: 5, bottom: 5, width: 7, height: 7, borderRadius: 3.5 },
   semAchado: { alignItems: 'center', paddingHorizontal: 32, paddingTop: 24, gap: 6 },

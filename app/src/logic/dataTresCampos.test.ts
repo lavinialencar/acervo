@@ -23,6 +23,16 @@ describe('data em três campos (DESIGN.md seção 7, X2)', () => {
     expect(lerTresCampos('31', '11', '2026', { hoje }).erro).toBe('Esse dia não existe nesse mês.');
   });
 
+  it('aponta o campo errado, pra marcar só ele', () => {
+    expect(lerTresCampos('32', '11', '2026', { hoje }).campo).toBe('dia');
+    expect(lerTresCampos('10', '13', '2026', { hoje }).campo).toBe('mes');
+    expect(lerTresCampos('10', '11', '26', { hoje }).campo).toBe('ano');
+    expect(lerTresCampos('31', '11', '2026', { hoje }).campo).toBe('dia');
+    expect(lerTresCampos('10', '', '2026', { hoje }).campo).toBe('mes');
+    // A data inteira depois de hoje não aponta um campo só.
+    expect(lerTresCampos('02', '12', '2026', { hoje }).campo).toBeUndefined();
+  });
+
   it('evento que já aconteceu não pode ser no futuro; validade de CNH pode', () => {
     expect(lerTresCampos('02', '12', '2026', { hoje }).erro).toBe('A data não pode ser depois de hoje.');
     expect(lerTresCampos('01', '12', '2026', { hoje })).toEqual({ iso: '2026-12-01' });

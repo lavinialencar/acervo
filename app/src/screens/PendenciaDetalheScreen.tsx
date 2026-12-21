@@ -104,6 +104,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
           ele, pra conferir a foto ou trocar a data depois de renovar. */}
       {pendencia.id.startsWith('doc:') && pendencia.origem_no_id ? (
         <Pressable
+          accessibilityRole="button"
           style={styles.cartaoGuia}
           onPress={() => navigation.navigate('Documento', { id: pendencia.origem_no_id! })}
         >
@@ -114,6 +115,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
 
       {guia ? (
         <Pressable
+          accessibilityRole="button"
           style={styles.cartaoGuia}
           onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: guia.id })}
         >
@@ -125,13 +127,15 @@ export function PendenciaDetalheScreen({ route }: Props) {
       {emLinha ? null : <View style={{ flex: 1 }} />}
 
       <View style={emLinha ? styles.acoesEmLinha : undefined}>
-        <Pressable style={[styles.botaoCheio, emLinha && styles.naLinha]} onPress={marcarConcluida}>
+        {/* Papel de botão: o leitor de tela diz "botão" e o Tab ganha o anel
+            da marca (auditoria de 21/12/2026, item 4). */}
+        <Pressable accessibilityRole="button" style={[styles.botaoCheio, emLinha && styles.naLinha]} onPress={marcarConcluida}>
           <Text style={styles.botaoChetoTexto}>Marcar concluída</Text>
         </Pressable>
-        <Pressable style={[styles.botaoFundoFraco, emLinha && styles.naLinha]} onPress={adiarUmaSemana}>
+        <Pressable accessibilityRole="button" style={[styles.botaoFundoFraco, emLinha && styles.naLinha]} onPress={adiarUmaSemana}>
           <Text style={styles.botaoFundoFracoTexto}>Adiar 7 dias</Text>
         </Pressable>
-        <Pressable style={emLinha ? [styles.botaoPerigoNaLinha, styles.naLinha] : styles.botaoPerigo} onPress={apagarConfirmando}>
+        <Pressable accessibilityRole="button" style={emLinha ? [styles.botaoPerigoNaLinha, styles.naLinha] : styles.botaoPerigo} onPress={apagarConfirmando}>
           <Text style={styles.botaoPerigoTexto}>Apagar</Text>
         </Pressable>
       </View>
