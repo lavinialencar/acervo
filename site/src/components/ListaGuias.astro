@@ -3,15 +3,19 @@ import type { GuiaSite } from "../data/tipos";
 import { categoriaPorSlug } from "../data/categorias";
 import { dataBR } from "../data/tipos";
 import { iconeSvg } from "../data/icones";
+import { camposDeBusca } from "../lib/textoBusca";
+import { tira } from "../lib/busca.js";
 interface Props { lista: GuiaSite[]; semCategoria?: boolean }
 const { lista, semCategoria = false } = Astro.props;
 // Lista longa mostra o item curto (item 13 do checklist, 04/12/2026): no cartão, só a primeira frase do resumo; o resumo
-// inteiro abre no guia e continua no data-busca, então o filtro acha a mesma coisa
+// inteiro abre no guia e continua no data-busca, então o filtro acha a mesma coisa. O data-busca sai dos mesmos campos
+// da busca do cabeçalho (lib/textoBusca.ts, 21/12/2026), pra o "Ver os N guias" do painel bater com esta lista
 const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ"(]|$)/)?.[0] ?? t;
+const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`${c.t} ${c.c} ${c.r} ${c.k}`); };
 ---
 <ul class="lg" role="list">
   {lista.map((g) => (
-    <li data-busca={`${g.pergunta} ${g.resumo} ${g.faq.map((f) => f.p).join(" ")} ${categoriaPorSlug(g.categoria).nome}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")}>
+    <li data-busca={textoBusca(g)}>
       <a href={`/guias/${g.slug}`}>
         <span class="lg-cab">
           <span class="lg-i" set:html={iconeSvg(g.tema)} />

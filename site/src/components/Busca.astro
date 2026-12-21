@@ -30,7 +30,7 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
   </div>
 </dialog>
 <script>
-  import { preparar, buscar } from "../lib/busca.js";
+  import { preparar, buscarComTotal, linkDaLista } from "../lib/busca.js";
   type Item = { s: string; t: string; c: string; r: string; k: string };
   const abre = document.querySelector<HTMLAnchorElement>("[data-busca-abre]");
   const painel = document.querySelector<HTMLDialogElement>("[data-busca-painel]");
@@ -66,7 +66,7 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
     const mostrar = () => {
       const q = campo.value.trim();
       if (!q) { lista.innerHTML = inicial; titulo.hidden = false; vazio.hidden = true; ativo = -1; apontar(); campo.setAttribute("aria-expanded", "true"); return; }
-      const achados = buscar(itens ?? [], q);
+      const { achados, total } = buscarComTotal(itens ?? [], q);
       titulo.hidden = true;
       vazio.hidden = achados.length > 0;
       lista.innerHTML = "";
@@ -81,6 +81,18 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
         const c = document.createElement("span"); c.textContent = it.c;
         a.append(t, c); li.append(a); lista.append(li);
       });
+      // mais guias do que os mostrados (21/12/2026, item 16 da revisão de design): a última opção leva a Todos os guias
+      // já filtrado. É uma opção como as outras, então entra nas setas, no Enter e no aria-activedescendant
+      if (total > achados.length) {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.id = `busca-op-${achados.length}`;
+        li.className = "busca-todos";
+        const a = document.createElement("a");
+        a.href = linkDaLista(q);
+        a.textContent = `Ver os ${total}\u00a0guias com "${q}"`.replace(/ (\S+)$/, "\u00a0$1");
+        li.append(a); lista.append(li);
+      }
       campo.setAttribute("aria-expanded", String(lista.children.length > 0));
       marcar(0);
     };
@@ -142,6 +154,9 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 .busca-lista :global(li a strong){font-weight:600}
 .busca-lista :global(li a span){font-size:13.5px;color:var(--fraco)}
 .busca-lista :global(li[aria-selected=true] a),.busca-lista :global(li a:hover){background:var(--no-claro);color:var(--no-escuro)}
+/* "Ver os N guias com ..." (21/12/2026, item 16): texto azul escuro numa linha, sem seta, sem fundo até ser marcada,
+   com o mesmo realce das outras opções; 44 px de altura em qualquer tela, não só no toque */
+.busca-lista :global(li.busca-todos a){justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;color:var(--no-escuro);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 /* busca sem resultado (DESIGN.md, Busca): o desenho da lupa, a frase e um botão, nunca a tela em branco */
 .busca-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 20px 24px}
 .busca-vazio[hidden]{display:none}
