@@ -1191,6 +1191,12 @@ Pedido dela: "conta o resultado visto no tenho direito". Até aqui só a abertur
 4. **Privacidade e FAQ:** a política dizia "Nada é enviado" nas perguntas e a pergunta do FAQ (versão sem cofre) também. As duas agora dizem que as respostas não saem do aparelho e que a página avisa o servidor, com um aviso vazio, quando o resultado aparece. A política diz que o servidor lê o tipo do navegador só pra separar gente de robô e guarda um número por dia, igual às visitas. Não promete que nada da pessoa chega ao servidor, porque o pedido sempre chega com o tipo do navegador. Data da política: 21/12/2026.
 5. **Leitura:** `node scripts/visitas.mjs` ganhou o bloco "Tenho direito?", com aberturas da página, resultados vistos e a parte, por dia. A contagem começa em 21/12/2026.
 
+## 21/12/2026, parte 106: link do Tenho direito? que abre com as respostas de exemplo
+Pedido dela, pro júri do grant da Terminal 3, que não lê português. `/tenho-direito?exemplo` preenche as 6 respostas do README do repositório `tenho-direito` (renda R$ 800, 4 pessoas, 34 anos, sem deficiência, no CadÚnico, sem BPC na casa) e mostra o resultado, com o aviso "Respostas de exemplo". O resultado de exemplo **não soma** no "Resultado visto" da parte 105; o primeiro "Mudar" tira o aviso e, daí em diante, a abertura conta como qualquer outra. Sem o `?exemplo`, a página é a mesma. PR 153.
+
+## 21/12/2026, parte 107: a chamada do Tenho direito? nos guias dos benefícios
+Pedido dela ("Pode colocar"). O bloco da home (`ChamadaDireito`, com `noGuia`) entra no molde `GuiaPagina.astro`, logo depois de "Com pressa? Pule pra cá", só nos guias da lista `COM_DIREITO`: Bolsa Família, BPC, Cadastro Único e corte de energia (não existe guia só da Tarifa Social; ela aparece no de corte de energia). O texto de nenhum guia mudou. **Pro agente dos guias:** ao criar um guia sobre um desses benefícios, ou trocar o slug de um deles, atualizar a lista `COM_DIREITO`. Pra medir: as aberturas do /tenho-direito e os resultados vistos (parte 105) a partir de 21/12/2026.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
