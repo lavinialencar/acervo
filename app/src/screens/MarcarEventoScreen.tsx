@@ -3,6 +3,8 @@
 
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { DataEmTresCampos } from '../components/DataEmTresCampos';
+import { useComputador } from '../navigation/PilhaDividida';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
@@ -12,7 +14,7 @@ import { camposDeData, lerTresCampos, textoNaPrevia } from '../logic/dataTresCam
 import { nomeDoEvento, perguntaDaData } from '../logic/eventosGrade';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { semViuva } from '../logic/texto';
-import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto, cor, corNoPrazo, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MarcarEvento'>;
 type Atalho = 'hoje' | 'ontem' | 'outro';
@@ -33,6 +35,7 @@ export function MarcarEventoScreen({ route }: Props) {
   const [atalho, setAtalho] = useState<Atalho>('hoje');
   const [salvando, setSalvando] = useState(false);
   const campoDia = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const computador = useComputador();
 
   useLayoutEffect(() => {
     if (guia) navigation.setOptions({ title: nomeDoEvento(guia) });
@@ -86,9 +89,9 @@ export function MarcarEventoScreen({ route }: Props) {
     }
   }
 
-  const mudouCampo = (f: (v: string) => void) => (v: string) => {
+  const mudouCampo = (campo: 'dia' | 'mes' | 'ano', v: string) => {
     setAtalho('outro');
-    f(v.replace(/\D/g, ''));
+    (campo === 'dia' ? setDia : campo === 'mes' ? setMes : setAno)(v);
   };
   const camposCheios = dia.length > 0 && mes.length > 0 && ano.length === 4;
 
@@ -118,52 +121,16 @@ export function MarcarEventoScreen({ route }: Props) {
         ))}
       </View>
 
-      <View style={estilos.campos}>
-        <View style={estilos.campo}>
-          <Text style={estilos.campoRotulo}>Dia</Text>
-          <TextInput
-            ref={campoDia}
-            accessibilityLabel="Dia"
-            style={[estilos.campoInput, { width: 64 }]}
-            value={dia}
-            onChangeText={mudouCampo(setDia)}
-            keyboardType="number-pad"
-            inputMode="numeric"
-            maxLength={2}
-          />
-        </View>
-        <View style={estilos.campo}>
-          <Text style={estilos.campoRotulo}>Mês</Text>
-          <TextInput
-            accessibilityLabel="Mês"
-            style={[estilos.campoInput, { width: 64 }]}
-            value={mes}
-            onChangeText={mudouCampo(setMes)}
-            keyboardType="number-pad"
-            inputMode="numeric"
-            maxLength={2}
-          />
-        </View>
-        <View style={estilos.campo}>
-          <Text style={estilos.campoRotulo}>Ano</Text>
-          <TextInput
-            accessibilityLabel="Ano"
-            style={[estilos.campoInput, { width: 96 }]}
-            value={ano}
-            onChangeText={mudouCampo(setAno)}
-            keyboardType="number-pad"
-            inputMode="numeric"
-            maxLength={4}
-          />
-        </View>
-      </View>
-      {camposCheios && lida.erro ? (
-        <Text style={estilos.erro} accessibilityLiveRegion="polite">
-          {lida.erro}
-        </Text>
-      ) : (
-        <Text style={estilos.dica}>Exemplo: 19 11 2026</Text>
-      )}
+      <DataEmTresCampos
+        style={estilos.data}
+        refDia={campoDia}
+        valores={{ dia, mes, ano }}
+        aoMudar={mudouCampo}
+        erro={camposCheios && lida.erro ? lida.erro : undefined}
+        campoErrado={lida.campo}
+        dica="Exemplo: 19 11 2026"
+        idDoErro="erro-data-evento"
+      />
 
       {prazos.length > 0 ? (
         <View style={estilos.previa}>
@@ -184,7 +151,12 @@ export function MarcarEventoScreen({ route }: Props) {
         accessibilityRole="button"
         accessibilityState={{ disabled: !lida.iso || salvando }}
         disabled={!lida.iso || salvando}
-        style={({ pressed }) => [estilos.botao, (!lida.iso || salvando) && estilos.botaoParado, pressed && botaoApertado]}
+        style={({ pressed }) => [
+          estilos.botao,
+          computador && botaoNoComputador,
+          (!lida.iso || salvando) && estilos.botaoParado,
+          pressed && botaoApertado,
+        ]}
         onPress={criar}
       >
         <Text style={estilos.botaoTexto}>{rotuloCriarPrazos(contarPrazos(guia))}</Text>
@@ -199,8 +171,9 @@ const estilos = StyleSheet.create({
   titulo: tituloDeTela,
   subtitulo: { fontSize: 14, color: cor.fraco, fontFamily: fonte.regular, marginTop: -4 },
   atalhos: { flexDirection: 'row', gap: 8, marginTop: 6 },
+  // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 40).
   chip: {
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: 14,
     borderWidth: 1.5,
     borderColor: cor.linha,
@@ -210,21 +183,7 @@ const estilos = StyleSheet.create({
   chipAtivo: { borderColor: cor.no, backgroundColor: cor.noClaro },
   chipTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta },
   chipTextoAtivo: { color: cor.noEscuro },
-  campos: { flexDirection: 'row', gap: 10, marginTop: 8 },
-  campo: { gap: 4 },
-  campoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  campoInput: {
-    borderWidth: 1.5,
-    borderColor: cor.tinta,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 18,
-    fontFamily: fonte.medio,
-    color: cor.tinta,
-    fontVariant: ['tabular-nums'],
-  },
-  dica: { fontSize: 12.5, color: cor.fraco, fontFamily: fonte.regular },
+  data: { marginTop: 8 },
   erro: { fontSize: 13, color: cor.tinta, fontFamily: fonte.semiNegrito },
   previa: {
     borderWidth: 1,

@@ -20,7 +20,8 @@ import { ComoFunciona } from './OnboardingScreen';
 import { ehComputador } from '../logic/computador';
 import { NavegacaoAba } from '../navigation/types';
 import { SYNC_NO_AR } from '../sync/clienteSync';
-import { botaoApertado, botaoPequeno, botaoPequenoTexto, cor, fonte, tituloDeTela } from '../theme/tokens';
+import { BotaoPequeno } from '../components/BotaoPequeno';
+import { cor, fonte, tituloDeTela } from '../theme/tokens';
 
 // Mapa de navegação, 24/11/2026: "hoje é só a aba Sync; não tem tema, sobre
 // o app, exportar dado". Essa tela vira o hub de config; Sincronização
@@ -169,14 +170,13 @@ export function AjustesScreen() {
         <View style={styles.cartaoCopiaTexto}>
           <Text style={styles.cartaoCopiaTitulo}>{semViuva('Seu Acervo mora neste aparelho')}</Text>
           <Text style={styles.cartaoCopiaFrase}>{semViuva(textoUltimaCopia(ultimaCopia))}</Text>
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.miniBotao, pressed && styles.miniBotaoApertado]}
-            onPress={exportar}
-            disabled={exportando}
-          >
-            <Text style={styles.miniBotaoTexto}>{exportando ? 'Fazendo a cópia…' : 'Fazer cópia agora'}</Text>
-          </Pressable>
+          <BotaoPequeno
+            rotulo={exportando ? 'Fazendo a cópia…' : 'Fazer cópia agora'}
+            aoTocar={exportar}
+            desativado={exportando}
+            style={styles.miniBotao}
+            estiloTexto={styles.miniBotaoTexto}
+          />
         </View>
       </View>
 
@@ -288,9 +288,10 @@ const styles = StyleSheet.create({
   cartaoCopiaTexto: { flex: 1, gap: 2, alignItems: 'flex-start' },
   cartaoCopiaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
   cartaoCopiaFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },
-  miniBotao: { ...botaoPequeno, marginTop: 8 },
-  miniBotaoApertado: botaoApertado,
-  miniBotaoTexto: { ...botaoPequenoTexto, fontSize: 14 },
+  // O toque de 44 sobra 4 em cima e 4 embaixo da pílula: a pílula fica a 8 da
+  // frase, como antes, e o cartão não cresce.
+  miniBotao: { marginTop: 4, marginBottom: -4 },
+  miniBotaoTexto: { fontSize: 14 },
   respiro: { marginTop: 28 },
   porCima: { flex: 1, backgroundColor: cor.papel },
   // As mesmas cores da coluna do index.html: `fosco` dos lados, `linha` na borda.

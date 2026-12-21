@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import { BotaoVoltar } from '../components/BotaoVoltar';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
 import { CentralScreen } from '../screens/CentralScreen';
@@ -60,13 +61,18 @@ const ROTULO: Record<NomeAba, string> = {
 
 // Cabeçalho das telas de dentro: só a seta de voltar, sem título (o título
 // está na própria tela). A primeira tela de cada aba não tem cabeçalho.
-const opcoesDaPilha = {
+// A seta é a desenhada à mão (components/BotaoVoltar.tsx, 21/12/2026), a
+// mesma de "Como funciona", no lugar da seta reta da biblioteca. Sem pra onde
+// voltar, nada.
+const opcoesDaPilha = ({ navigation }: { navigation: { goBack: () => void } }): NativeStackNavigationOptions => ({
   headerTitleStyle: { fontFamily: fonte.semiNegrito, fontSize: 16, color: cor.tinta },
   headerTintColor: cor.tinta,
   headerShadowVisible: false,
   contentStyle: { backgroundColor: cor.papel },
   title: '',
-};
+  headerLeft: ({ canGoBack }) =>
+    canGoBack ? <BotaoVoltar aoVoltar={() => navigation.goBack()} style={estilosAba.voltar} /> : null,
+});
 const semCabecalho = { headerShown: false };
 
 // Cada aba com a própria pilha (01/12/2026): a barra de abas fica visível no
@@ -205,6 +211,10 @@ function Abas() {
 
 const estilosAba = StyleSheet.create({
   pilula: { width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  // No navegador o cabeçalho começa na borda: com 6, a ponta da seta fica na
+  // linha dos 24 do texto, como em "Como funciona". O cabeçalho nativo já tem
+  // a margem dele.
+  voltar: Platform.OS === 'web' ? { marginLeft: 6 } : {},
   pilulaAtiva: { backgroundColor: cor.noClaro },
   fundo: { flex: 1, alignItems: 'center', backgroundColor: cor.papel },
   limitado: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },

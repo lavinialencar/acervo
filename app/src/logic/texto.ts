@@ -11,3 +11,11 @@ export function semViuva(texto: string): string {
   if (i <= 0) return t;
   return t.slice(0, i) + ' ' + t.slice(i + 1);
 }
+
+// Hífen entre letras vira o hífen que não quebra (U+2011), na hora de mostrar:
+// "salário-maternidade" partia no hífen e deixava "maternidade" sozinha na
+// linha (auditoria de 21/12/2026, item 9). É o mesmo hífen da licença GPL 3.0
+// na linha "Sobre o Acervo" dos Ajustes.
+export function hifenQueNaoQuebra(texto: string): string {
+  return texto.replace(/(\p{L})-(?=\p{L})/gu, '$1\u2011');
+}

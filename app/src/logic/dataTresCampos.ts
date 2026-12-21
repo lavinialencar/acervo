@@ -7,7 +7,12 @@ import { diasAte } from './prazo';
 // digitados, com atalhos Hoje e Ontem. Substitui o campo de data do
 // navegador, que mudava de formato conforme o aparelho (auditoria, P21).
 
-export type ResultadoData = { iso: string; erro?: undefined } | { iso?: undefined; erro: string };
+// O campo que o erro aponta, pra marcar só ele (auditoria de 21/12/2026, item
+// 17). "Depois de hoje" não aponta nenhum: a data inteira é que está errada.
+export type CampoDaData = 'dia' | 'mes' | 'ano';
+export type ResultadoData =
+  | { iso: string; erro?: undefined; campo?: undefined }
+  | { iso?: undefined; erro: string; campo?: CampoDaData };
 
 const doisDigitos = (n: number) => String(n).padStart(2, '0');
 
@@ -27,13 +32,15 @@ export function lerTresCampos(
   { podeSerFutura = false, hoje = new Date() }: { podeSerFutura?: boolean; hoje?: Date } = {}
 ): ResultadoData {
   const d = Number(dia), m = Number(mes), a = Number(ano);
-  if (!dia.trim() || !mes.trim() || !ano.trim()) return { erro: 'Preencha dia, mês e ano.' };
-  if (!Number.isInteger(d) || d < 1 || d > 31) return { erro: 'O dia vai de 1 a 31.' };
-  if (!Number.isInteger(m) || m < 1 || m > 12) return { erro: 'O mês vai de 1 a 12.' };
-  if (!/^\d{4}$/.test(ano.trim()) || a < 1900 || a > 2100) return { erro: 'Escreva o ano com 4 números, como 2026.' };
+  if (!dia.trim() || !mes.trim() || !ano.trim()) {
+    return { erro: 'Preencha dia, mês e ano.', campo: !dia.trim() ? 'dia' : !mes.trim() ? 'mes' : 'ano' };
+  }
+  if (!Number.isInteger(d) || d < 1 || d > 31) return { erro: 'O dia vai de 1 a 31.', campo: 'dia' };
+  if (!Number.isInteger(m) || m < 1 || m > 12) return { erro: 'O mês vai de 1 a 12.', campo: 'mes' };
+  if (!/^\d{4}$/.test(ano.trim()) || a < 1900 || a > 2100) return { erro: 'Escreva o ano com 4 números, como 2026.', campo: 'ano' };
   const data = new Date(a, m - 1, d);
   if (data.getFullYear() !== a || data.getMonth() !== m - 1 || data.getDate() !== d) {
-    return { erro: 'Esse dia não existe nesse mês.' };
+    return { erro: 'Esse dia não existe nesse mês.', campo: 'dia' };
   }
   const iso = isoDeData(data);
   if (!podeSerFutura && diasAte(new Date(a, m - 1, d, 12).toISOString(), hoje) > 0) {

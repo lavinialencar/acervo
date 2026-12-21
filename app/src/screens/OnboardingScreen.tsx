@@ -3,7 +3,7 @@ import { View, Text, Pressable, StyleSheet, Linking, Image, Platform, useWindowD
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Desenho } from '../components/Desenhos';
 import { Simbolo } from '../components/Simbolo';
-import { IconeVoltar } from '../components/Icones';
+import { BotaoVoltar } from '../components/BotaoVoltar';
 import { lerConfig } from '../db';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
@@ -168,7 +168,8 @@ const estiloCapa = StyleSheet.create({
   botaoClaro: { minHeight: 52, borderRadius: 999, backgroundColor: cor.fosco, alignItems: 'center', justifyContent: 'center' },
   botaoClaroTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 16 },
   ultimo: { position: 'absolute', right: 14, top: -9, backgroundColor: cor.no, color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 11, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, overflow: 'hidden' },
-  link: { alignItems: 'center', justifyContent: 'center', minHeight: 36 },
+  // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 36).
+  link: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   linkTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
   pe: { fontSize: 12, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
 });
@@ -203,19 +204,10 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
   // fica menor que no celular.
   const tamanhoDesenho = Math.max(200, Math.round(Math.min(width - 568, height - 48) * 0.5));
   const voltar = () => (passo === 0 ? onSair() : setPasso((p) => p - 1));
-  // Seta de voltar no alto, como a do cabeçalho do resto do app (os passos
+  // Seta de voltar no alto, a mesma do cabeçalho do resto do app (os passos
   // ficam fora da navegação): do primeiro passo volta pra capa (ou pros
   // Ajustes), dos outros pro anterior.
-  const botaoVoltar = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Voltar"
-      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [styles.voltar, (pressed || hovered) && styles.voltarApertado]}
-      onPress={voltar}
-    >
-      <IconeVoltar corTraco={cor.tinta} tamanho={26} />
-    </Pressable>
-  );
+  const botaoVoltar = <BotaoVoltar aoVoltar={voltar} style={styles.voltar} />;
 
   // No computador "Como funciona" segue o desenho da capa (parte 94): texto e
   // botões na coluna de 400 px à esquerda, o desenho do passo no painel claro
@@ -291,8 +283,7 @@ const styles = StyleSheet.create({
   // A seta de voltar (44 de altura) entra no alto: 12 + 44 dá os mesmos 56 de
   // antes. O -18 alinha o traço da seta com o começo do texto.
   container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24 },
-  voltar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginLeft: -18 },
-  voltarApertado: { backgroundColor: cor.fosco },
+  voltar: { alignSelf: 'flex-start', marginLeft: -18 },
   conteudo: { flex: 1, justifyContent: 'center', gap: 14 },
   desenho: { marginLeft: -10, marginBottom: 6 },
   titulo: { fontSize: 30, lineHeight: 33, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5 },

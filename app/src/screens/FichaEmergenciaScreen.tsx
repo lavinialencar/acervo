@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable } from 'react-native';
+import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Platform } from 'react-native';
 import { alerta } from '../logic/alerta';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
 import { TelaErro } from '../components/TelaErro';
-import { botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { useComputador } from '../navigation/PilhaDividida';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, campoNoComputador, botaoNoComputador, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { mostrarNotificacaoFichaEmergencia, removerNotificacaoFichaEmergencia } from '../notificacoes/fichaEmergencia';
 import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaIOS';
 
@@ -20,7 +21,10 @@ const CAMPOS: { chave: string; rotulo: string; multilinha?: boolean }[] = [
   { chave: 'contatoTelefone', rotulo: 'Contato de emergência, telefone' },
 ];
 
+const NO_NAVEGADOR = Platform.OS === 'web';
+
 export function FichaEmergenciaScreen() {
+  const computador = useComputador();
   const [ativa, setAtiva] = useState(false);
   const [dados, setDados] = useState<Record<string, string>>({});
   const [carregado, setCarregado] = useState(false);
@@ -77,16 +81,29 @@ export function FichaEmergenciaScreen() {
         nunca sai deste aparelho, nem pro sync pago.
       </Text>
 
-      <View style={styles.linhaAtiva}>
-        <Text style={styles.linhaAtivaTexto}>Mostrar na tela de bloqueio</Text>
-        <Switch
+      {/* A tela de bloqueio só existe no app de loja (notificação no Android,
+          widget no iPhone); no navegador a linha prometia o que não faz e
+          some, com a prévia (auditoria de 21/12/2026, item 15). No app, a
+          linha inteira é o toque, porque o interruptor sozinho tem 40 por 20. */}
+      {NO_NAVEGADOR ? null : (
+        <Pressable
+          accessibilityRole="switch"
           accessibilityLabel="Mostrar na tela de bloqueio"
-          trackColor={{ false: cor.linha, true: cor.no }}
-          thumbColor={cor.papel}
-          value={ativa}
-          onValueChange={setAtiva}
-        />
-      </View>
+          accessibilityState={{ checked: ativa }}
+          style={styles.linhaAtiva}
+          onPress={() => setAtiva((a) => !a)}
+        >
+          <Text style={styles.linhaAtivaTexto}>Mostrar na tela de bloqueio</Text>
+          <Switch
+            pointerEvents="none"
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            trackColor={{ false: cor.linha, true: cor.no }}
+            thumbColor={cor.papel}
+            value={ativa}
+          />
+        </Pressable>
+      )}
 
       {CAMPOS.map((campo) => (
         <View key={campo.chave} style={styles.campo}>
@@ -95,7 +112,7 @@ export function FichaEmergenciaScreen() {
               campo, senão o leitor de tela diz só "campo de texto". */}
           <TextInput
             accessibilityLabel={campo.rotulo}
-            style={[styles.input, campo.multilinha && styles.inputMultilinha]}
+            style={[styles.input, campo.multilinha && styles.inputMultilinha, computador && styles.campoNoComputador]}
             value={dados[campo.chave] ?? ''}
             onChangeText={(texto) => setDados((d) => ({ ...d, [campo.chave]: texto }))}
             multiline={campo.multilinha}
@@ -103,7 +120,7 @@ export function FichaEmergenciaScreen() {
         </View>
       ))}
 
-      {ativa ? (
+      {ativa && !NO_NAVEGADOR ? (
         <View style={styles.previa}>
           <Text style={styles.previaTitulo}>Assim aparece na tela de bloqueio</Text>
           <Text style={styles.previaTexto}>{dados.nome || 'Nome'}</Text>
@@ -117,7 +134,11 @@ export function FichaEmergenciaScreen() {
         </View>
       ) : null}
 
-      <Pressable style={styles.botaoSalvar} onPress={salvar}>
+      <Pressable
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.botaoSalvar, computador && styles.botaoNoComputador, pressed && botaoApertado]}
+        onPress={salvar}
+      >
         <Text style={styles.botaoSalvarTexto}>Salvar</Text>
       </Pressable>
     </ScrollView>
@@ -128,15 +149,16 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 56 },
   titulo: tituloDeTela,
-  aviso: { fontSize: 14, color: cor.ambarTexto, marginTop: 8, marginBottom: 16, lineHeight: 20 },
+  // Abertura em tinta2, como nas outras telas: o âmbar é do "regulamento" e
+  // a ficha é só opcional (auditoria de 21/12/2026, item 22).
+  aviso: { fontSize: 14, color: cor.tinta2, marginTop: 8, marginBottom: 16, lineHeight: 20 },
+  // Sem fio em cima e embaixo: o vão de 16 já separa (regra 11, nada de linha
+  // de enfeite).
   linhaAtiva: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 12,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: cor.linha,
+    minHeight: 48,
     marginBottom: 16,
   },
   linhaAtivaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
@@ -149,4 +171,6 @@ const styles = StyleSheet.create({
   previaTexto: { color: cor.tinta, fontSize: 14, marginBottom: 2, lineHeight: 20 },
   botaoSalvar: botaoPadrao,
   botaoSalvarTexto: botaoPadraoTexto,
+  campoNoComputador,
+  botaoNoComputador,
 });

@@ -65,10 +65,13 @@ export function GuiasScreen() {
       {filtrados.length === 0 ? (
         <ScrollView contentContainerStyle={styles.vazio} keyboardShouldPersistTaps="handled">
           {/* Busca sem resultado (DESIGN.md seção 7, X4): o desenho da lupa,
-              o guia mais perto em contorno azul e o pedido do guia. */}
+              o guia mais perto em contorno azul e o pedido do guia. Tudo à
+              esquerda, num eixo só (auditoria de 21/12/2026, item 18). */}
           <View style={styles.vazioTopo}>
-            <Desenho nome="lupa" tamanho={150} />
-            <Text style={styles.vazioTitulo}>Nenhum guia com essas palavras.</Text>
+            <View style={styles.vazioDesenho}>
+              <Desenho nome="lupa" tamanho={150} />
+            </View>
+            <Text style={styles.vazioTitulo}>{semViuva('Nenhum guia com essas palavras.')}</Text>
           </View>
           {maisPerto ? (
             <>
@@ -89,7 +92,7 @@ export function GuiasScreen() {
             <Text style={styles.pedidoConfirmado}>Pedido guardado neste aparelho, obrigado.</Text>
           ) : (
             <View style={styles.pedir}>
-              <Text style={styles.pedirTexto}>{maisPerto ? 'Não é isso?' : 'Ainda não temos esse guia.'}</Text>
+              <Text style={styles.pedirTexto}>{maisPerto ? 'Não é isso?' : semViuva('Ainda não temos esse guia.')}</Text>
               <Pressable
                 accessibilityRole="button"
                 style={({ pressed }) => [styles.botaoPedir, pressed && botaoApertado]}
@@ -127,16 +130,20 @@ const styles = StyleSheet.create({
   cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 10 },
   titulo: tituloDeTela,
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6 },
-  busca: { marginHorizontal: 16, marginBottom: 8, borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
-  cartao: { padding: 16, marginHorizontal: 16, marginVertical: 6, borderRadius: raio.card, backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
+  // Busca e cartões na borda de 24 do título (auditoria de 21/12/2026, item
+  // 13; eram 16).
+  busca: { marginHorizontal: 24, marginBottom: 8, borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
+  cartao: { padding: 16, marginHorizontal: 24, marginVertical: 6, borderRadius: raio.card, backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
   cartaoAberto: { backgroundColor: cor.noClaro, borderColor: cor.no },
   cartaoTitulo: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },
   cartaoResumo: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
   cartaoPassos: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, marginTop: 8 },
   vazio: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 40, gap: 10 },
-  vazioTopo: { alignItems: 'center', gap: 4 },
-  vazioTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta, textAlign: 'center' },
-  vazioTexto: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular, textAlign: 'center' },
+  vazioTopo: { alignItems: 'flex-start', gap: 4 },
+  // O -10 da primeira entrada, que tira parte do respiro do próprio desenho.
+  vazioDesenho: { marginLeft: -10 },
+  vazioTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta },
+  vazioTexto: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular },
   sugestao: { borderWidth: 1.5, borderColor: cor.no, borderRadius: raio.card, padding: 12, gap: 2 },
   sugestaoTitulo: { fontSize: 15, fontFamily: fonte.negrito, color: cor.noEscuro, lineHeight: 20 },
   sugestaoResumo: { fontSize: 12.5, color: cor.fraco, lineHeight: 18 },
@@ -144,5 +151,5 @@ const styles = StyleSheet.create({
   pedirTexto: { flex: 1, fontSize: 13, color: cor.tinta2, fontFamily: fonte.regular },
   botaoPedir: { ...botaoPadrao, minHeight: 44 },
   botaoPedirTexto: botaoPadraoTexto,
-  pedidoConfirmado: { fontSize: 14, color: cor.verdeTexto, textAlign: 'center', paddingVertical: 8 },
+  pedidoConfirmado: { fontSize: 14, color: cor.verdeTexto, paddingVertical: 8 },
 });

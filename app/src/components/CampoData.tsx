@@ -91,6 +91,7 @@ const estilos = StyleSheet.create({
   },
   campoTexto: { fontSize: 15, color: cor.tinta, fontFamily: fonte.regular },
   campoVazio: { color: cor.fraco },
-  limpar: { alignSelf: 'flex-start', paddingVertical: 8 },
+  // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 32).
+  limpar: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   limparTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
 });
