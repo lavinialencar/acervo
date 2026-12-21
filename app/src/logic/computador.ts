@@ -4,8 +4,10 @@
 // O app no computador (direção D3, escolhida por ela em 18/12/2026): de 1178 px
 // de largura pra cima, as abas viram uma barra à esquerda com o acervo da
 // pessoa (blocos e famílias de documentos) e cada aba mostra a lista no meio e
-// o item aberto à direita. Abaixo disso, o app é o do celular, sem mudança.
-// As regras ficam aqui, sem React, pra ter teste.
+// o item aberto à direita. Desde 21/12/2026 (parte 111) a barra à esquerda
+// começa em 800 px: entre 800 e 1177 ela fica com 232 e, ao lado, uma pilha só,
+// como a do celular, numa coluna de até 760. Abaixo de 800, o app é o do
+// celular, sem mudança. As regras ficam aqui, sem React, pra ter teste.
 
 export const LARGURA_BARRA = 248;
 // A lista do meio nunca fica mais estreita que o celular em que as listas foram
@@ -17,8 +19,9 @@ const LISTA_MAXIMA = 420;
 // as três ações da pendência (Marcar concluída, Adiar 7 dias, Apagar) cabem numa
 // linha só (LARGURA_ACOES_EM_LINHA, em screens/PendenciaDetalheScreen.tsx; o
 // rótulo maior, "Marcar concluída", mede 127 px). Mais estreito, elas empilhavam
-// no pé do painel, o que ela vetou em 18/12/2026. Por isso o computador começa
-// em 248 + 390 + 540 = 1178 px; entre 800 e 1177 fica a coluna de 760 do celular.
+// no pé do painel, o que ela vetou em 18/12/2026. Por isso os dois painéis
+// começam em 248 + 390 + 540 = 1178 px; entre 800 e 1177 fica a barra com uma
+// pilha só ao lado (LARGURA_BARRA_LATERAL, abaixo).
 export const LARGURA_MINIMA_DO_ITEM = 540;
 export const LARGURA_COMPUTADOR = LARGURA_BARRA + LISTA_MINIMA + LARGURA_MINIMA_DO_ITEM;
 // O conteúdo do item aberto, e das telas que não se dividem (Ficha, Ajustes),
@@ -27,6 +30,18 @@ export const LARGURA_MAXIMA_CONTEUDO = 760;
 
 export function ehComputador(largura: number): boolean {
   return largura >= LARGURA_COMPUTADOR;
+}
+
+// A barra lateral no lugar da barra de abas de baixo (21/12/2026, parte 111).
+// Entre 800 e 1177 a barra de baixo ficava numa coluna de 760 com cinza dos
+// lados; agora a barra à esquerda aparece desde 800, presa na largura mínima
+// (BARRA_MINIMA, 232), sem divisória pra arrastar, e o resto é uma pilha só.
+// Em 800, 800 - 232 = 568 pra tela, mais que os 390 do celular em que as telas
+// foram conferidas.
+export const LARGURA_BARRA_LATERAL = 800;
+
+export function temBarraLateral(largura: number): boolean {
+  return largura >= LARGURA_BARRA_LATERAL;
 }
 
 // Telas que mostram uma lista e ficam no meio; o resto (pendência, documento,

@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { marcaAberta, usePainelDaLista } from '../navigation/PilhaDividida';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
 import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
-import { semViuva } from '../logic/texto';
+import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
 import { buscarGuias, guiaMaisPerto, prepararBusca } from '../logic/buscaGuias';
 import { Desenho } from '../components/Desenhos';
+import { IconeTema, temaDoGuia } from '../components/IconeTema';
 
 // Decisão de 05/10/2026: motor de guias com os 3 que já têm pesquisa com
 // fonte na v0.1: filho, sinistro e multa. "Guia sem fonte é pior que guia nenhum."
@@ -17,6 +18,8 @@ export function GuiasScreen() {
   const navigation = useNavigation<NavegacaoAba<'Guias'>>();
   const [busca, setBusca] = useState('');
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
+  // Até 400 px o ícone do cartão fica a 12 do título, e não a 14, como no site.
+  const estreito = useWindowDimensions().width <= 400;
 
   const indexados = useMemo(() => prepararBusca(guias), []);
   const filtrados = useMemo(() => buscarGuias(indexados, busca), [indexados, busca]);
@@ -114,7 +117,21 @@ export function GuiasScreen() {
               style={[styles.cartao, item.id === abertoId && styles.cartaoAberto]}
               onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: item.id })}
             >
-              <Text style={styles.cartaoTitulo}>{semViuva(item.titulo)}</Text>
+              {/* Ícone do tema à esquerda do título, como no cartão de guia do
+                  site (DESIGN.md seção 7, partes 69 e 70; no app desde
+                  21/12/2026, parte 111): 44 px, alinhado pelo topo, e só o
+                  título divide a linha com ele. O resumo e os passos voltam
+                  pra largura toda do cartão. Com o título mais estreito, o
+                  "e-MEC" partia no hífen e deixava "MEC" sozinho a 390: o
+                  hífen do título não quebra. */}
+              <View style={[styles.cartaoCabeca, estreito && styles.cartaoCabecaEstreita]}>
+                {temaDoGuia(item.id) ? (
+                  <View aria-hidden>
+                    <IconeTema tema={temaDoGuia(item.id)!} tamanho={44} />
+                  </View>
+                ) : null}
+                <Text style={[styles.cartaoTitulo, styles.cartaoTituloAoLado]}>{semViuva(hifenQueNaoQuebra(item.titulo))}</Text>
+              </View>
               <Text style={styles.cartaoResumo}>{semViuva(item.resumo)}</Text>
               <Text style={styles.cartaoPassos}>{item.passos.length} passos</Text>
             </Pressable>
@@ -139,6 +156,9 @@ const styles = StyleSheet.create({
   cartaoTitulo: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },
   cartaoResumo: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
   cartaoPassos: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, marginTop: 8 },
+  cartaoCabeca: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, marginBottom: 2 },
+  cartaoCabecaEstreita: { gap: 12 },
+  cartaoTituloAoLado: { flex: 1 },
   vazio: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 40, gap: 10 },
   vazioTopo: { alignItems: 'flex-start', gap: 4 },
   // O -10 da primeira entrada, que tira parte do respiro do próprio desenho.

@@ -15,16 +15,20 @@ import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from 
 import { Simbolo } from '../components/Simbolo';
 import { documentosPorFamilia, guiasAbertos, resumoDoAcervo, ROTULO_FAMILIA } from '../logic/acervo';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
-import { itemAtivoDaBarra, limitesDasLarguras } from '../logic/computador';
+import { BARRA_MINIMA, itemAtivoDaBarra, limitesDasLarguras } from '../logic/computador';
 import { cor, corFamiliaDocumento, fonte } from '../theme/tokens';
 import { Divisoria } from './Divisoria';
 import { escolherLargura, useLarguras } from './larguras';
+import { useComputador } from './PilhaDividida';
 
 // Barra lateral do computador (direção D3, 18/12/2026): no lugar da barra de
 // abas de baixo, as cinco abas com o nome e, embaixo, o acervo da pessoa (os
 // blocos e as famílias de documentos da aba Acervo), como as coleções na barra
 // do Things, do Sunsama, do Day One, do Bear e do TickTick, as cinco escolhas
 // dela. Fundo `card`, a linha marcada em `noClaro` com o texto em `noEscuro`.
+// Desde 21/12/2026 (parte 111) ela aparece desde 800 px; abaixo de 1178, onde
+// os dois painéis não cabem, fica presa na largura mínima (232), sem a
+// divisória de arrastar e sem mexer na largura que a pessoa escolheu.
 
 const ICONE: Record<string, typeof IconeCentral> = {
   Central: IconeCentral,
@@ -60,6 +64,8 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
   // Largura da barra: a que a pessoa arrastou, ou 248 (navigation/larguras.ts).
   const larguras = useLarguras();
   const limites = limitesDasLarguras(larguras, useWindowDimensions().width).barra;
+  const computador = useComputador();
+  const largura = computador ? larguras.barra : BARRA_MINIMA;
 
   const carregar = useCallback(async () => {
     try {
@@ -99,7 +105,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
     navigation.navigate('Acervo', { screen, params, initial: false });
 
   return (
-    <View style={[estilos.barra, { width: larguras.barra }]} accessibilityRole="navigation">
+    <View style={[estilos.barra, { width: largura }]} accessibilityRole="navigation">
       <ScrollView contentContainerStyle={estilos.conteudo}>
         <View style={estilos.marca}>
           <Simbolo tamanho={28} />
@@ -190,15 +196,17 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
           </>
         ) : null}
       </ScrollView>
-      <Divisoria
-        rotulo="Largura da barra"
-        valor={larguras.barra}
-        minimo={limites.minimo}
-        maximo={limites.maximo}
-        aoArrastar={(v) => escolherLargura('barra', v, false)}
-        aoSoltar={(v) => escolherLargura('barra', v, true)}
-        aoPadrao={() => escolherLargura('barra', undefined, true)}
-      />
+      {computador ? (
+        <Divisoria
+          rotulo="Largura da barra"
+          valor={larguras.barra}
+          minimo={limites.minimo}
+          maximo={limites.maximo}
+          aoArrastar={(v) => escolherLargura('barra', v, false)}
+          aoSoltar={(v) => escolherLargura('barra', v, true)}
+          aoPadrao={() => escolherLargura('barra', undefined, true)}
+        />
+      ) : null}
     </View>
   );
 }
@@ -294,7 +302,8 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    height: 40,
+    // 44 de toque: desde a parte 111 a barra também aparece em tablet (800 a 1177 px)
+    height: 44,
     paddingHorizontal: 10,
     borderRadius: 10,
     marginBottom: 2,

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Linking, Platform, ScrollView, Modal, useWindowDimensions } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Linking, Platform, ScrollView, Modal } from 'react-native';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
@@ -17,7 +17,7 @@ import { aplicarCopia } from '../logic/copia';
 import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
 import { ComoFunciona } from './OnboardingScreen';
-import { ehComputador } from '../logic/computador';
+import { ColunaDaFaixa } from '../components/ColunaDaFaixa';
 import { NavegacaoAba } from '../navigation/types';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { BotaoPequeno } from '../components/BotaoPequeno';
@@ -48,17 +48,16 @@ const NO_NAVEGADOR = Platform.OS === 'web';
 // como rever os 3 passos. Eles abrem por cima do app, na tela inteira, como na
 // primeira abertura (no computador, as duas colunas da capa); dentro de uma
 // coluna da navegação as duas colunas não caberiam. Por isso Modal e não uma
-// tela da pilha. Entre 800 e 1177 px o navegador mostra o app numa coluna de
-// 760 (index.html), e os passos ficam nessa mesma coluna.
+// tela da pilha. Entre 800 e 1177 px os passos ficam numa coluna de 760 no
+// meio, com papel dos lados (components/ColunaDaFaixa.tsx), como na primeira
+// abertura; até 21/12/2026 a coluna tinha cinza e linha dos lados (parte 111).
 function ComoFuncionaPorCima({ visivel, aoFechar }: { visivel: boolean; aoFechar: () => void }) {
-  const { width } = useWindowDimensions();
-  const naColuna = NO_NAVEGADOR && width >= 800 && !ehComputador(width);
   return (
     <Modal visible={visivel} animationType="fade" onRequestClose={aoFechar}>
-      <View style={[styles.porCima, naColuna && styles.porCimaFundo]}>
-        <View style={[styles.porCima, naColuna && styles.porCimaColuna]}>
+      <View style={styles.porCima}>
+        <ColunaDaFaixa>
           <ComoFunciona revendo onSair={aoFechar} onConcluir={aoFechar} />
-        </View>
+        </ColunaDaFaixa>
       </View>
     </Modal>
   );
@@ -297,7 +296,4 @@ const styles = StyleSheet.create({
   miniBotaoTexto: { fontSize: 14 },
   respiro: { marginTop: 28 },
   porCima: { flex: 1, backgroundColor: cor.papel },
-  // As mesmas cores da coluna do index.html: `fosco` dos lados, `linha` na borda.
-  porCimaFundo: { backgroundColor: cor.fosco },
-  porCimaColuna: { width: '100%', maxWidth: 760, alignSelf: 'center', borderLeftWidth: 1, borderRightWidth: 1, borderColor: cor.linha },
 });
