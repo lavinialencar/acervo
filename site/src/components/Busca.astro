@@ -157,6 +157,11 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 /* "Ver os N guias com ..." (21/12/2026, item 16): texto azul escuro numa linha, sem seta, sem fundo até ser marcada,
    com o mesmo realce das outras opções; 44 px de altura em qualquer tela, não só no toque */
 .busca-lista :global(li.busca-todos a){justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;color:var(--no-escuro);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* a linha fica presa no pé do painel, como o campo fica no topo: com 8 guias o painel rola e, a 1440 por 900,
+   ela ficava 84 px abaixo da borda, sem ninguém ver o total (21/12/2026). O scroll-padding impede que as setas
+   deixem a opção marcada escondida embaixo do campo ou desta linha */
+.busca-lista :global(li.busca-todos){position:sticky;bottom:0;margin:4px -8px -10px;padding:6px 8px 10px;background:var(--papel);border-top:1px solid var(--linha)}
+.busca-painel{scroll-padding-top:80px;scroll-padding-bottom:72px}
 /* busca sem resultado (DESIGN.md, Busca): o desenho da lupa, a frase e um botão, nunca a tela em branco */
 .busca-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 20px 24px}
 .busca-vazio[hidden]{display:none}
