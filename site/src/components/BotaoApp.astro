@@ -10,6 +10,6 @@ const { texto, principal = false, grande = false } = Astro.props;
 const href = APP_WEB_URL || "/app";
 const rotulo = APP_WEB_URL ? "Abrir o app" : texto ?? "Conhecer o app";
 ---
-{/* em breve (APP_EM_BREVE): mesmo desenho do botão, sem seta e sem link, só o aviso */}
+{/* em breve (APP_EM_BREVE): mesmo desenho do botão, sem link, só o aviso */}
 {APP_EM_BREVE ? <span class:list={["botao", "em-breve", { principal, grande }]}>Em breve</span> :
-<a class:list={["botao", { principal, grande }]} href={href}>{rotulo}<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4.8 12.1c4.6-.1 9.4.1 14.1-.1M13.1 6.2c1.9 2 3.9 3.9 5.9 5.9-2.1 1.9-4 3.8-6 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>}
+<a class:list={["botao", { principal, grande }]} href={href}>{rotulo}</a>}

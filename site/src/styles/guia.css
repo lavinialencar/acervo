@@ -215,7 +215,6 @@
 .nv ul{margin:0 0 10px;padding-left:20px;color:var(--fraco);font-size:15.5px}
 .nv li::marker{color:var(--no)}
 .nv-bt{margin-top:14px}
-.nv-bt svg{flex:none;width:20px;height:20px}
 /* a licença só na impressão: na tela o rodapé do site já mostra (escolha dela em 05/12/2026, prancha da revisão geral, item 9) */
 .lic{font-size:14px;color:var(--fraco);margin:0}
 @media screen{.lic{display:none}}

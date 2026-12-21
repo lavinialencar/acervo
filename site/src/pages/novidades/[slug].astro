@@ -78,7 +78,7 @@ const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((
             {mais_nova && <a class="viz nova" href={`/novidades/${mais_nova.slug}`}><span class="viz-rot">Mais nova<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></span><span class="viz-tit cola">{junta(mais_nova.titulo)}</span></a>}
           </nav>
         )}
-        <a class="botao volta" href="/novidades">Ver tudo o que mudou<svg viewBox="0 0 24 24" aria-hidden="true" set:html={seta} /></a>
+        <a class="botao volta" href="/novidades">Ver tudo o que mudou</a>
       </div>
     </div>
   </article>
@@ -128,7 +128,6 @@ h1{font-size:clamp(32px,4.2vw,60px);line-height:1.08;letter-spacing:-.022em;marg
 .viz.antiga:hover svg{color:var(--no);transform:translateX(-3px)}
 .viz.nova:hover svg{color:var(--no);transform:translateX(3px)}
 .volta{margin-top:40px;white-space:nowrap}
-.volta svg{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){.linha-g svg,.viz svg,.lg-tit,.viz-tit{transition:none}.linha-g:hover svg,.viz:hover svg{transform:none}}
 /* celular: a data vai pra cima, junto do tipo */
 @media (max-width:640px){
