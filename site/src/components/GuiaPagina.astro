@@ -9,6 +9,7 @@ import ChamadaDireito from "./ChamadaDireito.astro";
 import Passo from "./Passo.astro";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
+import { textoComTabela } from "../../../app/src/logic/tabelaDoPasso";
 import { guiaPorSlug, guias } from "../guias";
 import { comMarca } from "../data/titulo";
 import { partes, semLinks } from "../lib/links";
@@ -127,7 +128,7 @@ const dados = [
     inLanguage: "pt-BR",
     image: new URL(`/og/${g.slug}.png`, Astro.site).toString(),
     supply: g.checklist.itens.map((i) => ({ "@type": "HowToSupply", name: i })),
-    step: secoes.flatMap((s) => s.resolvidos.map((p, i) => ({ "@type": "HowToStep", name: p.titulo, text: p.texto, url: `${url}#${s.id}` }))),
+    step: secoes.flatMap((s) => s.resolvidos.map((p, i) => ({ "@type": "HowToStep", name: p.titulo, text: textoComTabela(p.texto, p.tabela), url: `${url}#${s.id}` }))),
   },
   {
     "@context": "https://schema.org",
