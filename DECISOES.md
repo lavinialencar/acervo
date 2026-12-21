@@ -1226,8 +1226,8 @@ Mesmo pedido da parte 108, agora no app (app.acervodocs.com). Auditoria sem jane
 11. **Pra ela decidir:** o passo feito a 60% (cinco textos abaixo do contraste mínimo), a borda clara dos campos (1,27:1), o "Começar" em pílula, a seta pra fora do "Sobre o Acervo", o zero na barra lateral e o layout entre 800 e 1177 px (hoje uma coluna de celular no meio, parte 93).
 
 ## 21/12/2026, parte 110: ajustes depois de conferir as partes 108 e 109 no ar
-1. **Barra "Neste guia" sem pulo:** solta, "Neste guia" começa na borda do texto; quando gruda, o símbolo entra e empurra a seção uns 45 px. Em vez de pular, a seção desliza até o lugar novo em 0,3 s (GSAP) e o símbolo acende depois que ela passou; com movimento reduzido só troca. A barra já sai solta no HTML, então nada pula antes do script rodar (`GuiaPagina.astro`, `scripts/guia.ts`).
-2. **Grade do + no celular:** abaixo de 400 px, desenho de 28, vão de 6 e nome de 13 px; abaixo de 375, o cartão perde 2 px de respiro de cada lado. Folga do nome mais longo de duas palavras: 4 px a 360, 8 a 375, 15 a 390 (antes 2 px a 375 e a 390).
+1. **Barra "Neste guia" sem pulo:** solta, "Neste guia" começa na borda do texto; quando gruda, o símbolo entra e empurra a seção uns 45 px. Em vez de pular, a seção desliza até o lugar novo em 0,2 s (GSAP, o tempo de abrir e fechar do DESIGN.md) e o símbolo acende depois que ela passou; com movimento reduzido só troca. Linha nova na tabela "Onde anima hoje" do DESIGN.md. A barra já sai solta no HTML, então nada pula antes do script rodar (`GuiaPagina.astro`, `scripts/guia.ts`).
+2. **Grade do + no celular:** abaixo de 400 px, desenho de 28, vão de 6 e nome de 13 px; abaixo de 375, o cartão perde 2 px de respiro de cada lado. Folga do nome mais longo que cabe numa linha: 4 px a 360, 8 a 375, 15 a 390 (antes 2 px a 375 e a 390). "Recebi uma multa" quebra em "Recebi / uma multa" abaixo de 390.
 3. **Aviso do Salvar:** mexer na data depois do aviso de validade tira o aviso, e o erro do campo volta a aparecer só com os três campos cheios.
 
 ## Decisões abertas
