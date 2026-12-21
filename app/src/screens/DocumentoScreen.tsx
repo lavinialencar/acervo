@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
@@ -17,24 +17,47 @@ import {
   TIPOS_DOCUMENTO,
 } from '../db/documentos';
 import { CampoData } from '../components/CampoData';
+import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
+import { Grupo, Linha } from '../components/Lista';
 import { TelaErro } from '../components/TelaErro';
 import { RootStackParamList } from '../navigation/types';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { alerta } from '../logic/alerta';
 import { ArquivoEscolhido, escolherArquivoDeDocumento } from '../logic/escolherArquivo';
 import { abrirArquivo } from '../logic/salvarArquivo';
-import { formatarTamanho, rotuloArquivo } from '../logic/validadeDocumento';
+import { formatarTamanho, rotuloArquivo, validadeNoCartao } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
 import { ehLista } from '../logic/computador';
+import {
+  abrir,
+  comUmaResposta,
+  continuar,
+  ehUltima,
+  emQualPergunta,
+  naPrimeiraPergunta,
+  nasRespostas,
+  perguntaNaTela,
+  podePular,
+  podeVoltar,
+  pular,
+  respondeu,
+  voltar,
+  type Estado,
+} from '../logic/umaPorVez';
+import {
+  documentoOpcional,
+  nomeDoDocumento,
+  PERGUNTAS_DOCUMENTO,
+  ROTULO_DOCUMENTO,
+  TEXTO_DA_PERGUNTA_DOCUMENTO,
+  type PerguntaDocumento,
+} from '../logic/formularios';
 import { useComputador, useNoPainel } from '../navigation/PilhaDividida';
 import {
-  botaoApertado,
   botaoNeutro,
   botaoNeutroApertado,
   botaoNeutroTexto,
   botaoNoComputador,
-  botaoPadrao,
-  botaoPadraoTexto,
   campoNoComputador,
   cor,
   fonte,
@@ -48,27 +71,49 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Documento'>;
 // escolhido e só entra no banco ao salvar (bytes).
 type ArquivoNaTela = (ArquivoInfo & { novo?: false }) | (ArquivoEscolhido & { id: string; tamanho: number; novo: true });
 
-// Guardar ou editar um documento (29/11/2026). Nada é gravado até "Salvar":
-// cancelar com o voltar não deixa documento pela metade nem arquivo solto.
+type Respostas = {
+  tipo: string;
+  nome: string;
+  validade: string | null;
+  observacao: string;
+};
+const EM_BRANCO: Respostas = {
+  tipo: '',
+  nome: '',
+  validade: null,
+  observacao: '',
+};
+
+const AVISO_TIPO = 'Falta dizer qual documento é: escolha um tipo na lista lá em cima. Se não estiver lá, use "Outro".';
+const AVISO_VALIDADE = 'Confira a validade: preencha dia, mês e ano com uma data que existe, ou toque em "Tirar a data".';
+
+// Guardar ou editar um documento (29/11/2026). Desde 21/12/2026 (revisão de
+// design, item 1, regra 6 da dona), uma pergunta por vez, no ritmo do Marcar
+// evento: o tipo, a validade, o arquivo e, no fim, o nome e a observação, que
+// são opcionais. Escolher o tipo ou terminar a data não avança sozinho.
+// Nada é gravado até o Salvar da última pergunta: sair pela seta do alto não
+// deixa documento pela metade nem arquivo solto.
+// Documento já guardado abre na lista das respostas; tocar numa abre só
+// aquela pergunta, e o Salvar dela grava só aquela resposta.
 export function DocumentoScreen({ route, navigation }: Props) {
   const idInicial = route.params?.id;
+  const criando = !idInicial;
   const noPainel = useNoPainel();
   const computador = useComputador();
-  const [carregado, setCarregado] = useState(!idInicial);
+  const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const [carregado, setCarregado] = useState(criando);
   const [erro, setErro] = useState(false);
-  const [tipo, setTipo] = useState<string>('');
-  const [nome, setNome] = useState('');
-  const [validade, setValidade] = useState<string | null>(null);
-  // No navegador a validade é digitada em três campos; pela metade, não salva.
-  const [validadeOk, setValidadeOk] = useState(true);
-  // O que faltou no último toque em Salvar. O aviso fica escrito em cima do
-  // botão, onde a pessoa está olhando, e some quando ela resolve; nunca em
-  // janela do navegador (21/12/2026).
-  const [faltou, setFaltou] = useState<'tipo' | 'validade' | null>(null);
-  const [observacao, setObservacao] = useState('');
+  // O que está na tela agora (o rascunho) e o que está no banco.
+  const [resp, setResp] = useState<Respostas>(EM_BRANCO);
+  const [guardadas, setGuardadas] = useState<Respostas>(EM_BRANCO);
   const [arquivos, setArquivos] = useState<ArquivoNaTela[]>([]);
+  const [arquivosGuardados, setArquivosGuardados] = useState<ArquivoNaTela[]>([]);
   const [removidos, setRemovidos] = useState<string[]>([]);
+  // No navegador a validade é digitada em três campos; pela metade, não segue.
+  const [validadeOk, setValidadeOk] = useState(true);
+  const [estado, setEstado] = useState<Estado<PerguntaDocumento>>(() => (criando ? naPrimeiraPergunta() : nasRespostas()));
   const [salvando, setSalvando] = useState(false);
+  const [salvo, setSalvo] = useState(false);
 
   const carregar = useCallback(async () => {
     if (!idInicial) return;
@@ -79,11 +124,17 @@ export function DocumentoScreen({ route, navigation }: Props) {
         navigation.goBack();
         return;
       }
-      setTipo(doc.tipoDocumento);
-      setNome(doc.nome);
-      setValidade(doc.validade ?? null);
-      setObservacao(doc.observacao ?? '');
+      const r: Respostas = {
+        tipo: doc.tipoDocumento,
+        nome: doc.nome,
+        validade: doc.validade ?? null,
+        observacao: doc.observacao ?? '',
+      };
+      setGuardadas(r);
+      setResp(r);
+      setArquivosGuardados(doc.arquivos);
       setArquivos(doc.arquivos);
+      setRemovidos([]);
       setCarregado(true);
     } catch {
       setErro(true);
@@ -94,13 +145,60 @@ export function DocumentoScreen({ route, navigation }: Props) {
     carregar();
   }, [carregar]);
 
+  // Outro documento aberto na mesma tela (no computador): começa da lista das
+  // respostas dele, ou das perguntas em branco no documento novo.
+  useEffect(() => {
+    setEstado(idInicial ? nasRespostas() : naPrimeiraPergunta());
+    setSalvo(false);
+    setValidadeOk(true);
+    if (!idInicial) {
+      setResp(EM_BRANCO);
+      setGuardadas(EM_BRANCO);
+      setArquivos([]);
+      setArquivosGuardados([]);
+      setRemovidos([]);
+    }
+  }, [idInicial]);
+
+  // Pergunta nova começa do alto da tela. Só quando a tela muda: responder
+  // ou ver o aviso não mexe na rolagem.
+  const chaveDaTela = JSON.stringify(estado.tela);
+  useEffect(() => {
+    rolagem.current?.scrollTo({ y: 0, animated: false });
+  }, [chaveDaTela]);
+
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
   if (!carregado) return <View style={estilos.container} />;
 
+  const pergunta = perguntaNaTela(PERGUNTAS_DOCUMENTO, estado.tela);
+
+  // Muda de tela. A data pela metade some com a pergunta (os campos voltam
+  // da validade guardada), então a trava dela sai junto.
+  function irPara(novo: Estado<PerguntaDocumento>) {
+    if (novo.tela !== estado.tela) setValidadeOk(true);
+    setEstado(novo);
+  }
+
   function escolherTipo(novo: string) {
-    // O nome acompanha o tipo enquanto a pessoa não escreveu outro.
-    if ((!nome.trim() || nome === tipo) && novo !== 'Outro') setNome(novo);
-    setTipo(novo);
+    // No documento novo, o nome acompanha o tipo enquanto a pessoa não
+    // escreveu outro. Editando, muda só o tipo.
+    setResp((r) => {
+      const nomeSegue = criando && (!r.nome.trim() || r.nome === r.tipo);
+      return {
+        ...r,
+        tipo: novo,
+        nome: nomeSegue ? (novo !== 'Outro' ? novo : '') : r.nome,
+      };
+    });
+    setEstado(respondeu);
+  }
+
+  function emBranco(p: PerguntaDocumento): boolean {
+    if (p === 'tipo') return !resp.tipo;
+    if (p === 'validade') return resp.validade === null && validadeOk;
+    if (p === 'arquivo') return arquivos.length === 0;
+    if (p === 'nome') return !resp.nome.trim();
+    return !resp.observacao.trim();
   }
 
   async function anexar() {
@@ -117,14 +215,19 @@ export function DocumentoScreen({ route, navigation }: Props) {
       }
       setArquivos((lista) => [
         ...lista,
-        { ...escolhido, id: `novo-${Date.now()}`, tamanho: escolhido.bytes.length, novo: true },
+        {
+          ...escolhido,
+          id: `novo-${Date.now()}`,
+          tamanho: escolhido.bytes.length,
+          novo: true,
+        },
       ]);
     } catch {
       alerta('Não deu pra abrir o arquivo', 'Tente de novo ou escolha outro.');
     }
   }
 
-  async function abrir(a: ArquivoNaTela) {
+  async function abrirAnexo(a: ArquivoNaTela) {
     try {
       if (a.novo) {
         await abrirArquivo(a.nome, a.mime, a.bytes);
@@ -142,43 +245,96 @@ export function DocumentoScreen({ route, navigation }: Props) {
     if (!a.novo) setRemovidos((r) => [...r, a.id]);
   }
 
-  async function salvar() {
-    if (salvando) return;
-    if (!tipo) {
-      setFaltou('tipo');
-      return;
+  async function gravarArquivos(id: string) {
+    for (const arquivoId of removidos) await removerArquivo(arquivoId);
+    for (const a of arquivos) {
+      if (a.novo) await anexarArquivo(id, { nome: a.nome, mime: a.mime, bytes: a.bytes });
     }
-    if (!validadeOk) {
-      setFaltou('validade');
-      return;
-    }
-    setFaltou(null);
+  }
+
+  // Salvar da última pergunta do documento novo: grava tudo de uma vez.
+  async function salvarNovo() {
     setSalvando(true);
     try {
       const id = await salvarDocumento({
-        id: idInicial,
-        nome,
-        tipoDocumento: tipo,
-        validade,
-        observacao,
+        nome: nomeDoDocumento(resp.nome, resp.tipo),
+        tipoDocumento: resp.tipo,
+        validade: resp.validade,
+        observacao: resp.observacao,
       });
-      for (const arquivoId of removidos) await removerArquivo(arquivoId);
-      for (const a of arquivos) {
-        if (a.novo) await anexarArquivo(id, { nome: a.nome, mime: a.mime, bytes: a.bytes });
-      }
+      await gravarArquivos(id);
       // Permissão de aviso só quando nasce uma data pra avisar.
-      if (validade) await pedirPermissaoAvisos();
+      if (resp.validade) await pedirPermissaoAvisos();
       await atualizarAvisos();
       // No computador, aberto da lista de documentos, o documento salvo continua
       // aberto à direita (e marcado na lista); voltar abriria o primeiro da lista.
-      const estado = navigation.getState();
-      const anterior = estado.routes[estado.index - 1]?.name;
+      const pilha = navigation.getState();
+      const anterior = pilha.routes[pilha.index - 1]?.name;
       if (noPainel && anterior && ehLista(anterior)) navigation.replace('Documento', { id });
       else navigation.goBack();
     } catch (e) {
       alerta('Não deu pra salvar', e instanceof Error ? e.message : undefined);
       setSalvando(false);
     }
+  }
+
+  // Salvar de uma pergunta aberta da lista: grava só aquela resposta.
+  async function salvarUma(chave: PerguntaDocumento) {
+    setSalvando(true);
+    try {
+      if (chave === 'arquivo') {
+        await gravarArquivos(idInicial!);
+      } else {
+        const dados = comUmaResposta(guardadas, resp, chave);
+        await salvarDocumento({
+          id: idInicial,
+          nome: nomeDoDocumento(dados.nome, dados.tipo),
+          tipoDocumento: dados.tipo,
+          validade: dados.validade,
+          observacao: dados.observacao,
+        });
+        if (chave === 'validade' && dados.validade) await pedirPermissaoAvisos();
+      }
+      await atualizarAvisos();
+      await carregar();
+      irPara(nasRespostas());
+      setSalvo(true);
+    } catch (e) {
+      alerta('Não deu pra salvar', e instanceof Error ? e.message : undefined);
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  async function aoContinuar() {
+    if (salvando || !pergunta) return;
+    const completa = pergunta === 'tipo' ? Boolean(resp.tipo) : pergunta === 'validade' ? validadeOk : true;
+    const passo = continuar(PERGUNTAS_DOCUMENTO, estado, completa);
+    if (!passo.salvar) {
+      irPara(passo.estado);
+      return;
+    }
+    if (criando) await salvarNovo();
+    else await salvarUma(pergunta);
+  }
+
+  function desfazerRascunho() {
+    setResp(guardadas);
+    setArquivos(arquivosGuardados);
+    setRemovidos([]);
+  }
+
+  // Pergunta anterior, ou Cancelar na pergunta aberta da lista (o rascunho
+  // volta ao que está guardado).
+  function aoVoltar() {
+    if (estado.tela.qual === 'uma') desfazerRascunho();
+    irPara(voltar(estado));
+  }
+
+  function abrirResposta(chave: PerguntaDocumento) {
+    desfazerRascunho();
+    setSalvo(false);
+    irPara(abrir(chave));
   }
 
   function apagarConfirmando() {
@@ -196,130 +352,190 @@ export function DocumentoScreen({ route, navigation }: Props) {
     ]);
   }
 
-  return (
-    <ScrollView style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
-      {/* Sem ponto, como os outros títulos de tela (auditoria de 21/12/2026,
-          item 21). */}
-      <Text style={estilos.titulo}>{idInicial ? 'Editar documento' : 'Novo documento'}</Text>
+  function respostaNaLista(p: PerguntaDocumento): string {
+    if (p === 'tipo') return guardadas.tipo;
+    if (p === 'validade') return validadeNoCartao(guardadas.validade);
+    if (p === 'arquivo') {
+      const qtd = arquivosGuardados.length;
+      return qtd === 0 ? 'Nenhum arquivo' : qtd === 1 ? '1 arquivo' : `${qtd} arquivos`;
+    }
+    if (p === 'nome') return guardadas.nome;
+    return guardadas.observacao.trim() || 'Sem observação';
+  }
 
-      <Text style={estilos.rotulo}>Qual documento</Text>
-      <View style={estilos.tipos}>
-        {TIPOS_DOCUMENTO.map((t) => {
-          const ativo = t === tipo;
-          return (
-            <Pressable
-              key={t}
-              accessibilityRole="radio"
-              accessibilityLabel={t}
-              accessibilityState={{ checked: ativo }}
-              style={[estilos.tipo, ativo && estilos.tipoAtivo]}
-              onPress={() => escolherTipo(t)}
-            >
-              <Text style={[estilos.tipoTexto, ativo && estilos.tipoTextoAtivo]}>{t}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      <Text style={estilos.rotulo}>Nome</Text>
-      <TextInput
-        style={[estilos.input, computador && campoNoComputador]}
-        value={nome}
-        onChangeText={setNome}
-        placeholder="Ex.: CNH da Ana"
-        placeholderTextColor={cor.fraco}
-        accessibilityLabel="Nome do documento"
-      />
-
-      <Text style={estilos.rotulo}>Validade</Text>
-      <View style={computador && campoNoComputador}>
-        <CampoData
-          valor={validade}
-          aoMudar={(v) => {
-            setValidade(v);
-            // Mexeu na data depois do aviso: o aviso sai e o erro volta a
-            // aparecer só com os três campos cheios.
-            if (faltou === 'validade') setFaltou(null);
-          }}
-          aoMudarValida={setValidadeOk}
-          mostrarErro={faltou === 'validade'}
-          rotulo="Validade do documento"
-          textoVazio="Sem validade"
-        />
-      </View>
-      <Text style={estilos.ajuda}>
-        {semViuva('Com a data, o documento entra na Central e o Acervo avisa 30 dias antes, 7 dias antes e no dia.')}
-      </Text>
-
-      <Text style={estilos.rotulo}>Foto ou PDF</Text>
-      {arquivos.map((a) => (
-        <View key={a.id} style={estilos.arquivo}>
-          <View style={estilos.arquivoTexto}>
-            <Text style={estilos.arquivoNome} numberOfLines={1}>
-              {a.nome}
-            </Text>
-            <Text style={estilos.arquivoInfo}>
-              {rotuloArquivo(a.mime)}, {formatarTamanho(a.tamanho)}
-            </Text>
-          </View>
-          <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => abrir(a)}>
-            <Text style={estilos.acaoTexto}>Abrir</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => tirar(a)}>
-            <Text style={estilos.acaoTextoFraco}>Tirar</Text>
-          </Pressable>
+  function respostas() {
+    return (
+      <>
+        <Text style={estilos.subtitulo}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
+        {salvo ? (
+          <Text style={estilos.salvo} accessibilityLiveRegion="polite">
+            Salvo.
+          </Text>
+        ) : null}
+        <View style={estilos.lista}>
+          <Grupo>
+            {PERGUNTAS_DOCUMENTO.map((p, i) => (
+              <Linha key={p} primeira={i === 0} titulo={ROTULO_DOCUMENTO[p]} frase={respostaNaLista(p)} aoTocar={() => abrirResposta(p)} />
+            ))}
+          </Grupo>
         </View>
-      ))}
-      <Pressable
-        accessibilityRole="button"
-        style={({ pressed }) => [estilos.botaoSecundario, computador && botaoNoComputador, pressed && estilos.botaoSecundarioApertado]}
-        onPress={anexar}
-      >
-        <Text style={estilos.botaoSecundarioTexto}>Anexar foto ou PDF</Text>
-      </Pressable>
-      <Text style={estilos.ajuda}>{semViuva('Fica só neste aparelho. A sincronização não leva documentos.')}</Text>
+        <Pressable accessibilityRole="button" style={estilos.botaoApagar} onPress={apagarConfirmando}>
+          <Text style={estilos.botaoApagarTexto}>Apagar documento</Text>
+        </Pressable>
+      </>
+    );
+  }
 
-      <Text style={estilos.rotulo}>Observação</Text>
+  function resposta(p: PerguntaDocumento) {
+    if (p === 'tipo') {
+      return (
+        <View style={estilos.tipos} accessibilityRole="radiogroup">
+          {TIPOS_DOCUMENTO.map((t) => {
+            const ativo = t === resp.tipo;
+            return (
+              <Pressable
+                key={t}
+                accessibilityRole="radio"
+                accessibilityLabel={t}
+                accessibilityState={{ checked: ativo }}
+                // No navegador o accessibilityState não vira aria-checked; quem
+                // volta à pergunta pelo leitor de tela precisa ouvir qual está
+                // escolhido.
+                aria-checked={ativo}
+                style={[estilos.tipo, ativo && estilos.tipoAtivo]}
+                onPress={() => escolherTipo(t)}
+              >
+                <Text style={[estilos.tipoTexto, ativo && estilos.tipoTextoAtivo]}>{t}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      );
+    }
+    if (p === 'validade') {
+      return (
+        <>
+          <View style={computador && campoNoComputador}>
+            <CampoData
+              valor={resp.validade}
+              aoMudar={(v) => {
+                setResp((r) => ({ ...r, validade: v }));
+                // Mexeu na data depois do aviso: o aviso sai e o erro volta a
+                // aparecer só com os três campos cheios.
+                setEstado(respondeu);
+              }}
+              aoMudarValida={setValidadeOk}
+              mostrarErro={estado.faltou}
+              rotulo="Validade do documento"
+              textoVazio="Sem validade"
+            />
+          </View>
+          <Text style={estilos.ajuda}>
+            {semViuva('Com a data, o documento entra na Central e o Acervo avisa 30 dias antes, 7 dias antes e no dia.')}
+          </Text>
+        </>
+      );
+    }
+    if (p === 'arquivo') {
+      return (
+        <>
+          {arquivos.map((a) => (
+            <View key={a.id} style={estilos.arquivo}>
+              <View style={estilos.arquivoTexto}>
+                <Text style={estilos.arquivoNome} numberOfLines={1}>
+                  {a.nome}
+                </Text>
+                <Text style={estilos.arquivoInfo}>
+                  {rotuloArquivo(a.mime)}, {formatarTamanho(a.tamanho)}
+                </Text>
+              </View>
+              <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => abrirAnexo(a)}>
+                <Text style={estilos.acaoTexto}>Abrir</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => tirar(a)}>
+                <Text style={estilos.acaoTextoFraco}>Tirar</Text>
+              </Pressable>
+            </View>
+          ))}
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [botaoNeutro, computador && botaoNoComputador, pressed && botaoNeutroApertado]}
+            onPress={anexar}
+          >
+            <Text style={botaoNeutroTexto}>Anexar foto ou PDF</Text>
+          </Pressable>
+          <Text style={estilos.ajuda}>{semViuva('Fica só neste aparelho. A sincronização não leva documentos.')}</Text>
+        </>
+      );
+    }
+    if (p === 'nome') {
+      return (
+        <TextInput
+          style={[estilos.input, computador && campoNoComputador]}
+          value={resp.nome}
+          onChangeText={(nome) => {
+            setResp((r) => ({ ...r, nome }));
+            setEstado(respondeu);
+          }}
+          placeholder="Ex.: CNH da Ana"
+          placeholderTextColor={cor.fraco}
+          accessibilityLabel="Nome do documento"
+        />
+      );
+    }
+    return (
       <TextInput
         style={[estilos.input, estilos.inputMultilinha, computador && campoNoComputador]}
-        value={observacao}
-        onChangeText={setObservacao}
+        value={resp.observacao}
+        onChangeText={(observacao) => {
+          setResp((r) => ({ ...r, observacao }));
+          setEstado(respondeu);
+        }}
         placeholder="Onde está o original, protocolo de renovação..."
         placeholderTextColor={cor.fraco}
         multiline
         accessibilityLabel="Observação"
       />
+    );
+  }
 
-      {faltou === 'tipo' && !tipo ? (
-        <Text style={estilos.faltou} accessibilityLiveRegion="polite">
-          {semViuva('Falta dizer qual documento é: escolha um tipo na lista lá em cima. Se não estiver lá, use "Outro".')}
-        </Text>
-      ) : null}
-      {faltou === 'validade' && !validadeOk ? (
-        <Text style={estilos.faltou} accessibilityLiveRegion="polite">
-          {semViuva('Confira a validade: preencha dia, mês e ano com uma data que existe, ou toque em "Tirar a data".')}
-        </Text>
-      ) : null}
+  function perguntaAberta(p: PerguntaDocumento) {
+    const aviso = !estado.faltou ? null : p === 'tipo' && !resp.tipo ? AVISO_TIPO : p === 'validade' && !validadeOk ? AVISO_VALIDADE : null;
+    const salvaAgora = estado.tela.qual === 'uma' || ehUltima(PERGUNTAS_DOCUMENTO, estado.tela);
+    return (
+      <>
+        <CabecalhoDaPergunta pergunta={TEXTO_DA_PERGUNTA_DOCUMENTO[p]} progresso={emQualPergunta(PERGUNTAS_DOCUMENTO, estado.tela)} />
+        {resposta(p)}
+        <RodapeDaPergunta
+          rotulo={salvaAgora ? 'Salvar' : 'Continuar'}
+          aoContinuar={aoContinuar}
+          ocupado={salvando}
+          aviso={aviso}
+          volta={
+            podeVoltar(estado.tela)
+              ? {
+                  rotulo: estado.tela.qual === 'uma' ? 'Cancelar' : 'Pergunta anterior',
+                  aoTocar: aoVoltar,
+                }
+              : undefined
+          }
+          aoPular={
+            podePular(PERGUNTAS_DOCUMENTO, estado.tela, documentoOpcional(p), emBranco(p))
+              ? () => irPara(pular(PERGUNTAS_DOCUMENTO, estado))
+              : undefined
+          }
+          computador={computador}
+        />
+      </>
+    );
+  }
 
-      <Pressable
-        accessibilityRole="button"
-        style={({ pressed }) => [
-          estilos.botaoSalvar,
-          computador && botaoNoComputador,
-          pressed && estilos.botaoSalvarApertado,
-          salvando && { opacity: 0.6 },
-        ]}
-        onPress={salvar}
-        disabled={salvando}
-      >
-        <Text style={estilos.botaoSalvarTexto}>{salvando ? 'Salvando...' : 'Salvar'}</Text>
-      </Pressable>
-
-      {idInicial ? (
-        <Pressable accessibilityRole="button" style={estilos.botaoApagar} onPress={apagarConfirmando}>
-          <Text style={estilos.botaoApagarTexto}>Apagar documento</Text>
-        </Pressable>
-      ) : null}
+  return (
+    <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
+      {/* Sem ponto, como os outros títulos de tela (auditoria de 21/12/2026,
+          item 21). */}
+      <Text style={estilos.titulo}>{criando ? 'Novo documento' : 'Editar documento'}</Text>
+      {pergunta ? perguntaAberta(pergunta) : respostas()}
     </ScrollView>
   );
 }
@@ -327,11 +543,24 @@ export function DocumentoScreen({ route, navigation }: Props) {
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 },
-  titulo: { ...tituloDeTela, marginBottom: 8 },
-  rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 20, marginBottom: 8 },
-  ajuda: { fontSize: 13, color: cor.fraco, marginTop: 6, lineHeight: 18 },
-  // Em tinta, sem vermelho, como os erros do Marcar evento; 12 px acima do Salvar.
-  faltou: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 24, marginBottom: -20 },
+  titulo: tituloDeTela,
+  subtitulo: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: cor.fraco,
+    fontFamily: fonte.regular,
+    marginTop: 6,
+  },
+  salvo: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontFamily: fonte.semiNegrito,
+    color: cor.tinta,
+    marginTop: 12,
+  },
+  // O grupo da lista já tem a borda de 24 dele.
+  lista: { marginHorizontal: -24, marginTop: 16 },
+  ajuda: { fontSize: 13, color: cor.fraco, marginTop: 8, lineHeight: 18 },
   tipos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 37). A
   // altura é fixa e o texto fica no meio, então o contorno de 1,5 do escolhido
@@ -346,7 +575,12 @@ const estilos = StyleSheet.create({
     backgroundColor: cor.papel,
     paddingHorizontal: 12,
   },
-  tipoAtivo: { borderColor: cor.no, borderWidth: 1.5, backgroundColor: cor.noClaro, paddingHorizontal: 11.5 },
+  tipoAtivo: {
+    borderColor: cor.no,
+    borderWidth: 1.5,
+    backgroundColor: cor.noClaro,
+    paddingHorizontal: 11.5,
+  },
   tipoTexto: { fontSize: 14, fontFamily: fonte.medio, color: cor.tinta },
   tipoTextoAtivo: { color: cor.noEscuro, fontFamily: fonte.semiNegrito },
   input: {
@@ -374,17 +608,23 @@ const estilos = StyleSheet.create({
     marginBottom: 8,
   },
   arquivoTexto: { flex: 1, paddingVertical: 6 },
-  arquivoNome: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  arquivoNome: {
+    fontSize: 14,
+    fontFamily: fonte.semiNegrito,
+    color: cor.tinta,
+  },
   arquivoInfo: { fontSize: 12, color: cor.fraco, marginTop: 2 },
   acao: { paddingHorizontal: 12, minHeight: 44, justifyContent: 'center' },
   acaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.no },
-  acaoTextoFraco: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.fraco },
-  botaoSecundario: botaoNeutro,
-  botaoSecundarioApertado: botaoNeutroApertado,
-  botaoSecundarioTexto: botaoNeutroTexto,
-  botaoSalvar: { ...botaoPadrao, marginTop: 32 },
-  botaoSalvarApertado: botaoApertado,
-  botaoSalvarTexto: botaoPadraoTexto,
-  botaoApagar: { paddingVertical: 14, alignItems: 'center', marginTop: 8 },
-  botaoApagarTexto: { color: cor.ambarTexto, fontFamily: fonte.semiNegrito, fontSize: 14 },
+  acaoTextoFraco: {
+    fontSize: 14,
+    fontFamily: fonte.semiNegrito,
+    color: cor.fraco,
+  },
+  botaoApagar: { paddingVertical: 14, alignItems: 'center', marginTop: 16 },
+  botaoApagarTexto: {
+    color: cor.ambarTexto,
+    fontFamily: fonte.semiNegrito,
+    fontSize: 14,
+  },
 });

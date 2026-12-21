@@ -6,7 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { cor, fonte, raio } from '../theme/tokens';
 import { dataBr, paraDataIso } from '../logic/validadeDocumento';
-import { camposDeData, lerTresCampos, type CampoDaData } from '../logic/dataTresCampos';
+import { camposDeData, lerValidade, type CampoDaData } from '../logic/dataTresCampos';
 import { DataEmTresCampos } from './DataEmTresCampos';
 
 // Campo de data que pode ficar vazio (validade de documento, 29/11/2026).
@@ -71,17 +71,17 @@ function TresCamposNoNavegador({
 
   function mudar(novos: Campos) {
     setCampos(novos);
-    const lida = vazios(novos) ? null : lerTresCampos(novos.dia, novos.mes, novos.ano, { podeSerFutura: true });
-    const iso = lida?.iso ?? null;
+    const { iso, valida } = lerValidade(novos.dia, novos.mes, novos.ano);
     ultima.current = iso;
     aoMudar(iso);
-    aoMudarValida?.(lida === null || Boolean(lida.iso));
+    aoMudarValida?.(valida);
   }
 
-  const lida = vazios(campos) ? null : lerTresCampos(campos.dia, campos.mes, campos.ano, { podeSerFutura: true });
+  const { lida } = lerValidade(campos.dia, campos.mes, campos.ano);
   // O erro só aparece com os três campos cheios, como no Marcar evento, ou
-  // quando a pessoa toca em Salvar com a data pela metade (mostrarErro): aí o
-  // campo que falta fica marcado, em vez de um aviso em janela do navegador.
+  // quando a pessoa toca em Continuar ou Salvar com a data pela metade
+  // (mostrarErro): aí o campo que falta fica marcado, em vez de um aviso em
+  // janela do navegador.
   const cheios = (campos.dia.length > 0 && campos.mes.length > 0 && campos.ano.length === 4) || Boolean(mostrarErro);
   return (
     <View>

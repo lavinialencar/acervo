@@ -49,6 +49,16 @@ export function lerTresCampos(
   return { iso };
 }
 
+// Validade de documento digitada nos três campos (21/12/2026): pode ficar
+// vazia ("Sem validade") ou ser uma data que existe, no passado ou no futuro.
+// Pela metade não vale: a pergunta da validade não deixa continuar e diz por
+// escrito o que falta, em vez de virar "sem validade" calada.
+export function lerValidade(dia: string, mes: string, ano: string): { iso: string | null; valida: boolean; lida: ResultadoData | null } {
+  if (!dia && !mes && !ano) return { iso: null, valida: true, lida: null };
+  const lida = lerTresCampos(dia, mes, ano, { podeSerFutura: true });
+  return { iso: lida.iso ?? null, valida: Boolean(lida.iso), lida };
+}
+
 // Como cada prazo aparece na prévia: "até 04/12", "hoje", "passou há 6 dias".
 export function textoNaPrevia(vencimentoIso: string, hoje: Date = new Date()): string {
   const dias = diasAte(vencimentoIso, hoje);
