@@ -17,9 +17,11 @@
 .p-docs li::marker{color:var(--no)}
 /* tabela do passo (21/12/2026, item 15 da revisão de design; hoje a idade e a duração da pensão por morte): fio de 1 px
    só embaixo do cabeçalho e entre as fileiras, onde separa dado; sem caixa em volta e sem fundo no cabeçalho, que fica em
-   caixa normal. Números tabulares; a duração em Inter 600, o peso de número da seção 3 do DESIGN.md. Até 30rem de
-   largura, pra o valor não ir parar a 600 px da faixa no computador */
-.p-tab{width:100%;max-width:30rem;margin-top:16px;border-collapse:collapse;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
+   caixa normal. Números tabulares; a duração em Inter 600, o peso de número da seção 3 do DESIGN.md. A tabela vai até
+   a borda do cartão, como o texto; no computador a 1ª coluna fica do tamanho do que tem dentro, pra o valor ficar perto
+   da faixa e não a 600 px dela */
+.p-tab{width:100%;margin-top:16px;border-collapse:collapse;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
+@media (min-width:641px){.p-tab tr > :first-child{width:1%;white-space:nowrap;padding-right:48px}}
 .p-tab th,.p-tab td{padding:10px 16px 10px 0;text-align:left;vertical-align:baseline}
 .p-tab th:last-child,.p-tab td:last-child{padding-right:0}
 .p-tab thead th{padding-top:0;font-size:14px;font-weight:600;color:var(--fraco)}
