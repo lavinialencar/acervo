@@ -55,6 +55,15 @@ const perguntas = regras.perguntas as Pergunta[];
 const sufixo: Record<string, string> = { pessoas: "pessoas", idade: "anos" };
 const rotuloOpcao: Record<string, string> = { sim: "Sim", nao: "Não", nao_sei: "Não sei", true: "Sim", false: "Não" };
 const opcoes = (p: Pergunta) => (p.tipo === "sim_nao" ? ["true", "false"] : p.opcoes ?? []);
+// o nome curto de cada pergunta no resumo das respostas, depois do resultado
+const curto: Record<string, string> = {
+  renda_casa_centavos: "Renda da casa",
+  pessoas: "Pessoas na casa",
+  idade: "Sua idade",
+  deficiencia: "Deficiência ou doença longa",
+  cadunico: "No Cadastro Único",
+  bpc_na_casa: "BPC na casa",
+};
 
 const faq = [
   { p: "O resultado garante o benefício?", r: "Não. A página compara as suas respostas com o limite de cada lei. Quem decide é o órgão do benefício, olhando o cadastro da família: a prefeitura no Cadastro Único, o governo federal no Bolsa Família, o INSS no BPC e a distribuidora na conta de luz." },
@@ -136,16 +145,22 @@ const leis = [
     </ol>
   </section>
 
+  {/* As perguntas (21/12/2026, DECISOES.md parte 103, pelo padrão de pergunta por página do GOV.UK): uma caixa só, numa
+      coluna estreita no centro, sem cartão dentro de cartão. Com script, uma pergunta por vez: "Voltar" no alto, a conta
+      "Pergunta 2 de 6" em texto e a linha reta que anda até a pergunta da vez, com o ponto azul na ponta. A resposta vem
+      em linhas largas, uma embaixo da outra, e "Continuar" fica logo embaixo dela. Depois do resultado, a caixa vira o
+      resumo das respostas, cada uma com "Mudar". Sem script, as 6 aparecem em lista. */}
   <section class="miolo td-perg" aria-labelledby="perg-t" id="perguntas">
+    <div class="pg-lado">
+      <h2 id="perg-t">As 6 perguntas</h2>
+      <p class="pg-intro">Leva uns 2 minutos e não pede nome nem CPF. A conta é feita no seu aparelho, com o salário mínimo de 2026.</p>
+    </div>
     <div class="pg-caixa">
-      <div class="pg-cab">
-        <h2 id="perg-t">As 6 perguntas</h2>
+      <div class="pg-topo" hidden>
+        <button class="lk pg-volta" type="button" id="pg-volta">Voltar</button>
         <p class="pg-conta num" id="pg-conta" aria-live="polite"></p>
       </div>
-      <div class="pg-prog" aria-hidden="true">
-        <span class="pp-trilho"><i class="pp-feito"></i></span>
-        {perguntas.map((_, i) => <span class="pp-pt num">{i + 1}</span>)}
-      </div>
+      <div class="pg-linha" aria-hidden="true" hidden><i class="pg-feito"></i><i class="pg-no"></i></div>
       <form id="td-form" novalidate>
         <ol class="pg-lista" role="list">
           {perguntas.map((p, i) => (
@@ -157,12 +172,19 @@ const leis = [
                 {p.tipo === "dinheiro" && (
                   <div class="campo dinheiro"><span aria-hidden="true">R$</span><input id={`c-${p.id}`} name={p.id} inputmode="decimal" autocomplete="off" placeholder="0,00" required /></div>
                 )}
-                {p.tipo === "inteiro" && (
+                {p.tipo === "inteiro" && p.id === "pessoas" && (
+                  <div class="contador">
+                    <button class="ct menos" type="button" data-passo="-1" aria-controls={`c-${p.id}`} aria-label="Uma pessoa a menos"></button>
+                    <div class="campo curto"><input id={`c-${p.id}`} name={p.id} type="number" inputmode="numeric" min={p.min} max={p.max} required /><span aria-hidden="true">{sufixo[p.id]}</span></div>
+                    <button class="ct mais-um" type="button" data-passo="1" aria-controls={`c-${p.id}`} aria-label="Uma pessoa a mais"></button>
+                  </div>
+                )}
+                {p.tipo === "inteiro" && p.id !== "pessoas" && (
                   <div class="campo curto"><input id={`c-${p.id}`} name={p.id} type="number" inputmode="numeric" min={p.min} max={p.max} required /><span aria-hidden="true">{sufixo[p.id] ?? ""}</span></div>
                 )}
                 {(p.tipo === "sim_nao" || p.tipo === "opcao") && (
                   <div class="opcoes">
-                    {opcoes(p).map((v) => <label class="op"><input type="radio" name={p.id} value={v} required /><span>{rotuloOpcao[v] ?? v}</span></label>)}
+                    {opcoes(p).map((v) => <label class="op"><input type="radio" name={p.id} value={v} required /><span class="op-bola" aria-hidden="true"></span><span class="op-t">{rotuloOpcao[v] ?? v}</span></label>)}
                   </div>
                 )}
               </div>
@@ -171,11 +193,29 @@ const leis = [
         </ol>
         <p class="td-erro" id="td-erro" role="alert" hidden></p>
         <div class="td-enviar">
-          <button class="botao grande pg-volta" type="button" id="pg-volta" hidden>Voltar</button>
           <button class="botao principal grande pg-segue" type="button" id="pg-segue" hidden>Continuar</button>
           <button class="botao principal grande pg-ver" type="submit" id="pg-ver">Ver o resultado</button>
         </div>
       </form>
+      <div class="pg-resumo" id="pg-resumo" hidden>
+        <div class="rs-cab">
+          <h3 id="rs-t">Suas respostas</h3>
+          <button class="lk rs-zera" type="button" id="rs-zera">Começar de novo</button>
+        </div>
+        <dl class="rs-lista" aria-labelledby="rs-t">
+          {perguntas.map((p, i) => (
+            <div class="rs-l">
+              <dt>{curto[p.id] ?? p.texto}</dt>
+              <dd><span class="rs-v" data-id={p.id}></span><button class="lk rs-mudar" type="button" data-i={i}>Mudar<span class="vis">: {curto[p.id] ?? p.texto}</span></button></dd>
+            </div>
+          ))}
+          <div class="rs-l rs-pp">
+            <dt>Renda por pessoa</dt>
+            <dd><span class="rs-v num" id="rs-pp"></span></dd>
+          </div>
+        </dl>
+        <p class="rs-nota">É a renda por pessoa que as leis comparam com o limite de cada benefício.</p>
+      </div>
     </div>
   </section>
 
@@ -184,7 +224,7 @@ const leis = [
     <p class="res-resumo" id="res-resumo"></p>
     <p class="faixa"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(icAviso)} /><span><b>Estimativa pelas regras da lei.</b> Quem decide é o órgão do benefício, olhando o cadastro da família.</span></p>
     <ul class="grade-b" id="res-lista" role="list"></ul>
-    <a class="botao" href="#perguntas" id="res-mudar">Mudar as respostas</a>
+    <a class="botao" href="#pg-resumo" id="res-mudar">Mudar as respostas</a>
   </section>
 
   {TENHO_DIREITO_COFRE && <CofreDireito />}
@@ -365,17 +405,24 @@ const leis = [
   };
 
   // ---------- Uma pergunta por vez ----------
-  // Sem script, as 6 aparecem em lista e o botão "Ver o resultado" manda tudo de uma vez. Com script, o form vira passo
-  // a passo: um trilho de 6 pontos em cima, a linha anda até a pergunta da vez e o ponto dela pousa.
+  // Sem script, as 6 aparecem em lista e o botão "Ver o resultado" manda tudo de uma vez. Com script (21/12/2026,
+  // DECISOES.md parte 103), uma por vez, no padrão de pergunta por página do GOV.UK: "Voltar" no alto, a conta em texto
+  // e a linha reta que anda até a pergunta da vez, com o ponto azul pousando na ponta (a assinatura da marca, DESIGN.md
+  // seção 9). O texto não se mexe: a pergunta troca no lugar. Depois do resultado, a caixa vira o resumo das respostas;
+  // "Mudar" abre aquela pergunta e "Ver o resultado" volta direto pro resumo, sem passar pelas outras.
   const passos = [...form.querySelectorAll<HTMLLIElement>(".pg")];
   const conta = document.getElementById("pg-conta")!;
+  const topo = document.querySelector<HTMLElement>(".pg-topo")!;
+  const linha = document.querySelector<HTMLElement>(".pg-linha")!;
+  const feito = linha.querySelector<HTMLElement>(".pg-feito")!;
+  const ponto = linha.querySelector<HTMLElement>(".pg-no")!;
   const volta = document.getElementById("pg-volta") as HTMLButtonElement;
   const segue = document.getElementById("pg-segue") as HTMLButtonElement;
   const ver = document.getElementById("pg-ver") as HTMLButtonElement;
   const caixa = document.querySelector<HTMLElement>(".pg-caixa")!;
-  const pontos = [...document.querySelectorAll<HTMLElement>(".pp-pt")];
-  const feitoLinha = document.querySelector<HTMLElement>(".pp-feito")!;
+  const quadroResumo = document.getElementById("pg-resumo")!;
   let atual = 0;
+  let doResumo = false; // veio do resumo pra mudar uma resposta
 
   // o passo i está respondido? devolve a mensagem do que falta, ou null
   const falta = (i: number): string | null => {
@@ -390,48 +437,99 @@ const leis = [
   };
   const avisa = (msg: string | null) => { erro.textContent = msg ?? ""; erro.hidden = !msg; };
 
+  // a linha anda até a pergunta da vez (1 de 6 já mostra um pedaço) e o ponto pousa na ponta
+  function andaLinha(anima: boolean) {
+    const p = (atual + 1) / passos.length;
+    if (!anima || reduz) { gsap.set(feito, { scaleX: p }); gsap.set(ponto, { left: `${p * 100}%`, scale: 1 }); return; }
+    const tl = gsap.timeline({ defaults: { duration: 0.5, ease: "power2.inOut" } });
+    tl.to(feito, { scaleX: p }, 0).to(ponto, { left: `${p * 100}%` }, 0);
+    tl.fromTo(ponto, { scale: 0.6 }, { scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 0.4);
+  }
+
   function ir(i: number, foco = true) {
     atual = Math.max(0, Math.min(passos.length - 1, i));
     passos.forEach((li, k) => li.classList.toggle("atual", k === atual));
     conta.textContent = `Pergunta ${atual + 1} de ${passos.length}`;
-    volta.hidden = atual === 0;
-    const ultimo = atual === passos.length - 1;
-    segue.hidden = ultimo;
-    ver.hidden = !ultimo;
+    volta.hidden = atual === 0 || doResumo;
+    const fim = atual === passos.length - 1 || doResumo;
+    segue.hidden = fim;
+    ver.hidden = !fim;
     avisa(null);
-    const p = atual / (passos.length - 1);
-    pontos.forEach((pt, k) => { pt.classList.toggle("feito", k < atual); pt.classList.toggle("agora", k === atual); });
-    if (reduz) feitoLinha.style.transform = `scaleX(${p})`;
-    else {
-      gsap.to(feitoLinha, { scaleX: p, duration: 0.5, ease: "power2.inOut" });
-      gsap.fromTo(pontos[atual], { y: -8, scale: 0.6 }, { y: 0, scale: 1, duration: 0.5, delay: 0.25, ease: "back.out(2.6)" });
-    }
+    andaLinha(foco);
     if (foco) {
-      const alvo = passos[atual].querySelector<HTMLInputElement>("input[type=radio]:checked, input");
+      const li = passos[atual];
+      const alvo = li.querySelector<HTMLInputElement>("input:checked") ?? li.querySelector<HTMLInputElement>("input");
       alvo?.focus({ preventScroll: true });
       if (caixa.getBoundingClientRect().top < 0) caixa.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
     }
   }
-  const avanca = () => { const m = falta(atual); if (m) { avisa(m); return; } ir(atual + 1); };
+  const avanca = () => {
+    const m = falta(atual);
+    if (m) { avisa(m); return; }
+    if (doResumo || atual === passos.length - 1) enviar(); else ir(atual + 1);
+  };
+
+  // perguntando ou mostrando o resumo das respostas
+  function modoResumo(sim: boolean) {
+    form.hidden = sim;
+    topo.hidden = sim;
+    linha.hidden = sim;
+    quadroResumo.hidden = !sim;
+    caixa.classList.toggle("com-resumo", sim);
+  }
 
   form.classList.add("um-a-um");
-  document.querySelector(".pg-prog")!.classList.add("ligado");
+  topo.hidden = false;
+  linha.hidden = false;
   segue.addEventListener("click", avanca);
   volta.addEventListener("click", () => ir(atual - 1));
-  // tocar numa resposta de sim ou não já passa pra próxima; Enter num campo também
+  // Tocar numa resposta de sim ou não já passa pra próxima, mas só com dedo ou mouse: quem anda pelas respostas com as
+  // setas do teclado escolhe e aperta Enter ou "Continuar" (até 20/12 o "change" das setas já pulava de pergunta).
+  let toque = 0;
+  form.addEventListener("pointerdown", (ev) => { if ((ev.target as HTMLElement).closest(".op")) toque = Date.now(); });
   form.addEventListener("change", (ev) => {
     const t = ev.target as HTMLInputElement;
-    if (t.type === "radio" && passos[atual].contains(t) && atual < passos.length - 1) setTimeout(() => ir(atual + 1), 260);
+    if (t.type !== "radio" || !passos[atual].contains(t) || Date.now() - toque > 1500) return;
+    if (doResumo) setTimeout(enviar, 280);
+    else if (atual < passos.length - 1) setTimeout(() => ir(atual + 1), 280);
   });
   form.addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter" && (ev.target as HTMLElement).tagName === "INPUT" && atual < passos.length - 1) { ev.preventDefault(); avanca(); }
+    if (ev.key === "Enter" && (ev.target as HTMLElement).tagName === "INPUT") { ev.preventDefault(); avanca(); }
   });
+  // a renda escrita "1200" vira "1.200,00" quando a pessoa sai do campo
+  const renda = form.querySelector<HTMLInputElement>(".dinheiro input");
+  renda?.addEventListener("blur", () => {
+    const c = centavos(renda.value);
+    if (renda.value.trim() && Number.isFinite(c)) renda.value = (c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  });
+  // o menos e o mais do número de pessoas: vazio vira o mínimo
+  form.querySelectorAll<HTMLButtonElement>(".ct").forEach((b) => b.addEventListener("click", () => {
+    const campo = document.getElementById(b.getAttribute("aria-controls")!) as HTMLInputElement;
+    const min = Number(campo.min), max = Number(campo.max), v = Number(campo.value);
+    campo.value = String(campo.value.trim() === "" || !Number.isFinite(v) ? min : Math.max(min, Math.min(max, Math.round(v) + Number(b.dataset.passo))));
+    avisa(null);
+  }));
   ir(0, false);
 
-  form.addEventListener("submit", (ev) => {
-    ev.preventDefault();
+  const real = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  function preencheResumo(r: Respostas) {
+    const simNao = (b: boolean) => (b ? "Sim" : "Não");
+    const v: Record<string, string> = {
+      renda_casa_centavos: `${real(r.renda_casa_centavos)} por mês`,
+      pessoas: String(r.pessoas),
+      idade: `${r.idade} ${r.idade === 1 ? "ano" : "anos"}`,
+      deficiencia: simNao(r.deficiencia),
+      cadunico: { sim: "Sim", nao: "Não", nao_sei: "Não sei" }[r.cadunico],
+      bpc_na_casa: simNao(r.bpc_na_casa),
+    };
+    quadroResumo.querySelectorAll<HTMLElement>(".rs-v[data-id]").forEach((s) => { s.textContent = v[s.dataset.id!] ?? ""; });
+    // a conta das leis é feita sem divisão (motor.ts); aqui é só pra pessoa ver o número, cortado no centavo
+    document.getElementById("rs-pp")!.textContent = real(Math.floor(r.renda_casa_centavos / r.pessoas));
+  }
+
+  function enviar() {
     const primeira = passos.findIndex((_, i) => falta(i));
-    if (primeira >= 0) { ir(primeira); avisa(falta(primeira)); return; }
+    if (primeira >= 0) { doResumo = false; modoResumo(false); ir(primeira); avisa(falta(primeira)); return; }
     const r = ler();
     const invalido = validar(r);
     if (invalido) { avisa("Confira os números: a renda em reais, as pessoas da casa e a idade."); return; }
@@ -441,13 +539,33 @@ const leis = [
     const n = (x: string) => avaliacoes.filter((a) => a.resultado === x).length;
     const fr = (k: number, s: string, p: string) => `${k} ${k === 1 ? s : p}`;
     resumo.textContent = `Pelas regras, ${fr(n("sim"), "benefício diz sim", "benefícios dizem sim")}, ${fr(n("talvez"), "diz talvez", "dizem talvez")} e ${fr(n("nao"), "diz não", "dizem não")}.`;
+    preencheResumo(r);
+    doResumo = false;
+    modoResumo(true);
+    andaLinha(false);
     secao.hidden = false;
     // o cofre (se estiver ligado) recebe as respostas por evento e nunca pela página
     window.dispatchEvent(new CustomEvent("tenho-direito:resultado", { detail: r }));
     secao.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
     document.getElementById("res-t")?.focus({ preventScroll: true });
+  }
+  form.addEventListener("submit", (ev) => { ev.preventDefault(); enviar(); });
+
+  // no resumo: "Mudar" abre só aquela pergunta; "Começar de novo" limpa tudo e esconde o resultado
+  quadroResumo.addEventListener("click", (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>(".rs-mudar");
+    if (!b) return;
+    doResumo = true;
+    modoResumo(false);
+    ir(Number(b.dataset.i));
   });
-  document.getElementById("res-mudar")!.addEventListener("click", () => setTimeout(() => ir(0), 50));
+  document.getElementById("rs-zera")!.addEventListener("click", () => {
+    form.reset();
+    doResumo = false;
+    secao.hidden = true;
+    modoResumo(false);
+    ir(0);
+  });
 
   // o cofre usa o mesmo cartão pra mostrar o que o agente conferiu
   (window as unknown as { tenhoDireito: unknown }).tenhoDireito = { mostrar };
@@ -507,55 +625,83 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .trilho-passos h3{font-size:21px;margin-bottom:8px}
 .trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
 
-/* as perguntas: a caixa fosca do bloco de privacidade do /app, uma pergunta por vez, com o trilho de 6 pontos */
-.td-perg{margin-top:120px;scroll-margin-top:80px}
-.pg-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:48px 56px 44px;scroll-margin-top:80px}
-.pg-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
-.pg-cab h2{margin:0}
-.pg-conta{margin:0;font-size:15px;font-weight:600;color:var(--fraco)}
-.pg-conta:empty{display:none}
-.pg-prog{display:none}
-.pg-prog.ligado{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;position:relative;margin:30px 0 8px}
-.pp-trilho{position:absolute;left:14px;right:14px;top:50%;height:2px;margin-top:-1px;background:var(--linha)}
-.pp-feito{position:absolute;inset:0;background:var(--no);transform-origin:left center;transform:scaleX(0)}
-.pp-pt{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--papel);border:1.5px solid var(--linha);color:var(--fraco);transition:background .2s,border-color .2s,color .2s}
-.pp-pt.feito{background:var(--no);border-color:var(--no);color:#fff}
-.pp-pt.agora{border-color:var(--no);color:var(--no-escuro);box-shadow:0 0 0 4px var(--no-claro)}
-.pg-lista{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-.pg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:26px 28px;border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
+/* As perguntas (21/12/2026, DECISOES.md parte 103). No computador, o título fica à esquerda e a caixa das perguntas
+   à direita, em dois terços, como a coluna do GOV.UK: a pergunta, a resposta e o "Continuar" ficam juntos, sem o vazio
+   de uma caixa de 1.000 px. Uma superfície só (a caixa fosca), sem cartão dentro dela. */
+.td-perg{margin-top:120px;scroll-margin-top:80px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 64px;align-items:start}
+.pg-lado{position:sticky;top:120px}
+.pg-lado h2{margin:0}
+.pg-intro{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
+.pg-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:36px 44px 40px;scroll-margin-top:96px}
+.pg-caixa [hidden]{display:none!important}
+/* botão com cara de link: Voltar, Mudar e Começar de novo */
+.lk{background:none;border:0;padding:10px 0;margin:-10px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
+.lk:hover{color:var(--tinta);text-decoration-thickness:2.5px}
+.lk:focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:4px}
+/* o alto: Voltar à esquerda, a conta à direita, e a linha reta que anda com o ponto azul na ponta */
+.pg-topo{display:flex;align-items:center;gap:16px;min-height:24px}
+.pg-conta{margin:0 0 0 auto;font-size:15px;font-weight:600;color:var(--tinta-2)}
+.pg-linha{position:relative;height:2px;margin:16px 0 0;background:var(--linha);border-radius:2px}
+.pg-feito{position:absolute;inset:0;background:var(--no);border-radius:2px;transform-origin:left center;transform:scaleX(0)}
+.pg-no{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--no)}
+/* sem script: as 6 em lista, separadas por uma linha, com o número de cada uma */
+.pg-lista{list-style:none;margin:0;padding:0}
+.pg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid var(--linha)}
+.pg:first-child{border-top:0;padding-top:0}
 .pg .marcador{margin-top:-2px}
-.pg h3{font-size:clamp(19px,1.9vw,22px);letter-spacing:-.015em!important;line-height:1.3}
+.pg h3{font-size:clamp(20px,1.9vw,23px);letter-spacing:-.015em!important;line-height:1.28;text-wrap:balance}
 .pg h3 label{cursor:pointer}
-.pg-ajuda{margin:8px 0 0;color:var(--fraco);font-size:15.5px;line-height:1.5}
-/* passo a passo: só a pergunta da vez, maior, sem a moldura do cartão (a caixa fosca já é a moldura) */
-.um-a-um .pg-lista{margin-top:8px}
+.pg-ajuda{margin:8px 0 0;color:var(--tinta-2);font-size:16px;line-height:1.5}
+/* com script: só a pergunta da vez; a caixa abraça a resposta e o "Continuar" vem logo embaixo dela (com altura fixa,
+   as perguntas curtas ficavam com um vazio de 140 px antes do botão) */
+.um-a-um .pg-lista{margin-top:28px}
 .um-a-um .pg:not(.atual){display:none}
-.um-a-um .pg{grid-template-columns:minmax(0,1fr);padding:28px 32px 32px;min-height:236px;align-content:start}
+.um-a-um .pg{display:block;padding:0;border:0}
 .um-a-um .pg .marcador{display:none}
-.um-a-um .pg h3{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.02em!important;line-height:1.2}
-.um-a-um .pg-ajuda{font-size:16.5px}
-.campo{display:flex;align-items:center;gap:10px;margin-top:20px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.um-a-um .pg h3{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.02em!important;line-height:1.22}
+.campo{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
 .campo:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
-.campo span{font-weight:600;color:var(--fraco);font-size:18px}
+.campo span{font-weight:600;color:var(--tinta-2);font-size:18px}
 .campo input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:22px;font-variant-numeric:tabular-nums;color:var(--tinta);padding:14px 0}
-.campo input::placeholder{color:#9A9DA5}
+.campo input::placeholder{color:#8A8E97}
 .campo input::-webkit-outer-spin-button,.campo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .campo input[type=number]{-moz-appearance:textfield}
 .dinheiro{max-width:340px}
 .curto{max-width:220px}
-.opcoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.op{position:relative;display:inline-flex}
-.op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.op span{display:inline-flex;align-items:center;justify-content:center;min-width:120px;min-height:56px;padding:0 24px;border:1.5px solid var(--linha);border-radius:14px;font-weight:600;font-size:17px;color:var(--tinta);background:var(--papel);transition:border-color .15s,color .15s,background .15s}
-.op:hover span{border-color:var(--no);color:var(--no-escuro)}
-.op input:checked + span{border-color:var(--no);background:var(--no-claro);color:var(--no-escuro)}
-.op input:focus-visible + span{outline:3px solid var(--no);outline-offset:3px}
+/* pessoas: o menos e o mais dos dois lados do campo, desenhados com dois traços retos */
+.contador{display:flex;align-items:center;gap:10px;margin-top:22px}
+.contador .campo{margin-top:0;flex:0 1 200px}
+.ct{position:relative;flex:none;width:58px;height:58px;border:1.5px solid var(--linha);border-radius:14px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
+.ct:hover{border-color:var(--no);background:var(--no-claro)}
+.ct:focus-visible{outline:3px solid var(--no);outline-offset:3px}
+.ct::before,.ct.mais-um::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.4px;margin:-1.2px 0 0 -9px;background:var(--tinta);border-radius:2px}
+.ct.mais-um::after{transform:rotate(90deg)}
+/* as respostas de escolher: linhas largas, uma embaixo da outra, com a bolinha à esquerda (toque de 60 px) */
+.opcoes{display:flex;flex-direction:column;gap:10px;margin-top:22px;max-width:480px}
+.op{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 20px;border:1.5px solid var(--linha);border-radius:14px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
+.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.op-bola{flex:none;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--tinta-2);border-radius:50%;background:var(--papel);transition:border-color .15s}
+.op-bola::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--no);transform:scale(0);transition:transform .15s}
+.op-t{font-weight:600;font-size:17px;line-height:1.3;color:var(--tinta)}
+.op:hover{border-color:var(--no)}
+.op:has(input:checked){border-color:var(--no);background:var(--no-claro)}
+.op input:checked ~ .op-bola{border-color:var(--no)}
+.op input:checked ~ .op-bola::after{transform:scale(1)}
+.op input:checked ~ .op-t{color:var(--no-escuro)}
+.op:has(input:focus-visible){outline:3px solid var(--no);outline-offset:3px}
 .td-erro{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--ambar-claro);color:var(--ambar-texto);font-weight:600}
-.td-enviar{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
-.um-a-um .td-enviar{justify-content:flex-end}
-.um-a-um .pg-volta{margin-right:auto}
-.td-enviar .botao[hidden]{display:none}
-.pg-volta{background:var(--no-claro-2)}
+.td-enviar{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+/* depois do resultado, a caixa vira o resumo: cada resposta com "Mudar", e a renda por pessoa que as leis comparam */
+.rs-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.rs-cab h3{margin:0;font-size:clamp(22px,2.1vw,26px);letter-spacing:-.02em!important}
+.rs-lista{margin:20px 0 0;border-top:1px solid var(--linha)}
+.rs-l{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linha)}
+.rs-l dt{font-size:16px;line-height:1.4;color:var(--tinta-2)}
+.rs-l dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.rs-v{font-weight:700;font-size:16.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.rs-pp dt{color:var(--tinta);font-weight:600}
+.rs-pp .rs-v{color:var(--no-escuro)}
+.rs-nota{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 
 /* resultado e regras em grade de 2, como "Tudo o que o app faz"; o último cartão sozinho ocupa a linha */
 .td-res{margin-top:96px;scroll-margin-top:96px}
@@ -612,6 +758,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:36px}
 
 @media (max-width:999px){
+  .td-perg{grid-template-columns:minmax(0,1fr)}
+  .pg-lado{position:static}
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
   .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;max-width:360px;margin:0}
   .aviso.a3,.fio,.no-av{display:none}
@@ -629,18 +777,17 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
   .trilho-passos h3{padding-top:8px}
   .grade-b{grid-template-columns:minmax(0,1fr);gap:14px}
-  .pg-caixa{padding:30px 18px 22px;border-radius:22px}
+  .pg-caixa{padding:28px 22px 30px;border-radius:22px}
 }
 @media (max-width:640px){
-  .pg{grid-template-columns:1fr;gap:12px;padding:22px 20px}
-  .pg .marcador{margin:4px 0 0 4px}
-  .um-a-um .pg{padding:22px 20px 24px;min-height:0}
-  .pp-pt{width:26px;height:26px;font-size:12px}
+  .pg{grid-template-columns:1fr;gap:12px}
+  .pg .marcador{margin:0}
+  .pg-caixa{padding:24px 18px 26px}
   .dinheiro,.curto{max-width:none}
-  .op{flex:1 1 0}
-  .op span{width:100%;min-width:0;padding:0 12px}
+  .opcoes{max-width:none}
+  .contador .campo{flex:1 1 auto}
   .td-enviar .botao{flex:1 1 auto;justify-content:center}
-  .um-a-um .pg-volta{margin-right:0;flex:0 1 auto}
+  .rs-l{grid-template-columns:minmax(0,1fr)}
   :global(.cartao),.regra{padding:22px 20px 20px}
   .faixa{align-items:flex-start;padding:14px 16px}
   .td-faq details p{padding-right:4px}
@@ -657,5 +804,5 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .trilho-passos::before,.trilho-passos li::after,.linha-b::after{transform:none!important}
   .trilho-passos .marcador{opacity:1!important;visibility:visible!important;transform:none!important}
 }
-@media (prefers-reduced-motion:reduce){.mais,.pp-pt{transition:none}}
+@media (prefers-reduced-motion:reduce){.mais,.op,.op-bola,.op-bola::after,.ct{transition:none}}
 </style>
