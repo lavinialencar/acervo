@@ -196,6 +196,35 @@ export function leitura(request, resposta, agora = Date.now()) {
   return { dia: diaDeBrasilia(agora), pagina, robo };
 }
 
+// Resultado visto no Tenho direito? (21/12/2026, DECISOES parte 105). Pedido dela: saber quantas pessoas chegam ao fim
+// das 6 perguntas, não só quantas abrem a página. Quando o resultado aparece, a página manda um POST vazio pra
+// /api/tenho-direito/visto (functions/api/tenho-direito/visto.js), uma vez por abertura da página. O banco soma 1 por
+// dia, e mais nada: nem as respostas, nem o resultado, nem IP, user agent, hora ou cookie. Só conta pedido do próprio
+// site (o navegador diz "same-origin"; navegador antigo sem esse cabeçalho, pela Origin) e de gente (robô fica fora).
+export const EVENTO_RESULTADO = "tenho-direito:resultado";
+
+export const SQL_EVENTO =
+  "INSERT INTO eventos (dia, evento, n) VALUES (?1, ?2, 1) " +
+  "ON CONFLICT (dia, evento) DO UPDATE SET n = n + 1";
+
+export function resultadoVisto(request, agora = Date.now()) {
+  if (request.method !== "POST") return null;
+  const h = request.headers;
+  const sitio = h.get("sec-fetch-site");
+  if (sitio) {
+    if (sitio !== "same-origin") return null;
+  } else {
+    let origem = "";
+    try {
+      origem = limpaHost(new URL(h.get("origin") || "").hostname);
+    } catch {}
+    if (!origem || (origem !== limpaHost(new URL(request.url).hostname) && !PROPRIOS.has(origem))) return null;
+  }
+  if (h.get("signature-agent")) return null;
+  if (ehRobo(h.get("user-agent") || "")) return null;
+  return { dia: diaDeBrasilia(agora), evento: EVENTO_RESULTADO };
+}
+
 // Agrupamento só na hora de ler (scripts/visitas.mjs): o banco guarda o domínio cru, e um erro aqui se corrige sem
 // perder nada. O utm_source vem antes do domínio porque o ChatGPT às vezes chega sem Referer.
 const GRUPOS = [

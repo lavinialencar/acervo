@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { visita, leitura, leitor, LEITORES, ehRobo, origemDe, utmDe, paginaDe, diaDeBrasilia, grupo } from "../src/lib/contagem.mjs";
+import { visita, leitura, leitor, LEITORES, ehRobo, origemDe, utmDe, paginaDe, diaDeBrasilia, grupo, resultadoVisto, EVENTO_RESULTADO, SQL_EVENTO } from "../src/lib/contagem.mjs";
+import { onRequestPost as visto } from "../functions/api/tenho-direito/visto.js";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
@@ -184,4 +185,60 @@ test("agente do ChatGPT: Chrome de verdade com Signature-Agent é leitura, não 
   assert.deepEqual(leitor("Outro agente"), { empresa: "?", tipo: "outro" });
   assert.deepEqual(leitor("GPTBot"), { empresa: "OpenAI", tipo: "treino" });
   assert.deepEqual(leitor("Googlebot"), { empresa: "Google", tipo: "busca" });
+});
+
+// Resultado visto no Tenho direito? (DECISOES parte 105)
+const VISTO = "https://acervodocs.com/api/tenho-direito/visto";
+const beacon = (headers = {}, method = "POST") => new Request(VISTO, { method, headers: { "user-agent": CHROME, "sec-fetch-site": "same-origin", "sec-fetch-mode": "cors", ...headers } });
+
+test("resultado visto: POST do próprio site por gente conta, no dia de Brasília, com o nome fixo do evento", () => {
+  assert.deepEqual(resultadoVisto(beacon(), MEIO_DIA), { dia: "2026-12-05", evento: EVENTO_RESULTADO });
+  assert.deepEqual(resultadoVisto(beacon({ "user-agent": IPHONE }), MEIO_DIA), { dia: "2026-12-05", evento: "tenho-direito:resultado" });
+  // 23h30 em Brasília ainda é o mesmo dia, mesmo já sendo o dia seguinte em UTC
+  assert.equal(resultadoVisto(beacon(), Date.parse("2026-12-06T02:30:00Z")).dia, "2026-12-05");
+});
+
+test("resultado visto: outro site, GET, robô, agente e curl não contam", () => {
+  assert.equal(resultadoVisto(beacon({ "sec-fetch-site": "cross-site" })), null);
+  assert.equal(resultadoVisto(beacon({ "sec-fetch-site": "same-site" })), null);
+  assert.equal(resultadoVisto(beacon({}, "GET")), null);
+  assert.equal(resultadoVisto(beacon({ "user-agent": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" })), null);
+  assert.equal(resultadoVisto(beacon({ "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36" })), null);
+  assert.equal(resultadoVisto(beacon({ "signature-agent": "\"https://chatgpt.com\"" })), null);
+  assert.equal(resultadoVisto(new Request(VISTO, { method: "POST", headers: { "user-agent": "curl/8.7.1" } })), null);
+});
+
+test("resultado visto: navegador antigo sem Sec-Fetch-Site vale pela Origin do próprio site", () => {
+  const sem = (origin) => new Request(VISTO, { method: "POST", headers: { "user-agent": IPHONE, ...(origin ? { origin } : {}) } });
+  assert.equal(resultadoVisto(sem("https://acervodocs.com"), MEIO_DIA).evento, EVENTO_RESULTADO);
+  assert.equal(resultadoVisto(sem("https://outro-site.com")), null);
+  assert.equal(resultadoVisto(sem("")), null);
+  const previa = new Request("https://contagem.acervo-1ys.pages.dev/api/tenho-direito/visto", { method: "POST", headers: { "user-agent": IPHONE, origin: "https://contagem.acervo-1ys.pages.dev" } });
+  assert.equal(resultadoVisto(previa, MEIO_DIA).evento, EVENTO_RESULTADO);
+});
+
+test("rota /api/tenho-direito/visto: grava só dia e evento, nunca lê o corpo, sempre 204", async () => {
+  const gravado = [];
+  const banco = { prepare: (q) => ({ bind: (...a) => ({ run: async () => { gravado.push([q, a]); } }) }) };
+  const espera = [];
+  const ctx = (request, env = {}) => ({ request, env: { VISITAS: banco, ...env }, waitUntil: (p) => espera.push(p) });
+  const pedidoComCorpo = new Request(VISTO, { method: "POST", body: "renda=123&cpf=000", headers: { "user-agent": CHROME, "sec-fetch-site": "same-origin" } });
+  const r = await visto(ctx(pedidoComCorpo));
+  await Promise.all(espera);
+  assert.equal(r.status, 204);
+  assert.equal(r.headers.get("x-contagem"), null);
+  assert.equal(gravado.length, 1);
+  assert.equal(gravado[0][0], SQL_EVENTO);
+  assert.equal(gravado[0][1].length, 2);
+  assert.equal(gravado[0][1][1], EVENTO_RESULTADO);
+  assert.match(gravado[0][1][0], /^\d{4}-\d{2}-\d{2}$/);
+  // robô: 204 também, nada gravado; na prévia o cabeçalho diz que não contou
+  const r2 = await visto(ctx(beacon({ "user-agent": "curl/8.7.1" }), { CONTAGEM_DEPURAR: "1" }));
+  assert.equal(r2.status, 204);
+  assert.equal(r2.headers.get("x-contagem"), "nao");
+  assert.equal(gravado.length, 1);
+  // banco fora do ar não derruba a resposta
+  const quebrado = { prepare: () => { throw new Error("D1 fora"); } };
+  const r3 = await visto({ request: beacon(), env: { VISITAS: quebrado }, waitUntil: () => {} });
+  assert.equal(r3.status, 204);
 });

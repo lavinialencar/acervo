@@ -2,7 +2,8 @@
 // "Tenho direito?" (18/12/2026, feature do grant Terminal 3, DECISOES.md parte 91): 6 perguntas e, na hora, o que as
 // regras da lei dizem pra casa da pessoa em 5 benefícios federais. Duas camadas:
 // 1. Permanente: perguntas, regras e fontes saem de lib/tenho-direito/regras.json no build (o Google e as IAs leem a
-//    página inteira, sem JS); o motor (lib/tenho-direito/motor.ts) roda no aparelho e nada sai do celular.
+//    página inteira, sem JS); o motor (lib/tenho-direito/motor.ts) roda no aparelho e as respostas não saem do celular.
+//    Desde 21/12 (DECISOES parte 105) a página só avisa o servidor que o resultado apareceu, sem corpo, pra contar.
 // 2. Opcional: o cofre (components/CofreDireito.astro), ligado por TENHO_DIREITO_COFRE em data/config.ts. Desligado,
 //    some da página sem deixar buraco; o adaptador e as funções do cofre moram no repositório lavinialencar/tenho-direito.
 // Voz: o Acervo não calcula valor de benefício (como-fazemos, #nao-faz). A página compara as respostas com o limite de
@@ -71,7 +72,7 @@ const faq = [
   { p: "O Acervo calcula o valor do benefício?", r: "Não. Mostra a regra, o limite e a lei de onde ele saiu. O valor depende do órgão e do cadastro da família." },
   { p: "O Acervo guarda as minhas respostas?", r: TENHO_DIREITO_COFRE
       ? "Não. A conta é feita no seu celular e as respostas nunca saem dele. Se você quiser guardar o resultado, vai só o sim, o talvez ou o não de cada benefício, numa conta sua, e você apaga quando quiser."
-      : "Não. A conta é feita no seu celular e nada é enviado." },
+      : "Não. A conta é feita no seu celular e as respostas nunca saem dele." },
   { p: "De onde vêm os limites?", r: `Das ${nLeis} leis e decretos citados em cada benefício, lidos no site do Planalto, e do salário mínimo de 2026, ${reais(sm)}. Quando a lei ou o salário mínimo mudam, a página muda junto.` },
 ];
 
@@ -527,6 +528,10 @@ const leis = [
     document.getElementById("rs-pp")!.textContent = real(Math.floor(r.renda_casa_centavos / r.pessoas));
   }
 
+  // "Resultado visto" (DECISOES parte 105): um POST vazio quando o resultado aparece, uma vez por abertura da página.
+  // Vai sem corpo, então nem as respostas nem o resultado saem daqui; "Mudar" e "Ver o resultado" de novo não somam.
+  let contou = false;
+
   function enviar() {
     const primeira = passos.findIndex((_, i) => falta(i));
     if (primeira >= 0) { doResumo = false; modoResumo(false); ir(primeira); avisa(falta(primeira)); return; }
@@ -544,6 +549,10 @@ const leis = [
     modoResumo(true);
     andaLinha(false);
     secao.hidden = false;
+    if (!contou) {
+      contou = true;
+      fetch("/api/tenho-direito/visto", { method: "POST", keepalive: true }).catch(() => {});
+    }
     // o cofre (se estiver ligado) recebe só o resultado por evento; as respostas ficam nesta página
     window.dispatchEvent(new CustomEvent("tenho-direito:resultado", { detail: { regras_versao: (regras as { versao: string }).versao, resultados: avaliacoes } }));
     secao.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });

@@ -21,3 +21,13 @@ CREATE TABLE IF NOT EXISTS leituras (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (dia, pagina, robo)
 ) WITHOUT ROWID;
+
+-- Momentos contados dentro de uma página (21/12/2026, DECISOES parte 105). Uma linha por dia e evento, com a soma em
+-- n. O evento é um nome fixo do código (hoje só "tenho-direito:resultado", o resultado do Tenho direito? na tela),
+-- nunca texto que vem de quem visita. Nada da pessoa nem das respostas.
+CREATE TABLE IF NOT EXISTS eventos (
+  dia TEXT NOT NULL,              -- AAAA-MM-DD no horário de Brasília
+  evento TEXT NOT NULL,           -- nome fixo, como EVENTO_RESULTADO de src/lib/contagem.mjs
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, evento)
+) WITHOUT ROWID;
