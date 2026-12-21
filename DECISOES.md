@@ -1225,10 +1225,20 @@ Mesmo pedido da parte 108, agora no app (app.acervodocs.com). Auditoria sem jane
 10. **Limpeza:** tela vazia e busca sem resultado num eixo só, à esquerda; títulos sem ponto; fonte da lei de 11,5 pra 12,5 px; título da Central na altura das outras abas.
 11. **Pra ela decidir:** o passo feito a 60% (cinco textos abaixo do contraste mínimo), a borda clara dos campos (1,27:1), o "Começar" em pílula, a seta pra fora do "Sobre o Acervo", o zero na barra lateral e o layout entre 800 e 1177 px (hoje uma coluna de celular no meio, parte 93).
 
+## 21/12/2026, parte 110: ajustes depois de conferir as partes 108 e 109 no ar
+1. **Barra "Neste guia" sem pulo:** solta, "Neste guia" começa na borda do texto; quando gruda, o símbolo entra e empurra a seção uns 45 px. Em vez de pular, a seção desliza até o lugar novo em 0,3 s (GSAP) e o símbolo acende depois que ela passou; com movimento reduzido só troca. A barra já sai solta no HTML, então nada pula antes do script rodar (`GuiaPagina.astro`, `scripts/guia.ts`).
+2. **Grade do + no celular:** abaixo de 400 px, desenho de 28, vão de 6 e nome de 13 px; abaixo de 375, o cartão perde 2 px de respiro de cada lado. Folga do nome mais longo de duas palavras: 4 px a 360, 8 a 375, 15 a 390 (antes 2 px a 375 e a 390).
+3. **Aviso do Salvar:** mexer na data depois do aviso de validade tira o aviso, e o erro do campo volta a aparecer só com os três campos cheios.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
 3. **Exemplo anotado no /app (ideia dela, 04/12/2026):** o passo em células com nota ao lado, que saiu da home na parte 50, "pode até funcionar melhor lá na página do app". O código está na main f5ef708, `site/src/pages/index.astro` (dados `campos` e a `figure.anat`, linhas 38 a 51 e 92 a 123; CSS `.anat` e `.an-*`). Sem mudança no /app por ora. Na prancha da parte 64, escolha 16, como marcador numerado na lista e na tela; ela escolheu 16A (sem marcadores, parte 68), então no /app fica fechada.
+4. **Revisão de design de 21/12 (partes 108 a 110), o que espera a palavra dela.** Relatórios `design-site1.md`, `design-site2.md` e `design-app.md` na pasta de notas do chat "[Acervo] App".
+   - Regra dela em choque: Novo documento com 5 perguntas numa tela e Ficha com 7 campos (uma pergunta por vez); código do cofre do Tenho direito? que envia sozinho no 6º número (`CofreDireito.astro`); seta ↗ na pílula "Onde fazer" do passo; setas → do "Com pressa? Pule pra cá"; linha acima do exemplo do SUS no início.
+   - App, sim ou não: passo feito a 60% (cinco textos abaixo de 4,5:1); borda dos campos de `linha` (1,27:1) pra `fracoMais` (4,1:1); "Começar" em pílula, único botão de raio 999; seta pra fora do "Sobre o Acervo"; zero na barra lateral.
+   - Propostas do app: barra lateral já a partir de 800 px; Central vazia abre direto o "O que aconteceu?"; grão nos ícones no navegador; ícone do tema na lista de Guias.
+   - Propostas do site: idade da pensão em tabela; busca com "Ver os N guias"; contagem nos assuntos fechados dos Prazos; "Veja também" com ícone; flor do início menor no celular; busca do início na largura da coluna; primeiro assunto dos Prazos fechado no celular; perguntas do FAQ em Rubik 600; resultado do Tenho direito? com os "sim" primeiro; sem os fios do fecho; ícone "Lemos a fonte" à mão; "Ver o resultado guardado" só pra quem guardou.
 
 ## Resolvidas, fora de dúvida
 - **Nome:** Acervo (05/10/2026, reconfirmado 10/11).

@@ -35,9 +35,10 @@ export function OQueAconteceuScreen() {
   const navigation = useNavigation<NavegacaoAba>();
   const computador = useComputador();
   // A 360 a coluna do nome tinha 93 px e "Alguém morreu" (106 px) partia em
-  // "Alguém / morreu"; a 390, "Saí do emprego" cabia com 2 px de folga.
-  // Abaixo de 400 px o desenho vai a 26 e o vão a 6; abaixo de 375 o nome
-  // também vai a 13 px. Todo nome de duas palavras cabe numa linha
+  // "Alguém / morreu"; a 375 e a 390, "Saí do emprego" cabia com 2 px de
+  // folga. Abaixo de 400 px o desenho vai a 28, o vão a 6 e o nome a 13 px;
+  // abaixo de 375 o cartão também perde 2 px de respiro de cada lado. Assim
+  // todo nome de duas palavras cabe numa linha com folga de 4 px ou mais
   // (21/12/2026).
   const largura = useWindowDimensions().width;
   const compacto = largura < 400;
@@ -55,13 +56,13 @@ export function OQueAconteceuScreen() {
         key={evento.guiaId}
         accessibilityRole="button"
         accessibilityLabel={`${evento.nome}, ${evento.frase}. ${acao}`}
-        style={({ pressed }) => [estilos.tipo, pressed && estilos.tipoApertado]}
+        style={({ pressed }) => [estilos.tipo, estreito && { paddingHorizontal: 6 }, pressed && estilos.tipoApertado]}
         onPress={abrir}
       >
         <View style={[estilos.tipoTopo, compacto && { gap: 6 }]}>
-          <Desenho nome={evento.desenho} tamanho={compacto ? 26 : 32} />
+          <Desenho nome={evento.desenho} tamanho={compacto ? 28 : 32} />
           <View style={estilos.tipoTexto}>
-            <Text style={[estilos.tipoNome, estreito && estilos.tipoNomeEstreito]}>{semViuvaSeCouber(evento.nome)}</Text>
+            <Text style={[estilos.tipoNome, compacto && estilos.tipoNomeEstreito]}>{semViuvaSeCouber(evento.nome)}</Text>
             <Text style={estilos.tipoFrase}>{semViuvaSeCouber(evento.frase)}</Text>
           </View>
         </View>

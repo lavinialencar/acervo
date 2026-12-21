@@ -44,9 +44,30 @@ function sumario() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lista && !lista.hidden) { abrir(false); botao?.focus(); } });
   let pedido = false;
   let anterior = -2;
+  // Solta, a barra começa "Neste guia" na borda do texto; presa, o símbolo
+  // entra à esquerda e empurra a seção uns 56 px. Em vez de pular, a seção
+  // desliza até o lugar novo e o símbolo aparece junto (FLIP com GSAP,
+  // 21/12/2026). Na primeira leitura, e com movimento reduzido, só troca.
+  const secao = nav?.querySelector<HTMLElement>(".sum-sec");
+  const casa = nav?.querySelector<HTMLElement>(".sum-casa");
+  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let primeira = true;
   const atualizar = () => {
     pedido = false;
-    nav?.classList.toggle("solta", nav.getBoundingClientRect().top > 1);
+    if (nav) {
+      const solta = nav.getBoundingClientRect().top > 1;
+      if (solta !== nav.classList.contains("solta")) {
+        const antes = secao?.getBoundingClientRect().left ?? 0;
+        nav.classList.toggle("solta", solta);
+        if (secao && !primeira && !semMovimento) {
+          const dx = antes - secao.getBoundingClientRect().left;
+          if (dx) gsap.fromTo(secao, { x: dx }, { x: 0, duration: 0.3, ease: "power2.out", overwrite: true, clearProps: "transform" });
+          // O símbolo só acende quando a seção já saiu da frente dele.
+          if (!solta && casa) gsap.fromTo(casa, { autoAlpha: 0 }, { autoAlpha: 1, delay: 0.14, duration: 0.2, ease: "power1.out", overwrite: true, clearProps: "opacity,visibility" });
+        }
+      }
+      primeira = false;
+    }
     const y = window.scrollY + 140;
     let atual = -1;
     alvos.forEach((el, i) => { if (el.getBoundingClientRect().top + window.scrollY <= y) atual = i; });
