@@ -21,6 +21,7 @@ export function CampoData({
   rotulo,
   textoVazio,
   aoMudarValida,
+  mostrarErro,
 }: {
   valor: string | null; // AAAA-MM-DD
   aoMudar: (iso: string | null) => void;
@@ -29,9 +30,11 @@ export function CampoData({
   // No navegador, diz se o que está nos campos dá pra salvar: vazio ou uma
   // data que existe. Data pela metade não vira null calado.
   aoMudarValida?: (valida: boolean) => void;
+  // A tela tentou salvar com a data pela metade: mostra o erro já.
+  mostrarErro?: boolean;
 }) {
   if (Platform.OS === 'web') {
-    return <TresCamposNoNavegador valor={valor} aoMudar={aoMudar} rotulo={rotulo} aoMudarValida={aoMudarValida} />;
+    return <TresCamposNoNavegador valor={valor} aoMudar={aoMudar} rotulo={rotulo} aoMudarValida={aoMudarValida} mostrarErro={mostrarErro} />;
   }
   return <CampoDoAparelho valor={valor} aoMudar={aoMudar} rotulo={rotulo} textoVazio={textoVazio} />;
 }
@@ -46,11 +49,13 @@ function TresCamposNoNavegador({
   aoMudar,
   rotulo,
   aoMudarValida,
+  mostrarErro,
 }: {
   valor: string | null;
   aoMudar: (iso: string | null) => void;
   rotulo: string;
   aoMudarValida?: (valida: boolean) => void;
+  mostrarErro?: boolean;
 }) {
   const [campos, setCampos] = useState<Campos>(() => camposDoValor(valor));
   // A última data que veio de fora ou que saiu daqui. Quando a tela carrega a
@@ -74,8 +79,10 @@ function TresCamposNoNavegador({
   }
 
   const lida = vazios(campos) ? null : lerTresCampos(campos.dia, campos.mes, campos.ano, { podeSerFutura: true });
-  // O erro só aparece com os três campos cheios, como no Marcar evento.
-  const cheios = campos.dia.length > 0 && campos.mes.length > 0 && campos.ano.length === 4;
+  // O erro só aparece com os três campos cheios, como no Marcar evento, ou
+  // quando a pessoa toca em Salvar com a data pela metade (mostrarErro): aí o
+  // campo que falta fica marcado, em vez de um aviso em janela do navegador.
+  const cheios = (campos.dia.length > 0 && campos.mes.length > 0 && campos.ano.length === 4) || Boolean(mostrarErro);
   return (
     <View>
       <DataEmTresCampos

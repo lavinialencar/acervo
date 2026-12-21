@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Desenho } from '../components/Desenhos';
 import { NavegacaoAba } from '../navigation/types';
@@ -34,6 +34,14 @@ function emPares<T>(lista: readonly T[]): T[][] {
 export function OQueAconteceuScreen() {
   const navigation = useNavigation<NavegacaoAba>();
   const computador = useComputador();
+  // A 360 a coluna do nome tinha 93 px e "Alguém morreu" (106 px) partia em
+  // "Alguém / morreu"; a 390, "Saí do emprego" cabia com 2 px de folga.
+  // Abaixo de 400 px o desenho vai a 26 e o vão a 6; abaixo de 375 o nome
+  // também vai a 13 px. Todo nome de duas palavras cabe numa linha
+  // (21/12/2026).
+  const largura = useWindowDimensions().width;
+  const compacto = largura < 400;
+  const estreito = largura < 375;
 
   function cartao(evento: EventoDaGrade) {
     const guia = getGuia(evento.guiaId)!;
@@ -50,10 +58,10 @@ export function OQueAconteceuScreen() {
         style={({ pressed }) => [estilos.tipo, pressed && estilos.tipoApertado]}
         onPress={abrir}
       >
-        <View style={estilos.tipoTopo}>
-          <Desenho nome={evento.desenho} tamanho={32} />
+        <View style={[estilos.tipoTopo, compacto && { gap: 6 }]}>
+          <Desenho nome={evento.desenho} tamanho={compacto ? 26 : 32} />
           <View style={estilos.tipoTexto}>
-            <Text style={estilos.tipoNome}>{semViuvaSeCouber(evento.nome)}</Text>
+            <Text style={[estilos.tipoNome, estreito && estilos.tipoNomeEstreito]}>{semViuvaSeCouber(evento.nome)}</Text>
             <Text style={estilos.tipoFrase}>{semViuvaSeCouber(evento.frase)}</Text>
           </View>
         </View>
@@ -134,6 +142,7 @@ const estilos = StyleSheet.create({
   tipoTopo: { flexGrow: 1, alignSelf: 'stretch', flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   tipoTexto: { flex: 1, gap: 2 },
   tipoNome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.negrito, color: cor.tinta },
+  tipoNomeEstreito: { fontSize: 13, lineHeight: 17 },
   tipoFrase: { fontSize: 12, fontFamily: fonte.regular, color: cor.fraco, lineHeight: 16 },
   miniBotao: { ...botaoPequeno, marginTop: 8, minHeight: 30 },
   miniBotaoTexto: { ...botaoPequenoTexto, fontSize: 12.5 },

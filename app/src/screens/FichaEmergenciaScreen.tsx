@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Platform } from 'react-native';
 import { alerta } from '../logic/alerta';
+import { semViuva } from '../logic/texto';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
 import { TelaErro } from '../components/TelaErro';
 import { useComputador } from '../navigation/PilhaDividida';
@@ -76,9 +77,12 @@ export function FichaEmergenciaScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
       <Text style={styles.titulo}>Ficha de emergência</Text>
+      {/* No navegador não há tela de bloqueio nem o interruptor (item 15), então
+          a frase não fala dele. */}
       <Text style={styles.aviso}>
-        Opcional: só liga se você quiser. O dado fica legível fora do app pra quem socorrer você, e
-        nunca sai deste aparelho, nem pro sync pago.
+        {NO_NAVEGADOR
+          ? semViuva('Opcional: preencha só o que quiser. O dado nunca sai deste aparelho, nem pro sync pago.')
+          : semViuva('Opcional: só liga se você quiser. O dado fica legível fora do app pra quem socorrer você, e nunca sai deste aparelho, nem pro sync pago.')}
       </Text>
 
       {/* A tela de bloqueio só existe no app de loja (notificação no Android,

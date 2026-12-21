@@ -61,6 +61,10 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const [validade, setValidade] = useState<string | null>(null);
   // No navegador a validade é digitada em três campos; pela metade, não salva.
   const [validadeOk, setValidadeOk] = useState(true);
+  // O que faltou no último toque em Salvar. O aviso fica escrito em cima do
+  // botão, onde a pessoa está olhando, e some quando ela resolve; nunca em
+  // janela do navegador (21/12/2026).
+  const [faltou, setFaltou] = useState<'tipo' | 'validade' | null>(null);
   const [observacao, setObservacao] = useState('');
   const [arquivos, setArquivos] = useState<ArquivoNaTela[]>([]);
   const [removidos, setRemovidos] = useState<string[]>([]);
@@ -141,13 +145,14 @@ export function DocumentoScreen({ route, navigation }: Props) {
   async function salvar() {
     if (salvando) return;
     if (!tipo) {
-      alerta('Qual documento é?', 'Escolha um tipo na lista. Se não estiver lá, use "Outro".');
+      setFaltou('tipo');
       return;
     }
     if (!validadeOk) {
-      alerta('Confira a validade', 'Preencha dia, mês e ano com uma data que existe, ou toque em "Tirar a data".');
+      setFaltou('validade');
       return;
     }
+    setFaltou(null);
     setSalvando(true);
     try {
       const id = await salvarDocumento({
@@ -232,6 +237,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
           valor={validade}
           aoMudar={setValidade}
           aoMudarValida={setValidadeOk}
+          mostrarErro={faltou === 'validade'}
           rotulo="Validade do documento"
           textoVazio="Sem validade"
         />
@@ -279,6 +285,17 @@ export function DocumentoScreen({ route, navigation }: Props) {
         accessibilityLabel="Observação"
       />
 
+      {faltou === 'tipo' && !tipo ? (
+        <Text style={estilos.faltou} accessibilityLiveRegion="polite">
+          {semViuva('Falta dizer qual documento é: escolha um tipo na lista lá em cima. Se não estiver lá, use "Outro".')}
+        </Text>
+      ) : null}
+      {faltou === 'validade' && !validadeOk ? (
+        <Text style={estilos.faltou} accessibilityLiveRegion="polite">
+          {semViuva('Confira a validade: preencha dia, mês e ano com uma data que existe, ou toque em "Tirar a data".')}
+        </Text>
+      ) : null}
+
       <Pressable
         accessibilityRole="button"
         style={({ pressed }) => [
@@ -308,6 +325,8 @@ const estilos = StyleSheet.create({
   titulo: { ...tituloDeTela, marginBottom: 8 },
   rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 20, marginBottom: 8 },
   ajuda: { fontSize: 13, color: cor.fraco, marginTop: 6, lineHeight: 18 },
+  // Em tinta, sem vermelho, como os erros do Marcar evento; 12 px acima do Salvar.
+  faltou: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 24, marginBottom: -20 },
   tipos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 37). A
   // altura é fixa e o texto fica no meio, então o contorno de 1,5 do escolhido

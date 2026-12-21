@@ -1210,6 +1210,21 @@ Pedido dela: "melhore mais o design agora com as novas skills o acervo inteiro".
 8. **/app:** o tipo do documento no cartão de exemplo saiu da caixa alta espaçada e os botões de exemplo ganharam o desenho do app (no-claro e fosco, sem contorno).
 9. **Ficou de fora, de propósito:** o título de 72 px do Tenho direito? (segue o topo da /app, agora registrado no `DESIGN.md`), a linha de apoio das perguntas que some no celular (parte 103) e a linha acima do exemplo do SUS na home. **Pra ela decidir:** o código do cofre do Tenho direito? entra sozinho no 6º número; a regra dela diz que o teclado nunca avança sozinho.
 
+## 21/12/2026, parte 109: revisão de design do app com as skills de crítica
+Mesmo pedido da parte 108, agora no app (app.acervodocs.com). Auditoria sem janela a 360, 390, 1000 e 1440 (relatório `design-app.md` na pasta de notas do chat "[Acervo] App"): 25 achados. Entraram 19; 6 esperam a palavra dela.
+
+1. **Uma seta de voltar só:** as telas de dentro usavam a seta da biblioteca, de 30 px e falada "Go back". Agora todas usam a seta desenhada à mão da primeira entrada, 26 px num toque de 44, falada "Voltar" (`BotaoVoltar.tsx`), também no topo dos painéis do computador.
+2. **Grade do +:** dois cartões por fileira em qualquer largura (a 360 virava uma coluna e a tela ia de 680 pra 1.166 px) e o desenho à esquerda do nome.
+3. **"sem prazo" só no passo sem prazo;** o passo com prazo da lei que não conta em dias diz "sem data".
+4. **Palavra sozinha:** 205 casos nos 40 guias a 360 caíram pra 0; o hífen de "salário-maternidade" não quebra.
+5. **Toque de 44 px** em "Marcar feito", "Fazer cópia agora", tipos de documento, Hoje, Ontem, Dia, Mês, Ano, "Tirar a data" e "Como funciona"; a pílula continua do mesmo tamanho (`BotaoPequeno.tsx`).
+6. **Foco:** campo, opção e interruptor ganharam o anel da marca; as ações da pendência, o Salvar da Ficha e o "Tentar de novo" viraram botão pro leitor de tela.
+7. **Uma borda só, 24 px,** em Guias, Documentos, O que aconteceu? e guia. No computador, campo até 480 px e botão à esquerda com pelo menos 280, em vez de 712 a 724 px.
+8. **Validade do documento** com os mesmos três campos do Marcar evento, no navegador. Salvar com algo faltando escreve o aviso em cima do botão, nunca em janela do navegador (vale também pro "Qual documento é?", que abria janela).
+9. **Ficha no navegador:** some a linha da tela de bloqueio, que o navegador não tem; a frase de abertura sai do âmbar e não fala mais do interruptor.
+10. **Limpeza:** tela vazia e busca sem resultado num eixo só, à esquerda; títulos sem ponto; fonte da lei de 11,5 pra 12,5 px; título da Central na altura das outras abas.
+11. **Pra ela decidir:** o passo feito a 60% (cinco textos abaixo do contraste mínimo), a borda clara dos campos (1,27:1), o "Começar" em pílula, a seta pra fora do "Sobre o Acervo", o zero na barra lateral e o layout entre 800 e 1177 px (hoje uma coluna de celular no meio, parte 93).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
