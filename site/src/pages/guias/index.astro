@@ -14,7 +14,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
   <div class="miolo topo-g">
     <h1>Todos os guias</h1>
     <p class="sub">Os {guias.length} guias, separados pelo momento da vida. Cada um com o passo a passo, o prazo e a lei de cada regra.</p>
-    <FaixaFiltro rotulo="Filtrar guias" placeholder="Filtrar: pensão, multa, documento..." itens={grupos.map((c) => ({ slug: c.slug, nome: c.nome, n: c.lista.length }))} />
+    <FaixaFiltro rotulo="Filtrar guias" placeholder="Filtrar: pensão, multa..." itens={grupos.map((c) => ({ slug: c.slug, nome: c.nome, n: c.lista.length }))} />
   </div>
   <div class="miolo grupos">
     {grupos.map((c) => (

@@ -33,7 +33,7 @@ const preso = (t: string) => t.replace(/ (e|de|da|do|das|dos|a|o) /g, " $1\u00a0
    (Documentos e golpe no celular estreito), nunca vaza do botão nem empurra um botão sozinho pra linha de baixo */
 .ir ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));grid-auto-rows:1fr;gap:6px}
 .ir li{display:flex}
-.ir a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:6px 12px;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel);text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;line-height:1.2;transition:border-color .15s,color .15s}
+.ir a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:6px 12px;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel);text-decoration:none;color:var(--tinta);font-weight:600;font-size:14px;line-height:1.3;transition:border-color .15s,color .15s}
 .ir a:hover{border-color:var(--no);color:var(--no-escuro)}
 /* entre o nome e o número não vai espaço solto: o build troca por &nbsp;, que vira um item a mais no flex e comia
    8 px de cada botão ("Trabalho e renda" quebrava em 390 px). O espaço fica escondido dentro do número, pro leitor de tela */
