@@ -29,6 +29,8 @@ function sumario() {
   const lista = document.querySelector<HTMLElement>(".sum-lista");
   const rotulo = document.querySelector<HTMLElement>("[data-sum-atual]");
   const inicial = rotulo?.textContent ?? "";
+  // barra ainda no fluxo (não grudou no alto): o CSS esconde o símbolo, Guias e Buscar, que repetiam o cabeçalho
+  const nav = document.querySelector<HTMLElement>(".sumario");
   // Barra com a seção atual; a lista abre numa linha reta com nós (29/11/2026). Nada aqui rola a
   // página: o scrollIntoView antigo puxava a página de volta e travava a rolagem com o dedo.
   const abrir = (sim: boolean) => {
@@ -44,6 +46,7 @@ function sumario() {
   let anterior = -2;
   const atualizar = () => {
     pedido = false;
+    nav?.classList.toggle("solta", nav.getBoundingClientRect().top > 1);
     const y = window.scrollY + 140;
     let atual = -1;
     alvos.forEach((el, i) => { if (el.getBoundingClientRect().top + window.scrollY <= y) atual = i; });
@@ -57,7 +60,9 @@ function sumario() {
       barra.style.transform = `scaleX(${Math.min(1, Math.max(0, (window.scrollY - ini) / Math.max(1, fim - ini)))})`;
     }
   };
-  window.addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive: true });
+  const pede = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
+  window.addEventListener("scroll", pede, { passive: true });
+  window.addEventListener("resize", pede, { passive: true });
   atualizar();
   barraComoCabecalho(() => abrir(false));
 }

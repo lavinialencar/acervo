@@ -52,8 +52,10 @@ const emGuias = atual.startsWith("/guias") || atual.startsWith("/categoria");
 .in{display:flex;align-items:center;gap:16px;height:68px}
 .casa{margin-right:auto}
 .casa{text-decoration:none}
+/* alvo de toque de 44 px na marca e nos itens do menu (21/12/2026) */
+.casa{display:inline-flex;align-items:center;min-height:44px}
 nav{display:flex;align-items:center;gap:4px}
-nav > a,summary{color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
+nav > a,summary{display:inline-flex;align-items:center;min-height:44px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
 nav > a:hover,summary:hover{background:var(--fosco);color:var(--tinta)}
 nav > a[aria-current],summary.atual{color:var(--no-escuro);background:var(--no-claro)}
 summary{list-style:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
@@ -63,7 +65,6 @@ summary svg{width:18px;height:18px;transition:transform .2s ease}
 .menu-g[open] summary svg{transform:rotate(180deg)}
 /* menos movimento pedido: a seta só troca de posição ao abrir, sem girar (mesma trava da /novidades, 04/12/2026) */
 @media (prefers-reduced-motion:reduce){summary svg{transition:none}}
-summary:focus-visible{outline:2px solid var(--no);outline-offset:2px}
 /* o painel abre embaixo do cabeçalho, na largura da página, por cima do conteúdo (sem sombra: borda) */
 .painel-g{position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--linha);max-height:calc(100dvh - 68px);overflow:auto;overscroll-behavior:contain}
 /* aberto pela barra presa do guia: o painel desce da barra, preso na tela (top e altura vêm do guia.ts) */

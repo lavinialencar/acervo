@@ -171,12 +171,13 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .cab{background:var(--card);font-size:13px;font-weight:700;color:var(--fraco)}
 .lin{border-top:1px solid var(--linha)}
 .lin > th{font-size:16px;font-weight:700}
-.lin a{color:var(--tinta);font-weight:600;text-decoration:none}
+/* título do prazo em bloco, pra entrelinha de título valer: 1,6 de texto corrido deixava as 2 linhas frouxas (21/12/2026) */
+.lin a{display:block;width:fit-content;line-height:1.35;color:var(--tinta);font-weight:600;text-decoration:none}
 .lin a:hover{color:var(--no-escuro);text-decoration:underline}
 .lin em{display:block;font-style:normal;font-size:13.5px;color:var(--fraco);margin-top:2px}
 .f{font-size:13.5px;color:var(--fraco)}
 .f a{color:var(--fraco);font-weight:500;text-decoration:underline}
-.f i{font-style:normal;color:var(--fraco)} /* data em fraco: o fraco-mais reprova como texto (DESIGN.md seção 2) */
+.f i{font-style:normal;color:var(--fraco);font-variant-numeric:tabular-nums} /* data em fraco: o fraco-mais reprova como texto (DESIGN.md seção 2) */
 .topo-p .aviso{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .aviso svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .citar .botao{color:var(--no-escuro);margin:18px 0 6px}
@@ -192,7 +193,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
   :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:56px}
   :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
   /* o botão nasce no script, fora do escopo do componente */
-  :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:48px;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
   /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
   :global(.abre-bloco .mais){flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
   :global(.abre-bloco .mais::before),:global(.abre-bloco .mais::after){content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
