@@ -7,9 +7,13 @@
 // 19/12/2026 (DECISOES parte 100): saiu o quadro papel do desenho ("esse fundo branco so no icone ta terrivel"). O
 // quadrado branco no meio da faixa cinza parecia um buraco, ao contrário dos cartões de "Escolha o momento", logo
 // acima, onde o ícone fica no cinza dentro do cartão branco. Agora as moedas ficam direto no fosco, maiores.
+// 21/12/2026 (DECISOES parte 107): com `noGuia`, o mesmo bloco entra no molde dos guias de Bolsa Família, BPC,
+// Cadastro Único e corte de energia, logo depois de "Com pressa?". Lá ele já está dentro da coluna do guia (sem o
+// `miolo` de novo) e leva o espaço entre as seções do guia.
 import Desenho from "./Desenho.astro";
+const { noGuia = false } = Astro.props as { noGuia?: boolean };
 ---
-<section class="miolo cd" aria-labelledby="cd-t">
+<section class:list={["cd", { miolo: !noGuia, "cd-guia": noGuia }]} aria-labelledby="cd-t">
   <div class="cd-caixa em-fosco">
     <span class="quadro cd-q" aria-hidden="true"><Desenho nome="moedas" /></span>
     <div class="cd-txt">
@@ -21,6 +25,7 @@ import Desenho from "./Desenho.astro";
 </section>
 <style>
 .cd{margin-top:96px}
+.cd.cd-guia{margin-top:80px}
 .cd-caixa{background:var(--fosco);border-radius:22px;padding:40px 48px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px;align-items:center}
 .cd-q{width:168px;height:168px;background:none;overflow:visible}
 .cd-q :global(svg){width:128%;margin:-14%;max-width:none}
@@ -28,6 +33,7 @@ import Desenho from "./Desenho.astro";
 .cd p{margin:14px 0 22px;font-size:18px;color:var(--tinta-2)}
 @media (max-width:720px){
   .cd{margin-top:80px}
+  .cd.cd-guia{margin-top:64px}
   .cd-caixa{grid-template-columns:1fr;gap:20px;padding:28px 22px}
   .cd-q{width:104px;height:104px;margin:-8px 0 -8px -10px}
   .cd-q :global(svg){width:100%;margin:0}

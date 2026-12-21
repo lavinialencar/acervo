@@ -5,6 +5,7 @@
 import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import BlocoApp from "./BlocoApp.astro";
+import ChamadaDireito from "./ChamadaDireito.astro";
 import Passo from "./Passo.astro";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
@@ -93,6 +94,8 @@ const escolhidos = (g.relacionados ?? []).map(guiaPorSlug).filter(Boolean) as Gu
 const voltam = guias.filter((x) => x.slug !== g.slug && !escolhidos.includes(x) && (x.relacionados ?? []).includes(g.slug));
 const mesmoAssunto = guias.filter((x) => x.categoria === g.categoria && x.slug !== g.slug && !escolhidos.includes(x) && !voltam.includes(x));
 const relacionados = [...escolhidos, ...voltam, ...mesmoAssunto].slice(0, 6);
+// os guias dos benefícios que o "Tenho direito?" calcula levam a chamada pra ele (DECISOES parte 107)
+const COM_DIREITO = ["bolsa-familia-quem-tem-direito", "bpc-loas-quem-tem-direito", "cadastro-unico-como-fazer", "corte-de-energia-falta-de-pagamento"];
 
 const dados = [
   {
@@ -207,6 +210,8 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
           ))}
         </ul>
       </nav>
+
+      {COM_DIREITO.includes(g.slug) && <ChamadaDireito noGuia />}
 
       {g.linha && (
         <section id="linha" class="linha" aria-labelledby="linha-t">
