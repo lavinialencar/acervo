@@ -250,7 +250,6 @@
 .rel-i svg{display:block;width:44px;height:44px}
 .rel-t{min-width:0}
 @media (max-width:400px){.rel a{gap:12px}}
-
 /* prazos entre o celular e o computador largo: 4 colunas apertam, então 2 colunas de cartão deitado
    (o tempo num bloco à esquerda, o passo à direita, como o M7 a 390 px); o cartão que sobra fica do tamanho dos
    outros, só com o ponto do eixo (21/12/2026; antes ocupava a fileira) */
@@ -313,3 +312,6 @@
   /* imprimir antes de rolar até os prazos: o eixo sai pronto, mesmo com o JS ainda esperando pra desenhar */
   .eixo-tr,.eixo-pt{visibility:visible!important;opacity:1!important;transform:none!important}
 }
+/* a 320 px, "(Lei 8.907/1994)" no título do prazo do guia de material escolar vazava 7 px (21/12/2026):
+   abaixo de 360 px o bloco do tempo encolhe de 84 pra 72 px e palavra que ainda não couber quebra */
+@media (max-width:360px){.marco a{grid-template-columns:72px minmax(0,1fr);gap:12px}.m-t{overflow-wrap:break-word}}
