@@ -59,6 +59,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const [tipo, setTipo] = useState<string>('');
   const [nome, setNome] = useState('');
   const [validade, setValidade] = useState<string | null>(null);
+  // No navegador a validade é digitada em três campos; pela metade, não salva.
+  const [validadeOk, setValidadeOk] = useState(true);
   const [observacao, setObservacao] = useState('');
   const [arquivos, setArquivos] = useState<ArquivoNaTela[]>([]);
   const [removidos, setRemovidos] = useState<string[]>([]);
@@ -142,6 +144,10 @@ export function DocumentoScreen({ route, navigation }: Props) {
       alerta('Qual documento é?', 'Escolha um tipo na lista. Se não estiver lá, use "Outro".');
       return;
     }
+    if (!validadeOk) {
+      alerta('Confira a validade', 'Preencha dia, mês e ano com uma data que existe, ou toque em "Tirar a data".');
+      return;
+    }
     setSalvando(true);
     try {
       const id = await salvarDocumento({
@@ -222,7 +228,13 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
       <Text style={estilos.rotulo}>Validade</Text>
       <View style={computador && campoNoComputador}>
-        <CampoData valor={validade} aoMudar={setValidade} rotulo="Validade do documento" textoVazio="Sem validade" />
+        <CampoData
+          valor={validade}
+          aoMudar={setValidade}
+          aoMudarValida={setValidadeOk}
+          rotulo="Validade do documento"
+          textoVazio="Sem validade"
+        />
       </View>
       <Text style={estilos.ajuda}>
         {semViuva('Com a data, o documento entra na Central e o Acervo avisa 30 dias antes, 7 dias antes e no dia.')}

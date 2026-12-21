@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, SectionList, Pressable, StyleSheet, RefreshControl } from 'react-native';
 import { useFocusEffect, useIsFocused, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listarPendencias, PendenciaRow } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
@@ -37,8 +38,16 @@ const COLUNA_DATA = 44;
 const NO = 38;
 const VAO = 10;
 
+// O título da Central na mesma altura do das outras abas (56 em Guias, Acervo,
+// Ajustes e Ficha), com a data em cima: 37 + 15 da linha da data + 4 = 56
+// (auditoria de 21/12/2026, item 19; eram 48 e o título ficava 11 px mais
+// baixo). No aparelho com recorte, a data nunca entra debaixo da barra de
+// status.
+const TOPO_DA_DATA = 37;
+
 export function CentralScreen() {
   const navigation = useNavigation<NavegacaoAba<'Central'>>();
+  const topoSeguro = useSafeAreaInsets().top;
   const route = useRoute<RouteProp<RootStackParamList, 'Prazos'>>();
   const soDaLei = route.params?.filtro === 'legal';
   const [pendencias, setPendencias] = useState<PendenciaRow[]>([]);
@@ -100,7 +109,7 @@ export function CentralScreen() {
       <Text style={styles.subtitulo}>{semViuva('Os prazos escritos em lei, do mais perto pro mais longe.')}</Text>
     </View>
   ) : (
-    <View style={styles.cabecalho}>
+    <View style={[styles.cabecalho, { paddingTop: Math.max(TOPO_DA_DATA, topoSeguro) }]}>
       <Text style={styles.data}>{hojePorExtenso()}</Text>
       {painel ? (
         <View style={styles.tituloComMais}>
@@ -229,9 +238,11 @@ const styles = StyleSheet.create({
   listaSemMais: { paddingBottom: 40 },
   cabecalho: { paddingHorizontal: 24, paddingTop: 48, paddingBottom: 2 },
   cabecalhoDentro: { paddingTop: 8 },
-  data: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, letterSpacing: 0.2, marginBottom: 4 },
+  data: { fontSize: 12, lineHeight: 15, fontFamily: fonte.semiNegrito, color: cor.fraco, letterSpacing: 0.2, marginBottom: 4 },
   titulo: tituloDeTela,
-  tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  // O + de 36 passa 3 acima e 3 abaixo da linha de 30 do título, sem empurrar
+  // o título pra baixo: no computador ele fica nos 56 da lista de Guias.
+  tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginVertical: -3 },
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular, lineHeight: 20 },
   // Título do grupo (17/12/2026): Rubik 600 18, como os títulos de seção da
   // aba Acervo; nunca o rótulo miúdo em caixa alta espaçada.

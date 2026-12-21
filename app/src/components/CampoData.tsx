@@ -1,23 +1,107 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { cor, fonte, raio } from '../theme/tokens';
 import { dataBr, paraDataIso } from '../logic/validadeDocumento';
+import { camposDeData, lerTresCampos, type CampoDaData } from '../logic/dataTresCampos';
+import { DataEmTresCampos } from './DataEmTresCampos';
 
 // Campo de data que pode ficar vazio (validade de documento, 29/11/2026).
-// Mesmo jeito do "Marcar que isso aconteceu" do guia: no navegador, o campo
-// de data do próprio navegador; no Android, o calendário do sistema num
-// toque; no iPhone, o calendário aberto na tela.
+// No navegador, desde 21/12/2026 (auditoria, item 16), a data em três campos
+// do Marcar evento, sem os atalhos Hoje e Ontem (validade é data que vem);
+// antes era o campo de data do próprio navegador, outro desenho e outro jeito
+// de digitar. No Android, o calendário do sistema num toque; no iPhone, o
+// calendário aberto na tela.
 export function CampoData({
   valor,
   aoMudar,
   rotulo,
   textoVazio,
+  aoMudarValida,
 }: {
   valor: string | null; // AAAA-MM-DD
+  aoMudar: (iso: string | null) => void;
+  rotulo: string;
+  textoVazio: string;
+  // No navegador, diz se o que está nos campos dá pra salvar: vazio ou uma
+  // data que existe. Data pela metade não vira null calado.
+  aoMudarValida?: (valida: boolean) => void;
+}) {
+  if (Platform.OS === 'web') {
+    return <TresCamposNoNavegador valor={valor} aoMudar={aoMudar} rotulo={rotulo} aoMudarValida={aoMudarValida} />;
+  }
+  return <CampoDoAparelho valor={valor} aoMudar={aoMudar} rotulo={rotulo} textoVazio={textoVazio} />;
+}
+
+type Campos = Record<CampoDaData, string>;
+const SEM_DATA: Campos = { dia: '', mes: '', ano: '' };
+const camposDoValor = (valor: string | null): Campos => (valor ? camposDeData(new Date(valor + 'T00:00:00')) : SEM_DATA);
+const vazios = (c: Campos) => !c.dia && !c.mes && !c.ano;
+
+function TresCamposNoNavegador({
+  valor,
+  aoMudar,
+  rotulo,
+  aoMudarValida,
+}: {
+  valor: string | null;
+  aoMudar: (iso: string | null) => void;
+  rotulo: string;
+  aoMudarValida?: (valida: boolean) => void;
+}) {
+  const [campos, setCampos] = useState<Campos>(() => camposDoValor(valor));
+  // A última data que veio de fora ou que saiu daqui. Quando a tela carrega a
+  // validade depois (documento aberto pra editar), os campos se ajustam; o
+  // que a pessoa digita não volta reformatado.
+  const ultima = useRef(valor);
+  useEffect(() => {
+    if (valor !== ultima.current) {
+      ultima.current = valor;
+      setCampos(camposDoValor(valor));
+    }
+  }, [valor]);
+
+  function mudar(novos: Campos) {
+    setCampos(novos);
+    const lida = vazios(novos) ? null : lerTresCampos(novos.dia, novos.mes, novos.ano, { podeSerFutura: true });
+    const iso = lida?.iso ?? null;
+    ultima.current = iso;
+    aoMudar(iso);
+    aoMudarValida?.(lida === null || Boolean(lida.iso));
+  }
+
+  const lida = vazios(campos) ? null : lerTresCampos(campos.dia, campos.mes, campos.ano, { podeSerFutura: true });
+  // O erro só aparece com os três campos cheios, como no Marcar evento.
+  const cheios = campos.dia.length > 0 && campos.mes.length > 0 && campos.ano.length === 4;
+  return (
+    <View>
+      <DataEmTresCampos
+        valores={campos}
+        aoMudar={(campo, v) => mudar({ ...campos, [campo]: v })}
+        erro={cheios && lida?.erro ? lida.erro : undefined}
+        campoErrado={lida?.campo}
+        rotulo={rotulo}
+        idDoErro="erro-data-validade"
+      />
+      {vazios(campos) ? null : (
+        <Pressable accessibilityRole="button" style={estilos.limpar} onPress={() => mudar(SEM_DATA)}>
+          <Text style={estilos.limparTexto}>Tirar a data</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+function CampoDoAparelho({
+  valor,
+  aoMudar,
+  rotulo,
+  textoVazio,
+}: {
+  valor: string | null;
   aoMudar: (iso: string | null) => void;
   rotulo: string;
   textoVazio: string;
@@ -32,36 +116,15 @@ export function CampoData({
 
   return (
     <View>
-      {Platform.OS === 'web' ? (
-        <input
-          type="date"
-          aria-label={rotulo}
-          value={valor ?? ''}
-          onChange={(e) => aoMudar(e.currentTarget.value || null)}
-          style={{
-            fontFamily: fonte.regular,
-            fontSize: 15,
-            padding: 12,
-            borderRadius: raio.botao,
-            border: `1px solid ${cor.linha}`,
-            color: cor.tinta,
-            backgroundColor: cor.papel,
-            minHeight: 48,
-            boxSizing: 'border-box',
-            width: '100%',
-          }}
-        />
-      ) : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={rotulo}
-          style={estilos.campo}
-          onPress={() => setAberto((a) => !a)}
-        >
-          <Text style={[estilos.campoTexto, !valor && estilos.campoVazio]}>{valor ? dataBr(valor) : textoVazio}</Text>
-        </Pressable>
-      )}
-      {aberto && Platform.OS !== 'web' ? (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={rotulo}
+        style={estilos.campo}
+        onPress={() => setAberto((a) => !a)}
+      >
+        <Text style={[estilos.campoTexto, !valor && estilos.campoVazio]}>{valor ? dataBr(valor) : textoVazio}</Text>
+      </Pressable>
+      {aberto ? (
         <DateTimePicker
           value={data}
           mode="date"
