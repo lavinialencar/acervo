@@ -18,12 +18,13 @@
 /* a linha complementar embaixo do texto, separada por um fio reto de 1 px: "Onde fazer", a fonte lida e a data,
    lado a lado com divisória; o que não couber desce um nível (pedido dela em 04/12/2026, DECISOES.md parte 61) */
 .p-pe{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-/* "Onde fazer": caixa de texto corrido (não flex), pra o texto quebrar como texto e a seta seguir a última palavra.
-   Em flex, cada pedaço colado pela cola de órfã virava um item e ia pra ponta, e a seta encolhia (04/12/2026) */
-.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+/* "Onde fazer": caixa de texto corrido (não flex), pra o texto quebrar como texto. Em flex, cada pedaço colado pela cola
+   de órfã virava um item e ia pra ponta (04/12/2026). Sem a seta ↗ desde 21/12/2026 (pílula com cara de botão, e botão
+   não leva seta): o par final continua preso (.onde-fim, montado no Passo.astro), pra não sobrar palavra sozinha.
+   11 px em cima e embaixo dão 44 px de altura numa linha, a medida do toque (eram 9, 40,5 px) */
+.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;color:var(--no-escuro);background:var(--no-claro);padding:11px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
 a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .onde-fim{white-space:nowrap}
-.onde svg{display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:-3px}
 /* "Onde fazer" sem link é texto, não caixa: a pílula cinza parecia botão (escolha dela em 05/12/2026, prancha da revisão
    geral, item 3) */
 .onde.sem{background:none;padding:0;border-radius:0;color:var(--tinta)}

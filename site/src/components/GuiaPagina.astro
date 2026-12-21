@@ -2,7 +2,7 @@
 // Modelo de página de guia (aprovado por ela em 29/11/2026):
 // título com a pergunta da busca, "com pressa?", prazos em cartões com calculadora (M7, 01/12/2026),
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
-import { traco24 } from "../data/icones";
+import { iconeSvg, traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import BlocoApp from "./BlocoApp.astro";
 import ChamadaDireito from "./ChamadaDireito.astro";
@@ -204,10 +204,11 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
       <nav class="pressa nao-imprime" aria-labelledby="pressa-t">
         <h2 id="pressa-t">Com pressa? Pule pra cá</h2>
         {/* título e texto de baixo com `cola` cada um (revisão final, 05/12/2026): com só o título colado, o colar deixava de
-            colar o par final do item e "antes", "instância" e "Público" ficavam sozinhos a 360 px */}
+            colar o par final do item e "antes", "instância" e "Público" ficavam sozinhos a 360 px. Sem a seta → desde
+            21/12/2026: a linha desce na mesma página (guia.css, .pressa) */}
         <ul role="list">
           {g.pressa.map((p) => (
-            <li><a href={`#${p.ancora}`}><strong class="cola">{p.titulo}</strong><span class="cola">{p.sub}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href={`#${p.ancora}`}><strong class="cola">{p.titulo}</strong><span class="cola">{p.sub}</span></a></li>
           ))}
         </ul>
       </nav>
@@ -316,8 +317,9 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
           </div>
         )}
         <p class="lic">Guia gratuito do Acervo, publicado em {dataBR(g.publicadoEm)}. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>. A&nbsp;versão atualizada mora em <span class="lic-url">{url.replace("https://", "").replace(/\/$/, "").split("/").map((parte, i, partes) => <>{parte}{i < partes.length - 1 && <>/<wbr /></>}</>)}.</span></p>
+        {/* o ícone do tema à esquerda do título, o mesmo desenho dos cartões de Todos os guias (ListaGuias.astro, 21/12/2026) */}
         {relacionados.length > 0 && (
-          <nav class="rel nao-imprime" aria-label="Guias relacionados"><h2>Veja também</h2><ul>{relacionados.map((r) => <li><a href={`/guias/${r.slug}`}>{r.pergunta}</a></li>)}</ul></nav>
+          <nav class="rel nao-imprime" aria-label="Guias relacionados"><h2>Veja também</h2><ul>{relacionados.map((r) => <li><a href={`/guias/${r.slug}`}><span class="rel-i" aria-hidden="true" set:html={iconeSvg(r.tema)} /><span class="rel-t">{r.pergunta}</span></a></li>)}</ul></nav>
         )}
       </footer>
     </div>
