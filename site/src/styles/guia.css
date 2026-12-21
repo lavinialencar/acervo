@@ -3,9 +3,11 @@
 
 .abre{padding-top:28px;padding-bottom:56px}
 .trilha{display:flex;gap:8px;font-size:14px;font-weight:600;margin-bottom:28px}
-.trilha a{color:var(--fraco);text-decoration:none}
+.trilha a{position:relative;color:var(--fraco);text-decoration:none}
+/* alvo de toque de 46 px sem mexer no desenho nem no anel de foco (revisão de design, 21/12/2026) */
+.trilha a::after{content:"";position:absolute;inset:-12px -4px}
 .trilha a:hover{color:var(--no-escuro);text-decoration:underline}
-.trilha span{color:var(--fraco-mais)}
+.trilha span{color:var(--fraco)} /* o fraco-mais reprova como texto (DESIGN.md seção 2) */
 .abre-grade{display:block}
 .abre-txt{display:flex;flex-direction:column}
 /* título de topo a 60 px no computador, igual em toda página menos o início (escolha dela em 05/12/2026, prancha da
@@ -31,7 +33,8 @@
 .acoes-abre .botao svg{flex:none;width:20px;height:20px}
 
 /* sumário fixo com progresso */
-.sumario{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+/* fundo papel cheio: vidro e desfoque estão no "O Acervo nunca usa" (DESIGN.md seção 11; 21/12/2026) */
+.sumario{position:sticky;top:0;z-index:20;background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 /* barra presa = cabeçalho enxuto: símbolo, seção atual, Guias e Buscar numa linha; toque de 44 px */
 .sum-in{position:relative;display:flex;align-items:center;gap:6px;min-height:58px}
 .sum-casa{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-7px;border-radius:12px;transition:background .15s}
@@ -49,6 +52,13 @@
 .sum-busca:hover{background:var(--papel);border-color:var(--no);color:var(--no-escuro)}
 .sum-busca svg{width:19px;height:19px}
 .sum-casa:focus-visible,.sum-acao:focus-visible{outline:2px solid var(--no);outline-offset:2px}
+/* barra ainda no fluxo, embaixo do topo do guia: símbolo, Guias e Buscar repetiam o cabeçalho logo acima. Somem até ela
+   grudar. A classe vem do guia.ts: sem script, tudo aparece (21/12/2026). Guias e Buscar guardam o lugar à direita; o
+   símbolo sai do fluxo, pra "Neste guia" começar na borda do texto do guia e não 60 px pra dentro, e volta quando a
+   barra gruda */
+.sumario.solta :is(.sum-guias,.sum-busca){visibility:hidden}
+.sumario.solta .sum-casa{display:none}
+.sumario.solta .sum-sec{border-left-color:transparent;padding-left:0!important;margin-left:0!important}
 .sum-rot{font-size:13.5px;font-weight:600;color:var(--fraco);white-space:nowrap}
 .sum-atual{font-family:var(--ft);font-weight:600;font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sum-bt svg{flex:none;width:20px;height:20px;margin-left:-4px;color:var(--no);transition:transform .2s ease}
@@ -166,7 +176,9 @@
 .check li{border-top:1px solid var(--linha)}
 .check li:nth-child(-n+2){border-top:0}
 .check li:nth-child(even){border-left:1px solid var(--linha)}
-.check li:last-child:nth-child(odd){grid-column:1 / -1}
+/* o item que sobra fica do tamanho dos outros, e a divisória de coluna fecha a célula vazia. O -1 px põe a borda
+   no mesmo pixel da divisória dos itens pares, que é a borda esquerda deles (21/12/2026) */
+.check li:last-child:nth-child(odd){border-right:1px solid var(--linha);margin-right:-1px}
 .check label{display:flex;gap:14px;align-items:flex-start;padding:15px 20px;cursor:pointer;font-size:16px;line-height:1.45;transition:background .15s}
 .check label:hover{background:var(--card)}
 .check input{position:absolute;opacity:0;width:1px;height:1px}
@@ -209,7 +221,7 @@
 .ajuda p{margin:0;font-size:17px;line-height:1.6}
 
 /* pé do guia */
-.pe-guia{margin-top:96px;padding-top:40px;border-top:1px solid var(--linha);display:grid;gap:28px}
+.pe-guia{margin-top:96px;padding-top:40px;display:grid;gap:28px} /* sem linha em cima: o espaço já separa (21/12/2026) */
 .nv h2,.rel h2{font-size:18px;letter-spacing:-.01em;margin-bottom:10px}
 /* fim do guia na largura toda da página (pedido dela, 01/12/2026: "por que isso não vai até o final da página?") */
 .nv ul{margin:0 0 10px;padding-left:20px;color:var(--fraco);font-size:15.5px}
@@ -225,14 +237,14 @@
    largura variável deixavam a fileira torta; no celular, uma coluna, como as outras grades de 2 do site */
 .rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rel li{display:flex}
-.rel a{flex:1 1 auto;display:block;padding:10px 16px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600;color:var(--tinta)}
+.rel a{flex:1 1 auto;display:block;padding:10px 16px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600;color:var(--tinta);line-height:1.35}
 .rel a:hover{border-color:var(--no);color:var(--no-escuro)}
 
 /* prazos entre o celular e o computador largo: 4 colunas apertam, então 2 colunas de cartão deitado
-   (o tempo num bloco à esquerda, o passo à direita, como o M7 a 390 px); cartão que sobra ocupa a fileira */
+   (o tempo num bloco à esquerda, o passo à direita, como o M7 a 390 px); o cartão que sobra fica do tamanho dos
+   outros, só com o ponto do eixo (21/12/2026; antes ocupava a fileira) */
 @media (max-width:1100px){
   .trilho{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .marco:last-child:nth-child(odd){grid-column:1/-1}
   .marco a{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start;gap:14px;padding:12px;border-radius:16px}
   .tempo{min-height:0;justify-content:center;align-items:center;text-align:center;background:var(--fosco);border-radius:12px;padding:10px 4px}
   .t-num{font-size:32px}
@@ -254,6 +266,7 @@
   .check{grid-template-columns:1fr}
   .check li:nth-child(2){border-top:1px solid var(--linha)}
   .check li:nth-child(even){border-left:0}
+  .check li:last-child:nth-child(odd){border-right:0;margin-right:0}
   .cuidados ul{grid-template-columns:1fr}
   .ajuda{padding:26px 24px}
 }

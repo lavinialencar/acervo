@@ -366,7 +366,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .doc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:4px;align-items:baseline;align-content:start;height:118px;padding:14px 16px;border-radius:20px;color:var(--tinta)}
 .doc + .doc{margin-top:-54px}
 .doc:last-child{height:auto;padding-bottom:18px}
-.d-tipo{grid-column:1;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2)}
+/* o tipo em caixa normal, como no app (DocumentosScreen: Inter 600 13 tinta-2), nunca rótulo em caixa alta espaçada */
+.d-tipo{grid-column:1;font-size:12.5px;font-weight:600;color:var(--tinta-2)}
 .doc b{grid-column:1/-1;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d-val{grid-column:2;grid-row:1;font-size:13px;font-weight:600;white-space:nowrap}
 .d-no{position:absolute;right:16px;bottom:14px;width:12px;height:12px;border-radius:50%}
@@ -390,13 +391,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .ms-r{margin:0;font-size:12.5px;font-weight:600;color:var(--fraco)}
 .ms-c{margin:4px 0 8px;font-weight:700;font-size:18px;letter-spacing:.02em}
 .ms-a{margin:0 0 16px;font-size:13.5px;color:var(--tinta-2);line-height:1.45}
-.ms-b{display:inline-flex;border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+/* os botões de exemplo com o desenho do app (tokens.ts): o padrão em no-claro e o neutro em fosco, sem contorno */
+.ms-b{display:inline-flex;background:var(--no-claro);color:var(--no-escuro);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
 .mini{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px;width:100%;max-width:340px}
 .mini-t{font-family:var(--ft);font-weight:600;font-size:18px;margin:0}
 .mini-f{font-size:13.5px;color:var(--fraco);margin:4px 0 10px}
 .mini-d{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:0 0 16px}
 .mini-b{display:flex;gap:8px;flex-wrap:wrap}
-.mini-b span{border:1.5px solid var(--no);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
+.mini-b span{background:var(--no-claro);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
+.mini-b span + span{background:var(--fosco);color:var(--tinta)}
 /* privacidade em frase grande, como o meio da página do Gentler Streak (escolha 04 dela), sem gradiente e sem sombra:
    fundo fosco e contorno de 1 px. O cadeado fica à esquerda do título (parte 70) */
 .cofre{margin-top:120px}
@@ -430,7 +433,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 @media (max-width:999px){
   /* celular e tablet: sem fio, os dois primeiros avisos em cima do celular, o terceiro sai */
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
-  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;max-width:360px;margin:0}
+  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:360px;margin:0}
   .aviso.a3,.fio,.no-av{display:none}
   .cel{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:340px;margin-top:26px}
   .palco figcaption{grid-row:auto;margin-top:22px}

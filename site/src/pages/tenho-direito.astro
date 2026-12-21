@@ -235,8 +235,7 @@ const leis = [
     <ul class="grade-b" role="list">
       {beneficios.map((b) => (
         <li class="regra" id={`regra-${b.id}`}>
-          <span class="r-ico" aria-hidden="true"><Desenho nome={desenhoDe[b.id] ?? "moedas"} pequeno /></span>
-          <h3>{b.nome}</h3>
+          <div class="r-cab"><span class="r-ico" aria-hidden="true"><Desenho nome={desenhoDe[b.id] ?? "moedas"} pequeno /></span><h3>{b.nome}</h3></div>
           <p>{b.regra}</p>
           <div class="c-pe">
             {b.guia && <a class="onde" href={b.guia.href}>{b.guia.nome}</a>}
@@ -361,6 +360,17 @@ const leis = [
 
   const SELO: Record<string, [string, string]> = { sim: ["pelas regras, sim", "pratica"], talvez: ["talvez", "regulamento"], nao: ["pelas regras, não", "sem_prazo"] };
 
+  // A cola do build (scripts/colar.mjs) só pega o HTML da página; o texto que entra por script passa por aqui (21/12/2026).
+  // O número fica preso à unidade ("R$ 800", "4 pessoas") e as duas últimas palavras descem juntas, pra nenhuma ficar
+  // sozinha na última linha. Par mais longo que o teto e endereço ficam como estão, igual ao build.
+  const NB = "\u00a0";
+  const cola = (s: string, teto = 22) => {
+    const t = s.replace(/R\$ (?=\d)/g, `R$${NB}`).replace(/(\d) (?=(?:anos?|m[eê]s|meses|dias?|pessoas?|benef[ií]cios?|sal[aá]rios?)(?![\p{L}\p{N}]))/gu, `$1${NB}`);
+    const m = t.match(/^([\s\S]*\S) (\S+) (\S+)$/);
+    if (!m || m[2].length + m[3].length + 1 > teto || /@|:\/\/|www\./.test(m[3])) return t;
+    return `${m[1]} ${m[2]}${NB}${m[3]}`;
+  };
+
   // Monta os cartões de uma lista de avaliações (do aparelho ou, no cofre, do agente) dentro de `alvo`. O desenho e o
   // guia de cada benefício vêm do cartão da regra, que já está na página.
   function mostrar(avaliacoes: Pick<Avaliacao, "id" | "nome" | "resultado" | "motivos" | "fonte">[], alvo: HTMLElement) {
@@ -368,7 +378,7 @@ const leis = [
     for (const a of avaliacoes) {
       const li = modelo.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
       const regra = document.getElementById(`regra-${a.id}`);
-      li.querySelector("h3")!.textContent = a.nome;
+      li.querySelector("h3")!.textContent = cola(a.nome, 16);
       const ico = li.querySelector(".r-ico")!;
       const icoRegra = regra?.querySelector(".r-ico");
       if (icoRegra) ico.innerHTML = icoRegra.innerHTML; else ico.remove();
@@ -376,7 +386,7 @@ const leis = [
       const selo = li.querySelector(".selo")!; selo.textContent = rot; selo.classList.add(cls);
       li.classList.add(`r-${a.resultado}`);
       const ul = li.querySelector(".c-motivos")!;
-      for (const m of a.motivos) { const x = document.createElement("li"); x.textContent = m; ul.append(x); }
+      for (const m of a.motivos) { const x = document.createElement("li"); x.textContent = cola(m); ul.append(x); }
       const g = regra?.querySelector<HTMLAnchorElement>(".onde");
       const onde = li.querySelector<HTMLAnchorElement>(".onde")!;
       if (g) { onde.href = g.href; onde.querySelector(".onde-t")!.textContent = g.textContent!.trim(); } else onde.remove();
@@ -435,7 +445,27 @@ const leis = [
     const n = Number(v), min = Number(li.dataset.min), max = Number(li.dataset.max);
     return Number.isInteger(n) && n >= min && n <= max ? null : `Escreva um número de ${min} a ${max}.`;
   };
-  const avisa = (msg: string | null) => { erro.textContent = msg ?? ""; erro.hidden = !msg; };
+  // O aviso fica ligado à pergunta que falta (21/12/2026): o campo ganha a borda âmbar, aria-invalid e aria-describedby,
+  // e o foco volta pra ele. Nas de escolher, o grupo é descrito pelo aviso e o foco vai pra primeira resposta.
+  // O aviso geral ("Confira os números") vem sem pergunta e não marca nenhum campo.
+  const avisa = (msg: string | null, i?: number) => {
+    erro.textContent = msg ?? "";
+    erro.hidden = !msg;
+    form.querySelectorAll(".com-erro").forEach((c) => c.classList.remove("com-erro"));
+    form.querySelectorAll("[aria-invalid], .pg[aria-describedby]").forEach((x) => { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); });
+    if (!msg || i == null) return;
+    const li = passos[i];
+    const campo = li.querySelector<HTMLInputElement>("input:not([type=radio])");
+    if (campo) {
+      campo.setAttribute("aria-invalid", "true");
+      campo.setAttribute("aria-describedby", "td-erro");
+      campo.closest(".campo")?.classList.add("com-erro");
+      campo.focus({ preventScroll: true });
+    } else {
+      li.setAttribute("aria-describedby", "td-erro");
+      li.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+    }
+  };
 
   // a linha anda até a pergunta da vez (1 de 6 já mostra um pedaço) e o ponto pousa na ponta
   function andaLinha(anima: boolean) {
@@ -467,7 +497,7 @@ const leis = [
   }
   const avanca = () => {
     const m = falta(atual);
-    if (m) { avisa(m); return; }
+    if (m) { avisa(m, atual); return; }
     if (doResumo || atual === passos.length - 1) enviar(); else ir(atual + 1);
   };
 
@@ -512,6 +542,10 @@ const leis = [
     campo.value = String(campo.value.trim() === "" || !Number.isFinite(v) ? min : Math.max(min, Math.min(max, Math.round(v) + Number(b.dataset.passo))));
     avisa(null);
   }));
+  // tocar em qualquer ponto da caixa do campo (no "R$", no "pessoas", no vão) abre o teclado do campo
+  form.querySelectorAll<HTMLElement>(".campo").forEach((c) => c.addEventListener("click", (ev) => {
+    if ((ev.target as HTMLElement).tagName !== "INPUT") c.querySelector("input")?.focus();
+  }));
   ir(0, false);
 
   const real = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -537,16 +571,21 @@ const leis = [
 
   function enviar() {
     const primeira = passos.findIndex((_, i) => falta(i));
-    if (primeira >= 0) { doResumo = false; modoResumo(false); ir(primeira); avisa(falta(primeira)); return; }
+    if (primeira >= 0) { doResumo = false; modoResumo(false); ir(primeira); avisa(falta(primeira), primeira); return; }
     const r = ler();
     const invalido = validar(r);
     if (invalido) { avisa("Confira os números: a renda em reais, as pessoas da casa e a idade."); return; }
     avisa(null);
     const avaliacoes = avaliar(regras as never, r);
     mostrar(avaliacoes, lista);
+    // só o que não deu zero ("3 dizem sim e 2 dizem não", nunca "0 dizem talvez"); "benefício" vai na primeira parte
     const n = (x: string) => avaliacoes.filter((a) => a.resultado === x).length;
-    const fr = (k: number, s: string, p: string) => `${k} ${k === 1 ? s : p}`;
-    resumo.textContent = `Pelas regras, ${fr(n("sim"), "benefício diz sim", "benefícios dizem sim")}, ${fr(n("talvez"), "diz talvez", "dizem talvez")} e ${fr(n("nao"), "diz não", "dizem não")}.`;
+    const partes = ([["sim", "sim"], ["talvez", "talvez"], ["nao", "não"]] as const)
+      .map(([k, palavra]) => [n(k), palavra] as const)
+      .filter(([q]) => q > 0)
+      .map(([q, palavra], i) => `${q}${NB}${i === 0 ? (q === 1 ? "benefício " : "benefícios ") : ""}${q === 1 ? "diz" : "dizem"} ${palavra}`);
+    const junta = partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e ${partes[partes.length - 1]}` : partes[0] ?? "";
+    resumo.textContent = cola(`Pelas regras, ${junta}.`);
     preencheResumo(r);
     doResumo = false;
     modoResumo(true);
@@ -603,10 +642,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .td-topo{padding-top:64px;padding-bottom:104px}
 .topo-txt{text-align:center}
 .topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
-.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px auto 0;line-height:1.5;text-wrap:balance;max-width:760px}
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
 /* a volta de quem já guardou (21/12/2026): uma linha discreta, pra não competir com os dois botões */
-.td-volta{margin:20px 0 0;text-align:center;font-size:16px;color:var(--tinta-2)}
+.topo-txt > .td-volta{margin:20px 0 0;text-align:center;font-size:16px;color:var(--tinta-2)}
 .td-volta a{color:var(--no);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:40px auto auto 1fr auto;column-gap:var(--vao)}
 .cel{grid-column:2;grid-row:1/5;position:relative;z-index:1}
@@ -661,7 +700,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .pg-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:36px 44px 40px;scroll-margin-top:96px}
 .pg-caixa [hidden]{display:none!important}
 /* botão com cara de link: Voltar e Mudar */
-.lk{background:none;border:0;padding:10px 0;margin:-10px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
+.lk{background:none;border:0;padding:12px 0;margin:-12px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
 .lk:hover{color:var(--tinta);text-decoration-thickness:2.5px}
 .lk:focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:4px}
 /* o alto: Voltar à esquerda, a conta à direita, e a linha reta que anda com o ponto azul na ponta */
@@ -685,11 +724,14 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .um-a-um .pg{display:block;padding:0;border:0}
 .um-a-um .pg .marcador{display:none}
 .um-a-um .pg h3{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.02em!important;line-height:1.22}
-.campo{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
-.campo:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.campo{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);cursor:text;transition:border-color .15s,box-shadow .15s}
+/* o halo do foco em no-claro-2: o no-claro quase sumia sobre a caixa fosca */
+.campo:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro-2)}
+.campo.com-erro{border-color:var(--ambar-texto)}
+.campo.com-erro:focus-within{box-shadow:0 0 0 4px var(--ambar-claro)}
 .campo span{font-weight:600;color:var(--tinta-2);font-size:18px}
 .campo input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:22px;font-variant-numeric:tabular-nums;color:var(--tinta);padding:14px 0}
-.campo input::placeholder{color:#8A8E97}
+.campo input::placeholder{color:var(--fraco)}
 .campo input::-webkit-outer-spin-button,.campo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .campo input[type=number]{-moz-appearance:textfield}
 .dinheiro{max-width:340px}
@@ -730,7 +772,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .rs-pp .rs-v{color:var(--no-escuro)}
 .rs-nota{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 
-/* resultado e regras em grade de 2, como "Tudo o que o app faz"; o último cartão sozinho ocupa a linha */
+/* resultado e regras em grade de 2, como "Tudo o que o app faz"; o quinto cartão fica do tamanho dos outros, à esquerda
+   (21/12/2026: esticado na linha toda ele media 952 px contra 466 dos outros; regra do último item da grade) */
 .td-res{margin-top:96px;scroll-margin-top:96px}
 .td-res h2:focus{outline:none}
 .res-resumo{margin:14px 0 0;font-size:19px;color:var(--tinta-2)}
@@ -738,7 +781,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .faixa{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding:16px 22px;background:var(--fosco);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .grade-b{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.grade-b > :global(li:last-child:nth-child(odd)){grid-column:1/-1}
 .td-res > .botao{margin-top:28px}
 :global(.cartao),.regra{display:flex;flex-direction:column;padding:28px 30px 24px;border:1px solid var(--linha);border-radius:22px;background:var(--papel);scroll-margin-top:96px}
 .regra{background:var(--fosco)}
@@ -746,8 +788,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 :global(.cartao.r-sim){border-color:#BfE3D2}
 :global(.cartao h3),.regra h3{font-size:clamp(20px,1.8vw,23px);letter-spacing:-.02em!important;line-height:1.2;margin:0}
 .regra > p{margin:10px 0 0;font-size:16.5px;line-height:1.6;color:var(--tinta-2)}
-.r-ico,:global(.cartao .r-ico){width:48px;height:48px;border-radius:14px;background:var(--papel);border:1px solid var(--linha);display:grid;place-items:center;margin-bottom:16px}
-:global(.cartao .r-ico){background:var(--fosco);margin:0}
+/* cartão das regras (fosco): o desenho direto no cinza, à esquerda do nome, sem quadrado branco (regra das faixas fosco,
+   DESIGN.md seção 7). Cartão do resultado (papel): o desenho num quadro fosco, como em "Escolha o momento" */
+.r-cab{display:flex;align-items:center;gap:14px}
+.regra .r-ico{flex:none;display:grid;place-items:center}
+.regra .r-ico :global(svg){width:32px;height:32px}
+:global(.cartao .r-ico){width:48px;height:48px;border-radius:14px;background:var(--fosco);border:1px solid var(--linha);display:grid;place-items:center}
 :global(.cartao .r-ico svg){width:28px;height:28px}
 :global(.c-cab){display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:6px;align-items:center}
 :global(.c-cab .r-ico){grid-row:1/3}
@@ -755,8 +801,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 :global(.c-motivos){margin:16px 0 0;padding:0 0 0 20px;font-size:16.5px;line-height:1.6;color:var(--tinta-2);list-style:disc}
 :global(.c-motivos li::marker){color:var(--no)}
 :global(.c-motivos li + li){margin-top:6px}
-:global(.c-pe){margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
-:global(.c-pe)::before{content:"";flex:1 0 100%;height:1px;background:var(--linha);margin-bottom:8px}
+/* o pé numa coluna: o guia em cima e "A regra e a lei" (ou a fonte) embaixo, igual em todo cartão, seja qual for o
+   tamanho do nome do guia (antes, ao lado num cartão e embaixo no outro) */
+:global(.c-pe){margin-top:auto;padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+:global(.c-pe)::before{content:"";align-self:stretch;height:1px;background:var(--linha);margin-bottom:8px}
 :global(.c-pe .onde){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
 .regra :global(.c-pe .onde){background:var(--no-claro-2)}
 :global(.c-pe .onde:hover){background:var(--no-claro-forte)}
@@ -764,7 +812,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 :global(.c-pe .fonte a){color:var(--fraco);font-weight:600}
 :global(.c-pe .fonte a:hover){color:var(--no-escuro)}
 :global(.c-pe .f-ico){display:inline-block;vertical-align:-3px;margin-right:6px;width:16px;height:16px;border-radius:50%;background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
-:global(.c-regra){font-size:14.5px;font-weight:600;color:var(--no-escuro)}
+/* área de toque de 45 px sem mudar o desenho do link */
+:global(.c-regra){display:inline-block;padding:11px 0;margin:-11px 0;font-size:14.5px;font-weight:600;color:var(--no-escuro)}
 
 .td-regras{margin-top:120px;scroll-margin-top:80px}
 .td-faq{margin-top:120px}
@@ -781,7 +830,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 .td-fecho{margin-top:120px;padding-top:96px;border-top:1px solid var(--linha);text-align:center}
 .td-fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
-.td-fecho > p{margin:20px auto 0;font-size:19px;color:var(--tinta-2);max-width:760px;text-wrap:balance}
+.td-fecho > p{margin:20px 0 0;font-size:19px;color:var(--tinta-2);text-wrap:balance}
 .fecho-cats{margin-top:40px;text-align:left}
 .fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:36px}
 
@@ -790,7 +839,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .pg-lado{position:static}
   .pg-intro{display:none}
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
-  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;max-width:360px;margin:0}
+  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:360px;margin:0}
   .aviso.a3,.fio,.no-av{display:none}
   .cel{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:340px;margin-top:26px}
   .palco figcaption{grid-row:auto;margin-top:22px}

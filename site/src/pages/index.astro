@@ -69,7 +69,7 @@ const dados = [
       <form class="h-busca" action="/guias" method="get" role="search">
         <label class="vis" for="h-q">O que aconteceu?</label>
         <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lupa} />
-        <input id="h-q" name="q" type="search" placeholder="O que aconteceu? Ex.: multa, pensão, RG" autocomplete="off" enterkeyhint="search" />
+        <input id="h-q" name="q" type="search" placeholder="Ex.: multa, pensão, RG" autocomplete="off" enterkeyhint="search" />
       </form>
       <ul class="h-atalhos" role="list" aria-label="Os mais procurados">
         {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}>{a.rotulo}</a></li>)}
@@ -123,7 +123,7 @@ const dados = [
 
     <ul class="promessas" role="list">
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="calendario" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="calendario" class="ds-grande" /><Desenho nome="calendario" pequeno class="ds-pequeno" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
           <p><span class="fr"><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas toda semana.</span> <span class="fr">Se alguma mudou, o guia é revisto e ganha data nova.</span></p>
@@ -131,7 +131,7 @@ const dados = [
         <a class="botao p-prova" href="/novidades">Veja o que mudou</a>
       </li>
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="sacola" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="sacola" class="ds-grande" /><Desenho nome="sacola" pequeno class="ds-pequeno" /></span>
         <div class="p-txt">
           <h3>Parceria sempre escrita</h3>
           <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim,</span> <span class="fr">marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
@@ -139,7 +139,7 @@ const dados = [
         <a class="botao p-prova" href="/sobre#parceria">Sobre o Acervo</a>
       </li>
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="pasta" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="pasta" class="ds-grande" /><Desenho nome="pasta" pequeno class="ds-pequeno" /></span>
         <div class="p-txt">
           <h3>Organiza, não aconselha</h3>
           <p><span class="fr">A gente mostra o caminho e aponta o órgão oficial.</span> <b class="fr">Seu caso continua sendo seu.</b></p>
@@ -328,7 +328,7 @@ const dados = [
 .h-busca input::placeholder{color:var(--fraco)}
 .h-busca input::-webkit-search-cancel-button{display:none}
 .h-atalhos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.h-atalhos a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s,background .15s}
+.h-atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s,background .15s}
 .h-atalhos a:hover{border-color:var(--no);color:var(--no-escuro);background:var(--no-claro)}
 .h-desenho{background:var(--fosco);border-radius:24px;height:clamp(360px,36vw,460px);display:grid;place-items:center}
 .h-desenho :global(svg){width:min(86%,380px);height:auto;overflow:visible}
@@ -375,6 +375,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    (o círculo à mão da seção 7, menor) preso no canto; as notas ficam numa fileira embaixo do passo, com o mesmo número */
 .trecho :global(.an-alvo){display:inline-flex;align-items:center;gap:10px;max-width:100%}
 .trecho :global(.an-alvo > :first-child){outline:1.5px solid var(--no);outline-offset:3px;border-radius:6px}
+/* com Tab, o link da fonte engrossa pro anel de 3 px dos outros links: o contorno fino de anotação escondia o foco (21/12/2026) */
+.trecho :global(.an-alvo > a:first-child:focus-visible){outline-width:3px}
 .trecho :global(.an-m){width:26px;height:26px;font-size:13.5px}
 .trecho :global(.an-m)::after{inset:-4px}
 .trecho :global(.fonte){gap:10px 8px}
@@ -446,6 +448,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .promessas li + li{border-top:1px solid var(--linha)}
 .p-quadro{width:112px;height:112px;border-radius:18px}
 .p-quadro :global(svg){width:82%}
+/* no celular o quadro tem 56 px: lá entra a versão pequena do desenho, de traço grosso (DESIGN.md seção 8, 21/12/2026) */
+.p-quadro :global(.ds-pequeno){display:none}
 .p-txt h3{font-size:20px;margin:0 0 6px}
 .p-txt p{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-2)}
 /* sem o "pretty" do navegador aqui: ele encurtava a primeira linha da terceira promessa; assim as 3 vão até o mesmo ponto
@@ -459,12 +463,18 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    guia" embaixo do cartão saiu em 19/12/2026 (parte 95, "tira esse"); a página segue ligada pelo "O que o Acervo não
    faz", pelo /sobre e pelo pé */
 .p-prova{justify-self:start;min-height:36px;padding:0 14px;gap:8px;font-size:14.5px;white-space:nowrap}
+/* o botão fica com 36 px de altura, mas o toque pega 44 (21/12/2026) */
+.p-prova{position:relative}
+.p-prova::after{content:"";position:absolute;inset:-4px 0}
 
 /* chamada pro app: components/BlocoApp.astro (o mesmo bloco fecha o guia desde 05/12/2026) */
 
 /* entre 900 e 1180 px a coluna do título estreita: os 4 atalhos em 2 por 2, nenhum sozinho */
 @media (min-width:900px) and (max-width:1180px){
   .h-atalhos{display:grid;grid-template-columns:repeat(2,max-content)}
+  /* cada atalho na largura da coluna, pra as bordas direitas alinharem (21/12/2026) */
+  .h-atalhos li{display:flex}
+  .h-atalhos a{flex:1}
 }
 /* até 1119 px a frase mais longa não cabe ao lado do botão: o botão desce pra baixo do texto, igual nas 3 */
 @media (max-width:1119px){
@@ -493,9 +503,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .trecho{margin-bottom:64px}
   .promessas{padding:4px 20px}
   .promessas{grid-template-columns:minmax(0,1fr)}
-  .promessas li{row-gap:14px;padding:24px 0}
-  .p-quadro{width:84px;height:84px;grid-row:auto}
-  .p-txt,.promessas .p-prova{grid-column:1}
+  /* o desenho de 56 px à esquerda do título, no meio da altura dele (21/12/2026; antes o quadro de 84 px ficava em cima
+     do título); a frase e o botão voltam pra largura toda */
+  .promessas li{grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:14px;padding:24px 0}
+  .p-quadro{width:56px;height:56px;border-radius:12px;grid-column:1;grid-row:1;align-self:center}
+  .p-txt{display:contents}
+  .p-quadro :global(.ds-grande){display:none}
+  .p-quadro :global(.ds-pequeno){display:block}
+  .p-txt h3{grid-column:2;grid-row:1;align-self:center;margin:0}
+  .p-txt p,.promessas .p-prova{grid-column:1/-1}
   .p-txt p{font-size:16.5px}
 }
 </style>

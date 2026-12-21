@@ -27,7 +27,7 @@ const ano = new Date().getFullYear();
     </div>
   </div>
   <div class="miolo fim">
-    <p>Conteúdo dos guias sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar e adaptar, citando o Acervo e mantendo a mesma licença. Lei e norma oficial não têm dono. © {ano} Acervo.</p>
+    <p>Conteúdo dos guias sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar e adaptar, citando o Acervo e mantendo a mesma licença. Lei e norma oficial não têm dono. ©&nbsp;{ano}&nbsp;Acervo.</p>
   </div>
 </footer>
 <style>
@@ -38,7 +38,11 @@ h2{font-size:14px;font-weight:700;letter-spacing:0;margin-bottom:12px}
 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 a{color:var(--fraco);text-decoration:none}
 a:hover{color:var(--no-escuro);text-decoration:underline}
-.fim{margin-top:40px;padding-top:20px;border-top:1px solid var(--linha)}
+/* no toque, cada link do rodapé com 43 px de altura; só os da lista, não o da licença (21/12/2026) */
+@media (pointer:coarse){ul{gap:0} ul a{display:block;padding:12px 0}}
+/* a linha da licença na borda do conteúdo: no .fim ela pegava o respiro lateral do miolo e passava 24 px (21/12/2026) */
+.fim{margin-top:40px}
+.fim p{padding-top:20px;border-top:1px solid var(--linha)}
 .fim p{color:var(--fraco);font-size:13.5px;margin:0} /* texto em fraco: o fraco-mais (#7A7D85) reprova como texto (DESIGN.md seção 2) */
 .fim a{text-decoration:underline}
 @media (min-width:861px){.so-estreito{display:none}}

@@ -43,7 +43,7 @@ const { noGuia = false } = Astro.props;
 .appb-lista li{display:grid;grid-template-columns:8px minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 2;column-gap:10px;row-gap:0}
 .appb-lista li + li{border-left:1px solid var(--linha);padding-left:24px}
 .appb-lista li::before{content:"";grid-row:1/span 2;width:8px;height:8px;border-radius:50%;background:var(--no);margin-top:9px}
-.appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
 .appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 @media (max-width:899px){
   .appb{padding:32px 22px}
@@ -56,4 +56,6 @@ const { noGuia = false } = Astro.props;
   .appb-lista li + li{border-left:0;padding-left:0;border-top:1px solid var(--linha)}
   .appb-inicio{margin-top:96px}
 }
+/* no celular o botão na largura toda, igual ao do "Tenho direito?" na faixa de cima (mesmo ponto de troca, 720 px; 21/12/2026) */
+@media (max-width:720px){.appb-txt :global(.botao){width:100%;justify-content:center}}
 </style>

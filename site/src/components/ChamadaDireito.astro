@@ -31,12 +31,17 @@ const { noGuia = false } = Astro.props as { noGuia?: boolean };
 .cd-q :global(svg){width:128%;margin:-14%;max-width:none}
 .cd h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
 .cd p{margin:14px 0 22px;font-size:18px;color:var(--tinta-2)}
+/* celular (21/12/2026): as moedas em 64 px à esquerda do título, no meio da altura dele, como o celular do bloco do
+   app logo abaixo; a frase e o botão na largura toda (antes as moedas ficavam soltas em cima do título) */
 @media (max-width:720px){
   .cd{margin-top:80px}
   .cd.cd-guia{margin-top:64px}
-  .cd-caixa{grid-template-columns:1fr;gap:20px;padding:28px 22px}
-  .cd-q{width:104px;height:104px;margin:-8px 0 -8px -10px}
+  .cd-caixa{grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:0;padding:28px 22px}
+  .cd-txt{display:contents}
+  .cd-q{grid-column:1;grid-row:1;width:64px;height:64px;margin:-6px 0}
   .cd-q :global(svg){width:100%;margin:0}
-  .cd .botao{width:100%;justify-content:center}
+  .cd h2{grid-column:2;grid-row:1;align-self:center}
+  .cd p{grid-column:1/-1;margin:16px 0 22px}
+  .cd .botao{grid-column:1/-1;width:100%;justify-content:center}
 }
 </style>
