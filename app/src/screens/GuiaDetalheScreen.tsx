@@ -21,7 +21,9 @@ type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 // Guia em cartões (DESIGN.md seção 7, M2, tela final aprovada em 01/12/2026):
 // no topo, "1 de 8 feitos", o dia do evento e uma barra de 6 px; um cartão
 // por passo, na ordem do tempo, com o prazo em número grande à esquerda; o
-// passo de agora em contorno azul e o feito a 60%. Cada cartão abre e fecha
+// passo de agora em contorno azul e o feito mais quieto (número do prazo em
+// `fraco`, título em `tinta2`; até 21/12/2026 o cartão inteiro ia a 60% e
+// cinco textos caíam abaixo de 4,5:1, parte 111). Cada cartão abre e fecha
 // o texto da lei (auditoria, P15: só o essencial à vista, um por vez).
 // "Marcar feito" e "Desmarcar" em todo passo: o com prazo conclui ou reabre a
 // pendência; o sem prazo vai na tabela passos_feitos (app/src/logic/passoFeito.ts).
@@ -135,12 +137,14 @@ export function GuiaDetalheScreen({ route }: Props) {
           return (
             <View
               key={passo.id}
-              style={[styles.cartao, estreito && styles.cartaoEstreito, ehAgora && styles.cartaoAgora, feito && styles.cartaoFeito]}
+              style={[styles.cartao, estreito && styles.cartaoEstreito, ehAgora && styles.cartaoAgora]}
             >
               <View style={[styles.prazo, estreito && styles.prazoEstreito, ehAgora && styles.prazoAgora]}>
                 {bloco ? (
                   <>
-                    <Text style={[styles.prazoNumero, ehAgora && { color: cor.noEscuro }]}>{bloco.numero}</Text>
+                    <Text style={[styles.prazoNumero, ehAgora && { color: cor.noEscuro }, feito && styles.prazoNumeroFeito]}>
+                      {bloco.numero}
+                    </Text>
                     <Text style={[styles.prazoUnidade, ehAgora && { color: cor.noEscuro }]}>{bloco.unidade}</Text>
                   </>
                 ) : (
@@ -151,7 +155,9 @@ export function GuiaDetalheScreen({ route }: Props) {
                 )}
               </View>
               <View style={styles.cartaoCorpo}>
-                <Text style={styles.passoTitulo}>{semViuva(hifenQueNaoQuebra(passo.titulo))}</Text>
+                <Text style={[styles.passoTitulo, feito && styles.passoTituloFeito]}>
+                  {semViuva(hifenQueNaoQuebra(passo.titulo))}
+                </Text>
                 {frase ? <Text style={[styles.frase, pend && !feito && estado !== 'feito' && styles.fraseData]}>{frase}</Text> : null}
                 <View style={styles.selo}>
                   <BadgeTipoPrazo tipo={passo.tipoPrazo} />
@@ -273,7 +279,6 @@ const styles = StyleSheet.create({
   },
   cartaoEstreito: { gap: 10 },
   cartaoAgora: { borderWidth: 1.5, borderColor: cor.no },
-  cartaoFeito: { opacity: 0.6 },
   prazo: {
     width: 62,
     minHeight: 58,
@@ -287,10 +292,15 @@ const styles = StyleSheet.create({
   prazoEstreito: { width: 54 },
   prazoAgora: { backgroundColor: cor.noClaro },
   prazoNumero: { fontSize: 26, lineHeight: 28, fontFamily: fonte.titulo, color: cor.tinta, fontVariant: ['tabular-nums'] },
+  // Passo feito: sem opacidade no cartão (com 60%, "sem prazo", a fonte e os
+  // botões caíam de 2,5 a 3,6:1). O número vai pro `fraco` da unidade e o
+  // título pro `tinta2`; tudo segue acima de 4,5:1.
+  prazoNumeroFeito: { color: cor.fraco },
   prazoUnidade: { fontSize: 11, fontFamily: fonte.medio, color: cor.fraco },
   prazoSem: { fontSize: 11, lineHeight: 14, fontFamily: fonte.semiNegrito, color: cor.fraco, textAlign: 'center' },
   cartaoCorpo: { flex: 1, gap: 3 },
   passoTitulo: { fontSize: 15, fontFamily: fonte.negrito, color: cor.tinta, lineHeight: 20 },
+  passoTituloFeito: { color: cor.tinta2 },
   frase: { fontSize: 13, fontFamily: fonte.regular, color: cor.tinta2, lineHeight: 18 },
   fraseData: { fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
   selo: { flexDirection: 'row', marginTop: 3 },

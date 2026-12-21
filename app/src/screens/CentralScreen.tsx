@@ -145,13 +145,16 @@ export function CentralScreen() {
                   aoTocar={() => navigation.navigate('Guias')}
                 />
               ) : (
+                // O botão abre a mesma folha do + ("O que aconteceu?"), que é o
+                // que a frase pede (21/12/2026, parte 111): eram 4 toques até o
+                // primeiro prazo pelo "Abrir os guias", agora são 3.
                 <TelaVazia
                   desenho="calendario"
                   tamanhoDesenho={140}
                   titulo="Nada pendente ainda."
                   frase="Marque o que aconteceu num guia por evento e os prazos aparecem aqui, com a data de cada um."
-                  acao="Abrir os guias"
-                  aoTocar={() => navigation.navigate('Guias')}
+                  acao="Marcar o que aconteceu"
+                  aoTocar={() => navigation.navigate('OQueAconteceu')}
                 />
               )}
             </View>

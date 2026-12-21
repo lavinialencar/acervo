@@ -5,7 +5,6 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { semViuva } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
-import { IconeFora } from './Icones';
 import { marcaAberta } from '../navigation/PilhaDividida';
 
 // Lista agrupada do app (DESIGN.md seção 7): a da aba Acervo (17/12/2026,
@@ -14,9 +13,11 @@ import { marcaAberta } from '../navigation/PilhaDividida';
 // do nome e o valor de agora à direita.
 //
 // O que vem na ponta direita (17/12/2026, parte 87, revisão do impeccable):
-// a seta "›" só quando o toque abre outra tela do app, como no iPhone; a
-// seta pra fora quando o toque sai do app (abre o navegador); e nada quando a
-// linha faz a ação ali mesmo (baixa o arquivo, importa, apaga).
+// a seta "›" só quando o toque abre outra tela do app, como no iPhone; nada
+// quando a linha faz a ação ali mesmo (baixa o arquivo, importa, apaga). A
+// linha que sai do app (abre o navegador) também vai sem nada desde 21/12/2026
+// (parte 111, "nenhum botão leva seta"): a seta pra fora saiu, e o "fora" só
+// diz ao leitor de tela que ela é um link.
 export type Indicador = 'tela' | 'fora' | 'nenhum';
 
 // Título do grupo em Rubik 600 18 px e caixa normal (nunca o rótulo miúdo em
@@ -71,7 +72,6 @@ export function Linha({
       </View>
       {valor ? <Text style={estilos.linhaValor}>{valor}</Text> : null}
       {ponta === 'tela' ? <Text style={estilos.linhaSeta}>›</Text> : null}
-      {ponta === 'fora' ? <IconeFora corTraco={cor.fraco} tamanho={18} /> : null}
     </>
   );
   const fio = !primeira && estilos.linhaComFio;

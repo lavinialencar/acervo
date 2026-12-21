@@ -9,7 +9,7 @@ import { SYNC_NO_AR } from '../sync/clienteSync';
 import { NomeDesenho } from '../components/desenhosGerados';
 import { semViuva } from '../logic/texto';
 import { ehComputador } from '../logic/computador';
-import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '../theme/tokens';
 
 // Primeira abertura (mapa de navegação, 24/11/2026: "hoje cai direto numa
 // Central vazia, sem explicar nada"). 3 passos, sem conta, sem permissão
@@ -162,10 +162,13 @@ const estiloCapa = StyleSheet.create({
   acoesLargas: { paddingHorizontal: 0, paddingTop: 32, maxWidth: 400, alignSelf: 'flex-start' },
   linkLargo: { alignItems: 'flex-start' },
   peLargo: { textAlign: 'left', marginTop: 4 },
-  botaoCheio: { minHeight: 52, borderRadius: 999, backgroundColor: cor.no, alignItems: 'center', justifyContent: 'center' },
+  // Cantos de 12, os de todo botão do app (DESIGN.md seção 6). Até 21/12/2026
+  // eram uma pílula (999), o único botão nesse formato, e o Começar do último
+  // passo mudava de forma no lugar do Continuar (parte 111).
+  botaoCheio: { minHeight: 52, borderRadius: raio.botao, backgroundColor: cor.no, alignItems: 'center', justifyContent: 'center' },
   botaoCheioApertado: { backgroundColor: cor.noEscuro },
   botaoCheioTexto: { color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 16 },
-  botaoClaro: { minHeight: 52, borderRadius: 999, backgroundColor: cor.fosco, alignItems: 'center', justifyContent: 'center' },
+  botaoClaro: { minHeight: 52, borderRadius: raio.botao, backgroundColor: cor.fosco, alignItems: 'center', justifyContent: 'center' },
   botaoClaroTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 16 },
   ultimo: { position: 'absolute', right: 14, top: -9, backgroundColor: cor.no, color: cor.papel, fontFamily: fonte.semiNegrito, fontSize: 11, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, overflow: 'hidden' },
   // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 36).
