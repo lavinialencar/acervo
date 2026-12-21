@@ -9,16 +9,16 @@
 - **Subtítulo (App Store, até 30 caracteres):** Vencimento, certidão, rescisão (30/30), desde 29/11/2026. Sai "Multas, leis e certidões": em "multas" o topo da busca é de apps fortes do ramo; em "vencimento de documentos" o topo tem apps com 0 a 4 avaliações. Não repete palavra do título.
 - **Categoria sugerida:** Produtividade (App Store) / Produtividade (Google Play)
 
-## Preço (decisão final de 29/11/2026)
+## Preço (decisão dela de 21/12/2026)
 
-- **Assinatura mensal de sincronização:** R$ 12,97.
-- **Assinatura anual:** R$ 99,90 (12 meses no mensal dão R$ 155,64; quem assina o ano economiza uns 36%).
+- **Assinatura mensal de sincronização:** R$ 9,97.
+- **Assinatura anual:** R$ 97 (12 meses no mensal dão R$ 119,64; quem assina o ano economiza uns 19%).
 - **Vitalício (pagamento único, sincronização pra sempre):** R$ 197 (cerca de 2 anos do anual).
 - **Desconto em data forte** (Ano Novo, Black Friday) por cima do anual ou do vitalício, nunca um preço novo de tabela.
 - **Plano família:** próximo degrau, sem preço ainda.
 - O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga.
-- **Por que esses:** na App Store do Brasil, todo app parecido tem plano anual; o mensal vai de R$ 7,90 a R$ 15,99, o anual de R$ 32,99 a R$ 129,90 e o vitalício até R$ 149,90. O anual de R$ 99,90 fica no meio do mercado.
-- **Histórico:** R$ 10/mês e R$ 149 vitalício (22/11/2026); depois R$ 129/ano e R$ 297 vitalício (29/11/2026, de manhã), trocados no mesmo dia por estes, decisão dela ("Vale 99,90 e 197").
+- **Por que esses:** na App Store do Brasil, todo app parecido tem plano anual; o mensal vai de R$ 7,90 a R$ 15,99, o anual de R$ 32,99 a R$ 129,90 e o vitalício até R$ 149,90. O anual de R$ 97 fica no meio do mercado.
+- **Histórico:** R$ 10/mês e R$ 149 vitalício (22/11/2026); depois R$ 129/ano e R$ 297 vitalício (29/11/2026, de manhã), trocados no mesmo dia por R$ 12,97/mês, R$ 99,90/ano e R$ 197 ("Vale 99,90 e 197"); em 21/12/2026, mensal e anual baixaram pra R$ 9,97 e R$ 97, e o vitalício ficou ("deixe o anual por 97 e a mensalidade 9,97").
 
 ## Descrição curta (Google Play, até 80 caracteres)
 

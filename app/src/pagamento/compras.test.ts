@@ -63,13 +63,13 @@ describe('compras do sync', () => {
           pacote('LIFETIME', 'R$ 297,00'),
           pacote('WEEKLY', 'R$ 3,00'),
           pacote('ANNUAL', 'R$ 129,00'),
-          pacote('MONTHLY', 'R$ 12,97'),
+          pacote('MONTHLY', 'R$ 9,97'),
         ],
       },
     });
     const opcoes = await compras.opcoesDoSync();
     expect(opcoes.map((o) => [o.tipo, o.preco])).toEqual([
-      ['mensal', 'R$ 12,97'],
+      ['mensal', 'R$ 9,97'],
       ['anual', 'R$ 129,00'],
       ['vitalicio', 'R$ 297,00'],
     ]);
