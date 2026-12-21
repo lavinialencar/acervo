@@ -5,7 +5,7 @@
 ## O que ela decidiu
 
 1. **Um código só, sem conta e sem senha.** O código que a Hotmart entrega é o que abre o seu Acervo em qualquer aparelho.
-2. **Mensal (R$ 12,97) e anual (R$ 99,90) como assinatura da Hotmart, com renovação automática.** Vitalício (R$ 197) é pagamento único. Cancelar vale até o fim do período pago.
+2. **Mensal (R$ 9,97) e anual (R$ 97) como assinatura da Hotmart, com renovação automática.** Vitalício (R$ 197) é pagamento único. Cancelar vale até o fim do período pago.
 3. **Transparência contra a queixa de renovação não esperada:** a página de compra e o app dizem que renova sozinho, o app mostra a data da próxima cobrança e o caminho de cancelar.
 4. **6 aparelhos por código.**
 5. **90 dias de guarda** do pacote cifrado depois que o acesso acaba.
@@ -75,7 +75,7 @@
 
 ## O que é dela
 
-1. Criar na Hotmart os 3 produtos: mensal (assinatura mensal, R$ 12,97), anual (assinatura anual, R$ 99,90) e vitalício (pagamento único, R$ 197). Garantia de 7 dias. Página de obrigado apontando pra `/obrigado`. Afiliado de 40% no anual e no vitalício. Eu passo o texto de cada um, com a frase de renovação.
+1. Criar na Hotmart os 3 produtos: mensal (assinatura mensal, R$ 9,97), anual (assinatura anual, R$ 97) e vitalício (pagamento único, R$ 197). Garantia de 7 dias. Página de obrigado apontando pra `/obrigado`. Afiliado de 40% no anual e no vitalício. Eu passo o texto de cada um, com a frase de renovação.
 2. Cadastrar o aviso (webhook) com a URL do servidor e colar o token no terminal, num comando que eu deixo pronto.
 3. Dizer "publica".
 
@@ -86,8 +86,8 @@
 3. Endereço da página onde o comprador gerencia e cancela a assinatura.
 4. Taxa da Hotmart em assinatura (a conta de hoje usa a de produto: 9,9% + R$ 2,49).
 
-## Mensal: Hotmart ou Stripe (números de 29/11/2026)
+## Mensal: Hotmart ou Stripe (números de 29/11/2026, refeitos com o preço de 21/12/2026)
 
-- **Hotmart:** fica com R$ 3,77 de R$ 12,97 (29%); sobra R$ 9,20 por mês. Mesmo código, mesmo aviso, nada novo pra abrir.
+- **Hotmart:** fica com R$ 3,48 de R$ 9,97 (35%); sobra R$ 6,49 por mês. Mesmo código, mesmo aviso, nada novo pra abrir.
 - **Stripe:** a taxa de cartão no Brasil não está na página oficial (a global diz 2,9% + US$ 0,30; o Pix no Brasil, 2%). Pede conta da Lavs na Stripe e um segundo caminho de aviso no servidor.
 - **Escolha:** mensal pela Hotmart, junto com o anual ("Mensal e anual" renovam pela assinatura da Hotmart). A Stripe fica como troca futura se o volume de mensais justificar a diferença.

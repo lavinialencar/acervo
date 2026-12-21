@@ -1244,6 +1244,12 @@ Ela respondeu "Aplica todas" à lista de 26 itens das partes 108 a 110. Entraram
 
 Conferido no ar: site a 360, 390, 1000, 1181 e 1440, app a 390, 800, 1000, 1177, 1178 e 1440, sem rolagem lateral nas 120 páginas do site. iOS e Android só passaram no typecheck.
 
+## 21/12/2026, parte 112: preço novo da sincronização ("deixe o anual por 97 e a mensalidade 9,97")
+1. **Mensal R$ 9,97 e anual R$ 97.** O vitalício continua R$ 197. Antes: R$ 12,97 e R$ 99,90 (parte 19).
+2. **Conta:** 12 meses no mensal dão R$ 119,64, e quem assina o ano economiza uns 19% (eram 36%). O vitalício segue perto de 2 anos do anual.
+3. **Taxa:** pela Hotmart (9,9% + R$ 2,49), o mensal perde R$ 3,48 (35%, eram 29%) e sobram R$ 6,49; o anual perde R$ 12,09 (12,5%). Nas lojas, 15%: R$ 1,50 e R$ 14,55.
+4. **Onde mudou:** /app (pergunta "Quanto custa?" e cartão da sincronização), /privacidade, `docs/loja/` (descrição das lojas, código de acesso e lançamento). No app, o preço vem da loja; nenhum produto foi criado na Hotmart nem nas lojas ainda, então não há preço a trocar lá.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
