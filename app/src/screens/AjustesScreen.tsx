@@ -38,6 +38,9 @@ import { cor, fonte, tituloDeTela } from '../theme/tokens';
 // "›" sai das linhas que fazem a ação ali mesmo (só Sincronizar abre outra
 // tela), o Sobre ganha a seta pra fora porque abre o GitHub, o título "Sobre"
 // em cima de "Sobre o Acervo" sai, e o valor do calendário diz "por vir".
+// Desde 21/12/2026 (parte 111, "nenhum botão leva seta") a seta pra fora do
+// Sobre também saiu: fica só "Versão 0.1" à direita, e a linha continua sendo
+// um link pro leitor de tela (indicador "fora" em components/Lista.tsx).
 const NO_NAVEGADOR = Platform.OS === 'web';
 
 // "Como funciona" nos Ajustes (19/12/2026, parte 99, pedido dela "põe o Como

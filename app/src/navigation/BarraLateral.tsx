@@ -245,11 +245,14 @@ function Item({
   numero?: number;
   aoTocar: () => void;
 }) {
+  // O número só aparece quando é maior que zero (21/12/2026, parte 111): o 0
+  // em "Documentos", "Vence em breve" e "Central" ocupava a coluna sem dizer
+  // nada. O nome falado também perde o ", 0".
   return (
     <Pressable
       accessibilityRole={papel}
       aria-selected={papel === 'tab' ? Boolean(selecionado) : undefined}
-      accessibilityLabel={numero !== undefined ? `${nome}, ${numero}` : nome}
+      accessibilityLabel={numero ? `${nome}, ${numero}` : nome}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
         estilos.item,
         (hovered || pressed) && !marcado && estilos.itemSobre,
@@ -261,7 +264,7 @@ function Item({
       <Text style={[estilos.nome, marcado && estilos.nomeMarcado]} numberOfLines={1}>
         {nome}
       </Text>
-      {numero !== undefined ? <Text style={[estilos.numero, marcado && estilos.numeroMarcado]}>{numero}</Text> : null}
+      {numero ? <Text style={[estilos.numero, marcado && estilos.numeroMarcado]}>{numero}</Text> : null}
     </Pressable>
   );
 }
