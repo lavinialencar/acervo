@@ -302,7 +302,8 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    height: 40,
+    // 44 de toque: desde a parte 111 a barra também aparece em tablet (800 a 1177 px)
+    height: 44,
     paddingHorizontal: 10,
     borderRadius: 10,
     marginBottom: 2,
