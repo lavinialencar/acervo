@@ -221,6 +221,7 @@ const leis = [
   <section class="miolo td-res" id="resultado" aria-labelledby="res-t" hidden>
     <h2 id="res-t" tabindex="-1">O que as regras dizem pra sua casa</h2>
     <p class="res-resumo" id="res-resumo"></p>
+    <p class="res-exemplo" id="res-exemplo" hidden>Respostas de exemplo: uma família de 4 pessoas com R$ 800 por mês. Pra usar as da sua casa, toque em "Mudar".</p>
     <p class="faixa"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(icAviso)} /><span><b>Estimativa pelas regras da lei.</b> Quem decide é o órgão do benefício, olhando o cadastro da família.</span></p>
     <ul class="grade-b" id="res-lista" role="list"></ul>
     <a class="botao" href="#pg-resumo" id="res-mudar">Mudar as respostas</a>
@@ -532,6 +533,7 @@ const leis = [
   // "Resultado visto" (DECISOES parte 105): um POST vazio quando o resultado aparece, uma vez por abertura da página.
   // Vai sem corpo, então nem as respostas nem o resultado saem daqui; "Mudar" e "Ver o resultado" de novo não somam.
   let contou = false;
+  let exemplo = false; // aberta pelo link de exemplo: o resultado de exemplo não soma no "Resultado visto"
 
   function enviar() {
     const primeira = passos.findIndex((_, i) => falta(i));
@@ -550,7 +552,7 @@ const leis = [
     modoResumo(true);
     andaLinha(false);
     secao.hidden = false;
-    if (!contou) {
+    if (!contou && !exemplo) {
       contou = true;
       fetch("/api/tenho-direito/visto", { method: "POST", keepalive: true }).catch(() => {});
     }
@@ -566,10 +568,27 @@ const leis = [
   quadroResumo.addEventListener("click", (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>(".rs-mudar");
     if (!b) return;
+    if (exemplo) { exemplo = false; document.getElementById("res-exemplo")!.hidden = true; }
     doResumo = true;
     modoResumo(false);
     ir(Number(b.dataset.i));
   });
+
+  // Link de exemplo (21/12/2026): /tenho-direito?exemplo abre com as respostas do README (uma família de 4 com R$ 800)
+  // e o resultado já na tela, pra quem avalia sem ler português. Não soma no "Resultado visto"; o primeiro "Mudar" tira
+  // o aviso de exemplo e, a partir daí, a página conta como qualquer outra abertura.
+  if (new URLSearchParams(location.search).has("exemplo")) {
+    const campo = (nome: string) => form.querySelector<HTMLInputElement>(`input[name="${nome}"]:not([type="radio"])`);
+    const marca = (nome: string, valor: string) => { const i = form.querySelector<HTMLInputElement>(`input[name="${nome}"][value="${valor}"]`); if (i) i.checked = true; };
+    const renda = campo("renda_casa_centavos"), pessoas = campo("pessoas"), idade = campo("idade");
+    if (renda && pessoas && idade) {
+      renda.value = "800,00"; pessoas.value = "4"; idade.value = "34";
+      marca("deficiencia", "false"); marca("cadunico", "sim"); marca("bpc_na_casa", "false");
+      exemplo = true;
+      enviar();
+      document.getElementById("res-exemplo")!.hidden = false;
+    }
+  }
 
   // o cofre usa o mesmo cartão pra mostrar o que o agente conferiu
   (window as unknown as { tenhoDireito: unknown }).tenhoDireito = { mostrar };
@@ -715,6 +734,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .td-res{margin-top:96px;scroll-margin-top:96px}
 .td-res h2:focus{outline:none}
 .res-resumo{margin:14px 0 0;font-size:19px;color:var(--tinta-2)}
+.res-exemplo{margin:10px 0 0;font-size:16px;color:var(--tinta-2);text-wrap:pretty}
 .faixa{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding:16px 22px;background:var(--fosco);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .grade-b{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
