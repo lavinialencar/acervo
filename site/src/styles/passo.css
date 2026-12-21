@@ -30,7 +30,12 @@
 .p-tab thead th,.p-tab tbody tr:not(:last-child) > *{border-bottom:1px solid var(--linha)}
 .p-tab tbody tr:last-child > *{padding-bottom:0}
 /* no celular o corpo do passo vira parte da grade do cartão (display:contents, mais abaixo): a tabela ocupa a largura toda */
-@media (max-width:640px){.p-tab{grid-column:1/-1;margin-top:14px;font-size:15.5px}}
+@media (max-width:640px){.p-tab{grid-column:1/-1;margin-top:14px;font-size:15.5px}
+  /* no celular o valor pode quebrar linha: com nowrap, "Dia Nacional de Zumbi e da Consciência Negra" (feriados 2027)
+     empurrava a página 159 px pro lado a 390 px (21/12/2026). Valor curto continua numa linha só, porque cabe;
+     palavra longa ("Confraternização") hifeniza a 320 px em vez de vazar */
+  .p-tab td{white-space:normal;hyphens:auto}}
+@media (max-width:360px){.p-tab th,.p-tab td{padding-right:12px}}
 /* a linha complementar embaixo do texto, separada por um fio reto de 1 px: "Onde fazer", a fonte lida e a data,
    lado a lado com divisória; o que não couber desce um nível (pedido dela em 04/12/2026, DECISOES.md parte 61) */
 .p-pe{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
