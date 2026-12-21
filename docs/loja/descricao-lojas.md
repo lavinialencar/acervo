@@ -9,16 +9,22 @@
 - **Subtítulo (App Store, até 30 caracteres):** Vencimento, certidão, rescisão (30/30), desde 29/11/2026. Sai "Multas, leis e certidões": em "multas" o topo da busca é de apps fortes do ramo; em "vencimento de documentos" o topo tem apps com 0 a 4 avaliações. Não repete palavra do título.
 - **Categoria sugerida:** Produtividade (App Store) / Produtividade (Google Play)
 
-## Preço (decisão dela de 21/12/2026)
+## Preço (decisões dela de 21/12/2026)
 
-- **Assinatura mensal de sincronização:** R$ 9,97.
-- **Assinatura anual:** R$ 97 (12 meses no mensal dão R$ 119,64; quem assina o ano economiza uns 19%).
-- **Vitalício (pagamento único, sincronização pra sempre):** R$ 197 (cerca de 2 anos do anual).
+Dois tamanhos de sincronização (`DECISOES.md`, parte 116). Perfil de pessoa e de pet não conta: a pessoa cadastra quantos quiser, de graça. O servidor confere aparelhos, porque o Acervo não tem conta nem login.
+
+| Tamanho | Mensal | Anual | Vitalício (pagamento único) |
+|---|---|---|---|
+| Até 4 pessoas, 6 aparelhos | R$ 9,97 | R$ 97 | R$ 197 |
+| Até 10 pessoas, 15 aparelhos | R$ 14,97 | R$ 147 | R$ 297 |
+
+- **Anual:** 12 meses no mensal dão R$ 119,64 e R$ 179,64; quem assina o ano economiza uns 19% e 18%.
+- **Vitalício:** cerca de 2 anos do anual, nos dois tamanhos.
+- **Quem precisa de mais** passa pro tamanho de cima.
 - **Desconto em data forte** (Ano Novo, Black Friday) por cima do anual ou do vitalício, nunca um preço novo de tabela.
-- **Plano família:** próximo degrau, sem preço ainda.
 - O app local continua grátis e funcional pra sempre sem pagar nada; só a sincronização entre aparelhos é paga.
 - **Por que esses:** na App Store do Brasil, todo app parecido tem plano anual; o mensal vai de R$ 7,90 a R$ 15,99, o anual de R$ 32,99 a R$ 129,90 e o vitalício até R$ 149,90. O anual de R$ 97 fica no meio do mercado.
-- **Histórico:** R$ 10/mês e R$ 149 vitalício (22/11/2026); depois R$ 129/ano e R$ 297 vitalício (29/11/2026, de manhã), trocados no mesmo dia por R$ 12,97/mês, R$ 99,90/ano e R$ 197 ("Vale 99,90 e 197"); em 21/12/2026, mensal e anual baixaram pra R$ 9,97 e R$ 97, e o vitalício ficou ("deixe o anual por 97 e a mensalidade 9,97").
+- **Histórico:** R$ 10/mês e R$ 149 vitalício (22/11/2026); depois R$ 129/ano e R$ 297 vitalício (29/11/2026, de manhã), trocados no mesmo dia por R$ 12,97/mês, R$ 99,90/ano e R$ 197 ("Vale 99,90 e 197"); em 21/12/2026, mensal e anual baixaram pra R$ 9,97 e R$ 97, e o vitalício ficou ("deixe o anual por 97 e a mensalidade 9,97"); no mesmo dia, à noite, entrou o segundo tamanho, pra até 10 pessoas em 15 aparelhos, a R$ 14,97, R$ 147 e R$ 297 ("4 pessoas e 6 aparelhos [...] pode ser 10 pessoas e 15 aparelhos").
 
 ## Descrição curta (Google Play, até 80 caracteres)
 

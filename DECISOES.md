@@ -1282,6 +1282,18 @@ Pedido dela de 21/12, passado pela sessão do app ao agente do site. Pacote no f
 5. **Tabela no passo do site:** `PassoSite` ganhou o campo `tabela`, o mesmo desenho que já vinha dos guias do app (`TabelaPasso`), pra passo sem `de`. Nenhum componente novo.
 6. **Régua:** segundo leitor até zero divergência nos três (feriados em 4 rodadas, INSS em 3, material em 4), auditor aprovado na volta 2 (notas finais 8 a 9). Links de chegada: feriados em férias, falta justificada e escala 6x1; INSS em aposentadoria, prova de vida e 13º; material em compra e defeito, Juizado e cancelar plano. Três novidades do dia. Pesquisas em `docs/pesquisa/guia-feriados-2027.md`, `guia-calendario-inss-2027.md` e `guia-lista-de-material-escolar.md`. Site com 66 guias.
 
+## 21/12/2026, parte 116: dois tamanhos de sincronização ("4 pessoas e 6 aparelhos [...] pode ser 10 pessoas e 15 aparelhos")
+Resposta dela à pergunta 1 da seção 8 do mapa do arquivo da vida: o que cabe numa casa.
+1. **Até 4 pessoas, em 6 aparelhos:** R$ 9,97 por mês, R$ 97 por ano ou R$ 197 uma vez. Os 6 aparelhos já eram a regra do código de acesso (parte 25).
+2. **Até 10 pessoas, em 15 aparelhos:** R$ 14,97 por mês, R$ 147 por ano ou R$ 297 uma vez. É pra quem "quer mais": passa pro tamanho de cima.
+3. **Perfil não conta.** Pessoa e pet cadastrados continuam sem limite e de graça (parte 114, item 3). O tamanho mede quem usa a sincronização.
+4. **O servidor conta aparelho, não pessoa.** O Acervo não tem conta nem login, então o limite que dá pra conferir é o de aparelhos pareados. As pessoas são o jeito de explicar o tamanho.
+5. **Conta:** no tamanho maior, 12 meses no mensal dão R$ 179,64, e o anual economiza uns 18% (19% no menor). O vitalício fica perto de 2 anos do anual nos dois. O maior custa 50% a mais e leva 2,5 vezes as pessoas e os aparelhos.
+6. **Taxa no tamanho maior:** nas lojas, 15%, R$ 2,25, R$ 22,05 e R$ 44,55. Pela Hotmart (9,9% + R$ 2,49), R$ 3,97 (26,5%), R$ 17,04 (11,6%) e R$ 31,89 (10,7%).
+7. **Referência:** a casa brasileira tem 2,79 moradores em média (Censo 2022, IBGE), e o tamanho de 4 cobre a maioria com folga. O 1Password Families inclui 5 membros.
+8. **Nunca cobrar o que era grátis** ("Eu odeio isso com todas as minhas forças. Então jamais isso vai acontecer"). O que é grátis hoje (o app inteiro no aparelho, perfis, guias, cópia exportada) fica grátis pra sempre.
+9. **Onde mudou:** /app (pergunta "Quanto custa?" e cartão da sincronização), /privacidade e `docs/loja/` (descrição das lojas, lançamento e código de acesso). O limite de aparelhos no servidor e a oferta com os dois tamanhos no app entram junto com a compra, que ainda não abriu. Nenhum produto foi criado na Hotmart, no RevenueCat nem nas lojas.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

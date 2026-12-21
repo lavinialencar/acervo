@@ -32,9 +32,12 @@ const nComLink = passosApp.filter((p) => p.url).length;
 // Perguntas do fim: o que a página deixava sem resposta (quando chega, quanto custa, onde roda, os dados, o site).
 // O valor da sincronização entra com a renovação e o cancelamento ditos junto (partes 19, 25 e 81): a parte 25 pede que
 // a página diga que mensal e anual renovam sozinhos. A compra ainda não existe, por isso "vai ser" e "ainda sem data".
+// Dois tamanhos desde 21/12/2026 (parte 116): 4 pessoas em 6 aparelhos e 10 pessoas em 15. Perfil cadastrado não conta.
 const faq = [
   { p: "Está na App Store e no Google Play?", r: APP_EM_BREVE ? "Ainda não. O app chega em breve, primeiro no navegador e depois nas lojas, ainda sem data marcada. Enquanto isso, os guias dele estão todos aqui no site, com os mesmos prazos e as mesmas fontes." : "Ainda não. Por enquanto o app abre no navegador, sem instalar nada; nas lojas ele chega depois, ainda sem data marcada." },
-  { p: "Quanto custa?", r: "O app é grátis. Só a sincronização entre aparelhos vai ser paga: R$ 9,97 por mês, R$ 97 por ano ou R$ 197 uma vez só. O mensal e o anual renovam sozinhos, e quem cancela segue sincronizando até o fim do período pago. A compra abre junto com a sincronização, ainda sem data marcada." },
+  { p: "Quanto custa?", r: "O app é grátis, com quantas pessoas e quantos pets você cadastrar. Só a sincronização entre aparelhos vai ser paga, em dois tamanhos. O mensal e o anual renovam sozinhos, e quem cancela segue sincronizando até o fim do período pago. A compra abre junto com a sincronização, ainda sem data marcada.",
+    rLd: "Pra até 4 pessoas, em 6 aparelhos: R$ 9,97 por mês, R$ 97 por ano ou R$ 197 uma vez só. Pra até 10 pessoas, em 15 aparelhos: R$ 14,97 por mês, R$ 147 por ano ou R$ 297 uma vez só.",
+    tabela: { cab: ["Até 4 pessoas, 6 aparelhos", "Até 10 pessoas, 15 aparelhos"], linhas: [["Por mês", "R$ 9,97", "R$ 14,97"], ["Por ano", "R$ 97", "R$ 147"], ["Uma vez só", "R$ 197", "R$ 297"]] } },
   { p: "Funciona no iPhone e no Android?", r: "Nos dois, e no navegador do computador também, com os mesmos guias. No navegador não tem aviso no horário: lá, o jeito é mandar os prazos pro calendário que você já usa, que avisa por você." },
   { p: "Meus dados saem do celular?", r: "Não. Ficam num banco dentro do aparelho, e o app não manda nada pra internet. Só a sincronização, se você ligar, leva as pendências, cifradas com uma chave que só os seus aparelhos têm. Fotos, PDFs e a ficha de emergência nunca saem." },
   { p: "Qual a diferença pro site?", r: "O site mostra os guias pra quem chega com a dúvida. O app guarda a data do que aconteceu com você, calcula cada prazo, avisa antes de vencer e guarda os seus documentos." },
@@ -45,7 +48,7 @@ const dados = [
     operatingSystem: "Android, iOS, navegador", url: APP_EM_BREVE ? undefined : APP_WEB_URL || undefined, inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
     description: "Guarda a papelada da vida adulta no celular, avisa o que vence e transforma cada evento da vida em passos com prazo e fonte oficial." },
   { "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.rLd ? `${f.r} ${f.rLd}` : f.r } })) },
 ];
 // Documentos de exemplo, na ordem do app: o que vence primeiro em cima (DESIGN.md, cartão de documento).
 const carteira = [
@@ -187,7 +190,7 @@ const avisos = [
 
       <article class="rec">
         <h3>Sincronização cifrada, se você quiser</h3>
-        <p>Vai ser opcional e paga: R$ 9,97 por mês, R$ 97 por ano ou R$ 197 uma vez só. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
+        <p>Vai ser opcional e paga, a partir de R$ 9,97 por mês pra até 4 pessoas em 6 aparelhos. As pendências saem cifradas com uma chave que só os seus aparelhos têm: <b>nem quem opera o serviço consegue ler</b>.</p>
         <div class="rec-ilu" aria-hidden="true">
           <div class="mini-sync">
             <p class="ms-r">Seu código</p>
@@ -237,6 +240,12 @@ const avisos = [
         <details>
           <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
           <p>{f.r}</p>
+          {f.tabela && (
+            <table class="faq-tab" aria-label="Preço da sincronização por tamanho">
+              <thead><tr><td></td>{f.tabela.cab.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>{f.tabela.linhas.map(([rot, ...vals]) => <tr><th scope="row">{rot}</th>{vals.map((v) => <td class="num">{v}</td>)}</tr>)}</tbody>
+            </table>
+          )}
         </details>
       ))}
     </div>
@@ -427,6 +436,16 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .faq details[open] .mais{transform:rotate(45deg);background:var(--no-claro)}
 @media (prefers-reduced-motion:reduce){.mais{transition:none}}
 .faq details p{margin:0;padding:0 56px 24px 4px;font-size:17px;line-height:1.6;color:var(--tinta-2)}
+/* Preço por tamanho (parte 116): tabela em vez de seis preços em prosa. Linha só entre os planos, que é dado. */
+.faq details p:has(+ .faq-tab){padding-bottom:16px}
+.faq-tab{width:calc(100% - 60px);max-width:600px;margin:0 56px 28px 4px;border-collapse:collapse;font-size:16px;line-height:1.35}
+.faq-tab th,.faq-tab td{padding:10px 16px 10px 0;text-align:left;vertical-align:bottom;border-bottom:1px solid var(--linha)}
+.faq-tab thead th{font-family:var(--ft);font-weight:600;color:var(--tinta);font-size:15px}
+.faq-tab tbody th{font-weight:400;color:var(--tinta-2);white-space:nowrap}
+.faq-tab td{font-family:var(--ft);font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.faq-tab tbody tr:last-child th,.faq-tab tbody tr:last-child td{border-bottom:0}
+.faq-tab tr > :last-child{padding-right:0}
+@media (max-width:400px){.faq-tab{font-size:15px}.faq-tab thead th{font-size:14px}.faq-tab th,.faq-tab td{padding-right:10px}}
 /* sem a linha de cima desde 21/12/2026: não separava dado, o espaço já separa */
 .fecho{margin-top:120px;text-align:center}
 .fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
@@ -457,6 +476,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .cofre-lista{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px}
   .cofre-lista li{padding:18px 0}
   .faq details p{padding-right:4px}
+  .faq-tab{width:calc(100% - 8px);margin-right:4px}
 }
 /* no celular o par de botões ocupa a largura toda: lado a lado a 390 e um por linha quando não cabe (360) */
 @media (max-width:499px){
