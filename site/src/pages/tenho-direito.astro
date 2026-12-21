@@ -108,6 +108,7 @@ const leis = [
         <a class="botao principal grande" href="#perguntas">Responder as 6 perguntas</a>
         <a class="botao grande" href="#regras">Ver as regras</a>
       </div>
+      {TENHO_DIREITO_COFRE && <p class="td-volta" id="td-volta" hidden>Já guardou um resultado? <a href="#cofre" id="td-ver-guardado">Ver o resultado guardado</a></p>}
     </div>
 
     <figure class="palco" aria-label="Ilustração de um resultado com respostas de exemplo e de três leis lidas na fonte">
@@ -585,6 +586,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px auto 0;line-height:1.5;text-wrap:balance;max-width:760px}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
+/* a volta de quem já guardou (21/12/2026): uma linha discreta, pra não competir com os dois botões */
+.td-volta{margin:20px 0 0;text-align:center;font-size:16px;color:var(--tinta-2)}
+.td-volta a{color:var(--no);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:40px auto auto 1fr auto;column-gap:var(--vao)}
 .cel{grid-column:2;grid-row:1/5;position:relative;z-index:1}
 .palco figcaption{grid-column:1/-1;grid-row:5;font-size:13px;color:var(--fraco);margin-top:24px;text-align:center}
