@@ -77,7 +77,10 @@ const etapas = [
     <div id="cf-pronto" hidden>
       <h3>Seu resultado guardado</h3>
       <ul class="cartoes" id="cf-lista" role="list"></ul>
-      <button class="botao" id="cf-esquecer" type="button">Apagar o resultado guardado</button>
+      <div class="cf-acoes">
+        <button class="botao principal" id="cf-trocar" type="button" hidden>Guardar o de agora no lugar</button>
+        <button class="botao" id="cf-esquecer" type="button">Apagar o resultado guardado</button>
+      </div>
     </div>
     <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
   </div>
@@ -93,10 +96,33 @@ const etapas = [
     const status = $("cf-status");
     const aviso = (t: string, erro = false) => { status.textContent = t; status.classList.toggle("erro", erro); };
     let resultado: unknown = null;
+    // Dois jeitos de chegar aqui: pelo resultado (guardar) ou pelo link do alto da página (ver o que já guardou).
+    let modo: "guardar" | "ver" = "guardar";
+    const titulo = $("cofre-t");
+    const sub = secao.querySelector<HTMLElement>(".cofre-sub")!;
+    const passos = secao.querySelector<HTMLElement>(".cofre-passos")!;
+    const textos = { guardar: [titulo.textContent!, sub.innerHTML], ver: ["Ver o resultado guardado", "Entre com o mesmo <sem-quebra>e-mail</sem-quebra> que você usou pra guardar. <b>O código vem da Terminal 3, em inglês, e vale 1 minuto.</b>"] };
+    const aplicarModo = (m: typeof modo) => {
+      modo = m;
+      [titulo.textContent, sub.innerHTML] = textos[m];
+      passos.hidden = m === "ver";
+    };
     window.addEventListener("tenho-direito:resultado", (ev) => {
       resultado = (ev as CustomEvent).detail;
+      if (modo === "ver" && !$("cf-email").hidden) aplicarModo("guardar");
       secao.hidden = false;
     });
+    const volta = document.getElementById("td-volta");
+    if (volta) {
+      volta.hidden = false;
+      document.getElementById("td-ver-guardado")!.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        if (!resultado && !$("cf-email").hidden) aplicarModo("ver");
+        secao.hidden = false;
+        secao.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+        if (!$("cf-email").hidden) $("cf-email-c").focus({ preventScroll: true });
+      });
+    }
 
     // ---------- O código: relógio de 1 minuto, entra sozinho com 6 números, pede outro sem o e-mail ----------
     const formCod = $<HTMLFormElement>("cf-codigo");
@@ -207,7 +233,9 @@ const etapas = [
         pronto ??= import(/* @vite-ignore */ d.modulo!).then((m) => m.iniciar({
           prefixo: d.prefixo, orgDid: d.org, agenteDid: d.agente, contrato: d.contrato,
           resultado: () => resultado,
-          mostrar: (lista: unknown[], alvo: HTMLElement) => (window as unknown as { tenhoDireito: { mostrar: (l: unknown[], a: HTMLElement) => void } }).tenhoDireito.mostrar(lista, alvo),
+          // quem volta só pra ver não respondeu nada nesta visita: o nome do benefício vem do cartão da regra
+          mostrar: (lista: Array<{ id: string; nome?: string }>, alvo: HTMLElement) => (window as unknown as { tenhoDireito: { mostrar: (l: unknown[], a: HTMLElement) => void } }).tenhoDireito.mostrar(lista.map((a) => ({ ...a, nome: a.nome ?? document.querySelector(`#regra-${a.id} h3`)?.textContent?.trim() ?? a.id })), alvo),
+          modo: () => modo,
           etapa, codigo,
         }));
         (await pronto).enviarEmail(email);
@@ -229,6 +257,7 @@ const etapas = [
 .cofre-cab h2{font-size:clamp(26px,2.8vw,36px)}
 .cofre-sub{margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
 .cofre-passos{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.cofre-passos[hidden]{display:none}
 .cofre-passos li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center}
 .cofre-passos p{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-2)}
 .cofre-form{margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
@@ -286,7 +315,7 @@ const etapas = [
 #cf-pronto{margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
 #cf-pronto h3{font-size:22px}
 #cf-pronto .cartoes{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-#cf-pronto > .botao{margin-top:20px}
+#cf-pronto .cf-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .cf-status{margin:20px 0 0;font-size:16px;color:var(--tinta-2);min-height:1.5em}
 .cf-status:global(.erro){color:var(--ambar-texto);font-weight:600}
 @media (prefers-reduced-motion:reduce){
