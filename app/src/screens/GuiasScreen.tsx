@@ -131,8 +131,9 @@ const styles = StyleSheet.create({
   titulo: tituloDeTela,
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6 },
   // Busca e cartões na borda de 24 do título (auditoria de 21/12/2026, item
-  // 13; eram 16).
-  busca: { marginHorizontal: 24, marginBottom: 8, borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
+  // 13; eram 16). Contorno da busca em fracoMais, 4,1:1: borda de campo pede
+  // 3:1, e linha dava 1,27:1 (item 11).
+  busca: { marginHorizontal: 24, marginBottom: 8, borderWidth: 1, borderColor: cor.fracoMais, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   cartao: { padding: 16, marginHorizontal: 24, marginVertical: 6, borderRadius: raio.card, backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
   cartaoAberto: { backgroundColor: cor.noClaro, borderColor: cor.no },
   cartaoTitulo: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },

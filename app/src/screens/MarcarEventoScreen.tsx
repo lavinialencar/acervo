@@ -172,11 +172,13 @@ const estilos = StyleSheet.create({
   subtitulo: { fontSize: 14, color: cor.fraco, fontFamily: fonte.regular, marginTop: -4 },
   atalhos: { flexDirection: 'row', gap: 8, marginTop: 6 },
   // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 40).
+  // Contorno do chip não escolhido em fracoMais, 4,1:1 (item 11; linha dava
+  // 1,27:1).
   chip: {
     minHeight: 44,
     paddingHorizontal: 14,
     borderWidth: 1.5,
-    borderColor: cor.linha,
+    borderColor: cor.fracoMais,
     borderRadius: 10,
     justifyContent: 'center',
   },

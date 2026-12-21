@@ -335,13 +335,14 @@ const estilos = StyleSheet.create({
   tipos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 37). A
   // altura é fixa e o texto fica no meio, então o contorno de 1,5 do escolhido
-  // não mexe no tamanho do chip.
+  // não mexe no tamanho do chip. Chip e campo com contorno fracoMais (4,1:1):
+  // borda de controle pede 3:1, e linha dava 1,27:1 (item 11).
   tipo: {
     minHeight: 44,
     justifyContent: 'center',
     borderRadius: raio.botao,
     borderWidth: 1,
-    borderColor: cor.linha,
+    borderColor: cor.fracoMais,
     backgroundColor: cor.papel,
     paddingHorizontal: 12,
   },
@@ -350,7 +351,7 @@ const estilos = StyleSheet.create({
   tipoTextoAtivo: { color: cor.noEscuro, fontFamily: fonte.semiNegrito },
   input: {
     borderWidth: 1,
-    borderColor: cor.linha,
+    borderColor: cor.fracoMais,
     borderRadius: raio.botao,
     paddingHorizontal: 12,
     paddingVertical: 12,

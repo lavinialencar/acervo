@@ -200,10 +200,12 @@ const estilos = StyleSheet.create({
   titulo: tituloDeTela,
   tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, lineHeight: 20 },
+  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
+  // 1,27:1 (auditoria de 21/12/2026, item 11).
   busca: {
     marginTop: 16,
     borderWidth: 1,
-    borderColor: cor.linha,
+    borderColor: cor.fracoMais,
     borderRadius: raio.botao,
     paddingHorizontal: 14,
     paddingVertical: 12,
