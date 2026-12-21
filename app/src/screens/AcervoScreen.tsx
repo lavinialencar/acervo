@@ -370,13 +370,15 @@ const estilos = StyleSheet.create({
   titulo: tituloDeTela,
   subtitulo: { fontSize: 14, lineHeight: 20, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular },
   busca: { marginHorizontal: 24, justifyContent: 'center' },
+  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
+  // 1,27:1 (auditoria de 21/12/2026, item 11).
   buscaCampo: {
     minHeight: 48,
     paddingVertical: 12,
     paddingLeft: 44,
     paddingRight: 12,
     borderWidth: 1,
-    borderColor: cor.linha,
+    borderColor: cor.fracoMais,
     borderRadius: 12,
     backgroundColor: cor.papel,
     fontSize: 15,

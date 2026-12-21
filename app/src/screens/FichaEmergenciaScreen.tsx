@@ -102,7 +102,11 @@ export function FichaEmergenciaScreen() {
             pointerEvents="none"
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            trackColor={{ false: cor.linha, true: cor.no }}
+            // Trilho desligado em fracoMais, 4,1:1 (auditoria de 21/12/2026,
+            // item 11; era linha, 1,27:1). No iPhone o trilho desligado é o
+            // ios_backgroundColor.
+            trackColor={{ false: cor.fracoMais, true: cor.no }}
+            ios_backgroundColor={cor.fracoMais}
             thumbColor={cor.papel}
             value={ativa}
           />
@@ -168,7 +172,9 @@ const styles = StyleSheet.create({
   linhaAtivaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.tinta },
   campo: { marginBottom: 14 },
   rotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta, marginBottom: 6 },
-  input: { borderWidth: 1, borderColor: cor.linha, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
+  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
+  // 1,27:1 (auditoria de 21/12/2026, item 11).
+  input: { borderWidth: 1, borderColor: cor.fracoMais, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
   inputMultilinha: { minHeight: 60, textAlignVertical: 'top' },
   previa: { backgroundColor: cor.fosco, borderRadius: raio.card, padding: 16, marginTop: 8, marginBottom: 20 },
   previaTitulo: { color: cor.fraco, fontSize: 13, fontFamily: fonte.semiNegrito, marginBottom: 8 },

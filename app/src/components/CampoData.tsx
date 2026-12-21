@@ -150,11 +150,13 @@ function CampoDoAparelho({
 }
 
 const estilos = StyleSheet.create({
+  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
+  // 1,27:1 (auditoria de 21/12/2026, item 11).
   campo: {
     minHeight: 48,
     borderRadius: raio.botao,
     borderWidth: 1,
-    borderColor: cor.linha,
+    borderColor: cor.fracoMais,
     backgroundColor: cor.papel,
     paddingHorizontal: 12,
     justifyContent: 'center',
