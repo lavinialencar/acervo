@@ -80,13 +80,13 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "CBS de 10,4% em 2027",
-          texto: "O Senado aprovou em 09/12/2026 a alíquota de referência da CBS pra 2027, de 10,5% (alíquota é o percentual do tributo). Em 2027 e 2028, a CBS fica 0,1 ponto abaixo da alíquota de referência pra abrir espaço pro IBS, e por isso a alíquota padrão é de 10,4%. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte.",
+          texto: "O Senado aprovou em 09/12/2026 a alíquota de referência da CBS pra 2027, de 10,5% (alíquota é o percentual do tributo). Em 2027 e 2028, a CBS fica 0,1 ponto abaixo da alíquota de referência pra abrir espaço pro IBS, e por isso a alíquota padrão em 2027 é de 10,4%. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte.",
           tipoPrazo: "sem_prazo",
           fonte: F("Agência Senado, notícia de 09/12/2026 sobre a alíquota de referência da CBS", URL_SENADO),
         },
         {
-          titulo: "Preço continua de quem vende",
-          texto: "Segundo a Receita, o preço continua definido por quem vende. O efeito em cada produto depende de quanto PIS, Cofins e IPI ele carregava e de ter alíquota zero ou reduzida.",
+          titulo: "Preço continua definido por quem vende",
+          texto: "Segundo a cartilha da Receita, o preço continua definido por quem vende. O efeito em cada produto depende de quanto PIS, Cofins e IPI ele carregava e de ter alíquota zero ou reduzida.",
           tipoPrazo: "sem_prazo",
           fonte: CARTILHA,
         },
