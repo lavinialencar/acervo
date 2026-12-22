@@ -375,7 +375,7 @@ export const guia: GuiaSite = {
     { p: "Qual o limite do MEI 2027 por mês?", r: "O limite é por ano: R$ 110 mil em 2027. A conta por mês, de R$ 9.166,67, vale só pra quem abre o MEI em 2027: multiplica pelos meses entre a abertura e dezembro, e mês começado conta inteiro." },
     { p: "Como funciona o reenquadramento do MEI em 2027?", r: "Quem comunicou em 2026 que passou do teto de R$ 81 mil pode voltar a ser MEI em janeiro, se faturou até R$ 110 mil. Até R$ 97.200,00, a volta é automática em 1º/01/2027. Entre R$ 97.200,01 e R$ 110 mil, o pedido é de 4 a 29/01/2027, no Portal do Simples Nacional." },
     { p: "Qual o limite do MEI caminhoneiro em 2027?", r: "R$ 251.600 por ano. É uma regra própria do MEI transportador autônomo de cargas, e a Lei Complementar 238/2026 não mudou esse limite." },
-    { p: "O Simples Nacional vai acabar em 2027?", r: "Não. Pela lei da reforma tributária, quem é do Simples ou MEI segue as regras desses regimes. A CBS e o IBS entram no DAS, ou são pagos fora dele, se a empresa escolher o regime regular." },
+    { p: "O Simples Nacional vai acabar em 2027?", r: "Não. Pela lei da [reforma tributária](/guias/reforma-tributaria-2027-o-que-muda), quem é do Simples ou MEI segue as regras desses regimes. A CBS e o IBS entram no DAS, ou são pagos fora dele, se a empresa escolher o regime regular." },
     { p: "Até quando entregar a declaração anual do MEI de 2026?", r: "Até 31/05/2027, com o faturamento de 2026. O passo a passo está no [guia da declaração anual do MEI](/guias/declaracao-anual-do-mei-dasn-simei)." },
     { p: "Qual o prazo pra optar pelo Simples Nacional em 2027?", r: "Pra empresa que já existia entrar no Simples em 2027, o pedido foi de 01/09 a 15/10/2026 e já passou. Daqui pra frente, a empresa que já existe pede em setembro, até o último dia útil, pro ano seguinte: pra 2028, em setembro de 2027. Empresa nova pede na abertura do CNPJ. A opção pelo Simei, pra ser MEI em 2027, continua em janeiro, até 29/01/2027." },
     { p: "Qual o teto do Simples Nacional em 2027?", r: "R$ 4,8 milhões por ano, como antes. Acima de R$ 3,6 milhões, o ICMS, o ISS e, a partir de 2027, o IBS deixam de ser pagos no Simples, pelas regras de quando a empresa passa do teto." },
@@ -389,5 +389,5 @@ export const guia: GuiaSite = {
     "A Portaria Conjunta RFB/PGFN 740/2026 e as Resoluções CGSN 194, 196 e 198/2026: não lidas no texto; o guia usa o que a Receita e o Portal do Simples Nacional dizem delas.",
     "A Resolução CGSN 140/2018 compilada, que marca o dia 20 do DAS: não abriu em 21/12/2026; o guia usa o Manual do PGMEI.",
   ],
-  relacionados: ["declaracao-anual-do-mei-dasn-simei", "virei-autonomo-mei-e-carne-leao", "imposto-de-renda-quem-precisa-declarar", "feriados-nacionais-2027", "calendario-inss-2027-pagamento"],
+  relacionados: ["declaracao-anual-do-mei-dasn-simei", "virei-autonomo-mei-e-carne-leao", "imposto-de-renda-quem-precisa-declarar", "feriados-nacionais-2027", "calendario-inss-2027-pagamento", "reforma-tributaria-2027-o-que-muda"],
 };

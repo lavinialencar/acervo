@@ -144,5 +144,5 @@ export const guia: GuiaSite = {
     "Prazo de resposta de cada Procon.",
     "O teto do Juizado em reais: muda com o salário mínimo de cada ano.",
   ],
-  relacionados: ["como-cancelar-plano-ou-assinatura", "juizado-especial-pequenas-causas", "golpe-do-pix-o-que-fazer", "nome-sujo-negativacao-e-prazo", "plano-de-saude-negou-cobertura", "lista-de-material-escolar-e-matricula"],
+  relacionados: ["como-cancelar-plano-ou-assinatura", "juizado-especial-pequenas-causas", "golpe-do-pix-o-que-fazer", "nome-sujo-negativacao-e-prazo", "plano-de-saude-negou-cobertura", "lista-de-material-escolar-e-matricula", "reforma-tributaria-2027-o-que-muda"],
 };

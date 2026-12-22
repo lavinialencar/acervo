@@ -360,5 +360,5 @@ export const guia: GuiaSite = {
     "Quanto tempo leva pra família entrar num programa depois do cadastro: depende de cada programa.",
     "Endereço e horário de cada posto e CRAS: são de cada cidade.",
   ],
-  relacionados: ["bolsa-familia-quem-tem-direito", "bpc-loas-quem-tem-direito", "corte-de-energia-falta-de-pagamento", "nova-carteira-de-identidade-cin", "perdi-meus-documentos"],
+  relacionados: ["bolsa-familia-quem-tem-direito", "bpc-loas-quem-tem-direito", "corte-de-energia-falta-de-pagamento", "nova-carteira-de-identidade-cin", "perdi-meus-documentos", "reforma-tributaria-2027-o-que-muda"],
 };

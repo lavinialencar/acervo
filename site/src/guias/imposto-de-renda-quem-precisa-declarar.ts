@@ -20,7 +20,7 @@ export const guia: GuiaSite = {
   descricao: "Quem declara depende do que recebeu e do que tinha, não da idade. Os critérios da declaração de 2026 e o que a isenção até R$ 5 mil muda em 2027.",
   resumo: "Quem é obrigado a declarar depende do que você recebeu e do que tinha no ano anterior, não da idade. As regras mudam todo ano: aqui estão as da declaração de 2026, sobre o ano de 2025, e o que já está na lei pra declaração de 2027.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-21",
   desenho: "recibo",
   tema: "imposto",
   pressa: [
@@ -61,7 +61,7 @@ export const guia: GuiaSite = {
       id: "isencao",
       curto: "Isenção e 2027",
       titulo: "Quem é isento e o que muda na declaração de 2027",
-      intro: "A Lei 15.270/2025 produz efeitos desde 1º de janeiro de 2026. Ela não mudou a declaração de 2026. Muda a de 2027, que olha os rendimentos de 2026. Quem é obrigado a declarar em 2027 depende da instrução normativa da Receita daquele ano, que não achamos até 14/12/2026.",
+      intro: "A Lei 15.270/2025 produz efeitos desde 1º de janeiro de 2026. Ela não mudou a declaração de 2026. Muda a de 2027, que olha os rendimentos de 2026. Quem é obrigado a declarar em 2027 depende da instrução normativa da Receita daquele ano, que não achamos até 21/12/2026.",
       passos: [
         { de: "Desde janeiro de 2026: até R$ 5 mil por mês, imposto zero" },
         { de: "Na declaração de 2027: até R$ 60 mil no ano" },
@@ -91,7 +91,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "Quem precisa declarar imposto de renda 2026?", r: "Na declaração de 2026, sobre 2025, era obrigado quem recebeu mais de R$ 35.584,00 em rendimentos tributáveis, ou mais de R$ 200.000,00 em isentos ou tributados só na fonte, quem tinha mais de R$ 800.000,00 em bens em 31/12/2025, quem teve ganho de capital, entre outros casos." },
-    { p: "Quem precisa declarar imposto de renda em 2027?", r: "As regras de 2027 saem numa instrução normativa da Receita, que não achamos até 14/12/2026. O que já está na lei: na declaração de 2027, quem teve até R$ 60.000,00 de rendimentos tributáveis em 2026 tem uma redução que zera o imposto anual." },
+    { p: "Quem precisa declarar imposto de renda em 2027?", r: "As regras de 2027 saem numa instrução normativa da Receita, que não achamos até 21/12/2026. O que já está na lei: na declaração de 2027, quem teve até R$ 60.000,00 de rendimentos tributáveis em 2026 tem uma redução que zera o imposto anual." },
     { p: "MEI precisa declarar imposto de renda?", r: "Ser [MEI](/guias/virei-autonomo-mei-e-carne-leao) ou sócio de empresa não obriga, por si só. Quem é MEI declara se cumprir um dos critérios do ano. O lucro do MEI é isento até um limite, mas pró-labore, aluguel e pagamento por serviço não são isentos." },
     { p: "Imposto de renda: quem é isento?", r: "Desde janeiro de 2026, quem recebe até R$ 5.000,00 por mês em rendimentos tributáveis tem uma redução que zera o imposto do mês. Aposentadoria e pensão de quem tem doença grave listada em lei também são isentas, com laudo oficial. Isenção não é dispensa de declarar." },
     { p: "Quem ganha mais de 5 mil paga imposto de renda?", r: "Entre R$ 5.000,01 e R$ 7.350,00 por mês, o imposto tem uma redução parcial, que diminui conforme a renda sobe. Acima de R$ 7.350,00 não há redução. A regra vale desde janeiro de 2026." },
@@ -101,7 +101,7 @@ export const guia: GuiaSite = {
   ajuda: "Procure a Receita Federal, pelo e-CAC ou numa unidade de atendimento, se a declaração ficou retida em malha ou se você recebeu notificação de multa. Se a sua renda vem de várias fontes, do exterior ou de empresa, um contador pode olhar o seu caso. Se uma cobrança está sendo discutida, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar da sua situação.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os comprovantes de rendimento, os recibos e a cópia da declaração, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
-    "Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 14/12/2026.",
+    "Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 21/12/2026.",
     "Se o limite de R$ 35.584,00 de rendimentos tributáveis pra ser obrigado muda em 2027. A Lei 15.270/2025 não trata disso nos artigos que lemos.",
     "O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026: lemos as respostas oficiais da Receita que citam cada artigo, não a norma publicada no Diário Oficial.",
     "O que acontece com o CPF de quem era obrigado e não declarou.",

@@ -125,5 +125,5 @@ export const guia: GuiaSite = {
     "Documentos aceitos pra votar e pra embarcar em voo sem o RG.",
     "Prazo pra registrar o B.O.: não reconferido em 18/11/2026.",
   ],
-  relacionados: ["nova-carteira-de-identidade-cin", "golpe-do-pix-o-que-fazer", "mudei-de-endereco"],
+  relacionados: ["nova-carteira-de-identidade-cin", "golpe-do-pix-o-que-fazer", "mudei-de-endereco", "diploma-digital-e-consulta-no-emec"],
 };

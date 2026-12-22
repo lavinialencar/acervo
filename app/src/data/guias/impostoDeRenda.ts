@@ -120,7 +120,7 @@ export const guiaImpostoDeRenda: Guia = {
       descricao: "Desde janeiro de 2026, quem recebe até R$ 5.000,00 por mês em rendimentos tributáveis tem uma redução que zera o imposto do mês. Entre R$ 5.000,01 e R$ 7.350,00, a redução é parcial e diminui conforme a renda sobe. Acima de R$ 7.350,00, não há redução. A regra vale também pro 13º salário.",
       fonte: "Lei 15.270/2025, art. 2º (art. 3º-A da Lei 9.250/1995) e art. 8º",
       url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
-      consultadoEm: "2026-11-29",
+      consultadoEm: "2026-12-21",
     },
     {
       id: "na-declaracao-de-2027-ate-r-60-mil-no-ano",
@@ -129,7 +129,7 @@ export const guiaImpostoDeRenda: Guia = {
       descricao: "Na declaração de 2027, sobre o ano de 2026, quem teve até R$ 60.000,00 de rendimentos tributáveis no ano tem uma redução que zera o imposto anual. De R$ 60.000,01 a R$ 88.200,00, a redução é parcial. Acima de R$ 88.200,00, não há redução.",
       fonte: "Lei 15.270/2025, art. 2º (art. 11-A da Lei 9.250/1995)",
       url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
-      consultadoEm: "2026-11-29",
+      consultadoEm: "2026-12-21",
     },
     {
       id: "mais-de-uma-renda-pode-deixar-imposto-pra-declaracao",
@@ -147,7 +147,7 @@ export const guiaImpostoDeRenda: Guia = {
       descricao: "A partir da declaração de 2027, quem somar mais de R$ 600.000,00 de rendimentos em 2026, contando também os isentos e os tributados só na fonte, fica sujeito a uma tributação mínima. A lei lista o que fica fora dessa conta. A gente não calcula esse imposto.",
       fonte: "Lei 15.270/2025, art. 2º (art. 16-A da Lei 9.250/1995)",
       url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
-      consultadoEm: "2026-11-29",
+      consultadoEm: "2026-12-21",
     },
     {
       id: "aposentadoria-com-doenca-grave-e-isenta-com-laudo-oficial",
@@ -160,5 +160,5 @@ export const guiaImpostoDeRenda: Guia = {
     },
   ],
   documentosProcurados: ["CPF seu e de cada dependente","Comprovantes de rendimentos de cada fonte pagadora do ano: salário, aposentadoria, aluguel","Comprovantes de rendimentos isentos, como FGTS, indenização trabalhista e pensão alimentícia","Lista dos seus bens e direitos em 31 de dezembro dos dois últimos anos, com o custo de compra","Dívidas e ônus em 31 de dezembro dos dois últimos anos","Laudo pericial oficial, se você tem isenção por doença grave","Cópia da declaração do ano anterior, que sai pelo e-CAC da Receita"],
-  naoVerificado: ["Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 14/12/2026.","Se o limite de R$ 35.584,00 de rendimentos tributáveis pra ser obrigado muda em 2027. A Lei 15.270/2025 não trata disso nos artigos que lemos.","O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026: lemos as respostas oficiais da Receita que citam cada artigo, não a norma publicada no Diário Oficial.","O que acontece com o CPF de quem era obrigado e não declarou.","A declaração anual da empresa MEI (DASN-Simei), que é diferente da declaração da pessoa física."],
+  naoVerificado: ["Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 21/12/2026.","Se o limite de R$ 35.584,00 de rendimentos tributáveis pra ser obrigado muda em 2027. A Lei 15.270/2025 não trata disso nos artigos que lemos.","O texto, artigo por artigo, da Instrução Normativa RFB 2.312/2026: lemos as respostas oficiais da Receita que citam cada artigo, não a norma publicada no Diário Oficial.","O que acontece com o CPF de quem era obrigado e não declarou.","A declaração anual da empresa MEI (DASN-Simei), que é diferente da declaração da pessoa física."],
 };
