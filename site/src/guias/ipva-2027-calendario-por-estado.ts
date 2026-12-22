@@ -274,7 +274,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Norte: saiu sem as datas",
-          texto: "A Portaria-SEI 136/2026 da Secretaria da Fazenda, pro veículo usado, permite pagar em cota única ou em até 7 parcelas, e só parcela quem deve pelo menos R$ 100. Quem não paga a cota única no prazo perde a redução prevista no Regulamento do IPVA. O desconto do programa Nota Potiguar entra sozinho e aparece na guia. As datas ficam em dois anexos da portaria, que não achamos, e a página de calendário da Sefaz ainda mostrava 2026 em 21/12/2026.",
+          texto: "A Portaria-SEI 136/2026 da Secretaria da Fazenda, pro veículo usado, permite pagar em cota única ou em até 7 parcelas, e só parcela quem deve pelo menos R$ 100. Quem não paga a cota única no prazo perde a redução prevista no Regulamento do IPVA. O desconto da Nota Potiguar entra sozinho e aparece na guia de pagamento. As datas ficam em dois anexos da portaria, que não achamos, e a página de calendário da Sefaz ainda mostrava 2026 em 21/12/2026.",
           onde: { nome: "Secretaria da Fazenda do Rio Grande do Norte, calendário do IPVA", url: "https://www.sefaz.rn.gov.br/postagem/ipva-calendario/" },
           tipoPrazo: "regulamento",
           fonte: F("Sefaz do RN, Portaria-SEI 136/2026, Diário Oficial de 13/11/2026, p. 37", RN),
@@ -310,7 +310,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Goiás: calendário e parcelas",
-          texto: "Pela Instrução Normativa 231/2026, pro veículo comprado ou desembaraçado em anos anteriores, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
+          texto: "Pela Instrução Normativa 231/2026, pro veículo comprado em anos anteriores (ou, se importado, desembaraçado na alfândega), a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
           tipoPrazo: "regulamento",
           fonte: F("Instrução Normativa 231/2026 da Secretaria da Economia de Goiás, calendário do IPVA 2027", GO),
         },
@@ -376,7 +376,7 @@ export const guia: GuiaSite = {
       id: "sul",
       curto: "Sul",
       titulo: "Região Sul",
-      intro: "Paraná, Rio Grande do Sul e Santa Catarina, em ordem alfabética. O Rio Grande do Sul tem dois passos, um pros prazos e outro pros programas de desconto.",
+      intro: "Paraná, Rio Grande do Sul e Santa Catarina, em ordem alfabética. O Rio Grande do Sul tem dois passos, um pros prazos e o desconto da cota única, outro pros descontos do Bom Motorista e do Bom Cidadão.",
       passos: [
         {
           titulo: "Paraná: 6% à vista em janeiro",
@@ -394,7 +394,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Sul: Bom Motorista e Bom Cidadão",
-          texto: "Os descontos do programa Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) se somam aos do passo anterior e só valem pra pagamento antecipado ou em dia. Pela conta do governo, o máximo de desconto de pessoa física até 30/12/2026 é 26,21%.",
+          texto: "Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) podem ser acumulados entre si e só valem pra pagamento antecipado ou em dia. Pela conta do governo, com os descontos máximos dos dois e o do passo anterior, o máximo de desconto de pessoa física até 30/12/2026 é 26,21%.",
           tipoPrazo: "regulamento",
           fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
         },
@@ -427,7 +427,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "IPVA 2027: quando começa a pagar?", r: "Depende do estado. No Rio Grande do Sul, o pagamento começou em 16/12/2026, e em Mato Grosso do Sul a parcela única com desconto vence em 28/12/2026. Em São Paulo, a cota única com desconto vai de 11 a 22 de janeiro de 2027, e no Paraná, de 12 a 18 de janeiro. No Espírito Santo, o pagamento só começa em abril." },
-    { p: "IPVA 2027 tem desconto?", r: "Nos estados que já publicaram, o maior desconto de cada um pra pagar de uma vez vai de 3% (São Paulo e Minas Gerais) a 20% (Amapá), dentro do prazo de cada estado. Alguns estados têm outro desconto que se soma, como o Bom Motorista no Rio Grande do Sul e o Sua Nota Tem Valor no Ceará. Santa Catarina não citou desconto." },
+    { p: "IPVA 2027 tem desconto?", r: "Nos estados que já publicaram, o maior desconto de cada um pra pagar de uma vez vai de 3% (São Paulo e Minas Gerais) a 20% (Amapá), dentro do prazo de cada estado. Alguns estados têm outro desconto que se acumula, como o Bom Motorista no Rio Grande do Sul e o Sua Nota Tem Valor no Ceará. Santa Catarina não citou desconto." },
     { p: "IPVA 2027 pode ser parcelado?", r: "Nos estados que já publicaram, só Sergipe não fala em parcelas pelo estado: a notícia oficial cita só dividir no cartão de crédito, com acréscimos. Nos outros, vai de 3 parcelas (como em Minas Gerais, Paraíba, Piauí e Santa Catarina) a 10 (Goiás, pros finais 3 a 0). Em geral a parcela não tem o desconto da cota única; no Rio Grande do Sul, a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março." },
   ],
   ajuda: "Pra valor, guia, isenção e desconto, procure a Secretaria da Fazenda ou o Detran do estado onde o veículo está registrado. Se o IPVA foi cobrado depois de uma venda comunicada, ou se a cobrança parece errada, procure a Defensoria Pública, que atende quem não pode pagar advogado, ou um advogado. Este guia organiza as regras e aponta o ato de cada estado. Ele não substitui esse atendimento.",
