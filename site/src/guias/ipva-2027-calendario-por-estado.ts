@@ -59,7 +59,7 @@ export const guia: GuiaSite = {
   tituloSeo: "IPVA 2027: calendário, desconto e parcelas por estado",
   descricao: "Desconto da cota única, datas e parcelas do IPVA 2027 em cada estado e no DF, com a fonte oficial. Veja quem já publicou até 21/12/2026.",
   resumo: "Cada estado cobra o próprio IPVA e decide desconto, parcelas e datas. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. Entre os que publicaram, o maior desconto pra pagar o ano inteiro de uma vez (cota única), sem somar bônus, é o do Amapá, 20%. Os prazos mais próximos são os de Mato Grosso do Sul (15% até 28/12/2026) e do Rio Grande do Sul (o desconto maior, até 30/12/2026). Pela Constituição, veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam; ônibus, micro-ônibus, reboque e semirreboque ficam de fora dessa regra.",
-  publicadoEm: D,
+  publicadoEm: "2026-12-22",
   conferidoEm: D,
   desenho: "carro",
   tema: "dirigir",
@@ -387,7 +387,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Sul: de 3% a 1%, conforme o mês",
-          texto: "O pagamento começou em 16/12/2026, e o desconto da cota única cai com o tempo: até 30/12/2026, 3% e o imposto sem a variação da UPF (o governo estima essa variação em 5,17%); até 29/01/2027, 3%; até 26/02, 2%; até 31/03, 1%. Sem desconto, vence em 30/04/2027 pra todos os finais de placa. Dá pra dividir em 6 parcelas sem juros, de janeiro a junho, com adesão até 29/01/2027, e a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março.",
+          texto: "O pagamento começou em 16/12/2026, e o desconto da cota única cai com o tempo: até 30/12/2026, 3% e o imposto sem a variação da UPF (Unidade de Padrão Fiscal do estado, atualizada a cada ano; o governo estima essa variação em 5,17%); até 29/01/2027, 3%; até 26/02, 2%; até 31/03, 1%. Sem desconto, vence em 30/04/2027 pra todos os finais de placa. Dá pra dividir em 6 parcelas sem juros, de janeiro a junho, com adesão até 29/01/2027, e a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março.",
           onde: { nome: "Receita Estadual do Rio Grande do Sul, IPVA", url: "https://atendimento.receita.rs.gov.br/ipvars" },
           tipoPrazo: "regulamento",
           fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),

@@ -9,15 +9,15 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
-    data: "2026-12-21", tipo: "novo",
+    data: "2026-12-22", tipo: "novo",
     slug: "guia-novo-reforma-tributaria-2027",
     titulo: "Guia novo: reforma tributária em 2027",
     resumo: "Acordo no STF adiou a cobrança da CBS, que substitui PIS e Cofins, pra 1º de março de 2027, e a família de baixa renda do Cadastro Único recebe parte de volta.",
-    texto: "A Constituição marca 2027 pro começo da CBS, a contribuição federal nova sobre o consumo, no lugar do PIS e da Cofins. Em 21/12/2026, um ministro do STF homologou um acordo que leva o começo da cobrança pra 1º de março de 2027. A decisão vale desde já e ainda vai a referendo (confirmação) do Plenário do STF. O guia novo mostra a alíquota padrão da CBS em 2027, de 10,4%, 0,1 ponto abaixo da alíquota de referência de 10,5% aprovada no Senado. Mostra também o IBS, imposto de estados e municípios, de 0,1%, o que paga zero (cesta básica, alguns remédios, absorventes) ou 60% a menos (serviços de saúde e de educação listados na lei e os outros remédios), quem recebe a devolução da CBS e como ela chega, e por que salário e transferência por Pix ficam de fora. Não dá previsão de preço.",
+    texto: "A Constituição marca 2027 pro começo da CBS, a contribuição federal nova sobre o consumo, no lugar do PIS e da Cofins. Em 21/12/2026, um ministro do STF homologou um acordo que leva o começo da cobrança pra 1º de março de 2027. A decisão vale desde já; a confirmação pelo Plenário do STF ficou pro julgamento presencial, ainda sem data. O guia novo mostra a alíquota padrão da CBS em 2027, de 10,4%, 0,1 ponto abaixo da alíquota de referência de 10,5% aprovada no Senado. Mostra também o IBS, imposto de estados e municípios, de 0,1%, o que paga zero (cesta básica, alguns remédios, absorventes) ou 60% a menos (serviços de saúde e de educação listados na lei e os outros remédios), quem recebe a devolução da CBS e como ela chega, e por que salário e transferência por Pix ficam de fora. Não dá previsão de preço.",
     guias: ["reforma-tributaria-2027-o-que-muda"],
   },
   {
-    data: "2026-12-21", tipo: "novo",
+    data: "2026-12-22", tipo: "novo",
     slug: "guia-novo-ipva-2027-por-estado",
     titulo: "Guia novo: IPVA 2027 nos 27 estados",
     resumo: "Datas dos 16 estados que já publicaram, com desconto à vista e parcelas onde há, a fonte oficial e o desconto de Mato Grosso do Sul, que vai até 28/12/2026.",

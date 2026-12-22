@@ -5,8 +5,8 @@
 // ADCT, Planalto); LC 214/2025, arts. 1º, 4º, 6º, 113, 116, 118, 123, 125, 128, 133, 146 e 147 (compilado do Planalto);
 // Lei 15.588/2026, art. 40 (Planalto); notícia da Agência Senado de 09/12/2026 (PRS 76/2026);
 // cartilha da Receita "CBS: o que muda no seu dia a dia a partir de janeiro" (atualizada em 16/12/2026); notícia
-// da AGU de 21/12/2026 sobre o acordo homologado no STF. A página do STF não abriu (403). Nenhum valor é calculado
-// pelo Acervo.
+// da AGU de 21/12/2026 sobre o acordo homologado no STF; notícia do Migalhas de 21/12/2026 sobre o pedido de
+// destaque (consulta de 22/12/2026). A página do STF não abriu (403). Nenhum valor é calculado pelo Acervo.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-21";
@@ -16,9 +16,11 @@ const URL_EC143 = "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/em
 const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm";
 const URL_15588 = "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm";
 const URL_AGU = "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1";
+const URL_MIGALHAS = "https://www.migalhas.com.br/quentes/471038/apos-fachin-convocar-sessao-extraordinaria-dino-pede-destaque-em-julgamento-sobre-reforma-tributaria";
 const URL_SENADO = "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027";
 const URL_CARTILHA = "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/";
 const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
+const F22 = (nome: string, url: string) => ({ nome, url, consultadoEm: "2026-12-22", status: "lido" as const });
 const CARTILHA = F("Receita Federal, cartilha \"CBS: o que muda no seu dia a dia a partir de janeiro\" (atualizada em 16/12/2026)", URL_CARTILHA);
 
 export const guia: GuiaSite = {
@@ -28,8 +30,8 @@ export const guia: GuiaSite = {
   pergunta: "Reforma tributária em 2027: o que muda pra quem compra e trabalha",
   tituloSeo: "Reforma tributária 2027: o que muda pra quem compra",
   descricao: "Acordo no STF adiou a cobrança pra 1º de março de 2027. A CBS substitui PIS e Cofins, e o IPI vai a zero em quase tudo. Veja cesta básica, cashback e Pix.",
-  resumo: "A CBS, contribuição federal nova sobre o consumo, entra no lugar do PIS e da Cofins, e o IPI, imposto sobre produtos industrializados, vai a zero na maioria dos produtos. A Constituição marca o começo pra 2027. Em 21/12/2026, um ministro do STF homologou um acordo que leva a cobrança pra 1º de março de 2027; a decisão vale desde já e ainda vai a referendo (confirmação) do Plenário do STF. O valor do tributo vai na nota sempre que possível, a cesta básica fica sem CBS, e a família de baixa renda do Cadastro Único recebe parte de volta.",
-  publicadoEm: D,
+  resumo: "A CBS, contribuição federal nova sobre o consumo, entra no lugar do PIS e da Cofins, e o IPI, imposto sobre produtos industrializados, vai a zero na maioria dos produtos. A Constituição marca o começo pra 2027. Em 21/12/2026, um ministro do STF homologou um acordo que leva a cobrança pra 1º de março de 2027; a decisão vale desde já, e a confirmação pelo Plenário do STF ficou pro julgamento presencial, ainda sem data. O valor do tributo vai na nota sempre que possível, a cesta básica fica sem CBS, e a família de baixa renda do Cadastro Único recebe parte de volta.",
+  publicadoEm: "2026-12-22",
   conferidoEm: D,
   desenho: "recibo",
   tema: "imposto",
@@ -66,9 +68,15 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Adiada: o acordo no STF marca 1º de março de 2027",
-          texto: "Em 21/12/2026, o ministro Dias Toffoli, do STF, homologou um acordo em duas ações no STF (ADI 8.053 e ADI 8.071). O acordo, entre a União, o Comitê Gestor do IBS e confederações de setores econômicos, marca 1º de março de 2027 pro começo da cobrança da CBS, das alíquotas novas do IBS e do Imposto Seletivo. Até lá, segundo a AGU, fica mantido o regime em vigor em 31 de dezembro de 2026. A decisão tem eficácia imediata e alcance nacional e ainda vai a referendo (confirmação) do Plenário do STF. É decisão judicial, de um ministro, e não texto de lei.",
+          texto: "Em 21/12/2026, o ministro Dias Toffoli, do STF, homologou um acordo em duas ações diretas de inconstitucionalidade (ADI 8.053 e ADI 8.071). O acordo, entre a União, o Comitê Gestor do IBS (órgão de estados e municípios que vai administrar o IBS) e confederações de setores econômicos, marca 1º de março de 2027 pro começo da cobrança da CBS, das alíquotas novas do IBS e do Imposto Seletivo. Até lá, segundo a AGU, fica mantido o regime em vigor em 31 de dezembro de 2026. A decisão tem eficácia imediata e alcance nacional e ainda depende de confirmação (referendo) do Plenário do STF. É decisão judicial, de um ministro, e não texto de lei.",
           tipoPrazo: "regulamento",
           fonte: F("AGU, notícia de 21/12/2026 sobre a homologação do acordo", URL_AGU),
+        },
+        {
+          titulo: "A confirmação do acordo foi pro Plenário presencial",
+          texto: "O referendo começou no plenário virtual do STF em 21/12/2026. No mesmo dia, o ministro Flávio Dino pediu destaque, pedido que tira o caso do plenário virtual e leva o julgamento ao Plenário presencial. Até 22/12/2026, não havia data marcada. Segundo o Migalhas, o destaque não suspende a decisão de Toffoli, que continua valendo enquanto espera o referendo.",
+          tipoPrazo: "sem_prazo",
+          fonte: F22("Migalhas, notícia de 21/12/2026 sobre o pedido de destaque", URL_MIGALHAS),
         },
       ],
     },
@@ -104,7 +112,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Imposto Seletivo: o que paga",
-          texto: "O Imposto Seletivo é cobrado sobre bens e serviços que fazem mal à saúde ou ao meio ambiente. Segundo a Receita, pagam os bens e serviços listados na lei nestes grupos: veículos; embarcações e aeronaves; cigarro e outros produtos do fumo; bebidas alcoólicas; bebidas açucaradas; bens minerais, com alíquota zero em 2027; e loterias, apostas e fantasy sport. Ele é cobrado uma vez só.",
+          texto: "O Imposto Seletivo é cobrado sobre bens e serviços que fazem mal à saúde ou ao meio ambiente. Segundo a Receita, pagam os bens e serviços listados na lei nestes grupos: veículos; embarcações e aeronaves; cigarro e outros produtos do fumo; bebidas alcoólicas; bebidas açucaradas; bens minerais, com alíquota zero em 2027; e loterias, apostas e fantasy sport (disputa online com times montados a partir de atletas reais). Ele é cobrado uma vez só.",
           tipoPrazo: "sem_prazo",
           fonte: CARTILHA,
         },
@@ -124,7 +132,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Saúde, educação e remédios: 60% a menos",
-          texto: "Os serviços de educação e de saúde listados na lei (Anexos II e III) e os demais medicamentos registrados na Anvisa ou feitos em farmácia de manipulação (fora os de alíquota zero do passo seguinte) têm a CBS e o IBS reduzidos em 60%. Na prática, pagam 40% da alíquota cheia. Nos remédios industrializados ou importados, a redução só vale se a empresa assinou compromisso com a União e o Comitê Gestor do IBS ou cumpre a sistemática da Câmara de Regulação do Mercado de Medicamentos (CMED).",
+          texto: "Os serviços de educação e de saúde listados na lei (Anexos II e III) e os demais medicamentos registrados na Anvisa ou feitos em farmácia de manipulação (fora os de alíquota zero do passo seguinte) têm a CBS e o IBS reduzidos em 60%. Na prática, pagam 40% da alíquota cheia. Nos remédios industrializados ou importados, a redução só vale se a empresa assinou compromisso com a União e o Comitê Gestor do IBS ou cumpre a sistemática da Câmara de Regulação do Mercado de Medicamentos (CMED), que regula o preço dos remédios.",
           tipoPrazo: "sem_prazo",
           fonte: F("Lei Complementar 214/2025, arts. 128 a 130 e 133, caput e § 2º", URL_LC214),
         },
@@ -233,13 +241,13 @@ export const guia: GuiaSite = {
     { titulo: "Mensagem falsa sobre o cashback", texto: "A Receita alerta que criminosos mandam mensagens falsas sobre a devolução. Se você pagou alguma coisa por Pix por causa de uma dessas mensagens, o guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer. A inscrição que vale pra devolução é a do Cadastro Único, e o [guia do Cadastro Único](/guias/cadastro-unico-como-fazer) mostra onde fazer." },
   ],
   faq: [
-    { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, decisão que ainda vai a referendo do Plenário, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
+    { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, que vale enquanto o Plenário não julga a confirmação, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
     { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "Os 10,5% são a alíquota de referência aprovada no Senado, e a padrão da CBS em 2027 fica em 10,4%. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero, com exceções, e muitos produtos e serviços pagam menos ou nada. O preço continua definido por quem vende, e o efeito muda de produto pra produto." },
   ],
   ajuda: "Pra dúvida sobre a devolução, procure os canais da Receita Federal; pra inscrição, o guia do Cadastro Único mostra onde ir. Este guia organiza o que a Constituição, a Lei Complementar 214/2025 e a Receita dizem. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
   naoVerificado: [
-    "A decisão do Plenário do STF sobre o acordo que leva a cobrança pra 1º de março de 2027: até 21/12/2026, não tinha saído. A página do STF não abriu pra nós; a homologação está na notícia da AGU.",
+    "A data em que o Plenário presencial do STF julga a confirmação do acordo de 1º de março de 2027: até 22/12/2026, não estava marcada. A página do STF não abriu pra nós; a homologação está na notícia da AGU, e o pedido de destaque, na do Migalhas.",
     "Se a devolução da CBS e o desconto na fatura continuam contando desde janeiro de 2027 com o acordo: a cartilha da Receita, de 16/12/2026, é anterior a ele.",
     "Os artigos da Lei Complementar 214/2025 depois do art. 255 (Imposto Seletivo, regras de 2026 e 2027, vigência) não abriram inteiros na página do Planalto; nesses pontos seguimos a cartilha da Receita, que cita os artigos.",
     "A lista inteira da Cesta Básica Nacional (Anexo I) e as listas de remédios com alíquota zero: não lemos item por item.",
