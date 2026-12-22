@@ -394,7 +394,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Sul: Bom Motorista e Bom Cidadão",
-          texto: "Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) podem ser acumulados entre si e só valem pra pagamento antecipado ou em dia. Pela conta do governo, somando os descontos máximos dos dois ao do passo anterior até 30/12/2026 (3% e o imposto sem a variação da UPF), o máximo de pessoa física é 26,21%.",
+          texto: "Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) podem ser acumulados entre si e só valem pra pagamento antecipado ou em dia. Pela conta do governo, considerando os descontos máximos dos dois e o do passo anterior até 30/12/2026 (3% e o imposto sem a variação da UPF), o máximo de pessoa física é 26,21%.",
           tipoPrazo: "regulamento",
           fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
         },
