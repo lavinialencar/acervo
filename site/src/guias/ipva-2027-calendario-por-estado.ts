@@ -120,7 +120,7 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "IPVA 2027 já saiu? A situação em 21/12/2026",
-          texto: "O desconto da tabela é o da cota única, o pagamento de uma vez só, como o estado publicou. As datas e as parcelas de cada um estão nas seções por região, logo abaixo.",
+          texto: "O desconto da tabela é o da cota única, o pagamento do ano inteiro de uma vez só, como o estado publicou. Muitos estados escalonam as datas pelo final da placa, o último número dela. As datas e as parcelas de cada um estão nas seções por região, logo abaixo.",
           tabela: {
             colunas: ["Estado", "Situação em 21/12/2026"],
             linhas: [
@@ -223,10 +223,10 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Alagoas: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Alagoas. A página do IPVA da Secretaria da Fazenda estava em manutenção, sem nada de 2027.",
-          onde: { nome: "Detran de Alagoas", url: AL_DETRAN },
+          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Alagoas. A página do Detran só tinha o calendário de 2026.",
+          onde: { nome: "Secretaria da Fazenda de Alagoas, IPVA", url: AL },
           tipoPrazo: "sem_prazo",
-          fonte: F("Sefaz de Alagoas, página do IPVA (em manutenção, sem 2027)", AL),
+          fonte: F("Detran de Alagoas, página inicial (só com o calendário de 2026)", AL_DETRAN),
         },
         {
           titulo: "Bahia: 15% até 12 de fevereiro",

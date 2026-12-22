@@ -11,6 +11,7 @@ import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-21";
 const URL_CF = "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm";
+const URL_EC143 = "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc143.htm";
 const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm";
 const URL_15588 = "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm";
 const URL_AGU = "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1";
@@ -47,8 +48,9 @@ export const guia: GuiaSite = {
         {
           titulo: "A Constituição: CBS a partir de 2027",
           texto: "Pela Constituição, a partir de 2027 a CBS passa a ser cobrada, e o PIS e a Cofins deixam de existir. No mesmo ano, o IPI vai a zero, menos nos produtos com industrialização incentivada na Zona Franca de Manaus e, até o Imposto Seletivo começar, nos produtos dele.",
+          onde: { nome: "Constituição no Planalto (ADCT, art. 126, caput, da Emenda Constitucional 132/2023)", url: URL_CF },
           tipoPrazo: "legal",
-          fonte: F("Constituição, ADCT, art. 126 (caput da Emenda Constitucional 132/2023; incisos na redação da Emenda Constitucional 143/2026) e art. 126-A", URL_CF),
+          fonte: F("Emenda Constitucional 143/2026: ADCT, art. 126, incisos, e art. 126-A (o ano de 2027 vem do caput do art. 126, da Emenda Constitucional 132/2023)", URL_EC143),
         },
         {
           titulo: "Imposto Seletivo: regras a partir de 2 de fevereiro na lei",
@@ -58,7 +60,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Adiada: o acordo no STF marca 1º de março de 2027",
-          texto: "Em 21/12/2026, o ministro Dias Toffoli, do STF, homologou um acordo nas ações ADI 8.053 e ADI 8.071. O acordo, entre a União, o Comitê Gestor do IBS e confederações de setores econômicos, marca 1º de março de 2027 pro começo da cobrança da CBS, das alíquotas novas do IBS e do Imposto Seletivo. Até lá, segundo a AGU, fica mantido o regime em vigor em 31 de dezembro de 2026. A decisão tem eficácia imediata e alcance nacional e ainda vai a referendo (confirmação) do Plenário do STF. É decisão judicial, de um ministro, e não texto de lei.",
+          texto: "Em 21/12/2026, o ministro Dias Toffoli, do STF, homologou um acordo em duas ações no STF (ADI 8.053 e ADI 8.071). O acordo, entre a União, o Comitê Gestor do IBS e confederações de setores econômicos, marca 1º de março de 2027 pro começo da cobrança da CBS, das alíquotas novas do IBS e do Imposto Seletivo. Até lá, segundo a AGU, fica mantido o regime em vigor em 31 de dezembro de 2026. A decisão tem eficácia imediata e alcance nacional e ainda vai a referendo (confirmação) do Plenário do STF. É decisão judicial, de um ministro, e não texto de lei.",
           tipoPrazo: "regulamento",
           fonte: F("AGU, notícia de 21/12/2026 sobre a homologação do acordo", URL_AGU),
         },
@@ -78,7 +80,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "IBS de 0,1% em 2027 e 2028",
-          texto: "O IBS é o imposto de estados e municípios que vai substituir o ICMS e o ISS. Pela Constituição, em 2027 e 2028 ele é cobrado a 0,05% pro estado e 0,05% pro município, 0,1% no total.",
+          texto: "O IBS é o imposto de estados e municípios que vai substituir o ICMS, dos estados, e o ISS, dos municípios. Pela Constituição, em 2027 e 2028 ele é cobrado a 0,05% pro estado e 0,05% pro município, 0,1% no total.",
           tipoPrazo: "sem_prazo",
           fonte: F("Constituição, ADCT, arts. 127 a 129", URL_CF),
         },
