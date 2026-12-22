@@ -10,6 +10,15 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 export const novidades: Novidade[] = [
   {
     data: "2026-12-21", tipo: "novo",
+    slug: "guia-novo-mei-e-simples-nacional-2027",
+    titulo: "Guia novo: o que muda pro MEI e pro Simples Nacional em 2027",
+    tituloSeo: "Guia novo: MEI e Simples Nacional em 2027",
+    resumo: "O limite do MEI sobe pra R$ 110 mil, ele pode ter até 2 empregados e o DAS ganha uma parte de CBS e IBS.",
+    texto: "A Lei Complementar 238/2026 sobe o limite do MEI de R$ 81 mil pra R$ 110 mil em 2027 e pra R$ 140 mil em 2028, e deixa o MEI ter até 2 empregados a partir de 1º de janeiro. A mesma lei perdoa as dívidas de INSS do MEI até 13/10/2026; a Receita diz que o perdão é automático, com o DAS de janeiro a junho de 2027 em dia. Pela lei da reforma tributária, o DAS do MEI, a guia mensal, ganha valores fixos de CBS e IBS. As empresas do Simples passam a pagar esses tributos no DAS ou fora dele, no regime regular, por escolha feita em março ou setembro. O guia novo traz as datas do ano. O valor do DAS de 2027 depende do salário mínimo de 2027, que não achamos publicado até 21/12/2026.",
+    guias: ["mei-e-simples-nacional-2027-o-que-muda"],
+  },
+  {
+    data: "2026-12-21", tipo: "novo",
     slug: "guia-novo-feriados-nacionais-2027",
     titulo: "Guia novo: feriados nacionais de 2027",
     resumo: "As 9 datas fixas da lei, com o dia da semana, e a regra da Paixão, do Carnaval e de Corpus Christi.",
