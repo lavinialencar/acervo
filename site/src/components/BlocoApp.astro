@@ -35,8 +35,11 @@ const { noGuia = false } = Astro.props;
 .appb-q{grid-column:1;grid-row:1;align-self:center;width:76px;height:76px;background:none;margin:-12px 8px -12px -16px}
 .appb-q :global(svg){width:100%}
 .appb h2{grid-column:2;grid-row:1;align-self:center;margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-.appb-txt{grid-column:1/-1;margin-top:20px}
-.appb-txt p{color:var(--tinta-2);font-size:18px;margin:0 0 20px}
+/* a frase e o botão na mesma linha, o botão à direita no meio da frase: sozinho embaixo, o lado direito ficava vazio
+   ("esse botão de abrir o app sozinho na linha inteira me agonia", 22/12/2026). No celular, embaixo, na largura toda */
+.appb-txt{grid-column:1/-1;margin-top:20px;display:flex;align-items:center;gap:40px}
+.appb-txt p{color:var(--tinta-2);font-size:18px;margin:0;flex:1 1 auto}
+.appb-txt :global(.botao){flex:none}
 .appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
 .appb-lista{grid-column:1/-1;list-style:none;margin:32px 0 0;background:var(--papel);border:1px solid var(--linha);border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 24px;padding:22px 24px}
 /* a partir de 900 px a bolinha cai pra 8 px e o vão pra 10, pra os 3 títulos caberem numa linha de 1180 px pra cima */
@@ -48,8 +51,7 @@ const { noGuia = false } = Astro.props;
 @media (max-width:899px){
   .appb{padding:32px 22px}
   .appb-q{width:64px;height:64px;margin:-8px 6px -8px -12px}
-  .appb-txt{margin-top:0}
-  .appb-txt p{margin:16px 0 24px}
+  .appb-txt{margin-top:16px;gap:32px}
   .appb-lista{display:block;padding:6px 24px}
   .appb-lista li{grid-template-columns:10px minmax(0,1fr);column-gap:14px;grid-template-rows:none;grid-row:auto;padding:16px 0}
   .appb-lista li::before{width:10px;height:10px;margin-top:8px}
@@ -57,5 +59,5 @@ const { noGuia = false } = Astro.props;
   .appb-inicio{margin-top:96px}
 }
 /* no celular o botão na largura toda, igual ao do "Tenho direito?" na faixa de cima (mesmo ponto de troca, 720 px; 21/12/2026) */
-@media (max-width:720px){.appb-txt :global(.botao){width:100%;justify-content:center}}
+@media (max-width:720px){.appb-txt{display:block;margin-top:0}.appb-txt p{margin:16px 0 24px}.appb-txt :global(.botao){width:100%;justify-content:center}}
 </style>
