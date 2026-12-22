@@ -239,7 +239,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Ceará: 5% até 29 de janeiro",
-          texto: "Segundo a Secretaria da Fazenda, a cota única tem 5% de desconto até 29/01/2027; a notícia dá uma data só, sem separar por final de placa. Quem participa do Sua Nota Tem Valor e juntou pontos de dezembro de 2025 a novembro de 2026 soma mais 5%, e a redução pode chegar a 10%. Dá pra dividir em até 5 parcelas de no mínimo R$ 100, com vencimento em 12/02, 12/03, 12/04, 12/05 e 14/06/2027; nas parcelas pagas em dia, o desconto do Sua Nota Tem Valor também vale.",
+          texto: "Segundo a Secretaria da Fazenda, a cota única tem 5% de desconto até 29/01/2027; a notícia dá uma data só, sem separar por final de placa. Quem participa do programa Sua Nota Tem Valor e juntou pontos de dezembro de 2025 a novembro de 2026 soma mais 5%, e a redução pode chegar a 10%. Dá pra dividir em até 5 parcelas de no mínimo R$ 100, com vencimento em 12/02, 12/03, 12/04, 12/05 e 14/06/2027; nas parcelas pagas em dia, o desconto do Sua Nota Tem Valor também vale.",
           onde: { nome: "Secretaria da Fazenda do Ceará, notícias do IPVA", url: "https://www.ce.gov.br/sefaz/categoria/ipva/" },
           tipoPrazo: "regulamento",
           fonte: F("Sefaz do Ceará, notícia de 18/12/2026", CE),
@@ -302,15 +302,15 @@ export const guia: GuiaSite = {
           fonte: F("Agência Brasília, notícia de 25/11/2026", DF_NOTICIA),
         },
         {
-          titulo: "Goiás: 8% até 15 de janeiro",
-          texto: "A Instrução Normativa 1.652/2026 dá 8% de desconto a quem paga em parcela única até o vencimento da primeira parcela. Os 8% são calculados sobre o valor já reduzido por outros benefícios.",
+          titulo: "Goiás: 8% na parcela única",
+          texto: "A Instrução Normativa 1.652/2026 dá 8% de desconto a quem paga em parcela única até o vencimento da primeira parcela. Quando o veículo tem outro benefício previsto nas normas do estado, os 8% são calculados sobre o valor já reduzido.",
           onde: { nome: "Secretaria da Economia de Goiás, IPVA", url: "https://goias.gov.br/economia/ipva/" },
           tipoPrazo: "regulamento",
           fonte: F("Instrução Normativa 1.652/2026 da Secretaria da Economia de Goiás", GO_1652),
         },
         {
           titulo: "Goiás: calendário e parcelas",
-          texto: "Pela Instrução Normativa 231/2026, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
+          texto: "Pela Instrução Normativa 231/2026, pro veículo comprado em anos anteriores, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
           tipoPrazo: "regulamento",
           fonte: F("Instrução Normativa 231/2026 da Secretaria da Economia de Goiás, calendário do IPVA 2027", GO),
         },
@@ -414,7 +414,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "Datas que caem em dezembro de 2026", texto: "Em Mato Grosso do Sul, o desconto de 15% vale até 28/12/2026. No Rio Grande do Sul, o desconto maior por antecipação vale até 30/12/2026." },
-    { titulo: "Isenção pela idade do veículo", texto: "A Constituição tira o IPVA do veículo com 20 anos ou mais. Alguns estados isentam antes, por regra própria: no Espírito Santo e em Mato Grosso do Sul, com mais de 15 anos de fabricação, segundo a Secretaria da Fazenda de cada um." },
+    { titulo: "Isenção pela idade do veículo", texto: "A Constituição tira o IPVA do veículo terrestre de passageiros, da caminhonete e do veículo misto com 20 anos ou mais de fabricação, fora ônibus, micro-ônibus, reboque e semirreboque. Alguns estados isentam antes, por regra própria: no Espírito Santo e em Mato Grosso do Sul, com mais de 15 anos de fabricação, segundo a Secretaria da Fazenda de cada um." },
     { titulo: "Link e boleto de cobrança", texto: "O Rio Grande do Sul e o Espírito Santo avisam, nas páginas oficiais citadas aqui, que não mandam boleto de IPVA ao contribuinte. O Rio Grande do Sul diz também que não manda link de cobrança." },
     { titulo: "Desconto não se soma igual em todo lugar", texto: "Em Goiás, por exemplo, o desconto da cota única é calculado sobre o valor já reduzido por outros benefícios. O guia não calcula o valor do seu imposto." },
     { titulo: "Calendário que ainda pode sair", texto: "Em Alagoas, Amazonas, Mato Grosso, Pernambuco, Rondônia, Roraima e Tocantins, não achamos o calendário do IPVA 2027 até 21/12/2026. No Pará e no Rio Grande do Norte, não achamos as datas, e as páginas do calendário do Maranhão e do Rio de Janeiro não abriram pra nós." },
