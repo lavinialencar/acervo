@@ -102,7 +102,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Vendeu o carro: 60 dias pra comunicar a venda",
-          texto: "Se quem comprou não transfere o veículo pro nome dele no prazo, quem vendeu tem 60 dias pra mandar ao Detran o comprovante da venda. Sem essa comunicação, quem vendeu responde junto pelas penalidades até a data em que comunicar. O passo a passo está no guia de [transferência de veículo](/guias/transferencia-de-veiculo-prazo).",
+          texto: "Se quem comprou não transfere o veículo pro nome dele no prazo, quem vendeu tem 60 dias pra mandar ao Detran o comprovante da venda. Sem essa comunicação, quem vendeu responde junto pelas penalidades até a data em que comunicar.",
           tipoPrazo: "legal",
           fonte: F("Código de Trânsito Brasileiro, art. 134", URL_CTB),
         },

@@ -138,7 +138,7 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Quem recebe",
-          texto: "Recebe o responsável pela família inscrita no [Cadastro Único](/guias/cadastro-unico-como-fazer) com renda mensal de até meio salário mínimo por pessoa, que more no Brasil e tenha CPF regular. A inclusão é automática, e o responsável pode pedir a exclusão a qualquer momento.",
+          texto: "Recebe o responsável pela família inscrita no Cadastro Único com renda mensal de até meio salário mínimo por pessoa, que more no Brasil e tenha CPF regular. A inclusão é automática, e o responsável pode pedir a exclusão a qualquer momento.",
           tipoPrazo: "sem_prazo",
           fonte: F("Lei Complementar 214/2025, art. 113", URL_LC214),
         },
@@ -162,7 +162,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Cashback não tem cadastro próprio nem taxa",
-          texto: "Não existe cadastro próprio nem taxa pra receber a devolução: quem cumpre as condições entra sozinho. A Receita alerta que criminosos mandam mensagens falsas sobre o cashback; o guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer se você caiu.",
+          texto: "Não existe cadastro próprio nem taxa pra receber a devolução: quem cumpre as condições entra sozinho. A Receita alerta que criminosos mandam mensagens falsas sobre o cashback.",
           tipoPrazo: "sem_prazo",
           fonte: CARTILHA,
         },
@@ -223,6 +223,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
+    { titulo: "Mensagem falsa sobre o cashback", texto: "A Receita alerta que criminosos mandam mensagens falsas sobre a devolução. O guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer se você caiu, e o do [Cadastro Único](/guias/cadastro-unico-como-fazer) mostra onde fazer a inscrição." },
     { titulo: "Preço não é tabelado", texto: "A lei troca os tributos, e o preço continua sendo de quem vende. Segundo a Receita, o efeito em cada produto depende de quanto ele pagava de PIS, Cofins e IPI e de ter alíquota zero ou reduzida." },
   ],
   faq: [
