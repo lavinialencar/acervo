@@ -30,6 +30,8 @@ const BA = "https://www.ba.gov.br/comunicacao/noticias/2026-12/386698/tabela-do-
 const CE = "https://www.ce.gov.br/sefaz/2026/12/18/ipva-2027-tera-reducao-media-de-44-no-ceara-descontos-podem-chegar-a-10/";
 const AL = "https://www.sefaz.al.gov.br/ipva";
 const DF_NOTICIA = "https://agenciabrasilia.df.gov.br/w/sai-o-calendario-de-pagamentos-do-iptu-e-do-ipva";
+const MS_SEFAZ = "https://www.sefaz.ms.gov.br/ipva/";
+const ES_TABELA = "https://sefaz.es.gov.br/media/IPVA/tabela_ipva_2027-1.pdf";
 const GO_1652 = "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/IN_1652_2026_Desconto.pdf";
 const MA = "https://www.sefaz.ma.gov.br/";
 const PB = "https://www.sefaz.pb.gov.br/legislacao/43-portarias/400-portarias-2026/18215-portaria-n-00255-2026-sefaz";
@@ -56,7 +58,7 @@ export const guia: GuiaSite = {
   pergunta: "IPVA 2027: calendário, desconto e parcelas em cada estado",
   tituloSeo: "IPVA 2027: calendário, desconto e parcelas por estado",
   descricao: "Desconto da cota única, datas e parcelas do IPVA 2027 em cada estado e no DF, com a fonte oficial. Veja quem já publicou até 21/12/2026.",
-  resumo: "Cada estado cobra o próprio IPVA e decide desconto, parcelas e datas. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. Entre os que publicaram, o maior desconto da cota única, sem somar bônus, é o do Amapá, 20%. Os prazos mais próximos são os de Mato Grosso do Sul (15% até 28/12/2026) e do Rio Grande do Sul (o desconto maior, até 30/12/2026). Pela Constituição, veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam; ônibus, micro-ônibus, reboque e semirreboque ficam de fora dessa regra.",
+  resumo: "Cada estado cobra o próprio IPVA e decide desconto, parcelas e datas. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. Entre os que publicaram, o maior desconto pra pagar o ano inteiro de uma vez (cota única), sem somar bônus, é o do Amapá, 20%. Os prazos mais próximos são os de Mato Grosso do Sul (15% até 28/12/2026) e do Rio Grande do Sul (o desconto maior, até 30/12/2026). Pela Constituição, veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam; ônibus, micro-ônibus, reboque e semirreboque ficam de fora dessa regra.",
   publicadoEm: D,
   conferidoEm: D,
   desenho: "carro",
@@ -93,7 +95,7 @@ export const guia: GuiaSite = {
           fonte: F("Constituição, art. 155, § 6º, III, alínea e (Emenda Constitucional 137/2025)", URL_EC137),
         },
         {
-          titulo: "Sem IPVA pago, o veículo não é licenciado",
+          titulo: "IPVA atrasado: o veículo não é licenciado",
           texto: "Pelo Código de Trânsito, o veículo só é considerado licenciado com os tributos, encargos e multas ligados a ele quitados, e o IPVA é um desses tributos. Conduzir veículo que não está registrado e licenciado é infração gravíssima, com multa, e a medida administrativa é a remoção do veículo.",
           tipoPrazo: "sem_prazo",
           fonte: F("Código de Trânsito Brasileiro, art. 131, § 2º, art. 230, V, e art. 256", URL_CTB),
@@ -244,7 +246,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Maranhão: página da Fazenda não abriu",
-          texto: "O site da Secretaria da Fazenda do Maranhão só carrega com JavaScript, e a parte de notícias não abriu pra nós em 21/12/2026, e não achamos outra página oficial do estado com o IPVA 2027. Por isso o guia não traz o desconto nem as datas.",
+          texto: "O site da Secretaria da Fazenda do Maranhão só carrega com JavaScript, e a parte de notícias não abriu pra nós em 21/12/2026. Não achamos outra página oficial do estado com o IPVA 2027. Por isso o guia não traz o desconto nem as datas.",
           onde: { nome: "Secretaria da Fazenda do Maranhão", url: MA },
           tipoPrazo: "sem_prazo",
           fonte: { nome: "Sefaz do Maranhão, página inicial (não abriu em 21/12/2026)", url: MA, consultadoEm: D, status: "orientacao" },
@@ -290,7 +292,7 @@ export const guia: GuiaSite = {
       id: "centro-oeste",
       curto: "Centro-Oeste",
       titulo: "Região Centro-Oeste",
-      intro: "Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul, em ordem alfabética.",
+      intro: "Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul, em ordem alfabética. Goiás e Mato Grosso do Sul têm dois passos, um pra cada fonte.",
       passos: [
         {
           titulo: "Distrito Federal: 10% em fevereiro",
@@ -301,10 +303,16 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Goiás: 8% até 15 de janeiro",
-          texto: "A Instrução Normativa 1.652/2026 dá 8% de desconto a quem paga em parcela única até o vencimento da primeira parcela. Pelo calendário da Instrução Normativa 231/2026, essa data é 15/01/2027 pra todos os finais de placa, e dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16. Os 8% são calculados sobre o valor já reduzido por outros benefícios.",
-          onde: { nome: "Secretaria da Economia de Goiás, calendário do IPVA 2027 (IN 231/2026)", url: GO },
+          texto: "A Instrução Normativa 1.652/2026 dá 8% de desconto a quem paga em parcela única até o vencimento da primeira parcela. Os 8% são calculados sobre o valor já reduzido por outros benefícios.",
+          onde: { nome: "Secretaria da Economia de Goiás, IPVA", url: "https://goias.gov.br/economia/ipva/" },
           tipoPrazo: "regulamento",
-          fonte: F("Instruções Normativas 1.652/2026 (desconto) e 231/2026 (calendário) da Secretaria da Economia de Goiás", GO_1652),
+          fonte: F("Instrução Normativa 1.652/2026 da Secretaria da Economia de Goiás", GO_1652),
+        },
+        {
+          titulo: "Goiás: calendário e parcelas",
+          texto: "Pela Instrução Normativa 231/2026, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
+          tipoPrazo: "regulamento",
+          fonte: F("Instrução Normativa 231/2026 da Secretaria da Economia de Goiás, calendário do IPVA 2027", GO),
         },
         {
           titulo: "Mato Grosso: não achamos até 21/12/2026",
@@ -315,10 +323,16 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Mato Grosso do Sul: 15% até 28/12/2026",
-          texto: "O Decreto 16.815/2026 dá 15% de desconto a quem paga o IPVA 2027 do veículo usado em parcela única até 28/12/2026, em qualquer final de placa. Depois dessa data, segundo a Secretaria da Fazenda, só sai guia de parcela: até 5 parcelas sem desconto, de 29/01 a 31/05/2027, de no mínimo R$ 30 (moto) ou R$ 55 (demais veículos). Pela página da Sefaz, a regra do estado isenta veículo com mais de 15 anos de fabricação.",
-          onde: { nome: "Secretaria da Fazenda de Mato Grosso do Sul, IPVA", url: "https://www.sefaz.ms.gov.br/ipva/" },
+          texto: "O Decreto 16.815/2026 dá 15% de desconto a quem paga o IPVA 2027 do veículo usado em parcela única até 28/12/2026, em qualquer final de placa. Também dá pra pagar em até 5 parcelas sem desconto, de 29/01 a 31/05/2027, de no mínimo R$ 30 (moto) ou R$ 55 (demais veículos).",
+          onde: { nome: "Secretaria da Fazenda de Mato Grosso do Sul, IPVA", url: MS_SEFAZ },
           tipoPrazo: "regulamento",
           fonte: F("Decreto 16.815/2026 de Mato Grosso do Sul, Diário Oficial de 02/12/2026", MS),
+        },
+        {
+          titulo: "Mato Grosso do Sul: depois de 28/12, só parcela",
+          texto: "Segundo a Secretaria da Fazenda, depois de 28/12/2026 só sai guia de parcela. A página da Sefaz também lista, entre as isenções do estado, o veículo com mais de 15 anos de fabricação.",
+          tipoPrazo: "regulamento",
+          fonte: F("Sefaz de Mato Grosso do Sul, página do IPVA", MS_SEFAZ),
         },
       ],
     },
@@ -330,10 +344,10 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Espírito Santo: 15% em abril",
-          texto: "Segundo a Secretaria da Fazenda, quem paga à vista tem 15% de desconto, e o calendário saiu no Decreto 6530-R/2026. A tabela oficial marca a cota única ou primeira cota de 01/04/2027 (finais 1 e 2) a 08/04/2027 (finais 9 e 0). Dá pra dividir em até 6 cotas mensais, de abril a setembro, e a última vence de 06/09 a 14/09/2027. Pela lei estadual, veículo com mais de 15 anos de fabricação (até 2011) fica isento, sem precisar pedir.",
-          onde: { nome: "Secretaria da Fazenda do Espírito Santo, tabela do IPVA 2027", url: "https://sefaz.es.gov.br/media/IPVA/tabela_ipva_2027-1.pdf" },
+          texto: "Segundo a Secretaria da Fazenda, quem paga à vista tem 15% de desconto, e o calendário saiu no Decreto 6530-R/2026. A cota única e a primeira parcela vencem entre 1º e 8 de abril de 2027, conforme o final da placa, e dá pra dividir em até 6 cotas, de abril a setembro. Segundo a Sefaz, pela legislação estadual, veículo com mais de 15 anos de fabricação (até 2011) fica isento, sem precisar pedir. A Sefaz e o Detran não mandam boleto ao dono do veículo: o documento de pagamento sai nos sites oficiais.",
+          onde: { nome: "Secretaria da Fazenda do Espírito Santo, tabela do IPVA 2027", url: ES_TABELA },
           tipoPrazo: "regulamento",
-          fonte: F("Sefaz do Espírito Santo, notícia de 18/11/2026 e tabela de vencimentos do IPVA 2027", ES),
+          fonte: F("Sefaz do Espírito Santo, notícia de 18/11/2026", ES),
         },
         {
           titulo: "Minas Gerais: 3% em fevereiro",
@@ -393,13 +407,14 @@ export const guia: GuiaSite = {
       "O estado onde o veículo está registrado e o final da placa",
       "O ano de fabricação, no documento do veículo (CRLV)",
       "Se o IPVA e o licenciamento dos anos anteriores estão pagos",
-      "Se o seu estado dá desconto de bom motorista, bom pagador ou nota fiscal",
+      "Se o seu estado dá desconto de bom motorista ou de nota fiscal",
       "A guia emitida no site da Fazenda ou do Detran do seu estado",
       "Se vendeu o veículo, o comprovante da comunicação de venda",
     ],
   },
   cuidados: [
     { titulo: "Datas que caem em dezembro de 2026", texto: "Em Mato Grosso do Sul, o desconto de 15% vale até 28/12/2026. No Rio Grande do Sul, o desconto maior por antecipação vale até 30/12/2026." },
+    { titulo: "Isenção pela idade do veículo", texto: "A Constituição tira o IPVA do veículo com 20 anos ou mais. Alguns estados isentam antes, por regra própria: no Espírito Santo e em Mato Grosso do Sul, com mais de 15 anos de fabricação, segundo a Secretaria da Fazenda de cada um." },
     { titulo: "Link e boleto de cobrança", texto: "O Rio Grande do Sul e o Espírito Santo avisam, nas páginas oficiais citadas aqui, que não mandam boleto de IPVA ao contribuinte. O Rio Grande do Sul diz também que não manda link de cobrança." },
     { titulo: "Desconto não se soma igual em todo lugar", texto: "Em Goiás, por exemplo, o desconto da cota única é calculado sobre o valor já reduzido por outros benefícios. O guia não calcula o valor do seu imposto." },
     { titulo: "Calendário que ainda pode sair", texto: "Em Alagoas, Amazonas, Mato Grosso, Pernambuco, Rondônia, Roraima e Tocantins, não achamos o calendário do IPVA 2027 até 21/12/2026. No Pará e no Rio Grande do Norte, não achamos as datas, e as páginas do calendário do Maranhão e do Rio de Janeiro não abriram pra nós." },
@@ -408,7 +423,6 @@ export const guia: GuiaSite = {
     { p: "IPVA 2027: quando começa a pagar?", r: "Depende do estado. No Rio Grande do Sul, o pagamento começou em 16/12/2026, e em Mato Grosso do Sul a parcela única com desconto vence em 28/12/2026. Em São Paulo, a cota única com desconto vai de 11 a 22 de janeiro de 2027, e no Paraná, de 12 a 18 de janeiro. No Espírito Santo, o pagamento só começa em abril." },
     { p: "IPVA 2027 tem desconto?", r: "Nos estados que já publicaram, o maior desconto de cada um pra pagar de uma vez vai de 3% (São Paulo e Minas Gerais) a 20% (Amapá), dentro do prazo de cada estado. Alguns estados têm outro desconto que se soma, como o Bom Motorista no Rio Grande do Sul e o Sua Nota Tem Valor no Ceará. Santa Catarina não citou desconto." },
     { p: "IPVA 2027 pode ser parcelado?", r: "Nos estados que já publicaram, só Sergipe não fala em parcelas pelo estado: a notícia oficial cita só dividir no cartão de crédito, com acréscimos. Nos outros, vai de 3 parcelas (como em Minas Gerais, Paraíba, Piauí e Santa Catarina) a 10 (Goiás, pros finais 3 a 0). Em geral a parcela não tem o desconto da cota única; no Rio Grande do Sul, a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março." },
-    { p: "IPVA atrasado: o que acontece?", r: "Além do que o Código de Trânsito prevê pro veículo sem licenciamento, a multa e os juros do imposto atrasado são da lei de cada estado; em Mato Grosso do Sul, por exemplo, o decreto do IPVA 2027 diz que a parcela atrasada tem juros de mora e multa." },
   ],
   ajuda: "Pra valor, guia, isenção e desconto, procure a Secretaria da Fazenda ou o Detran do estado onde o veículo está registrado. Se o IPVA foi cobrado depois de uma venda comunicada, ou se a cobrança parece errada, procure a Defensoria Pública, que atende quem não pode pagar advogado, ou um advogado. Este guia organiza as regras e aponta o ato de cada estado. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
