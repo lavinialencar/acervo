@@ -48,13 +48,13 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "A Constituição: CBS a partir de 2027",
-          texto: "Pela Constituição, a partir de 2027 a CBS passa a ser cobrada, e o PIS e a Cofins deixam de existir. No mesmo ano, o IPI vai a zero, menos nos produtos com industrialização incentivada na Zona Franca de Manaus e nos do passo seguinte.",
+          texto: "Pela Constituição, a partir de 2027 a CBS passa a ser cobrada, e o PIS e a Cofins deixam de existir. No mesmo ano, o IPI vai a zero, menos nos produtos com industrialização incentivada na Zona Franca de Manaus. O passo seguinte mostra a exceção que a Emenda Constitucional 143/2026 abriu depois.",
           tipoPrazo: "legal",
           fonte: F("Emenda Constitucional 132/2023, ADCT, art. 126", URL_EC132),
         },
         {
           titulo: "IPI fica nos produtos do Imposto Seletivo até ele começar",
-          texto: "O Imposto Seletivo é o imposto novo sobre o que faz mal à saúde ou ao meio ambiente. Até as alíquotas dele começarem a valer, o IPI desses bens não vai a zero.",
+          texto: "O Imposto Seletivo é o imposto novo sobre bens considerados prejudiciais à saúde ou ao meio ambiente, nos termos da lei. Até as alíquotas dele começarem a valer, o IPI desses bens não vai a zero.",
           tipoPrazo: "legal",
           fonte: F("Emenda Constitucional 143/2026, ADCT, art. 126, III, b, e art. 126-A", URL_EC143),
         },
@@ -124,7 +124,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Alguns remédios e os absorventes: alíquota zero",
-          texto: "Ficam com CBS e IBS zerados os remédios registrados na Anvisa e destinados, conforme o registro, a doenças raras e negligenciadas, câncer, diabetes, HIV/aids e outras infecções sexualmente transmissíveis e doenças cardiovasculares, os do Farmácia Popular, e também soros e vacinas. Absorventes e coletores menstruais também ficam com alíquota zero, pelo art. 147.",
+          texto: "Ficam com CBS e IBS zerados os remédios registrados na Anvisa e destinados, conforme o registro, a doenças raras e negligenciadas, câncer, diabetes, HIV/aids e outras infecções sexualmente transmissíveis e doenças cardiovasculares, os do Programa Farmácia Popular do Brasil ou equivalente, e também soros e vacinas. Absorventes e coletores menstruais também ficam com alíquota zero, pelo art. 147.",
           tipoPrazo: "sem_prazo",
           fonte: F("Lei Complementar 214/2025, arts. 146 (redação da Lei Complementar 227/2026) e 147", URL_LC214),
         },
@@ -226,7 +226,7 @@ export const guia: GuiaSite = {
     { titulo: "Preço não é tabelado", texto: "A lei troca os tributos, e o preço continua sendo de quem vende. Segundo a Receita, o efeito em cada produto depende de quanto ele pagava de PIS, Cofins e IPI e de ter alíquota zero ou reduzida." },
   ],
   faq: [
-    { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, que ainda vai a referendo do Plenário, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
+    { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, decisão que ainda vai a referendo do Plenário, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
     { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "A Receita diz que não: a CBS entra no lugar do PIS e da Cofins, que já estão nos preços, e muitos itens pagam menos ou zero. O preço continua sendo de quem vende, e o efeito muda de produto pra produto." },
   ],
   ajuda: "Pra dúvida sobre a devolução, procure os canais da Receita Federal; pra inscrição, o guia do Cadastro Único mostra onde ir. Este guia organiza o que a Constituição, a Lei Complementar 214/2025 e a Receita dizem. Ele não substitui esse atendimento.",

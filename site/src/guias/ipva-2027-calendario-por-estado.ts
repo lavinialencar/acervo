@@ -303,14 +303,14 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Goiás: 8% na parcela única",
-          texto: "A Instrução Normativa 1.652/2026 dá 8% de desconto a quem paga em parcela única até o vencimento da primeira parcela. Quando o veículo tem outro benefício previsto nas normas do estado, os 8% são calculados sobre o valor já reduzido.",
+          texto: "A Instrução Normativa 1.652/2026 dá 8% de desconto a quem paga em parcela única até o vencimento da primeira parcela. Quando há os benefícios dos arts. 402-A e 402-B do Regulamento do Código Tributário de Goiás ou o desconto do art. 35 da Instrução Normativa 1.210/2015, os 8% são calculados sobre o valor já reduzido por eles.",
           onde: { nome: "Secretaria da Economia de Goiás, IPVA", url: "https://goias.gov.br/economia/ipva/" },
           tipoPrazo: "regulamento",
           fonte: F("Instrução Normativa 1.652/2026 da Secretaria da Economia de Goiás", GO_1652),
         },
         {
           titulo: "Goiás: calendário e parcelas",
-          texto: "Pela Instrução Normativa 231/2026, pro veículo comprado em anos anteriores, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
+          texto: "Pela Instrução Normativa 231/2026, pro veículo comprado ou desembaraçado em anos anteriores, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
           tipoPrazo: "regulamento",
           fonte: F("Instrução Normativa 231/2026 da Secretaria da Economia de Goiás, calendário do IPVA 2027", GO),
         },
@@ -416,7 +416,7 @@ export const guia: GuiaSite = {
     { titulo: "Datas que caem em dezembro de 2026", texto: "Em Mato Grosso do Sul, o desconto de 15% vale até 28/12/2026. No Rio Grande do Sul, o desconto maior por antecipação vale até 30/12/2026." },
     { titulo: "Isenção pela idade do veículo", texto: "A Constituição tira o IPVA do veículo terrestre de passageiros, da caminhonete e do veículo misto com 20 anos ou mais de fabricação, fora ônibus, micro-ônibus, reboque e semirreboque. Alguns estados isentam antes, por regra própria: no Espírito Santo e em Mato Grosso do Sul, com mais de 15 anos de fabricação, segundo a Secretaria da Fazenda de cada um." },
     { titulo: "Link e boleto de cobrança", texto: "O Rio Grande do Sul e o Espírito Santo avisam, nas páginas oficiais citadas aqui, que não mandam boleto de IPVA ao contribuinte. O Rio Grande do Sul diz também que não manda link de cobrança." },
-    { titulo: "Desconto não se soma igual em todo lugar", texto: "Em Goiás, por exemplo, o desconto da cota única é calculado sobre o valor já reduzido por outros benefícios. O guia não calcula o valor do seu imposto." },
+    { titulo: "Desconto não se soma igual em todo lugar", texto: "Em Goiás, por exemplo, quando há os benefícios listados na Instrução Normativa 1.652/2026, o desconto da cota única é calculado sobre o valor já reduzido por eles. O guia não calcula o valor do seu imposto." },
     { titulo: "Calendário que ainda pode sair", texto: "Em Alagoas, Amazonas, Mato Grosso, Pernambuco, Rondônia, Roraima e Tocantins, não achamos o calendário do IPVA 2027 até 21/12/2026. No Pará e no Rio Grande do Norte, não achamos as datas, e as páginas do calendário do Maranhão e do Rio de Janeiro não abriram pra nós." },
   ],
   faq: [

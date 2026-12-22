@@ -20,8 +20,8 @@ export const novidades: Novidade[] = [
     data: "2026-12-21", tipo: "novo",
     slug: "guia-novo-ipva-2027-por-estado",
     titulo: "Guia novo: IPVA 2027 nos 27 estados",
-    resumo: "Desconto à vista, datas e parcelas dos 16 estados que já publicaram, com a fonte oficial e o prazo de Mato Grosso do Sul, que vai até 28/12/2026.",
-    texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado vai só até 28/12/2026. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: veículo de passageiros (fora ônibus e micro-ônibus), caminhonete e veículo misto com 20 anos ou mais não pagam, licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
+    resumo: "Datas dos 16 estados que já publicaram, com desconto à vista e parcelas onde há, a fonte oficial e o desconto de Mato Grosso do Sul, que vai até 28/12/2026.",
+    texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado vai só até 28/12/2026. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam (fora micro-ônibus, ônibus, reboque e semirreboque), licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
     guias: ["ipva-2027-calendario-por-estado"],
   },
   {
