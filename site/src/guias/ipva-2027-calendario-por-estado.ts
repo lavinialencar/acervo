@@ -310,7 +310,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Goiás: calendário e parcelas",
-          texto: "Pela Instrução Normativa 231/2026, pro veículo comprado em anos anteriores (ou, se importado, desembaraçado na alfândega), a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
+          texto: "Pela Instrução Normativa 231/2026, pro veículo adquirido ou, se importado, liberado na alfândega em anos anteriores, a cota única com desconto e a primeira parcela vencem em 15/01/2027 pra todos os finais de placa. Dá pra dividir em até 9 parcelas (finais 1 e 2, até setembro) ou 10 (finais 3 a 0, até outubro), com vencimento no dia 15 de cada mês; em maio, dia 17, e em agosto, dia 16.",
           tipoPrazo: "regulamento",
           fonte: F("Instrução Normativa 231/2026 da Secretaria da Economia de Goiás, calendário do IPVA 2027", GO),
         },
@@ -394,7 +394,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Sul: Bom Motorista e Bom Cidadão",
-          texto: "Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) podem ser acumulados entre si e só valem pra pagamento antecipado ou em dia. Pela conta do governo, com os descontos máximos dos dois e o do passo anterior, o máximo de desconto de pessoa física até 30/12/2026 é 26,21%.",
+          texto: "Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) podem ser acumulados entre si e só valem pra pagamento antecipado ou em dia. Pela conta do governo, com os descontos máximos dos dois e o do passo anterior até 30/12/2026 (3% e o imposto sem a variação da UPF), o máximo de desconto de pessoa física até 30/12/2026 é 26,21%.",
           tipoPrazo: "regulamento",
           fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
         },

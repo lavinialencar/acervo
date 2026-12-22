@@ -80,9 +80,15 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "CBS de 10,4% em 2027",
-          texto: "O Senado aprovou em 09/12/2026 a alíquota de referência da CBS pra 2027 (alíquota é o percentual do tributo): 10,5%. Em 2027 e 2028, a CBS fica 0,1 ponto abaixo da alíquota de referência pra abrir espaço pro IBS, e por isso a alíquota padrão é de 10,4%. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte.",
+          texto: "O Senado aprovou em 09/12/2026 a alíquota de referência da CBS pra 2027, de 10,5% (alíquota é o percentual do tributo). Em 2027 e 2028, a CBS fica 0,1 ponto abaixo da alíquota de referência pra abrir espaço pro IBS, e por isso a alíquota padrão é de 10,4%. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte.",
           tipoPrazo: "sem_prazo",
           fonte: F("Agência Senado, notícia de 09/12/2026 sobre a alíquota de referência da CBS", URL_SENADO),
+        },
+        {
+          titulo: "Preço continua de quem vende",
+          texto: "Segundo a Receita, o preço continua definido por quem vende. O efeito em cada produto depende de quanto PIS, Cofins e IPI ele carregava e de ter alíquota zero ou reduzida.",
+          tipoPrazo: "sem_prazo",
+          fonte: CARTILHA,
         },
         {
           titulo: "IBS de 0,1% em 2027 e 2028",
@@ -223,12 +229,11 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Mensagem falsa sobre o cashback", texto: "A Receita alerta que criminosos mandam mensagens falsas sobre a devolução. Se você pagou alguma coisa por Pix, o guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer. A inscrição que vale pra devolução é a do Cadastro Único, e o [guia do Cadastro Único](/guias/cadastro-unico-como-fazer) mostra onde fazer." },
-    { titulo: "Preço não é tabelado", texto: "A lei troca os tributos, e o preço continua sendo de quem vende. Segundo a Receita, o efeito em cada produto depende de quanto ele pagava de PIS, Cofins e IPI e de ter alíquota zero ou reduzida." },
+    { titulo: "Mensagem falsa sobre o cashback", texto: "A Receita alerta que criminosos mandam mensagens falsas sobre a devolução. Se você pagou alguma coisa por Pix por causa de uma dessas mensagens, o guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer. A inscrição que vale pra devolução é a do Cadastro Único, e o [guia do Cadastro Único](/guias/cadastro-unico-como-fazer) mostra onde fazer." },
   ],
   faq: [
     { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, decisão que ainda vai a referendo do Plenário, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
-    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "Os 10,5% são a alíquota de referência aprovada no Senado, e a padrão da CBS em 2027 fica em 10,4%. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, e muitos produtos e serviços pagam menos ou nada. O preço continua sendo de quem vende, e o efeito muda de produto pra produto." },
+    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "Os 10,5% são a alíquota de referência aprovada no Senado, e a padrão da CBS em 2027 fica em 10,4%. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero, com exceções, e muitos produtos e serviços pagam menos ou nada. O preço continua definido por quem vende, e o efeito muda de produto pra produto." },
   ],
   ajuda: "Pra dúvida sobre a devolução, procure os canais da Receita Federal; pra inscrição, o guia do Cadastro Único mostra onde ir. Este guia organiza o que a Constituição, a Lei Complementar 214/2025 e a Receita dizem. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
