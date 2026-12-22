@@ -171,5 +171,5 @@ export const guia: GuiaSite = {
     "Prazo exato pra atender a convocação do cadastro e prazo do recurso por condicionalidade: ficam em normas e calendários do MDS que não lemos.",
     "Página do Bolsa Família no site da Caixa: não abriu.",
   ],
-  relacionados: ["bpc-loas-quem-tem-direito", "cadastro-unico-como-fazer", "bebe-nasceu-registro-e-documentos", "direitos-da-gestante-e-pre-natal", "seguro-desemprego-quem-tem-direito", "nova-carteira-de-identidade-cin"],
+  relacionados: ["bpc-loas-quem-tem-direito", "cadastro-unico-como-fazer", "bebe-nasceu-registro-e-documentos", "direitos-da-gestante-e-pre-natal", "seguro-desemprego-quem-tem-direito", "nova-carteira-de-identidade-cin", "reforma-tributaria-2027-o-que-muda"],
 };

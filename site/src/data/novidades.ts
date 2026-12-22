@@ -10,6 +10,22 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 export const novidades: Novidade[] = [
   {
     data: "2026-12-21", tipo: "novo",
+    slug: "guia-novo-reforma-tributaria-2027",
+    titulo: "Guia novo: reforma tributária em 2027",
+    resumo: "A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero em quase tudo e a família de baixa renda do Cadastro Único recebe parte de volta.",
+    texto: "A Constituição marca 2027 pro começo da CBS, a contribuição federal nova sobre o consumo, no lugar do PIS e da Cofins. Em 21/12/2026, um ministro do STF homologou um acordo que leva o começo da cobrança pra 1º de março de 2027. A decisão vale desde já e ainda vai a referendo (confirmação) do Plenário do STF. O guia novo mostra a alíquota de 10,4% em 2027, o IBS de 0,1%, o que paga zero (cesta básica, alguns remédios, absorventes) ou 60% a menos (serviços de saúde e de educação listados na lei e os outros remédios), quem recebe a devolução da CBS e como ela chega, e por que salário e transferência por Pix ficam de fora. Não dá previsão de preço.",
+    guias: ["reforma-tributaria-2027-o-que-muda"],
+  },
+  {
+    data: "2026-12-21", tipo: "novo",
+    slug: "guia-novo-ipva-2027-por-estado",
+    titulo: "Guia novo: IPVA 2027 nos 27 estados",
+    resumo: "Desconto, prazo da cota única e parcelas de cada estado, com a fonte oficial e quem não achamos publicado até 21/12/2026.",
+    texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado vai só até 28/12/2026. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: carro de passeio com 20 anos ou mais não paga, licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
+    guias: ["ipva-2027-calendario-por-estado"],
+  },
+  {
+    data: "2026-12-21", tipo: "novo",
     slug: "guia-novo-feriados-nacionais-2027",
     titulo: "Guia novo: feriados nacionais de 2027",
     resumo: "As 9 datas fixas da lei, com o dia da semana, e a regra da Paixão, do Carnaval e de Corpus Christi.",

@@ -1,0 +1,237 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Conteúdo curado pelo Acervo. Guia só do site, passos inline. Os fatos seguem
+// docs/pesquisa/guia-reforma-tributaria-2027.md (consulta de 21/12/2026): ADCT, arts. 125 a 129, e Constituição,
+// arts. 153, 156-A e 195 (cópia do Planalto de 20/10/2026); EC 143/2026 (redação nova do art. 126 e art. 126-A do
+// ADCT, Planalto); LC 214/2025, arts. 1º, 4º, 6º, 113, 116, 118, 123, 125, 128, 133, 146 e 147 (compilado do Planalto);
+// Lei 15.588/2026, art. 40 (Planalto); notícia da Agência Senado de 09/12/2026 (PRS 76/2026);
+// cartilha da Receita "CBS: o que muda no seu dia a dia a partir de janeiro" (atualizada em 16/12/2026); notícia
+// da AGU de 21/12/2026 sobre o acordo homologado no STF. A página do STF não abriu (403). Nenhum valor é calculado
+// pelo Acervo.
+import type { GuiaSite } from "../data/tipos";
+
+const D = "2026-12-21";
+const URL_CF = "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm";
+const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm";
+const URL_15588 = "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm";
+const URL_AGU = "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1";
+const URL_SENADO = "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027";
+const URL_CARTILHA = "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/";
+const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
+const CARTILHA = F("Receita Federal, cartilha \"CBS: o que muda no seu dia a dia a partir de janeiro\" (atualizada em 16/12/2026)", URL_CARTILHA);
+
+export const guia: GuiaSite = {
+  slug: "reforma-tributaria-2027-o-que-muda",
+  ordem: 68,
+  categoria: "consumo",
+  pergunta: "Reforma tributária em 2027: o que muda pra quem compra e trabalha",
+  tituloSeo: "Reforma tributária 2027: o que muda pra quem compra",
+  descricao: "O acordo no STF adiou a cobrança pra 1º de março de 2027. A CBS substitui PIS e Cofins, e o IPI vai a zero em quase tudo. Veja cesta básica, cashback e Pix.",
+  resumo: "A CBS, contribuição federal nova sobre o consumo, entra no lugar do PIS e da Cofins, e o IPI, imposto sobre produtos industrializados, vai a zero na maioria dos produtos. A Constituição marca o começo pra 2027. Em 21/12/2026, um ministro do STF homologou um acordo que leva a cobrança pra 1º de março de 2027; a decisão vale desde já e ainda vai a referendo (confirmação) do Plenário do STF. O valor do tributo vai na nota sempre que possível, a cesta básica fica sem CBS, e a família de baixa renda do Cadastro Único recebe parte de volta.",
+  publicadoEm: D,
+  conferidoEm: D,
+  desenho: "recibo",
+  tema: "imposto",
+  pressa: [
+    { ancora: "quando", titulo: "Quando começa", sub: "a data e o acordo no STF" },
+    { ancora: "zero", titulo: "Cesta básica e remédios", sub: "o que paga zero ou menos" },
+    { ancora: "devolucao", titulo: "Cashback", sub: "quem recebe e como chega" },
+    { ancora: "trabalho", titulo: "Salário e Pix", sub: "o que fica de fora" },
+  ],
+  secoes: [
+    {
+      id: "quando",
+      curto: "Quando começa",
+      titulo: "Quando a reforma começa a valer",
+      intro: "A Constituição e a lei marcam as datas de 2027, e um acordo homologado no STF em 21/12/2026 mudou o começo da cobrança. Os passos mostram as três.",
+      passos: [
+        {
+          titulo: "A Constituição: CBS a partir de 2027",
+          texto: "Pela Constituição, a partir de 2027 a CBS passa a ser cobrada, e o PIS e a Cofins deixam de existir. No mesmo ano, o IPI vai a zero, menos nos produtos com industrialização incentivada na Zona Franca de Manaus e, até o Imposto Seletivo começar, nos produtos dele.",
+          tipoPrazo: "legal",
+          fonte: F("Constituição, ADCT, art. 126 (caput da Emenda Constitucional 132/2023; incisos na redação da Emenda Constitucional 143/2026) e art. 126-A", URL_CF),
+        },
+        {
+          titulo: "Imposto Seletivo: regras a partir de 2 de fevereiro na lei",
+          texto: "Pela Lei 15.588/2026, as regras de implantação do Imposto Seletivo, com as alíquotas, valem a partir de 2 de fevereiro de 2027.",
+          tipoPrazo: "legal",
+          fonte: F("Lei 15.588/2026, art. 40", URL_15588),
+        },
+        {
+          titulo: "Adiada: o acordo no STF marca 1º de março de 2027",
+          texto: "Em 21/12/2026, o ministro Dias Toffoli, do STF, homologou um acordo nas ações ADI 8.053 e ADI 8.071. O acordo, entre a União, o Comitê Gestor do IBS e confederações de setores econômicos, marca 1º de março de 2027 pro começo da cobrança da CBS, das alíquotas novas do IBS e do Imposto Seletivo. Até lá, segundo a AGU, fica mantido o regime em vigor em 31 de dezembro de 2026. A decisão tem eficácia imediata e alcance nacional e ainda vai a referendo (confirmação) do Plenário do STF. É decisão judicial, de um ministro, e não texto de lei.",
+          tipoPrazo: "regulamento",
+          fonte: F("AGU, notícia de 21/12/2026 sobre a homologação do acordo", URL_AGU),
+        },
+      ],
+    },
+    {
+      id: "compra",
+      curto: "Na compra",
+      titulo: "O que muda na compra",
+      intro: "Entram a CBS, federal, e o IBS, de estados e municípios, este ainda com alíquota baixa. O preço continua sendo definido por quem vende.",
+      passos: [
+        {
+          titulo: "CBS de 10,4% em 2027",
+          texto: "O Senado fixou em 10,5% a alíquota de referência da CBS pra 2027. Em 2027 e 2028, a CBS fica 0,1 ponto abaixo da alíquota de referência pra abrir espaço pro IBS, e por isso a alíquota padrão é de 10,4%. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Agência Senado, notícia de 09/12/2026 sobre a alíquota de referência da CBS", URL_SENADO),
+        },
+        {
+          titulo: "IBS de 0,1% em 2027 e 2028",
+          texto: "O IBS é o imposto de estados e municípios que vai substituir o ICMS e o ISS. Pela Constituição, em 2027 e 2028 ele é cobrado a 0,05% pro estado e 0,05% pro município, 0,1% no total.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Constituição, ADCT, arts. 127 a 129", URL_CF),
+        },
+        {
+          titulo: "O valor do tributo na nota",
+          texto: "A Constituição manda informar o valor do IBS no documento fiscal, sempre que possível, e aplica a mesma regra à CBS.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Constituição, art. 156-A, § 1º, XIII, e art. 195, § 16", URL_CF),
+        },
+        {
+          titulo: "Imposto Seletivo: o que paga",
+          texto: "O Imposto Seletivo é cobrado sobre bens e serviços que fazem mal à saúde ou ao meio ambiente. Segundo a Receita, pagam os bens e serviços listados na lei nestes grupos: veículos; embarcações e aeronaves; cigarro e outros produtos do fumo; bebidas alcoólicas; bebidas açucaradas; bens minerais, com alíquota zero em 2027; e loterias, apostas e fantasy sport. Ele é cobrado uma vez só.",
+          tipoPrazo: "sem_prazo",
+          fonte: CARTILHA,
+        },
+      ],
+    },
+    {
+      id: "zero",
+      curto: "Zero ou desconto",
+      titulo: "O que paga zero ou menos",
+      intro: "A lei zera ou reduz a CBS e o IBS de alguns produtos e serviços. A redução vale sobre o tributo, não sobre o preço.",
+      passos: [
+        {
+          titulo: "Cesta Básica Nacional: alíquota zero",
+          texto: "Pela Lei Complementar 214/2025 (art. 125 e Anexo I), os alimentos da Cesta Básica Nacional ficam com CBS e IBS zerados. A Receita cita, entre eles, arroz, feijão, leite, café, carnes, peixes, queijos, pão francês, farinha de mandioca, farinha de trigo, massas, açúcar, manteiga, sal e fórmulas infantis. Frutas, hortaliças e ovos listados na lei também ficam com alíquota zero.",
+          tipoPrazo: "sem_prazo",
+          fonte: CARTILHA,
+        },
+        {
+          titulo: "Saúde, educação e remédios: 60% a menos",
+          texto: "Os serviços de educação e de saúde listados na lei (Anexos II e III) e os demais medicamentos registrados na Anvisa ou feitos em farmácia de manipulação (fora os de alíquota zero do passo seguinte) têm a CBS e o IBS reduzidos em 60%. Na prática, pagam 40% da alíquota cheia.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Lei Complementar 214/2025, arts. 128 a 130 e 133", URL_LC214),
+        },
+        {
+          titulo: "Alguns remédios e os absorventes: alíquota zero",
+          texto: "Ficam com CBS e IBS zerados os remédios registrados na Anvisa que, pelo registro sanitário, tratam doenças raras e negligenciadas, câncer, diabetes, HIV/aids e outras infecções sexualmente transmissíveis e doenças cardiovasculares, os do Farmácia Popular, e também soros e vacinas. Absorventes e coletores menstruais também ficam com alíquota zero, pelo art. 147.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Lei Complementar 214/2025, arts. 146 (redação da Lei Complementar 227/2026) e 147", URL_LC214),
+        },
+      ],
+    },
+    {
+      id: "devolucao",
+      curto: "Devolução",
+      titulo: "Devolução da CBS pra família de baixa renda",
+      intro: "É o que se chama de cashback: parte da CBS paga nas compras volta pra família de baixa renda inscrita no Cadastro Único.",
+      passos: [
+        {
+          titulo: "Quem recebe",
+          texto: "Recebe o responsável pela família inscrita no [Cadastro Único](/guias/cadastro-unico-como-fazer) com renda mensal de até meio salário mínimo por pessoa, que more no Brasil e tenha CPF regular. A inclusão é automática, e o responsável pode pedir a exclusão a qualquer momento.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Lei Complementar 214/2025, art. 113", URL_LC214),
+        },
+        {
+          titulo: "Quanto volta",
+          texto: "Volta 100% da CBS no botijão de gás de até 13 kg e nas contas de luz, água, esgoto, gás canalizado e telecomunicações, e 20% da CBS nas demais compras. A devolução da CBS conta o consumo desde janeiro de 2027; a do IBS, desde janeiro de 2029. Até 21/12/2026, não achamos se o acordo no STF muda essa data da CBS.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Lei Complementar 214/2025, arts. 118 e 123", URL_LC214),
+        },
+        {
+          titulo: "Como chega: desconto na conta ou depósito",
+          texto: "Segundo a Receita, na conta de luz, água, esgoto, gás canalizado e telecomunicações a CBS devolvida vem abatida na própria fatura, pelas regras provisórias da Receita, até sair a norma definitiva. Nas demais compras, inclusive o botijão, o valor é apurado em regra a cada três meses e depositado ao responsável. Se a empresa não consegue dar o desconto na fatura, a família recebe por depósito. Pra compra entrar na conta, a nota fiscal precisa ter o CPF de alguém da família. Produtos do Imposto Seletivo ficam fora.",
+          tipoPrazo: "sem_prazo",
+          fonte: CARTILHA,
+        },
+        {
+          titulo: "Prazo do depósito",
+          texto: "Feito o cálculo, o governo tem até 15 dias pra repassar o dinheiro ao agente financeiro, que tem mais 10 dias pra depositar na conta da família.",
+          tipoPrazo: "legal",
+          fonte: F("Lei Complementar 214/2025, art. 116, §§ 3º e 4º", URL_LC214),
+        },
+        {
+          titulo: "Mensagem pedindo cadastro é golpe",
+          texto: "Não existe cadastro próprio nem taxa pra receber a devolução: quem cumpre as condições entra sozinho. A Receita alerta que criminosos mandam mensagens falsas sobre o cashback; o guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer se você caiu.",
+          tipoPrazo: "sem_prazo",
+          fonte: CARTILHA,
+        },
+      ],
+    },
+    {
+      id: "trabalho",
+      curto: "Salário e Pix",
+      titulo: "Salário, Pix e quem trabalha",
+      intro: "A CBS é cobrada na venda de bens e serviços. O salário do empregado e a transferência de dinheiro ficam de fora.",
+      passos: [
+        {
+          titulo: "Salário não paga CBS",
+          texto: "A CBS e o IBS não incidem sobre o serviço de quem trabalha como empregado, na relação de emprego.",
+          tipoPrazo: "sem_prazo",
+          fonte: F("Lei Complementar 214/2025, art. 6º, I, a", URL_LC214),
+        },
+        {
+          titulo: "Transferência por Pix não paga CBS",
+          texto: "Segundo a Receita, a CBS incide sobre a venda de bens e serviços, não sobre transferências de dinheiro. A Receita chama de falso o boato de imposto sobre Pix e avisa que ele é usado em golpes.",
+          tipoPrazo: "sem_prazo",
+          fonte: CARTILHA,
+        },
+      ],
+    },
+    {
+      id: "calendario",
+      curto: "Até 2033",
+      titulo: "A transição até 2033",
+      intro: "A troca dos tributos é aos poucos. A tabela segue o que a Constituição marca para cada ano.",
+      passos: [
+        {
+          titulo: "Os anos da transição",
+          texto: "O ICMS e o ISS só deixam de existir em 2033. Até lá, convivem com o IBS, e as alíquotas deles caem ano a ano de 2029 a 2032.",
+          tabela: {
+            colunas: ["Ano", "O que a Constituição marca"],
+            linhas: [
+              ["2026", "IBS de 0,1% e CBS de 0,9%"],
+              ["2027", "CBS cobrada, fim do PIS e da Cofins, IPI a zero com exceções"],
+              ["2027 e 2028", "IBS de 0,1% (0,05% do estado e 0,05% do município)"],
+              ["2029 a 2032", "ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas, ano a ano"],
+              ["2033", "ICMS e ISS deixam de existir"],
+            ],
+          },
+          tipoPrazo: "legal",
+          fonte: F("Constituição, ADCT, arts. 125 a 129", URL_CF),
+        },
+      ],
+    },
+  ],
+  checklist: {
+    titulo: "O que conferir no seu caso",
+    itens: [
+      "Se a família está no Cadastro Único com renda de até meio salário mínimo por pessoa",
+      "Se o CPF do responsável pela família está regular",
+      "A nota fiscal das compras, com o CPF de alguém da família",
+      "A conta de luz, água ou telefone, onde aparece o desconto da devolução",
+    ],
+  },
+  cuidados: [
+    { titulo: "Preço não é tabelado", texto: "A lei troca os tributos, e o preço continua sendo de quem vende. Segundo a Receita, o efeito em cada produto depende de quanto ele pagava de PIS, Cofins e IPI e de ter alíquota zero ou reduzida." },
+  ],
+  faq: [
+    { p: "O que muda com a reforma tributária em 2027?", r: "A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
+    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "A Receita diz que não: a CBS entra no lugar do PIS e da Cofins, que já estão nos preços, e muitos itens pagam menos ou zero. O preço continua sendo de quem vende, e o efeito muda de produto pra produto." },
+  ],
+  ajuda: "Pra dúvida sobre a devolução, procure os canais da Receita Federal; pra inscrição, o guia do Cadastro Único mostra onde ir. Este guia organiza o que a Constituição, a Lei Complementar 214/2025 e a Receita dizem. Ele não substitui esse atendimento.",
+  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
+  naoVerificado: [
+    "A decisão do Plenário do STF sobre o acordo que leva a cobrança pra 1º de março de 2027: até 21/12/2026, não tinha saído. A página do STF não abriu pra nós; a homologação está na notícia da AGU.",
+    "Se a devolução da CBS e o desconto na fatura continuam contando desde janeiro de 2027 com o acordo: a cartilha da Receita, de 16/12/2026, é anterior a ele.",
+    "Os artigos da Lei Complementar 214/2025 depois do art. 255 (Imposto Seletivo, regras de 2026 e 2027, vigência) não abriram inteiros na página do Planalto; nesses pontos seguimos a cartilha da Receita, que cita os artigos.",
+    "A lista inteira da Cesta Básica Nacional (Anexo I) e as listas de remédios com alíquota zero: não lemos item por item.",
+    "As alíquotas do Imposto Seletivo em 2027, nos anexos da Lei 15.588/2026: não lemos item por item.",
+    "O limite de R$ 37 por conta no desconto da fatura, que a cartilha da Receita cita pelas regras provisórias (Decreto 12.955/2026, arts. 494 e 495): não lemos a norma.",
+    "As regras do MEI, do Simples Nacional e do nanoempreendedor: este guia não cobre.",
+    "Os prazos de pagamento da CBS pelas empresas: não lemos o ato da Receita e do Comitê Gestor do IBS.",
+  ],
+  relacionados: ["cadastro-unico-como-fazer", "bolsa-familia-quem-tem-direito", "imposto-de-renda-quem-precisa-declarar", "golpe-do-pix-o-que-fazer", "compra-arrependimento-e-produto-com-defeito"],
+};

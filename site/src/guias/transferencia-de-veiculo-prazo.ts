@@ -134,5 +134,5 @@ export const guia: GuiaSite = {
     "Taxa, agendamento e documentos extras de cada Detran, e o que o cartório pede pra reconhecer firma.",
     "IPVA do ano da venda: é lei de cada estado.",
   ],
-  relacionados: ["como-recorrer-de-multa", "mudei-de-endereco", "acidente-de-carro-o-que-fazer", "cnh-vencida-o-que-fazer"],
+  relacionados: ["como-recorrer-de-multa", "mudei-de-endereco", "acidente-de-carro-o-que-fazer", "cnh-vencida-o-que-fazer", "ipva-2027-calendario-por-estado"],
 };

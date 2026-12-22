@@ -136,5 +136,5 @@ export const guia: GuiaSite = {
     "Se haverá nova prorrogação depois da Deliberação Contran 279/2026.",
     "Se cada lugar que pede identidade, como companhia aérea, banco ou seção eleitoral, aceita a CNH vencida na prática.",
   ],
-  relacionados: ["como-recorrer-de-multa", "perdi-meus-documentos", "mudei-de-endereco"],
+  relacionados: ["como-recorrer-de-multa", "perdi-meus-documentos", "mudei-de-endereco", "ipva-2027-calendario-por-estado"],
 };

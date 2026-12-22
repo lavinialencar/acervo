@@ -154,5 +154,5 @@ export const guia: GuiaSite = {
     "Se multa de trânsito vencida pode ir pra cadastro de inadimplentes.",
     "O canal online de defesa e recurso de cada órgão, Detran-PA incluído.",
   ],
-  relacionados: ["mudei-de-endereco", "perdi-meus-documentos"],
+  relacionados: ["mudei-de-endereco", "perdi-meus-documentos", "ipva-2027-calendario-por-estado"],
 };

@@ -193,5 +193,5 @@ export const guia: GuiaSite = {
     "Funcionamento detalhado do Registrato (a página oficial não abriu como texto).",
     "Prazo de resposta do Procon: não achamos prazo nacional, cada Procon tem o seu.",
   ],
-  relacionados: ["perdi-meus-documentos", "como-cancelar-plano-ou-assinatura", "compra-arrependimento-e-produto-com-defeito"],
+  relacionados: ["perdi-meus-documentos", "como-cancelar-plano-ou-assinatura", "compra-arrependimento-e-produto-com-defeito", "reforma-tributaria-2027-o-que-muda"],
 };
