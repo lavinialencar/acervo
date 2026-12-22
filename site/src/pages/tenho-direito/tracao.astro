@@ -1,0 +1,97 @@
+---
+// Painel de tração do "Tenho direito?" (22/12/2026, grant Terminal 3, pedido dela): a prova pública que o critério
+// de tração pede. Os números saem do registro de atividade da Terminal 3, lido pelo admin da organização Acervo no
+// workflow "porteiro" do repositório lavinialencar/tenho-direito (adaptador/painel.ts), que grava traction.json no
+// ramo "painel" a cada rodada. A página só lê esse arquivo no aparelho: nenhum DID inteiro, nenhuma resposta.
+// Em inglês porque quem lê é o júri do grant; fora do índice (semIndex) pra não competir com os guias.
+import Base from "../../layouts/Base.astro";
+const JSON_URL = "https://raw.githubusercontent.com/lavinialencar/tenho-direito/painel/traction.json";
+const REPO = "https://github.com/lavinialencar/tenho-direito";
+---
+<Base titulo="Tenho direito? traction" descricao="Live counts from the Terminal 3 activity log for the Tenho direito? vault." caminho="/tenho-direito/tracao" semIndex>
+  <div class="miolo texto painel" lang="en">
+    <h1>Tenho direito? traction</h1>
+    <p class="lead">Live counts from the Terminal 3 activity log, read by the admin of the Acervo organization each time the gatekeeper runs. Only counts leave the log: no full DID, no answer.</p>
+
+    <p class="estado" data-estado>Loading the latest count…</p>
+    <noscript><p class="estado">This page needs JavaScript. The raw numbers are in <a href={JSON_URL}>traction.json</a>.</p></noscript>
+
+    <section aria-labelledby="t-contas" data-bloco hidden>
+      <h2 id="t-contas">Counts since <span data-desde></span></h2>
+      <table class="t">
+        <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Outside users</th><th scope="col" class="n">Author's own tests</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">People who saved a result (unique DIDs)</th><td class="n num" data-v="fora.pessoas"></td><td class="n num" data-v="autora.pessoas"></td></tr>
+          <tr><th scope="row"><code>guardar</code> calls (save the verdict)</th><td class="n num" data-v="fora.guardar"></td><td class="n num" data-v="autora.guardar"></td></tr>
+          <tr><th scope="row"><code>conferir</code> calls by the person</th><td class="n num" data-v="fora.conferir"></td><td class="n num" data-v="autora.conferir"></td></tr>
+          <tr><th scope="row"><code>conferir</code> calls by the agent, on the person's grant</th><td class="n num" data-v="fora.agente"></td><td class="n num" data-v="autora.agente"></td></tr>
+          <tr><th scope="row">Credits consumed (estimate from measured cost)</th><td class="n num" data-v="fora.creditos_estimados"></td><td class="n num" data-v="autora.creditos_estimados"></td></tr>
+        </tbody>
+      </table>
+      <p class="nota">The admin and the Acervo agent are not counted as people. The author's own DIDs are matched by SHA-256 in <a href={`${REPO}/blob/main/adaptador/autora.txt`}>autora.txt</a> and kept in their own column.</p>
+    </section>
+
+    <section aria-labelledby="t-dia" data-bloco hidden>
+      <h2 id="t-dia">New outside people per day</h2>
+      <table class="t"><thead><tr><th scope="col">Day (UTC)</th><th scope="col" class="n">New people</th></tr></thead><tbody data-dias></tbody></table>
+    </section>
+
+    <section aria-labelledby="t-prova" data-bloco hidden>
+      <h2 id="t-prova">How to check it</h2>
+      <ol class="prova">
+        <li>Latest log entry read: <span class="num" data-v="ultima_linha.seq_no"></span>, hash <code data-v="ultima_linha.hash"></code>, at <span data-v="ultima_linha.em"></span>.</li>
+        <li>Counted at <span data-v="atualizado"></span> by <a href={`${REPO}/blob/main/adaptador/painel.ts`}>painel.ts</a> in the <a href={`${REPO}/actions/workflows/porteiro.yml`}>gatekeeper workflow</a>. Every run also prints a <code>membros: N</code> line.</li>
+        <li>Raw file: <a href={JSON_URL}>traction.json</a>, on the <code>painel</code> branch, rewritten by the workflow only.</li>
+      </ol>
+    </section>
+
+    <p class="volta"><a href="/tenho-direito">Back to Tenho direito?</a></p>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ JSON_URL }}>
+  const pega = (o, k) => k.split(".").reduce((a, p) => (a == null ? a : a[p]), o);
+  const quando = (iso) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
+  const estado = document.querySelector("[data-estado]");
+  fetch(JSON_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then((d) => {
+      document.querySelectorAll("[data-v]").forEach((el) => {
+        const k = el.getAttribute("data-v"); let v = pega(d, k);
+        if (v == null) v = "n/a";
+        else if (k === "atualizado" || k.endsWith(".em")) v = quando(v);
+        else if (typeof v === "number") v = v.toLocaleString("en-US");
+        el.textContent = String(v);
+      });
+      document.querySelector("[data-desde]").textContent = new Date(d.desde + "T00:00:00Z").toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
+      const dias = Object.entries(d.novas_por_dia || {});
+      document.querySelector("[data-dias]").innerHTML = dias.length
+        ? dias.map(([dia, n]) => `<tr><th scope="row" class="num">${dia}</th><td class="n num">${n}</td></tr>`).join("")
+        : `<tr><td colspan="2">No outside user yet.</td></tr>`;
+      document.querySelectorAll("[data-bloco]").forEach((s) => (s.hidden = false));
+      estado.textContent = "Updated " + quando(d.atualizado) + ".";
+    })
+    .catch(() => { estado.innerHTML = `Could not load the count right now. The raw numbers are in <a href="${JSON_URL}">traction.json</a>.`; });
+</script>
+
+<style>
+  .painel { padding-block: 48px 72px; }
+  .painel h1 { margin-bottom: 12px; }
+  .painel h2 { margin: 40px 0 14px; }
+  .estado { color: var(--fraco); margin-top: 16px; }
+  .t { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .t th, .t td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  .t thead th { color: var(--fraco); font-weight: 600; font-size: 14px; }
+  .t tbody th { font-weight: 500; color: var(--tinta); }
+  .t .n { text-align: right; white-space: nowrap; }
+  .t td.n { font-weight: 600; color: var(--tinta); }
+  .nota { color: var(--fraco); font-size: 15px; margin-top: 12px; }
+  .prova { padding-left: 22px; display: grid; gap: 10px; }
+  .prova code { word-break: break-all; font-size: 14px; }
+  .volta { margin-top: 40px; }
+  @media (max-width: 640px) {
+    .t { font-size: 15px; table-layout: fixed; }
+    .t th, .t td { padding: 10px 6px; }
+    .t thead th.n { white-space: normal; width: 25%; }
+  }
+</style>
