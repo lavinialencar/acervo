@@ -274,7 +274,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Norte: saiu sem as datas",
-          texto: "A Portaria-SEI 136/2026 da Secretaria da Fazenda, pro veículo usado, permite pagar em cota única ou em até 7 parcelas, e só parcela quem deve pelo menos R$ 100. Quem não paga a cota única no prazo perde a redução prevista no Regulamento do IPVA. O desconto da Nota Potiguar entra sozinho e aparece na guia. As datas ficam em dois anexos da portaria, que não achamos, e a página de calendário da Sefaz ainda mostrava 2026 em 21/12/2026.",
+          texto: "A Portaria-SEI 136/2026 da Secretaria da Fazenda, pro veículo usado, permite pagar em cota única ou em até 7 parcelas, e só parcela quem deve pelo menos R$ 100. Quem não paga a cota única no prazo perde a redução prevista no Regulamento do IPVA. O desconto do programa Nota Potiguar entra sozinho e aparece na guia. As datas ficam em dois anexos da portaria, que não achamos, e a página de calendário da Sefaz ainda mostrava 2026 em 21/12/2026.",
           onde: { nome: "Secretaria da Fazenda do Rio Grande do Norte, calendário do IPVA", url: "https://www.sefaz.rn.gov.br/postagem/ipva-calendario/" },
           tipoPrazo: "regulamento",
           fonte: F("Sefaz do RN, Portaria-SEI 136/2026, Diário Oficial de 13/11/2026, p. 37", RN),
@@ -376,7 +376,7 @@ export const guia: GuiaSite = {
       id: "sul",
       curto: "Sul",
       titulo: "Região Sul",
-      intro: "Paraná, Rio Grande do Sul e Santa Catarina, em ordem alfabética.",
+      intro: "Paraná, Rio Grande do Sul e Santa Catarina, em ordem alfabética. O Rio Grande do Sul tem dois passos, um pros prazos e outro pros programas de desconto.",
       passos: [
         {
           titulo: "Paraná: 6% à vista em janeiro",
@@ -387,8 +387,14 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Sul: de 3% a 1%, conforme o mês",
-          texto: "O pagamento começou em 16/12/2026, e o desconto da cota única cai com o tempo: até 30/12/2026, 3% e o imposto sem a variação da UPF (o governo estima essa variação em 5,17%); até 29/01/2027, 3%; até 26/02, 2%; até 31/03, 1%. Sem desconto, vence em 30/04/2027 pra todos os finais de placa. Dá pra dividir em 6 parcelas sem juros, de janeiro a junho, com adesão até 29/01/2027, e a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março. Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) se acumulam e só valem pra pagamento antecipado ou em dia. Pela conta do governo, o máximo de desconto de pessoa física até 30/12/2026 é 26,21%.",
+          texto: "O pagamento começou em 16/12/2026, e o desconto da cota única cai com o tempo: até 30/12/2026, 3% e o imposto sem a variação da UPF (o governo estima essa variação em 5,17%); até 29/01/2027, 3%; até 26/02, 2%; até 31/03, 1%. Sem desconto, vence em 30/04/2027 pra todos os finais de placa. Dá pra dividir em 6 parcelas sem juros, de janeiro a junho, com adesão até 29/01/2027, e a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março.",
           onde: { nome: "Receita Estadual do Rio Grande do Sul, IPVA", url: "https://atendimento.receita.rs.gov.br/ipvars" },
+          tipoPrazo: "regulamento",
+          fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
+        },
+        {
+          titulo: "Rio Grande do Sul: Bom Motorista e Bom Cidadão",
+          texto: "Os descontos do programa Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) se somam aos do passo anterior e só valem pra pagamento antecipado ou em dia. Pela conta do governo, o máximo de desconto de pessoa física até 30/12/2026 é 26,21%.",
           tipoPrazo: "regulamento",
           fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
         },

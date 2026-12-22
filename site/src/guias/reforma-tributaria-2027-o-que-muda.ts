@@ -196,11 +196,11 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Os anos da transição",
-          texto: "O ICMS e o ISS só deixam de existir em 2033. Até lá, convivem com o IBS, e as alíquotas deles caem ano a ano de 2029 a 2032.",
+          texto: "O ICMS e o ISS só deixam de existir em 2033. Até lá, convivem com o IBS, e as alíquotas deles caem ano a ano de 2029 a 2032. A data de começo da cobrança da CBS em 2027 está no passo do acordo no STF, mais acima.",
           tabela: {
             colunas: ["Ano", "O que a Constituição marca"],
             linhas: [
-              ["2026", "IBS de 0,1% e CBS de 0,9%"],
+              ["2026", "IBS de 0,1% e CBS de 0,9%, descontados do PIS e da Cofins devidos"],
               ["2027", "CBS cobrada, fim do PIS e da Cofins, IPI a zero com exceções"],
               ["2027 e 2028", "IBS de 0,1% (0,05% do estado e 0,05% do município)"],
               ["2029 a 2032", "ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas, ano a ano"],
@@ -228,7 +228,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, decisão que ainda vai a referendo do Plenário, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
-    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "A Receita diz que não: a CBS entra no lugar do PIS e da Cofins, que já estão nos preços, e muitos itens pagam menos ou zero. O preço continua sendo de quem vende, e o efeito muda de produto pra produto." },
+    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "Os 10,5% são a alíquota de referência aprovada no Senado, e a padrão da CBS em 2027 fica em 10,4%. A Receita diz que os preços não sobem tudo isso: a CBS entra no lugar do PIS e da Cofins, que já estão nos preços, e muitos itens pagam menos ou zero. O preço continua sendo de quem vende, e o efeito muda de produto pra produto." },
   ],
   ajuda: "Pra dúvida sobre a devolução, procure os canais da Receita Federal; pra inscrição, o guia do Cadastro Único mostra onde ir. Este guia organiza o que a Constituição, a Lei Complementar 214/2025 e a Receita dizem. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
