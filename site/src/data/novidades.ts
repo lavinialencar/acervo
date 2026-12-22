@@ -20,7 +20,7 @@ export const novidades: Novidade[] = [
     data: "2026-12-21", tipo: "novo",
     slug: "guia-novo-ipva-2027-por-estado",
     titulo: "Guia novo: IPVA 2027 nos 27 estados",
-    resumo: "Desconto pra pagar de uma vez, datas e parcelas de cada estado, com a fonte oficial; em Mato Grosso do Sul, os 15% vão até 28/12/2026.",
+    resumo: "Desconto pra pagar de uma vez, datas e parcelas de cada estado, com a fonte oficial e os 15% de Mato Grosso do Sul, que vão até 28/12/2026.",
     texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado vai só até 28/12/2026. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: veículo de passageiros com 20 anos ou mais não paga, licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
     guias: ["ipva-2027-calendario-por-estado"],
   },
