@@ -1328,6 +1328,13 @@ Decisões dela na noite de 21/12, em áudio, depois das pesquisas da parte 114. 
 6. **App de fora e daqui é inspiração, não concorrente.** O que eles fazem bem vira referência de tela, e as reclamações viram "o que o Acervo nunca faz" (parte 114, item 7).
 7. **Os dois tamanhos da sincronização não cobram por pessoa.** O cadastro de pessoa e pet continua grátis e sem limite (parte 114, item 3); o tamanho mede aparelhos da casa (parte 116). Na pesquisa, as 19 queixas confirmadas de cobrança por membro vêm de apps que cobram de cada adulto (OurFamilyWizard, TalkingParents, AppClose); quem cobra pela família não levou essa queixa. A virada de grátis pra pago (AppClose e Cozi) também gerou reclamação, o que reforça a parte 116, item 8.
 
+## 22/12/2026, parte 120: aviso de campanha ligado e DataJud no app de loja ("vem ligado", "sim entra")
+
+Respostas dela às duas perguntas da seção 8 do mapa do arquivo da vida.
+1. **O aviso de campanha de vacinação vem ligado** ao criar o perfil, de gente e de pet (parte 114, item 5). A pesquisa de concorrentes de fora propunha desligado, escolhido por tema e estado; ligado alcança mais gente. A pessoa desliga no próprio perfil, e perfil marcado como falecido fica fora.
+2. **Avisar "previsto" antes da fonte oficial** continua aberto. Sem resposta, o aviso só sai depois que a fonte oficial publica a campanha.
+3. **O DataJud entra no app de loja.** A consulta pelo número do processo sai do aparelho direto pro CNJ (no web não dá: a API não manda o cabeçalho de CORS). Ela decidiu sabendo que o termo de uso proíbe uso comercial e que o Acervo cobra a sincronização. A consulta fica do lado grátis, nunca atrás da sincronização paga, e o termo V1.2 é lido inteiro antes da fase 5 (validação 13 do mapa).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
