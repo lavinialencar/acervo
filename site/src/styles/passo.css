@@ -3,12 +3,15 @@
 .passos{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
 .passo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:28px 28px 24px;border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
 .bola{margin-top:2px}
-.p-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 20px;margin-bottom:10px}
+/* prazo e selo centrados na primeira linha do título, não na linha de base: na base eles desciam (pedido dela, 22/12/2026,
+   "mais um pouquinho no topo"). Pelo topo, e não pelo centro, pra não cair no meio de um título de 2 linhas */
+.p-cab{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 20px;margin-bottom:10px}
 .p-cab h3{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
 .p-prazo{display:inline-flex;align-items:center;gap:10px}
 .p-prazo strong{font-size:16px;font-weight:800}
 .p-corpo > p{font-size:17px;line-height:1.62;margin:0}
-.p-docs{margin-top:18px;background:var(--card);border-radius:14px;padding:14px 18px}
+/* a caixa do "Leve" com 24 px em volta: com 18, o fundo dela encostava no texto e no pé do passo (pedido dela, 22/12/2026) */
+.p-docs{margin-top:24px;background:var(--card);border-radius:14px;padding:14px 18px}
 /* título do "Leve" no padrão dos títulos do site, Rubik 600 (21/12/2026; era Inter 700 14 px) */
 .p-docs h4{font-family:var(--ft);font-weight:600;font-size:15px;letter-spacing:-.01em;margin-bottom:6px}
 /* bolinha cheia azul, a mesma das listas do pé do guia (item 4 do checklist: uma bolinha só por página);
@@ -47,6 +50,7 @@
 /* a linha complementar embaixo do texto, separada por um fio reto de 1 px: "Onde fazer", a fonte lida e a data,
    lado a lado com divisória; o que não couber desce um nível (pedido dela em 04/12/2026, DECISOES.md parte 61) */
 .p-pe{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.p-docs + .p-pe{margin-top:24px}
 /* "Onde fazer": caixa de texto corrido (não flex), pra o texto quebrar como texto. Em flex, cada pedaço colado pela cola
    de órfã virava um item e ia pra ponta (04/12/2026). Sem a seta ↗ desde 21/12/2026 (pílula com cara de botão, e botão
    não leva seta): o par final continua preso (.onde-fim, montado no Passo.astro), pra não sobrar palavra sozinha.

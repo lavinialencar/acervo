@@ -1351,6 +1351,12 @@ O critério de tração do grant Terminal 3 pede painel ou outra prova; até aqu
 2. **De onde vem o número:** o workflow porteiro do repositório `lavinialencar/tenho-direito` roda `adaptador/painel.ts`, que lê o registro de atividade da Terminal 3 como admin e grava `traction.json` no ramo `painel`. A página lê esse arquivo no aparelho. Só contagem: nenhum DID inteiro, nenhuma resposta.
 3. **Crédito é estimativa** pelo custo medido em 18/12 (guardar 90,8, conferir 57, concessão 190,5) e está escrito assim na página.
 
+## 22/12/2026, parte 122: fim do guia, passo e botão solto ("o botão do como conferimos podia estar melhor alocado", "esse botão de abrir o app sozinho na linha inteira me agonia")
+1. **Fim do guia:** o bloco "O que ainda não conferimos" estava a 136 px do bloco do app e a 28 px do "Veja também", com o botão a 24 px da lista. O botão parecia o começo do bloco seguinte. Agora são 80 px em cima e 80 até o "Veja também", como entre as seções (DESIGN.md seção 5). Os 40 px de padding eram da linha que saiu em 21/12.
+2. **Botão de bloco à direita do texto, do tablet pra cima:** "Como a gente confere cada guia" (no centro do título), "Abrir o app", "Responder as 6 perguntas" (de 1000 px pra cima), "Imprimir a lista" e "Ver a planilha no Zenodo". No celular, embaixo e na largura toda. Regra nova em DESIGN.md seção 7, "Botão de bloco". Os dois botões do topo do guia ficam pra prancha do topo, que ela pediu na mesma conversa.
+3. **Passo do guia:** prazo e selo alinhados pelo topo do título, não pela linha de base, onde desciam ("mais um pouquinho no topo"); a caixa do "Leve" com 24 px em volta, eram 18 ("um pouquinho colados").
+4. Ficou de fora: no tablet (de 641 a 999 px), os cartões de "Por que confiar" e o "Tenho direito?" seguem com o botão embaixo, porque a coluna do texto ficaria estreita demais.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

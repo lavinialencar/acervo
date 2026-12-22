@@ -200,6 +200,15 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .citar p{color:var(--fraco);font-size:16px;margin:0}
 .citar a{color:var(--tinta);font-weight:600}
 .citar .doi{margin-top:12px}
+/* do tablet pra cima, o botão à direita do título e da frase que ele fecha (regra do botão solto, 22/12/2026) */
+@media (min-width:641px){
+  .citar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
+  .citar > h2{grid-column:1;grid-row:1}
+  .citar > p:not(.doi):not(.ref){grid-column:1;grid-row:2}
+  .citar .botao{grid-column:2;grid-row:1/span 2;margin:0}
+  .citar .doi,.citar .ref{grid-column:1/-1}
+}
+@media (max-width:640px){.citar .botao{display:flex;width:100%;justify-content:center}}
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--card);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
 @media (max-width:760px){
