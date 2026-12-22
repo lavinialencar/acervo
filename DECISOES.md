@@ -1344,6 +1344,13 @@ Ela leu a pesquisa de família (35 apps, 19.644 avaliações, `pesquisa-familia.
 4. **Antes de virar aviso:** a regra do salário-família (o decreto fala em frequência escolar a partir dos 4 anos e a página do gov.br em 7; os meses de maio e novembro só apareceram em terceiros) é conferida na fonte.
 5. **Aviso de campanha "previsto":** aprovado. Antes de a fonte oficial publicar a campanha (a da gripe saiu de 3 a 8 dias antes do começo), o aviso sai pela data do ano anterior, escrito como previsto, e troca pela data oficial quando ela sai. A comparação entre a data prevista e a oficial é a validação 17 do mapa.
 
+## 22/12/2026, parte 122: painel de tração do "Tenho direito?" ("faz o painel")
+
+O critério de tração do grant Terminal 3 pede painel ou outra prova; até aqui a prova era só a linha `membros: N` no log do porteiro.
+1. **Página `/tenho-direito/tracao`**, em inglês (quem lê é o júri) e fora do índice: tabela com pessoas de fora e testes da autora lado a lado, novas pessoas por dia e como conferir (última linha do registro com hash).
+2. **De onde vem o número:** o workflow porteiro do repositório `lavinialencar/tenho-direito` roda `adaptador/painel.ts`, que lê o registro de atividade da Terminal 3 como admin e grava `traction.json` no ramo `painel`. A página lê esse arquivo no aparelho. Só contagem: nenhum DID inteiro, nenhuma resposta.
+3. **Crédito é estimativa** pelo custo medido em 18/12 (guardar 90,8, conferir 57, concessão 190,5) e está escrito assim na página.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
