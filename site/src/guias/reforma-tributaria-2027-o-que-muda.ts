@@ -229,6 +229,7 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
+    { titulo: "MEI e Simples Nacional", texto: "Este guia não cobre as regras do MEI, do Simples Nacional e do nanoempreendedor. Elas estão no guia do [MEI e do Simples Nacional em 2027](/guias/mei-e-simples-nacional-2027-o-que-muda)." },
     { titulo: "Mensagem falsa sobre o cashback", texto: "A Receita alerta que criminosos mandam mensagens falsas sobre a devolução. Se você pagou alguma coisa por Pix por causa de uma dessas mensagens, o guia do [golpe do Pix](/guias/golpe-do-pix-o-que-fazer) mostra o que fazer. A inscrição que vale pra devolução é a do Cadastro Único, e o [guia do Cadastro Único](/guias/cadastro-unico-como-fazer) mostra onde fazer." },
   ],
   faq: [
@@ -245,8 +246,7 @@ export const guia: GuiaSite = {
     "A promulgação da resolução do Senado com os 10,5%: a notícia de 09/12/2026 diz que o texto seguia pra promulgação, e a cartilha da Receita, de 16/12/2026, já cita a Resolução do Senado 61/2026; não lemos a resolução.",
     "As alíquotas do Imposto Seletivo em 2027, nos anexos da Lei 15.588/2026: não lemos item por item.",
     "O limite de R$ 37 por conta no desconto da fatura, que a cartilha da Receita cita pelas regras provisórias (Decreto 12.955/2026, arts. 494 e 495, e comunicado da Receita de 14/12/2026): não lemos essas normas.",
-    "As regras do MEI, do Simples Nacional e do nanoempreendedor: este guia não cobre.",
     "Os prazos de pagamento da CBS pelas empresas: não lemos o ato da Receita e do Comitê Gestor do IBS.",
   ],
-  relacionados: ["cadastro-unico-como-fazer", "bolsa-familia-quem-tem-direito", "imposto-de-renda-quem-precisa-declarar", "golpe-do-pix-o-que-fazer", "compra-arrependimento-e-produto-com-defeito"],
+  relacionados: ["cadastro-unico-como-fazer", "bolsa-familia-quem-tem-direito", "imposto-de-renda-quem-precisa-declarar", "mei-e-simples-nacional-2027-o-que-muda", "golpe-do-pix-o-que-fazer", "compra-arrependimento-e-produto-com-defeito"],
 };

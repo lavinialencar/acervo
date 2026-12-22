@@ -23,6 +23,12 @@ export const novidades: Novidade[] = [
     resumo: "Datas dos 16 estados que já publicaram, com desconto à vista e parcelas onde há, a fonte oficial e o desconto de Mato Grosso do Sul, que vai até 28/12/2026.",
     texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado vai só até 28/12/2026. Até 21/12/2026, 16 estados tinham publicado as regras de 2027. Em 2, o ato saiu, mas não achamos as datas. Em 7, não achamos o calendário nem o desconto de 2027, e em 2 a página oficial do calendário não abriu pra nós. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam (fora micro-ônibus, ônibus, reboque e semirreboque), licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
     guias: ["ipva-2027-calendario-por-estado"],
+    slug: "guia-novo-mei-e-simples-nacional-2027",
+    titulo: "Guia novo: o que muda pro MEI e pro Simples Nacional em 2027",
+    tituloSeo: "Guia novo: MEI e Simples Nacional em 2027",
+    resumo: "O limite do MEI sobe pra R$ 110 mil, ele pode ter até 2 empregados e o DAS ganha uma parte de CBS e IBS.",
+    texto: "A Lei Complementar 238/2026 sobe o limite do MEI de R$ 81 mil pra R$ 110 mil em 2027 e pra R$ 140 mil em 2028, e deixa o MEI ter até 2 empregados a partir de 1º de janeiro. A mesma lei perdoa as dívidas de INSS do MEI até 13/10/2026; a Receita diz que o perdão é automático, com o DAS de janeiro a junho de 2027 em dia. Pela lei da reforma tributária, o DAS do MEI, a guia mensal, ganha valores fixos de CBS e IBS. As empresas do Simples passam a pagar esses tributos no DAS ou fora dele, no regime regular, por escolha feita em março ou setembro. O guia novo traz as datas do ano. O valor do DAS de 2027 depende do salário mínimo de 2027, que não achamos publicado até 21/12/2026.",
+    guias: ["mei-e-simples-nacional-2027-o-que-muda"],
   },
   {
     data: "2026-12-21", tipo: "novo",

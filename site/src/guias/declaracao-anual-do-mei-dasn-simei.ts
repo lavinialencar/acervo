@@ -260,5 +260,5 @@ export const guia: GuiaSite = {
     "Se o CNPJ fica inapto por falta da declaração: não lemos a norma da Receita sobre inaptidão.",
     "O imposto sobre o faturamento acima do teto e o valor da multa de cada caso: a gente não calcula.",
   ],
-  relacionados: ["virei-autonomo-mei-e-carne-leao", "imposto-de-renda-quem-precisa-declarar", "como-registrar-marca-no-inpi", "juizado-especial-pequenas-causas"],
+  relacionados: ["mei-e-simples-nacional-2027-o-que-muda", "virei-autonomo-mei-e-carne-leao", "imposto-de-renda-quem-precisa-declarar", "como-registrar-marca-no-inpi", "juizado-especial-pequenas-causas"],
 };
