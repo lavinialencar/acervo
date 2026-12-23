@@ -60,6 +60,9 @@ const { noGuia = false } = Astro.props;
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (cel && !reduz && cel.getBoundingClientRect().top > window.innerHeight) {
     const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
+    // o ponto de partida vale já na carga, com o bloco fora da tela: posto na hora de tocar, a tela aparecia e pulava
+    gsap.set(cel, { y: 32 });
+    linhas.forEach((l) => l.style.setProperty("--f", "0"));
     let tl: gsap.core.Timeline | null = null;
     const fim = () => {
       olho.disconnect();
