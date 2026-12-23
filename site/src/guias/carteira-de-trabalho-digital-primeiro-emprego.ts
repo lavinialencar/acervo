@@ -25,14 +25,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "pasta",
   tema: "emprego",
-  pressa: [
-    { ancora: "fazer", titulo: "Como fazer e entrar", sub: "app ou site, com a conta gov.br" },
-    { ancora: "nao-entra", titulo: "Não consigo entrar", sub: "senha, código e e-mail" },
-    { ancora: "admissao", titulo: "Comecei a trabalhar", sub: "prazo do registro e exame" },
-    { ancora: "aprendiz", titulo: "Jovem aprendiz", sub: "idade, contrato e jornada" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do primeiro dia de trabalho",
+    resumo: "Do exame ao registro na carteira",
     rotuloData: "Qual é o seu primeiro dia de trabalho?",
     nota: "Os prazos aparecem sem data calculada: um conta em dias úteis e o último conta do dia em que a empresa fez o registro. Nada sai do seu aparelho.",
     marcos: [
@@ -46,6 +41,8 @@ export const guia: GuiaSite = {
     {
       id: "fazer",
       curto: "Como fazer",
+      nome: "Como fazer e entrar",
+      resumo: "App ou site, com a conta gov.br",
       titulo: "Como fazer e como entrar",
       intro: "A carteira de trabalho é obrigatória pra qualquer emprego e hoje é emitida de preferência em meio eletrônico. Não é preciso ir a lugar nenhum pra tirar.",
       passos: [
@@ -58,6 +55,8 @@ export const guia: GuiaSite = {
     {
       id: "nao-entra",
       curto: "Não entra",
+      nome: "Não consigo entrar",
+      resumo: "Senha, código e e-mail",
       titulo: "Quando a carteira digital não entra",
       intro: "Quase sempre o problema está na conta gov.br, não na carteira. O Ministério do Trabalho responde cada caso assim:",
       passos: [
@@ -71,6 +70,8 @@ export const guia: GuiaSite = {
     {
       id: "identidade",
       curto: "É identidade?",
+      nome: "Serve de identidade?",
+      resumo: "Não, mas comprova o emprego",
       titulo: "Serve como documento de identificação?",
       passos: [
         { de: "Não serve como identidade" },
@@ -81,6 +82,8 @@ export const guia: GuiaSite = {
     {
       id: "admissao",
       curto: "Admissão",
+      nome: "Comecei a trabalhar",
+      resumo: "Prazo do registro e exame",
       titulo: "No primeiro emprego: a admissão",
       passos: [
         { de: "Pra carteira, basta o CPF" },
@@ -94,6 +97,7 @@ export const guia: GuiaSite = {
     {
       id: "aprendiz",
       curto: "Jovem aprendiz",
+      resumo: "Idade, contrato e jornada",
       titulo: "Jovem aprendiz",
       intro: "Aprendiz é um contrato de trabalho especial, com curso de formação junto. A Constituição proíbe qualquer trabalho antes dos 16 anos, salvo como aprendiz, a partir dos 14.",
       passos: [
@@ -108,6 +112,7 @@ export const guia: GuiaSite = {
     {
       id: "seguro",
       curto: "Seguro-desemprego",
+      resumo: "No primeiro pedido, 12 meses nos últimos 18",
       titulo: "Primeiro emprego e seguro-desemprego",
       passos: [
         { de: "No primeiro pedido, 12 meses nos últimos 18" },

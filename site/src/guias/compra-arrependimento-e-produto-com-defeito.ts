@@ -23,14 +23,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "sacola",
   tema: "compras",
-  pressa: [
-    { ancora: "arrependimento", titulo: "Me arrependi", sub: "7 dias, compra fora da loja" },
-    { ancora: "defeito", titulo: "Veio com defeito", sub: "30 ou 90 dias pra reclamar" },
-    { ancora: "conserto", titulo: "Mandei consertar", sub: "até 30 dias, depois você escolhe" },
-    { ancora: "reclamar", titulo: "Onde reclamar", sub: "loja, consumidor.gov.br, Procon" },
-  ],
   linha: {
     titulo: "Contado do dia em que você recebeu o produto",
+    resumo: "A partir do dia em que o produto chegou",
     rotuloData: "Quando você recebeu o produto?",
     nota: "Os 7 dias contam da assinatura ou do recebimento; na compra de produto pela internet, a Senacon diz que a referência é o recebimento. Os 30 e os 90 dias valem pro defeito aparente e contam da entrega. No defeito oculto, o prazo começa quando o defeito aparece, e estas datas não valem. Reclamar ao fornecedor, de forma comprovada, impede o prazo de acabar até a resposta negativa. Nada sai do seu aparelho.",
     marcos: [
@@ -43,6 +38,8 @@ export const guia: GuiaSite = {
     {
       id: "arrependimento",
       curto: "7 dias",
+      nome: "Me arrependi",
+      resumo: "7 dias, compra fora da loja",
       titulo: "Comprei fora da loja e me arrependi: 7 dias",
       intro: "O direito de arrependimento vale pra compra feita fora do estabelecimento comercial: pela internet, por telefone ou em casa.",
       passos: [
@@ -58,6 +55,8 @@ export const guia: GuiaSite = {
     {
       id: "defeito",
       curto: "Defeito",
+      nome: "Veio com defeito",
+      resumo: "30 ou 90 dias pra reclamar",
       titulo: "Veio com defeito: o prazo pra reclamar",
       intro: "O prazo do CDC é pra reclamar do defeito ao fornecedor. Ele muda se o produto é durável ou não, e se o defeito é aparente ou oculto.",
       passos: [
@@ -72,6 +71,8 @@ export const guia: GuiaSite = {
     {
       id: "conserto",
       curto: "Conserto",
+      nome: "Mandei consertar",
+      resumo: "Até 30 dias, depois você escolhe",
       titulo: "Os 30 dias do conserto e o que você escolhe depois",
       passos: [
         { de: "O fornecedor tem até 30 dias pra consertar", onde: LOJA, prazo: "até 30 dias" },
@@ -86,6 +87,7 @@ export const guia: GuiaSite = {
     {
       id: "garantia",
       curto: "Garantia",
+      resumo: "A da lei e a do fabricante",
       titulo: "Garantia da lei e garantia do fabricante",
       passos: [
         { de: "A garantia da lei não depende de papel" },
@@ -96,6 +98,7 @@ export const guia: GuiaSite = {
     {
       id: "reclamar",
       curto: "Onde reclamar",
+      resumo: "Loja, consumidor.gov.br, Procon",
       titulo: "Onde reclamar",
       intro: "A cartilha da Senacon diz que, se o problema não se resolveu com a loja, os canais de defesa do consumidor podem ajudar.",
       passos: [

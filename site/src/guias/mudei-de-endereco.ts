@@ -21,14 +21,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "casa",
   tema: "moradia",
-  pressa: [
-    { ancora: "carro", titulo: "Tenho carro", sub: "CRLV, CNH e multa" },
-    { ancora: "titulo", titulo: "Título de eleitor", sub: "quando dá pra transferir" },
-    { ancora: "avisos", titulo: "CPF, INSS e MEI", sub: "quem mais avisar" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia da mudança",
+    resumo: "A partir do dia da mudança",
     rotuloData: "Quando você se mudou?",
     nota: "Coloque a data e a gente mostra o dia de cada prazo que conta da mudança. Nada sai do seu aparelho.",
     marcos: [
@@ -42,6 +37,8 @@ export const guia: GuiaSite = {
     {
       id: "carro",
       curto: "Carro e CNH",
+      nome: "Tenho carro",
+      resumo: "CRLV, CNH e multa",
       titulo: "Carro e carteira de motorista",
       intro: "Atenção: o carro e a CNH não têm o mesmo prazo. A lei dá 30 dias só pro documento do carro, e só quando a mudança é dentro da mesma cidade.",
       passos: [
@@ -74,6 +71,8 @@ export const guia: GuiaSite = {
     {
       id: "titulo",
       curto: "Título",
+      nome: "Título de eleitor",
+      resumo: "Quando dá pra transferir",
       titulo: "Título de eleitor",
       intro: "Transferir o título só é preciso se você quer votar na cidade nova.",
       passos: [
@@ -101,6 +100,8 @@ export const guia: GuiaSite = {
     {
       id: "avisos",
       curto: "Outros avisos",
+      nome: "CPF, INSS e MEI",
+      resumo: "Quem mais avisar",
       titulo: "Quem mais avisar",
       intro: "Aqui não achamos prazo em dias. São avisos que evitam correspondência perdida e convocação que não chega.",
       passos: [

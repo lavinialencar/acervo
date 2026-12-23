@@ -25,14 +25,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-14",
   desenho: "recibo",
   tema: "dinheiro",
-  pressa: [
-    { ancora: "direito", titulo: "Quem tem direito", sub: "30 dias e 5 anos de PIS" },
-    { ancora: "limite", titulo: "Até quanto de salário", sub: "o limite mudou em 2026" },
-    { ancora: "calendario", titulo: "Calendário", sub: "pelo mês de nascimento" },
-    { ancora: "consultar", titulo: "Como consultar", sub: "Carteira de Trabalho Digital" },
-  ],
   linha: {
     titulo: "Do ano trabalhado ao saque (trabalho em 2025, pagamento em 2027)",
+    resumo: "Do ano trabalhado ao saque",
     rotuloData: "Quando acabou o calendário de pagamento?",
     nota: "Só o prazo do recurso conta do fim do calendário, que é o último dia útil bancário do ano (em 2026, 30/12). As outras datas são fixas e aparecem sem dia calculado. Nada sai do seu aparelho.",
     marcos: [
@@ -48,6 +43,7 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      resumo: "30 dias e 5 anos de PIS",
       titulo: "Quem tem direito ao abono salarial",
       intro: "O abono olha um ano inteiro de trabalho, o ano-base, de 1º de janeiro a 31 de dezembro.",
       passos: [
@@ -61,6 +57,8 @@ export const guia: GuiaSite = {
     {
       id: "limite",
       curto: "Limite de renda",
+      nome: "Até quanto de salário",
+      resumo: "O limite mudou em 2026",
       titulo: "Até quanto de salário: o limite mudou",
       intro: "A Emenda Constitucional 135, de dezembro de 2024, mudou o limite de renda do abono. A gente não calcula o limite de cada ano: quem divulga é o Ministério do Trabalho.",
       passos: [
@@ -76,6 +74,8 @@ export const guia: GuiaSite = {
     {
       id: "valor",
       curto: "Valor",
+      nome: "Quanto é",
+      resumo: "Até 1 salário mínimo, pelos meses trabalhados",
       titulo: "Quanto é: a regra, sem conta",
       passos: [
         { de: "Até 1 salário mínimo, pelos meses trabalhados" },
@@ -84,6 +84,7 @@ export const guia: GuiaSite = {
     {
       id: "calendario",
       curto: "Calendário",
+      resumo: "Pelo mês de nascimento",
       titulo: "Calendário de pagamento e prazo pra sacar",
       intro: "Desde 2026, as datas são fixas e não têm ano: valem a cada calendário. O pagamento respeita a lei do orçamento do ano.",
       passos: [
@@ -97,6 +98,8 @@ export const guia: GuiaSite = {
     {
       id: "consultar",
       curto: "Consultar",
+      nome: "Como consultar",
+      resumo: "Carteira de Trabalho Digital",
       titulo: "Onde consultar",
       passos: [
         { de: "Carteira de Trabalho Digital ou gov.br, a partir de 5 de fevereiro", onde: CTPS, prazo: "a partir de 5 de fevereiro" },
@@ -106,6 +109,8 @@ export const guia: GuiaSite = {
     {
       id: "recurso",
       curto: "Recurso",
+      nome: "Não apareceu, ou veio menos",
+      resumo: "Recurso até 120 dias do fim do calendário",
       titulo: "Não apareceu, ou veio menos",
       passos: [
         { de: "Recurso em até 120 dias depois do fim do calendário", onde: CTPS, prazo: "até 120 dias após o fim do calendário" },

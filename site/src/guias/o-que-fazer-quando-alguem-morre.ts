@@ -21,14 +21,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "flor",
   tema: "luto",
-  pressa: [
-    { ancora: "primeiras-horas", titulo: "Acabou de acontecer", sub: "o registro do óbito" },
-    { ancora: "pensao", titulo: "Pensão por morte", sub: "quem tem direito e o prazo" },
-    { ancora: "inventario", titulo: "Inventário", sub: "em cartório ou na Justiça" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia do óbito",
+    resumo: "A partir do dia do óbito",
     rotuloData: "Qual foi o dia do óbito?",
     nota: "Coloque a data e a gente mostra o dia exato de cada prazo. Nada sai do seu aparelho.",
     marcos: [
@@ -44,6 +39,8 @@ export const guia: GuiaSite = {
     {
       id: "primeiras-horas",
       curto: "Primeiras horas",
+      nome: "Acabou de acontecer",
+      resumo: "O registro do óbito",
       titulo: "Nas primeiras horas",
       intro: "Quase sempre o hospital e a funerária já encaminham isto. Vale saber o prazo pro caso de a morte ter sido em casa ou numa situação fora do comum.",
       passos: [
@@ -68,6 +65,8 @@ export const guia: GuiaSite = {
     {
       id: "avisos",
       curto: "Avisos",
+      nome: "Avisar o INSS e o banco",
+      resumo: "O quanto antes",
       titulo: "Avisar quem precisa saber",
       intro: "Não achamos lei que dê um prazo fixo pra avisar INSS, banco, plano de saúde ou empregador. A orientação de cada um é a mesma: o quanto antes, com a certidão de óbito em mãos.",
       passos: [
@@ -91,6 +90,8 @@ export const guia: GuiaSite = {
     {
       id: "pensao",
       curto: "Pensão",
+      nome: "Pensão por morte",
+      resumo: "Quem tem direito e o prazo",
       titulo: "Pensão por morte",
       intro: "É o benefício do INSS pra quem dependia da pessoa. O prazo não tira o direito: muda só desde quando a pensão é paga.",
       passos: [
@@ -104,6 +105,7 @@ export const guia: GuiaSite = {
     {
       id: "inventario",
       curto: "Inventário",
+      resumo: "Em cartório ou na Justiça",
       titulo: "Inventário",
       intro: "É o processo que lista os bens e as dívidas e divide o que fica entre os herdeiros. Pode ser em cartório, mais rápido, ou na Justiça.",
       passos: [

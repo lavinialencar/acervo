@@ -34,14 +34,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "calendario",
   tema: "emprego",
-  pressa: [
-    { ancora: "quando", titulo: "Quando posso tirar", sub: "quem marca a data e o aviso" },
-    { ancora: "dividir", titulo: "Dividir as férias", sub: "até 3 períodos, um de 14 dias" },
-    { ancora: "pagamento", titulo: "Quando cai o pagamento", sub: "até 2 dias antes, com 1/3" },
-    { ancora: "vender", titulo: "Vender férias", sub: "1/3 em dinheiro, pedido 15 dias antes" },
-  ],
   linha: {
     titulo: "Contado do começo do período aquisitivo",
+    resumo: "A partir do começo do período aquisitivo",
     rotuloData: "Quando começou o seu período aquisitivo?",
     nota: "No primeiro ano, o período aquisitivo começa na admissão; depois, um começa quando o outro termina. Afastamentos longos podem fazer a contagem recomeçar (CLT, art. 133). O pedido do abono conta do fim do período aquisitivo, e o aviso e o pagamento contam do dia em que as férias começam: por isso aparecem sem data. Nada sai do seu aparelho.",
     marcos: [
@@ -56,6 +51,8 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Direito",
+      nome: "Quando nasce o direito",
+      resumo: "12 meses de contrato, até 30 dias",
       titulo: "Quando nasce o direito e quantos dias",
       intro: "Vale pra quem tem carteira assinada. O empregado doméstico tem regra própria, no fim do guia.",
       passos: [
@@ -108,6 +105,8 @@ export const guia: GuiaSite = {
     {
       id: "quando",
       curto: "Quando tirar",
+      nome: "Quando posso tirar",
+      resumo: "Quem marca a data e o aviso",
       titulo: "Quem marca a data e o aviso",
       passos: [
         {
@@ -162,6 +161,8 @@ export const guia: GuiaSite = {
     {
       id: "dividir",
       curto: "Dividir",
+      nome: "Dividir as férias",
+      resumo: "Até 3 períodos, um de 14 dias",
       titulo: "Dividir, férias coletivas e antecipação",
       passos: [
         {
@@ -202,6 +203,8 @@ export const guia: GuiaSite = {
     {
       id: "pagamento",
       curto: "Pagamento",
+      nome: "Quando cai o pagamento",
+      resumo: "Até 2 dias antes, com 1/3",
       titulo: "Pagamento das férias",
       passos: [
         {
@@ -248,6 +251,8 @@ export const guia: GuiaSite = {
     {
       id: "dobro",
       curto: "Em dobro",
+      nome: "Férias em dobro",
+      resumo: "Quando a empresa passa do prazo",
       titulo: "Férias dadas fora do prazo: pagamento em dobro",
       passos: [
         {
@@ -280,6 +285,8 @@ export const guia: GuiaSite = {
     {
       id: "vender",
       curto: "Vender",
+      nome: "Vender férias",
+      resumo: "Um terço em dinheiro, pedido 15 dias antes",
       titulo: "Vender um terço das férias (abono)",
       passos: [
         {
@@ -308,6 +315,8 @@ export const guia: GuiaSite = {
     {
       id: "saida",
       curto: "Na saída",
+      nome: "Na saída da empresa",
+      resumo: "As vencidas e as proporcionais",
       titulo: "Férias quando o contrato termina",
       intro: "O que entra em cada tipo de saída está no guia da rescisão. Aqui fica só a regra das férias.",
       passos: [
@@ -334,6 +343,8 @@ export const guia: GuiaSite = {
     {
       id: "domestico",
       curto: "Doméstico",
+      nome: "Empregado doméstico",
+      resumo: "30 dias com um terço, a cada 12 meses",
       titulo: "Empregado doméstico",
       intro: "O empregado doméstico tem regra própria, na Lei Complementar 150/2015, art. 17.",
       passos: [

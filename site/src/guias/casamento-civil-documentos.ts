@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "aliancas",
   tema: "casamento",
-  pressa: [
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-    { ancora: "testemunhas", titulo: "Testemunhas", sub: "quantas e em que momento" },
-    { ancora: "habilitacao", titulo: "Marcar o casamento", sub: "a habilitação e os prazos" },
-    { ancora: "religioso", titulo: "Religioso com efeito civil", sub: "o registro em 90 dias" },
-  ],
   linha: {
     titulo: "A linha do tempo, contada do dia em que saiu o certificado de habilitação",
+    resumo: "A partir do certificado de habilitação",
     rotuloData: "Quando saiu o certificado de habilitação?",
     nota: "Coloque a data e a gente mostra até quando o certificado vale. O registro do religioso conta do dia da cerimônia. Nada sai do seu aparelho.",
     marcos: [
@@ -45,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Quem pode casar",
+      resumo: "Aos 16 e 17 anos, com autorização dos pais",
       titulo: "Quem pode casar",
       passos: [
         { de: "A partir de 16 anos, com autorização dos pais" },
@@ -55,6 +52,8 @@ export const guia: GuiaSite = {
     {
       id: "habilitacao",
       curto: "Habilitação",
+      nome: "Marcar o casamento",
+      resumo: "A habilitação e os prazos",
       titulo: "A habilitação no cartório",
       intro: "É o pedido pra casar. O cartório confere os documentos, publica o pedido e, se não houver impedimento, dá o certificado de habilitação.",
       passos: [
@@ -67,6 +66,7 @@ export const guia: GuiaSite = {
     {
       id: "testemunhas",
       curto: "Testemunhas",
+      resumo: "Quantas e em que momento",
       titulo: "Testemunhas",
       passos: [
         { de: "Duas testemunhas na habilitação" },
@@ -76,6 +76,8 @@ export const guia: GuiaSite = {
     {
       id: "celebracao",
       curto: "Cerimônia",
+      nome: "A cerimônia",
+      resumo: "Dia, lugar, vídeo e procuração",
       titulo: "A cerimônia",
       passos: [
         { de: "Marcar dia, hora e lugar", onde: { nome: "Cartório de Registro Civil de sua escolha" } },
@@ -87,6 +89,7 @@ export const guia: GuiaSite = {
     {
       id: "bens",
       curto: "Regime de bens",
+      resumo: "Sem escolha, vale a comunhão parcial",
       titulo: "Regime de bens e pacto antenupcial",
       intro: "O regime de bens é escolhido na habilitação e vale desde o dia do casamento.",
       passos: [
@@ -99,6 +102,8 @@ export const guia: GuiaSite = {
     {
       id: "religioso",
       curto: "Religioso",
+      nome: "Religioso com efeito civil",
+      resumo: "O registro em 90 dias",
       titulo: "Casamento religioso com efeito civil",
       intro: "O casamento religioso vale como civil quando é registrado no cartório, com os mesmos requisitos. Registrado, ele produz efeito desde a data da cerimônia.",
       passos: [

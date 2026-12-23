@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "casa",
   tema: "moradia",
-  pressa: [
-    { ancora: "tipos", titulo: "Quantos anos de posse", sub: "de 2 a 15, conforme o tipo" },
-    { ancora: "cartorio", titulo: "No cartório", sub: "com advogado ou defensor público" },
-    { ancora: "documentos", titulo: "Documentos", sub: "ata notarial, planta e certidões" },
-    { ancora: "concordar", titulo: "Quem precisa concordar", sub: "prazos de 15 dias" },
-  ],
   linha: {
     titulo: "No cartório: as etapas do pedido",
+    resumo: "As etapas do pedido no cartório",
     nota: "Cada prazo de 15 dias conta da notificação ou da publicação do edital daquela etapa, e não de uma data só. Por isso não há data calculada. O tempo de posse de cada tipo está na seção dos tipos.",
     marcos: [
       { quando: "antes", titulo: "Ata notarial no tabelionato do município do imóvel", tipoPrazo: "sem_prazo", ancora: "cartorio" },
@@ -46,6 +41,8 @@ export const guia: GuiaSite = {
     {
       id: "tipos",
       curto: "Tipos e prazos",
+      nome: "Quantos anos de posse",
+      resumo: "De 2 a 15, conforme o tipo",
       titulo: "Os tipos de usucapião e o tempo de posse de cada um",
       intro: "Os tipos de usucapião de imóvel pedem posse sem interrupção e sem oposição, e a maioria fala em ter o imóvel como seu. O que muda é o tempo e as condições. O guia mostra a regra: quem diz se ela vale no seu caso é o cartório ou o juiz.",
       passos: [
@@ -62,6 +59,7 @@ export const guia: GuiaSite = {
     {
       id: "movel",
       curto: "Carro e móveis",
+      resumo: "3 anos com justo título e boa-fé, ou 5 sem",
       titulo: "Usucapião de carro e de outras coisas móveis",
       passos: [
         { de: "3 anos com justo título e boa-fé, ou 5 anos sem", prazo: "3 ou 5 anos" },
@@ -70,6 +68,7 @@ export const guia: GuiaSite = {
     {
       id: "cartorio",
       curto: "No cartório",
+      resumo: "Com advogado ou defensor público",
       titulo: "Usucapião no cartório (extrajudicial)",
       intro: "A Lei de Registros Públicos permite pedir a usucapião direto no cartório de registro de imóveis, sem processo na Justiça. As regras de como o cartório faz isso estão no Código Nacional de Normas do CNJ, de 2023, que substituiu o Provimento 65/2017.",
       passos: [
@@ -83,6 +82,8 @@ export const guia: GuiaSite = {
     {
       id: "concordar",
       curto: "Quem concorda",
+      nome: "Quem precisa concordar",
+      resumo: "Prazos de 15 dias",
       titulo: "Quem precisa concordar e os prazos de 15 dias",
       intro: "No cartório, quem tem direito registrado sobre o imóvel ou sobre os vizinhos é chamado a dizer se concorda. Cada prazo conta da notificação ou do edital.",
       passos: [
@@ -98,6 +99,8 @@ export const guia: GuiaSite = {
     {
       id: "resultado",
       curto: "Resultado",
+      nome: "Oposição e recusa",
+      resumo: "O acordo, o juiz e o registro",
       titulo: "Oposição, recusa e o registro",
       passos: [
         { de: "Alguém se opôs: tentativa de acordo, e sem acordo vai pro juiz" },
@@ -110,6 +113,7 @@ export const guia: GuiaSite = {
     {
       id: "justica",
       curto: "Na Justiça",
+      resumo: "A sentença vai pro registro",
       titulo: "Usucapião na Justiça",
       passos: [
         { de: "O juiz declara, e a sentença vai pro registro" },
@@ -121,6 +125,7 @@ export const guia: GuiaSite = {
   ],
   checklist: {
     titulo: "O que juntar no pedido no cartório",
+    resumo: "Ata notarial, planta e certidões",
     itens: [
       "Ata notarial feita no tabelionato de notas do município do imóvel",
       "Planta e memorial descritivo assinados por profissional habilitado, com ART ou RRT (dispensados em unidade de condomínio ou loteamento regular)",

@@ -1390,6 +1390,17 @@ Ela viu quatro arranjos do bloco "E depois do guia, o Acervo" e escolheu o A. Go
 8. **Linha do tempo:** ela confirmou o tempo como frase inteira (parte 125).
 9. **Sumário do guia:** nenhum dos três desenhos ficou. O índice de livro agradou mais, mas ocupa muito da tela, e o pedido é de outra estrutura, não de tamanho menor.
 
+## 23/12/2026, parte 127: sumário do guia na barra ("na barra")
+Ela viu três estruturas novas de sumário e escolheu a 4: ele mora na barra que já existia, em vez de ocupar um bloco da página. Entrou nos 69 guias e tirou o "Com pressa? Pule pra cá".
+1. **Parada**, logo depois do topo, a barra diz "Sumário" e quantas partes o guia tem. A primeira parte do guia começa a 48 px dela.
+2. **Aberta**, mostra todas as partes com título e resumo, na ordem da página e por cima do texto: 2 colunas no computador, 1 no celular. Fecha ao escolher, com Esc e com clique fora. No celular, a página sobe só o que falta pro sumário aparecer inteiro.
+3. **Presa**, diz o nome da parte que está na tela. Se o nome não cabe, entra o curto (`curto`). Até 640 px, Guias e Buscar saem da barra presa pra o nome caber e seguem no cabeçalho. De 641 a 1000 px, "Mandar no WhatsApp" fica só com o ícone.
+4. **Dados:** cada seção ganhou `resumo` (obrigatório) e `nome` (quando o curto diz pouco), a linha do tempo ganhou `resumo`, e documentos e perguntas saem da contagem. `pressa` deixou de existir. Eram 274 partes com resumo; agora são as 575.
+5. **Trava nova no `conferir.mjs`:** sem resumo o build para. Todo número do resumo tem de estar na própria seção: se o prazo mudar no passo e não no resumo, o build avisa. Na estreia ela achou 4 resumos antigos escritos de outro jeito ("20/12" pra "20 de dezembro").
+6. **Conferido por um segundo leitor**, em duas passadas: 192 resumos contra o texto do guia, 19 trocados.
+7. **Sem JavaScript**, o sumário aparece aberto no fluxo da página.
+8. **Testado** nos 69 guias a 1280, 1100, 1000, 768, 390, 360 e 320: sem estouro, sem nome cortado (também rolando devagar), sem palavra sozinha, alvo de 44 px.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

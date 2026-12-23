@@ -29,13 +29,9 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "diploma",
   tema: "filhos",
-  pressa: [
-    { ancora: "lista", titulo: "O que a lista não pode ter", sub: "uso coletivo, loja e marca" },
-    { ancora: "matricula", titulo: "Matrícula e mensalidade", sub: "45 dias e um reajuste por ano" },
-    { ancora: "atraso", titulo: "Mensalidade atrasada", sub: "prova e documento" },
-  ],
   linha: {
     titulo: "Os prazos das leis da escola",
+    resumo: "Contrato, reajuste e uniforme",
     nota: "Os prazos contam de datas de cada escola (fim da matrícula, fixação do valor, adoção do uniforme, ano letivo), por isso o guia não calcula datas.",
     marcos: [
       { quando: "45 dias antes", titulo: "Mínimo pra escola mostrar contrato, valor e vagas, antes do fim da matrícula", tipoPrazo: "legal", ancora: "matricula" },
@@ -48,6 +44,8 @@ export const guia: GuiaSite = {
     {
       id: "lista",
       curto: "Lista",
+      nome: "O que a lista não pode ter",
+      resumo: "Uso coletivo, loja e marca",
       titulo: "O que a lista de material não pode ter",
       intro: "A regra federal fala do material de uso coletivo. Os exemplos de item vêm da orientação do Procon de São Paulo, a única que lemos.",
       passos: [
@@ -82,6 +80,8 @@ export const guia: GuiaSite = {
     {
       id: "matricula",
       curto: "Matrícula",
+      nome: "Matrícula e mensalidade",
+      resumo: "45 dias e um reajuste por ano",
       titulo: "Matrícula, mensalidade e reajuste",
       intro: "A Lei 9.870/1999 vale pras anuidades e semestralidades da pré-escola à faculdade. Ela trata do valor contratado na matrícula ou na renovação.",
       passos: [
@@ -124,6 +124,8 @@ export const guia: GuiaSite = {
     {
       id: "atraso",
       curto: "Atraso",
+      nome: "Mensalidade atrasada",
+      resumo: "Prova e documento",
       titulo: "Mensalidade atrasada: o que a escola não pode fazer",
       intro: "A lei proíbe penalidade pedagógica contra o aluno por mensalidade atrasada. Quem assinou o contrato fica sujeito às sanções legais se o atraso passar de 90 dias.",
       passos: [

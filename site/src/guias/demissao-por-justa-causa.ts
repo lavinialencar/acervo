@@ -34,14 +34,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "pasta",
   tema: "emprego",
-  pressa: [
-    { ancora: "motivos", titulo: "Quais os motivos", sub: "a lista do art. 482 da CLT" },
-    { ancora: "recebe", titulo: "O que eu recebo", sub: "saldo de salário e férias vencidas" },
-    { ancora: "carteira", titulo: "Fica na carteira?", sub: "anotação desabonadora é proibida" },
-    { ancora: "discordar", titulo: "Discordo da justa causa", sub: "até 2 anos pra ir à Justiça" },
-  ],
   linha: {
     titulo: "Contado do último dia do contrato",
+    resumo: "A partir do último dia do contrato",
     rotuloData: "Qual foi o último dia do contrato?",
     nota: "Os 10 dias e os 2 anos contam do fim do contrato. Os 2 anos são o limite pra entrar com a ação, e a gente não converte esse prazo em dias. Nada sai do seu aparelho.",
     marcos: [
@@ -54,6 +49,8 @@ export const guia: GuiaSite = {
     {
       id: "motivos",
       curto: "Os motivos",
+      nome: "Quais os motivos",
+      resumo: "A lista do art. 482 da CLT",
       titulo: "Os motivos da justa causa na CLT",
       intro: "A CLT lista, no art. 482, as faltas do empregado que permitem à empresa encerrar o contrato por justa causa. A gente mostra a lista e não diz se um caso concreto se encaixa nela.",
       passos: [
@@ -112,6 +109,8 @@ export const guia: GuiaSite = {
     {
       id: "recebe",
       curto: "O que recebo",
+      nome: "O que eu recebo",
+      resumo: "Saldo de salário e férias vencidas",
       titulo: "O que entra na rescisão e o que fica de fora",
       intro: "O detalhe de cada parcela, em cada tipo de saída, está no guia da rescisão. Aqui fica só o que muda na justa causa.",
       passos: [
@@ -145,6 +144,8 @@ export const guia: GuiaSite = {
     {
       id: "prazo",
       curto: "Prazo",
+      nome: "Prazo pra pagar",
+      resumo: "Até 10 dias, e multa se atrasar",
       titulo: "Prazo pra pagar e o termo de rescisão",
       passos: [
         {
@@ -172,6 +173,8 @@ export const guia: GuiaSite = {
     {
       id: "carteira",
       curto: "Carteira",
+      nome: "Fica na carteira?",
+      resumo: "Anotação desabonadora é proibida",
       titulo: "O que fica na carteira de trabalho",
       passos: [
         {
@@ -198,6 +201,8 @@ export const guia: GuiaSite = {
     {
       id: "discordar",
       curto: "Discordo",
+      nome: "Discordo da justa causa",
+      resumo: "Até 2 anos pra ir à Justiça",
       titulo: "Discordo da justa causa: a Justiça do Trabalho",
       passos: [
         {
@@ -233,6 +238,7 @@ export const guia: GuiaSite = {
     {
       id: "estabilidade",
       curto: "Gestante e CIPA",
+      resumo: "A proibição é da dispensa sem justa causa",
       titulo: "Gestante e membro eleito da CIPA",
       passos: [
         {
@@ -252,6 +258,8 @@ export const guia: GuiaSite = {
     {
       id: "indireta",
       curto: "Falta da empresa",
+      nome: "A falta é da empresa",
+      resumo: "A rescisão indireta, pedida na Justiça",
       titulo: "Quando a falta é da empresa: rescisão indireta",
       intro: "A CLT também lista, no art. 483, faltas da empresa. Nelas, o empregado pode considerar o contrato rescindido e pedir a indenização.",
       passos: [

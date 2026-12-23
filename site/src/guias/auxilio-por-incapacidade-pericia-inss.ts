@@ -27,14 +27,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "calendario",
   tema: "inss",
-  pressa: [
-    { ancora: "direito", titulo: "Tenho direito?", sub: "carência e os 15 dias" },
-    { ancora: "pedir", titulo: "Quero pedir agora", sub: "Meu INSS e o atestado" },
-    { ancora: "prorrogar", titulo: "Vai acabar e não melhorei", sub: "a prorrogação" },
-    { ancora: "negado", titulo: "Foi negado", sub: "recurso em 30 dias" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do primeiro dia de afastamento",
+    resumo: "A partir do primeiro dia de afastamento",
     rotuloData: "Qual foi o primeiro dia de afastamento?",
     nota: "Coloque a data e a gente mostra o 16º dia. A prorrogação conta do fim do benefício, e o recurso conta do dia em que você soube da decisão. Nada sai do seu aparelho.",
     marcos: [
@@ -49,6 +44,8 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      nome: "Tenho direito?",
+      resumo: "Carência e os 15 dias",
       titulo: "Quem tem direito",
       intro: "O benefício é do INSS, pra quem contribui. A lei olha três coisas: se a incapacidade passa de 15 dias, se você é segurado e se cumpriu a carência, quando ela é exigida.",
       passos: [
@@ -61,6 +58,8 @@ export const guia: GuiaSite = {
     {
       id: "quem-paga",
       curto: "15 primeiros dias",
+      nome: "Os primeiros 15 dias",
+      resumo: "Quem paga, a empresa ou o INSS",
       titulo: "Quem paga os primeiros 15 dias",
       intro: "Pra quem é empregado, o começo do afastamento fica com a empresa. O INSS entra a partir do 16º dia.",
       passos: [
@@ -72,6 +71,8 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      nome: "Quero pedir agora",
+      resumo: "Meu INSS e o atestado",
       titulo: "Como pedir e como é a avaliação",
       intro: "O pedido é feito pela internet. O INSS pode decidir olhando o atestado, sem perícia presencial: é o Atestmed. A perícia presencial fica pra algumas situações previstas em lei.",
       passos: [
@@ -85,6 +86,8 @@ export const guia: GuiaSite = {
     {
       id: "prorrogar",
       curto: "Prorrogação",
+      nome: "Vai acabar e não melhorei",
+      resumo: "A prorrogação",
       titulo: "Quando o benefício vai acabar",
       intro: "O benefício tem data pra acabar. Se você ainda não pode trabalhar, o pedido de prorrogação é feito antes do fim.",
       passos: [
@@ -97,6 +100,7 @@ export const guia: GuiaSite = {
     {
       id: "negado",
       curto: "Foi negado",
+      resumo: "Recurso em 30 dias",
       titulo: "Se o pedido foi negado",
       intro: "Dá pra contestar a decisão no próprio INSS, sem ir à Justiça. O prazo é curto.",
       passos: [

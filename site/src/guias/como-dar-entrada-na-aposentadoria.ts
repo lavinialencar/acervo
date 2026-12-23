@@ -24,16 +24,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "calendario",
   tema: "inss",
-  pressa: [
-    { ancora: "pedir", titulo: "Pedir pelo aplicativo", sub: "simular e pedir no Meu INSS" },
-    { ancora: "regras", titulo: "Por idade ou transição", sub: "o que a lei exige" },
-    { ancora: "incapacidade", titulo: "Incapacidade permanente", sub: "perícia e carência" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "pedir",
       curto: "Pedir",
+      nome: "Pedir pelo aplicativo",
+      resumo: "Simular e pedir no Meu INSS",
       titulo: "Como dar entrada pelo Meu INSS",
       intro: "O caminho oficial começa pela simulação. Ela usa os dados que o INSS já tem de você e, no fim, leva ao pedido.",
       passos: [
@@ -57,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "regras",
       curto: "Regras",
+      nome: "Por idade ou transição",
+      resumo: "O que a lei exige",
       titulo: "O que cada aposentadoria exige",
       intro: "Estas são as regras em tese. Se você já cumpre alguma, só o simulador do INSS diz, com os seus dados.",
       passos: [
@@ -74,6 +72,8 @@ export const guia: GuiaSite = {
     {
       id: "incapacidade",
       curto: "Incapacidade",
+      nome: "Incapacidade permanente",
+      resumo: "Perícia e carência",
       titulo: "Aposentadoria por incapacidade permanente",
       intro: "É a antiga aposentadoria por invalidez. Ela não depende de idade: depende de perícia.",
       passos: [
@@ -96,6 +96,7 @@ export const guia: GuiaSite = {
     {
       id: "depois",
       curto: "Depois do pedido",
+      resumo: "O prazo do INSS e o primeiro pagamento",
       titulo: "Depois do pedido",
       passos: [
         { de: "Prazo do INSS pra decidir, regra geral", titulo: "Quanto tempo o INSS tem pra decidir", prazo: "30 dias, mais 30", texto: "A lei geral do processo administrativo dá 30 dias pra decidir depois de concluída a análise do processo, com mais 30 se houver justificativa. Não achamos, na parte lida da lei do INSS, um prazo próprio por tipo de aposentadoria." },

@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "flor",
   tema: "luto",
-  pressa: [
-    { ancora: "quem", titulo: "Quem tem direito", sub: "a ordem das classes" },
-    { ancora: "prazo", titulo: "Prazo pra pedir", sub: "90 ou 180 dias" },
-    { ancora: "duracao", titulo: "Quanto tempo dura", sub: "a tabela pela idade" },
-    { ancora: "uniao", titulo: "União estável", sub: "como provar" },
-  ],
   linha: {
     titulo: "Contado da data do óbito",
+    resumo: "A partir da data do óbito",
     rotuloData: "Quando foi o óbito?",
     nota: "Os 90 e os 180 dias decidem desde quando a pensão é paga: depois deles o direito continua, mas a pensão conta do dia do pedido. Os 4 meses valem só pro cônjuge nos casos da lei. Nada sai do seu aparelho.",
     marcos: [
@@ -44,6 +39,7 @@ export const guia: GuiaSite = {
     {
       id: "quem",
       curto: "Quem tem direito",
+      resumo: "A ordem das classes",
       titulo: "Quem tem direito e em que ordem",
       intro: "A lei divide os dependentes em três classes. Havendo alguém numa classe, as classes seguintes ficam de fora. Dentro da mesma classe, todos dividem em partes iguais.",
       passos: [
@@ -58,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "requisitos",
       curto: "Quem morreu",
+      nome: "O que se exige de quem morreu",
+      resumo: "Ser segurado, sem carência",
       titulo: "O que se exige de quem morreu",
       passos: [
         { de: "Não exige carência" },
@@ -69,6 +67,8 @@ export const guia: GuiaSite = {
     {
       id: "prazo",
       curto: "Prazo",
+      nome: "Prazo pra pedir",
+      resumo: "90 ou 180 dias",
       titulo: "Prazo pra pedir e desde quando a pensão é paga",
       intro: "O prazo não tira o direito. Ele decide desde quando a pensão é paga.",
       passos: [
@@ -83,6 +83,8 @@ export const guia: GuiaSite = {
     {
       id: "duracao",
       curto: "Duração",
+      nome: "Quanto tempo dura",
+      resumo: "A tabela pela idade",
       titulo: "Quanto tempo dura a pensão",
       intro: "Pro filho e o irmão, até os 21 anos. Pro cônjuge ou companheiro, depende das contribuições, do tempo de casamento ou união e da idade no dia do óbito.",
       passos: [
@@ -98,6 +100,8 @@ export const guia: GuiaSite = {
     {
       id: "cotas",
       curto: "Cotas",
+      nome: "O valor em cotas",
+      resumo: "50%, mais 10 pontos por dependente",
       titulo: "As cotas: a regra do valor, sem a conta",
       intro: "A gente não calcula a pensão de ninguém. O valor aparece no Meu INSS. Esta é a regra da Emenda Constitucional 103, pra óbitos desde 14 de novembro de 2019.",
       passos: [
@@ -112,6 +116,8 @@ export const guia: GuiaSite = {
     {
       id: "acumular",
       curto: "Acumular",
+      nome: "Acumular benefícios",
+      resumo: "Com aposentadoria ou outra pensão",
       titulo: "Pensão junto com aposentadoria ou outra pensão",
       passos: [
         { de: "Duas pensões de cônjuge no mesmo regime: não" },
@@ -124,6 +130,7 @@ export const guia: GuiaSite = {
     {
       id: "uniao",
       curto: "União estável",
+      resumo: "Como provar",
       titulo: "União estável: como provar",
       passos: [
         { de: "Companheiro tem o mesmo lugar do cônjuge" },
@@ -136,6 +143,7 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      resumo: "No Meu INSS, pela internet",
       titulo: "Como pedir a pensão",
       passos: [
         { de: "No Meu INSS, pela internet", onde: MEU_INSS },

@@ -24,16 +24,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "berco",
   tema: "filhos",
-  pressa: [
-    { ancora: "como-pedir", titulo: "Quero pedir", sub: "com advogado, defensor ou sozinho" },
-    { ancora: "gravidez", titulo: "Estou grávida", sub: "alimentos gravídicos" },
-    { ancora: "nao-paga", titulo: "Não está pagando", sub: "cobrança, protesto e prisão" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Quem pode pedir",
+      resumo: "Parentes, cônjuges e companheiros",
       titulo: "Quem pode pedir e de quem",
       intro: "Pensão alimentícia, que a lei chama de alimentos, é o valor pra quem precisa de ajuda pra viver de acordo com a sua condição social, incluindo a educação.",
       passos: [
@@ -44,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "valor",
       curto: "Valor",
+      nome: "Como se decide o valor",
+      resumo: "O que um precisa e o que o outro pode pagar",
       titulo: "Como o valor é decidido",
       intro: "Nas leis que lemos não há percentual fixo do salário. O valor é decidido caso a caso, e a gente não calcula valor de pensão.",
       passos: [
@@ -53,6 +51,8 @@ export const guia: GuiaSite = {
     {
       id: "como-pedir",
       curto: "Como pedir",
+      nome: "Quero pedir",
+      resumo: "Com advogado, defensor ou sozinho",
       titulo: "Como pedir a pensão",
       intro: "A pensão é pedida na Justiça. A Lei de Alimentos dá a esse pedido um rito especial.",
       passos: [
@@ -67,6 +67,8 @@ export const guia: GuiaSite = {
     {
       id: "gravidez",
       curto: "Na gravidez",
+      nome: "Estou grávida",
+      resumo: "Alimentos gravídicos",
       titulo: "Pensão na gravidez: alimentos gravídicos",
       intro: "A mulher grávida pode pedir alimentos ao futuro pai antes de o bebê nascer.",
       passos: [
@@ -78,6 +80,7 @@ export const guia: GuiaSite = {
     {
       id: "ate-quando",
       curto: "Até quando",
+      resumo: "Os 18 anos, a revisão e o fim",
       titulo: "Até quando vale e como mudar o valor",
       passos: [
         { de: "Fazer 18 anos não acaba a pensão sozinho" },
@@ -88,6 +91,8 @@ export const guia: GuiaSite = {
     {
       id: "nao-paga",
       curto: "Se não pagar",
+      nome: "Não está pagando",
+      resumo: "Cobrança, protesto e prisão",
       titulo: "O que acontece se a pensão não é paga",
       intro: "A cobrança da pensão fixada pelo juiz segue o Código de Processo Civil, e vale tanto pra pensão definitiva quanto pra provisória.",
       passos: [

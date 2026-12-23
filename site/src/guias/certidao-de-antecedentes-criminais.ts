@@ -38,14 +38,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "documentos",
-  pressa: [
-    { ancora: "emitir", titulo: "Tirar a certidão agora", sub: "grátis, no site da PF" },
-    { ancora: "homonimo", titulo: "Não saiu pela internet", sub: "homônimo: até 15 dias" },
-    { ancora: "estados", titulo: "Estadual e federal", sub: "cada um emite a sua" },
-    { ancora: "pedir", titulo: "Empresa pode pedir?", sub: "a lei e o que o TST entende" },
-  ],
   linha: {
     titulo: "Contado da emissão da certidão da PF",
+    resumo: "A partir da emissão da certidão",
     rotuloData: "Quando a certidão foi emitida?",
     nota: "Os 90 dias de validade contam da emissão. Os 6 meses valem pra quem trabalha em instituição que atende crianças e adolescentes, que tem de manter a certidão atualizada, e aparecem sem data calculada. Nada sai do seu aparelho.",
     marcos: [
@@ -58,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "o-que-e",
       curto: "O que mostra",
+      nome: "O que a certidão mostra",
+      resumo: "Só entra condenação definitiva",
       titulo: "O que a certidão da Polícia Federal mostra",
       passos: [
         {
@@ -95,6 +92,8 @@ export const guia: GuiaSite = {
     {
       id: "emitir",
       curto: "Como emitir",
+      nome: "Tirar a certidão agora",
+      resumo: "Grátis, no site da PF",
       titulo: "Como emitir pela internet",
       passos: [
         {
@@ -137,6 +136,8 @@ export const guia: GuiaSite = {
     {
       id: "homonimo",
       curto: "Homônimo",
+      nome: "Não saiu pela internet",
+      resumo: "Homônimo: até 15 dias",
       titulo: "Não saiu pela internet: homônimo ou CPF",
       intro: "A PF explica que algumas pessoas não conseguem emitir a certidão pela internet por causa de homônimo ou de diferença nos dados do CPF.",
       passos: [
@@ -177,6 +178,8 @@ export const guia: GuiaSite = {
     {
       id: "estados",
       curto: "Estado e Justiça Federal",
+      nome: "Estadual e federal",
+      resumo: "Cada um emite a sua",
       titulo: "Certidão do estado e da Justiça Federal",
       intro: "Os registros criminais ficam em lugares diferentes, e cada um emite a sua certidão.",
       passos: [
@@ -206,6 +209,7 @@ export const guia: GuiaSite = {
     {
       id: "pena",
       curto: "Pena cumprida",
+      resumo: "O que deixa de aparecer e a reabilitação",
       titulo: "Pena cumprida e reabilitação",
       passos: [
         {
@@ -232,6 +236,8 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Quem pede",
+      nome: "Empresa pode pedir?",
+      resumo: "A lei e o que o TST entende",
       titulo: "Quem pode pedir a certidão",
       intro: "Quem pede a certidão é quem vai contratar, nomear ou receber o documento. Uma lei e uma tese do TST tratam disso.",
       passos: [

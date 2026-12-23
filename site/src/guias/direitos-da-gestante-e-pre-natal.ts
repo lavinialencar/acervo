@@ -22,14 +22,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "berco",
   tema: "bebe",
-  pressa: [
-    { ancora: "pre-natal", titulo: "Começar o pré-natal", sub: "UBS, caderneta e maternidade" },
-    { ancora: "trabalho", titulo: "No trabalho", sub: "estabilidade e folga pra consulta" },
-    { ancora: "licenca", titulo: "Licença-maternidade", sub: "120 ou 180 dias" },
-    { ancora: "plano", titulo: "Plano de saúde", sub: "a carência do parto" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir da data do parto",
+    resumo: "A partir da data do parto",
     rotuloData: "Qual é a data do parto, ou a data provável?",
     nota: "O pedido de prorrogação e a estabilidade contam do parto. Os 120 dias da licença contam do dia em que ela começou, por isso o fim dela aparece sem data calculada. Nada sai do seu aparelho.",
     marcos: [
@@ -43,6 +38,8 @@ export const guia: GuiaSite = {
     {
       id: "pre-natal",
       curto: "Pré-natal",
+      nome: "Começar o pré-natal",
+      resumo: "UBS, caderneta e maternidade",
       titulo: "Pré-natal pelo SUS",
       intro: "Aqui entram direitos e caminhos. O que fazer em cada consulta é com a equipe de saúde.",
       passos: [
@@ -75,6 +72,8 @@ export const guia: GuiaSite = {
     {
       id: "trabalho",
       curto: "Trabalho",
+      nome: "No trabalho",
+      resumo: "Estabilidade e folga pra consulta",
       titulo: "No trabalho",
       intro: "Estes direitos vêm da CLT e da Constituição.",
       passos: [
@@ -94,6 +93,8 @@ export const guia: GuiaSite = {
     {
       id: "licenca",
       curto: "Licença",
+      nome: "Licença-maternidade",
+      resumo: "120 ou 180 dias",
       titulo: "Licença-maternidade",
       passos: [
         {
@@ -125,6 +126,8 @@ export const guia: GuiaSite = {
     {
       id: "plano",
       curto: "Plano",
+      nome: "Plano de saúde",
+      resumo: "A carência do parto",
       titulo: "Plano de saúde",
       passos: [
         {

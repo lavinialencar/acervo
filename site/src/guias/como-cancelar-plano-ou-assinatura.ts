@@ -22,14 +22,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "tesoura",
   tema: "compras",
-  pressa: [
-    { ancora: "telecom", titulo: "Plano de celular ou internet", sub: "cancelar e a fidelidade" },
-    { ancora: "arrependimento", titulo: "Contratei há poucos dias", sub: "os 7 dias pra desistir" },
-    { ancora: "tv-e-streaming", titulo: "TV e streaming", sub: "o que já é lei" },
-    { ancora: "reclamar", titulo: "Não deixaram cancelar", sub: "onde reclamar" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia em que você contratou",
+    resumo: "A partir do dia em que você contratou",
     rotuloData: "Quando você contratou?",
     nota: "O prazo de 7 dias conta da assinatura do contrato ou do recebimento do produto ou serviço, conforme o caso. Nada sai do seu aparelho.",
     marcos: [
@@ -42,6 +37,8 @@ export const guia: GuiaSite = {
     {
       id: "arrependimento",
       curto: "7 dias",
+      nome: "Contratei há poucos dias",
+      resumo: "Os 7 dias pra desistir",
       titulo: "Os 7 dias pra desistir",
       intro: "Vale pra contrato fechado fora da loja: pelo telefone, pelo site ou pelo app.",
       passos: [
@@ -61,6 +58,8 @@ export const guia: GuiaSite = {
     {
       id: "telecom",
       curto: "Telefone e internet",
+      nome: "Plano de celular ou internet",
+      resumo: "Cancelar e a fidelidade",
       titulo: "Plano de celular, telefone e internet",
       intro: "A regra é da Anatel e vale igual pra todas as operadoras.",
       passos: [
@@ -97,6 +96,7 @@ export const guia: GuiaSite = {
     {
       id: "tv-e-streaming",
       curto: "TV e streaming",
+      resumo: "O que já é lei",
       titulo: "TV por assinatura e streaming",
       passos: [
         {
@@ -109,6 +109,8 @@ export const guia: GuiaSite = {
     {
       id: "reclamar",
       curto: "Reclamar",
+      nome: "Não deixaram cancelar",
+      resumo: "Onde reclamar",
       titulo: "Se dificultarem o cancelamento",
       intro: "Guarde o número de protocolo de cada contato. É o que prova que você pediu.",
       passos: [

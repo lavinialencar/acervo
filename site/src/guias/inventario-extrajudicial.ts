@@ -27,14 +27,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "balanca",
   tema: "luto",
-  pressa: [
-    { ancora: "quem-pode", titulo: "Dá pra fazer em cartório?", sub: "as condições da lei" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-    { ancora: "prazos", titulo: "Prazos", sub: "2 meses pra abrir" },
-    { ancora: "itcmd", titulo: "Imposto da herança", sub: "o ITCMD é do estado" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia do óbito",
+    resumo: "A partir do dia do óbito",
     rotuloData: "Qual foi o dia do óbito?",
     nota: "Coloque a data e a gente mostra o dia de cada prazo que conta do óbito. Nada sai do seu aparelho.",
     marcos: [
@@ -47,6 +42,8 @@ export const guia: GuiaSite = {
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Dá pra fazer em cartório?",
+      resumo: "As condições da lei",
       titulo: "Quem pode fazer o inventário em cartório",
       intro: "Inventário extrajudicial é o feito em cartório, sem processo na Justiça. O CPC dá a regra, e desde 2024 o CNJ abriu exceções pra herdeiro menor e testamento.",
       passos: [
@@ -63,6 +60,7 @@ export const guia: GuiaSite = {
     {
       id: "passo-a-passo",
       curto: "Passo a passo",
+      resumo: "Da certidão de óbito à escritura",
       titulo: "Passo a passo",
       passos: [
         {
@@ -97,6 +95,7 @@ export const guia: GuiaSite = {
     {
       id: "prazos",
       curto: "Prazos",
+      resumo: "2 meses pra abrir",
       titulo: "Os prazos do inventário",
       intro: "Os prazos estão no Código de Processo Civil, no capítulo do inventário. O artigo não diz se valem do mesmo jeito no cartório, e isso a gente não conferiu à parte.",
       passos: [
@@ -107,6 +106,8 @@ export const guia: GuiaSite = {
     {
       id: "itcmd",
       curto: "ITCMD",
+      nome: "Imposto da herança",
+      resumo: "O ITCMD é do estado",
       titulo: "O imposto da herança: ITCMD",
       intro: "Na herança há um imposto, e ele é estadual.",
       passos: [

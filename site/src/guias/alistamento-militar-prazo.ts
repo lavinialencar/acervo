@@ -39,14 +39,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "documento",
   tema: "documentos",
-  pressa: [
-    { ancora: "quem", titulo: "Até quando me alistar", sub: "1º de janeiro a 30 de junho" },
-    { ancora: "como", titulo: "Alistamento online", sub: "site do Exército ou Junta" },
-    { ancora: "perdeu", titulo: "Perdi o prazo", sub: "multa e alistamento na Junta" },
-    { ancora: "documento", titulo: "Certificado e 2ª via", sub: "CAM, dispensa e reservista" },
-  ],
   linha: {
     titulo: "No ano em que você faz 18 anos",
+    resumo: "No ano em que você faz 18",
     nota: "Os prazos do alistamento não contam de uma data sua: valem pro ano em que você faz 18 anos, por isso aparecem sem data calculada. O fim da obrigação também conta pelo ano, o dos 45 anos. Nada sai do seu aparelho.",
     marcos: [
       { quando: "1º de janeiro", titulo: "Abre o alistamento do ano em que você faz 18", tipoPrazo: "legal", ancora: "quem" },
@@ -59,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "quem",
       curto: "Quem e até quando",
+      nome: "Até quando me alistar",
+      resumo: "1º de janeiro a 30 de junho",
       titulo: "Quem se alista e até quando",
       intro: "A regra está na Lei do Serviço Militar, de 1964, e no regulamento dela, de 1966. O alistamento é obrigatório pra homem e voluntário pra mulher.",
       passos: [
@@ -102,6 +99,8 @@ export const guia: GuiaSite = {
     {
       id: "como",
       curto: "Como fazer",
+      nome: "Alistamento online",
+      resumo: "Site do Exército ou Junta",
       titulo: "Como fazer o alistamento online ou na Junta",
       passos: [
         {
@@ -164,6 +163,7 @@ export const guia: GuiaSite = {
     {
       id: "perdeu",
       curto: "Perdi o prazo",
+      resumo: "Multa e alistamento na Junta",
       titulo: "Perdi o prazo do alistamento",
       intro: "Perder o prazo não tira a obrigação. O alistamento continua possível, mas só na Junta e com multa.",
       passos: [
@@ -219,6 +219,8 @@ export const guia: GuiaSite = {
     {
       id: "documento",
       curto: "Certificado",
+      nome: "Certificado e 2ª via",
+      resumo: "CAM, dispensa e reservista",
       titulo: "O documento militar: alistamento, dispensa e reservista",
       passos: [
         {
@@ -270,6 +272,8 @@ export const guia: GuiaSite = {
     {
       id: "exigido",
       curto: "Quando pedem",
+      nome: "Quando pedem o documento",
+      resumo: "Passaporte, concurso e cargo público",
       titulo: "Quando pedem o documento militar",
       intro: "A exigência vale pro homem de 1º de janeiro do ano em que faz 19 anos até 31 de dezembro do ano em que faz 45.",
       passos: [
@@ -297,6 +301,8 @@ export const guia: GuiaSite = {
     {
       id: "mulheres",
       curto: "Mulheres",
+      nome: "Alistamento feminino",
+      resumo: "Voluntário, de janeiro a junho",
       titulo: "Alistamento militar feminino",
       intro: "Em tempo de paz, a lei isenta as mulheres do serviço militar obrigatório. Desde o Decreto 12.154/2024, existe o alistamento voluntário.",
       passos: [
@@ -338,6 +344,8 @@ export const guia: GuiaSite = {
     {
       id: "reservista",
       curto: "Reservista",
+      nome: "Depois de servir",
+      resumo: "Os deveres do reservista",
       titulo: "Depois de servir: os deveres do reservista",
       passos: [
         {

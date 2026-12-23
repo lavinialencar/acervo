@@ -24,16 +24,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "documentos",
-  pressa: [
-    { ancora: "onde", titulo: "Onde pedir", sub: "cartório ou internet" },
-    { ancora: "gratis", titulo: "É de graça?", sub: "quem não paga" },
-    { ancora: "atualizada", titulo: "Certidão atualizada", sub: "o que são os 90 dias" },
-    { ancora: "documentos", titulo: "Lista do que separar", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "quem",
       curto: "Quem pede",
+      nome: "Quem pode pedir",
+      resumo: "Qualquer pessoa, sem dizer o motivo",
       titulo: "Quem pode pedir",
       intro: "Vale pra certidão de nascimento, de casamento e de óbito, todas do Cartório de Registro Civil.",
       passos: [
@@ -44,6 +40,7 @@ export const guia: GuiaSite = {
     {
       id: "onde",
       curto: "Onde pedir",
+      resumo: "Cartório ou internet",
       titulo: "Onde pedir e quanto tempo leva",
       passos: [
         { de: "No cartório onde está o registro", onde: CARTORIO, prazo: "até 5 dias" },
@@ -54,6 +51,8 @@ export const guia: GuiaSite = {
     {
       id: "digital",
       curto: "Digital",
+      nome: "Digital ou de papel",
+      resumo: "As duas valem o mesmo",
       titulo: "Certidão digital ou de papel",
       passos: [
         { de: "A digital vale o mesmo que a de papel" },
@@ -64,6 +63,8 @@ export const guia: GuiaSite = {
     {
       id: "gratis",
       curto: "De graça",
+      nome: "É de graça?",
+      resumo: "Quem não paga",
       titulo: "Quando a certidão é de graça",
       passos: [
         { de: "A primeira certidão de nascimento e de óbito é gratuita pra todos", onde: CARTORIO },
@@ -74,6 +75,8 @@ export const guia: GuiaSite = {
     {
       id: "atualizada",
       curto: "Atualizada",
+      nome: "Certidão atualizada",
+      resumo: "O que são os 90 dias",
       titulo: "Certidão atualizada",
       intro: "Alguns pedidos exigem certidão emitida há pouco tempo, a chamada certidão atualizada. Achamos esse prazo escrito só em procedimentos do próprio cartório.",
       passos: [

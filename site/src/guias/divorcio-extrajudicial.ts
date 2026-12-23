@@ -23,16 +23,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "documento",
   tema: "casamento",
-  pressa: [
-    { ancora: "quem-pode", titulo: "Dá pra fazer em cartório?", sub: "acordo, gravidez e advogado" },
-    { ancora: "filhos", titulo: "Tenho filho menor", sub: "o que mudou em 2024" },
-    { ancora: "online", titulo: "Divórcio online", sub: "pelo e-Notariado" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Dá pra fazer em cartório?",
+      resumo: "Acordo, gravidez e advogado",
       titulo: "Quem pode se divorciar em cartório",
       intro: "Divórcio extrajudicial é o feito por escritura pública num tabelionato de notas, sem processo na Justiça. A lei só permite quando as condições abaixo estão presentes.",
       passos: [
@@ -45,6 +41,8 @@ export const guia: GuiaSite = {
     {
       id: "filhos",
       curto: "Filhos",
+      nome: "Tenho filho menor",
+      resumo: "O que mudou em 2024",
       titulo: "Filhos menores ou incapazes",
       intro: "O CPC fala em não haver filhos incapazes. Desde agosto de 2024, a resolução do CNJ que organiza o divórcio em cartório abriu uma possibilidade, com uma condição.",
       passos: [
@@ -55,6 +53,7 @@ export const guia: GuiaSite = {
     {
       id: "passo-a-passo",
       curto: "Passo a passo",
+      resumo: "Dos documentos à averbação",
       titulo: "Passo a passo",
       passos: [
         { de: "Reunir os documentos" },
@@ -67,6 +66,8 @@ export const guia: GuiaSite = {
     {
       id: "bens-e-nome",
       curto: "Bens e nome",
+      nome: "Bens, pensão e nome",
+      resumo: "A partilha e o sobrenome de casado",
       titulo: "Bens, pensão e nome",
       passos: [
         { de: "Dá pra se divorciar sem dividir os bens agora" },
@@ -79,6 +80,8 @@ export const guia: GuiaSite = {
     {
       id: "online",
       curto: "Online",
+      nome: "Divórcio online",
+      resumo: "Pelo e-Notariado",
       titulo: "Divórcio online",
       intro: "A escritura também pode ser feita pela internet, com o mesmo valor da presencial.",
       passos: [

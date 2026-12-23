@@ -26,14 +26,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "moedas",
   tema: "dinheiro",
-  pressa: [
-    { ancora: "prazos", titulo: "Quando cai", sub: "até novembro e até 20/12" },
-    { ancora: "descontos", titulo: "Os descontos", sub: "INSS e imposto na 2ª parcela" },
-    { ancora: "rescisao", titulo: "Saí da empresa", sub: "o 13º proporcional" },
-    { ancora: "aposentado", titulo: "Aposentado do INSS", sub: "o abono anual de 2026" },
-  ],
   linha: {
     titulo: "O 13º ao longo do ano (datas fixas, que se repetem todo ano)",
+    resumo: "As datas de todo ano",
     nota: "As datas do 13º são fixas no calendário, por isso a linha mostra a regra, sem dia calculado. Nada sai do seu aparelho.",
     marcos: [
       { quando: "Em janeiro", titulo: "Pedir que a 1ª parcela venha junto com as férias", tipoPrazo: "legal", ancora: "prazos" },
@@ -46,6 +41,7 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      resumo: "Todo empregado com carteira, doméstico incluído",
       titulo: "Quem tem direito ao 13º",
       passos: [
         { de: "Todo empregado com carteira" },
@@ -56,6 +52,7 @@ export const guia: GuiaSite = {
     {
       id: "prazos",
       curto: "Quando cai",
+      resumo: "Até novembro e até 20 de dezembro",
       titulo: "Quando cai: as duas parcelas",
       intro: "A lei divide o 13º em um adiantamento e o restante. As datas são as mesmas todo ano.",
       passos: [
@@ -68,6 +65,8 @@ export const guia: GuiaSite = {
     {
       id: "valor",
       curto: "Proporcional",
+      nome: "13º proporcional",
+      resumo: "1/12 por mês trabalhado no ano",
       titulo: "13º proporcional: a regra",
       intro: "A gente não calcula o valor. O holerite da empresa mostra a conta.",
       passos: [
@@ -78,6 +77,8 @@ export const guia: GuiaSite = {
     {
       id: "descontos",
       curto: "Descontos",
+      nome: "Os descontos",
+      resumo: "INSS e imposto na 2ª parcela",
       titulo: "INSS, imposto de renda e FGTS",
       intro: "As normas dizem quando cada desconto acontece. A gente não calcula o desconto de ninguém.",
       passos: [
@@ -90,6 +91,7 @@ export const guia: GuiaSite = {
     {
       id: "rescisao",
       curto: "Saí da empresa",
+      resumo: "O 13º proporcional",
       titulo: "Saí da empresa: o 13º na rescisão",
       intro: "O prazo pra empresa pagar a rescisão está no guia de rescisão. Aqui fica só a regra do 13º.",
       passos: [
@@ -101,6 +103,8 @@ export const guia: GuiaSite = {
     {
       id: "aposentado",
       curto: "Aposentado",
+      nome: "Aposentado do INSS",
+      resumo: "O abono anual de 2026",
       titulo: "Aposentado e pensionista do INSS",
       intro: "No INSS, o 13º se chama abono anual.",
       passos: [
@@ -114,6 +118,8 @@ export const guia: GuiaSite = {
     {
       id: "atraso",
       curto: "Não pagou",
+      nome: "A empresa não pagou",
+      resumo: "Multa e denúncia no Ministério do Trabalho",
       titulo: "Se a empresa não pagar",
       passos: [
         { de: "A lei prevê multa por trabalhador" },

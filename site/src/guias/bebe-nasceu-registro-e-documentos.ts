@@ -21,14 +21,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "berco",
   tema: "bebe",
-  pressa: [
-    { ancora: "registro", titulo: "Registro no cartório", sub: "prazo, custo e quem declara" },
-    { ancora: "saude", titulo: "Plano e teste do pezinho", sub: "o que tem data no primeiro mês" },
-    { ancora: "licencas", titulo: "Licenças e benefícios", sub: "maternidade, paternidade, salário-família" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia do nascimento",
+    resumo: "Do 5º dia aos 3 meses, com calculadora",
     rotuloData: "Qual foi o dia do nascimento?",
     nota: "Coloque a data e a gente mostra o dia de cada prazo. Nada sai do seu aparelho.",
     marcos: [
@@ -42,6 +37,8 @@ export const guia: GuiaSite = {
     {
       id: "registro",
       curto: "Registro",
+      nome: "Registro no cartório",
+      resumo: "Prazo, custo e quem declara",
       titulo: "Registro de nascimento",
       intro: "É o primeiro documento do bebê, e os outros dependem dele. O hospital entrega a Declaração de Nascido Vivo, e com ela a família vai ao cartório.",
       passos: [
@@ -64,6 +61,8 @@ export const guia: GuiaSite = {
     {
       id: "saude",
       curto: "Saúde",
+      nome: "Plano e teste do pezinho",
+      resumo: "O que tem data no primeiro mês",
       titulo: "Saúde no primeiro mês",
       passos: [
         {
@@ -89,6 +88,8 @@ export const guia: GuiaSite = {
     {
       id: "licencas",
       curto: "Licenças",
+      nome: "Licenças e benefícios",
+      resumo: "Maternidade, paternidade, salário-família",
       titulo: "Licenças e benefícios",
       intro: "Duas destas regras estão em mudança ou com informação desencontrada entre páginas oficiais. Por isso aparecem como orientação: confira antes de decidir.",
       passos: [

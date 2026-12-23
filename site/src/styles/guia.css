@@ -20,7 +20,8 @@
 .fonte-oficial svg{flex:none;width:22px;height:22px;margin-top:1px}
 .fonte-oficial b{color:var(--tinta)}
 
-/* sumário fixo com progresso */
+/* sumário na barra com progresso (escolha dela em 23/12/2026, estrutura 4; DECISOES.md parte 127). Parada, a barra é o
+   sumário fechado: "Sumário" grande e quantas partes o guia tem. Presa, é o cabeçalho enxuto com o nome da parte na tela */
 /* fundo papel cheio: vidro e desfoque estão no "O Acervo nunca usa" (DESIGN.md seção 11; 21/12/2026) */
 .sumario{position:sticky;top:0;z-index:20;background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 /* barra presa = cabeçalho enxuto: símbolo, seção atual, Guias e Buscar numa linha; toque de 44 px */
@@ -28,7 +29,7 @@
 .sum-casa{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-7px;border-radius:12px;transition:background .15s}
 .sum-casa:hover{background:var(--fosco)}
 .sum-casa svg{width:30px;height:30px}
-.sum-sec{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;border-left:1px solid var(--linha);padding-left:12px;margin-left:4px}
+.sum-sec{flex:1;min-width:0;align-self:stretch;display:flex;border-left:1px solid var(--linha);padding-left:12px;margin-left:4px}
 .sum-bt{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:var(--tinta);cursor:pointer;text-align:left}
 .sum-acao{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;color:var(--fraco);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .sum-acao:hover{background:var(--fosco);color:var(--tinta)}
@@ -45,48 +46,56 @@
 .sum-casa:focus-visible,.sum-acao:focus-visible,.sum-wa:focus-visible{outline:2px solid var(--no);outline-offset:2px}
 /* barra ainda no fluxo, embaixo do topo do guia: símbolo, Guias e Buscar repetiam o cabeçalho logo acima. Somem até ela
    grudar (21/12/2026). Guias e Buscar saem do fluxo, pra o WhatsApp ficar na borda direita (23/12/2026); o símbolo também
-   sai, pra "Neste guia" começar na borda do texto do guia e não 60 px pra dentro. Os três voltam quando a barra gruda */
+   sai, pra "Sumário" começar na borda do texto do guia e não 60 px pra dentro. Os três voltam quando a barra gruda */
 .sumario.solta :is(.sum-guias,.sum-busca){display:none}
 .sumario.solta .sum-casa{display:none}
 .sumario.solta .sum-sec{border-left-color:transparent;padding-left:0!important;margin-left:0!important}
 .sum-rot{font-size:13.5px;font-weight:600;color:var(--fraco);white-space:nowrap}
 .sum-atual{font-family:var(--ft);font-weight:600;font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum-n{display:none;font-size:15px;font-weight:500;color:var(--fraco);white-space:nowrap}
+/* parada, ou presa antes da primeira parte (guia com a chamada do "Tenho direito?"): o nome da barra é "Sumário" */
+.sumario:is(.solta,.sem-parte) .sum-rot{font-family:var(--ft);font-size:19px;letter-spacing:-.01em;color:var(--tinta)}
+.sumario:is(.solta,.sem-parte) .sum-atual{display:none}
+.sumario.solta .sum-n{display:inline}
 .sum-bt svg{flex:none;width:20px;height:20px;margin-left:-4px;color:var(--no);transition:transform .2s ease}
 .sum-bt[aria-expanded=true] svg{transform:rotate(180deg)}
 .sum-bt:focus-visible{outline-offset:-3px}
 /* menos movimento pedido: a seta só troca de posição ao abrir, sem girar (mesma trava da /novidades, 04/12/2026) */
 @media (prefers-reduced-motion:reduce){.sum-guias svg,.sum-bt svg{transition:none}}
-.sum-lista{position:absolute;left:0;top:calc(100% + 5px);width:min(360px,calc(100vw - 32px));list-style:none;margin:0;padding:14px 18px 14px 18px;background:var(--papel);border:1px solid var(--linha);border-radius:16px;max-height:min(70vh,520px);overflow:auto}
+/* aberto: cada parte com título e resumo, em 2 colunas lidas de cima pra baixo, por cima do texto do guia. A altura máxima
+   é a da tela menos a barra: em tela baixa o painel rola por dentro e a última parte continua alcançável */
+/* o texto do painel começa na mesma borda do "Sumário" (24 px são o respiro do .miolo), e a linha de cima é a da própria
+   barra: os 4 px são o progresso e a borda dela */
+.sum-lista{position:absolute;left:0;top:calc(100% + 4px);width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--metade),auto);grid-auto-flow:column;gap:0 56px;list-style:none;margin:0;padding:16px 23px 24px;background:var(--papel);border:1px solid var(--linha);border-top:0;border-radius:0 0 20px 20px;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow:auto}
 .sum-lista[hidden]{display:none}
-.sum-lista li{position:relative}
-.sum-lista li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:-12px;width:2px;background:var(--linha)}
-.sum-lista a{position:relative;display:block;padding:8px 0 8px 28px;font-size:15.5px;font-weight:500;color:var(--tinta-2);text-decoration:none}
-.sum-lista a::before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:50%;background:var(--papel);border:2px solid var(--tinta);box-sizing:border-box;z-index:1}
-.sum-lista a:hover{color:var(--no-escuro)}
-.sum-lista a.ativo{color:var(--tinta);font-weight:700}
-.sum-lista a.ativo::before{background:var(--no);border-color:var(--no)}
+.sum-lista a{display:block;padding:12px 0;color:var(--tinta-2);text-decoration:none}
+.sum-lista a:focus-visible{outline:2px solid var(--no);outline-offset:0;border-radius:4px}
+.sum-t{display:block;font-family:var(--ft);font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.01em;color:var(--no-escuro);text-wrap:balance}
+.sum-r{display:block;margin-top:3px;font-size:15.5px;line-height:1.4;text-wrap:balance}
+.sum-lista a:hover .sum-t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.sum-lista a.ativo .sum-t{color:var(--tinta)}
+/* sem JavaScript o botão não abre nada: o sumário fica aberto no fluxo da página e a barra não prende */
+@media (scripting:none){
+  .sumario{position:static}
+  .sum-in{flex-wrap:wrap}
+  .sum-sec{flex:1 1 100%;display:block}
+  .sum-bt{cursor:default}
+  .sum-bt svg{display:none}
+  .sum-lista[hidden]{display:grid;position:static;padding:0 0 20px;border:0;max-height:none}
+  .sum-wa{margin:0 0 16px}
+}
 .progresso{height:3px;background:transparent}
 .progresso i{display:block;height:100%;background:var(--no);transform:scaleX(0);transform-origin:left}
 
 .corpo{padding-top:48px}
 /* 80 px entre seções, a medida do DESIGN.md seção 5 (escolha dela em 05/12/2026, prancha da revisão geral, item 11) */
 .corpo > section,.corpo > aside{margin-top:80px}
+/* a primeira parte começa a 48 px da barra, seja a linha do tempo, uma seção ou a chamada do "Tenho direito?" */
+.corpo > section:first-child{margin-top:0}
 .corpo h2{font-size:clamp(28px,3.4vw,42px)}
 /* celular estreito (até 374 px): 26 px. A 28, "incapacidade permanente" media 344 px numa caixa de 328 e o título da
    aposentadoria caía em 3 linhas com "permanente" sozinha; a 26 o par cabe (08/12/2026, DECISOES parte 82) */
 @media (max-width:374px){.corpo h2{font-size:26px}}
-
-/* com pressa */
-.pressa h2{font-size:20px;letter-spacing:-.015em;margin-bottom:14px}
-.pressa ul{list-style:none;margin:0;padding:4px 22px;background:var(--card);border:1px solid var(--linha);border-radius:18px}
-.pressa li + li{border-top:1px solid var(--linha)}
-/* sem a seta → desde 21/12/2026 (a linha desce na mesma página): título e texto em 2 colunas, sem a terceira de 22 px.
-   Sem a seta a lista lia como tabela de dado; o título ganha o desenho de link do site (no-escuro sublinhado, global.css),
-   que no hover vai pra tinta, como todo link */
-.pressa a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:16px 2px;text-decoration:none;color:var(--tinta)}
-.pressa strong{font-size:16.5px;letter-spacing:-.01em;color:var(--no-escuro);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em;transition:color .15s}
-.pressa a:hover strong{color:var(--tinta)}
-.pressa span{font-size:15.5px;color:var(--tinta-2)}
 
 /* linha do tempo (escolha dela em 23/12/2026, linha B; DECISOES.md parte 125): lista vertical, um prazo por linha, o tempo à
    esquerda no mesmo corpo e na mesma linha de base do título. Antes eram cartões lado a lado com o número em 56 px.
@@ -242,9 +251,6 @@
 .rel-t{min-width:0}
 @media (max-width:400px){.rel a{gap:12px}}
 @media (max-width:860px){
-  /* tablet: a lista das seções desce na largura da barra */
-  .sum-sec{position:static}
-  .sum-lista{left:16px;width:calc(100% - 32px)}
   .docs{gap:20px}
   .check{grid-template-columns:1fr}
   .check li:nth-child(2){border-top:1px solid var(--linha)}
@@ -252,6 +258,18 @@
   .check li:last-child:nth-child(odd){border-right:0;margin-right:0}
   .cuidados ul{grid-template-columns:1fr}
   .ajuda{padding:26px 24px}
+}
+/* tablet: com Guias e Buscar na barra presa, "Mandar no WhatsApp" por extenso cortava o nome da parte a 768 px */
+@media (max-width:1000px){
+  .sumario:not(.solta) .sum-wa{width:44px;padding:0}
+  .sumario:not(.solta) .sum-wa span{display:none}
+}
+/* o sumário aberto em 1 coluna */
+@media (max-width:720px){
+  .sum-lista{border-inline:0;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;padding:8px 24px 16px}
+  .sum-lista a{padding:8px 0}
+  .sum-t{font-size:17px}
+  .sum-r{margin-top:1px;font-size:14.5px}
 }
 @media (max-width:640px){
   /* linha do tempo no celular: o tempo em cima do título, os dois a 17 px */
@@ -263,24 +281,20 @@
   .m-corpo{margin-top:2px}
   .calc{flex-direction:column;align-items:stretch;gap:10px;padding:16px}
   .calc p{flex:none}
-  /* celular: "Neste guia" pequeno em cima da seção, Buscar só com a lupa; a lista desce na largura da barra */
-  .sum-sec{position:static;padding-left:10px;margin-left:2px}
-  .sum-bt{display:grid;grid-template-columns:auto auto;justify-content:start;align-content:center;column-gap:4px;row-gap:1px;align-items:center}
-  .sum-rot{grid-column:1;font-size:11.5px;line-height:1.2}
+  /* celular: "Sumário" pequeno em cima do nome da parte. Guias e Buscar saem da barra presa pra o nome caber inteiro (23/12/2026)
+     e seguem no cabeçalho */
+  .sum-sec{padding-left:10px;margin-left:2px}
+  .sumario:not(.solta,.sem-parte) .sum-bt{display:grid;grid-template-columns:auto auto;justify-content:start;align-content:center;column-gap:4px;row-gap:1px;align-items:center}
+  .sumario:not(.solta,.sem-parte) .sum-rot{grid-column:1;font-size:11.5px;line-height:1.2}
   .sum-atual{grid-column:1;grid-row:2;font-size:15.5px;line-height:1.25}
   .sum-bt svg{grid-column:2;grid-row:2;margin-left:0}
   .sum-atual{max-width:100%}
-  .sum-acao{padding:0 10px;font-size:14.5px}
-  .sum-guias svg{display:none}
-  .sum-busca{padding:0;width:44px;min-height:44px;margin-left:0}
-  .sum-busca-t{display:none}
+  .sum-acao{display:none}
+  .sum-lista{padding-inline:16px}
   .sum-wa{width:44px;padding:0;margin-left:0}
   .sum-wa span{display:none}
   .abre h1{font-size:clamp(34px,10vw,44px)}
   .corpo > section,.corpo > aside{margin-top:80px}
-  .pressa a{grid-template-columns:minmax(0,1fr);gap:4px}
-  .pressa span{font-size:15px}
-  .pressa ul{padding:2px 16px}
   .faq details p{padding-right:4px}
   .nv{display:block}
   .docs-cab .botao{width:100%;justify-content:center} /* no celular, como os outros botões de bloco (22/12/2026) */
@@ -288,15 +302,15 @@
   .rel ul{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
-  .sumario,.pressa,.calc{display:none!important}
+  .sumario,.calc{display:none!important}
   .corpo > section,.corpo > aside{margin-top:28px;break-inside:avoid-page}
   .faq details{display:block}
   .faq details > p{display:block}
   /* imprimir antes de rolar até os prazos: o eixo sai pronto, mesmo com o JS ainda esperando pra desenhar */
   .eixo-tr,.eixo-pt{visibility:visible!important;opacity:1!important;transform:none!important}
 }
-/* a 320 px, a barra presa com o WhatsApp cortava o nome da seção em 13 guias: Guias sai, e segue no cabeçalho (23/12/2026) */
-@media (max-width:359px){.sumario .sum-guias{display:none}}
+/* a 320 px, "Título, Justiça e estudo" passava uns pixels da barra presa (23/12/2026) */
+@media (max-width:340px){.sum-atual{font-size:14px}.sum-in{gap:4px}}
 /* a 320 px, palavra comprida vazava no prazo do material escolar (21/12/2026), na pergunta da justa causa e no cuidado da
    segunda via da certidão (23/12/2026) */
 @media (max-width:360px){.m-t,.faq summary,.cuidados li{overflow-wrap:anywhere}}

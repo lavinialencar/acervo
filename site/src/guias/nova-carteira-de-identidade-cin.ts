@@ -28,14 +28,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "cartao",
   tema: "documentos",
-  pressa: [
-    { ancora: "como-tirar", titulo: "Quero tirar a minha", sub: "onde agendar e o que levar" },
-    { ancora: "rg-antigo", titulo: "Meu RG antigo ainda vale?", sub: "até 2032" },
-    { ancora: "digital", titulo: "A CIN no celular", sub: "no app gov.br" },
-    { ancora: "custo", titulo: "Quanto custa", sub: "o que é de graça e o que é pago" },
-  ],
   linha: {
     titulo: "Validade da CIN, contada da data em que ela foi expedida",
+    resumo: "Quando a carteira vence, pela idade",
     rotuloData: "Quando a sua CIN foi expedida?",
     nota: "A validade depende da idade que a pessoa tinha no dia da expedição. Confira a data de validade impressa na sua carteira. Nada sai do seu aparelho.",
     marcos: [
@@ -48,6 +43,7 @@ export const guia: GuiaSite = {
     {
       id: "o-que-e",
       curto: "O que é",
+      resumo: "Uma carteira só, com o número do CPF",
       titulo: "O que é a CIN e qual é o número",
       passos: [
         { de: "Uma carteira só, pro Brasil inteiro" },
@@ -58,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "como-tirar",
       curto: "Como tirar",
+      nome: "Quero tirar a minha",
+      resumo: "Onde agendar e o que levar",
       titulo: "Como tirar e como agendar",
       intro: "Cada estado organiza o próprio atendimento. O governo federal reúne numa página o link de agendamento de cada um.",
       passos: [
@@ -71,6 +69,7 @@ export const guia: GuiaSite = {
     {
       id: "custo",
       curto: "Quanto custa",
+      resumo: "O que é de graça e o que é pago",
       titulo: "O que é de graça e o que é pago",
       intro: "A gratuidade está na lei. O que é pago é cobrado por cada estado, com valor próprio, e não entra aqui com número.",
       passos: [
@@ -83,6 +82,7 @@ export const guia: GuiaSite = {
     {
       id: "validade",
       curto: "Validade",
+      resumo: "5 anos, 10 anos ou sem prazo",
       titulo: "Validade da CIN",
       passos: [
         { de: "5 anos, 10 anos ou sem prazo, pela idade", prazo: "5 ou 10 anos" },
@@ -93,6 +93,8 @@ export const guia: GuiaSite = {
     {
       id: "rg-antigo",
       curto: "RG antigo",
+      nome: "Meu RG antigo ainda vale?",
+      resumo: "Até 2032",
       titulo: "O RG antigo ainda vale?",
       passos: [
         { de: "O RG antigo vale até 2032", prazo: "até 2032" },
@@ -102,6 +104,8 @@ export const guia: GuiaSite = {
     {
       id: "digital",
       curto: "Digital",
+      nome: "A CIN no celular",
+      resumo: "No app gov.br",
       titulo: "A CIN no celular",
       intro: "A versão digital não é pedida à parte. Ela sai do mesmo processo da carteira física.",
       passos: [
@@ -114,6 +118,8 @@ export const guia: GuiaSite = {
     {
       id: "menor",
       curto: "Criança",
+      nome: "Criança e adolescente",
+      resumo: "Menor de 18 anos pode ter",
       titulo: "Criança e adolescente",
       passos: [
         { de: "Menor de 18 anos pode ter CIN" },

@@ -23,16 +23,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-21",
   desenho: "recibo",
   tema: "imposto",
-  pressa: [
-    { ancora: "obrigado", titulo: "Sou obrigado?", sub: "os critérios de 2026" },
-    { ancora: "prazo", titulo: "Perdi o prazo", sub: "a multa e como entregar" },
-    { ancora: "isencao", titulo: "Isenção até R$ 5 mil", sub: "o que muda em 2027" },
-    { ancora: "documentos", titulo: "O que separar", sub: "a lista pra marcar" },
-  ],
   secoes: [
     {
       id: "obrigado",
       curto: "Quem declara",
+      nome: "Sou obrigado?",
+      resumo: "Os critérios de 2026",
       titulo: "Quem era obrigado a declarar em 2026, sobre 2025",
       intro: "Todo ano a Receita Federal publica as regras numa instrução normativa nova. Na declaração de 2026, que olha o ano de 2025, bastava cumprir um dos critérios abaixo pra ser obrigado.",
       passos: [
@@ -48,6 +44,8 @@ export const guia: GuiaSite = {
     {
       id: "prazo",
       curto: "Prazo e multa",
+      nome: "Perdi o prazo",
+      resumo: "A multa e como entregar",
       titulo: "Prazo, multa e declaração atrasada",
       intro: "O prazo de 2026 já acabou. Quem era obrigado e não entregou ainda pode entregar, com multa.",
       passos: [
@@ -60,6 +58,8 @@ export const guia: GuiaSite = {
     {
       id: "isencao",
       curto: "Isenção e 2027",
+      nome: "Isenção até R$ 5 mil",
+      resumo: "O que muda em 2027",
       titulo: "Quem é isento e o que muda na declaração de 2027",
       intro: "A Lei 15.270/2025 produz efeitos desde 1º de janeiro de 2026. Ela não mudou a declaração de 2026. Muda a de 2027, que olha os rendimentos de 2026. Quem é obrigado a declarar em 2027 depende da instrução normativa da Receita daquele ano, que não achamos até 21/12/2026.",
       passos: [

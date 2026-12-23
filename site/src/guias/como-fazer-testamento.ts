@@ -23,16 +23,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "luto",
-  pressa: [
-    { ancora: "quem-pode", titulo: "Quem pode fazer", sub: "e a metade da família" },
-    { ancora: "formas", titulo: "As três formas", sub: "no cartório ou de próprio punho" },
-    { ancora: "existe-testamento", titulo: "Alguém morreu", sub: "saber se deixou testamento" },
-    { ancora: "documentos", titulo: "Lista do que separar", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Quem pode fazer",
+      resumo: "E a metade da família",
       titulo: "Quem pode fazer testamento",
       intro: "Testamento é o documento em que a pessoa diz o que deve acontecer com os bens dela depois da morte. As regras estão no Código Civil.",
       passos: [
@@ -44,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "formas",
       curto: "As 3 formas",
+      nome: "As três formas",
+      resumo: "No cartório ou de próprio punho",
       titulo: "As três formas de testamento",
       intro: "O Código Civil prevê três formas comuns: o público, o cerrado e o particular. Cada uma tem requisitos próprios.",
       passos: [
@@ -56,6 +54,7 @@ export const guia: GuiaSite = {
     {
       id: "testemunhas",
       curto: "Testemunhas",
+      resumo: "Quantas são e quem não pode ser",
       titulo: "As testemunhas",
       passos: [
         { de: "Duas ou três testemunhas, conforme a forma" },
@@ -65,6 +64,7 @@ export const guia: GuiaSite = {
     {
       id: "advogado-e-online",
       curto: "Advogado e online",
+      resumo: "No cartório, advogado não é obrigatório",
       titulo: "Advogado e testamento online",
       passos: [
         { de: "No cartório, advogado não é obrigatório", onde: TABELIONATO },
@@ -74,6 +74,8 @@ export const guia: GuiaSite = {
     {
       id: "existe-testamento",
       curto: "Existe testamento?",
+      nome: "Alguém morreu",
+      resumo: "Saber se deixou testamento",
       titulo: "Como saber se alguém deixou testamento",
       intro: "Os cartórios de notas avisam a uma central nacional cada testamento público e cada aprovação de testamento cerrado. Essa central é a CENSEC, mantida pelo Colégio Notarial do Brasil.",
       passos: [
@@ -86,6 +88,7 @@ export const guia: GuiaSite = {
     {
       id: "depois",
       curto: "Depois da morte",
+      resumo: "O juiz, o inventário e a contestação",
       titulo: "Depois da morte: o testamento passa pelo juiz",
       intro: "O testamento vale pra depois da morte. Antes de se cumprir, ele passa pela Justiça.",
       passos: [

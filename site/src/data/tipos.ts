@@ -39,7 +39,9 @@ export interface MarcoLinha {
 
 export interface Secao {
   id: string;
-  curto: string;          // rótulo do chip do sumário
+  curto: string;          // nome curto, pra barra presa quando o nome não cabe
+  nome?: string;          // título no sumário, quando o curto diz pouco ("Doméstico" vira "Empregado doméstico")
+  resumo: string;         // a linha do sumário embaixo do título: um trecho, sem ponto final; número só se estiver na seção
   titulo: string;
   intro?: string;
   passos: PassoSite[];
@@ -58,10 +60,9 @@ export interface GuiaSite {
   conferidoEm: string;
   desenho: string;        // chave de components/Desenho.astro
   tema: Tema;             // ícone do cartão na lista de guias (data/icones.ts, DECISOES.md parte 69)
-  pressa: { ancora: string; titulo: string; sub: string }[];
-  linha?: { titulo: string; rotuloData?: string; nota?: string; marcos: MarcoLinha[] }; // rotuloData: pergunta do campo de data, padrão "Quando aconteceu?"
+  linha?: { titulo: string; nome?: string; resumo: string; rotuloData?: string; nota?: string; marcos: MarcoLinha[] }; // rotuloData: pergunta do campo de data, padrão "Quando aconteceu?"
   secoes: Secao[];
-  checklist: { titulo: string; itens: string[] };
+  checklist: { titulo: string; resumo?: string; itens: string[] }; // resumo: só quando diz mais que "8 itens pra marcar e imprimir"
   cuidados: { titulo: string; texto: string }[];
   faq: { p: string; r: string }[];
   ajuda: string;          // quando procurar Defensoria ou advogado

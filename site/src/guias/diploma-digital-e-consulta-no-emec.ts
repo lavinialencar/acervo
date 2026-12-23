@@ -26,16 +26,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "diploma",
   tema: "documentos",
-  pressa: [
-    { ancora: "o-que-e", titulo: "O que é o diploma digital", sub: "PDF, XML e quem é obrigado" },
-    { ancora: "baixar", titulo: "Quero o meu diploma", sub: "onde baixar e como validar" },
-    { ancora: "emec", titulo: "Consultar curso no e-MEC", sub: "reconhecimento, IGC e CI" },
-    { ancora: "estrangeiro", titulo: "Diploma de fora", sub: "revalidação no Brasil" },
-  ],
   secoes: [
     {
       id: "o-que-e",
       curto: "O que é",
+      nome: "O que é o diploma digital",
+      resumo: "PDF, XML e quem é obrigado",
       titulo: "O que é o diploma digital e quem é obrigado a emitir",
       intro: "A regra está numa portaria do MEC, a Portaria 554/2019, com a redação dada pela Portaria 70/2025. A obrigação é da instituição de ensino, não de quem se formou.",
       passos: [
@@ -61,6 +57,8 @@ export const guia: GuiaSite = {
     {
       id: "baixar",
       curto: "Baixar e validar",
+      nome: "Quero o meu diploma",
+      resumo: "Onde baixar e como validar",
       titulo: "Como pegar e conferir o seu diploma",
       passos: [
         {
@@ -87,6 +85,7 @@ export const guia: GuiaSite = {
     {
       id: "papel",
       curto: "Diploma de papel",
+      resumo: "Continua valendo",
       titulo: "E o diploma de papel?",
       passos: [
         {
@@ -106,6 +105,8 @@ export const guia: GuiaSite = {
     {
       id: "emec",
       curto: "e-MEC",
+      nome: "Consultar curso no e-MEC",
+      resumo: "Reconhecimento, IGC e CI",
       titulo: "Como saber se o curso é reconhecido pelo MEC",
       intro: "O site do e-MEC bloqueou a nossa leitura, com verificação antirrobô, nas duas vezes em que tentamos. O caminho abaixo vem de orientação de terceiros. O que é o IGC e o CI, nós lemos em fonte oficial.",
       passos: [
@@ -133,6 +134,7 @@ export const guia: GuiaSite = {
     {
       id: "estrangeiro",
       curto: "Diploma de fora",
+      resumo: "Revalidação no Brasil",
       titulo: "Diploma de outro país",
       passos: [
         {

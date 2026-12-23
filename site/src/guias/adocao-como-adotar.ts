@@ -35,14 +35,10 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "coracao",
   tema: "filhos",
-  pressa: [
-    { ancora: "quem-pode", titulo: "Quem pode adotar", sub: "maior de 18, 16 anos mais velho" },
-    { ancora: "habilitacao", titulo: "Como começar", sub: "Vara da Infância e pré-cadastro" },
-    { ancora: "documentos", titulo: "Documentos", sub: "a lista do ECA" },
-    { ancora: "linha", titulo: "Quanto tempo leva", sub: "os prazos máximos da lei" },
-  ],
   linha: {
     titulo: "As etapas, da habilitação à sentença",
+    nome: "Quanto tempo leva",
+    resumo: "Os prazos máximos da lei",
     nota: "Cada prazo conta de um momento diferente, e a lei não diz de quando contam os 120 dias da habilitação. Os 90 dias são do estágio de convivência; os 15 dias contam do dia seguinte ao fim do estágio. O juiz pode prorrogar a habilitação, o estágio e a ação. O tempo na fila não tem prazo na lei: depende das crianças disponíveis e do perfil. Por isso a gente não calcula datas.",
     marcos: [
       { quando: "Pedido", titulo: "Pré-cadastro e documentos na Vara da Infância", tipoPrazo: "sem_prazo", ancora: "habilitacao" },
@@ -58,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Quem pode adotar",
+      resumo: "Maior de 18, 16 anos mais velho",
       titulo: "Quem pode adotar, e quem pode ser adotado",
       intro: "As regras estão no Estatuto da Criança e do Adolescente (ECA). O pedido é sempre da própria pessoa: a lei proíbe adoção por procuração.",
       passos: [
@@ -104,6 +102,8 @@ export const guia: GuiaSite = {
     {
       id: "habilitacao",
       curto: "Habilitação",
+      nome: "Como começar",
+      resumo: "Vara da Infância e pré-cadastro",
       titulo: "Como começar: a habilitação na Vara da Infância",
       intro: "Antes de adotar, a pessoa ou o casal passa pela habilitação: um pedido na Justiça da Infância e da Juventude que avalia o preparo pra adotar. Só depois entra no cadastro.",
       passos: [
@@ -181,6 +181,8 @@ export const guia: GuiaSite = {
     {
       id: "fila",
       curto: "Fila",
+      nome: "Na fila",
+      resumo: "A ordem, o perfil e a busca ativa",
       titulo: "Na fila do Sistema Nacional de Adoção e Acolhimento",
       intro: "O SNA é o cadastro do CNJ, criado em 2019, que junta as crianças em acolhimento, as que podem ser adotadas e as pessoas habilitadas.",
       passos: [
@@ -221,6 +223,7 @@ export const guia: GuiaSite = {
     {
       id: "convivencia",
       curto: "Convivência",
+      resumo: "Aproximação e estágio de até 90 dias",
       titulo: "A aproximação e o estágio de convivência",
       passos: [
         {
@@ -259,6 +262,7 @@ export const guia: GuiaSite = {
     {
       id: "sentenca",
       curto: "Sentença",
+      resumo: "A ação, a nova certidão e o sobrenome",
       titulo: "A ação, a sentença e a nova certidão",
       passos: [
         {
@@ -311,6 +315,8 @@ export const guia: GuiaSite = {
     {
       id: "sem-fila",
       curto: "Parente ou padrasto",
+      nome: "Parente, padrasto ou madrasta",
+      resumo: "Os 3 casos que dispensam o cadastro",
       titulo: "Adoção sem a fila: parente, padrasto ou madrasta",
       passos: [
         {
@@ -344,6 +350,7 @@ export const guia: GuiaSite = {
     {
       id: "entrega",
       curto: "Entrega voluntária",
+      resumo: "Na Justiça da Infância, com sigilo",
       titulo: "Quando a mãe quer entregar o bebê para adoção",
       intro: "A lei protege a mãe que decide entregar o filho e leva o caso à Justiça da Infância. Fora dos 3 casos da lei, a adoção passa pelo cadastro.",
       passos: [
@@ -378,6 +385,7 @@ export const guia: GuiaSite = {
     {
       id: "apadrinhar",
       curto: "Apadrinhar",
+      resumo: "O que é e quem pode apadrinhar",
       titulo: "Apadrinhar não é adotar",
       passos: [
         {
@@ -391,6 +399,7 @@ export const guia: GuiaSite = {
     {
       id: "licencas",
       curto: "Licenças",
+      resumo: "Salário-maternidade de 120 dias",
       titulo: "Licença e salário-maternidade de quem adota",
       intro: "Quem adota tem licença e benefício como quem tem filho. Os detalhes estão nos guias do salário-maternidade e da licença-paternidade.",
       passos: [

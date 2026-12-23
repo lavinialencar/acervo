@@ -27,16 +27,12 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "calendario",
   tema: "inss",
-  pressa: [
-    { ancora: "como-achar", titulo: "Qual é o meu final", sub: "o número antes do traço" },
-    { ancora: "ate-um-minimo", titulo: "Até um salário mínimo", sub: "uma data por final" },
-    { ancora: "acima-do-minimo", titulo: "Acima de um salário mínimo", sub: "dois finais por data" },
-    { ancora: "reajuste", titulo: "Reajuste de 2027", sub: "o que a lei diz" },
-  ],
   secoes: [
     {
       id: "como-achar",
       curto: "Meu final",
+      nome: "Qual é o meu final",
+      resumo: "O número antes do traço",
       titulo: "Como achar o seu dia de pagamento",
       intro: "A tabela do INSS separa quem recebe até um salário mínimo de quem recebe mais. Dentro de cada grupo, a data muda pelo final do número do benefício.",
       passos: [
@@ -98,6 +94,8 @@ export const guia: GuiaSite = {
     {
       id: "ate-um-minimo",
       curto: "Até 1 mínimo",
+      nome: "Até um salário mínimo",
+      resumo: "Uma data por final",
       titulo: "Até um salário mínimo: a data de cada final",
       intro: "Uma tabela por final, do benefício de dezembro de 2026 ao de dezembro de 2027. O dia e o mês são os do PDF do INSS; o PDF não traz o ano, que vem do mês do benefício.",
       passos: [
@@ -346,6 +344,8 @@ export const guia: GuiaSite = {
     {
       id: "acima-do-minimo",
       curto: "Acima do mínimo",
+      nome: "Acima de um salário mínimo",
+      resumo: "Dois finais por data",
       titulo: "Acima de um salário mínimo: dois finais por data",
       intro: "Quem recebe mais que um salário mínimo tem 5 datas por mês, cada uma pra dois finais. São as mesmas datas dos finais 6 a 0 da tabela de até um salário mínimo.",
       passos: [
@@ -474,6 +474,8 @@ export const guia: GuiaSite = {
     {
       id: "reajuste",
       curto: "Reajuste",
+      nome: "Reajuste de 2027",
+      resumo: "O que a lei diz",
       titulo: "O reajuste de 2027",
       passos: [
         {

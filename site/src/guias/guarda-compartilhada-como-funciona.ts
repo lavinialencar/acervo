@@ -23,16 +23,11 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "casas",
   tema: "filhos",
-  pressa: [
-    { ancora: "regra", titulo: "Quando é a regra", sub: "sem acordo, salvo violência" },
-    { ancora: "tempo", titulo: "Tempo e moradia", sub: "convívio equilibrado e cidade-base" },
-    { ancora: "pensao", titulo: "E a pensão?", sub: "é decidida à parte" },
-    { ancora: "mudanca", titulo: "Mudança e viagem", sub: "o que depende dos dois" },
-  ],
   secoes: [
     {
       id: "o-que-e",
       curto: "O que é",
+      resumo: "A responsabilidade é dos dois",
       titulo: "O que é guarda compartilhada",
       passos: [
         { de: "Responsabilidade dos dois" },
@@ -43,6 +38,8 @@ export const guia: GuiaSite = {
     {
       id: "regra",
       curto: "A regra",
+      nome: "Quando é a regra",
+      resumo: "Sem acordo, salvo violência",
       titulo: "Quando a guarda compartilhada é a regra",
       passos: [
         { de: "Sem acordo, a lei manda compartilhar" },
@@ -56,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "tempo",
       curto: "Tempo e casa",
+      nome: "Tempo e moradia",
+      resumo: "Convívio equilibrado e cidade-base",
       titulo: "Tempo de convívio e cidade-base",
       passos: [
         { de: "Tempo dividido de forma equilibrada" },
@@ -67,6 +66,7 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      resumo: "Por acordo ou decidida pelo juiz",
       titulo: "Como a guarda é pedida e decidida",
       passos: [
         { de: "Por acordo ou decidida pelo juiz", onde: JUSTICA },
@@ -78,6 +78,7 @@ export const guia: GuiaSite = {
     {
       id: "informacao",
       curto: "Escola e médico",
+      resumo: "A informação é devida aos dois",
       titulo: "Escola, médico e informação sobre os filhos",
       passos: [
         { de: "Escola, hospital e outros estabelecimentos informam os dois" },
@@ -87,6 +88,7 @@ export const guia: GuiaSite = {
     {
       id: "mudanca",
       curto: "Mudança e viagem",
+      resumo: "O que depende dos dois",
       titulo: "Mudança de cidade e viagem",
       passos: [
         { de: "Mudar de cidade: consentimento dos dois" },
@@ -97,6 +99,8 @@ export const guia: GuiaSite = {
     {
       id: "pensao",
       curto: "Pensão",
+      nome: "E a pensão?",
+      resumo: "É decidida à parte",
       titulo: "Guarda compartilhada e pensão",
       passos: [
         { de: "Pensão é outro assunto" },

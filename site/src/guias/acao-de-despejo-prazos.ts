@@ -26,14 +26,9 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "balanca",
   tema: "moradia",
-  pressa: [
-    { ancora: "motivos", titulo: "Por que o dono pode pedir", sub: "os motivos da lei" },
-    { ancora: "falta-de-pagamento", titulo: "Aluguel atrasado", sub: "15 dias pra pagar tudo" },
-    { ancora: "liminar", titulo: "Liminar", sub: "sair em 15 dias" },
-    { ancora: "sentenca", titulo: "Depois da sentença", sub: "30 ou 15 dias pra sair" },
-  ],
   linha: {
     titulo: "As etapas do despejo",
+    resumo: "As etapas do despejo",
     nota: "Cada prazo conta de um momento diferente: o aviso do dono, a citação, a intimação ou a notificação do mandado. Por isso a gente não calcula datas. A Lei do Inquilinato não diz se esses prazos contam em dias corridos ou úteis.",
     marcos: [
       { quando: "Aviso de 30 dias", titulo: "Denúncia vazia: o dono encerra o contrato e dá 30 dias pra sair", tipoPrazo: "legal", ancora: "motivos" },
@@ -48,6 +43,8 @@ export const guia: GuiaSite = {
     {
       id: "motivos",
       curto: "Motivos",
+      nome: "Por que o dono pode pedir",
+      resumo: "Os motivos da lei",
       titulo: "Quando o dono pode pedir o imóvel de volta",
       intro: "O motivo muda o caminho e o prazo. A lei separa os motivos que valem em qualquer contrato dos que dependem do prazo do contrato.",
       passos: [
@@ -104,6 +101,8 @@ export const guia: GuiaSite = {
     {
       id: "falta-de-pagamento",
       curto: "Atraso",
+      nome: "Aluguel atrasado",
+      resumo: "15 dias pra pagar tudo",
       titulo: "Aluguel atrasado: como evitar o despejo",
       intro: "Na ação por falta de pagamento, a lei dá ao inquilino e ao fiador uma saída: pagar tudo em juízo. É o que se chama de purgar a mora.",
       passos: [
@@ -146,6 +145,7 @@ export const guia: GuiaSite = {
     {
       id: "liminar",
       curto: "Liminar",
+      resumo: "Sair em 15 dias",
       titulo: "Liminar: sair em 15 dias, logo no começo da ação",
       intro: "Em alguns casos o juiz pode mandar desocupar no começo do processo, antes de ouvir o inquilino. A lei lista quais são.",
       passos: [
@@ -174,6 +174,8 @@ export const guia: GuiaSite = {
     {
       id: "concordar",
       curto: "Concordar",
+      nome: "Concordar em sair",
+      resumo: "Em certos casos, 6 meses e sem honorários",
       titulo: "Concordar em sair: 6 meses e sem honorários",
       passos: [
         {
@@ -194,6 +196,8 @@ export const guia: GuiaSite = {
     {
       id: "sentenca",
       curto: "Sentença",
+      nome: "Depois da sentença",
+      resumo: "30 ou 15 dias pra sair",
       titulo: "Depois da sentença: o prazo pra sair",
       intro: "Julgada a ação a favor do dono, o juiz manda expedir o mandado de despejo, que diz o prazo pra sair por conta própria.",
       passos: [
