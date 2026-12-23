@@ -1,6 +1,6 @@
 ---
 // Modelo de página de guia (aprovado por ela em 29/11/2026):
-// título com a pergunta da busca, "com pressa?", prazos em cartões com calculadora (M7, 01/12/2026),
+// título com a pergunta da busca, "com pressa?", linha do tempo com calculadora,
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
 import { iconeSvg, traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
@@ -32,13 +32,7 @@ const chips = [
   { id: "documentos", curto: "Documentos" },
   { id: "perguntas", curto: "Perguntas" },
 ];
-// Prazos em cartões (M7, DESIGN.md seção 7): o tempo em número grande quando começa com número
-// ("90 dias", "Até 120 dias", "5º dia"); senão o texto inteiro ("Primeiros dias", "16/10/2026").
-const partirQuando = (q: string) => {
-  const m = q.match(/^(até\s+)?(\d+[ºª]?)(\s+.+)?$/i);
-  return m ? { pre: m[1]?.trim(), num: m[2], uni: (m[3] ?? "").trim() } : { pre: undefined, num: undefined, uni: undefined };
-};
-// A lei embaixo de cada cartão só quando não há dúvida, sempre entre os passos da seção do marco com
+// A lei embaixo de cada prazo só quando não há dúvida, sempre entre os passos da seção do marco com
 // o mesmo tipo de prazo e uma fonte só no fim de cada regra, nesta ordem: (1) todos os passos; (2) os
 // passos com o prazo igual ao do cartão ("até 90 dias" e "90 dias"; sem número no prazo, só com duas
 // palavras de peso em comum com o título); (3) todos os passos com o número do cartão no prazo, se um
@@ -69,10 +63,9 @@ const passoDoMarco = (m: { ancora: string; tipoPrazo: string; quando: string; ti
 };
 const marcos = (g.linha?.marcos ?? []).map((m) => {
   const passo = passoDoMarco(m);
-  return { ...m, tempo: partirQuando(m.quando), fonte: passo?.fonte.nome };
+  // "art. 19-A" não quebra no hífen (U+2060)
+  return { ...m, fonte: passo?.fonte.nome.replace(/(\d)-([A-Z])/g, "$1-\u2060$2") };
 });
-// Colunas pela quantidade, pra nenhum cartão ficar sozinho numa fileira: 5 e 6 viram 3 por fileira.
-const colunas = marcos.length <= 4 ? Math.max(marcos.length, 1) : marcos.length <= 6 ? 3 : 4;
 const escolhidos = (g.relacionados ?? []).map(guiaPorSlug).filter(Boolean) as GuiaSite[];
 // Até 6: os escolhidos, depois os guias que apontam pra este (link de volta, pra guia novo
 // não ficar sem caminho de chegada), depois os do mesmo assunto.
@@ -129,18 +122,6 @@ const dados = [
     ],
   },
 ];
-// Rótulo de tempo do cartão (05/12/2026, revisão final): na caixa de 76 px (cartão deitado, até 1100 px) "dias do /
-// aceite" e "Fim do / prazo" deixavam a última palavra sozinha. As duas últimas palavras descem juntas quando o par cabe
-// na caixa: até 12 caracteres na unidade (Inter 12 px) e 10 no texto (Rubik 14 px). Par maior fica como está: não cabe,
-// e partir a palavra no meio é pior. Data ("16/10/2026") não quebra depois da barra.
-const NB = "\u00a0";
-const colaRotulo = (t: string, max: number) => {
-  const p = t.trim().split(/\s+/);
-  if (p.length < 3) return t;
-  const [pen, ult] = p.slice(-2);
-  return (pen + " " + ult).length <= max ? [...p.slice(0, -2), pen + NB + ult].join(" ") : t;
-};
-const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
 ---
 <Base titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
   <article class="guia" data-guia={g.slug}>
@@ -209,20 +190,16 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
               </div>
             )}
           </div>
-          {/* A assinatura na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9): um eixo
-              reto em cima de cada fileira e um ponto em cima do tempo de cada cartão. Os dois são enfeite (aria-hidden) e
-              ficam no começo do item, longe do fim que o colar.mjs mexe. No computador, o primeiro cartão de cada fileira
-              leva a linha da fileira inteira: --k diz quantos cartões ela cruza. */}
-          <ol class="trilho prazos-cartoes" role="list" style={`--cols:${colunas}`}>
-            {marcos.map((m, i) => (
-              <li class="marco" data-dias={m.dias} data-meses={m.meses} data-fila={i % colunas === 0 ? Math.min(colunas, marcos.length - i) : undefined} style={i % colunas === 0 ? `--k:${Math.min(colunas, marcos.length - i)}` : undefined}>
+          {/* Linha do tempo em lista vertical (escolha dela em 23/12/2026, linha B; DECISOES parte 125): o tempo inteiro ("15
+              dias", "Até 120 dias", "Na fila") no corpo do título e na mesma linha de base. O traço e o ponto são enfeite
+              (aria-hidden) e a posição sai do CSS. */}
+          <ol class="trilho" role="list">
+            {marcos.map((m) => (
+              <li class="marco" data-dias={m.dias} data-meses={m.meses}>
                 <span class="eixo-tr" aria-hidden="true"></span>
+                <span class="eixo-pt" aria-hidden="true"></span>
                 <a href={`#${m.ancora}`}>
-                  {m.tempo.num ? (
-                    <span class="tempo"><span class="eixo-pt" aria-hidden="true"></span><span class="t-num num">{m.tempo.pre && <small>{m.tempo.pre}</small>}{m.tempo.num}</span>{m.tempo.uni && <span class="t-uni">{colaRotulo(m.tempo.uni, 12)}</span>}</span>
-                  ) : (
-                    <span class="tempo so-texto"><span class="eixo-pt" aria-hidden="true"></span><span class="t-txt">{(ehData(m.quando) ? [m.quando] : colaRotulo(m.quando, 10).split("/")).map((parte, i, todas) => <>{parte}{i < todas.length - 1 && <>/<wbr /></>}</>)}</span></span>
-                  )}
+                  <span class="tempo num">{m.quando}</span>
                   <span class="m-corpo">
                     <span class="m-t">{m.titulo}</span>
                     <span class="m-data num" aria-live="polite"></span>
