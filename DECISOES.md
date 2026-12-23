@@ -1363,6 +1363,15 @@ Ela achou o topo com elementos demais: seis peças antes da barra, com os dois b
 2. **WhatsApp na barra:** "Mandar no WhatsApp" na borda direita, solta ou presa, com 44 px de altura; no celular, só o ícone. Com a barra solta, Guias e Buscar saem do fluxo. Abaixo de 360 px, Guias sai da barra presa, senão o nome da seção cortava em 13 guias (a 320 px ainda cortam 3, com reticências).
 3. **"Com pressa? Pule pra cá" fica como estava** até ela escolher o sumário novo (título, link e resumo).
 
+## 23/12/2026, parte 124: linha do tempo do guia na vertical ("muito melhor, incomparável")
+Ela viu duas versões e escolheu a B, a lista vertical. Pediu pra refinar o número com "dias" e "meses", que não conversava com o resto da linha.
+1. **O que destoava:** o número em 34 px sem negrito ao lado do título em 19 px com negrito, a unidade em 16 px cinza começando em três posições, e o número e o título em linhas de base diferentes.
+2. **O tempo virou uma frase só** ("15 dias", "Até 120 dias", "Na fila"), em Rubik 600 19 px, na linha de base do título e na cor do traço. Vale igual pro prazo sem número, que são vários. Troca o número sem negrito da parte 66, que era pra número grande.
+3. **Coluna do tempo na medida do guia:** a largura é a do prazo mais comprido, então o título começa perto do tempo. A divisória não cruza mais o traço.
+4. **Calculadora numa faixa** com pergunta, campo e nota na mesma linha.
+5. **Animação:** o traço desce e o ponto pousa em cada prazo, agora no celular também.
+6. **Conferido** nos 49 guias com linha do tempo a 1280, 1000, 700, 390 e 320: nenhum tempo em duas linhas, nenhuma palavra sozinha, tempo e título na mesma linha de base. De carona, os dois estouros antigos a 320 px (justa causa e segunda via da certidão).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

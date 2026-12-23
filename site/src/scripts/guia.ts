@@ -175,23 +175,23 @@ function lista(slug: string) {
   document.querySelector("[data-imprimir]")?.addEventListener("click", () => window.print());
 }
 
-// A assinatura da marca na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9): o
-// traço de cada fileira se desenha e o ponto azul pousa quando o traço chega nele, com as curvas e o gatilho do início
-// (power2.inOut no traço, back.out(2.6) no pouso, um IntersectionObserver só, sem o ScrollTrigger). Cartões e texto nascem
-// no lugar; só o enfeite (aria-hidden) espera a vez. O eixo mora no CSS: aqui só se esconde e se anima transform/opacity.
+// A assinatura da marca na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9; vertical
+// desde 23/12/2026): o traço desce do primeiro prazo ao último e o ponto azul pousa quando o traço chega nele, com as curvas
+// e o gatilho do início (power2.inOut no traço, back.out(2.6) no pouso, um IntersectionObserver só, sem o ScrollTrigger). O
+// texto nasce no lugar; só o enfeite (aria-hidden) espera a vez. O eixo mora no CSS: aqui só se esconde e se anima
+// transform/opacity.
 function movimento() {
   const trilho = document.querySelector<HTMLElement>(".trilho");
-  // menos movimento pedido, ou celular (que não tem eixo): nada se esconde
-  if (!trilho || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(min-width: 641px)").matches) return;
+  // menos movimento pedido: nada se esconde
+  if (!trilho || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // guia aberto já rolado abaixo dos prazos (link direto pra uma seção): fica tudo pronto
   if (trilho.getBoundingClientRect().bottom < 0) return;
 
   const pontos = [...trilho.querySelectorAll<HTMLElement>(".eixo-pt")];
   const linhas = [...trilho.querySelectorAll<HTMLElement>(".eixo-tr")];
-  const cartoes = [...trilho.querySelectorAll<HTMLElement>(".marco")];
   const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
   const curva = gsap.parseEase("power2.inOut");
-  // em que fração do 0,8 s o traço chega a uma fração f do caminho (o inverso da curva; f/n daria o ponto adiantado)
+  // em que fração do tempo o traço chega a uma fração f do caminho (o inverso da curva; f/n daria o ponto adiantado)
   const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
   let estado: "espera" | "tocando" | "feito" = "espera";
   let tl: gsap.core.Timeline | null = null;
@@ -201,7 +201,7 @@ function movimento() {
   const pronto = () => {
     if (estado === "feito") return;
     estado = "feito";
-    tl?.progress(1).kill();
+    tl?.kill();
     gsap.set([...pontos, ...linhas], { clearProps: "transform,opacity,visibility" });
     olho?.disconnect();
     tamanho?.disconnect();
@@ -214,33 +214,26 @@ function movimento() {
   const toca = () => {
     if (estado !== "espera") return;
     olho?.disconnect();
-    const vistas = linhas.filter((l) => getComputedStyle(l).display !== "none");
-    if (!vistas.length) return pronto(); // a tela virou celular enquanto esperava
     estado = "tocando";
+    // Cada item desenha o seu pedaço do traço. O caminho inteiro é um só: a altura vem de offsetHeight, que não muda com o
+    // scaleY 0, e cada pedaço ocupa a sua parte dele.
+    const alturas = linhas.map((l) => l.offsetHeight);
+    const total = alturas.reduce((a, h) => a + h, 0) || 1;
+    const inicio = alturas.map((_, i) => alturas.slice(0, i).reduce((a, h) => a + h, 0));
+    const dura = Math.min(1.6, 0.5 + 0.2 * linhas.length); // 4 prazos em 1,3 s; de 6 pra cima, 1,6 s
+    const passo = { p: 0 };
     tl = gsap.timeline({ onComplete: pronto });
-    const marcados = new Set<HTMLElement>();
-    vistas.forEach((linha, i) => {
-      const t = i * 0.8; // a fileira de baixo começa quando a de cima acaba
-      tl!.to(linha, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, t);
-      // medidas sem transform (offset), porque a linha está com scaleX 0 e o ponto encolhido
-      const caixa = linha.parentElement!.getBoundingClientRect();
-      const x0 = caixa.left + linha.offsetLeft, largura = linha.offsetWidth;
-      cartoes.filter((c) => Math.abs(c.getBoundingClientRect().top - caixa.top) < 2).forEach((c) => {
-        const p = c.querySelector<HTMLElement>(".eixo-pt");
-        if (!p) return;
-        const q = p.getBoundingClientRect();
-        const f = largura > 0 ? Math.min(1, Math.max(0, (q.left + q.width / 2 - x0) / largura)) : 1;
-        tl!.to(p, pousa, t + 0.8 * chega(f));
-        marcados.add(p);
-      });
-    });
-    // fileira de um cartão só não tem traço (desde 05/12/2026 o traço termina no último ponto): o ponto pousa quando a
-    // fileira de cima acaba
-    pontos.filter((p) => !marcados.has(p)).forEach((p) => tl!.to(p, pousa, vistas.length * 0.8));
+    tl.to(passo, { p: 1, duration: dura, ease: "power2.inOut", onUpdate: () => {
+      const y = passo.p * total;
+      linhas.forEach((l, i) => gsap.set(l, { scaleY: alturas[i] ? Math.min(1, Math.max(0, (y - inicio[i]) / alturas[i])) : 1 }));
+    } }, 0);
+    // o ponto fica a --meio do alto do item, que é a altura do traço do último
+    const meio = alturas[alturas.length - 1];
+    pontos.forEach((p, i) => tl!.to(p, pousa, i === 0 ? 0 : dura * chega(Math.min(1, (inicio[i] + meio) / total))));
   };
 
   gsap.set(pontos, { y: -10, scale: 0.6, autoAlpha: 0 });
-  gsap.set(linhas, { scaleX: 0 });
+  gsap.set(linhas, { scaleY: 0 });
   // Toca uma vez, quando o trilho chega a 60% da altura da tela. Se ele entra por cima (voltando a rolagem) ou já está
   // acima da tela, aparece pronto, sem tocar.
   olho = new IntersectionObserver((vistos) => {
