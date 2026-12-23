@@ -1357,6 +1357,12 @@ O critério de tração do grant Terminal 3 pede painel ou outra prova; até aqu
 3. **Passo do guia:** prazo e selo alinhados pelo topo do título, não pela linha de base, onde desciam ("mais um pouquinho no topo"); a caixa do "Leve" com 24 px em volta, eram 18 ("um pouquinho colados").
 4. Ficou de fora: no tablet (de 641 a 999 px), os cartões de "Por que confiar" e o "Tenho direito?" seguem com o botão embaixo, porque a coluna do texto ficaria estreita demais.
 
+## 23/12/2026, parte 123: topo mínimo do guia ("o mínimo ficou muito melhor", "pode aplicar já")
+Ela achou o topo com elementos demais: seis peças antes da barra, com os dois botões numa linha de 565 px vazios à direita. Viu três arranjos com 22 referências e escolheu o 3.
+1. **Topo do guia:** trilha, título, resumo e a linha da fonte. Saíram "Ir direto aos prazos", "Mandar pra alguém no WhatsApp" e a fila dos 4 números. A barra "Neste guia" começa em 485 px no computador (era 688) e em 643 no celular (era 1.007), medido no guia do bebê.
+2. **WhatsApp na barra:** "Mandar no WhatsApp" na borda direita, solta ou presa, com 44 px de altura; no celular, só o ícone. Com a barra solta, Guias e Buscar saem do fluxo. Abaixo de 360 px, Guias sai da barra presa, senão o nome da seção cortava em 13 guias (a 320 px ainda cortam 3, com reticências).
+3. **"Com pressa? Pule pra cá" fica como estava** até ela escolher o sumário novo (título, link e resumo).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
