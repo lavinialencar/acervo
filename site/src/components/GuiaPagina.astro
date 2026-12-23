@@ -25,22 +25,6 @@ const calcula = !!g.linha?.marcos.some((m) => m.dias || m.meses);
 const caminho = `/guias/${g.slug}`;
 const url = new URL(caminho, Astro.site).toString();
 const secoes = g.secoes.map((s) => ({ ...s, resolvidos: s.passos.map((p) => resolverPasso(g, p)) }));
-// Conta documentos, não citações: o mesmo link (sem âncora, sem barra final) é uma fonte só.
-const chaveFonte = (f: { nome: string; url?: string }) =>
-  f.url ? f.url.replace(/^https?:\/\/(www\.)?/, "").replace(/[#?].*$/, "").replace(/\/$/, "").toLowerCase() : f.nome.split(",")[0].trim().toLowerCase();
-const fontesLidas = new Set(secoes.flatMap((s) => s.resolvidos.filter((p) => p.fonte.status === "lido").map((p) => chaveFonte(p.fonte)))).size;
-// Fila de números do topo (o "number list" do Freela, pedido dela em 01/12/2026), tirada do próprio guia.
-const nPassos = secoes.reduce((t, x) => t + x.resolvidos.length, 0);
-const nLei = secoes.reduce((t, x) => t + x.resolvidos.filter((p) => p.tipoPrazo === "legal").length, 0);
-const nItens = g.checklist.itens.length;
-// Coluna com zero some, número e legenda juntos (escolha dela em 05/12/2026, prancha da revisão geral, item 10b): "0 prazos
-// escritos em lei" no topo do guia dizia o que o guia não tem. Vale pra qualquer coluna, pela regra, e a fila fica com as que sobram.
-const fila = [
-  { n: nPassos, rotulo: nPassos === 1 ? "passo, na ordem" : "passos, na ordem" },
-  { n: nLei, rotulo: nLei === 1 ? "prazo escrito em lei" : "prazos escritos em lei" },
-  { n: fontesLidas, rotulo: fontesLidas === 1 ? "fonte oficial lida" : "fontes oficiais lidas" },
-  { n: nItens, rotulo: nItens === 1 ? "item pra separar" : "itens pra separar" },
-].filter((x) => x.n > 0);
 let n = 0;
 const chips = [
   ...(g.linha ? [{ id: "linha", curto: "Prazos" }] : []),
@@ -168,16 +152,8 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
         <div class="abre-txt">
           <h1>{g.pergunta}</h1>
           <p class="resumo">{g.resumo}</p>
-          <div class="acoes-abre nao-imprime">
-            {/* só o rótulo: nenhum botão leva seta (21/12/2026, DECISOES.md parte 102) */}
-            {g.linha && <a class="botao" href="#linha">Ir direto aos prazos</a>}
-            <a class="botao" href={`https://wa.me/?text=${encodeURIComponent(`${g.pergunta}: prazos e passo a passo, com a fonte oficial. ${url}`)}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>Mandar pra alguém no WhatsApp</a>
-          </div>
         </div>
       </div>
-      <dl class="fila-n" style={`--n:${fila.length}`} data-n={fila.length}>
-        {fila.map((x) => <div><dt>{x.rotulo}</dt><dd class="num">{x.n}</dd></div>)}
-      </dl>
       <p class="fonte-oficial"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time>. Quem dita o prazo é a lei ou o órgão; o Acervo só reúne, com o link de cada um. Grátis, sem cadastro.</span></p>
     </header>
 
@@ -197,6 +173,9 @@ const ehData = (t: string) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t.trim());
         </div>
         <a href="/guias" class="sum-acao sum-guias" data-sum-guias>Guias<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.4c2 1.9 3.9 3.9 5.9 5.9 1.9-2.1 3.8-4 5.8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="/guias" class="sum-acao sum-busca" data-sum-busca aria-label="Buscar nos guias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="sum-busca-t" aria-hidden="true">Buscar</span></a>
+        {/* mandar o guia pra alguém mora na barra desde 23/12/2026 (topo mínimo, escolha dela): no topo, os botões ficavam
+            soltos numa linha com a direita vazia, e na barra ele acompanha a leitura. No celular, só o ícone */}
+        <a class="sum-wa" href={`https://wa.me/?text=${encodeURIComponent(`${g.pergunta}: prazos e passo a passo, com a fonte oficial. ${url}`)}`} target="_blank" rel="noopener" aria-label="Mandar este guia no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg><span aria-hidden="true">Mandar no WhatsApp</span></a>
       </div>
       <div class="progresso" aria-hidden="true"><i></i></div>
     </nav>

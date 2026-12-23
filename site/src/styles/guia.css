@@ -14,23 +14,11 @@
    revisão geral, item 11); o piso do celular é o de antes */
 .abre h1{font-size:clamp(38px,5.6vw,60px);line-height:1.04}
 .resumo{font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:var(--tinta-2);margin:24px 0 0}
-/* fila de números do guia, como a do Freela (pedido dela, 01/12/2026): número grande, a legenda
-   embaixo, fio reto em cima e entre as colunas; os números saem do próprio guia. Sem negrito, Rubik 400 no mesmo
-   tamanho, como os números em cartão da home (item 17 do checklist, 04/12/2026) */
-.fila-n{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin:40px 0 0;padding-top:24px;border-top:1px solid var(--linha)}
-.fila-n div{display:flex;flex-direction:column;gap:6px;padding:4px 24px}
-.fila-n div:first-child{padding-left:0}
-.fila-n div + div{border-left:1px solid var(--linha)}
-/* o número em tamanho de dado, não de cartaz: até 88 px ela achou "estrondoso demais" em todo guia (04/12/2026, DECISOES.md parte 61) */
-.fila-n dd{order:-1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(28px,2.4vw,34px);line-height:1;letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
-.fila-n dt{font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
-.fonte-oficial{display:flex;gap:10px;align-items:flex-start;margin:24px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
+/* topo mínimo (escolha dela em 23/12/2026, arranjo 3 da prancha do topo; DECISOES.md parte 123): trilha, título, resumo e a
+   linha da fonte. Saíram os dois botões e a fila de números; o WhatsApp foi pra barra (.sum-wa) */
+.fonte-oficial{display:flex;gap:10px;align-items:flex-start;margin:28px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 .fonte-oficial svg{flex:none;width:22px;height:22px;margin-top:1px}
 .fonte-oficial b{color:var(--tinta)}
-.acoes-abre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:auto;padding-top:28px}
-/* o WhatsApp no desenho do outro botão do topo (escolha dela em 05/12/2026, prancha da revisão geral, item 1): botão
-   secundário, fundo no-claro, sem contorno; o ícone fica, antes do texto. Era verde, o único verde de ação do site. */
-.acoes-abre .botao svg{flex:none;width:20px;height:20px}
 
 /* sumário fixo com progresso */
 /* fundo papel cheio: vidro e desfoque estão no "O Acervo nunca usa" (DESIGN.md seção 11; 21/12/2026) */
@@ -51,12 +39,14 @@
 .sum-busca{border:1.5px solid var(--linha);min-height:42px;padding:0 14px 0 12px;margin-left:4px}
 .sum-busca:hover{background:var(--papel);border-color:var(--no);color:var(--no-escuro)}
 .sum-busca svg{width:19px;height:19px}
-.sum-casa:focus-visible,.sum-acao:focus-visible{outline:2px solid var(--no);outline-offset:2px}
+.sum-wa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;margin-left:8px;border-radius:12px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
+.sum-wa:hover{background:var(--no-claro-2)}
+.sum-wa svg{flex:none;width:19px;height:19px}
+.sum-casa:focus-visible,.sum-acao:focus-visible,.sum-wa:focus-visible{outline:2px solid var(--no);outline-offset:2px}
 /* barra ainda no fluxo, embaixo do topo do guia: símbolo, Guias e Buscar repetiam o cabeçalho logo acima. Somem até ela
-   grudar. A classe vem do guia.ts: sem script, tudo aparece (21/12/2026). Guias e Buscar guardam o lugar à direita; o
-   símbolo sai do fluxo, pra "Neste guia" começar na borda do texto do guia e não 60 px pra dentro, e volta quando a
-   barra gruda */
-.sumario.solta :is(.sum-guias,.sum-busca){visibility:hidden}
+   grudar (21/12/2026). Guias e Buscar saem do fluxo, pra o WhatsApp ficar na borda direita (23/12/2026); o símbolo também
+   sai, pra "Neste guia" começar na borda do texto do guia e não 60 px pra dentro. Os três voltam quando a barra gruda */
+.sumario.solta :is(.sum-guias,.sum-busca){display:none}
 .sumario.solta .sum-casa{display:none}
 .sumario.solta .sum-sec{border-left-color:transparent;padding-left:0!important;margin-left:0!important}
 .sum-rot{font-size:13.5px;font-weight:600;color:var(--fraco);white-space:nowrap}
@@ -282,10 +272,6 @@
   .m-t{font-size:16px}
 }
 @media (max-width:860px){
-  .fila-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0;margin-top:32px}
-  .fila-n div{padding:4px 16px}
-  .fila-n div:nth-child(odd){padding-left:0;border-left:0}
-  .fila-n dd{font-size:30px}
   /* tablet: a lista das seções desce na largura da barra */
   .sum-sec{position:static}
   .sum-lista{left:16px;width:calc(100% - 32px)}
@@ -311,6 +297,8 @@
   .sum-guias svg{display:none}
   .sum-busca{padding:0;width:44px;min-height:44px;margin-left:0}
   .sum-busca-t{display:none}
+  .sum-wa{width:44px;padding:0;margin-left:0}
+  .sum-wa span{display:none}
   .abre h1{font-size:clamp(34px,10vw,44px)}
   .corpo > section,.corpo > aside{margin-top:80px}
   .pressa a{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -320,8 +308,6 @@
   .nv{display:block}
   .docs-cab .botao{width:100%;justify-content:center} /* no celular, como os outros botões de bloco (22/12/2026) */
   .nv-bt{width:100%;justify-content:center;margin-top:16px} /* sem a seta, o texto no meio, como os botões do topo (22/12/2026) */
-  /* os dois botões do topo na largura toda, texto e ícone no meio (escolha dela em 05/12/2026, prancha da revisão geral, item 10a) */
-  .acoes-abre .botao{width:100%;justify-content:center}
   .rel ul{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
@@ -332,6 +318,8 @@
   /* imprimir antes de rolar até os prazos: o eixo sai pronto, mesmo com o JS ainda esperando pra desenhar */
   .eixo-tr,.eixo-pt{visibility:visible!important;opacity:1!important;transform:none!important}
 }
+/* a 320 px, a barra presa com o WhatsApp cortava o nome da seção em 13 guias: Guias sai, e segue no cabeçalho (23/12/2026) */
+@media (max-width:359px){.sumario .sum-guias{display:none}}
 /* a 320 px, "(Lei 8.907/1994)" no título do prazo do guia de material escolar vazava 7 px (21/12/2026):
    abaixo de 360 px o bloco do tempo encolhe de 84 pra 72 px e palavra que ainda não couber quebra */
 @media (max-width:360px){.marco a{grid-template-columns:72px minmax(0,1fr);gap:12px}.m-t{overflow-wrap:break-word}}
