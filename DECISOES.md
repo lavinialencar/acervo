@@ -1363,6 +1363,12 @@ Ela achou o topo com elementos demais: seis peças antes da barra, com os dois b
 2. **WhatsApp na barra:** "Mandar no WhatsApp" na borda direita, solta ou presa, com 44 px de altura; no celular, só o ícone. Com a barra solta, Guias e Buscar saem do fluxo. Abaixo de 360 px, Guias sai da barra presa, senão o nome da seção cortava em 13 guias (a 320 px ainda cortam 3, com reticências).
 3. **"Com pressa? Pule pra cá" fica como estava** até ela escolher o sumário novo (título, link e resumo).
 
+## 23/12/2026, parte 124: os três desenhos que faltavam no app ("pode subir")
+1. **Aparelho:** o cartão do topo dos Ajustes troca o celular com traço e ponto, que a 44 px parecia "!", por um celular com uma pasta na tela. O desenho `celular` continua como está nos outros lugares.
+2. **Lixeira:** "Apagar todos os dados" ganha a lixeira fechada em 30 px, alinhada com as outras linhas.
+3. **Aba Acervo:** a pasta dá lugar a uma caixa de arquivo com tampa e puxador, no traço das outras abas (grade de 24). A pasta segue nos documentos e em "Importar uma cópia".
+4. Os três saíram do gerador (6 opções cada) e viraram traço pelo meio da linha. Escolha: opções 5, 1 e 2.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
