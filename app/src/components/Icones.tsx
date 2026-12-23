@@ -3,7 +3,6 @@
 
 import React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
-import { Desenho } from './Desenhos';
 
 // Ícones com traço à mão (DESIGN.md, seções 7 e 8). No site o tremor vem do
 // filtro `ico` (feTurbulence + feDisplacementMap, deslocamento 1,3 numa grade
@@ -64,13 +63,15 @@ export const IconeFicha = desenho([
   'M5.6 12.2C6.5 12.4 7.4 12.0 8.3 12.2L9.7 9.7L11.7 14.7L13.3 10.7L14.4 12.3C15.6 12.0 16.9 12.4 18.2 12.1',
 ]);
 
-// Acervo (17/12/2026): a pasta dos desenhos do app (seção 8), a mesma que
-// apareceu na barra das direções que ela escolheu. Traço e nó na cor da aba,
-// pra pasta não parecer ativa quando a aba não está. Um ícone próprio no
-// desenho dos outros, se vier, sai do gerador.
-export function IconeAcervo({ corTraco, tamanho = 26 }: PropsIcone) {
-  return <Desenho nome="pasta" tamanho={tamanho} corTraco={corTraco} corNo={corTraco} />;
-}
+// Acervo (23/12/2026): caixa de arquivo, com tampa e puxador. Saiu do gerador
+// e virou traço pelo meio da linha. Até aqui era a pasta dos desenhos do app,
+// que segue nos Ajustes e nos documentos.
+export const IconeAcervo = desenho([
+  'M5.48 9.04L18.52 9.04',
+  'M5.48 9.04C5.5 10.47 5.53 16.09 5.6 17.59C5.66 19.1 5.74 17.95 5.85 18.08C5.97 18.2 6.02 18.27 6.29 18.35C6.56 18.42 5.78 18.49 7.48 18.52C9.17 18.55 14.78 18.54 16.45 18.52C18.13 18.5 17.26 18.44 17.52 18.38C17.79 18.31 17.9 18.25 18.03 18.13C18.17 18.02 18.27 17.94 18.35 17.66C18.43 17.38 18.49 17.89 18.52 16.45C18.55 15.02 18.52 10.28 18.52 9.04',
+  'M5.48 9.04C5.32 9.01 4.5 8.83 4.5 8.83C4.5 8.83 4.28 8.53 4.27 8.05C4.26 7.56 4.38 6.31 4.44 5.91C4.51 5.51 4.49 5.72 4.65 5.65C4.82 5.58 3.09 5.51 5.41 5.48C7.73 5.45 16.29 5.46 18.59 5.48C20.89 5.5 19.08 5.55 19.23 5.61C19.39 5.67 19.45 5.7 19.52 5.84C19.59 5.97 19.64 5.96 19.66 6.41C19.67 6.86 19.65 8.13 19.6 8.54C19.55 8.96 19.55 8.79 19.37 8.87C19.19 8.96 18.66 9.01 18.52 9.04',
+  'M9.83 12.04L14.03 12.04',
+]);
 
 // Sync: duas setas em volta. A aba de hoje chama Ajustes (decisão de
 // 24/11/2026, sincronização mora dentro dela); este fica pronto caso a aba

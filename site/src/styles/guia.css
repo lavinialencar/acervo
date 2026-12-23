@@ -88,7 +88,7 @@
 .pressa a:hover strong{color:var(--tinta)}
 .pressa span{font-size:15.5px;color:var(--tinta-2)}
 
-/* linha do tempo (escolha dela em 23/12/2026, linha B; DECISOES.md parte 124): lista vertical, um prazo por linha, o tempo à
+/* linha do tempo (escolha dela em 23/12/2026, linha B; DECISOES.md parte 125): lista vertical, um prazo por linha, o tempo à
    esquerda no mesmo corpo e na mesma linha de base do título. Antes eram cartões lado a lado com o número em 56 px.
    Título na largura toda; a calculadora numa faixa embaixo dele, com pergunta, campo e nota na mesma linha */
 .linha-cab{margin-bottom:20px}

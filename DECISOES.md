@@ -1363,7 +1363,13 @@ Ela achou o topo com elementos demais: seis peças antes da barra, com os dois b
 2. **WhatsApp na barra:** "Mandar no WhatsApp" na borda direita, solta ou presa, com 44 px de altura; no celular, só o ícone. Com a barra solta, Guias e Buscar saem do fluxo. Abaixo de 360 px, Guias sai da barra presa, senão o nome da seção cortava em 13 guias (a 320 px ainda cortam 3, com reticências).
 3. **"Com pressa? Pule pra cá" fica como estava** até ela escolher o sumário novo (título, link e resumo).
 
-## 23/12/2026, parte 124: linha do tempo do guia na vertical ("muito melhor, incomparável")
+## 23/12/2026, parte 124: os três desenhos que faltavam no app ("pode subir")
+1. **Aparelho:** o cartão do topo dos Ajustes troca o celular com traço e ponto, que a 44 px parecia "!", por um celular com uma pasta na tela. O desenho `celular` continua como está nos outros lugares.
+2. **Lixeira:** "Apagar todos os dados" ganha a lixeira fechada em 30 px, alinhada com as outras linhas.
+3. **Aba Acervo:** a pasta dá lugar a uma caixa de arquivo com tampa e puxador, no traço das outras abas (grade de 24). A pasta segue nos documentos e em "Importar uma cópia".
+4. Os três saíram do gerador (6 opções cada) e viraram traço pelo meio da linha. Escolha: opções 5, 1 e 2.
+
+## 23/12/2026, parte 125: linha do tempo do guia na vertical ("muito melhor, incomparável")
 Ela viu duas versões e escolheu a B, a lista vertical. Pediu pra refinar o número com "dias" e "meses", que não conversava com o resto da linha.
 1. **O que destoava:** o número em 34 px sem negrito ao lado do título em 19 px com negrito, a unidade em 16 px cinza começando em três posições, e o número e o título em linhas de base diferentes.
 2. **O tempo virou uma frase só** ("15 dias", "Até 120 dias", "Na fila"), em Rubik 600 19 px, na linha de base do título e na cor do traço. Vale igual pro prazo sem número, que são vários. Troca o número sem negrito da parte 66, que era pra número grande.
