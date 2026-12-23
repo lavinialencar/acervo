@@ -25,14 +25,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "casa",
   tema: "moradia",
-  pressa: [
-    { ancora: "registro", titulo: "Assinei o contrato", sub: "o registro em 10 dias" },
-    { ancora: "atraso", titulo: "Atrasei a parcela", sub: "15 dias pra pagar no cartório" },
-    { ancora: "consorcio", titulo: "Consórcio", sub: "contemplação e desistência" },
-    { ancora: "documentos", titulo: "O que guardar", sub: "a lista pra marcar" },
-  ],
   linha: {
     titulo: "Se a parcela atrasar: a ordem dos prazos, a partir da intimação do cartório",
+    resumo: "Se a parcela atrasar",
     rotuloData: "Quando o cartório te intimou?",
     nota: "Só o primeiro prazo conta da intimação. Os outros contam de outras datas, por isso aparecem sem dia calculado. Nada sai do seu aparelho.",
     marcos: [
@@ -48,6 +43,8 @@ export const guia: GuiaSite = {
     {
       id: "registro",
       curto: "Contrato e registro",
+      nome: "Assinei o contrato",
+      resumo: "O registro em 10 dias",
       titulo: "Contrato, registro e ITBI",
       intro: "No financiamento com alienação fiduciária, a garantia do banco sobre o imóvel nasce com o registro do contrato no cartório de imóveis. Sem registro, a compra também não passa pro seu nome.",
       passos: [
@@ -61,6 +58,8 @@ export const guia: GuiaSite = {
     {
       id: "lista",
       curto: "Documentos",
+      nome: "Banco e Minha Casa, Minha Vida",
+      resumo: "O banco, quem pode financiar e a Faixa 1",
       titulo: "Documentos e Minha Casa, Minha Vida",
       intro: "Não existe uma lista única de documentos na lei. Cada banco tem a sua, e é ela que vale na análise de crédito. Tentamos ler a lista da Caixa em 29/11/2026 e o site não abriu pra leitura: confira no site, no app ou numa agência da Caixa.",
       passos: [
@@ -72,6 +71,8 @@ export const guia: GuiaSite = {
     {
       id: "fgts",
       curto: "FGTS",
+      nome: "Usar o FGTS",
+      resumo: "3 anos de trabalho com FGTS",
       titulo: "Usar o FGTS",
       intro: "Todo uso do FGTS na moradia passa por um banco ou por uma administradora de consórcio.",
       passos: [
@@ -83,6 +84,8 @@ export const guia: GuiaSite = {
     {
       id: "quitar",
       curto: "Pagar antes",
+      nome: "Pagar antes ou com atraso",
+      resumo: "Antes, menos juros; atrasado, multa de até 2%",
       titulo: "Pagar antes e multa por atraso",
       passos: [
         { de: "Pagar antes reduz os juros" },
@@ -92,6 +95,8 @@ export const guia: GuiaSite = {
     {
       id: "atraso",
       curto: "Parcela atrasada",
+      nome: "Atrasei a parcela",
+      resumo: "15 dias pra pagar no cartório",
       titulo: "Se a parcela atrasar",
       intro: "No financiamento com alienação fiduciária, o atraso segue um caminho com prazos na lei, e o cartório de imóveis participa dele.",
       passos: [
@@ -105,6 +110,7 @@ export const guia: GuiaSite = {
     {
       id: "consorcio",
       curto: "Consórcio",
+      resumo: "Contemplação e desistência",
       titulo: "Consórcio de imóvel: como funciona",
       intro: "O consórcio é um grupo com prazo e número de cotas definidos, organizado por uma administradora, em que os participantes juntam dinheiro pra comprar o bem. O Banco Central faz as regras e fiscaliza.",
       passos: [

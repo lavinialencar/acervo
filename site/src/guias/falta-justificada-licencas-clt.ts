@@ -24,16 +24,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "calendario",
   tema: "emprego",
-  pressa: [
-    { ancora: "familia", titulo: "Morte, casamento ou nascimento", sub: "2, 3 e 5 dias até 2026" },
-    { ancora: "saude", titulo: "Atestado médico", sub: "a ordem dos atestados na lei" },
-    { ancora: "desconto", titulo: "Pode descontar?", sub: "salário, descanso e férias" },
-    { ancora: "2027", titulo: "O que muda em 2027", sub: "a regra do nascimento" },
-  ],
   secoes: [
     {
       id: "familia",
       curto: "Família",
+      nome: "Morte, casamento ou nascimento",
+      resumo: "2, 3 e 5 dias até 2026",
       titulo: "Morte, casamento, nascimento e consultas",
       intro: "A CLT, no art. 473, diz que o empregado pode deixar de ir ao trabalho sem prejuízo do salário nos casos abaixo. Vale pra quem tem carteira assinada.",
       passos: [
@@ -48,6 +44,8 @@ export const guia: GuiaSite = {
     {
       id: "saude",
       curto: "Saúde",
+      nome: "Atestado médico",
+      resumo: "A ordem dos atestados na lei",
       titulo: "Doação de sangue, exames e atestado médico",
       passos: [
         { de: "Doação de sangue: 1 dia a cada 12 meses", prazo: "1 dia a cada 12 meses" },
@@ -60,6 +58,7 @@ export const guia: GuiaSite = {
     {
       id: "deveres",
       curto: "Título, Justiça e estudo",
+      resumo: "Tirar o título, vestibular e ida à Justiça",
       titulo: "Título de eleitor, serviço militar, vestibular e Justiça",
       passos: [
         { de: "Tirar o título de eleitor: até 2 dias", prazo: "até 2 dias, seguidos ou não" },
@@ -72,6 +71,8 @@ export const guia: GuiaSite = {
     {
       id: "desconto",
       curto: "Desconto e férias",
+      nome: "Pode descontar?",
+      resumo: "Salário, descanso e férias",
       titulo: "Desconto no salário, descanso semanal e férias",
       passos: [
         { de: "Sem desconto no salário" },
@@ -83,6 +84,8 @@ export const guia: GuiaSite = {
     {
       id: "2027",
       curto: "2027",
+      nome: "O que muda em 2027",
+      resumo: "A regra do nascimento",
       titulo: "O que muda a partir de 1º/01/2027",
       intro: "A Lei 15.371/2026 começa a valer em 1º de janeiro de 2027 e reescreve a regra do nascimento na CLT.",
       passos: [
@@ -93,6 +96,7 @@ export const guia: GuiaSite = {
     {
       id: "professor",
       curto: "Professor",
+      resumo: "9 dias no casamento e no luto",
       titulo: "Professor: 9 dias no casamento e no luto",
       intro: "O professor tem uma regra própria na CLT.",
       passos: [

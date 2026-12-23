@@ -38,14 +38,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "cartao",
   tema: "beneficio",
-  pressa: [
-    { ancora: "quem", titulo: "Quem pode", sub: "até meio salário mínimo por pessoa" },
-    { ancora: "onde", titulo: "Onde fazer", sub: "posto da prefeitura ou CRAS" },
-    { ancora: "cpf", titulo: "Documentos", sub: "o CPF de todos da família" },
-    { ancora: "atualizar", titulo: "Atualizar", sub: "a cada 24 meses ou se algo mudar" },
-  ],
   linha: {
     titulo: "Contado da última atualização do cadastro",
+    resumo: "A partir da última atualização",
     rotuloData: "Quando foi a última atualização do cadastro?",
     nota: "A data da última atualização aparece no comprovante e no app Cadastro Único. Se o cadastro nunca foi atualizado, os prazos contam da inclusão. Nada sai do seu aparelho.",
     marcos: [
@@ -59,6 +54,7 @@ export const guia: GuiaSite = {
     {
       id: "o-que-e",
       curto: "O que é",
+      resumo: "O registro das famílias de baixa renda",
       titulo: "O que é o Cadastro Único",
       passos: [
         {
@@ -78,6 +74,7 @@ export const guia: GuiaSite = {
     {
       id: "quem",
       curto: "Quem pode",
+      resumo: "Até meio salário mínimo por pessoa",
       titulo: "Quem pode se inscrever",
       passos: [
         {
@@ -116,6 +113,7 @@ export const guia: GuiaSite = {
     {
       id: "onde",
       curto: "Onde fazer",
+      resumo: "Posto da prefeitura ou CRAS",
       titulo: "Onde e como fazer o cadastro",
       intro: "O cadastro é feito pela prefeitura, por isso o endereço e o horário são de cada cidade.",
       passos: [
@@ -159,6 +157,7 @@ export const guia: GuiaSite = {
     {
       id: "cpf",
       curto: "Documentos",
+      resumo: "O CPF de todos da família",
       titulo: "Documentos: o CPF de todos da família",
       intro: "A regra mudou em dezembro de 2025, com a Portaria MDS 1.133: o título de eleitor não substitui mais o CPF.",
       passos: [
@@ -194,6 +193,7 @@ export const guia: GuiaSite = {
     {
       id: "atualizar",
       curto: "Atualizar",
+      resumo: "A cada 24 meses ou se algo mudar",
       titulo: "Atualizar o cadastro: a cada 24 meses ou quando algo mudar",
       passos: [
         {
@@ -256,6 +256,8 @@ export const guia: GuiaSite = {
     {
       id: "consultar",
       curto: "Consultar",
+      nome: "Consultar o cadastro",
+      resumo: "No app ou no site, e como tirar o comprovante",
       titulo: "Como consultar e tirar o comprovante",
       passos: [
         {
@@ -289,6 +291,7 @@ export const guia: GuiaSite = {
     {
       id: "programas",
       curto: "Programas",
+      resumo: "Bolsa Família, BPC, Tarifa Social e outros",
       titulo: "Programas que usam o Cadastro Único",
       intro: "O MDS diz que o cadastro é a porta de entrada de mais de 40 programas. Cada um tem regra própria, nos guias abaixo.",
       passos: [

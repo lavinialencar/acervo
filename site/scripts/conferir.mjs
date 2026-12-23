@@ -104,6 +104,24 @@ for (const arq of arquivos) {
     if (l.startsWith("- Fonte: ")) bloco.fonte = l.slice(9);
   });
   fecha();
+  // Sumário na barra (23/12/2026, DECISOES.md parte 127): cada parte tem nome e resumo curtos, a âncora existe e todo número
+  // do resumo está na própria seção (se o valor mudar no passo e não no resumo, o build para).
+  const pagina = join(dist, "guias", slug, "index.html");
+  const html = readFileSync(existsSync(pagina) ? pagina : join(dist, "guias", `${slug}.html`), "utf8");
+  const limpo = (h) => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;|\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  const indice = html.match(/<ol id="sum-lista"[\s\S]*?<\/ol>/)?.[0] ?? "";
+  const partes = [...indice.matchAll(/<a href="#([^"]+)"[\s\S]*?<strong[^>]*>([\s\S]*?)<\/strong><span[^>]*>([\s\S]*?)<\/span><\/a>/g)];
+  if (partes.length < 3) erro(onde, `sumário com ${partes.length} parte(s)`);
+  for (const [, id, n, r] of partes) {
+    const nome = limpo(n), resumo = limpo(r), ini = html.search(new RegExp(`<section[^>]* id="${id}"|<section id="${id}"`));
+    if (ini < 0) { erro(onde, `sumário aponta pra "#${id}", que não existe`); continue; }
+    if (nome.length > 34) erro(onde, `sumário: nome de "${id}" com ${nome.length} caracteres (até 34)`);
+    if (!resumo || resumo.length > 52 || /\.$/.test(resumo)) erro(onde, `sumário: resumo de "${id}" precisa ter de 1 a 52 caracteres, sem ponto final ("${resumo}")`);
+    if (id === "documentos" || id === "perguntas") continue;
+    const secao = limpo(html.slice(ini, html.indexOf("</section>", ini)));
+    for (const num of resumo.match(/\d+(?:[.,]\d+)*/g) ?? [])
+      if (!new RegExp(`(?<!\\d)${num.replace(".", "\\.")}(?!\\d)`).test(secao)) erro(onde, `sumário: "${resumo}" cita ${num}, que não está na seção "${id}"`);
+  }
   if (semLink) aviso(onde, `${semLink} passo(s) lido(s) sem link da fonte (vêm do app, que guarda só o nome da norma)`);
 }
 

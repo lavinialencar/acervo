@@ -29,14 +29,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-18",
   desenho: "documento",
   tema: "imposto",
-  pressa: [
-    { ancora: "pedido", titulo: "Quero registrar", sub: "busca, classe e pedido" },
-    { ancora: "exame", titulo: "Meu pedido já está no INPI", sub: "exigência, oposição e decisão" },
-    { ancora: "renovacao", titulo: "Já tenho a marca", sub: "validade e renovação" },
-    { ancora: "linha", titulo: "Prazos", sub: "do primeiro ao último" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir da publicação do pedido na Revista do INPI",
+    resumo: "A partir da publicação na Revista do INPI",
     rotuloData: "Quando o pedido saiu na Revista da Propriedade Industrial?",
     nota: "Só o prazo de oposição conta da publicação. Os outros dependem de uma exigência, de uma oposição, da decisão ou da concessão, por isso aparecem sem dia calculado. Nada sai do seu aparelho.",
     marcos: [
@@ -52,6 +47,8 @@ export const guia: GuiaSite = {
     {
       id: "pedido",
       curto: "O pedido",
+      nome: "Quero registrar",
+      resumo: "Busca, classe e pedido",
       titulo: "Antes e durante o pedido",
       intro: "Estas três primeiras etapas vêm de orientação de terceiros: não lemos uma norma do INPI que as descreva. A partir do exame, os prazos estão no guia publicado pelo próprio INPI.",
       passos: [
@@ -80,6 +77,8 @@ export const guia: GuiaSite = {
     {
       id: "exame",
       curto: "Exame",
+      nome: "Meu pedido já está no INPI",
+      resumo: "Exigência, oposição e decisão",
       titulo: "Depois do pedido: exame, publicação e decisão",
       intro: "Os prazos desta parte estão no Guia Básico do Pedido de Marca, publicado pelo INPI. São prazos do procedimento do INPI. Não achamos um prazo oficial pra o pedido inteiro terminar.",
       passos: [
@@ -121,6 +120,8 @@ export const guia: GuiaSite = {
     {
       id: "renovacao",
       curto: "Validade",
+      nome: "Já tenho a marca",
+      resumo: "Validade e renovação",
       titulo: "Depois de concedida: validade e renovação",
       intro: "Estes prazos estão na própria Lei de Propriedade Industrial, a Lei 9.279/1996.",
       passos: [
@@ -142,6 +143,8 @@ export const guia: GuiaSite = {
     {
       id: "simbolo",
       curto: "® e TM",
+      nome: "Os símbolos ® e TM",
+      resumo: "Usar o ® antes do registro sair",
       titulo: "O símbolo ® e o TM",
       passos: [
         {
@@ -154,6 +157,8 @@ export const guia: GuiaSite = {
     {
       id: "empresa",
       curto: "Empresa",
+      nome: "Vai abrir empresa também",
+      resumo: "Nome na Junta não protege a marca",
       titulo: "Se você também vai abrir uma empresa",
       intro: "Marca, nome da empresa e domínio do site são três registros diferentes, em lugares diferentes. Um não substitui o outro. Se a empresa for MEI, veja o guia do autônomo e do MEI.",
       passos: [

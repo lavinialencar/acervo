@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "pasta",
   tema: "emprego",
-  pressa: [
-    { ancora: "tipos", titulo: "O que eu recebo", sub: "a lista em cada tipo de saída" },
-    { ancora: "prazo", titulo: "A empresa não pagou", sub: "o prazo de 10 dias e a multa" },
-    { ancora: "aviso", titulo: "Aviso prévio", sub: "de 30 a 90 dias" },
-    { ancora: "linha", titulo: "Prazos", sub: "os prazos desde o fim do contrato" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do último dia do contrato",
+    resumo: "A partir do último dia do contrato",
     rotuloData: "Qual foi o último dia do contrato?",
     nota: "Com aviso prévio trabalhado, o contrato termina no último dia do aviso. Coloque a data e a gente mostra o dia de cada prazo. Nada sai do seu aparelho.",
     marcos: [
@@ -45,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "tipos",
       curto: "O que recebo",
+      nome: "O que eu recebo",
+      resumo: "A lista em cada tipo de saída",
       titulo: "O que você recebe em cada tipo de saída",
       intro: "A lista muda conforme o jeito que o contrato terminou. A gente mostra o que entra, sem calcular valor: cada parcela tem de aparecer separada, com o valor, no termo de rescisão.",
       passos: [
@@ -61,6 +58,8 @@ export const guia: GuiaSite = {
     {
       id: "prazo",
       curto: "Prazo",
+      nome: "A empresa não pagou",
+      resumo: "O prazo de 10 dias e a multa",
       titulo: "Prazo e forma de pagamento",
       intro: "O prazo é o mesmo pra qualquer tipo de saída. Ele conta do fim do contrato.",
       passos: [
@@ -74,6 +73,7 @@ export const guia: GuiaSite = {
     {
       id: "aviso",
       curto: "Aviso prévio",
+      resumo: "De 30 a 90 dias",
       titulo: "Aviso prévio",
       intro: "É o tempo de antecedência pra avisar que o contrato vai acabar. Ele pode ser trabalhado ou pago sem trabalhar (indenizado).",
       passos: [
@@ -86,6 +86,8 @@ export const guia: GuiaSite = {
     {
       id: "fgts-seguro",
       curto: "FGTS e seguro",
+      nome: "FGTS e seguro-desemprego",
+      resumo: "A multa de 40% e os prazos",
       titulo: "FGTS e seguro-desemprego na saída",
       passos: [
         { de: "Multa de 40% sobre o FGTS" },
@@ -96,6 +98,8 @@ export const guia: GuiaSite = {
     {
       id: "papeis",
       curto: "Papéis",
+      nome: "O que a empresa entrega",
+      resumo: "Termo, baixa na carteira e requerimento",
       titulo: "O que a empresa tem de entregar",
       passos: [
         { de: "Termo de rescisão com cada parcela separada" },

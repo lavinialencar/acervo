@@ -1,4 +1,4 @@
-// Comportamento da página de guia: sumário ativo + progresso, calculadora de prazos,
+// Comportamento da página de guia: sumário na barra + progresso, calculadora de prazos,
 // lista de documentos que lembra o que foi marcado, imprimir, e a assinatura da marca na
 // linha do tempo (GSAP). Tudo funciona sem animação; o GSAP só entra se houver movimento.
 import { gsap } from "gsap";
@@ -21,45 +21,58 @@ function somar(base: Date, dias?: number, meses?: number) {
 const br = (d: Date) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 
 function sumario() {
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(".chips a")];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".sum-lista a")];
   const barra = document.querySelector<HTMLElement>(".progresso i");
   const alvos = links.map((a) => document.getElementById(a.dataset.alvo!)).filter(Boolean) as HTMLElement[];
   const artigo = document.querySelector<HTMLElement>(".guia");
   const botao = document.querySelector<HTMLButtonElement>(".sum-bt");
   const lista = document.querySelector<HTMLElement>(".sum-lista");
   const rotulo = document.querySelector<HTMLElement>("[data-sum-atual]");
-  const inicial = rotulo?.textContent ?? "";
   // barra ainda no fluxo (não grudou no alto): o CSS esconde o símbolo, Guias e Buscar, que repetiam o cabeçalho
   const nav = document.querySelector<HTMLElement>(".sumario");
-  // Barra com a seção atual; a lista abre numa linha reta com nós (29/11/2026). Nada aqui rola a
+  // A barra presa diz a parte que está na tela; o botão abre o sumário com título e resumo (23/12/2026). Nada aqui rola a
   // página: o scrollIntoView antigo puxava a página de volta e travava a rolagem com o dedo.
+  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const abrir = (sim: boolean) => {
     if (!botao || !lista) return;
     lista.hidden = !sim;
     botao.setAttribute("aria-expanded", String(sim));
+    // No celular a barra parada fica no pé da tela e o sumário abriria pra fora dela: no toque, a página sobe só o
+    // que falta pra ele aparecer inteiro, sem chegar a prender a barra.
+    if (!sim || !nav) return;
+    const falta = Math.min(lista.getBoundingClientRect().bottom + 12 - window.innerHeight, nav.getBoundingClientRect().top - 8);
+    if (falta > 0) window.scrollBy({ top: falta, behavior: semMovimento ? "auto" : "smooth" });
   };
   botao?.addEventListener("click", () => abrir(lista?.hidden ?? false));
   links.forEach((a) => a.addEventListener("click", () => abrir(false)));
   document.addEventListener("click", (e) => { if (lista && !lista.hidden && !(e.target as HTMLElement).closest(".sum-in")) abrir(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lista && !lista.hidden) { abrir(false); botao?.focus(); } });
   let pedido = false;
-  let anterior = -2;
-  // Solta, a barra começa "Neste guia" na borda do texto; presa, o símbolo
+  let anterior = -2, nomeada = -2;
+  // Solta, a barra começa "Sumário" na borda do texto; presa, o símbolo
   // entra à esquerda e empurra a seção uns 45 px. Em vez de pular, a seção
   // desliza até o lugar novo e o símbolo acende depois (FLIP com GSAP,
   // 21/12/2026). É troca de estado, então segue o tempo de abrir e fechar
   // do DESIGN.md (0,2 s). Na primeira leitura, e com movimento reduzido, só troca.
+  // O nome da parte na barra é o mesmo do sumário; quando não cabe na largura (celular), entra o nome curto dela.
+  const nomear = () => {
+    const a = links[anterior];
+    if (!rotulo) return;
+    rotulo.textContent = a?.querySelector(".sum-t")?.textContent ?? "";
+    if (a && rotulo.scrollWidth > rotulo.clientWidth) rotulo.textContent = a.dataset.curto ?? "";
+  };
   const secao = nav?.querySelector<HTMLElement>(".sum-sec");
   const casa = nav?.querySelector<HTMLElement>(".sum-casa");
-  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let primeira = true;
   const atualizar = () => {
     pedido = false;
+    let virou = false;
     if (nav) {
       const solta = nav.getBoundingClientRect().top > 1;
       if (solta !== nav.classList.contains("solta")) {
         const antes = secao?.getBoundingClientRect().left ?? 0;
         nav.classList.toggle("solta", solta);
+        virou = true;
         if (secao && !primeira && !semMovimento) {
           const dx = antes - secao.getBoundingClientRect().left;
           if (dx) gsap.fromTo(secao, { x: dx }, { x: 0, duration: 0.2, ease: "power3.out", overwrite: true, clearProps: "transform" });
@@ -74,9 +87,12 @@ function sumario() {
     alvos.forEach((el, i) => { if (el.getBoundingClientRect().top + window.scrollY <= y) atual = i; });
     if (atual !== anterior) {
       anterior = atual;
-      links.forEach((a, i) => a.classList.toggle("ativo", i === atual));
-      if (rotulo) rotulo.textContent = links[atual]?.textContent ?? inicial;
+      links.forEach((a, i) => { a.classList.toggle("ativo", i === atual); if (i === atual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      nav?.classList.toggle("sem-parte", atual < 0);
     }
+    // Mede de novo quando a barra prende: rolando devagar, a parte muda com a barra ainda parada, e o nome escondido não tem
+    // largura pra comparar.
+    if (atual !== nomeada || virou) { nomeada = atual; nomear(); }
     if (barra && artigo) {
       const ini = artigo.offsetTop, fim = ini + artigo.offsetHeight - window.innerHeight;
       barra.style.transform = `scaleX(${Math.min(1, Math.max(0, (window.scrollY - ini) / Math.max(1, fim - ini)))})`;
@@ -84,8 +100,9 @@ function sumario() {
   };
   const pede = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
   window.addEventListener("scroll", pede, { passive: true });
-  window.addEventListener("resize", pede, { passive: true });
+  window.addEventListener("resize", () => { nomear(); pede(); }, { passive: true });
   atualizar();
+  document.fonts?.ready.then(nomear);
   barraComoCabecalho(() => abrir(false));
 }
 

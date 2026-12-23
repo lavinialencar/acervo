@@ -26,14 +26,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "lampada",
   tema: "contas",
-  pressa: [
-    { ancora: "aviso", titulo: "Vão cortar minha luz", sub: "o aviso de 15 dias" },
-    { ancora: "dias", titulo: "Pode cortar na sexta?", sub: "dias e horários proibidos" },
-    { ancora: "religacao", titulo: "Paguei: quando religa", sub: "24h na cidade, 48h no campo" },
-    { ancora: "outro", titulo: "Conta de outra pessoa", sub: "de quem morava antes" },
-  ],
   linha: {
     titulo: "Contado do vencimento da conta não paga",
+    resumo: "A partir do vencimento da conta",
     rotuloData: "Quando venceu a conta que não foi paga?",
     nota: "O aviso de 15 dias conta da data da notificação, não do vencimento, por isso aparece sem data. Os 30 dias valem só pra casa com Tarifa Social (baixa renda). O limite de 60 meses é pra cobrar, não pra cortar, e a regra não diz de quando ele conta. Nada sai do seu aparelho.",
     marcos: [
@@ -48,6 +43,8 @@ export const guia: GuiaSite = {
     {
       id: "aviso",
       curto: "O aviso",
+      nome: "Vão cortar minha luz",
+      resumo: "O aviso de 15 dias",
       titulo: "O aviso antes do corte",
       intro: "A regra do corte está na Resolução Normativa 1.000/2021 da ANEEL. Duas leis federais também tratam do aviso e dos dias.",
       passos: [
@@ -63,6 +60,8 @@ export const guia: GuiaSite = {
     {
       id: "dias",
       curto: "Dias e horários",
+      nome: "Pode cortar na sexta?",
+      resumo: "Dias e horários proibidos",
       titulo: "Quando o corte pode e não pode acontecer",
       passos: [
         { de: "Só em dia útil, das 8h às 18h", prazo: "8h às 18h" },
@@ -75,6 +74,8 @@ export const guia: GuiaSite = {
     {
       id: "religacao",
       curto: "Religação",
+      nome: "Paguei: quando religa",
+      resumo: "24h na cidade, 48h no campo",
       titulo: "Paguei: em quanto tempo a luz volta",
       passos: [
         { de: "Religação normal: 24 horas na cidade, 48 no campo", onde: DISTRIBUIDORA, prazo: "24h ou 48h" },
@@ -87,6 +88,8 @@ export const guia: GuiaSite = {
     {
       id: "indevido",
       curto: "Corte indevido",
+      nome: "Paguei e cortaram",
+      resumo: "Religação em 4 horas, sem cobrança",
       titulo: "Paguei e cortaram mesmo assim",
       passos: [
         { de: "Quando o corte é indevido" },
@@ -96,6 +99,8 @@ export const guia: GuiaSite = {
     {
       id: "saude",
       curto: "Aparelho de saúde",
+      nome: "Aparelho de saúde em casa",
+      resumo: "Cadastro na distribuidora e aviso escrito",
       titulo: "Quem usa aparelho de saúde ligado na energia",
       passos: [
         { de: "A distribuidora faz o cadastro de imediato", onde: DISTRIBUIDORA },
@@ -106,6 +111,7 @@ export const guia: GuiaSite = {
     {
       id: "baixa-renda",
       curto: "Tarifa Social",
+      resumo: "Quem tem direito e quanto desconta",
       titulo: "Tarifa Social e baixa renda",
       passos: [
         { de: "Quem tem direito à Tarifa Social" },
@@ -120,6 +126,7 @@ export const guia: GuiaSite = {
     {
       id: "outro",
       curto: "Conta de outra pessoa",
+      resumo: "De quem morava antes",
       titulo: "Conta atrasada de outro morador ou de antes de você",
       passos: [
         { de: "Dívida de outra pessoa não trava ligação, troca de nome nem religação" },
@@ -131,6 +138,7 @@ export const guia: GuiaSite = {
     {
       id: "reclamar",
       curto: "Onde reclamar",
+      resumo: "Distribuidora, Ouvidoria e ANEEL",
       titulo: "Onde reclamar",
       passos: [
         { de: "Primeiro na distribuidora, com protocolo", onde: DISTRIBUIDORA, prazo: "5 ou 10 dias úteis" },

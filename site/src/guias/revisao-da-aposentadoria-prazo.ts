@@ -33,14 +33,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "recibo",
   tema: "inss",
-  pressa: [
-    { ancora: "prazo", titulo: "Qual o prazo", sub: "10 anos da 1ª parcela" },
-    { ancora: "pedir", titulo: "Como pedir", sub: "no Meu INSS, de graça" },
-    { ancora: "negado", titulo: "Benefício negado", sub: "o que o STF decidiu" },
-    { ancora: "vida-toda", titulo: "Revisão da vida toda", sub: "a decisão final do STF" },
-  ],
   linha: {
     titulo: "Os prazos de quem discorda do benefício",
+    resumo: "O recurso, a revisão e as parcelas antigas",
     nota: "Cada prazo conta de uma data diferente, por isso esta linha não tem campo de data. Os 30 dias do recurso contam de quando você soube da decisão do INSS. Os 10 anos da revisão começam no dia 1º do mês seguinte ao da primeira parcela. Os 5 anos contam da data em que cada parcela deveria ter sido paga.",
     marcos: [
       { quando: "30 dias", titulo: "Prazo do recurso, contado de quando você soube da decisão", tipoPrazo: "regulamento", ancora: "recurso" },
@@ -53,6 +48,8 @@ export const guia: GuiaSite = {
     {
       id: "prazo",
       curto: "Prazo",
+      nome: "Qual o prazo",
+      resumo: "10 anos da 1ª parcela",
       titulo: "O prazo de 10 anos pra pedir a revisão",
       intro: "O prazo está no art. 103 da lei dos benefícios do INSS, a Lei 8.213/1991. A lei chama esse prazo de decadência: passado ele, não dá mais pra pedir a revisão do ato que concedeu o benefício.",
       passos: [
@@ -82,6 +79,8 @@ export const guia: GuiaSite = {
     {
       id: "negado",
       curto: "Pedido negado",
+      nome: "Benefício negado",
+      resumo: "O que o STF decidiu",
       titulo: "Benefício negado, cancelado ou cessado: o que o STF decidiu",
       intro: "Em 2019, uma lei estendeu os 10 anos também ao benefício negado, cancelado ou cessado. O Supremo Tribunal Federal julgou essa mudança em 2020. O que vem abaixo é decisão do tribunal, não prazo novo da lei.",
       passos: [
@@ -102,6 +101,7 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      resumo: "No Meu INSS, de graça",
       titulo: "Como pedir a revisão no Meu INSS",
       intro: "O pedido é feito pela internet, sem ir ao INSS, e é gratuito. Precisa da conta gov.br.",
       passos: [
@@ -139,6 +139,8 @@ export const guia: GuiaSite = {
     {
       id: "o-que",
       curto: "O que se revisa",
+      nome: "O que costuma ser revisto",
+      resumo: "Salário, vínculo, tempo e dependentes",
       titulo: "O que costuma ser revisto",
       intro: "O INSS dá exemplos. Se o seu benefício tem erro, quem diz é a análise do pedido.",
       passos: [
@@ -165,6 +167,8 @@ export const guia: GuiaSite = {
     {
       id: "recurso",
       curto: "Recurso",
+      nome: "Revisão ou recurso?",
+      resumo: "O valor ou a decisão",
       titulo: "Revisão ou recurso?",
       intro: "São dois pedidos diferentes no Meu INSS, com prazos diferentes.",
       passos: [
@@ -187,6 +191,8 @@ export const guia: GuiaSite = {
     {
       id: "vida-toda",
       curto: "Vida toda",
+      nome: "Revisão da vida toda",
+      resumo: "A decisão final do STF",
       titulo: "Revisão da vida toda: o que o STF decidiu por último",
       intro: "Tudo nesta parte é decisão do Supremo Tribunal Federal, não lei nova.",
       passos: [

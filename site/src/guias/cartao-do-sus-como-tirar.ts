@@ -24,16 +24,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "coracao",
   tema: "saude",
-  pressa: [
-    { ancora: "cpf", titulo: "O número é o CPF?", sub: "o que mudou no cartão" },
-    { ancora: "digital", titulo: "Cartão no celular", sub: "2ª via no Meu SUS Digital" },
-    { ancora: "presencial", titulo: "Tirar ou imprimir", sub: "na unidade de saúde" },
-    { ancora: "atendimento", titulo: "Estou sem o cartão", sub: "o atendimento não para" },
-  ],
   secoes: [
     {
       id: "cpf",
       curto: "CPF",
+      nome: "O número é o CPF?",
+      resumo: "O que mudou no cartão",
       titulo: "O número do SUS é o CPF",
       passos: [
         { de: "A lei põe o CPF no cartão do SUS" },
@@ -45,6 +41,8 @@ export const guia: GuiaSite = {
     {
       id: "digital",
       curto: "No celular",
+      nome: "Cartão no celular",
+      resumo: "2ª via no Meu SUS Digital",
       titulo: "O cartão no celular (2ª via pelo CPF)",
       intro: "A 2ª via digital é a do app Meu SUS Digital, do Ministério da Saúde. Ele entra com a conta gov.br, que usa o CPF.",
       passos: [
@@ -59,6 +57,8 @@ export const guia: GuiaSite = {
     {
       id: "presencial",
       curto: "Presencial",
+      nome: "Tirar ou imprimir",
+      resumo: "Na unidade de saúde",
       titulo: "Tirar o cartão novo ou imprimir",
       intro: "O cadastro é responsabilidade do município. Cartão novo, correção e impressão são presenciais.",
       passos: [
@@ -72,6 +72,8 @@ export const guia: GuiaSite = {
     {
       id: "atendimento",
       curto: "Sem cartão",
+      nome: "Estou sem o cartão",
+      resumo: "O atendimento não para",
       titulo: "Sem o cartão, posso ser atendido?",
       intro: "A regra do Ministério da Saúde diz o que não pode impedir o atendimento. A identificação pode ser feita depois.",
       passos: [
@@ -84,6 +86,8 @@ export const guia: GuiaSite = {
     {
       id: "estrangeiro",
       curto: "Estrangeiro",
+      nome: "Estrangeiro ou sem CPF",
+      resumo: "Migrante tem acesso à saúde pública",
       titulo: "Estrangeiro e quem não tem CPF",
       passos: [
         { de: "Migrante tem acesso à saúde pública" },
@@ -94,6 +98,8 @@ export const guia: GuiaSite = {
     {
       id: "bebe",
       curto: "Bebê",
+      nome: "Bebê e criança",
+      resumo: "O CPF na certidão e a caderneta no app",
       titulo: "Recém-nascido e criança",
       passos: [
         { de: "O CPF do bebê vai na certidão" },

@@ -25,16 +25,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "calendario",
   tema: "dinheiro",
-  pressa: [
-    { ancora: "demissao", titulo: "Fui demitido", sub: "o que libera e quando cai" },
-    { ancora: "aniversario", titulo: "Saque-aniversário", sub: "como funciona e o bloqueio" },
-    { ancora: "doenca", titulo: "Doença grave", sub: "quem pode e o que levar" },
-    { ancora: "moradia", titulo: "Casa própria", sub: "as condições da lei" },
-  ],
   secoes: [
     {
       id: "consultar",
       curto: "Consultar",
+      nome: "Ver o saldo e pedir",
+      resumo: "App FGTS, Caixa ou lotérica",
       titulo: "Como ver o saldo e pedir o saque",
       passos: [
         { de: "Ver o saldo e pedir pelo app FGTS", onde: APP },
@@ -45,6 +41,8 @@ export const guia: GuiaSite = {
     {
       id: "demissao",
       curto: "Demissão",
+      nome: "Fui demitido",
+      resumo: "O que libera e quando cai",
       titulo: "Saída do emprego",
       intro: "A saída do emprego libera o FGTS só em alguns casos. E quem está no saque-aniversário recebe só a multa (veja a seção seguinte).",
       passos: [
@@ -59,6 +57,7 @@ export const guia: GuiaSite = {
     {
       id: "aniversario",
       curto: "Saque-aniversário",
+      resumo: "Como funciona e o bloqueio",
       titulo: "Saque-rescisão ou saque-aniversário",
       intro: "Todo trabalhador começa no saque-rescisão. O saque-aniversário é opcional e muda o que você recebe se for demitido. As duas regras valem pra todas as suas contas do FGTS ao mesmo tempo.",
       passos: [
@@ -72,6 +71,8 @@ export const guia: GuiaSite = {
     {
       id: "doenca",
       curto: "Doença",
+      nome: "Doença grave",
+      resumo: "Quem pode e o que levar",
       titulo: "Doença grave e deficiência",
       intro: "Vale quando a doença é sua ou de um dependente seu.",
       passos: [
@@ -84,6 +85,7 @@ export const guia: GuiaSite = {
     {
       id: "moradia",
       curto: "Casa própria",
+      resumo: "As condições da lei",
       titulo: "Casa própria",
       intro: "Todo uso do FGTS na moradia passa por um banco ou por uma administradora de consórcio.",
       passos: [
@@ -95,6 +97,8 @@ export const guia: GuiaSite = {
     {
       id: "outros",
       curto: "Outros casos",
+      nome: "Outros casos da lei",
+      resumo: "Aposentadoria, morte, desastre e conta parada",
       titulo: "Outros casos da lei",
       passos: [
         { de: "Aposentadoria ou 70 anos" },

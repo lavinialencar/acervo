@@ -25,14 +25,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "documento",
   tema: "beneficio",
-  pressa: [
-    { ancora: "direito", titulo: "Tenho direito?", sub: "idade, deficiência e renda" },
-    { ancora: "renda", titulo: "A conta da renda", sub: "quem entra e o que fica fora" },
-    { ancora: "pedir", titulo: "Quero pedir", sub: "CadÚnico e Meu INSS" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "Se chegou aviso pra atualizar o CadÚnico",
+    resumo: "Se chegou aviso do CadÚnico",
     rotuloData: "Quando chegou o aviso?",
     nota: "Vale pra quem já recebe o BPC e está fora do CadÚnico ou com o cadastro sem atualizar há mais de 24 meses. Os prazos de 45 e 90 dias contam do dia em que o aviso chegou. Nada sai do seu aparelho.",
     marcos: [
@@ -45,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      nome: "Tenho direito?",
+      resumo: "Idade, deficiência e renda",
       titulo: "Quem tem direito",
       intro: "O BPC é da assistência social, não da previdência. Por isso não pede contribuição: pede idade ou deficiência, e renda familiar muito baixa.",
       passos: [
@@ -58,6 +55,8 @@ export const guia: GuiaSite = {
     {
       id: "renda",
       curto: "Renda",
+      nome: "A conta da renda",
+      resumo: "Quem entra e o que fica fora",
       titulo: "O critério de renda",
       intro: "A conta é a renda da família dividida pelas pessoas que moram juntas. A gente não faz essa conta por você: o INSS usa os dados do CadÚnico e de outros cadastros.",
       passos: [
@@ -71,6 +70,8 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      nome: "Quero pedir",
+      resumo: "CadÚnico e Meu INSS",
       titulo: "CadÚnico e pedido no INSS",
       intro: "Antes do pedido no INSS, a família precisa estar no Cadastro Único, que é feito no CRAS.",
       passos: [
@@ -82,6 +83,8 @@ export const guia: GuiaSite = {
     {
       id: "avaliacao",
       curto: "Avaliação",
+      nome: "Avaliação da deficiência",
+      resumo: "A parte médica e a social",
       titulo: "A avaliação da deficiência",
       intro: "Pra pessoa com deficiência, o pedido passa por duas avaliações no INSS. Pro idoso, a lei pede idade e renda.",
       passos: [
@@ -92,6 +95,7 @@ export const guia: GuiaSite = {
     {
       id: "nao-e-aposentadoria",
       curto: "Não é aposentadoria",
+      resumo: "Sem 13º e sem pensão por morte",
       titulo: "BPC não é aposentadoria",
       intro: "O valor é de um salário mínimo, mas as regras são outras.",
       passos: [
@@ -103,6 +107,7 @@ export const guia: GuiaSite = {
     {
       id: "revisao",
       curto: "Revisão",
+      resumo: "A cada 2 anos, e quando o BPC para",
       titulo: "Revisão e quando o BPC para",
       intro: "O BPC é revisto de tempos em tempos e pode ser suspenso se as condições mudarem.",
       passos: [
@@ -115,6 +120,7 @@ export const guia: GuiaSite = {
     {
       id: "negado",
       curto: "Foi negado",
+      resumo: "Recurso em até 30 dias",
       titulo: "Se o pedido foi negado",
       passos: [
         { de: "Recorrer em até 30 dias", onde: { nome: "Meu INSS, \"Recurso ordinário\", ou telefone 135", url: RECURSO.url }, prazo: "30 dias" },

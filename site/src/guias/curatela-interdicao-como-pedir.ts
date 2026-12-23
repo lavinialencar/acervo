@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "documento",
   tema: "justica",
-  pressa: [
-    { ancora: "quem-pode", titulo: "Quem pode pedir", sub: "cônjuge, parentes ou Ministério Público" },
-    { ancora: "passo-a-passo", titulo: "Como é o processo", sub: "entrevista, perícia e sentença" },
-    { ancora: "alcance", titulo: "O que a curatela alcança", sub: "patrimônio e negócios, não o voto" },
-    { ancora: "apoio", titulo: "Tomada de decisão apoiada", sub: "pedida pela própria pessoa" },
-  ],
   linha: {
     titulo: "As etapas do pedido na Justiça",
+    resumo: "As etapas do pedido na Justiça",
     nota: "Os prazos contam de datas diferentes: os 15 dias, da entrevista; os 5 dias, da nomeação do curador. No processo, o CPC conta só dias úteis, por isso a gente não calcula datas. A lei não fixa quanto tempo o processo leva.",
     marcos: [
       { quando: "Pedido", titulo: "Os fatos e o laudo médico vão ao juiz", tipoPrazo: "sem_prazo", ancora: "passo-a-passo" },
@@ -47,6 +42,7 @@ export const guia: GuiaSite = {
     {
       id: "o-que-e",
       curto: "O que é",
+      resumo: "Quando cabe e pra quem",
       titulo: "O que é curatela e quando ela cabe",
       passos: [
         { de: "Interdição é o processo, curatela é o resultado" },
@@ -57,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "alcance",
       curto: "O que alcança",
+      nome: "O que a curatela alcança",
+      resumo: "Patrimônio e negócios, não o voto",
       titulo: "O que a curatela alcança, e o que não",
       passos: [
         { de: "Só patrimônio e negócios" },
@@ -70,6 +68,8 @@ export const guia: GuiaSite = {
     {
       id: "quem-pode",
       curto: "Quem pede",
+      nome: "Quem pode pedir",
+      resumo: "Cônjuge, parentes ou Ministério Público",
       titulo: "Quem pode pedir a curatela",
       passos: [
         { de: "Cônjuge, companheiro, parentes ou tutores" },
@@ -80,6 +80,8 @@ export const guia: GuiaSite = {
     {
       id: "passo-a-passo",
       curto: "Passo a passo",
+      nome: "Como é o processo",
+      resumo: "Entrevista, perícia e sentença",
       titulo: "Como é o pedido na Justiça",
       intro: "A curatela é decidida por um juiz, num processo que o CPC chama de interdição. As etapas abaixo estão nos arts. 749 a 755 do CPC.",
       passos: [
@@ -95,6 +97,8 @@ export const guia: GuiaSite = {
     {
       id: "provisoria",
       curto: "Urgência",
+      nome: "Se for urgente",
+      resumo: "Curador provisório, pra atos determinados",
       titulo: "Curatela provisória, em caso de urgência",
       passos: [
         { de: "Curador provisório pra atos determinados" },
@@ -103,6 +107,7 @@ export const guia: GuiaSite = {
     {
       id: "curador",
       curto: "O curador",
+      resumo: "Quem pode ser e o que faz",
       titulo: "Quem é o curador e o que ele faz",
       passos: [
         { de: "A ordem do Código Civil" },
@@ -116,6 +121,8 @@ export const guia: GuiaSite = {
     {
       id: "contas",
       curto: "Contas e fim",
+      nome: "Contas, troca e fim",
+      resumo: "Contas ao juiz todo ano",
       titulo: "Prestação de contas, troca e fim da curatela",
       passos: [
         { de: "Contas ao juiz todo ano", onde: JUIZ, prazo: "todo ano" },
@@ -126,6 +133,8 @@ export const guia: GuiaSite = {
     {
       id: "apoio",
       curto: "Decisão apoiada",
+      nome: "Tomada de decisão apoiada",
+      resumo: "Pedida pela própria pessoa",
       titulo: "Tomada de decisão apoiada: a outra opção",
       intro: "O Estatuto da Pessoa com Deficiência criou uma alternativa em que a própria pessoa escolhe quem vai apoiá-la, pra exercer a própria capacidade.",
       passos: [

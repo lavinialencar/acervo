@@ -26,14 +26,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "berco",
   tema: "bebe",
-  pressa: [
-    { ancora: "direito", titulo: "Quem tem direito", sub: "empregada, MEI, autônoma, rural" },
-    { ancora: "carencia", titulo: "Precisa de carência?", sub: "não, desde abril de 2024" },
-    { ancora: "desempregada", titulo: "Estou desempregada", sub: "o período de graça" },
-    { ancora: "pedir", titulo: "Como pedir", sub: "na empresa ou no Meu INSS" },
-  ],
   linha: {
     titulo: "Contado da data do parto",
+    resumo: "A partir da data do parto",
     rotuloData: "Quando foi ou vai ser o parto?",
     nota: "Os 120 dias contam do dia em que o benefício começa, que pode ser até 28 dias antes do parto. Se começou antes, o fim chega antes. Os 5 anos pra pedir contam do parto e aparecem sem data calculada. Nada sai do seu aparelho.",
     marcos: [
@@ -47,6 +42,7 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      resumo: "Empregada, MEI, autônoma, rural",
       titulo: "Quem tem direito ao salário-maternidade",
       intro: "O salário-maternidade é um benefício da Previdência. Recebe quem é segurada (ou segurado) do INSS no dia do parto, da adoção ou da guarda pra adoção, e se afasta do trabalho.",
       passos: [
@@ -59,6 +55,8 @@ export const guia: GuiaSite = {
     {
       id: "carencia",
       curto: "Carência",
+      nome: "Precisa de carência?",
+      resumo: "Não, desde abril de 2024",
       titulo: "Precisa de carência? Não, desde abril de 2024",
       intro: "Carência é o número mínimo de contribuições pra ter um benefício. A lei ainda fala em 10 contribuições pra algumas seguradas, mas o STF derrubou essa exigência e o INSS deixou de cobrar.",
       passos: [
@@ -72,6 +70,7 @@ export const guia: GuiaSite = {
     {
       id: "quem-paga",
       curto: "Quem paga",
+      resumo: "A empresa ou o INSS",
       titulo: "Quem paga: a empresa ou o INSS",
       passos: [
         { de: "Empregada com carteira: a empresa paga", onde: EMPRESA },
@@ -83,6 +82,7 @@ export const guia: GuiaSite = {
     {
       id: "mei",
       curto: "MEI e autônoma",
+      resumo: "Contribuinte individual e facultativa",
       titulo: "MEI, autônoma e facultativa",
       passos: [
         { de: "A MEI é contribuinte individual", onde: MEU_INSS },
@@ -93,6 +93,8 @@ export const guia: GuiaSite = {
     {
       id: "desempregada",
       curto: "Desempregada",
+      nome: "Estou desempregada",
+      resumo: "O período de graça",
       titulo: "Desempregada: o período de graça",
       intro: "Quem parou de trabalhar ou de contribuir continua segurada do INSS por um tempo. É o período de graça. Se o parto vem dentro dele, há direito ao salário-maternidade.",
       passos: [
@@ -104,6 +106,8 @@ export const guia: GuiaSite = {
     {
       id: "adocao",
       curto: "Adoção",
+      nome: "Adoção e guarda",
+      resumo: "120 dias, pagos pelo INSS",
       titulo: "Adoção e guarda pra adoção",
       passos: [
         { de: "120 dias, pagos pelo INSS", onde: MEU_INSS, prazo: "120 dias" },
@@ -114,6 +118,8 @@ export const guia: GuiaSite = {
     {
       id: "duracao",
       curto: "Duração",
+      nome: "Quando dura mais ou menos",
+      resumo: "Internação, aborto e casos especiais",
       titulo: "Quando o benefício dura mais, ou menos",
       passos: [
         { de: "Internação de mais de 2 semanas: 120 dias depois da alta", prazo: "120 dias após a alta" },
@@ -125,6 +131,7 @@ export const guia: GuiaSite = {
     {
       id: "outros",
       curto: "Outros casos",
+      resumo: "Gêmeos, dois empregos e falecimento",
       titulo: "Gêmeos, dois empregos, auxílio-doença e falecimento",
       passos: [
         { de: "Gêmeos: um benefício; dois empregos: um por emprego" },
@@ -135,6 +142,7 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      resumo: "Na empresa ou no Meu INSS",
       titulo: "Como pedir, o prazo e a resposta",
       passos: [
         { de: "Empregada de empresa: pede na empresa", onde: EMPRESA },

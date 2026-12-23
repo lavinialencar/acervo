@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "berco",
   tema: "bebe",
-  pressa: [
-    { ancora: "hoje", titulo: "Quantos dias hoje", sub: "5 dias até 31/12/2026" },
-    { ancora: "2027", titulo: "O que muda em 2027", sub: "10, 15 e 20 dias" },
-    { ancora: "empresa-cidada", titulo: "Mais 15 dias", sub: "na empresa do Empresa Cidadã" },
-    { ancora: "servidor", titulo: "Servidor público", sub: "a regra do servidor federal" },
-  ],
   linha: {
     titulo: "Pela lei nova (a partir de 2027), a partir da data provável do parto",
+    resumo: "Pela lei nova, a partir de 2027",
     rotuloData: "Qual é a data provável do parto?",
     nota: "Estes prazos valem a partir de 1º de janeiro de 2027 e aparecem sem data calculada: o aviso conta pra trás e a estabilidade conta do fim da licença. Nada sai do seu aparelho.",
     marcos: [
@@ -45,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "hoje",
       curto: "Hoje",
+      nome: "Quantos dias hoje",
+      resumo: "5 dias até 31/12/2026",
       titulo: "Hoje: 5 dias, até 31/12/2026",
       intro: "Enquanto a lei nova não começa a valer, vale a regra da Constituição, com a contagem da CLT.",
       passos: [
@@ -56,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "empresa-cidada",
       curto: "Empresa Cidadã",
+      nome: "Mais 15 dias",
+      resumo: "Na empresa do Empresa Cidadã",
       titulo: "Empresa Cidadã: mais 15 dias",
       intro: "O Empresa Cidadã é um programa ao qual a empresa adere se quiser. O RH da empresa sabe dizer se ela aderiu.",
       passos: [
@@ -68,6 +67,8 @@ export const guia: GuiaSite = {
     {
       id: "2027",
       curto: "2027",
+      nome: "O que muda em 2027",
+      resumo: "10, 15 e 20 dias",
       titulo: "O que muda a partir de 1º/01/2027",
       intro: "A Lei 15.371 foi assinada em 31/03/2026 e começa a valer em 1º de janeiro de 2027. Ela vale pro empregado com carteira e cria o salário-paternidade na Previdência.",
       passos: [
@@ -82,6 +83,7 @@ export const guia: GuiaSite = {
     {
       id: "aviso",
       curto: "Aviso e estabilidade",
+      resumo: "A partir de 2027, avisar 30 dias antes",
       titulo: "Aviso à empresa e estabilidade (a partir de 2027)",
       passos: [
         { de: "Avisar a empresa 30 dias antes", onde: RH, prazo: "30 dias antes" },
@@ -94,6 +96,7 @@ export const guia: GuiaSite = {
     {
       id: "pagamento",
       curto: "Quem paga",
+      resumo: "A partir de 2027, a empresa ou a Previdência",
       titulo: "Quem paga: o salário-paternidade (a partir de 2027)",
       intro: "A lei nova cria o salário-paternidade na Previdência Social. A gente não calcula o valor.",
       passos: [
@@ -105,6 +108,8 @@ export const guia: GuiaSite = {
     {
       id: "servidor",
       curto: "Servidor",
+      nome: "Servidor público",
+      resumo: "A regra do servidor federal",
       titulo: "Servidor público federal",
       intro: "Servidor federal segue a Lei 8.112. A lei nova não altera a Lei 8.112. Servidor estadual e municipal segue o estatuto do seu ente, que a gente não conferiu.",
       passos: [

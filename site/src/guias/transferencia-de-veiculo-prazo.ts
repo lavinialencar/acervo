@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "carro",
   tema: "dirigir",
-  pressa: [
-    { ancora: "comprador", titulo: "Comprei", sub: "30 dias pra transferir" },
-    { ancora: "vendedor", titulo: "Vendi", sub: "a comunicação de venda" },
-    { ancora: "venceu", titulo: "Passou do prazo", sub: "infração média" },
-    { ancora: "documentos", titulo: "Documentos", sub: "o que vão te pedir" },
-  ],
   linha: {
     titulo: "Depois da venda",
+    resumo: "Depois da venda",
     rotuloData: "Quando foi a venda?",
     nota: "O CTB não diz de que data contam os 30 e os 60 dias, por isso os marcos aparecem sem data calculada. Em Minas Gerais, por exemplo, a página do governo do estado conta os 30 dias da data da venda no documento. Nada sai do seu aparelho.",
     marcos: [
@@ -44,6 +39,7 @@ export const guia: GuiaSite = {
     {
       id: "comprador",
       curto: "Comprei",
+      resumo: "30 dias pra transferir",
       titulo: "Quem comprou: 30 dias pra transferir",
       passos: [
         { de: "30 dias pra pedir o documento novo", onde: DETRAN, prazo: "30 dias" },
@@ -55,6 +51,7 @@ export const guia: GuiaSite = {
     {
       id: "venceu",
       curto: "Passou do prazo",
+      resumo: "Infração média",
       titulo: "Passou dos 30 dias: o que acontece",
       passos: [
         { de: "É infração média, com multa e remoção" },
@@ -64,6 +61,7 @@ export const guia: GuiaSite = {
     {
       id: "vendedor",
       curto: "Vendi",
+      resumo: "A comunicação de venda",
       titulo: "Quem vendeu: a comunicação de venda",
       intro: "Comunicar a venda é registrar no Detran o comprovante de que o veículo mudou de dono.",
       passos: [
@@ -77,6 +75,7 @@ export const guia: GuiaSite = {
     {
       id: "atpv",
       curto: "ATPV-e e cartório",
+      resumo: "Qual papel comprova a venda",
       titulo: "O documento da venda: ATPV-e ou o verso do CRV de papel",
       passos: [
         { de: "Qual papel comprova a venda" },
@@ -90,6 +89,8 @@ export const guia: GuiaSite = {
     {
       id: "vistoria",
       curto: "Vistoria e débitos",
+      nome: "Vistoria, débitos e taxa",
+      resumo: "O laudo vale 30 dias",
       titulo: "Vistoria, débitos e taxa",
       passos: [
         { de: "Vistoria de identificação é obrigatória", onde: DETRAN },

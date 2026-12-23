@@ -32,16 +32,12 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "calendario",
   tema: "emprego",
-  pressa: [
-    { ancora: "datas", titulo: "Os 9 feriados nacionais", sub: "data e dia da semana" },
-    { ancora: "religiosos", titulo: "Paixão, Carnaval, Corpus Christi", sub: "a regra de cada um" },
-    { ancora: "trabalho", titulo: "Trabalhei no feriado", sub: "em dobro ou outra folga" },
-    { ancora: "estado-e-cidade", titulo: "Feriado do estado e da cidade", sub: "quem pode criar" },
-  ],
   secoes: [
     {
       id: "datas",
       curto: "Datas",
+      nome: "Os 9 feriados nacionais",
+      resumo: "Data e dia da semana",
       titulo: "Os feriados nacionais de 2027",
       intro: "As datas fixas estão em três leis federais. A Lei 662/1949 traz 7 datas, a Lei 6.802/1980 traz 12 de outubro e a Lei 14.759/2023 traz 20 de novembro.",
       passos: [
@@ -88,6 +84,8 @@ export const guia: GuiaSite = {
     {
       id: "religiosos",
       curto: "Paixão e Carnaval",
+      nome: "Paixão, Carnaval, Corpus Christi",
+      resumo: "A regra de cada um",
       titulo: "Sexta-feira da Paixão, Carnaval e Corpus Christi",
       intro: "Essas três datas mudam de dia a cada ano e não estão na lista de feriados nacionais da lei. Cada uma tem uma regra diferente.",
       passos: [
@@ -132,6 +130,8 @@ export const guia: GuiaSite = {
     {
       id: "trabalho",
       curto: "Trabalho",
+      nome: "Trabalhei no feriado",
+      resumo: "Em dobro ou outra folga",
       titulo: "Quem trabalha no feriado",
       intro: "A Lei 605/1949 trata do descanso semanal e dos feriados de quem é empregado.",
       passos: [
@@ -152,6 +152,8 @@ export const guia: GuiaSite = {
     {
       id: "estado-e-cidade",
       curto: "Estado e cidade",
+      nome: "Feriado do estado e da cidade",
+      resumo: "Quem pode criar",
       titulo: "Feriados do estado e da cidade",
       intro: "Além dos nacionais, a lei deixa estados e municípios criarem alguns feriados. Por isso o calendário muda de um lugar pro outro.",
       passos: [

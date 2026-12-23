@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "pasta",
   tema: "emprego",
-  pressa: [
-    { ancora: "direito", titulo: "Tenho direito?", sub: "o tempo de trabalho exigido" },
-    { ancora: "pedir", titulo: "Quero pedir agora", sub: "o prazo e onde pedir" },
-    { ancora: "parcelas", titulo: "Quantas parcelas", sub: "de 3 a 5, conforme o tempo" },
-    { ancora: "linha", titulo: "Prazos", sub: "os prazos desde a dispensa" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia da dispensa",
+    resumo: "A partir do dia da dispensa",
     rotuloData: "Qual foi o dia da dispensa?",
     nota: "Coloque a data e a gente mostra o último dia pra pedir. Nada sai do seu aparelho.",
     marcos: [
@@ -44,6 +39,8 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      nome: "Tenho direito?",
+      resumo: "O tempo de trabalho exigido",
       titulo: "Quem tem direito",
       intro: "A lei olha três coisas: como foi a saída, quanto tempo você recebeu salário antes dela e se você tem outra renda.",
       passos: [
@@ -57,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "parcelas",
       curto: "Parcelas",
+      nome: "Quantas parcelas",
+      resumo: "De 3 a 5, conforme o tempo",
       titulo: "Quantas parcelas",
       intro: "São de 3 a 5 parcelas. O número depende de quantos meses você trabalhou nos 36 meses antes da dispensa e de qual pedido é este. A gente não calcula o valor da parcela.",
       passos: [
@@ -69,6 +68,8 @@ export const guia: GuiaSite = {
     {
       id: "pedir",
       curto: "Como pedir",
+      nome: "Quero pedir agora",
+      resumo: "O prazo e onde pedir",
       titulo: "Como e quando pedir",
       intro: "Na dispensa, a empresa manda seus dados pro governo e te entrega o requerimento do seguro-desemprego. Com ele em mãos, o pedido é feito por você.",
       passos: [
@@ -81,6 +82,8 @@ export const guia: GuiaSite = {
     {
       id: "domestico",
       curto: "Doméstico",
+      nome: "Empregado doméstico",
+      resumo: "15 meses de trabalho, até 3 parcelas",
       titulo: "Empregado doméstico tem regra própria",
       intro: "Quem trabalha em casa de família segue a Lei Complementar 150, com tempo, prazo e número de parcelas diferentes.",
       passos: [
@@ -92,6 +95,8 @@ export const guia: GuiaSite = {
     {
       id: "para",
       curto: "Quando para",
+      nome: "Quando o seguro para",
+      resumo: "Novo emprego, fraude ou recusa de vaga",
       titulo: "Quando o seguro para",
       passos: [
         { de: "Novo emprego suspende o seguro" },

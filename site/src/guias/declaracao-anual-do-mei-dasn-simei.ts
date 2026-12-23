@@ -38,14 +38,9 @@ export const guia: GuiaSite = {
   conferidoEm: C,
   desenho: "calendario",
   tema: "imposto",
-  pressa: [
-    { ancora: "prazo", titulo: "Até quando", sub: "último dia de maio" },
-    { ancora: "multa", titulo: "Perdi o prazo", sub: "a multa e a redução" },
-    { ancora: "desenquadramento", titulo: "Saí do MEI", sub: "passou do teto ou mudou" },
-    { ancora: "baixa", titulo: "Fechei o MEI", sub: "a declaração de extinção" },
-  ],
   linha: {
     titulo: "Os prazos da declaração do MEI",
+    resumo: "A entrega, a saída do MEI e a baixa",
     nota: "A declaração de todo ano tem data fixa. Os outros prazos contam do mês do fato: o faturamento que passou do teto, a mudança que tirou você do MEI ou a baixa do CNPJ. Por isso a gente não calcula datas.",
     marcos: [
       { quando: "Janeiro", titulo: "A declaração do ano anterior fica disponível", tipoPrazo: "sem_prazo", ancora: "prazo" },
@@ -58,6 +53,7 @@ export const guia: GuiaSite = {
     {
       id: "quem-entrega",
       curto: "Quem entrega",
+      resumo: "Todo MEI, mesmo sem faturamento",
       titulo: "Quem entrega e o que a declaração informa",
       intro: "A DASN-Simei é a declaração anual da empresa MEI à Receita Federal. É curta: o faturamento do ano e se houve empregado.",
       passos: [
@@ -90,6 +86,8 @@ export const guia: GuiaSite = {
     {
       id: "prazo",
       curto: "Prazo",
+      nome: "Até quando",
+      resumo: "Último dia de maio",
       titulo: "Até quando entregar",
       intro: "A lei deixa o prazo pro Comitê Gestor do Simples Nacional. A regra dele, na Resolução CGSN 140/2018, é o último dia de maio.",
       passos: [
@@ -125,6 +123,8 @@ export const guia: GuiaSite = {
     {
       id: "multa",
       curto: "Multa",
+      nome: "Perdi o prazo",
+      resumo: "A multa e a redução",
       titulo: "Multa por atraso",
       intro: "A multa está na lei do Simples Nacional. A gente não calcula o valor do seu caso.",
       passos: [
@@ -164,6 +164,7 @@ export const guia: GuiaSite = {
     {
       id: "desenquadramento",
       curto: "Saí do MEI",
+      resumo: "Passou do teto ou mudou",
       titulo: "Saiu do MEI: passou do teto ou mudou a empresa",
       intro: "Sair do MEI sem fechar o CNPJ é o desenquadramento. A empresa continua, mas passa a pagar pela regra geral do Simples Nacional.",
       passos: [
@@ -207,6 +208,7 @@ export const guia: GuiaSite = {
     {
       id: "baixa",
       curto: "Fechei o MEI",
+      resumo: "A declaração de extinção",
       titulo: "Fechou o MEI: a declaração de extinção",
       passos: [
         {

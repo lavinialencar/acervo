@@ -21,16 +21,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "documento",
   tema: "documentos",
-  pressa: [
-    { ancora: "primeiro", titulo: "Acabei de perder", sub: "a ordem e o B.O." },
-    { ancora: "rg", titulo: "2ª via do RG", sub: "taxa, prazo e isenção em SP" },
-    { ancora: "cnh-cpf", titulo: "CNH e CPF", sub: "o que cada um pede" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "primeiro",
       curto: "Primeiro",
+      nome: "Acabei de perder",
+      resumo: "A ordem e o boletim de ocorrência",
       titulo: "Logo que percebeu a perda",
       intro: "Nenhuma lei fixa essa ordem. É a sequência que as próprias fontes oficiais e de orientação costumam indicar.",
       passos: [
@@ -53,6 +49,8 @@ export const guia: GuiaSite = {
     {
       id: "rg",
       curto: "RG",
+      nome: "2ª via do RG",
+      resumo: "Taxa, prazo e isenção em SP",
       titulo: "Segunda via do RG",
       intro: "Cada estado tem sua taxa e seu prazo. Conferimos na fonte oficial só a regra de São Paulo.",
       passos: [
@@ -74,6 +72,7 @@ export const guia: GuiaSite = {
     {
       id: "cnh-cpf",
       curto: "CNH e CPF",
+      resumo: "O que cada um pede",
       titulo: "CNH e CPF",
       intro: "Não conseguimos abrir as páginas oficiais dos Detrans de São Paulo e do Pará. O que segue é orientação, não regra conferida.",
       passos: [

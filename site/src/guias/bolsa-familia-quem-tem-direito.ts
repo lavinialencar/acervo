@@ -25,14 +25,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "sacola",
   tema: "beneficio",
-  pressa: [
-    { ancora: "direito", titulo: "Quem tem direito", sub: "renda de até R$ 218 por pessoa" },
-    { ancora: "cadastro", titulo: "Como se cadastrar", sub: "Cadastro Único na prefeitura" },
-    { ancora: "valores", titulo: "Valores", sub: "desde outubro de 2026" },
-    { ancora: "calendario", titulo: "Calendário de dezembro", sub: "todos em 10/12/2026" },
-  ],
   linha: {
     titulo: "Se a renda subiu, contado da atualização do cadastro",
+    resumo: "Se a renda subiu",
     rotuloData: "Quando o cadastro foi atualizado com a renda nova?",
     nota: "Vale pra quem entra na regra de proteção desde julho de 2025, com renda de até R$ 706 por pessoa. Os 2 e os 18 meses contam da atualização do cadastro. Os 3 anos contam do cancelamento e aparecem sem data calculada. Nada sai do seu aparelho.",
     marcos: [
@@ -46,6 +41,7 @@ export const guia: GuiaSite = {
     {
       id: "direito",
       curto: "Quem tem direito",
+      resumo: "Renda de até R$ 218 por pessoa",
       titulo: "Quem tem direito ao Bolsa Família",
       passos: [
         { de: "Cadastro Único e renda de até R$ 218 por pessoa", prazo: "até R$ 218 por pessoa" },
@@ -57,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "unipessoal",
       curto: "Mora sozinho",
+      nome: "Quem mora sozinho",
+      resumo: "Entrevista em casa antes de entrar",
       titulo: "Família de uma pessoa só (unipessoal)",
       intro: "Pela lei, família pode ser uma pessoa só, e a regra de renda é a mesma. O que muda é a entrevista e um limite por cidade.",
       passos: [
@@ -68,6 +66,8 @@ export const guia: GuiaSite = {
     {
       id: "cadastro",
       curto: "Cadastro Único",
+      nome: "Como se cadastrar",
+      resumo: "Cadastro Único na prefeitura",
       titulo: "Como se cadastrar no Cadastro Único",
       intro: "O Bolsa Família não tem inscrição própria: a porta de entrada é o Cadastro Único, feito pela prefeitura.",
       passos: [
@@ -81,6 +81,7 @@ export const guia: GuiaSite = {
     {
       id: "valores",
       curto: "Valores",
+      resumo: "Desde outubro de 2026",
       titulo: "Os benefícios e os valores, desde outubro de 2026",
       intro: "A lei de 2023 fixou os valores e deixou o governo corrigir por decreto. O Decreto 13.120/2026 corrigiu pela inflação (INPC) e vale desde outubro de 2026. A gente mostra o valor de cada benefício e não soma o da sua família.",
       passos: [
@@ -94,6 +95,8 @@ export const guia: GuiaSite = {
     {
       id: "protecao",
       curto: "Renda subiu",
+      nome: "A renda subiu",
+      resumo: "A regra de proteção e quanto ela dura",
       titulo: "Se a renda subiu: a regra de proteção",
       intro: "Quem passa de R$ 218 por pessoa não sai na hora. O teto e o prazo estão numa portaria do MDS, dentro do limite da lei.",
       passos: [
@@ -107,6 +110,7 @@ export const guia: GuiaSite = {
     {
       id: "condicionalidades",
       curto: "Saúde e escola",
+      resumo: "Frequência, vacinas e pré-natal",
       titulo: "Saúde e escola: as condicionalidades",
       intro: "Pra continuar recebendo, a família cumpre compromissos de saúde e de escola, conferidos pelos ministérios da Saúde e da Educação.",
       passos: [
@@ -119,6 +123,7 @@ export const guia: GuiaSite = {
     {
       id: "consulta",
       curto: "Fui aprovada?",
+      resumo: "Onde ver a resposta e o valor",
       titulo: "Como saber se foi aprovada e onde ver o valor",
       passos: [
         { de: "O aviso de que entrou" },
@@ -130,6 +135,8 @@ export const guia: GuiaSite = {
     {
       id: "calendario",
       curto: "Calendário",
+      nome: "Calendário de dezembro",
+      resumo: "Todos em 10/12/2026",
       titulo: "Calendário de pagamento de dezembro de 2026",
       passos: [
         { de: "Dezembro de 2026: todos no dia 10", prazo: "10/12" },

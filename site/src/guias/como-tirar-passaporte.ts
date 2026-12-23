@@ -23,14 +23,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "passaporte",
   tema: "documentos",
-  pressa: [
-    { ancora: "passos", titulo: "Quero tirar agora", sub: "formulário, taxa e agendamento" },
-    { ancora: "crianca", titulo: "É pra criança", sub: "a autorização dos pais" },
-    { ancora: "taxa", titulo: "Quanto custa", sub: "a taxa e a urgência" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "Os prazos, do pagamento da taxa à entrega",
+    resumo: "Do pagamento da taxa à entrega",
     rotuloData: "Quando você pagou a taxa?",
     nota: "A data calculada é só a da validade da taxa, que conta do pagamento. Os outros prazos contam do atendimento no posto. Nada sai do seu aparelho.",
     marcos: [
@@ -44,6 +39,8 @@ export const guia: GuiaSite = {
     {
       id: "quem",
       curto: "Quem pode",
+      nome: "Quem pode tirar",
+      resumo: "Em dia com a eleição e o serviço militar",
       titulo: "Quem emite e quem pode tirar",
       passos: [
         { de: "Quem emite é a Polícia Federal", onde: SERVICO },
@@ -54,6 +51,8 @@ export const guia: GuiaSite = {
     {
       id: "passos",
       curto: "Passo a passo",
+      nome: "Quero tirar agora",
+      resumo: "Formulário, taxa e agendamento",
       titulo: "Passo a passo, do formulário à entrega",
       intro: "Quase tudo começa pela internet, mas ninguém tira passaporte sem ir à PF: o atendimento presencial é obrigatório pra todos, de qualquer idade, e não vale procuração.",
       passos: [
@@ -68,6 +67,7 @@ export const guia: GuiaSite = {
     {
       id: "taxa",
       curto: "Quanto custa",
+      resumo: "A taxa e a urgência",
       titulo: "Quanto custa e como pagar",
       intro: "O valor é o mesmo em todo o país. Os números abaixo são os que a página da Polícia Federal mostrava em 29/11/2026.",
       passos: [
@@ -80,6 +80,8 @@ export const guia: GuiaSite = {
     {
       id: "crianca",
       curto: "Criança",
+      nome: "É pra criança",
+      resumo: "A autorização dos pais",
       titulo: "Passaporte de criança e adolescente",
       intro: "A criança vai ao atendimento em qualquer idade. O que muda é a autorização dos pais e, na entrega, quem precisa ir.",
       passos: [
@@ -94,6 +96,7 @@ export const guia: GuiaSite = {
     {
       id: "validade",
       curto: "Validade",
+      resumo: "10 anos pra adulto, sem renovação",
       titulo: "Validade e renovação",
       passos: [
         { de: "Adulto: 10 anos, sem prorrogação", prazo: "10 anos" },
@@ -105,6 +108,7 @@ export const guia: GuiaSite = {
     {
       id: "perdi",
       curto: "Perda ou roubo",
+      resumo: "Avisar a PF e registrar a ocorrência",
       titulo: "Perdi o passaporte ou roubaram",
       intro: "Se outros documentos foram junto, como RG e CNH, veja também o guia de documentos perdidos.",
       passos: [

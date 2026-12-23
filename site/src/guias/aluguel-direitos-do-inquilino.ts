@@ -22,16 +22,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "casa",
   tema: "moradia",
-  pressa: [
-    { ancora: "sair", titulo: "Quero sair antes", sub: "a multa e o aviso de 30 dias" },
-    { ancora: "despesas", titulo: "Quem paga o quê", sub: "condomínio, IPTU e taxas" },
-    { ancora: "garantia", titulo: "Caução e fiador", sub: "só uma garantia" },
-    { ancora: "despejo", titulo: "Despejo", sub: "os prazos básicos" },
-  ],
   secoes: [
     {
       id: "garantia",
       curto: "Garantia",
+      nome: "Caução e fiador",
+      resumo: "Só uma garantia",
       titulo: "Garantia e caução",
       intro: "O dono do imóvel pode pedir uma garantia de que o aluguel vai ser pago. A lei lista quais são e proíbe juntar duas.",
       passos: [
@@ -44,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "sair",
       curto: "Sair",
+      nome: "Quero sair antes",
+      resumo: "A multa e o aviso de 30 dias",
       titulo: "Sair antes ou no fim do contrato",
       passos: [
         { de: "Devolver antes do fim: multa proporcional" },
@@ -56,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "despesas",
       curto: "Despesas",
+      nome: "Quem paga o quê",
+      resumo: "Condomínio, IPTU e taxas",
       titulo: "Quem paga o quê",
       intro: "A lei divide as despesas entre inquilino e dono. Em alguns pontos, como impostos e taxas do imóvel, o contrato pode dizer outra coisa.",
       passos: [
@@ -70,6 +70,7 @@ export const guia: GuiaSite = {
     {
       id: "reajuste",
       curto: "Reajuste",
+      resumo: "No máximo uma vez por ano",
       titulo: "Reajuste do aluguel",
       passos: [
         { de: "Reajuste no máximo uma vez por ano", prazo: "a cada 12 meses, no mínimo" },
@@ -80,6 +81,8 @@ export const guia: GuiaSite = {
     {
       id: "devolucao",
       curto: "Vistoria",
+      nome: "Vistoria e devolução",
+      resumo: "O estado do imóvel e os reparos",
       titulo: "Vistoria, reparos e devolução",
       intro: "A gente não achou na lei uma vistoria escrita obrigatória. O que a lei dá é o direito de pedir a descrição do estado do imóvel e a regra de como devolver.",
       passos: [
@@ -92,6 +95,7 @@ export const guia: GuiaSite = {
     {
       id: "despejo",
       curto: "Despejo",
+      resumo: "Os prazos básicos",
       titulo: "Despejo: o básico",
       intro: "Os prazos do despejo contam de datas do processo, como a citação e a sentença. Por isso a gente não calcula o dia.",
       passos: [

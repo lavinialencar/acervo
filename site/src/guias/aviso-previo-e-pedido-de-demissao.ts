@@ -26,14 +26,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "calendario",
   tema: "emprego",
-  pressa: [
-    { ancora: "quantos-dias", titulo: "Quantos dias de aviso", sub: "30 dias, mais 3 por ano, até 90" },
-    { ancora: "pedido", titulo: "Pedi demissão", sub: "o aviso e o desconto" },
-    { ancora: "empresa", titulo: "A empresa me dispensou", sub: "trabalhado ou indenizado" },
-    { ancora: "acordo", titulo: "Saída por acordo", sub: "metade do aviso indenizado" },
-  ],
   linha: {
     titulo: "Do aviso ao pagamento da rescisão",
+    resumo: "Do aviso ao pagamento da rescisão",
     nota: "Os dias do aviso dependem do tempo de casa, e a gente não calcula. Por isso esta linha não tem campo de data. Pela Súmula 380 do TST, o prazo do aviso conta excluindo o dia do começo e incluindo o do vencimento. Os 10 dias pra pagar a rescisão contam do fim do contrato.",
     marcos: [
       { quando: "No dia do aviso", titulo: "Quem quer encerrar o contrato avisa a outra parte", tipoPrazo: "legal", ancora: "quantos-dias" },
@@ -46,6 +41,8 @@ export const guia: GuiaSite = {
     {
       id: "quantos-dias",
       curto: "Quantos dias",
+      nome: "Quantos dias de aviso",
+      resumo: "30 dias, mais 3 por ano, até 90",
       titulo: "Quantos dias de aviso prévio",
       intro: "Vale pro contrato sem prazo certo, o mais comum na carteira assinada. A regra é igual pra empresa e pra quem trabalha: quem quer encerrar o contrato sem justo motivo avisa a outra parte.",
       passos: [
@@ -58,6 +55,8 @@ export const guia: GuiaSite = {
     {
       id: "empresa",
       curto: "Fui dispensado",
+      nome: "A empresa me dispensou",
+      resumo: "Trabalhado ou indenizado",
       titulo: "Quando a empresa dá o aviso: trabalhado ou indenizado",
       passos: [
         { de: "Aviso indenizado: a empresa paga o período", onde: RH },
@@ -74,6 +73,7 @@ export const guia: GuiaSite = {
     {
       id: "pedido",
       curto: "Pedi demissão",
+      resumo: "O aviso e o desconto",
       titulo: "Pedido de demissão: quem avisa é você",
       passos: [
         { de: "Quem pede demissão também dá o aviso", onde: RH, prazo: "8 ou 30 dias" },
@@ -87,6 +87,8 @@ export const guia: GuiaSite = {
     {
       id: "acordo",
       curto: "Acordo",
+      nome: "Saída por acordo",
+      resumo: "Metade do aviso indenizado",
       titulo: "Saída por acordo entre você e a empresa",
       intro: "Desde 2017, a CLT tem a extinção do contrato por acordo entre empregado e empregador, no art. 484-A.",
       passos: [
@@ -98,6 +100,7 @@ export const guia: GuiaSite = {
     {
       id: "durante",
       curto: "Durante o aviso",
+      resumo: "Como se contam os dias e quando acaba",
       titulo: "Durante o aviso e no fim dele",
       passos: [
         { de: "Como se contam os dias" },
@@ -111,6 +114,8 @@ export const guia: GuiaSite = {
     {
       id: "experiencia",
       curto: "Experiência",
+      nome: "Contrato de experiência",
+      resumo: "Até 90 dias, e a regra de quem sai antes",
       titulo: "Contrato de experiência",
       intro: "O contrato de experiência tem data pra acabar. Por isso a regra de quem sai antes é outra.",
       passos: [
@@ -123,6 +128,8 @@ export const guia: GuiaSite = {
     {
       id: "domestico",
       curto: "Doméstico",
+      nome: "Empregado doméstico",
+      resumo: "30 dias, mais 3 por ano, até 90",
       titulo: "Empregado doméstico",
       intro: "O empregado doméstico tem regra própria, na Lei Complementar 150/2015.",
       passos: [

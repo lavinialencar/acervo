@@ -21,14 +21,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-10-05",
   desenho: "carro",
   tema: "acidente",
-  pressa: [
-    { ancora: "na-hora", titulo: "Acabou de acontecer", sub: "pessoas, local e fotos" },
-    { ancora: "seguro", titulo: "Acionar o seguro", sub: "o aviso e os 30 + 30 dias" },
-    { ancora: "recusa", titulo: "A seguradora recusou", sub: "documentos e o prazo de 1 ano" },
-    { ancora: "documentos", titulo: "O que guardar", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do aviso completo à seguradora",
+    resumo: "A partir do aviso à seguradora",
     rotuloData: "Quando o aviso ficou completo na seguradora?",
     nota: "Os 30 dias da resposta contam do aviso feito com todos os elementos. O pagamento conta do aceite e o prazo pra Justiça conta da recusa, por isso eles aparecem sem data calculada. Nada sai do seu aparelho.",
     marcos: [
@@ -42,6 +37,8 @@ export const guia: GuiaSite = {
     {
       id: "na-hora",
       curto: "Na hora",
+      nome: "Acabou de acontecer",
+      resumo: "Pessoas, local e fotos",
       titulo: "No local do acidente",
       intro: "Este guia segue a lei do seguro. As regras do Código de Trânsito pra quem se envolve num acidente não estão aqui, porque não conferimos.",
       passos: [
@@ -61,6 +58,8 @@ export const guia: GuiaSite = {
     {
       id: "seguro",
       curto: "Seguro",
+      nome: "Acionar o seguro",
+      resumo: "O aviso e os 30 + 30 dias",
       titulo: "Acionar o seguro",
       intro: "No seguro, o acidente se chama sinistro. Avisar a seguradora é o seu passo. Depois do aviso, os prazos são dela.",
       passos: [
@@ -89,6 +88,8 @@ export const guia: GuiaSite = {
     {
       id: "recusa",
       curto: "Recusa",
+      nome: "A seguradora recusou",
+      resumo: "Documentos e o prazo de 1 ano",
       titulo: "Se a seguradora recusar",
       intro: "A lei exige que a recusa venha com os documentos que a justificam e dá a quem tem o seguro um prazo pra ir à Justiça.",
       passos: [

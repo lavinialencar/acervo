@@ -27,14 +27,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "calendario",
   tema: "emprego",
-  pressa: [
-    { ancora: "quando", titulo: "Quando começa a valer", sub: "dezembro de 2026 e de 2027" },
-    { ancora: "muda", titulo: "O que muda", sub: "2 dias de repouso e até 40 horas" },
-    { ancora: "muda", titulo: "O salário cai?", sub: "não, nem o piso" },
-    { ancora: "excecoes", titulo: "Escala com compensação", sub: "só por acordo ou convenção" },
-  ],
   linha: {
     titulo: "As etapas da emenda",
+    resumo: "As etapas da emenda",
     nota: "A emenda conta cada etapa da publicação, em 16/10/2026, e não escreve o dia exato em que ela começa. Por isso a linha mostra o mês, sem data calculada.",
     marcos: [
       { quando: "16/10/2026", titulo: "Emenda publicada: o salário não pode cair", tipoPrazo: "legal", ancora: "quando" },
@@ -46,6 +41,7 @@ export const guia: GuiaSite = {
     {
       id: "muda",
       curto: "O que muda",
+      resumo: "2 dias de repouso, 40 horas em etapas, mesmo salário",
       titulo: "O que a Emenda 141 muda",
       intro: "A emenda mudou o art. 7º da Constituição, que lista os direitos de quem trabalha na cidade e no campo. Ela não usa a expressão escala 6x1: o que ela muda é o repouso semanal e o limite de horas.",
       passos: [
@@ -86,6 +82,8 @@ export const guia: GuiaSite = {
     {
       id: "quando",
       curto: "Quando vale",
+      nome: "Quando começa a valer",
+      resumo: "Dezembro de 2026 e de 2027",
       titulo: "Quando começa a valer",
       intro: "Cada etapa conta da publicação no Diário Oficial, em 16/10/2026. A emenda não escreve o dia exato em que cada uma começa.",
       passos: [
@@ -129,6 +127,8 @@ export const guia: GuiaSite = {
     {
       id: "excecoes",
       curto: "Exceções",
+      nome: "Escala com compensação",
+      resumo: "Só por acordo ou convenção",
       titulo: "Compensação, cargos de nível superior e pequenas empresas",
       intro: "A emenda abre algumas portas, sempre com o repouso de 2 dias como base.",
       passos: [

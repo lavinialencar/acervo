@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "celular",
   tema: "golpe",
-  pressa: [
-    { ancora: "agora", titulo: "Acabou de acontecer", sub: "avisar o banco e pedir o MED" },
-    { ancora: "med", titulo: "Como funciona o MED", sub: "o que cobre e os prazos do banco" },
-    { ancora: "reclamar", titulo: "O banco não resolveu", sub: "reclamação no Banco Central" },
-    { ancora: "linha", titulo: "Prazos", sub: "os prazos a partir do dia do Pix" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do dia do Pix",
+    resumo: "A partir do dia do Pix",
     rotuloData: "Qual foi o dia do Pix?",
     nota: "Coloque a data da transação e a gente mostra o dia de cada prazo. Nada sai do seu aparelho. Se você tentou resolver direto com o banco, a contagem dos 45 dias fica parada até a resposta dele.",
     marcos: [
@@ -45,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "agora",
       curto: "Agora",
+      nome: "Acabou de acontecer",
+      resumo: "Avisar o banco e pedir o MED",
       titulo: "Logo depois do golpe",
       intro: "Nenhuma norma fixa esta ordem. É a sequência que as fontes consultadas recomendam.",
       passos: [
@@ -76,6 +73,8 @@ export const guia: GuiaSite = {
     {
       id: "med",
       curto: "MED",
+      nome: "Como funciona o MED",
+      resumo: "O que cobre e os prazos do banco",
       titulo: "O MED: como pedir o dinheiro de volta",
       intro: "MED é o Mecanismo Especial de Devolução do Pix. Quem pede é o seu banco, ao banco de quem recebeu.",
       passos: [
@@ -109,6 +108,8 @@ export const guia: GuiaSite = {
     {
       id: "reclamar",
       curto: "Reclamar",
+      nome: "O banco não resolveu",
+      resumo: "Reclamação no Banco Central",
       titulo: "Se o banco não resolver",
       passos: [
         {
@@ -136,6 +137,8 @@ export const guia: GuiaSite = {
     {
       id: "cartao",
       curto: "Cartão e golpes",
+      nome: "Cartão e outros golpes",
+      resumo: "Contas e chaves abertas no seu nome",
       titulo: "Cartão clonado e outros golpes",
       intro: "Esta parte não foi reconferida na fonte. Fica como orientação.",
       passos: [

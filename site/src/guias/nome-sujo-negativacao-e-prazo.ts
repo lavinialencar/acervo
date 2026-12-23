@@ -23,16 +23,12 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "documento",
   tema: "contas",
-  pressa: [
-    { ancora: "quanto-tempo", titulo: "Quanto tempo dura", sub: "o limite de 5 anos" },
-    { ancora: "paguei", titulo: "Já paguei a dívida", sub: "5 dias úteis pra sair" },
-    { ancora: "consultar", titulo: "Ver meu nome de graça", sub: "o cadastro e o Registrato" },
-    { ancora: "erro", titulo: "A anotação está errada", sub: "correção e prazo" },
-  ],
   secoes: [
     {
       id: "quanto-tempo",
       curto: "Quanto tempo",
+      nome: "Quanto tempo dura",
+      resumo: "O limite de 5 anos",
       titulo: "Quanto tempo o nome fica sujo",
       intro: "O limite é o mesmo pra qualquer cadastro de proteção ao crédito. Ele é um teto: o nome pode sair antes, com o pagamento.",
       passos: [
@@ -44,6 +40,8 @@ export const guia: GuiaSite = {
     {
       id: "aviso",
       curto: "Aviso",
+      nome: "O aviso antes",
+      resumo: "Por escrito, antes da anotação",
       titulo: "O aviso antes de negativar",
       intro: "Ninguém deve descobrir a anotação só na hora de pedir crédito. A lei exige um aviso antes.",
       passos: [
@@ -55,6 +53,8 @@ export const guia: GuiaSite = {
     {
       id: "paguei",
       curto: "Paguei",
+      nome: "Já paguei a dívida",
+      resumo: "5 dias úteis pra sair",
       titulo: "Paguei: quando o nome sai",
       passos: [
         { de: "O credor tem 5 dias úteis pra tirar o nome", prazo: "5 dias úteis" },
@@ -63,6 +63,8 @@ export const guia: GuiaSite = {
     {
       id: "erro",
       curto: "Anotação errada",
+      nome: "A anotação está errada",
+      resumo: "Correção e prazo",
       titulo: "Anotação errada ou dívida que não é sua",
       passos: [
         { de: "Você pode exigir a correção na hora", prazo: "5 dias úteis" },
@@ -73,6 +75,8 @@ export const guia: GuiaSite = {
     {
       id: "consultar",
       curto: "Consultar",
+      nome: "Ver meu nome de graça",
+      resumo: "O cadastro e o Registrato",
       titulo: "Como consultar o seu nome",
       passos: [
         { de: "Você tem direito de ver o que o cadastro guarda" },
@@ -82,6 +86,7 @@ export const guia: GuiaSite = {
     {
       id: "positivo",
       curto: "Cadastro positivo",
+      resumo: "Abre sem você pedir, e dá pra cancelar",
       titulo: "Cadastro positivo",
       intro: "É outro cadastro, com lei própria. Em vez das dívidas atrasadas, ele guarda o histórico das contas pagas.",
       passos: [
@@ -94,6 +99,8 @@ export const guia: GuiaSite = {
     {
       id: "cobranca",
       curto: "Cobrança",
+      nome: "Cobrança e muitas dívidas",
+      resumo: "Como podem cobrar, e como repactuar",
       titulo: "Cobrança e muitas dívidas ao mesmo tempo",
       passos: [
         { de: "Cobrança sem ameaça nem constrangimento" },

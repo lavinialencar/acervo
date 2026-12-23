@@ -23,14 +23,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "urna",
   tema: "documentos",
-  pressa: [
-    { ancora: "faltei", titulo: "Faltei à eleição", sub: "justificar ou pagar a multa" },
-    { ancora: "cancelado", titulo: "Título cancelado", sub: "por que cancela e onde regularizar" },
-    { ancora: "primeiro", titulo: "Primeiro título", sub: "idade, documento e onde pedir" },
-    { ancora: "linha", titulo: "Prazos", sub: "os prazos depois da eleição" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir do turno em que você faltou",
+    resumo: "A partir da eleição em que você faltou",
     rotuloData: "Qual foi o dia do turno em que você faltou?",
     nota: "Cada turno conta separado. A data calculada é só a dos 6 meses do cancelamento, que a lei conta da última eleição. O prazo de 60 dias não é calculado aqui, porque a Justiça Eleitoral divulga a data final de cada turno. Nada sai do seu aparelho.",
     marcos: [
@@ -43,6 +38,7 @@ export const guia: GuiaSite = {
     {
       id: "primeiro",
       curto: "Primeiro título",
+      resumo: "Idade, documento e onde pedir",
       titulo: "Tirar o primeiro título",
       passos: [
         { de: "Quem é obrigado e quem pode tirar" },
@@ -55,6 +51,8 @@ export const guia: GuiaSite = {
     {
       id: "faltei",
       curto: "Faltei",
+      nome: "Faltei à eleição",
+      resumo: "Justificar ou pagar a multa",
       titulo: "Faltei à eleição: justificar ou pagar a multa",
       intro: "Quem é obrigado a votar e faltou tem dois caminhos: justificar a falta ou pagar a multa.",
       passos: [
@@ -67,6 +65,8 @@ export const guia: GuiaSite = {
     {
       id: "quitacao",
       curto: "Sem quitação",
+      nome: "Sem quitação eleitoral",
+      resumo: "O que trava e como tirar a certidão",
       titulo: "O que trava sem quitação eleitoral",
       passos: [
         { de: "O que você não consegue fazer" },
@@ -79,6 +79,8 @@ export const guia: GuiaSite = {
     {
       id: "cancelado",
       curto: "Cancelado",
+      nome: "Título cancelado",
+      resumo: "Por que cancela e onde regularizar",
       titulo: "Título cancelado ou suspenso",
       passos: [
         { de: "3 eleições seguidas sem votar nem justificar", prazo: "6 meses da última eleição" },
@@ -91,6 +93,8 @@ export const guia: GuiaSite = {
     {
       id: "segunda-via",
       curto: "2ª via",
+      nome: "2ª via e e-Título",
+      resumo: "Segunda via até 10 dias antes da eleição",
       titulo: "Segunda via e e-Título",
       passos: [
         { de: "Segunda via até 10 dias antes da eleição", prazo: "até 10 dias antes da eleição" },

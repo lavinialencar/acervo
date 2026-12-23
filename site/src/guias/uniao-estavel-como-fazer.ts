@@ -22,16 +22,11 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "aliancas",
   tema: "casamento",
-  pressa: [
-    { ancora: "formalizar", titulo: "Escritura ou termo", sub: "tabelionato ou registro civil" },
-    { ancora: "bens", titulo: "Regime de bens", sub: "comunhão parcial sem contrato" },
-    { ancora: "casamento", titulo: "Virar casamento", sub: "a conversão no registro civil" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   secoes: [
     {
       id: "o-que-e",
       curto: "O que é",
+      resumo: "Convivência pública, contínua e duradoura",
       titulo: "O que a lei chama de união estável",
       intro: "Não é preciso cartório pra união estável existir. O que conta são os fatos que o Código Civil descreve.",
       passos: [
@@ -43,6 +38,8 @@ export const guia: GuiaSite = {
     {
       id: "formalizar",
       curto: "Formalizar",
+      nome: "Escritura ou termo",
+      resumo: "Tabelionato ou registro civil",
       titulo: "Como pôr no papel e registrar",
       intro: "Há dois caminhos no cartório, e os dois podem ir pro registro civil. Registrar é opcional.",
       passos: [
@@ -57,6 +54,8 @@ export const guia: GuiaSite = {
     {
       id: "bens",
       curto: "Bens",
+      nome: "Regime de bens",
+      resumo: "Comunhão parcial sem contrato",
       titulo: "Regime de bens",
       intro: "Quando o casal não escolhe, a lei escolhe.",
       passos: [
@@ -68,6 +67,8 @@ export const guia: GuiaSite = {
     {
       id: "casamento",
       curto: "Casamento",
+      nome: "Virar casamento",
+      resumo: "A conversão no registro civil",
       titulo: "Converter em casamento",
       intro: "O Código Civil fala em pedido ao juiz. Desde 2022, a Lei de Registros Públicos permite pedir direto no registro civil.",
       passos: [
@@ -79,6 +80,7 @@ export const guia: GuiaSite = {
     {
       id: "fim",
       curto: "Fim da união",
+      resumo: "Escritura ou termo de dissolução",
       titulo: "Quando a união acaba",
       passos: [
         { de: "Escritura de dissolução, com advogado", onde: { nome: "Tabelionato de notas de sua escolha" } },

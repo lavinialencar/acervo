@@ -33,14 +33,9 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "calendario",
   tema: "emprego",
-  pressa: [
-    { ancora: "quanto-tempo", titulo: "Quantos dias dura", sub: "até 90, uma prorrogação" },
-    { ancora: "antes-do-fim", titulo: "Saída antes do fim", sub: "quem paga o quê" },
-    { ancora: "no-fim", titulo: "O que recebe no fim", sub: "férias, 13º e FGTS" },
-    { ancora: "gravidez", titulo: "Gravidez e acidente", sub: "o que diz o TST" },
-  ],
   linha: {
     titulo: "Os prazos do contrato de experiência",
+    resumo: "Duração, prorrogação e pagamento",
     nota: "A lei não fixa como dividir os 90 dias (30 mais 60, 45 mais 45). Ela limita o total e o número de prorrogações. Por isso a gente não calcula datas.",
     marcos: [
       { quando: "Até 90 dias", titulo: "Duração máxima, somando a prorrogação", tipoPrazo: "legal", ancora: "quanto-tempo" },
@@ -53,6 +48,8 @@ export const guia: GuiaSite = {
     {
       id: "quanto-tempo",
       curto: "Quanto dura",
+      nome: "Quantos dias dura",
+      resumo: "Até 90, uma prorrogação",
       titulo: "Quantos dias dura e quantas vezes prorroga",
       intro: "O contrato de experiência é um dos três casos em que a CLT aceita contrato de trabalho com data pra acabar.",
       passos: [
@@ -81,6 +78,8 @@ export const guia: GuiaSite = {
     {
       id: "antes-do-fim",
       curto: "Antes do fim",
+      nome: "Saída antes do fim",
+      resumo: "Quem paga o quê",
       titulo: "Quando um dos lados encerra antes da data",
       intro: "Como o contrato tem data pra acabar, a saída antes dela tem regra própria. Ela muda se o contrato tem a cláusula que deixa os dois lados encerrarem antes.",
       passos: [
@@ -120,6 +119,8 @@ export const guia: GuiaSite = {
     {
       id: "no-fim",
       curto: "No fim",
+      nome: "O que recebe no fim",
+      resumo: "Férias, 13º e FGTS",
       titulo: "O que recebe quando o contrato chega ao fim",
       intro: "Quando o contrato termina na data marcada, não há aviso prévio nem dispensa. Os direitos abaixo valem mesmo assim.",
       passos: [
@@ -154,6 +155,8 @@ export const guia: GuiaSite = {
     {
       id: "de-novo",
       curto: "De novo",
+      nome: "A mesma empresa, de novo",
+      resumo: "Em até 6 meses, vale como sem prazo",
       titulo: "Contrato novo com a mesma empresa",
       passos: [
         {
@@ -168,6 +171,8 @@ export const guia: GuiaSite = {
     {
       id: "gravidez",
       curto: "Gravidez",
+      nome: "Gravidez e acidente",
+      resumo: "O que diz o TST",
       titulo: "Gravidez e acidente durante a experiência",
       intro: "A lei garante estabilidade à gestante desde a confirmação da gravidez. Pro contrato com prazo, quem fala é o TST, nas súmulas abaixo. Súmula é o entendimento do tribunal, não um prazo da lei.",
       passos: [

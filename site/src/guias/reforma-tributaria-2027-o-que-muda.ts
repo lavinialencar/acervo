@@ -35,16 +35,11 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "recibo",
   tema: "imposto",
-  pressa: [
-    { ancora: "quando", titulo: "Quando começa", sub: "a data e o acordo no STF" },
-    { ancora: "zero", titulo: "Cesta básica e remédios", sub: "o que paga zero ou menos" },
-    { ancora: "devolucao", titulo: "Cashback", sub: "quem recebe e como chega" },
-    { ancora: "trabalho", titulo: "Salário e Pix", sub: "o que fica de fora" },
-  ],
   secoes: [
     {
       id: "quando",
       curto: "Quando começa",
+      resumo: "A data e o acordo no STF",
       titulo: "Quando a reforma começa a valer",
       intro: "A Constituição e a lei marcam as datas de 2027, e um acordo homologado no STF em 21/12/2026 mudou o começo da cobrança. Os passos mostram as datas na ordem.",
       passos: [
@@ -83,6 +78,8 @@ export const guia: GuiaSite = {
     {
       id: "compra",
       curto: "Na compra",
+      nome: "O que muda na compra",
+      resumo: "CBS, IBS e o tributo na nota",
       titulo: "O que muda na compra",
       intro: "Entram a CBS, federal, e o IBS, de estados e municípios, este ainda com alíquota baixa. O preço continua sendo definido por quem vende.",
       passos: [
@@ -121,6 +118,8 @@ export const guia: GuiaSite = {
     {
       id: "zero",
       curto: "Zero ou desconto",
+      nome: "Cesta básica e remédios",
+      resumo: "O que paga zero ou menos",
       titulo: "O que paga zero ou menos",
       intro: "A lei zera ou reduz a CBS e o IBS de alguns produtos e serviços. A redução vale sobre o tributo, não sobre o preço.",
       passos: [
@@ -147,6 +146,8 @@ export const guia: GuiaSite = {
     {
       id: "devolucao",
       curto: "Devolução",
+      nome: "Cashback",
+      resumo: "Quem recebe e como chega",
       titulo: "Devolução da CBS pra família de baixa renda",
       intro: "É o que se chama de cashback: parte da CBS paga nas compras volta pra família de baixa renda inscrita no Cadastro Único.",
       passos: [
@@ -185,6 +186,7 @@ export const guia: GuiaSite = {
     {
       id: "trabalho",
       curto: "Salário e Pix",
+      resumo: "O que fica de fora",
       titulo: "Salário, Pix e quem trabalha",
       intro: "A CBS é cobrada na venda de bens e serviços. O salário do empregado e a transferência de dinheiro ficam de fora.",
       passos: [
@@ -205,6 +207,8 @@ export const guia: GuiaSite = {
     {
       id: "calendario",
       curto: "Até 2033",
+      nome: "A transição",
+      resumo: "Ano a ano, até 2033",
       titulo: "A transição até 2033",
       intro: "A troca dos tributos é aos poucos. A tabela segue o que a Constituição marca para cada ano.",
       passos: [

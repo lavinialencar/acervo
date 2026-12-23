@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "pasta",
   tema: "imposto",
-  pressa: [
-    { ancora: "carne-leao", titulo: "Autônomo sem CNPJ", sub: "o carnê-leão" },
-    { ancora: "inss", titulo: "INSS do autônomo", sub: "até o dia 15" },
-    { ancora: "mei", titulo: "Abrir MEI", sub: "teto e requisitos" },
-    { ancora: "documentos", titulo: "Lista de documentos", sub: "pra marcar e imprimir" },
-  ],
   linha: {
     titulo: "Todo mês, contando do mês em que você recebeu",
+    resumo: "Todo mês, e a declaração do ano seguinte",
     rotuloData: "Quando você recebeu?",
     nota: "Esses prazos se repetem a cada mês em que entra dinheiro de autônomo. Eles contam do mês do recebimento, por isso a linha mostra a regra, sem dia calculado.",
     marcos: [
@@ -44,6 +39,8 @@ export const guia: GuiaSite = {
     {
       id: "carne-leao",
       curto: "Carnê-leão",
+      nome: "Autônomo sem CNPJ",
+      resumo: "O carnê-leão",
       titulo: "Carnê-leão: o imposto de quem recebe sem desconto na fonte",
       intro: "Quem trabalha como autônomo sem CNPJ continua pessoa física. Quando recebe de outra pessoa física, ou do exterior, ninguém desconta o imposto antes. Quem faz isso é você, todo mês, pelo carnê-leão.",
       passos: [
@@ -55,6 +52,8 @@ export const guia: GuiaSite = {
     {
       id: "inss",
       curto: "INSS",
+      nome: "INSS do autônomo",
+      resumo: "Até o dia 15",
       titulo: "Contribuição ao INSS",
       intro: "Quem trabalha por conta própria é segurado obrigatório do INSS, como contribuinte individual. Não existe desconto automático: o próprio autônomo paga.",
       passos: [
@@ -64,6 +63,8 @@ export const guia: GuiaSite = {
     {
       id: "mei",
       curto: "MEI",
+      nome: "Abrir MEI",
+      resumo: "Teto e requisitos",
       titulo: "Se você abrir MEI",
       intro: "O MEI é uma empresa, com CNPJ, no Simples Nacional. O autônomo sem CNPJ continua pessoa física. O Acervo não diz qual caminho é melhor: mostra só as regras de cada um.",
       passos: [
@@ -92,6 +93,8 @@ export const guia: GuiaSite = {
     {
       id: "nota",
       curto: "Nota fiscal",
+      nome: "Nota fiscal e recibo",
+      resumo: "A prefeitura e o RPA",
       titulo: "Nota fiscal e recibo",
       passos: [
         { de: "Nota fiscal é regra do seu município", titulo: "Nota fiscal depende da prefeitura", onde: { nome: "Prefeitura da sua cidade" }, texto: "Não existe uma lei federal única que obrigue o autônomo pessoa física a emitir nota. Quem cadastra e autoriza a emissão é a prefeitura, e a regra muda de cidade pra cidade." },
@@ -106,6 +109,8 @@ export const guia: GuiaSite = {
     {
       id: "declaracao",
       curto: "Declaração",
+      nome: "Declaração anual",
+      resumo: "Quando o autônomo precisa declarar",
       titulo: "Declaração anual de Imposto de Renda",
       passos: [
         { de: "Declaração anual de IR", titulo: "Quando o autônomo precisa declarar", prazo: "em 2026: 23/03 a 29/05", texto: "Na declaração de 2026, era obrigado quem teve mais de R$ 35.584,00 de rendimento tributável no ano anterior, e a renda de autônomo entra nessa conta. Há outros critérios, de bens, ganho de capital e bolsa. O prazo em 2026 foi de 23/03 a 29/05." },

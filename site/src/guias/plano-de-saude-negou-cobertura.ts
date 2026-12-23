@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "estetoscopio",
   tema: "saude",
-  pressa: [
-    { ancora: "negou", titulo: "O plano negou", sub: "a negativa por escrito e a reanálise" },
-    { ancora: "prazos", titulo: "Está demorando", sub: "os prazos máximos de atendimento" },
-    { ancora: "nip", titulo: "Reclamar na ANS", sub: "como abrir e acompanhar a NIP" },
-    { ancora: "urgencia", titulo: "É urgência", sub: "carência de 24 horas" },
-  ],
   linha: {
     titulo: "Os prazos do plano, a partir do dia do pedido",
+    resumo: "A partir do dia do pedido",
     rotuloData: "Quando você fez o pedido ao plano?",
     nota: "Esses prazos são contados em dias úteis, então a gente não calcula a data. Nada sai do seu aparelho.",
     marcos: [
@@ -45,6 +40,7 @@ export const guia: GuiaSite = {
     {
       id: "negou",
       curto: "O plano negou",
+      resumo: "A negativa por escrito e a reanálise",
       titulo: "O plano negou: o que ele tem de te dar",
       intro: "Desde julho de 2025, essas regras estão na RN 623/2024 da ANS, que substituiu a RN 395/2016. Valem pra qualquer operadora e qualquer tipo de contrato.",
       passos: [
@@ -57,6 +53,7 @@ export const guia: GuiaSite = {
     {
       id: "resposta",
       curto: "Prazo de resposta",
+      resumo: "5, 7 ou 10 dias úteis, conforme o pedido",
       titulo: "Quanto tempo o plano tem pra responder",
       intro: "Este é o prazo pra dizer se autoriza ou nega. O prazo pra realizar o atendimento é outro, e vem na seção seguinte.",
       passos: [
@@ -69,6 +66,8 @@ export const guia: GuiaSite = {
     {
       id: "prazos",
       curto: "Prazos de atendimento",
+      nome: "Está demorando",
+      resumo: "Os prazos máximos de atendimento",
       titulo: "Prazos máximos pra ser atendido",
       intro: "Os prazos são em dias úteis, contados do pedido até o atendimento acontecer. Valem depois de cumprida a carência e dentro da cobertura do seu tipo de plano.",
       passos: [
@@ -82,6 +81,7 @@ export const guia: GuiaSite = {
     {
       id: "rede",
       curto: "Sem médico na rede",
+      resumo: "Atendimento fora dela e reembolso",
       titulo: "O plano não tem a especialidade ou o médico disponível",
       passos: [
         { de: "Sem vaga na rede: atendimento fora da rede ou na cidade vizinha" },
@@ -92,6 +92,8 @@ export const guia: GuiaSite = {
     {
       id: "rol",
       curto: "Fora do rol",
+      nome: "Fora do rol da ANS",
+      resumo: "O que dizem a lei e o STF",
       titulo: "O exame ou tratamento não está no rol da ANS",
       intro: "O rol é a lista de consultas, exames, cirurgias e tratamentos que os planos têm de cobrir, conforme o tipo de plano.",
       passos: [
@@ -103,6 +105,8 @@ export const guia: GuiaSite = {
     {
       id: "urgencia",
       curto: "Urgência",
+      nome: "É urgência",
+      resumo: "Carência de 24 horas",
       titulo: "Urgência e emergência",
       passos: [
         { de: "O que a lei chama de urgência e de emergência" },
@@ -114,6 +118,7 @@ export const guia: GuiaSite = {
     {
       id: "nip",
       curto: "Reclamar na ANS",
+      resumo: "Como abrir e acompanhar a NIP",
       titulo: "Reclamar na ANS: a NIP",
       intro: "A reclamação registrada na ANS vira uma Notificação de Intermediação Preliminar, a NIP, que vai direto pra operadora. A NIP é assistencial quando o problema é de cobertura, e não assistencial nos outros casos.",
       passos: [

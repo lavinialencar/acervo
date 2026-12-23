@@ -24,16 +24,11 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "celular",
   tema: "inss",
-  pressa: [
-    { ancora: "aviso", titulo: "Recebi o aviso", sub: "no banco ou no Meu INSS" },
-    { ancora: "consultar", titulo: "Já fiz a prova de vida?", sub: "a data no Meu INSS ou no 135" },
-    { ancora: "exterior", titulo: "Moro fora do Brasil", sub: "atestado de vida de 90 dias" },
-    { ancora: "golpe", titulo: "É golpe?", sub: "o que o INSS não pede" },
-  ],
   secoes: [
     {
       id: "como-funciona",
       curto: "Como funciona",
+      resumo: "O INSS cruza os dados sozinho",
       titulo: "Como funciona hoje: o INSS cruza os dados",
       intro: "A prova de vida é a confirmação, uma vez por ano, de que quem recebe o benefício está vivo. Desde 2023, quem faz essa checagem é o próprio INSS.",
       passos: [
@@ -48,6 +43,7 @@ export const guia: GuiaSite = {
     {
       id: "quem",
       curto: "Quem precisa",
+      resumo: "Benefícios de longa duração",
       titulo: "Quem precisa",
       passos: [
         { de: "Benefícios de longa duração" },
@@ -58,6 +54,7 @@ export const guia: GuiaSite = {
     {
       id: "aviso",
       curto: "Recebi o aviso",
+      resumo: "No banco ou no Meu INSS",
       titulo: "Recebi o aviso: como fazer a prova de vida",
       intro: "O INSS só chama quem não foi encontrado em nenhuma fonte de dados.",
       passos: [
@@ -72,6 +69,8 @@ export const guia: GuiaSite = {
     {
       id: "consultar",
       curto: "Já fiz?",
+      nome: "Já fiz a prova de vida?",
+      resumo: "A data no Meu INSS ou no 135",
       titulo: "Como saber se a prova de vida já foi feita",
       passos: [
         { de: "No Meu INSS aparece a data da última", onde: MEU_INSS },
@@ -80,6 +79,7 @@ export const guia: GuiaSite = {
     {
       id: "se-nao-fizer",
       curto: "Se não fizer",
+      resumo: "A lei permite bloquear o pagamento",
       titulo: "O que acontece se a prova de vida não for feita",
       intro: "A gente não conseguiu ler no Diário Oficial a portaria que vale hoje. Abaixo, a lei e o que o governo publicou.",
       passos: [
@@ -90,6 +90,8 @@ export const guia: GuiaSite = {
     {
       id: "exterior",
       curto: "Mora fora",
+      nome: "Moro fora do Brasil",
+      resumo: "Atestado de vida de 90 dias",
       titulo: "Quem mora no exterior",
       intro: "Pra quem mora fora do Brasil, o INSS pede a comprovação uma vez por ano, no mês do aniversário, pra evitar o bloqueio do pagamento e a suspensão do benefício.",
       passos: [
@@ -102,6 +104,8 @@ export const guia: GuiaSite = {
     {
       id: "golpe",
       curto: "Golpe",
+      nome: "É golpe?",
+      resumo: "O que o INSS não pede",
       titulo: "Golpe: o que o INSS não faz",
       passos: [
         { de: "A mensagem verdadeira não pede dado nem manda link" },

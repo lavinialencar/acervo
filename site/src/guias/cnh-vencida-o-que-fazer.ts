@@ -24,14 +24,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "cartao",
   tema: "dirigir",
-  pressa: [
-    { ancora: "dirigir", titulo: "Venceu. Posso dirigir?", sub: "os 30 dias e a multa" },
-    { ancora: "prorrogacao", titulo: "Venceu em 2026", sub: "renovar até 8 de janeiro de 2027" },
-    { ancora: "renovar", titulo: "Quero renovar", sub: "o que a renovação exige" },
-    { ancora: "identidade", titulo: "Serve de identidade?", sub: "mesmo vencida" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir da data de validade da CNH",
+    resumo: "A partir do vencimento da CNH",
     rotuloData: "Qual é a data de validade da sua CNH?",
     nota: "Use a data impressa na CNH ou no app. Se ela venceu entre 5 de junho e 8 de dezembro de 2026, o prazo pra renovar vai até 8 de janeiro de 2027, como explicado abaixo. Nada sai do seu aparelho.",
     marcos: [
@@ -44,6 +39,8 @@ export const guia: GuiaSite = {
     {
       id: "validade",
       curto: "Validade",
+      nome: "Quanto tempo vale",
+      resumo: "10, 5 ou 3 anos, conforme a idade",
       titulo: "Quanto tempo a CNH vale",
       intro: "A CNH vale enquanto vale o exame de aptidão física e mental, o exame médico. O prazo desse exame muda com a idade.",
       passos: [
@@ -55,6 +52,8 @@ export const guia: GuiaSite = {
     {
       id: "dirigir",
       curto: "Dirigir vencida",
+      nome: "Venceu. Posso dirigir?",
+      resumo: "Os 30 dias e a multa",
       titulo: "Dirigir com a CNH vencida",
       intro: "O Código de Trânsito só pune quem dirige com a CNH vencida há mais de 30 dias.",
       passos: [
@@ -65,6 +64,8 @@ export const guia: GuiaSite = {
     {
       id: "prorrogacao",
       curto: "Prorrogação 2026",
+      nome: "Venceu em 2026",
+      resumo: "Renovar até 8 de janeiro de 2027",
       titulo: "CNH que venceu entre junho e dezembro de 2026",
       intro: "O Contran prorrogou, de forma excepcional, a validade de quem tinha a CNH vencendo nesse período. A prorrogação acabou em 9/12/2026, e agora corre o prazo pra renovar.",
       passos: [
@@ -81,6 +82,8 @@ export const guia: GuiaSite = {
     {
       id: "identidade",
       curto: "Identidade",
+      nome: "Serve de identidade?",
+      resumo: "Mesmo vencida",
       titulo: "A CNH vencida serve como documento?",
       passos: [
         { de: "Vale como identidade mesmo vencida" },
@@ -89,6 +92,8 @@ export const guia: GuiaSite = {
     {
       id: "renovar",
       curto: "Renovar",
+      nome: "Quero renovar",
+      resumo: "O que a renovação exige",
       titulo: "Como renovar",
       intro: "Renovar é refazer o exame médico, e em alguns casos outros exames, pra estender a validade. Quem expede a CNH é o Detran do seu estado.",
       passos: [

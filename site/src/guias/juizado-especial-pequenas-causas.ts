@@ -30,14 +30,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-11-29",
   desenho: "balanca",
   tema: "justica",
-  pressa: [
-    { ancora: "o-que-julga", titulo: "Até que valor", sub: "40 salários mínimos" },
-    { ancora: "advogado", titulo: "Precisa de advogado?", sub: "até 20 salários mínimos, não" },
-    { ancora: "como-entrar", titulo: "Como entrar", sub: "pedido escrito ou falado" },
-    { ancora: "custas", titulo: "Tem custas?", sub: "não na primeira fase" },
-  ],
   linha: {
     titulo: "As etapas do processo no Juizado",
+    resumo: "As etapas do processo",
     nota: "Os prazos contam de momentos diferentes: os 15 dias da conciliação, do registro do pedido; os 10 dias do recurso, de quando você fica sabendo da sentença; as 48 horas do preparo, da entrega do recurso. A lei dos Juizados conta em dias úteis os prazos dos atos do processo, por isso a gente não calcula datas. A lei não fixa quanto tempo o processo todo leva.",
     marcos: [
       { quando: "Pedido", titulo: "Você entrega o pedido na Secretaria do Juizado", tipoPrazo: "sem_prazo", ancora: "como-entrar" },
@@ -52,6 +47,8 @@ export const guia: GuiaSite = {
     {
       id: "o-que-julga",
       curto: "O que julga",
+      nome: "Até que valor",
+      resumo: "40 salários mínimos",
       titulo: "O que o Juizado de pequenas causas julga",
       intro: "O nome certo é Juizado Especial Cível, da Lei 9.099/1995. Ele cuida das causas cíveis de menor complexidade, com processo simples e foco em acordo.",
       passos: [
@@ -91,6 +88,8 @@ export const guia: GuiaSite = {
     {
       id: "quem-pode",
       curto: "Quem pode",
+      nome: "Quem pode pedir",
+      resumo: "E contra quem: empresa, INSS ou prefeitura",
       titulo: "Quem pode entrar com o pedido, e contra quem",
       passos: [
         {
@@ -124,6 +123,8 @@ export const guia: GuiaSite = {
     {
       id: "advogado",
       curto: "Advogado",
+      nome: "Precisa de advogado?",
+      resumo: "Até 20 salários mínimos, não",
       titulo: "Precisa de advogado?",
       passos: [
         {
@@ -151,6 +152,7 @@ export const guia: GuiaSite = {
     {
       id: "como-entrar",
       curto: "Como entrar",
+      resumo: "Pedido escrito ou falado",
       titulo: "Como entrar com o pedido",
       intro: "A lei diz o básico do pedido. Endereço, horário e se dá pra mandar pela internet são de cada tribunal.",
       passos: [
@@ -191,6 +193,8 @@ export const guia: GuiaSite = {
     {
       id: "audiencias",
       curto: "Audiências",
+      nome: "Conciliação e audiência",
+      resumo: "O acordo, as provas e quem falta",
       titulo: "A conciliação e a audiência",
       passos: [
         {
@@ -237,6 +241,8 @@ export const guia: GuiaSite = {
     {
       id: "recurso",
       curto: "Recurso",
+      nome: "Sentença e recurso",
+      resumo: "10 dias úteis, com advogado",
       titulo: "Sentença, recurso e cobrança",
       passos: [
         {
@@ -278,6 +284,8 @@ export const guia: GuiaSite = {
     {
       id: "custas",
       curto: "Custas",
+      nome: "Tem custas?",
+      resumo: "Não na primeira fase",
       titulo: "Quanto custa",
       passos: [
         {

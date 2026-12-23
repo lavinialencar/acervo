@@ -20,14 +20,9 @@ export const guia: GuiaSite = {
   conferidoEm: "2026-12-11",
   desenho: "carro",
   tema: "dirigir",
-  pressa: [
-    { ancora: "autuacao", titulo: "Chegou a primeira notificação", sub: "defesa prévia e condutor" },
-    { ancora: "recurso", titulo: "Já veio a multa", sub: "recurso à JARI e à segunda instância" },
-    { ancora: "penalidade", titulo: "Quero pagar", sub: "o desconto e o vencimento" },
-    { ancora: "linha", titulo: "Prazos", sub: "do primeiro ao último" },
-  ],
   linha: {
     titulo: "A linha do tempo, a partir da Notificação da Autuação",
+    resumo: "A partir da Notificação da Autuação",
     rotuloData: "Quando chegou a Notificação da Autuação?",
     nota: "Os prazos de defesa, recurso e pagamento estão impressos em cada notificação. Confira sempre a data que está no papel. Nada sai do seu aparelho.",
     marcos: [
@@ -41,6 +36,8 @@ export const guia: GuiaSite = {
     {
       id: "autuacao",
       curto: "1ª notificação",
+      nome: "Chegou a primeira notificação",
+      resumo: "Defesa prévia e condutor",
       titulo: "A primeira notificação: a autuação",
       intro: "A Notificação da Autuação (NA) avisa que houve uma infração. Ainda não é a cobrança. É nesta fase que você indica quem dirigia e apresenta a defesa prévia.",
       passos: [
@@ -66,6 +63,8 @@ export const guia: GuiaSite = {
     {
       id: "penalidade",
       curto: "2ª notificação",
+      nome: "Quero pagar",
+      resumo: "O desconto e o vencimento",
       titulo: "A segunda notificação: a penalidade",
       intro: "A Notificação da Penalidade (NP) é a multa de fato. Ela traz o valor, a data pra pagar e a data pra recorrer.",
       passos: [
@@ -84,6 +83,8 @@ export const guia: GuiaSite = {
     {
       id: "recurso",
       curto: "Recurso",
+      nome: "Já veio a multa",
+      resumo: "Recurso à JARI e à segunda instância",
       titulo: "Recorrer da multa",
       intro: "São duas instâncias: primeiro a JARI, depois o CETRAN, ou um colegiado especial de JARI se a multa é de órgão da União, como a PRF. Recorrer não obriga a pagar antes.",
       passos: [
@@ -104,6 +105,8 @@ export const guia: GuiaSite = {
     {
       id: "pontos",
       curto: "Pontos",
+      nome: "Pontos na carteira",
+      resumo: "Quantos suspendem a CNH",
       titulo: "Pontos na carteira",
       passos: [
         {

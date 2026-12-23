@@ -46,14 +46,9 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "calendario",
   tema: "imposto",
-  pressa: [
-    { ancora: "limite", titulo: "Limite do MEI em 2027", sub: "R$ 110 mil por ano" },
-    { ancora: "das", titulo: "DAS do MEI em 2027", sub: "total depende do mínimo de 2027" },
-    { ancora: "perdao", titulo: "Perdão das dívidas", sub: "automático, com DAS em dia até junho" },
-    { ancora: "simples", titulo: "Simples Nacional em 2027", sub: "teto de R$ 4,8 milhões, CBS e IBS no DAS" },
-  ],
   linha: {
     titulo: "As datas de 2027 pro MEI e pro Simples",
+    resumo: "As datas de 2027",
     nota: "As datas são as da lei, do Comitê Gestor do Simples Nacional e da Receita Federal. Quando o dia 20 não tem expediente bancário, o DAS vence no dia útil seguinte.",
     marcos: [
       { quando: "1º de janeiro", titulo: "Limite de R$ 110 mil, até 2 empregados, CBS e IBS no DAS e perdão das dívidas", tipoPrazo: "legal", ancora: "limite" },
@@ -71,6 +66,8 @@ export const guia: GuiaSite = {
     {
       id: "limite",
       curto: "Limite",
+      nome: "Limite do MEI em 2027",
+      resumo: "R$ 110 mil por ano",
       titulo: "Limite do MEI e empregados em 2027",
       intro: "A Lei Complementar 238/2026 mudou o teto e o número de empregados do MEI. Ela foi publicada em 21/10/2026, e as regras de 2027 começam em 1º de janeiro.",
       passos: [
@@ -130,6 +127,7 @@ export const guia: GuiaSite = {
     {
       id: "volta",
       curto: "Voltar ao MEI",
+      resumo: "Quem volta sozinho e quem pede em janeiro",
       titulo: "Pedido de MEI em janeiro e volta de quem passou do teto",
       intro: "O pedido pra ser MEI, chamado opção pelo Simei, continua sendo feito em janeiro. Em 2027, também é em janeiro que volta ao MEI quem comunicou em 2026 que passou de R$ 81 mil, se faturou até R$ 110 mil.",
       passos: [
@@ -175,6 +173,8 @@ export const guia: GuiaSite = {
     {
       id: "das",
       curto: "DAS",
+      nome: "DAS do MEI em 2027",
+      resumo: "Total depende do mínimo de 2027",
       titulo: "O DAS do MEI em 2027",
       intro: "O DAS do MEI é a guia mensal de valor fixo. Em 2026, ele junta o INSS e, pra quem é contribuinte, o ICMS, imposto do estado, e o ISS, imposto do município. Em 2027 entram a CBS (Contribuição Social sobre Bens e Serviços) e o IBS (Imposto sobre Bens e Serviços), os tributos da reforma tributária.",
       passos: [
@@ -213,6 +213,8 @@ export const guia: GuiaSite = {
     {
       id: "perdao",
       curto: "Perdão",
+      nome: "Perdão das dívidas",
+      resumo: "Automático, com DAS em dia até junho",
       titulo: "Perdão das dívidas do MEI",
       intro: "A Lei Complementar 238/2026 perdoou dívidas de INSS do MEI. A Receita Federal explicou como aplica o perdão.",
       passos: [
@@ -270,6 +272,8 @@ export const guia: GuiaSite = {
     {
       id: "simples",
       curto: "Simples",
+      nome: "Simples Nacional em 2027",
+      resumo: "Teto de R$ 4,8 milhões, CBS e IBS no DAS",
       titulo: "Simples Nacional em 2027",
       intro: "As empresas do Simples Nacional continuam pagando os tributos numa guia só, o DAS. Em 2027, a CBS e o IBS entram nessa guia, e algumas datas mudam.",
       passos: [
@@ -344,6 +348,8 @@ export const guia: GuiaSite = {
     {
       id: "sem-cnpj",
       curto: "Sem CNPJ",
+      nome: "Quem não tem CNPJ",
+      resumo: "Nanoempreendedor não paga CBS nem IBS",
       titulo: "Quem trabalha por conta própria sem CNPJ",
       passos: [
         {

@@ -63,16 +63,12 @@ export const guia: GuiaSite = {
   conferidoEm: D,
   desenho: "carro",
   tema: "dirigir",
-  pressa: [
-    { ancora: "estados", titulo: "Os 27 estados", sub: "quem já publicou o 2027" },
-    { ancora: "como-funciona", titulo: "Regras do país todo", sub: "20 anos, licenciamento, venda" },
-    { ancora: "sudeste", titulo: "SP, RJ, MG e ES", sub: "desconto e parcelas" },
-    { ancora: "nordeste", titulo: "Nordeste", sub: "os 9 estados" },
-  ],
   secoes: [
     {
       id: "como-funciona",
       curto: "Como funciona",
+      nome: "Regras do país todo",
+      resumo: "20 anos, licenciamento, venda",
       titulo: "Como o IPVA funciona no país todo",
       intro: "A Constituição e o Código de Trânsito dão as regras que valem em todo o Brasil. Desconto, parcelas, multa por atraso, isenções e calendário são da lei e dos atos de cada estado. Este guia não calcula o valor do imposto.",
       passos: [
@@ -117,6 +113,8 @@ export const guia: GuiaSite = {
     {
       id: "estados",
       curto: "Os 27",
+      nome: "Os 27 estados",
+      resumo: "Quem já publicou o 2027",
       titulo: "IPVA 2027 nos 27 estados: quem já publicou",
       intro: "Situação em 21/12/2026. Publicou: lemos o ato ou a notícia oficial do estado com as regras de 2027. Em parte: o ato saiu, mas não achamos as datas. Não achamos: a página oficial abriu e não tinha o calendário nem o desconto de 2027. Página não abriu: não conseguimos ler a página oficial do calendário.",
       passos: [
@@ -163,6 +161,7 @@ export const guia: GuiaSite = {
     {
       id: "norte",
       curto: "Norte",
+      resumo: "AC, AP, AM, PA, RO, RR e TO",
       titulo: "Região Norte",
       intro: "Acre, Amapá, Amazonas, Pará, Rondônia, Roraima e Tocantins, em ordem alfabética.",
       passos: [
@@ -220,6 +219,7 @@ export const guia: GuiaSite = {
     {
       id: "nordeste",
       curto: "Nordeste",
+      resumo: "AL, BA, CE, MA, PB, PE, PI, RN e SE",
       titulo: "Região Nordeste",
       intro: "Alagoas, Bahia, Ceará, Maranhão, Paraíba, Pernambuco, Piauí, Rio Grande do Norte e Sergipe, em ordem alfabética.",
       passos: [
@@ -291,6 +291,7 @@ export const guia: GuiaSite = {
     {
       id: "centro-oeste",
       curto: "Centro-Oeste",
+      resumo: "DF, GO, MT e MS",
       titulo: "Região Centro-Oeste",
       intro: "Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul, em ordem alfabética. Goiás e Mato Grosso do Sul têm dois passos, um pra cada fonte.",
       passos: [
@@ -339,6 +340,8 @@ export const guia: GuiaSite = {
     {
       id: "sudeste",
       curto: "Sudeste",
+      nome: "SP, RJ, MG e ES",
+      resumo: "Desconto e parcelas",
       titulo: "Região Sudeste",
       intro: "Espírito Santo, Minas Gerais, Rio de Janeiro e São Paulo, em ordem alfabética.",
       passos: [
@@ -375,6 +378,7 @@ export const guia: GuiaSite = {
     {
       id: "sul",
       curto: "Sul",
+      resumo: "PR, RS e SC",
       titulo: "Região Sul",
       intro: "Paraná, Rio Grande do Sul e Santa Catarina, em ordem alfabética. O Rio Grande do Sul tem dois passos, um pros prazos e o desconto da cota única, outro pros descontos do Bom Motorista e do Bom Cidadão.",
       passos: [
