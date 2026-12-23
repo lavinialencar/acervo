@@ -1378,6 +1378,18 @@ Ela viu duas versões e escolheu a B, a lista vertical. Pediu pra refinar o núm
 5. **Animação:** o traço desce e o ponto pousa em cada prazo, agora no celular também.
 6. **Conferido** nos 49 guias com linha do tempo a 1280, 1000, 700, 390 e 320: nenhum tempo em duas linhas, nenhuma palavra sozinha, tempo e título na mesma linha de base. De carona, os dois estouros antigos a 320 px (justa causa e segunda via da certidão).
 
+## 23/12/2026, parte 126: chamada do app com a tela do app ("o A ganha disparado pra ficar no site")
+Ela viu quatro arranjos do bloco "E depois do guia, o Acervo" e escolheu o A. Gostou também do D, pra usar "como complemento em alguns locais", onde a tela do app não funcione bem.
+1. **Arranjo A no início e no fim dos 69 guias** (`BlocoApp.astro`): texto, os 3 pontos e o botão à esquerda; a tela Central do app à direita, saindo pelo pé do bloco. Saíram o desenho do celular e o cartão de 3 colunas (parte 66).
+2. **O botão virou o principal** (azul cheio, 56 px). O de antes tinha contraste de 1,17 com o fundo do bloco; o de agora, 6,24. Ele fecha a coluna do texto, sem linha só dele.
+3. **A tela mostra só dias inteiros:** 3 no computador e no tablet, 2 no celular. A altura fixa do protótipo partia um texto a 320 e a 899 px.
+4. **`TelaCentral.astro`:** a tela que já existia no topo do /app virou componente, com os mesmos dados de exemplo. O /app ficou igual, medido antes e depois a 1280 e 390.
+5. **Arranjo D** (`ChamadaApp.astro`), centrado, com "Abrir o app" e "Conhecer o app": entrou no fim da página de prazos, que não tinha chamada pro app.
+6. **Animação:** as linhas entre os dias se desenham uma vez, quando o bloco entra na tela. Sem script, na impressão e com menos movimento, a tela aparece pronta.
+7. **Conferido** a 1280, 1000, 899, 800, 721, 720, 390, 360, 340 e 320, no início, num guia e em /prazos: sem estouro, sem palavra sozinha e sem texto cortado.
+8. **Linha do tempo:** ela confirmou o tempo como frase inteira (parte 125).
+9. **Sumário do guia:** nenhum dos três desenhos ficou. O índice de livro agradou mais, mas ocupa muito da tela, e o pedido é de outra estrutura, não de tamanho menor.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

@@ -1,6 +1,7 @@
 ---
 // Todos os prazos de todos os guias numa página só. Sai das linhas do tempo (marcos)
 // e dos passos com prazo; nada é escrito à mão aqui.
+import ChamadaApp from "../components/ChamadaApp.astro";
 import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import FaixaFiltro from "../components/FaixaFiltro.astro";
@@ -165,6 +166,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     <p class="doi">DOI, o endereço permanente pra citar: <a href={doiUrl}>{ZENODO.doi}</a>. Licença <sem-quebra>CC BY-SA 4.0</sem-quebra>.</p>
     <p class="ref">Acervo ({ano}). <cite>{ZENODO.titulo}</cite>. Zenodo. <a href={doiUrl}>{doiUrl}</a></p>
   </section>
+  <ChamadaApp titulo="Seus prazos, com a data certa">O app transforma cada guia em pendências com data e guarda seus documentos no celular, <b>sem conta e sem&nbsp;nuvem</b>.</ChamadaApp>
 </Base>
 <style>
 .topo-p{padding-top:56px;padding-bottom:24px}
