@@ -164,11 +164,11 @@ export function AjustesScreen() {
         </Text>
       </View>
 
-      {/* Cartão do topo (DESIGN.md seção 7, X3): o desenho do celular, onde
+      {/* Cartão do topo (DESIGN.md seção 7, X3): o desenho do aparelho, onde
           os dados moram, quando foi a última cópia e o botão de fazer uma.
           A ideia do R49 (dizer onde os dados ficam) mora aqui. */}
       <View style={styles.cartaoCopia}>
-        <Desenho nome="celular" tamanho={44} />
+        <Desenho nome="aparelho" tamanho={44} />
         <View style={styles.cartaoCopiaTexto}>
           <Text style={styles.cartaoCopiaTitulo}>{semViuva('Seu Acervo mora neste aparelho')}</Text>
           <Text style={styles.cartaoCopiaFrase}>{semViuva(textoUltimaCopia(ultimaCopia))}</Text>
@@ -250,13 +250,13 @@ export function AjustesScreen() {
       </View>
 
       {/* Apagar fica sozinho no fim, longe de Importar, como nos Ajustes do
-          iPhone. Sem desenho: a lixeira ainda não existe no traço à mão e
-          sai do gerador junto com o ícone da aba Acervo. */}
+          iPhone, com a lixeira no traço dos outros desenhos (23/12/2026). */}
       <View style={styles.respiro}>
         <Grupo>
           <Linha
             primeira
             perigo
+            icone={<Desenho nome="lixeira" tamanho={30} />}
             titulo="Apagar todos os dados"
             frase={textoApagarTudo(contagem.prazos, contagem.documentos)}
             aoTocar={apagarConfirmando}
