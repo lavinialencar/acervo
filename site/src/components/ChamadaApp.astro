@@ -1,0 +1,27 @@
+---
+// Chamada centrada pro app: o arranjo D da prancha de 23/12/2026 ("gostei também muito do D... como complemento em alguns
+// locais", DECISOES parte 126). Pra página em que a tela do app do BlocoApp.astro não cabe ou não combina. O par de botões
+// é o do fecho da página do app: "Abrir o app" azul cheio e "Conhecer o app" do lado.
+import BotaoApp from "./BotaoApp.astro";
+interface Props { titulo: string }
+const { titulo } = Astro.props;
+---
+<section class="miolo chapp em-fosco nao-imprime" aria-labelledby="chapp-t">
+  <h2 id="chapp-t">{titulo}</h2>
+  <p><slot /></p>
+  <div class="chapp-acao">
+    <BotaoApp principal grande />
+    <a class="botao grande" href="/app">Conhecer o app</a>
+  </div>
+</section>
+<style>
+.chapp{width:calc(100% - 32px);max-width:1072px;margin-top:96px;margin-bottom:24px;background:var(--fosco);border-radius:22px;padding:64px 48px;text-align:center}
+.chapp h2{margin:0;font-size:clamp(30px,3.8vw,48px);letter-spacing:-.022em!important;line-height:1.08}
+.chapp p{margin:16px 0 0;font-size:18px;color:var(--tinta-2);text-wrap:balance}
+.chapp-acao{display:flex;gap:12px;justify-content:center;margin-top:28px}
+@media (max-width:720px){
+  .chapp{padding:40px 22px}
+  .chapp-acao{flex-direction:column}
+  .chapp-acao :global(.botao){width:100%;justify-content:center}
+}
+</style>

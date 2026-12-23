@@ -1,63 +1,80 @@
 ---
-// Revisão final (05/12/2026, humanizer): a frase de cima não repete mais "Grátis e de código aberto", que já fecha o 3º item.
-// Chamada pro app, o bloco aprovado no início (DESIGN.md seção 7): bloco fosco, o desenho do celular num quadro papel,
-// uma frase, o botão e a lista do que o app faz. Saiu do index.astro em 05/12/2026 pra fechar também o guia (escolha
-// dela na prancha da revisão geral, item 6): no guia, a tela de celular desenhada com os prazos ficava quase vazia.
+// Chamada pro app, no início do site e no fim de todo guia. Arranjo A, "com a tela do app", escolha dela em 23/12/2026
+// ("o A ganha disparado", DECISOES parte 126): o texto e o botão azul à esquerda, a tela Central à direita, cortada pelo
+// pé do bloco. Antes, o botão claro quase sumia no fundo (contraste de 1,17:1) e não alinhava com nada.
+// Onde a tela não cabe ou não combina, a chamada é a ChamadaApp.astro (o arranjo D, centrado).
 // `noGuia`: o bloco mora dentro do miolo do guia (largura e espaço de cima vêm do guia) e não imprime.
 import BotaoApp from "./BotaoApp.astro";
-import Desenho from "./Desenho.astro";
+import TelaCentral from "./TelaCentral.astro";
 interface Props { noGuia?: boolean }
 const { noGuia = false } = Astro.props;
 ---
 <section class:list={["appb", "em-fosco", noGuia ? "appb-guia nao-imprime" : "miolo appb-inicio"]} aria-labelledby="appb-t">
-  {/* o celular fica ao lado esquerdo do título, nas duas larguras (19/12/2026, DECISOES parte 100). Antes ficava sozinho
-      em cima da frase, na coluna da esquerda, só pra ela chegar na altura da lista (parte 78); ela achou "largasao".
-      O título continua numa linha só a partir de 900 px (item 19 do checklist) */}
-  <span class="quadro appb-q" aria-hidden="true"><Desenho nome="celular" /></span>
-  <h2 id="appb-t">E depois do guia, o Acervo</h2>
   <div class="appb-txt">
+    <h2 id="appb-t">E depois do guia, o Acervo</h2>
     <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa.</p>
-    <BotaoApp />
+    <ul class="appb-lista" role="list">
+      <li>Marque o que&nbsp;aconteceu</li>
+      <li>Cada prazo com a data&nbsp;certa</li>
+      <li>Seus&nbsp;documentos no&nbsp;celular</li>
+    </ul>
+    <BotaoApp principal grande />
   </div>
-  {/* o título de cada item não passa pela cola do build (ela pega a última palavra do li, que é a do span): a última palavra vai colada aqui */}
-  <ul class="appb-lista" role="list">
-    <li><strong>Marque o que&nbsp;aconteceu</strong><span>Filho, multa, mudança, uma perda. O app mostra os passos e os prazos daquele momento.</span></li>
-    <li><strong>Cada prazo com a data&nbsp;certa</strong><span>Os guias viram pendências no seu calendário, com a lei de cada uma.</span></li>
-    <li><strong>Seus documentos no&nbsp;celular</strong><span>Sem conta e sem nuvem. Grátis e de código aberto.</span></li>
-  </ul>
+  {/* ilustração com dados de exemplo: o leitor de tela já tem tudo no texto */}
+  <div class="appb-cel" aria-hidden="true"><TelaCentral /></div>
 </section>
 <style>
-/* bloco fosco: o celular ao lado do título, a frase com o botão e a lista do app. 19/12/2026 (DECISOES parte 100): saiu o
-   quadro papel do desenho ("esse fundo branco so no icone ta terrivel"; na faixa cinza, branco só em conteúdo) e o celular
-   foi pro lado do título ("estou achando este icone largasao"). A frase ocupa a largura toda, com o botão logo embaixo
-   (junto do que ele fecha, como no "Tenho direito?"), e a partir de 900 px a lista vira 3 colunas, com os títulos numa linha de grade só (subgrid), então nenhuma coluna fica mais alta que a outra */
-.appb{background:var(--fosco);border-radius:22px;padding:48px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
-.appb-q{grid-column:1;grid-row:1;align-self:center;width:76px;height:76px;background:none;margin:-12px 8px -12px -16px}
-.appb-q :global(svg){width:100%}
-.appb h2{grid-column:2;grid-row:1;align-self:center;margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
-/* a frase e o botão na mesma linha, o botão à direita no meio da frase: sozinho embaixo, o lado direito ficava vazio
-   ("esse botão de abrir o app sozinho na linha inteira me agonia", 22/12/2026). No celular, embaixo, na largura toda */
-.appb-txt{grid-column:1/-1;margin-top:20px;display:flex;align-items:center;gap:40px}
-.appb-txt p{color:var(--tinta-2);font-size:18px;margin:0;flex:1 1 auto}
-.appb-txt :global(.botao){flex:none}
+/* o botão fecha a coluna do texto e a tela ocupa a direita: nada fica sozinho numa linha (item 35 do checklist). A tela
+   sai pelo pé do bloco e mostra só dias inteiros: em vez de cortar numa altura fixa (que partia um texto a 320 e 899 px),
+   os dias que não cabem saem da lista */
+.appb{background:var(--fosco);border-radius:22px;padding:56px 56px 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 64px;align-items:center}
+.appb-txt{padding-bottom:56px}
+.appb h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.appb-txt > p{margin:16px 0 0;font-size:18px;color:var(--tinta-2)}
+.appb-lista{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:10px}
+.appb-lista li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:12px;font-size:17px;font-weight:600;line-height:1.35}
+.appb-lista li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--no);margin-top:7px}
+.appb-cel{align-self:end}
+.appb-cel :global(.cel-tela > :nth-child(n+10)){display:none}
+/* no bloco fosco a moldura fosca da tela sumia: aqui ela usa o cinza da linha */
+.appb-cel :global(.cel-tela){padding-bottom:0;border-color:#D5D6DD;border-bottom:0;border-radius:36px 36px 0 0;box-shadow:0 0 0 8px var(--linha)}
 .appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
-.appb-lista{grid-column:1/-1;list-style:none;margin:32px 0 0;background:var(--papel);border:1px solid var(--linha);border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 24px;padding:22px 24px}
-/* a partir de 900 px a bolinha cai pra 8 px e o vão pra 10, pra os 3 títulos caberem numa linha de 1180 px pra cima */
-.appb-lista li{display:grid;grid-template-columns:8px minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 2;column-gap:10px;row-gap:0}
-.appb-lista li + li{border-left:1px solid var(--linha);padding-left:24px}
-.appb-lista li::before{content:"";grid-row:1/span 2;width:8px;height:8px;border-radius:50%;background:var(--no);margin-top:9px}
-.appb-lista strong{grid-column:2;font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
-.appb-lista span{grid-column:2;color:var(--tinta-2);font-size:15.5px;line-height:1.5}
 @media (max-width:899px){
-  .appb{padding:32px 22px}
-  .appb-q{width:64px;height:64px;margin:-8px 6px -8px -12px}
-  .appb-txt{margin-top:16px;gap:32px}
-  .appb-lista{display:block;padding:6px 24px}
-  .appb-lista li{grid-template-columns:10px minmax(0,1fr);column-gap:14px;grid-template-rows:none;grid-row:auto;padding:16px 0}
-  .appb-lista li::before{width:10px;height:10px;margin-top:8px}
-  .appb-lista li + li{border-left:0;padding-left:0;border-top:1px solid var(--linha)}
+  .appb{grid-template-columns:minmax(0,1fr) 270px;gap:0 32px;padding:36px 32px 0}
+  .appb-txt{padding-bottom:36px}
   .appb-inicio{margin-top:96px}
 }
-/* no celular o botão na largura toda, igual ao do "Tenho direito?" na faixa de cima (mesmo ponto de troca, 720 px; 21/12/2026) */
-@media (max-width:720px){.appb-txt{display:block;margin-top:0}.appb-txt p{margin:16px 0 24px}.appb-txt :global(.botao){width:100%;justify-content:center}}
+/* no celular a tela desce pra baixo do botão, que ocupa a largura toda (mesmo ponto de troca do "Tenho direito?") */
+@media (max-width:720px){
+  .appb{grid-template-columns:minmax(0,1fr);gap:0;padding:32px 22px 0}
+  .appb-txt :global(.botao){width:100%;justify-content:center}
+  .appb-cel{width:min(320px,100% - 16px);justify-self:center}
+  .appb-cel :global(.cel-tela > :nth-child(n+8)){display:none}
+}
 </style>
+<script>
+  // As linhas entre os dias da tela se desenham uma vez, quando o bloco entra na tela, como no topo da página do app.
+  // Bloco já visível ao abrir, impressão ou menos movimento: a tela aparece pronta (--f vale 1 sem o script).
+  import { gsap } from "gsap";
+  const cel = document.querySelector<HTMLElement>(".appb-cel");
+  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (cel && !reduz && cel.getBoundingClientRect().top > window.innerHeight) {
+    const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
+    let tl: gsap.core.Timeline | null = null;
+    const fim = () => {
+      olho.disconnect();
+      window.removeEventListener("beforeprint", pronto);
+      linhas.forEach((l) => l.style.removeProperty("--f"));
+      gsap.set(cel, { clearProps: "transform" });
+    };
+    const pronto = () => { tl?.kill(); fim(); };
+    const olho = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || tl) return;
+      tl = gsap.timeline({ onComplete: fim });
+      tl.fromTo(cel, { y: 32 }, { y: 0, duration: 0.7, ease: "power3.out" });
+      tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.7, stagger: 0.16, ease: "power2.inOut" }, 0.2);
+    }, { threshold: 0.2 });
+    olho.observe(cel);
+    window.addEventListener("beforeprint", pronto);
+  }
+</script>
