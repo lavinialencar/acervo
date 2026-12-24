@@ -1518,6 +1518,16 @@ Ela mandou quatro telas de um app com gente desenhada à mão, duas folhas de í
 10. **Imagem de compartilhar o site:** a pessoa da home entrou no lugar do calendário. A do /app não tem desenho e ficou como estava.
 11. **Não entrou ainda:** cena própria do Acervo, feita pra ele. A coleção mostra gente lendo, no celular e com caixa, mas não alguém num balcão de cartório.
 
+## 24/12/2026, parte 137: a barra de navegação volta a ter ícone clássico
+
+Pedido dela, com o print do menu do computador: "este ícone da barra aqui precisa ser clássico mesmo".
+
+1. **Barra de abas e barra lateral usam ícone de linha limpa**, da Phosphor (MIT): linha na aba fechada, cheio na aberta. O pincel fica nas cenas, nos temas e nos blocos.
+2. **Por quê:** a 22 px o pincel vira ruído, e navegação se lê pela forma conhecida.
+3. **Dois ícones repetidos resolvidos:** a casa valia pra Central e pra Pessoas, e o livro pra Guias e pra Guias abertos. Pessoas agora são duas pessoas, e Guias abertos, um marcador.
+4. **Ajustes virou engrenagem**, no lugar dos controles deslizantes: é a forma que todo mundo já lê como ajustes.
+5. **Uma cor só na barra:** cinza, e azul escuro no item aberto. O azul dentro de cada desenho disputava com a marca de "você está aqui".
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

@@ -94,7 +94,7 @@ Achou uma falha de segurança? Não abra issue pública: veja o [SECURITY.md](SE
 - **Código do app e do site:** [GPL-3.0](LICENSE).
 - **Servidor do sync:** [AGPL-3.0](sync-server/LICENSE).
 - **Conteúdo dos guias:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR). Vale pra passos, prazos, resumos, perguntas e a curadoria das fontes, em `app/src/data/`, `site/src/guias/` e `docs/pesquisa/`. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a mesma licença.
-- **Desenhos:** ícones da coleção [Freehand](https://www.streamlinehq.com/icons/freehand-sets), da [Streamline](https://streamlinehq.com), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-BR), com as cores trocadas; cenas da [Open Doodles](https://www.opendoodles.com), de Pablo Stanley, em domínio público (CC0). Os que as duas não têm foram desenhados aqui. A lista está em [`desenhos/`](desenhos/README.md).
+- **Desenhos:** ícones da coleção [Freehand](https://www.streamlinehq.com/icons/freehand-sets), da [Streamline](https://streamlinehq.com), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-BR), com as cores trocadas; cenas da [Open Doodles](https://www.opendoodles.com), de Pablo Stanley, em domínio público (CC0). Os que as duas não têm foram desenhados aqui. A lista está em [`desenhos/`](desenhos/README.md). Os ícones da barra de navegação do app são da [Phosphor](https://phosphoricons.com), sob [licença MIT](LICENSES/phosphor-MIT.txt).
 
 A lei, o decreto e a norma citados não têm dono (Lei 9.610/1998, art. 8º, IV). A licença cobre só a seleção, o resumo e a organização feitos aqui.
 

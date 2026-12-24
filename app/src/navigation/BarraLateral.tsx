@@ -11,9 +11,7 @@ import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { ehDeFalecido } from '../logic/pessoas';
 import { aoMudarDados } from '../db/mudancas';
 import { guias } from '../data/guias';
-import { Desenho } from '../components/Desenhos';
-import type { NomeDesenho } from '../components/desenhosGerados';
-import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
+import { IconeBarra, type NomeIconeBarra } from '../components/IconeBarra';
 import { Simbolo } from '../components/Simbolo';
 import { documentosPorFamilia, guiasAbertos, resumoDoAcervo, ROTULO_FAMILIA } from '../logic/acervo';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
@@ -32,12 +30,12 @@ import { useComputador } from './PilhaDividida';
 // os dois painéis não cabem, fica presa na largura mínima (232), sem a
 // divisória de arrastar e sem mexer na largura que a pessoa escolheu.
 
-const ICONE: Record<string, typeof IconeCentral> = {
-  Central: IconeCentral,
-  Acervo: IconeAcervo,
-  Guias: IconeGuias,
-  FichaEmergencia: IconeFicha,
-  Ajustes: IconeAjustes,
+const ICONE: Record<string, NomeIconeBarra> = {
+  Central: 'casa',
+  Acervo: 'gaveteiro',
+  Guias: 'livro',
+  FichaEmergencia: 'ficha',
+  Ajustes: 'ajustes',
 };
 
 const ROTULO: Record<string, string> = {
@@ -118,7 +116,6 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
 
         <View accessibilityRole="tablist">
           {state.routes.map((route, i) => {
-            const Icone = ICONE[route.name];
             const marcado = ativo === `aba:${route.name}`;
             const focada = state.index === i;
             return (
@@ -127,7 +124,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
                 papel="tab"
                 selecionado={focada}
                 marcado={marcado}
-                icone={<Icone corTraco={marcado ? cor.noEscuro : cor.fraco} tamanho={22} />}
+                icone={<Icone nome={ICONE[route.name]} marcado={marcado} />}
                 nome={ROTULO[route.name] ?? route.name}
                 numero={route.name === 'Central' ? numeros?.central : undefined}
                 aoTocar={() => {
@@ -152,7 +149,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
           Seu acervo
         </Text>
         <Bloco
-          desenho="casa"
+          desenho="pessoas"
           nome="Pessoas e pets"
           numero={numeros?.pessoas}
           marcado={ativo === 'pessoas'}
@@ -166,7 +163,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
           aoTocar={() => abrirNoAcervo('Documentos')}
         />
         <Bloco
-          desenho="documento"
+          desenho="balanca"
           nome="Prazos da lei"
           numero={numeros?.resumo.prazosDaLei}
           marcado={ativo === 'prazos'}
@@ -174,7 +171,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
         />
         {/* Os guias abertos estão no começo da aba Acervo, em "Seus guias". */}
         <Bloco
-          desenho="livro"
+          desenho="marcador"
           nome="Guias abertos"
           numero={numeros?.resumo.guiasAbertos}
           marcado={false}
@@ -222,6 +219,11 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
   );
 }
 
+// Uma cor só na barra inteira: cinza em linha, azul escuro e cheio no item aberto.
+function Icone({ nome, marcado }: { nome: NomeIconeBarra; marcado: boolean }) {
+  return <IconeBarra nome={nome} corTraco={marcado ? cor.noEscuro : cor.fraco} cheio={marcado} tamanho={22} />;
+}
+
 function Bloco({
   desenho,
   nome,
@@ -229,7 +231,7 @@ function Bloco({
   marcado,
   aoTocar,
 }: {
-  desenho: NomeDesenho;
+  desenho: NomeIconeBarra;
   nome: string;
   numero?: number;
   marcado: boolean;
@@ -239,7 +241,7 @@ function Bloco({
     <Item
       papel="button"
       marcado={marcado}
-      icone={<Desenho nome={desenho} tamanho={22} />}
+      icone={<Icone nome={desenho} marcado={marcado} />}
       nome={nome}
       numero={numero}
       aoTocar={aoTocar}

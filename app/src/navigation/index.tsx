@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { BotaoVoltar } from '../components/BotaoVoltar';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { IconeAcervo, IconeAjustes, IconeCentral, IconeFicha, IconeGuias } from '../components/Icones';
+import { IconeBarra, type NomeIconeBarra } from '../components/IconeBarra';
 import { CentralScreen } from '../screens/CentralScreen';
 import { AcervoScreen } from '../screens/AcervoScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
@@ -55,15 +55,15 @@ const DivididaGuias = createPilhaDividida<RootStackParamList>();
 
 type NomeAba = keyof TabParamList;
 
-// Ícones com traço à mão (DESIGN.md seção 7): 26 px. A aba ativa tem o ícone
-// sobre uma pílula noClaro de 52 por 30 e o rótulo em noEscuro, pra não
+// Ícones clássicos (DESIGN.md seção 7, parte 137): 24 px, linha na aba fechada
+// e cheio na aberta. A aba ativa tem o ícone sobre uma pílula noClaro de 52 por 30 e o rótulo em noEscuro, pra não
 // depender só da cor (auditoria de 30/11/2026, P35).
-const ICONE: Record<NomeAba, typeof IconeCentral> = {
-  Central: IconeCentral,
-  Acervo: IconeAcervo,
-  Guias: IconeGuias,
-  FichaEmergencia: IconeFicha,
-  Ajustes: IconeAjustes,
+const ICONE: Record<NomeAba, NomeIconeBarra> = {
+  Central: 'casa',
+  Acervo: 'gaveteiro',
+  Guias: 'livro',
+  FichaEmergencia: 'ficha',
+  Ajustes: 'ajustes',
 };
 
 const ROTULO: Record<NomeAba, string> = {
@@ -219,10 +219,9 @@ function Abas() {
           paddingTop: 6,
         },
         tabBarIcon: ({ color, focused }) => {
-          const Icone = ICONE[route.name as NomeAba];
           return (
             <View style={[estilosAba.pilula, focused && estilosAba.pilulaAtiva]}>
-              <Icone corTraco={color} tamanho={26} />
+              <IconeBarra nome={ICONE[route.name as NomeAba]} corTraco={color} cheio={focused} />
             </View>
           );
         },
