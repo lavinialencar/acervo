@@ -5,16 +5,18 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { listarPessoas } from '../db/pessoas';
+import { contarSaude } from '../db/saude';
 import { Desenho } from '../components/Desenhos';
+import { IconeTema } from '../components/IconeTema';
 import { Grupo, Linha, PassosNumerados, TituloDeGrupo } from '../components/Lista';
 import { Simbolo } from '../components/Simbolo';
-import { textoApagarTudo, textoPrazosNoCalendario, textoUltimaCopia } from '../logic/ajustes';
+import { textoApagarTudo, textoCopiaDaSaude, textoPrazosNoCalendario, textoUltimaCopia } from '../logic/ajustes';
 import { semViuva } from '../logic/texto';
 import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
 import { contarNoCalendario } from '../avisos/calendario';
-import { exportarDados } from '../logic/exportarDados';
+import { exportarDados, exportarSaude } from '../logic/exportarDados';
 import { NO_COMPUTADOR, aoMudarInstalacao, jeitoDeInstalar, pedirInstalacao, passosDaTelaDeInicio, rotuloDeInstalar } from '../logic/telaDeInicio';
-import { textoCopiaImportada, textoCopiaPronta } from '../logic/resumoCopia';
+import { textoCopiaImportada, textoCopiaPronta, textoSaudeImportada, textoSaudePronta } from '../logic/resumoCopia';
 import { aplicarCopia } from '../logic/copia';
 import { escolherCopia } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
@@ -70,7 +72,8 @@ export function AjustesScreen() {
   const [exportando, setExportando] = useState(false);
   const [importando, setImportando] = useState(false);
   const [ultimaCopia, setUltimaCopia] = useState<string | null>(null);
-  const [contagem, setContagem] = useState({ pessoas: 0, prazos: 0, documentos: 0, noCalendario: 0 });
+  const [ultimaDaSaude, setUltimaDaSaude] = useState<string | null>(null);
+  const [contagem, setContagem] = useState({ pessoas: 0, prazos: 0, documentos: 0, saude: 0, noCalendario: 0 });
   const [vendoComoFunciona, setVendoComoFunciona] = useState(false);
   const [instalar, setInstalar] = useState(jeitoDeInstalar);
   const [verPassos, setVerPassos] = useState(false);
@@ -82,17 +85,21 @@ export function AjustesScreen() {
   // (DESIGN.md, X3).
   const carregar = useCallback(async () => {
     try {
-      const [ultima, pendencias, documentos, pessoas] = await Promise.all([
+      const [ultima, daSaude, pendencias, documentos, pessoas, saude] = await Promise.all([
         lerConfig('ultima_copia'),
+        lerConfig('ultima_copia_saude'),
         listarPendencias(),
         listarDocumentos(),
         listarPessoas(),
+        contarSaude(),
       ]);
       setUltimaCopia(ultima);
+      setUltimaDaSaude(daSaude);
       setContagem({
         pessoas: pessoas.length,
         prazos: pendencias.length,
         documentos: documentos.length,
+        saude,
         noCalendario: contarNoCalendario(pendencias, new Date()),
       });
     } catch {
@@ -121,6 +128,22 @@ export function AjustesScreen() {
     }
   }
 
+  async function exportarDaSaude() {
+    if (exportando) return;
+    setExportando(true);
+    try {
+      const resumo = await exportarSaude();
+      const agora = new Date().toISOString();
+      await salvarConfig('ultima_copia_saude', agora);
+      setUltimaDaSaude(agora);
+      alerta('Cópia da saúde pronta', textoSaudePronta(resumo));
+    } catch (e) {
+      alerta('Não deu pra exportar', (e as Error).message);
+    } finally {
+      setExportando(false);
+    }
+  }
+
   async function importar() {
     if (importando) return;
     try {
@@ -130,7 +153,10 @@ export function AjustesScreen() {
       const r = await aplicarCopia(copia);
       await atualizarAvisos();
       await carregar();
-      alerta('Cópia importada', textoCopiaImportada({ pessoas: r.pessoas, prazos: r.pendencias, documentos: r.documentos }));
+      alerta(
+        'Cópia importada',
+        r.daSaude ? textoSaudeImportada(r.saude) : textoCopiaImportada({ pessoas: r.pessoas, prazos: r.pendencias, documentos: r.documentos })
+      );
     } catch (e) {
       alerta('Não deu pra importar', (e as Error).message);
     } finally {
@@ -152,7 +178,7 @@ export function AjustesScreen() {
   function apagarConfirmando() {
     alerta(
       'Apagar todos os dados?',
-      'As pessoas e os pets, as pendências, os documentos e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
+      'As pessoas e os pets, as pendências, os documentos, as vacinas, a ficha de saúde e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -225,6 +251,15 @@ export function AjustesScreen() {
           aoTocar={importar}
           indicador="nenhum"
         />
+        {contagem.saude > 0 ? (
+          <Linha
+            icone={<IconeTema tema="saude" tamanho={30} />}
+            titulo="Fazer a cópia da saúde"
+            frase={textoCopiaDaSaude(ultimaDaSaude)}
+            aoTocar={exportarDaSaude}
+            indicador="nenhum"
+          />
+        ) : null}
         {SYNC_NO_AR ? (
           <Linha
             icone={<Desenho nome="celular" tamanho={30} />}
@@ -286,7 +321,7 @@ export function AjustesScreen() {
             perigo
             icone={<Desenho nome="lixeira" tamanho={30} />}
             titulo="Apagar todos os dados"
-            frase={textoApagarTudo(contagem.prazos, contagem.documentos, contagem.pessoas)}
+            frase={textoApagarTudo(contagem.prazos, contagem.documentos, contagem.pessoas, contagem.saude)}
             aoTocar={apagarConfirmando}
             indicador="nenhum"
           />

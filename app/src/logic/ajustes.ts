@@ -26,8 +26,16 @@ export function textoPrazosNoCalendario(quantos: number): string {
   return `${quantos} por vir`;
 }
 
-export function textoApagarTudo(prazos: number, documentos: number, pessoas = 0): string {
+// A linha "Cópia da saúde" (24/12/2026, parte 133) diz por que ela é outro arquivo e quando foi a última.
+export function textoCopiaDaSaude(ultimaIso: string | null, hoje: Date = new Date()): string {
+  const porque = 'Doses e ficha vão num arquivo separado, porque a cópia não tem senha.';
+  if (!ultimaIso) return `${porque} Você ainda não fez nenhuma.`;
+  const dias = -diasAte(ultimaIso, hoje);
+  return `${porque} A última foi ${dias <= 0 ? 'hoje' : dias === 1 ? 'ontem' : `há ${dias} dias`}.`;
+}
+
+export function textoApagarTudo(prazos: number, documentos: number, pessoas = 0, saude = 0): string {
   if (prazos === 0 && documentos === 0 && pessoas === 0) return 'Não tem prazo nem documento guardado neste aparelho.';
   const r = resumoCopia({ pessoas, prazos, documentos });
-  return `${r[0].toUpperCase()}${r.slice(1)} saem deste aparelho. Faça a cópia antes.`;
+  return `${r[0].toUpperCase()}${r.slice(1)} saem deste aparelho${saude > 0 ? ', com as vacinas e a ficha de saúde. Faça as duas cópias antes' : '. Faça a cópia antes'}.`;
 }

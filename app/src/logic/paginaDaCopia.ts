@@ -12,7 +12,15 @@ import type { ArquivoNaCopia, Copia, DocumentoNaCopia, PessoaNaCopia } from './c
 import { nomeDoEvento } from './eventosGrade';
 import { ABRE_DADOS, CARA, FECHA_DADOS, MARCA_DO_ARQUIVO, seguro } from './leituraDaCopia';
 import { DA_CASA, donoDe, inicialDoNome, oQueTemNoPerfil, ordenarPessoas, parentescoNaTela } from './pessoas';
-import { resumoCopia } from './resumoCopia';
+import {
+  perguntasDaSaude,
+  rascunhoDe,
+  respostaDaSaude,
+  rotuloDaPerguntaSaude,
+  saudeEmBranco,
+} from './perguntasSaude';
+import { resumoCopia, registrosDeSaude } from './resumoCopia';
+import { NOME_DO_GRUPO, ordenarPorData, ordenarRemedios, TIPOS_SAUDE, type RegistroSaude } from './saude';
 import { semViuva } from './texto';
 import { dataBr, formatarTamanho, ordenarPorVencimento } from './validadeDocumento';
 
@@ -56,7 +64,7 @@ function arquivoNaPagina(a: ArquivoNaCopia, doc: string): string {
   }
   const tipo = a.mime === 'application/pdf' ? 'PDF' : a.mime.startsWith('image/') ? 'foto' : 'arquivo';
   return (
-    `<div class="arquivo"><div><b>${seguro(a.nome)}</b><span>${tipo === 'PDF' ? 'PDF' : tipo === 'foto' ? 'Foto' : 'Arquivo'}${a.tamanho ? `, ${formatarTamanho(a.tamanho)}` : ''}</span></div>` +
+    `<div class="arquivo"><div><b>${seguro(a.nome)}</b><span>${tipo === 'PDF' ? 'PDF' : tipo === 'foto' ? 'Foto' : 'Arquivo'}${a.tamanho ? `, ${formatarTamanho(a.tamanho)}` : ''}${a.baixadoEm ? `, baixado em ${dataBr(a.baixadoEm)}` : ''}</span></div>` +
     `<a class="botao" ${marca} href="${conteudo}" download="${seguro(a.nome)}" aria-label="${seguro(`Baixar ${tipo}: ${a.nome}`)}">Baixar ${tipo}</a></div>`
   );
 }
@@ -90,6 +98,31 @@ function passoNaPagina(r: PassoFeitoRow): { quando: string; html: string } | nul
   const passo = guia?.passos.find((p) => r.passo_id === p.id || r.passo_id.startsWith(`${p.id}:`));
   if (!guia || !passo || !r.feito_em) return null;
   return { quando: r.feito_em, html: linha(passo.titulo, `Feito em ${diaDoInstante(r.feito_em)}`, `Guia: ${nomeDoEvento(guia)}`) };
+}
+
+// Na cópia da saúde (24/12/2026, parte 133), cada registro com tudo o que a pessoa escreveu, nas palavras das perguntas
+// do app. O arquivado também está aqui, dito que está.
+function registroNaPagina(r: RegistroSaude, pet: boolean): string {
+  const rascunho = rascunhoDe(r);
+  const dados = perguntasDaSaude(r.tipo, r, { pet, criando: false })
+    .filter((p) => p !== 'nome' && p !== 'observacao' && !saudeEmBranco(p, rascunho))
+    .map((p) => [rotuloDaPerguntaSaude(p, r.tipo), respostaDaSaude(p, r)]);
+  if (r.arquivadoEm) dados.push(['Arquivado em', diaDoInstante(r.arquivadoEm)]);
+  return (
+    `<article class="cartao"><h4>${frase(r.nome)}</h4>` +
+    (dados.length > 0 ? `<dl>${dados.map(([rotulo, v]) => `<div><dt>${rotulo}</dt><dd>${seguro(v)}</dd></div>`).join('')}</dl>` : '') +
+    (r.observacao ? `<p class="observacao">${seguro(r.observacao)}</p>` : '') +
+    '</article>'
+  );
+}
+
+function saudeDaPessoa(registros: RegistroSaude[], pet: boolean): string {
+  return TIPOS_SAUDE.map((tipo) => {
+    const itens = registros.filter((r) => r.tipo === tipo);
+    if (itens.length === 0) return '';
+    const emOrdem = tipo === 'remedio' ? ordenarRemedios(itens) : ordenarPorData(itens);
+    return `<h3>${NOME_DO_GRUPO[tipo]}</h3>${emOrdem.map((r) => registroNaPagina(r, pet)).join('')}`;
+  }).join('');
 }
 
 interface DoDono {
@@ -148,7 +181,7 @@ function topoDaPessoa(p: PessoaNaCopia, titulo: 'h1' | 'h2'): string {
   return `<div class="pessoa">${rosto}<div><${titulo}>${frase(p.nome)}</${titulo}>${quem ? `<p>${frase(quem)}</p>` : ''}</div></div>${solta}`;
 }
 
-function sobreOArquivo(): string {
+function sobreOArquivo(daSaude: boolean): string {
   const passos = [
     'Abra o Acervo em&nbsp;<a href="https://app.acervodocs.com" rel="noreferrer">app.acervodocs.com</a>.',
     'Toque em <b>Ajustes</b> e depois em <b>Importar uma&nbsp;cópia</b>.',
@@ -157,7 +190,9 @@ function sobreOArquivo(): string {
   return (
     '<footer><h2>Sobre este arquivo</h2>' +
     '<p>Ele abre em qualquer navegador, sem internet e sem o Acervo. <b>Não tem senha:</b> quem tiver o arquivo vê tudo o que está&nbsp;aqui.</p>' +
-    '<p>A ficha de emergência não entra na cópia: ela nunca sai do&nbsp;aparelho.</p>' +
+    (daSaude
+      ? '<p>Aqui estão as doses anotadas e a ficha de saúde. As fotos e os PDFs da carteira de vacinação estão na outra cópia, junto com os&nbsp;documentos.</p>'
+      : '<p>As doses anotadas e a ficha de saúde não estão aqui: elas saem num arquivo separado, a cópia da saúde, em Ajustes. A ficha de emergência não entra em nenhuma cópia: ela nunca sai do&nbsp;aparelho.</p>') +
     `<h3>Pra levar de volta pro Acervo</h3><ol>${passos.map((p) => `<li><span>${p}</span></li>`).join('')}</ol></footer>`
   );
 }
@@ -277,8 +312,19 @@ function montarPagina(copia: Copia, { soDe, fontes = '' }: { soDe?: string; font
     passos: copia.passosFeitos.filter((r) => (donoDe(pessoas, r.pessoa_id)?.id ?? null) === id),
   });
 
+  const daSaude = copia.saude;
   let corpo: string;
-  if (so) {
+  if (daSaude) {
+    const de = (p: PessoaNaCopia) => daSaude.filter((r) => r.pessoaId === p.id);
+    corpo =
+      `<div class="topo"><h1>Saúde da família</h1><p>${frase('O que cada pessoa anotou, como anotou. O Acervo não calcula reforço nem dá conselho de saúde.')}</p></div>` +
+      '<h3>Quem está aqui</h3><ul class="grupo">' +
+      pessoas.map((p, i) => `<li><a href="#p${i + 1}"><b>${frase(p.nome)}</b><span>${registrosDeSaude(de(p).length)}</span></a></li>`).join('') +
+      '</ul>' +
+      pessoas
+        .map((p, i) => `<section class="perfil" id="p${i + 1}">${topoDaPessoa(p, 'h2')}${saudeDaPessoa(de(p), p.perfil === 'pet')}</section>`)
+        .join('');
+  } else if (so) {
     corpo = topoDaPessoa(so, 'h1') + conteudoDoDono(doDono(so.id), Boolean(so.falecimento));
   } else {
     const daCasa = doDono(null);
@@ -308,12 +354,12 @@ function montarPagina(copia: Copia, { soDe, fontes = '' }: { soDe?: string; font
     CARA +
     `<meta http-equiv="Content-Security-Policy" content="${REGRA}">` +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    `<title>${seguro(so ? so.nome : 'Seu Acervo')}, cópia de ${dia}</title>` +
+    `<title>${seguro(so ? so.nome : daSaude ? 'Saúde da família' : 'Seu Acervo')}, cópia de ${dia}</title>` +
     `<link rel="icon" href="${icone()}"><style>${fontes}${ESTILO}</style><script>${CODIGO}</script></head><body><main>` +
     `<header class="marca">${simbolo(30)}<b>Acervo</b><span>Cópia de ${dia}</span></header>` +
     (temParaBaixar ? '<p class="aviso">Pra baixar os PDFs, abra este arquivo num&nbsp;navegador.</p>' : '') +
     corpo +
-    sobreOArquivo() +
+    sobreOArquivo(Boolean(daSaude)) +
     '</main>'
   );
 }

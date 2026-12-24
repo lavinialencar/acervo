@@ -35,6 +35,9 @@ jest.mock('expo-sharing', () => ({
   shareAsync: (...args: unknown[]) => mockShareAsync(...args),
 }));
 
+const mockContarSaude = jest.fn(async (_id?: string) => 0);
+jest.mock('../db/saude', () => ({ contarSaude: (id?: string) => mockContarSaude(id) }));
+
 const mockMontarCopia = jest.fn();
 jest.mock('./copia', () => ({
   montarCopia: (...a: unknown[]) => mockMontarCopia(...a),
@@ -113,7 +116,7 @@ describe('exportarDados', () => {
       ],
     });
 
-    await expect(exportarDados()).resolves.toEqual({ pessoas: 1, prazos: 2, documentos: 2, arquivos: 2 });
+    await expect(exportarDados()).resolves.toEqual({ pessoas: 1, prazos: 2, documentos: 2, arquivos: 2, saudeDeFora: 0 });
   });
 
   it('de uma pessoa só: pede a cópia dela e põe o nome dela no arquivo, sem acento', async () => {
