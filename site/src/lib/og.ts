@@ -61,11 +61,6 @@ function quebrar(fonte: opentype.Font, s: string, tam: number, max: number, espa
   return melhor;
 }
 
-const filtros = `<defs>
-  <filter id="seco" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.020" numOctaves="3" seed="29" result="r1"/><feDisplacementMap in="SourceGraphic" in2="r1" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <filter id="seco-fino" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="r1"/><feDisplacementMap in="SourceGraphic" in2="r1" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
-</defs>`;
-
 // símbolo de 40 px e o nome em minúscula, no canto de cima
 const marca = `<svg x="72" y="56" width="40" height="40" viewBox="0 0 400 400">${simboloConteudo(40)}</svg><path d="${nomeEmCurva(124, 88, 30)}" fill="${TINTA}"/>`;
 
@@ -96,7 +91,6 @@ export async function gerarOg(g: GuiaSite): Promise<Buffer> {
   const conferido = texto(F600, `Fonte oficial em cada passo. Conferido em ${dataBR(g.conferidoEm)}.`, X, H - 48, 22, FRACO);
   const [, desenho] = desenhoSvg(g.desenho);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  ${filtros}
   <rect width="${W}" height="${H}" fill="#fff"/>
   <rect x="${W - 72 - 300}" y="72" width="300" height="300" rx="30" fill="#F4F4F6"/>
   <svg x="${W - 72 - 300 + 30}" y="102" width="240" height="240" viewBox="0 0 400 400">${desenho}</svg>

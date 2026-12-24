@@ -3,7 +3,8 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Desenho } from './Desenhos';
+import { Cena, Desenho } from './Desenhos';
+import { NomeCena } from './cenasGeradas';
 import { NomeDesenho } from './desenhosGerados';
 import {
   botaoApertado,
@@ -21,8 +22,12 @@ import { semViuva } from '../logic/texto';
 // px), título em Rubik 600 20, uma frase do que vai aparecer ali e um botão
 // de contorno com a ação. É onde a pessoa chega, então leva o traço à mão
 // (seção 8: "cartão onde tem dado, traço onde a tela está vazia").
+// Desde 24/12/2026 (parte 136) a tela pode trazer uma cena com gente (`cena`) no
+// lugar do objeto: é a primeira coisa que a pessoa vê ali, e uma tela com
+// alguém dentro parece menos formulário.
 export function TelaVazia({
   desenho,
+  cena,
   titulo,
   frase,
   acao,
@@ -30,7 +35,8 @@ export function TelaVazia({
   segunda,
   tamanhoDesenho = 190,
 }: {
-  desenho: NomeDesenho;
+  desenho?: NomeDesenho;
+  cena?: NomeCena;
   titulo: string;
   frase: string;
   acao?: string;
@@ -42,9 +48,15 @@ export function TelaVazia({
 }) {
   return (
     <View style={estilos.vazio}>
-      <View style={estilos.desenho}>
-        <Desenho nome={desenho} tamanho={tamanhoDesenho} />
-      </View>
+      {cena ? (
+        <View style={estilos.cena}>
+          <Cena nome={cena} largura={280} altura={200} />
+        </View>
+      ) : desenho ? (
+        <View style={estilos.desenho}>
+          <Desenho nome={desenho} tamanho={tamanhoDesenho} />
+        </View>
+      ) : null}
       <Text style={estilos.titulo}>{semViuva(titulo)}</Text>
       <Text style={estilos.frase}>{semViuva(frase)}</Text>
       {acao && aoTocar ? (
@@ -72,9 +84,10 @@ export function TelaVazia({
 const estilos = StyleSheet.create({
   vazio: { paddingHorizontal: 24, paddingTop: 16, gap: 10, alignItems: 'flex-start' },
   // Desenho à esquerda, no eixo do título, da frase e do botão (auditoria de
-  // 21/12/2026, item 18; era no meio), com o -10 da primeira entrada, que
-  // tira parte do respiro do próprio desenho.
-  desenho: { marginLeft: -10, marginBottom: 6 },
+  // 21/12/2026, item 18; era no meio). O traço de pincel vai até a borda da
+  // grade, então não precisa mais do recuo de -10.
+  desenho: { marginBottom: 10 },
+  cena: { marginBottom: 14 },
   titulo: { fontSize: 20, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.2 },
   frase: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2 },
   botao: { ...botaoPadrao, alignSelf: 'stretch', marginTop: 6 },

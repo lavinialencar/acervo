@@ -76,8 +76,7 @@ export function PessoasScreen() {
         </View>
         {carregado && pessoas.length === 0 ? (
           <TelaVazia
-            desenho="casa"
-            tamanhoDesenho={140}
+            cena="bicho"
             titulo="Ninguém cadastrado ainda."
             frase="Com cada um no seu perfil, você acha o documento e o prazo pelo nome. Pode cadastrar quantos quiser."
             acao="Cadastrar o primeiro"

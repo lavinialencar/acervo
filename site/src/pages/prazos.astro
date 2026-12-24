@@ -47,6 +47,9 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     <p class="aviso"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M12 3.7c4.7 0 8.4 3.6 8.3 8.4-.1 4.6-3.8 8.2-8.4 8.2-4.6 0-8.3-3.7-8.2-8.3.1-4.6 3.7-8.3 8.3-8.3z"/><path d="M12 10.9c.1 1.8-.1 3.7 0 5.5M12 7.7v.2"/>`)} /><span>Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o&nbsp;que acontece se passar.</span></p>
     <FaixaFiltro rotulo="Filtrar prazos" placeholder="Filtrar: pensão, 30 dias..." itens={porCat.map(({ c, itens }) => ({ slug: c.slug, nome: c.nome, n: itens.length }))} />
   </div>
+  {/* no celular o assunto já nasce fechado; o script lá embaixo troca o título por botão e tira a marca. Se ele não
+      chegar em 3 s, a marca sai sozinha e tudo fica aberto */}
+  <script is:inline>if(matchMedia("(max-width: 760px)").matches){document.documentElement.setAttribute("data-fecha","");setTimeout(function(){document.documentElement.removeAttribute("data-fecha")},3000)}</script>
   {porCat.map(({ c, itens }) => (
     <section class="miolo bloco" id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
       <h2 id={`p-${c.slug}`}>{c.nome}</h2>
@@ -148,6 +151,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     };
     estreito.addEventListener("change", pintar);
     pintar();
+    document.documentElement.removeAttribute("data-fecha");
     // o atalho do topo e o link direto (/prazos#casa) abrem o assunto; os outros ficam como estão
     document.querySelectorAll<HTMLAnchorElement>(".ir a").forEach((a) => a.addEventListener("click", () => abrir(a.hash.slice(1))));
     window.addEventListener("hashchange", () => abrir(decodeURIComponent(location.hash.slice(1))));
@@ -219,6 +223,12 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
      Depois de assunto aberto, filtrando, sem script e antes de "Como citar", continua 80 */
   :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:56px}
   :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
+  /* antes de o script chegar, o assunto já nasce com a cara de fechado e na altura do botão: sem isto a tabela aparecia
+     inteira e sumia (24/12/2026, DECISOES.md parte 136). Quem marca e desmarca o <html> está logo acima dos assuntos */
+  :global(html[data-fecha]) .bloco[data-grupo] .tabela{display:none}
+  :global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:56px}
+  :global(html[data-fecha]) .bloco[data-grupo] > h2{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+  :global(html[data-fecha]) .bloco[data-grupo] > h2::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--fosco)}
   /* o botão nasce no script, fora do escopo do componente */
   :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:48px;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
   /* a contagem ao lado do nome, no desenho da dos atalhos do topo (FaixaFiltro): Inter 600, fraco, número tabular

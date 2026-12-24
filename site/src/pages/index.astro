@@ -2,6 +2,7 @@
 import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import Desenho from "../components/Desenho.astro";
+import Cena from "../components/Cena.astro";
 import BlocoApp from "../components/BlocoApp.astro";
 import ChamadaDireito from "../components/ChamadaDireito.astro";
 import Momentos from "../components/Momentos.astro";
@@ -47,10 +48,6 @@ const nFontes = new Set(todos.map((p) => p.fonte.url).filter(Boolean)).size;
 
 // Ícones à mão de 24 px em cima de cada número (traço de caneta, sem tremida).
 const ic = {
-  guias: `<path d="M7.3 3.6c3.3-.1 6.4.1 9.6 0 1.2 0 1.9.7 1.9 1.9.1 4.4-.1 8.7 0 13.1 0 1.2-.7 1.8-1.9 1.9-3.2.1-6.4-.1-9.6 0-1.2 0-1.9-.7-1.9-1.9-.1-4.4.1-8.8 0-13.1 0-1.2.7-1.9 1.9-1.9z"/><path d="M8.7 8.3c2.3-.1 4.6.1 6.8-.1M8.7 12.1c2.3.1 4.6-.1 6.8 0M8.7 15.9c1.4 0 2.8.1 4.1-.1"/>`,
-  passos: `<path d="M10.1 6.6c3.3-.1 6.5.1 9.7-.1M10.1 12.1c3.3.1 6.5-.1 9.7 0M10.1 17.5c3.3 0 6.5.1 9.7-.1"/><path d="M5.4 5.4c.8 0 1.3.5 1.3 1.2 0 .8-.5 1.3-1.3 1.3-.7 0-1.2-.5-1.2-1.3 0-.7.5-1.2 1.2-1.2zM5.4 10.9c.8 0 1.3.5 1.3 1.2 0 .8-.5 1.3-1.3 1.3-.7 0-1.2-.5-1.2-1.3 0-.7.5-1.2 1.2-1.2zM5.4 16.3c.8 0 1.3.5 1.3 1.2 0 .8-.5 1.3-1.3 1.3-.7 0-1.2-.5-1.2-1.3 0-.7.5-1.2 1.2-1.2z"/>`,
-  lidos: `<path d="M7.3 3.6c3.3-.1 6.4.1 9.6 0 1.2 0 1.9.7 1.9 1.9.1 4.4-.1 8.7 0 13.1 0 1.2-.7 1.8-1.9 1.9-3.2.1-6.4-.1-9.6 0-1.2 0-1.9-.7-1.9-1.9-.1-4.4.1-8.8 0-13.1 0-1.2.7-1.9 1.9-1.9z"/><path d="M8.8 12.5c.8.7 1.6 1.6 2.3 2.4 1.4-1.8 2.9-3.5 4.4-5.1"/>`,
-  lei: `<path d="M5.7 5.6c4.2-.1 8.4.1 12.6 0 1.1 0 1.7.6 1.7 1.7.1 4-.1 8 0 12 0 1.1-.6 1.7-1.7 1.7-4.2.1-8.4-.1-12.6 0-1.1 0-1.7-.6-1.7-1.7-.1-4 .1-8 0-12 0-1.1.6-1.7 1.7-1.7z"/><path d="M4.3 10c5.1-.1 10.3.1 15.4-.1M8.5 3.4c.1 1.3-.1 2.6 0 3.9M15.5 3.4c-.1 1.3.1 2.6 0 3.9"/><path d="M8.6 14.6c.8.7 1.5 1.5 2.2 2.3 1.4-1.6 2.8-3.2 4.3-4.7"/>`,
   visto: `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7"/>`,
 };
 
@@ -73,7 +70,7 @@ const dados = [
         {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}>{a.rotulo}</a></li>)}
       </ul>
     </div>
-    <div class="quadro h-desenho" aria-hidden="true"><Desenho nome="flor" /></div>
+    <div class="quadro h-desenho" aria-hidden="true"><Cena nome="papelada" /></div>
   </section>
 
   <section class="miolo momentos" aria-labelledby="momentos-t">
@@ -92,10 +89,10 @@ const dados = [
   <section class="miolo prova" aria-labelledby="prova-t">
     <h2 id="prova-t">Por que confiar</h2>
     <dl class="prova-n">
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.guias)} /></span><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.passos)} /></span><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.lidos)} /></span><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
-      <div><span class="p-ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={traco24(ic.lei)} /></span><dt>passos com prazo escrito em lei</dt><dd class="num">{milhar(nLei)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><Desenho nome="estante" /></span><dt>guias, um por momento da vida</dt><dd class="num">{guias.length}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><Desenho nome="lista" /></span><dt>passos, cada um com o prazo e a fonte</dt><dd class="num">{milhar(nPassos)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><Desenho nome="conferido" /></span><dt>passos com a lei ou a página oficial lida</dt><dd class="num">{milhar(nLidos)}</dd></div>
+      <div><span class="p-ic" aria-hidden="true"><Desenho nome="carimbo" /></span><dt>passos com prazo escrito em lei</dt><dd class="num">{milhar(nLei)}</dd></div>
     </dl>
     <p class="prova-nota">Os outros {milhar(nPassos - nLidos)} passos avisam, no próprio guia, que são orientação.</p>
 
@@ -121,7 +118,7 @@ const dados = [
 
     <ul class="promessas" role="list">
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="calendario" class="ds-grande" /><Desenho nome="calendario" pequeno class="ds-pequeno" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="conferido" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
           <p><span class="fr"><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas toda semana.</span> <span class="fr">Se alguma mudou, o guia é revisto e ganha data nova.</span></p>
@@ -129,7 +126,7 @@ const dados = [
         <a class="botao p-prova" href="/novidades">Veja o que mudou</a>
       </li>
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="sacola" class="ds-grande" /><Desenho nome="sacola" pequeno class="ds-pequeno" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="acordo" /></span>
         <div class="p-txt">
           <h3>Parceria sempre escrita</h3>
           <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim,</span> <span class="fr">marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
@@ -137,7 +134,7 @@ const dados = [
         <a class="botao p-prova" href="/sobre#parceria">Sobre o Acervo</a>
       </li>
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="pasta" class="ds-grande" /><Desenho nome="pasta" pequeno class="ds-pequeno" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="arquivo" /></span>
         <div class="p-txt">
           <h3>Organiza, não aconselha</h3>
           <p><span class="fr">A gente mostra o caminho e aponta o órgão oficial.</span> <b class="fr">Seu caso continua sendo seu.</b></p>
@@ -154,19 +151,20 @@ const dados = [
   import { gsap } from "gsap";
   import { podeAnimar, solta } from "../scripts/entrada";
 
-  // Topo: a flor se desenha à mão, traço por traço, e o nó azul pousa por último. A outra animação da página é a do
-  // Por que confiar, mais abaixo, com a mesma assinatura. Até o script chegar, o quadro está vazio (styles/entrada.css): a
-  // flor nunca aparece pronta pra depois sumir e recomeçar.
-  const flor = document.querySelector<SVGSVGElement>(".h-desenho svg");
-  if (flor && podeAnimar()) {
-    const tracos = [...flor.querySelectorAll<SVGGeometryElement>("path, rect, ellipse, line, polyline")];
-    // a folga de 12 esconde a ponta redonda do traço: sem ela, cada traço à espera da vez deixava um pingo no quadro
-    tracos.forEach((t) => { const n = t.getTotalLength(); t.style.strokeDasharray = `${n} ${n + 24}`; t.style.strokeDashoffset = `${n + 12}`; });
-    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } })
-      .to(tracos, { strokeDashoffset: 0, duration: 1.1, stagger: 0.18 })
-      .fromTo(flor.querySelectorAll("circle"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, ease: "back.out(2.6)" }, "-=0.35");
+  // Topo: a papelada cai em volta da pessoa, folha por folha, cada uma com um balanço. A outra animação da página é a do
+  // Por que confiar, mais abaixo. A pessoa está lá desde a primeira pintura; só as folhas esperam escondidas
+  // (styles/entrada.css), então nada aparece pronto pra depois sumir e recomeçar.
+  const topo = document.querySelector<HTMLElement>(".h-desenho");
+  const folhas = topo ? gsap.utils.toArray<SVGGElement>(".folha", topo) : [];
+  if (folhas.length && podeAnimar()) {
+    const tl = gsap.timeline();
+    folhas.forEach((f, i) => {
+      const lado = i % 2 ? 1 : -1, t = 0.15 + i * 0.16;
+      tl.fromTo(f, { y: -210, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.5, ease: "power2.out" }, t)
+        .fromTo(f, { x: 46 * lado, rotation: 34 * lado, transformOrigin: "50% 50%" }, { x: 0, rotation: 0, duration: 1.7, ease: "back.out(1.9)" }, t);
+    });
     window.addEventListener("beforeprint", () => tl.progress(1));
-    solta(flor.closest(".h-desenho"));
+    solta(topo);
   }
 
   // Campo do topo: a primeira letra abre a busca do site com o texto já escrito (sem JS, vai pra lista filtrada).
@@ -335,7 +333,7 @@ const dados = [
 .h-atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s,background .15s}
 .h-atalhos a:hover{border-color:var(--no);color:var(--no-escuro);background:var(--no-claro)}
 .h-desenho{background:var(--fosco);border-radius:24px;height:clamp(360px,36vw,460px);display:grid;place-items:center}
-.h-desenho :global(svg){width:min(86%,380px);height:auto;overflow:visible}
+.h-desenho :global(svg){width:min(88%,470px);height:auto;overflow:visible}
 
 /* momentos (M6): um cartão por momento, desenho pequeno num quadro fosco, o nome e quantos guias */
 .momentos{padding-top:8px}
@@ -352,12 +350,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    lado esquerdo do texto?"; era o ícone sozinho em cima). O número é o título do cartão, então vale a regra do ícone ao lado
    do título. Cartão estreito (menos de 200 px por dentro, de 900 a 1050 px de tela, e no celular) põe a legenda na largura
    toda, pra ela não quebrar em 3 linhas; align-content:start segura número e legenda na mesma altura nos cartões da fileira */
-.prova-n div{container-type:inline-size;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:center;align-content:start;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 24px}
-.p-ic{grid-column:1;grid-row:1;display:block;width:30px;height:30px;color:var(--no)}
-.p-ic svg{display:block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.prova-n div{container-type:inline-size;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center;align-content:start;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 24px}
+.p-ic{grid-column:1;grid-row:1;display:block;width:40px;height:40px}
+.p-ic :global(svg){display:block;width:46px;height:46px;margin:-3px}
 /* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga.
    Sem negrito, Rubik 400 no mesmo tamanho (teste pedido por ela em 04/12/2026: "Tira o negrito deles") */
-.prova-n dd{grid-column:2;grid-row:1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(28px,calc((100cqi - 42px) * .3),60px);line-height:.9;letter-spacing:-.04em;color:var(--tinta);font-variant-numeric:tabular-nums}
+.prova-n dd{grid-column:2;grid-row:1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(28px,calc((100cqi - 54px) * .3),60px);line-height:.9;letter-spacing:-.04em;color:var(--tinta);font-variant-numeric:tabular-nums}
 .prova-n dt{grid-column:2;grid-row:2;font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
 @container (max-width:200px){.prova-n dt{grid-column:1/-1}}
 /* respiro antes e depois do exemplo do cartão do SUS: "dá uma outra quebra de linha ... mais respiro" (04/12/2026, parte 61) */
@@ -454,7 +452,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .p-quadro{width:112px;height:112px;border-radius:18px}
 .p-quadro :global(svg){width:82%}
 /* no celular o quadro tem 56 px: lá entra a versão pequena do desenho, de traço grosso (DESIGN.md seção 8, 21/12/2026) */
-.p-quadro :global(.ds-pequeno){display:none}
 .p-txt h3{font-size:20px;margin:0 0 6px}
 .p-txt p{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-2)}
 /* sem o "pretty" do navegador aqui: ele encurtava a primeira linha da terceira promessa; assim as 3 vão até o mesmo ponto
@@ -501,14 +498,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .h-busca{margin-top:24px}
   /* quadro de 140 px (era 200), pra "Escolha o momento" subir na primeira tela do celular (21/12/2026); a flor encolhe
      junto, na mesma proporção do quadro (170 de 200), pra não encostar na borda do quadro, que corta o que passa */
-  .h-desenho{height:140px;border-radius:20px}
-  .h-desenho :global(svg){width:119px}
+  .h-desenho{height:auto;padding:20px 0 16px;border-radius:20px}
+  .h-desenho :global(svg){width:min(76%,290px)}
   .prova{margin-top:96px}
   .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .prova-n div{padding:16px 16px 18px}
-  .prova-n div{grid-template-columns:24px minmax(0,1fr);column-gap:10px}
-  .p-ic,.p-ic svg{width:24px;height:24px}
-  .prova-n dd{font-size:clamp(28px,calc((100cqi - 34px) * .3),60px)}
+  .prova-n div{grid-template-columns:32px minmax(0,1fr);column-gap:12px}
+  .p-ic{width:32px;height:32px}
+  .p-ic :global(svg){width:36px;height:36px;margin:-2px}
+  .prova-n dd{font-size:clamp(28px,calc((100cqi - 44px) * .3),60px)}
   .prova-n dt{grid-column:1/-1;font-size:14px}
   .prova-nota{margin:16px 0 56px}
   .tr-cab{padding-top:28px}
@@ -521,8 +519,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .promessas li{grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:14px;padding:24px 0}
   .p-quadro{width:56px;height:56px;border-radius:12px;grid-column:1;grid-row:1;align-self:center}
   .p-txt{display:contents}
-  .p-quadro :global(.ds-grande){display:none}
-  .p-quadro :global(.ds-pequeno){display:block}
   .p-txt h3{grid-column:2;grid-row:1;align-self:center;margin:0}
   .p-txt p,.promessas .p-prova{grid-column:1/-1}
   .p-txt p{font-size:16.5px}

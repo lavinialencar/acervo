@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Linking, Image, Platform, useWindowDimensions } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Linking, Platform, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Desenho } from '../components/Desenhos';
+import { Cena } from '../components/Desenhos';
 import { Simbolo } from '../components/Simbolo';
 import { BotaoVoltar } from '../components/BotaoVoltar';
 import { lerConfig } from '../db';
 import { SYNC_NO_AR } from '../sync/clienteSync';
-import { NomeDesenho } from '../components/desenhosGerados';
+import { NomeCena } from '../components/cenasGeradas';
 import { semViuva } from '../logic/texto';
 import { ehComputador } from '../logic/computador';
 import { ColunaDaFaixa } from '../components/ColunaDaFaixa';
@@ -21,25 +21,46 @@ import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '
 // e "Pular". A primeira tela usava o texto da tela final aprovada; desde
 // 19/12/2026 (parte 97) a frase "Os prazos da vida adulta..." fica só na capa,
 // e o primeiro passo começa pela ação, com a frase que já estava embaixo.
-const PASSOS: { titulo: string; texto: string; desenho: NomeDesenho }[] = [
+// Desde 24/12/2026 (parte 136, pedido dela com as referências de gente desenhada
+// à mão: "tira muito a cara de IA") cada passo tem uma cena com alguém dentro,
+// no lugar do objeto solto: marcando no celular, lendo a fonte, guardando na
+// própria caixa.
+const PASSOS: { titulo: string; texto: string; cena: NomeCena }[] = [
   {
     // "o que aconteceu." colado à mão (e sem semViuva, ver tituloDoPasso): no
     // celular a linha partia em "Marque o / que aconteceu."
     titulo: 'Marque o\u00A0que\u00A0aconteceu.',
     texto: 'O Acervo mostra o que fazer, até quando e onde está escrito.',
-    desenho: 'calendario',
+    cena: 'celular',
   },
   {
     titulo: 'Prazo com fonte, não achismo.',
     texto: 'Cada passo vem de lei, decreto ou site oficial, com data de conferência.',
-    desenho: 'documento',
+    cena: 'leitura',
   },
   {
     titulo: 'Tudo fica neste aparelho.',
     texto: 'Nada vai pra nuvem por padrão. Sincronizar entre aparelhos vai ser opcional e pago.',
-    desenho: 'celular',
+    cena: 'guardar',
   },
 ];
+
+// A cena ocupa o espaço que sobra no painel, sem distorcer e sem encostar na
+// borda. O tamanho vem da própria caixa, que muda com a altura da tela.
+function CenaQueCabe({ nome, rotulo }: { nome: NomeCena; rotulo?: string }) {
+  const [caixa, setCaixa] = useState<{ width: number; height: number } | null>(null);
+  return (
+    <View
+      style={estiloCapa.cena}
+      onLayout={(e) => setCaixa(e.nativeEvent.layout)}
+      accessible={rotulo ? true : undefined}
+      accessibilityRole={rotulo ? 'image' : undefined}
+      accessibilityLabel={rotulo}
+    >
+      {caixa ? <Cena nome={nome} largura={Math.min(caixa.width, 620)} altura={Math.min(caixa.height, 520)} /> : null}
+    </View>
+  );
+}
 
 // Capa (15/12/2026, reel de tela de entrada do helvio.dev, pedido dela "monta
 // a abertura"): imagem de ponta a ponta em cima, símbolo e nome no meio, os
@@ -71,12 +92,7 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
 
   const imagem = (
     <View style={[estiloCapa.imagem, largo && estiloCapa.imagemLarga]}>
-      <Image
-        source={require('../../assets/capa-abertura.jpg')}
-        style={estiloCapa.foto}
-        resizeMode="contain"
-        accessibilityLabel="Calendário, documento, casa, carro, chave e flor desenhados à mão"
-      />
+      <CenaQueCabe nome="papelada" rotulo="Uma pessoa cercada de papéis voando, desenhada à mão" />
     </View>
   );
 
@@ -141,10 +157,8 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
 
 const estiloCapa = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  // Fundo medido na própria imagem (#EBEDFA), pra a capa aparecer inteira
-  // (contain) sem emenda em tela mais estreita que 4:3.
-  imagem: { flex: 1, backgroundColor: '#EBEDFA', overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
-  foto: { width: '100%', height: '100%' },
+  imagem: { flex: 1, backgroundColor: cor.noClaro, overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+  cena: { flex: 1, margin: 24, alignItems: 'center', justifyContent: 'center' },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
   nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
@@ -211,9 +225,10 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
   const atual = PASSOS[passo];
   const { width, height } = useWindowDimensions();
   const largo = Platform.OS === 'web' && ehComputador(width);
-  // O desenho do passo ocupa metade do painel (que cresce com a tela) e nunca
-  // fica menor que no celular.
-  const tamanhoDesenho = Math.max(200, Math.round(Math.min(width - 568, height - 48) * 0.5));
+  // No celular a cena mora numa caixa de altura fixa, encostada embaixo: as três
+  // têm formatos diferentes, e assim o título não pula de lugar de um passo pro
+  // outro. Em tela baixa a caixa encolhe antes do texto.
+  const alturaCena = Math.min(270, Math.round(height * 0.32));
   const voltar = () => (passo === 0 ? onSair() : setPasso((p) => p - 1));
   // Seta de voltar no alto, a mesma do cabeçalho do resto do app (os passos
   // ficam fora da navegação): do primeiro passo volta pra capa (ou pros
@@ -232,8 +247,8 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
           <Text style={[styles.texto, styles.textoLargo]}>{semViuva(atual.texto)}</Text>
           <View style={[styles.rodape, styles.rodapeLargo]}>{rodape()}</View>
         </View>
-        <View style={[estiloCapa.imagem, estiloCapa.imagemLarga, styles.painelDesenho]}>
-          <Desenho nome={atual.desenho} tamanho={tamanhoDesenho} />
+        <View style={[estiloCapa.imagem, estiloCapa.imagemLarga]}>
+          <CenaQueCabe nome={atual.cena} />
         </View>
       </View>
     );
@@ -245,8 +260,8 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
     <View style={[styles.container, { paddingTop: 12 + insets.top, paddingBottom: 32 + insets.bottom }]}>
       {botaoVoltar}
       <View style={styles.conteudo}>
-        <View style={styles.desenho}>
-          <Desenho nome={atual.desenho} tamanho={200} />
+        <View style={[styles.desenho, { height: alturaCena }]}>
+          <Cena nome={atual.cena} largura={Math.min(width - 48, 342)} altura={alturaCena} />
         </View>
         <Text style={styles.titulo}>{tituloDoPasso(atual.titulo)}</Text>
         <Text style={styles.texto}>{semViuva(atual.texto)}</Text>
@@ -296,7 +311,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel, paddingHorizontal: 24 },
   voltar: { alignSelf: 'flex-start', marginLeft: -18 },
   conteudo: { flex: 1, justifyContent: 'center', gap: 14 },
-  desenho: { marginLeft: -10, marginBottom: 6 },
+  desenho: { justifyContent: 'flex-end', marginBottom: 10 },
   titulo: { fontSize: 30, lineHeight: 33, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5 },
   texto: { fontSize: 16, lineHeight: 24, fontFamily: fonte.regular, color: cor.tinta2, maxWidth: 340 },
   rodape: { gap: 12 },
@@ -304,12 +319,12 @@ const styles = StyleSheet.create({
   pontosTexto: { marginLeft: 4, fontSize: 13, lineHeight: 16, fontFamily: fonte.regular, color: cor.fraco },
   ponto: { width: 6, height: 6, borderRadius: 3, backgroundColor: cor.linha },
   pontoAtivo: { width: 18, backgroundColor: cor.no },
-  botao: botaoPadrao,
+  // Mesma altura do Começar do último passo: com 48 o texto subia 2 px ali.
+  botao: { ...botaoPadrao, minHeight: 52 },
   botaoTexto: botaoPadraoTexto,
   pular: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   pularTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
   // Computador (ver o comentário de "Como funciona").
   textoLargo: { marginTop: 14 },
   rodapeLargo: { marginTop: 32, maxWidth: 400 },
-  painelDesenho: { alignItems: 'center', justifyContent: 'center' },
 });

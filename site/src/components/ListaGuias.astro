@@ -2,7 +2,7 @@
 import type { GuiaSite } from "../data/tipos";
 import { categoriaPorSlug } from "../data/categorias";
 import { dataBR } from "../data/tipos";
-import { iconeSvg } from "../data/icones";
+import { simbolosDe, usoDe } from "../data/icones";
 import { camposDeBusca } from "../lib/textoBusca";
 import { tira } from "../lib/busca.js";
 interface Props { lista: GuiaSite[]; semCategoria?: boolean }
@@ -10,15 +10,17 @@ const { lista, semCategoria = false } = Astro.props;
 // Lista longa mostra o item curto (item 13 do checklist, 04/12/2026): no cartão, só a primeira frase do resumo; o resumo
 // inteiro abre no guia e continua no data-busca, então o filtro acha a mesma coisa. O data-busca sai dos mesmos campos
 // da busca do cabeçalho (lib/textoBusca.ts, 21/12/2026), pra o "Ver os N guias" do painel bater com esta lista
+const prefixo = `i-${semCategoria ? lista[0]?.categoria : "lista"}`;
 const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ"(]|$)/)?.[0] ?? t;
 const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`${c.t} ${c.c} ${c.r} ${c.k}`); };
 ---
+<svg class="lg-simbolos" width="0" height="0" aria-hidden="true" focusable="false" set:html={simbolosDe(lista.map((g) => g.tema), prefixo)} />
 <ul class="lg" role="list">
   {lista.map((g) => (
     <li data-busca={textoBusca(g)}>
       <a href={`/guias/${g.slug}`}>
         <span class="lg-cab">
-          <span class="lg-i" set:html={iconeSvg(g.tema)} />
+          <span class="lg-i" set:html={usoDe(g.tema, prefixo)} />
           <span class="lg-tt">
             {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
             <span class="lg-t">{g.pergunta}</span>
@@ -31,6 +33,7 @@ const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`$
   ))}
 </ul>
 <style>
+.lg-simbolos{position:absolute}
 .lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px 26px;border:1px solid var(--linha);border-radius:20px;text-decoration:none;color:var(--tinta);transition:border-color .2s, background .2s}
 .lg a:hover{border-color:var(--no);background:var(--card)}

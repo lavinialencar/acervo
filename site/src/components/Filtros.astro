@@ -1,28 +1,15 @@
 ---
-// Filtros do traço seco (técnica vinda dos guias da Cafuaçu): tremida e grão só nas ilustrações.
+// Filtro do traço seco (técnica vinda dos guias da Cafuaçu): tremida e grão nos ícones pequenos de interface e no
+// marcador numerado. Os desenhos não usam mais filtro (24/12/2026, DECISOES.md parte 136).
 // Linha de interface (linha do tempo, nós, divisores) é reta, sem filtro: regra dela de 29/11/2026.
 // Uma vez por página.
 ---
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <filter id="seco" x="-14%" y="-14%" width="128%" height="128%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.020" numOctaves="3" seed="29" result="r1"/>
-    <feDisplacementMap in="SourceGraphic" in2="r1" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="torto"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="47" result="grao"/>
-    <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.26" result="m"/>
-    <feComposite in="torto" in2="m" operator="in"/>
-  </filter>
   <filter id="seco-fino" x="-14%" y="-14%" width="128%" height="128%">
     <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="r1"/>
     <feDisplacementMap in="SourceGraphic" in2="r1" scale="3" xChannelSelector="R" yChannelSelector="G" result="torto"/>
     <feTurbulence type="fractalNoise" baseFrequency="0.48" numOctaves="4" seed="53" result="grao"/>
     <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.35 -0.1" result="m"/>
     <feComposite in="torto" in2="m" operator="in"/>
-  </filter>
-  <!-- seco-pequeno: desenho de categoria de 400 encolhido pro cabeçalho do grupo em Todos os guias, só a tremida
-       (05/12/2026, DECISOES.md parte 69). O ícone de tema dos cartões de guia (data/icones.ts) usa o seco-fino, o
-       mesmo do marcador numerado, com tremida e grão (correção dela, parte 70); o seco-icone, sem grão, saiu. -->
-  <filter id="seco-pequeno" x="-14%" y="-14%" width="128%" height="128%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.020" numOctaves="3" seed="29" result="r1"/>
-    <feDisplacementMap in="SourceGraphic" in2="r1" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </defs></svg>

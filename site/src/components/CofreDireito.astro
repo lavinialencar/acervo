@@ -178,7 +178,7 @@ const etapas = [
     let tempoId = 0;
     const cadeado = (fecha: boolean) => {
       if (!alca || reduz) return;
-      gsap.to(alca, fecha ? { y: 0, duration: 0.5, ease: "back.out(2.6)", delay: 0.35 } : { y: -4.5, duration: 0.45, ease: "power2.inOut" });
+      gsap.to(alca, fecha ? { y: 0, duration: 0.5, ease: "back.out(2.6)", delay: 0.35 } : { y: -2.2, duration: 0.45, ease: "power2.inOut" });
     };
     function etapa(n: number, estado: "agora" | "feito" | "erro") {
       const li = itens[n - 1];

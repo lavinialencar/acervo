@@ -5,7 +5,7 @@
    começa escondido por aqui; o script do bloco assume, marca data-solto e dá a partida (scripts/entrada.ts). Sem JavaScript,
    com menos movimento, na impressão ou se o script não chegar em 3 s, data-anima não existe e tudo aparece pronto.
    Bloco novo com animação de entrada: a linha dele entra aqui. Só enfeite se esconde, texto nunca. */
-[data-anima] .h-desenho:not([data-solto]) svg{visibility:hidden}
+[data-anima] .h-desenho:not([data-solto]) .folha{visibility:hidden}
 [data-anima] .trecho:not([data-solto]) :is(.an-m,.tr-notas .marcador){visibility:hidden}
 [data-anima] .appb-cel:not([data-solto]){transform:translateY(32px)}
 [data-anima] :is(.appb-cel,.palco):not([data-solto]) :is(.dia,.linha-b){--f:0}

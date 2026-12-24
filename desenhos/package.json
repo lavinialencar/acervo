@@ -1,0 +1,13 @@
+{
+  "name": "acervo-desenhos",
+  "private": true,
+  "type": "module",
+  "description": "Fonte única dos desenhos do Acervo (site e app). Só precisa de npm install pra mudar um desenho; o site e o app usam os arquivos já gerados.",
+  "scripts": { "gerar": "node gerar.mjs" },
+  "devDependencies": {
+    "@iconify-json/streamline-freehand-color": "1.2.2",
+    "perfect-freehand": "1.2.3",
+    "svg-path-properties": "2.2.1",
+    "svgpath": "2.7.3"
+  }
+}

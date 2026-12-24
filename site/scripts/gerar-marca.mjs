@@ -5,9 +5,8 @@ import sharp from "sharp";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { simboloConteudo, iconeConteudo, nomeEmCurva, larguraNome, RUBIK, textoEmCurva, carregarFonte, TINTA, NO } from "../src/lib/marca.ts";
 import { desenhoSvg } from "../src/data/desenhos.ts";
+import { CENAS } from "../src/data/cenas.ts";
 
-// mesmos filtros de tremida da imagem de compartilhar (só na ilustração)
-const filtros = `<defs><filter id="seco" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.020" numOctaves="3" seed="29" result="r1"/><feDisplacementMap in="SourceGraphic" in2="r1" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="seco-fino" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="r1"/><feDisplacementMap in="SourceGraphic" in2="r1" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
 
 const PROD = "../docs/design/producao", PUB = "public", APP = "../app/assets";
 mkdirSync(PROD, { recursive: true });
@@ -59,10 +58,10 @@ await png(fundo, `${PROD}/icone-adaptive-background.png`, 512);
 await png(frente, `${APP}/adaptive-icon-foreground.png`, 512);
 await png(fundo, `${APP}/adaptive-icon-background.png`, 512);
 
-// 4. peça da loja (1024 por 500). A imagem padrão de compartilhar do site é a og-site.png (peça 15 do lançamento, 1200 por 630)
+// 4. peça da loja (1024 por 500)
 const INTER = carregarFonte("@fontsource/inter", "inter-latin-400-normal.woff");
 const peca = svgDe(
-  filtros + `${noQuadro(simboloConteudo(56), 56, 88, 84)}<path d="${nomeEmCurva(160, 124, 40)}" fill="${TINTA}"/>` +
+  `${noQuadro(simboloConteudo(56), 56, 88, 84)}<path d="${nomeEmCurva(160, 124, 40)}" fill="${TINTA}"/>` +
   `<path d="${textoEmCurva(RUBIK, "A papelada da vida", 88, 262, 64, -0.02)}" fill="${TINTA}"/>` +
   `<path d="${textoEmCurva(RUBIK, "adulta, em ordem.", 88, 334, 64, -0.02)}" fill="${TINTA}"/>` +
   `<path d="${textoEmCurva(INTER, "Guias grátis, com prazo e fonte oficial.", 88, 404, 24)}" fill="#5B5F68"/>` +
@@ -71,4 +70,18 @@ const peca = svgDe(
   1024, 500, "#FFFFFF");
 await png(peca, `${PROD}/feature-graphic-play.png`, 1024, 500);
 await png(peca, `${PUB}/og.png`, 1024, 500);
+
+// 5. imagem padrão de compartilhar do site (1200 por 630): a peça 15 do lançamento, com a cena do topo da home no lugar
+// do calendário (24/12/2026, DECISOES parte 136). Quem abre o link encontra a mesma pessoa que viu no WhatsApp.
+const { caixa, tinta, cor, folhas } = CENAS.papelada;
+const caminhos = (l) => l.map((d) => `<path d="${d}"/>`).join("");
+const og = svgDe(
+  `<rect x="24" y="24" width="1152" height="582" rx="64" fill="#C8D2EA"/>` +
+  `${noQuadro(simboloConteudo(38), 38, 88, 81)}<path d="${nomeEmCurva(140, 111, 34)}" fill="${TINTA}"/>` +
+  `<path d="${textoEmCurva(RUBIK, "A papelada da vida", 88, 460, 68, -0.02)}" fill="${TINTA}"/>` +
+  `<path d="${textoEmCurva(RUBIK, "adulta, em ordem.", 88, 531, 68, -0.02)}" fill="${TINTA}"/>` +
+  `<rect x="740" y="104" width="384" height="384" rx="48" fill="#FFFFFF"/>` +
+  `<svg x="762" y="156" width="340" height="280" viewBox="0 0 ${caixa[0]} ${caixa[1]}" fill-rule="evenodd"><g fill="${NO}">${caminhos(cor)}</g><g fill="${TINTA}">${caminhos([...tinta, ...folhas])}</g></svg>`,
+  1200, 630, "#FFFFFF");
+await png(og, `${PUB}/og-site.png`, 1200, 630);
 console.log("marca gerada");

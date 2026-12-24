@@ -1486,6 +1486,20 @@ Achado no teste da parte 132: com um cadastro pela metade, deitar o celular volt
 6. **Regra:** no navegador, a largura muda estilo, nunca o que envolve a tela. O teste marca os campos e as listas da página e acusa se um deles for montado de novo, mesmo que a tela pareça igual.
 7. **Testado** com toque e clique de verdade no Helium sem janela: 10 telas pela metade, no celular, no tablet e no computador, girando e voltando (30 de 30; no app antigo, nenhuma passava no celular nem no tablet). A comparação de imagem foi no Chromium puro. **Sem teste** no iPhone e num Android de verdade, com o teclado aberto na hora de girar.
 
+## 24/12/2026, parte 136: o desenho passa a ser de pincel, com gente ("tira muito a cara de IA que ainda tem")
+Ela mandou quatro telas de um app com gente desenhada à mão, duas folhas de ícones de pincel (preto com uma parte em cor) e um quadro de 176 imagens, e pediu pra ir "colocando onde faz sentido".
+1. **O que mudou na regra:** o desenho era linha fina com grão e um ponto azul, só objeto, "nunca gente". Agora é traço de pincel preto, com uma parte pintada de azul, e gente entra em cena. A regra inteira está na seção 8 do `DESIGN.md`.
+2. **Onde entra gente:** topo da home, capa do app, os 3 passos de "Como funciona", Documentos e Pessoas vazios e a página que não existe. **Onde não entra:** ao lado de dado e dentro de guia. Parte de quem abre o Acervo acabou de perder alguém.
+3. **Todos os ícones trocados de uma vez:** os 18 temas dos guias, as categorias, os blocos do app, as abas, o cadeado e a imagem de compartilhar de cada guia. Dois traços na mesma tela pareceriam descuido.
+4. **De onde vêm:** da coleção da própria folha que ela mandou, a Freehand, da Streamline, e da Open Doodles, de Pablo Stanley. As duas são abertas. A coleção não tem carro, vela, chave, urna, sapatinho e mais 16; esses foram desenhados aqui, passados no mesmo pincel. **Descartado:** gerar tudo por IA, que daria um traço diferente a cada imagem.
+5. **Licença da Freehand, conferida:** o repositório oficial da Streamline diz CC BY 4.0; a página de licença gratuita do site deles não põe a Freehand na lista das abertas. O uso daqui cabe nas duas: 28 ícones (o limite da gratuita é 50 por projeto), com crédito e link no README, em `/sobre` e em `desenhos/README.md`.
+6. **Uma fonte só**, em `desenhos/`, grava o mesmo caminho no site e no app. Antes eram dois geradores e dois resultados quase iguais.
+7. **A home não pisca** (parte 133): a pessoa está lá desde a primeira pintura, e só as folhas de papel esperam pra cair.
+8. **Peso:** a home foi de 33 pra cerca de 70 KB na primeira visita. O desenho vai dentro da página de propósito: em arquivo separado, ele apareceria depois.
+9. **Achado no teste da abertura:** em "Prazos", no celular, a primeira tabela aparecia inteira e sumia quando os assuntos se fechavam. Agora eles já nascem fechados. Sem o script, continua tudo aberto.
+10. **Imagem de compartilhar o site:** a pessoa da home entrou no lugar do calendário. A do /app não tem desenho e ficou como estava.
+11. **Não entrou ainda:** cena própria do Acervo, feita pra ele. A coleção mostra gente lendo, no celular e com caixa, mas não alguém num balcão de cartório.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

@@ -47,9 +47,9 @@ const { noGuia = false } = Astro.props as { noGuia?: boolean };
    app logo abaixo; a frase e o botão na largura toda (antes as moedas ficavam soltas em cima do título) */
 @media (max-width:720px){
   .cd{margin-top:80px}
-  .cd-caixa{grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:0;padding:28px 22px}
+  .cd-caixa{grid-template-columns:54px minmax(0,1fr);column-gap:14px;row-gap:0;padding:28px 22px}
   .cd-txt{display:contents}
-  .cd-q{grid-column:1;grid-row:1;width:64px;height:64px;margin:-6px 0}
+  .cd-q{grid-column:1;grid-row:1;width:64px;height:64px;margin:-6px 0 -6px -10px}
   .cd-q :global(svg){width:100%;margin:0}
   .cd h2{grid-column:2;grid-row:1;align-self:center}
   .cd p{grid-column:1/-1;margin:16px 0 22px}
