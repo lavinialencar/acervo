@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { usePreventRemove } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
@@ -75,6 +75,7 @@ interface EstadoDaTela extends Rascunho {
   salvo: boolean;
 }
 
+const SEM_DATA = { dia: '', mes: '', ano: '' };
 const OUTRA_DOSE = 'Outra';
 // O que já se digita: um campo de texto, e nada mais.
 const DE_TEXTO: PerguntaSaude[] = ['nome', 'lote', 'marca', 'local', 'quem', 'reacao', 'comoToma', 'observacao'];
@@ -175,7 +176,6 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
     }));
   }
 
-  const SEM_DATA = { dia: '', mes: '', ano: '' };
   function marcarSemData(qual: 'data' | 'proxima', marcada: boolean) {
     rascunho.mudar((e) => ({
       datas: marcada ? { ...e.datas, [qual]: SEM_DATA } : e.datas,
@@ -262,14 +262,21 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
     const lida = lerData(qual, campos);
     const cheios = campos.ano.length === 4 || estado.faltou;
     return (
-      <DataEmTresCampos
-        valores={campos}
-        aoMudar={(campo, v) => mudarData(qual, { ...campos, [campo]: v })}
-        erro={cheios && !lida.valida ? lida.erro : undefined}
-        campoErrado={lida.campo}
-        rotulo={rotulo}
-        idDoErro={`erro-${qual}`}
-      />
+      <>
+        <DataEmTresCampos
+          valores={campos}
+          aoMudar={(campo, v) => mudarData(qual, { ...campos, [campo]: v })}
+          erro={cheios && !lida.valida ? lida.erro : undefined}
+          campoErrado={lida.campo}
+          rotulo={rotulo}
+          idDoErro={`erro-${qual}`}
+        />
+        {campos.dia || campos.mes || campos.ano ? (
+          <Pressable accessibilityRole="button" style={estilos.limpar} onPress={() => mudarData(qual, SEM_DATA)}>
+            <Text style={estilos.limparTexto}>Tirar a data</Text>
+          </Pressable>
+        ) : null}
+      </>
     );
   }
 
@@ -448,6 +455,8 @@ const estilos = StyleSheet.create({
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 16 },
   caixinha: { marginTop: 10 },
+  limpar: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
+  limparTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
   complemento: { marginTop: 20, gap: 8 },
   rotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   ajuda: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular, marginTop: 10, lineHeight: 18 },

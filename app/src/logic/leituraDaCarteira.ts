@@ -59,7 +59,7 @@ export async function lerCarteira(leitura: RascunhoAberto<LeituraDaCarteira>, pe
   for (const [n, a] of arquivos.entries()) {
     const lido = await lerArquivo(a.id).catch(() => null);
     const r = lido
-      ? await leitor.ler({ nome: a.nome, mime: a.mime, tamanho: a.tamanho, ler: async () => lido.bytes }, lido.bytes, PAGINAS)
+      ? await leitor.ler({ nome: a.nome, mime: a.mime, tamanho: a.tamanho, ler: async () => lido.bytes }, lido.bytes, { paginas: PAGINAS, tabela: true })
       : null;
     // Saiu da tela no meio.
     if (leitura.estado.leitor !== leitor) return;

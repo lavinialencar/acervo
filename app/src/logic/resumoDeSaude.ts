@@ -82,6 +82,9 @@ export function avisoDoResumo(p: Pick<PessoaNaTela, 'perfil'>): string {
 }
 
 const TRACO = '-';
+// Fora da pergunta "Funcionou?", "Em parte" e "Não sei" sozinhos não dizem nada.
+const efeitoNoPapel = (r: RegistroSaude) =>
+  r.efeito === 'em-parte' ? 'Funcionou em parte' : r.efeito === 'nao-sei' ? 'Não sei se funcionou' : rotuloDe(EFEITOS, r.efeito);
 const quando = (d: string | null) => (d ? dataIncompletaBr(d) : 'Sem data');
 const juntar = (...partes: (string | null | false | undefined)[]) => partes.filter(Boolean).join('. ') || TRACO;
 
@@ -104,8 +107,8 @@ export function resumoEmPdf(pessoa: PessoaNaTela, todos: RegistroSaude[], p: Per
         ordenarRemedios(itens).map((r) => [
           r.nome,
           r.comoToma ?? TRACO,
-          juntar(rotuloDe(TOMA_OU_PAROU, r.toma), periodo(r)),
-          juntar(r.continuo && 'Uso contínuo', r.forte && 'Efeito mais forte', motivoDeParar(r), rotuloDe(EFEITOS, r.efeito), r.observacao),
+          [rotuloDe(TOMA_OU_PAROU, r.toma), periodo(r)].filter(Boolean).join(', ') || TRACO,
+          juntar(r.continuo && 'Uso contínuo', r.forte && 'Efeito mais forte', motivoDeParar(r), efeitoNoPapel(r), r.observacao),
         ])
       );
     } else if (l.tipo === 'vacina') {

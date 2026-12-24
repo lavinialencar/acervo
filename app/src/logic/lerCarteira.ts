@@ -77,7 +77,7 @@ function datas(linha: Palavra[], hoje: Date): { iso: string; palavras: Palavra[]
 
 function lerDose(linha: string): string | null {
   const t = semAcento(linha);
-  if (/\bdose unica\b|\bunica\b/.test(t)) return 'Dose única';
+  if (/\bdose\s*unica\b|\bunica\b/.test(t)) return 'Dose única';
   if (/\breforco\b/.test(t)) return 'Reforço';
   const m = /\b([1-9])\s*[aªº°.]*\s*dose\b|\bd([1-9])\b|\bdose\s*([1-9])\b/.exec(t);
   const n = m ? Number(m[1] ?? m[2] ?? m[3]) : 0;
@@ -86,15 +86,18 @@ function lerDose(linha: string): string | null {
 
 const pareceLote = (t: string) => /^[A-Za-z0-9/-]{4,}$/.test(t) && /\d/.test(t) && !/^\d{1,2}[/.-]\d{1,2}/.test(t);
 
+// O leitor de foto deixa aspas e risco de fio grudados na palavra.
+const semSujeira = (t: string | undefined) => (t ?? '').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
+
 function lerLote(linha: Palavra[], colunas: Coluna[] | null): string | null {
   const i = linha.findIndex((p) => /^lote\b/.test(limpa(p.t)));
   if (i >= 0) {
     const junto = /^lote[:.\s]*(.+)$/i.exec(linha[i].t)?.[1];
-    const valor = [junto, linha[i + 1]?.t].find((t) => t && pareceLote(t.replace(/[,;.]$/, '')));
-    if (valor) return valor.replace(/[,;.]$/, '');
+    const valor = [junto, linha[i + 1]?.t].map(semSujeira).find(pareceLote);
+    if (valor) return valor;
   }
   if (!colunas?.some((c) => c.qual === 'lote')) return null;
-  return naColuna(linha, colunas, 'lote').map((p) => p.t).find(pareceLote) ?? null;
+  return naColuna(linha, colunas, 'lote').map((p) => semSujeira(p.t)).find(pareceLote) ?? null;
 }
 
 const SEM_NOME = /^(dose|unica|reforco|lote|data|vacina|aplicacao|aplicada|em|[1-9][aªº°]?|d[1-9])$/;
@@ -103,7 +106,8 @@ const conhecida = (t: string) => VACINAS.some((v) => ` ${limpa(t)} `.includes(` 
 
 function lerNome(linha: Palavra[], daData: Palavra[], lote: string | null, colunas: Coluna[] | null, antes: Palavra[] | undefined): string {
   const livres = (l: Palavra[]) => l.filter((p) => !daData.includes(p) && !SEM_NOME.test(limpa(p.t)) && !(lote && p.t.includes(lote)));
-  const escrito = (l: Palavra[]) => l.map((p) => p.t).join(' ').replace(/^[\s:;,.-]+|[\s:;,.-]+$/g, '');
+  // O leitor de foto troca o zero de V10 pela letra O.
+  const escrito = (l: Palavra[]) => l.map((p) => p.t.replace(/^v1o$/i, 'V10')).join(' ').replace(/^[^\p{L}\d]+|[^\p{L}\d)]+$/gu, '');
   if (colunas) {
     const naDele = escrito(livres(naColuna(linha, colunas, 'nome')));
     if (temLetra(naDele)) return naDele;

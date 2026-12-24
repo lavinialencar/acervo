@@ -47,6 +47,21 @@ describe('doses lidas da carteira', () => {
     expect(JSON.stringify(doses)).not.toContain('2027-');
   });
 
+  it('sujeira da foto não entra no nome nem no lote', () => {
+    const doses = dosesDaLeitura(
+      [
+        linha([0, 'Vacina'], [200, 'Dose'], [280, 'Data'], [380, 'Lote']),
+        linha([0, '\u201cInfluenza Trivalente'], [200, 'DoseÚnica'], [280, '05/05/2025'], [380, '\u2014FL7789']),
+        linha([0, 'V1O'], [200, '\u201c1ºDose'], [280, '06/05/2025'], [380, '\u201cVT998|']),
+      ],
+      { hoje }
+    );
+    expect(doses.map((d) => [d.nome, d.dose, d.lote])).toEqual([
+      ['Influenza Trivalente', 'Dose única', 'FL7789'],
+      ['V10', '1ª dose', 'VT998'],
+    ]);
+  });
+
   it('nome na linha de cima, e sem nome quando não dá pra saber', () => {
     expect(dosesDaLeitura([linha([0, 'BCG']), linha([0, '01/02/2019'])], { hoje })[0].nome).toBe('BCG');
     expect(dosesDaLeitura([linha([0, 'Rua das Flores']), linha([0, '01/02/2019'])], { hoje })[0].nome).toBe('');

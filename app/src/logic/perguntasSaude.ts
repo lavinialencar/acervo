@@ -221,7 +221,7 @@ export function oQueFalta(p: PerguntaSaude, r: Rascunho, hoje: Date = new Date()
   if (p === 'nome') return r.resp.nome.trim() ? null : 'Escreva o nome.';
   if (p === 'reacaoDe') return r.resp.reacaoDe ? null : 'Escolha uma das opções.';
   if (p !== 'data' && p !== 'fim' && p !== 'proxima') return null;
-  if (!lerData(p, r.datas[p], hoje).valida) return 'Confira a data, ou deixe em branco.';
+  if (!lerData(p, r.datas[p], hoje).valida) return 'Confira a data, ou toque em "Tirar a data".';
   const entre = erroEntreDatas(respostasDe(r, hoje));
   if (entre === 'fim' && r.resp.toma === 'parou') return 'Confira as datas: parou antes de começar.';
   if (entre === 'proxima' && p !== 'fim') return 'Confira as datas: a próxima é antes desta dose.';

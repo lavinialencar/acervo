@@ -34,8 +34,8 @@ export interface ArquivoDoLote {
 
 export interface Leitor {
   // Nunca falha por causa de um arquivo: o que deu errado vem em `falta`. Do PDF, só as primeiras páginas: duas, se
-  // ninguém disser.
-  ler: (arquivo: ArquivoDoLote, bytes: Uint8Array, paginas?: number) => Promise<Leitura>;
+  // ninguém disser. `tabela` tira os fios e a sombra da foto antes de ler (semFios.ts).
+  ler: (arquivo: ArquivoDoLote, bytes: Uint8Array, opcoes?: { paginas?: number; tabela?: boolean }) => Promise<Leitura>;
   // Para no meio e solta a memória. Quem estava lendo recebe `sem-leitor`.
   fechar: () => void;
 }
