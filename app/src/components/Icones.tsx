@@ -3,8 +3,6 @@
 
 import React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
-import { Desenho } from './Desenhos';
-import type { NomeDesenho } from './desenhosGerados';
 
 // Ícones com traço à mão (DESIGN.md, seções 7 e 8). No site o tremor vem do
 // filtro `ico` (feTurbulence + feDisplacementMap, deslocamento 1,3 numa grade
@@ -43,21 +41,6 @@ function desenho(caminhos: string[], tracoPadrao = 1.9) {
     );
   };
 }
-
-// Abas (parte 136, 24/12/2026): os mesmos desenhos de pincel do resto do app,
-// numa cor só, porque ali a cor já diz qual aba está aberta. Ficha é o coração
-// com a linha de batimento: nunca o + num círculo, que se confundia com o botão
-// de criar, e nunca o coração sozinho, que se lê como "favoritos".
-function aba(nome: NomeDesenho) {
-  return function IconeDaAba({ corTraco, tamanho = 26 }: { corTraco: string; tamanho?: number }) {
-    return <Desenho nome={nome} tamanho={tamanho} corTraco={corTraco} corNo={corTraco} />;
-  };
-}
-export const IconeCentral = aba('casa');
-export const IconeGuias = aba('livro');
-export const IconeFicha = aba('ficha');
-export const IconeAcervo = aba('gaveta');
-export const IconeAjustes = aba('ajustes');
 
 // Sync: duas setas em volta. A aba de hoje chama Ajustes (decisão de
 // 24/11/2026, sincronização mora dentro dela); este fica pronto caso a aba

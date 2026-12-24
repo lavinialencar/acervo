@@ -122,8 +122,7 @@ const NO_APP = {
     'casa', 'calendario', 'maleta', 'pasta', 'documento', 'caixaAberta', 'lupa', 'lixeira', 'celular', 'alerta', 'aparelho', 'sapatinho', 'flor', 'carro',
     // temas dos guias que ainda não estão acima
     'mamadeira', 'urso', 'aliancas', 'moedas', 'martelo', 'vela', 'chave', 'recibo', 'cofrinho', 'bengala', 'calculadora', 'identidade', 'estetoscopio', 'volante', 'triangulo', 'sacola',
-    // abas
-    'gaveta', 'livro', 'ficha', 'ajustes',
+    'livro',
   ],
   cenas: ['papelada', 'celular', 'leitura', 'guardar', 'bicho'],
 };
