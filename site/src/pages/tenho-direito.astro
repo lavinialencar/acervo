@@ -282,6 +282,7 @@ const leis = [
 
 <script>
   import { gsap } from "gsap";
+  import { podeAnimar, solta } from "../scripts/entrada";
   import { avaliar, validar, type Respostas, type Avaliacao } from "../lib/tenho-direito/motor";
   import regras from "../lib/tenho-direito/regras.json";
 
@@ -293,7 +294,8 @@ const leis = [
 
   // Topo: as linhas entre os benefícios do celular se desenham e, de 1000 px pra cima, um fio sai do celular até cada lei
   const cel = document.querySelector<HTMLElement>(".cel-tela");
-  if (cel && !reduz) {
+  if (cel && podeAnimar()) {
+    const palco = cel.closest(".palco");
     const linhas = [...cel.querySelectorAll<HTMLElement>(".linha-b")];
     const fios = [...document.querySelectorAll<HTMLElement>(".palco .fio")].filter((f) => f.offsetWidth > 0);
     const nos = [...document.querySelectorAll<HTMLElement>(".palco .no-av")].filter((n) => n.offsetWidth > 0);
@@ -303,20 +305,25 @@ const leis = [
       gsap.set(nos, { clearProps: "transform,opacity,visibility" });
       window.removeEventListener("beforeprint", pronto);
     };
+    // os valores de partida entram na hora, antes do solta(): o fromTo da linha do tempo só escreve no quadro seguinte
+    gsap.set(linhas, { "--f": 0 });
+    if (nos.length) gsap.set(nos, { y: -10, scale: 0.6, autoAlpha: 0 });
+    if (fios.length) gsap.set(fios, { "--g": 0 });
     const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
-    tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.6, stagger: 0.14 });
+    tl.to(linhas, { "--f": 1, duration: 0.6, stagger: 0.14 });
     if (fios.length) {
       tl.addLabel("fios", "-=0.2");
-      tl.fromTo(fios, { "--g": 0 }, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
-      nos.forEach((n, i) => tl.fromTo(n, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
+      tl.to(fios, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
+      nos.forEach((n, i) => tl.to(n, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
     }
     const pronto = () => { tl.progress(1).kill(); fim(); };
     window.addEventListener("beforeprint", pronto);
+    solta(palco);
   }
 
   // Como funciona: a linha liga os 3 passos e cada marcador pousa quando ela chega nele. Toca uma vez, a 60% da tela.
   const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
-  if (ol && !reduz && "IntersectionObserver" in window && ol.getBoundingClientRect().bottom >= 0) {
+  if (ol && podeAnimar() && ol.getBoundingClientRect().bottom >= 0) {
     const itens = [...ol.querySelectorAll<HTMLLIElement>(":scope > li")];
     const marcas = itens.map((li) => li.querySelector<HTMLElement>(".marcador")!).filter(Boolean);
     const largo = window.matchMedia("(min-width: 900px)").matches;
@@ -349,6 +356,7 @@ const leis = [
     io.observe(ol);
     window.addEventListener("beforeprint", pronto);
   }
+  solta(ol);
 
   // ---------- A conta, no aparelho ----------
   const form = document.getElementById("td-form") as HTMLFormElement;

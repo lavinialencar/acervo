@@ -54,13 +54,13 @@ const { noGuia = false } = Astro.props;
 </style>
 <script>
   // As linhas entre os dias da tela se desenham uma vez, quando o bloco entra na tela, como no topo da página do app.
-  // Bloco já visível ao abrir, impressão ou menos movimento: a tela aparece pronta (--f vale 1 sem o script).
+  // O ponto de partida (32 px abaixo, sem as linhas) vem do styles/entrada.css, desde a primeira pintura. Página aberta já
+  // abaixo do bloco, impressão ou menos movimento: a tela aparece pronta (--f vale 1 sem o script).
   import { gsap } from "gsap";
+  import { podeAnimar, solta } from "../scripts/entrada";
   const cel = document.querySelector<HTMLElement>(".appb-cel");
-  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (cel && !reduz && cel.getBoundingClientRect().top > window.innerHeight) {
+  if (cel && podeAnimar() && cel.getBoundingClientRect().bottom >= 0) {
     const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
-    // o ponto de partida vale já na carga, com o bloco fora da tela: posto na hora de tocar, a tela aparecia e pulava
     gsap.set(cel, { y: 32 });
     linhas.forEach((l) => l.style.setProperty("--f", "0"));
     let tl: gsap.core.Timeline | null = null;
@@ -80,4 +80,5 @@ const { noGuia = false } = Astro.props;
     olho.observe(cel);
     window.addEventListener("beforeprint", pronto);
   }
+  solta(cel);
 </script>

@@ -2,6 +2,7 @@
 // lista de documentos que lembra o que foi marcado, imprimir, e a assinatura da marca na
 // linha do tempo (GSAP). Tudo funciona sem animação; o GSAP só entra se houver movimento.
 import { gsap } from "gsap";
+import { podeAnimar, solta } from "./entrada";
 
 const guarda = {
   ler(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -195,14 +196,14 @@ function lista(slug: string) {
 // A assinatura da marca na linha do tempo (escolha dela em 04/12/2026, "Troca pela assinatura"; DESIGN.md seção 9; vertical
 // desde 23/12/2026): o traço desce do primeiro prazo ao último e o ponto azul pousa quando o traço chega nele, com as curvas
 // e o gatilho do início (power2.inOut no traço, back.out(2.6) no pouso, um IntersectionObserver só, sem o ScrollTrigger). O
-// texto nasce no lugar; só o enfeite (aria-hidden) espera a vez. O eixo mora no CSS: aqui só se esconde e se anima
-// transform/opacity.
+// texto nasce no lugar; só o enfeite (aria-hidden) espera a vez, escondido pelo styles/entrada.css desde a primeira pintura.
+// O eixo mora no CSS: aqui só se anima transform/opacity.
 function movimento() {
   const trilho = document.querySelector<HTMLElement>(".trilho");
-  // menos movimento pedido: nada se esconde
-  if (!trilho || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // menos movimento pedido, ou o script chegou tarde e o eixo já apareceu: nada se esconde
+  if (!trilho || !podeAnimar()) return;
   // guia aberto já rolado abaixo dos prazos (link direto pra uma seção): fica tudo pronto
-  if (trilho.getBoundingClientRect().bottom < 0) return;
+  if (trilho.getBoundingClientRect().bottom < 0) return solta(trilho);
 
   const pontos = [...trilho.querySelectorAll<HTMLElement>(".eixo-pt")];
   const linhas = [...trilho.querySelectorAll<HTMLElement>(".eixo-tr")];
@@ -251,6 +252,7 @@ function movimento() {
 
   gsap.set(pontos, { y: -10, scale: 0.6, autoAlpha: 0 });
   gsap.set(linhas, { scaleY: 0 });
+  solta(trilho);
   // Toca uma vez, quando o trilho chega a 60% da altura da tela. Se ele entra por cima (voltando a rolagem) ou já está
   // acima da tela, aparece pronto, sem tocar.
   olho = new IntersectionObserver((vistos) => {
