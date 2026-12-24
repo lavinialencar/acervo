@@ -155,6 +155,31 @@ describe('a cópia que abre sem o Acervo', () => {
     expect(lidos).toHaveLength(4);
   });
 
+  it('o tamanho anotado errado no banco não estraga a volta', async () => {
+    const { a } = await familia();
+    const copia = await a.copia.montarCopia(new Date(), undefined, { semBytes: true });
+    const [f1, f2] = copia.documentos.flatMap((d) => d.arquivos);
+    f1.tamanho = 999_999;
+    delete f2.tamanho;
+    const pedacos: string[] = [];
+    await escreverPagina(copia, {}, a.copia.lerBase64, (t) => pedacos.push(t));
+    const b = aparelho();
+    await b.copia.aplicarCopia(pedacos.join(''));
+    for (const f of [f1, f2]) expect((await b.docs.lerArquivo(f.id))!.bytes).toEqual((await a.docs.lerArquivo(f.id))!.bytes);
+  });
+
+  it('arquivo vazio e documento de um perfil que sumiu também voltam', async () => {
+    const a = aparelho();
+    const id = await a.docs.salvarDocumento({ nome: 'Recibo', tipoDocumento: 'Outro', donoId: 'perfil-que-sumiu' });
+    const arquivo = await a.docs.anexarArquivo(id, { nome: 'vazio.pdf', mime: 'application/pdf', bytes: new Uint8Array(0) });
+    const copia = await a.copia.montarCopia(new Date(), undefined, { semBytes: true });
+    const pedacos: string[] = [];
+    await escreverPagina(copia, {}, a.copia.lerBase64, (t) => pedacos.push(t));
+    const b = aparelho();
+    expect((await b.copia.aplicarCopia(pedacos.join(''))).documentos).toBe(1);
+    expect((await b.docs.lerArquivo(arquivo))!.bytes).toHaveLength(0);
+  });
+
   it('mostra data, nunca conta de dias nem idade, e a validade uma vez só', async () => {
     const { a } = await familia();
     const { tela } = partes(await montarPagina(await a.copia.montarCopia(new Date(2026, 11, 24))));

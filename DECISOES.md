@@ -1446,8 +1446,8 @@ Fecha a fase 1 do arquivo da vida (item 14 da parte 129): ninguém fica preso ao
 5. **A ficha de emergência continua de fora**, e a página avisa.
 6. **Tudo o que se lê já está escrito na página;** o único código dela serve pra baixar PDF. Nada sai pra internet, e a regra da página proíbe (Content-Security-Policy). Nome com código dentro aparece como nome.
 7. **Data, nunca "vence em 12 dias" nem "4 anos":** o arquivo fica guardado, e a conta de hoje estaria errada amanhã.
-8. **Arquivo cortado é recusado antes de gravar qualquer coisa**, com o que fazer.
-9. **Cópia grande:** a primeira versão derrubava a página com 280 MB de fotos. Agora o arquivo é escrito e lido uma foto de cada vez. Medido no computador: 630 MB saíram em 5 s e voltaram em 34 s. No celular de verdade, **sem teste**.
+8. **Arquivo cortado é recusado antes de gravar qualquer coisa**, com o que fazer. O tamanho de cada foto anotado na página é o do que foi escrito, não o que o banco diz.
+9. **Cópia grande:** a primeira versão derrubava a página com 280 MB de fotos. No navegador, o arquivo agora é escrito e lido uma foto de cada vez. Medido no computador: 630 MB saíram em 5 s e voltaram em 34 s. No celular de verdade, **sem teste**. No app de loja, que ainda não saiu, o arquivo é montado e lido inteiro na memória: a resolver antes de publicar nas lojas.
 10. **Testado** com clique e toque de verdade, no celular e no computador simulados (94 checagens): ida e volta byte a byte, a página aberta sem código e sem internet, PDF de 12 MB, a página salva de novo pelo navegador e as larguras de 320 a 1440 px. **Sem teste** no Safari do iPhone e num Android de verdade; que a prévia de arquivos do iPhone não roda código vem de relato, não de teste nosso.
 
 ## Decisões abertas

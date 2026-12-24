@@ -140,7 +140,7 @@ function quemEh(p: PessoaNaCopia): string {
 function topoDaPessoa(p: PessoaNaCopia, titulo: 'h1' | 'h2'): string {
   const rosto =
     p.foto && APARECEM_NA_PAGINA.includes(p.foto.mime)
-      ? `<img class="rosto" ${MARCA_DO_ARQUIVO}${seguro(p.foto.id)}" src="data:${p.foto.mime};base64,${VAGA}${p.foto.id}${VAGA}" alt="">`
+      ? `<img class="rosto" ${MARCA_DO_ARQUIVO}${seguro(p.foto.id)}" src="data:${tipoSeguro(p.foto.mime)};base64,${VAGA}${p.foto.id}${VAGA}" alt="">`
       : `<div class="rosto" aria-hidden="true">${seguro(inicialDoNome(p.nome))}</div>`;
   const quem = quemEh(p);
   // Foto que o navegador não mostra (HEIC) vira arquivo pra baixar: nada fica de fora.
@@ -246,8 +246,14 @@ ol li::before{content:counter(passo);flex:none;width:26px;height:26px;border-rad
 
 // ---- A página inteira ----
 
-function dadosDoFim(copia: Copia): string {
-  const semBytes = (a: ArquivoNaCopia): ArquivoNaCopia => ({ ...a, base64: '' });
+// O tamanho é o do que foi escrito, não o que o banco diz: é por ele que a
+// importação acha onde cada foto termina.
+function dadosDoFim(copia: Copia, tamanhos: Map<string, number>): string {
+  const semBytes = (a: ArquivoNaCopia): ArquivoNaCopia => {
+    const tamanho = tamanhos.get(a.id);
+    if (tamanho === undefined) throw new Error('Um arquivo ficou de fora da cópia. Tente de novo.');
+    return { ...a, tamanho, base64: '' };
+  };
   const dados: Copia = {
     ...copia,
     pessoas: copia.pessoas.map((p) => ({ ...p, foto: p.foto ? semBytes(p.foto) : null })),
@@ -256,6 +262,7 @@ function dadosDoFim(copia: Copia): string {
   return JSON.stringify(dados).replace(/[<\u0080-\uffff]/g, (l) => `\\u${l.charCodeAt(0).toString(16).padStart(4, '0')}`);
 }
 
+const tamanhoDe = (base64: string) => (base64.length / 4) * 3 - (/=*$/.exec(base64)?.[0].length ?? 0);
 const semAcentoPorDentro = (html: string) => html.replace(/[^\0-\x7f]/gu, (l) => `&#${l.codePointAt(0)};`);
 
 // Com `soDe`, a página de uma pessoa só; sem, a da família inteira, com a lista de
@@ -296,7 +303,7 @@ function montarPagina(copia: Copia, { soDe, fontes = '' }: { soDe?: string; font
   }
 
   const temParaBaixar = corpo.includes('class="botao"');
-  const pagina =
+  return (
     '<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8">' +
     CARA +
     `<meta http-equiv="Content-Security-Policy" content="${REGRA}">` +
@@ -307,8 +314,8 @@ function montarPagina(copia: Copia, { soDe, fontes = '' }: { soDe?: string; font
     (temParaBaixar ? '<p class="aviso">Pra baixar os PDFs, abra este arquivo num&nbsp;navegador.</p>' : '') +
     corpo +
     sobreOArquivo() +
-    '</main>';
-  return `${semAcentoPorDentro(pagina)}${ABRE_DADOS}${dadosDoFim(copia)}${FECHA_DADOS}</body></html>\n`;
+    '</main>'
+  );
 }
 
 export async function escreverPagina(
@@ -319,5 +326,15 @@ export async function escreverPagina(
 ): Promise<void> {
   // Pedaço par é página, ímpar é o id do arquivo que entra ali.
   const pedacos = montarPagina(copia, opcoes).split(VAGA);
-  for (let i = 0; i < pedacos.length; i++) escrever(i % 2 === 0 ? pedacos[i] : await lerBase64(pedacos[i]));
+  const tamanhos = new Map<string, number>();
+  for (let i = 0; i < pedacos.length; i++) {
+    if (i % 2 === 0) {
+      escrever(semAcentoPorDentro(pedacos[i]));
+      continue;
+    }
+    const base64 = await lerBase64(pedacos[i]);
+    tamanhos.set(pedacos[i], tamanhoDe(base64));
+    escrever(base64);
+  }
+  escrever(`${ABRE_DADOS}${dadosDoFim(copia, tamanhos)}${FECHA_DADOS}</body></html>\n`);
 }
