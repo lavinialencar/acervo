@@ -16,7 +16,7 @@ import { exportarDados } from '../logic/exportarDados';
 import { NO_COMPUTADOR, aoMudarInstalacao, jeitoDeInstalar, pedirInstalacao, passosDaTelaDeInicio, rotuloDeInstalar } from '../logic/telaDeInicio';
 import { textoCopiaImportada, textoCopiaPronta } from '../logic/resumoCopia';
 import { aplicarCopia } from '../logic/copia';
-import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
+import { escolherCopia } from '../logic/escolherArquivo';
 import { atualizarAvisos } from '../avisos';
 import { ComoFunciona } from './OnboardingScreen';
 import { ColunaDaFaixa } from '../components/ColunaDaFaixa';
@@ -68,6 +68,7 @@ function ComoFuncionaPorCima({ visivel, aoFechar }: { visivel: boolean; aoFechar
 export function AjustesScreen() {
   const navigation = useNavigation<NavegacaoAba<'Ajustes'>>();
   const [exportando, setExportando] = useState(false);
+  const [importando, setImportando] = useState(false);
   const [ultimaCopia, setUltimaCopia] = useState<string | null>(null);
   const [contagem, setContagem] = useState({ pessoas: 0, prazos: 0, documentos: 0, noCalendario: 0 });
   const [vendoComoFunciona, setVendoComoFunciona] = useState(false);
@@ -121,15 +122,19 @@ export function AjustesScreen() {
   }
 
   async function importar() {
+    if (importando) return;
     try {
-      const texto = await escolherArquivoDeTexto();
-      if (texto == null) return;
-      const r = await aplicarCopia(texto);
+      const copia = await escolherCopia();
+      if (!copia) return;
+      setImportando(true);
+      const r = await aplicarCopia(copia);
       await atualizarAvisos();
       await carregar();
       alerta('Cópia importada', textoCopiaImportada({ pessoas: r.pessoas, prazos: r.pendencias, documentos: r.documentos }));
     } catch (e) {
       alerta('Não deu pra importar', (e as Error).message);
+    } finally {
+      setImportando(false);
     }
   }
 
@@ -210,12 +215,12 @@ export function AjustesScreen() {
         />
       </Grupo>
 
-      <TituloDeGrupo titulo="Seus dados" frase="A cópia é um arquivo seu. Guarde onde quiser." />
+      <TituloDeGrupo titulo="Seus dados" frase="A cópia abre em qualquer navegador, mesmo sem o Acervo." />
       <Grupo>
         <Linha
           primeira
           icone={<Desenho nome="pasta" tamanho={30} />}
-          titulo="Importar uma cópia"
+          titulo={importando ? 'Importando…' : 'Importar uma cópia'}
           frase="Traz de volta pessoas, prazos e documentos"
           aoTocar={importar}
           indicador="nenhum"

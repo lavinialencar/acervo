@@ -6,7 +6,7 @@ import { base64ParaBytes, bytesParaBase64 } from './base64';
 
 describe('base64', () => {
   it('bate com o Base64 padrão do Node em tamanhos que pedem 0, 1 e 2 sinais de "="', () => {
-    for (const tamanho of [0, 1, 2, 3, 4, 5, 255, 256, 1000]) {
+    for (const tamanho of [0, 1, 2, 3, 4, 5, 255, 256, 1000, 24_576, 100_001]) {
       const bytes = new Uint8Array(tamanho).map((_, i) => (i * 37 + 11) % 256);
       const esperado = Buffer.from(bytes).toString('base64');
       expect(bytesParaBase64(bytes)).toBe(esperado);

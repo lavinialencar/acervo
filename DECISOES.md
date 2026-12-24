@@ -1437,6 +1437,19 @@ Achado na conferência no ar da parte 129. Uns dois minutos depois de publicar, 
 4. **Publicar é `npm run publicar`, em dois passos** (`app/scripts/publicar.mjs`): primeiro os arquivos novos, com a página de antes; depois de um minuto firme, a página nova. Os arquivos da versão anterior ficam por mais uma versão, pra quem está com ela aberta. Descartado: a página tentar de novo sozinha, que não pegaria o arquivo do banco.
 5. **Testado:** o Worker de verdade rodando no Mac (10 checagens), a publicação contra um servidor de mentira (5) e o app aberto com cada arquivo faltando.
 
+## 24/12/2026, parte 131: a cópia abre sem o Acervo, da família ou de uma pessoa só ("Pode seguir")
+Fecha a fase 1 do arquivo da vida (item 14 da parte 129): ninguém fica preso ao app pra ler o que guardou.
+1. **O arquivo é uma página só** (`.html`), com os textos, as fotos e os PDFs dentro. Abre em qualquer navegador, sem internet, e volta pelo "Importar uma cópia". Descartado: um `.zip` com índice e originais, porque no celular a pessoa teria que descompactar antes de ver qualquer coisa.
+2. **"Fazer cópia agora" passa a gerar essa página.** Um tipo de cópia só: a que se guarda por segurança é a mesma que se lê. A cópia em `.json` de antes continua entrando.
+3. **"Exportar perfil"** fica no perfil, entre "Dados do perfil" e "Registrar falecimento", e leva só o que é daquela pessoa ou daquele pet. Não conta como cópia de segurança: "A última foi hoje" fala da família inteira.
+4. **Sem senha, e dito antes e depois:** na linha do perfil, no aviso que aparece quando o arquivo sai e no pé da própria página. Senha na página exigiria um segredo que, perdido, trancaria a única cópia.
+5. **A ficha de emergência continua de fora**, e a página avisa.
+6. **Tudo o que se lê já está escrito na página;** o único código dela serve pra baixar PDF. Nada sai pra internet, e a regra da página proíbe (Content-Security-Policy). Nome com código dentro aparece como nome.
+7. **Data, nunca "vence em 12 dias" nem "4 anos":** o arquivo fica guardado, e a conta de hoje estaria errada amanhã.
+8. **Arquivo cortado é recusado antes de gravar qualquer coisa**, com o que fazer.
+9. **Cópia grande:** a primeira versão derrubava a página com 280 MB de fotos. Agora o arquivo é escrito e lido uma foto de cada vez. Medido no computador: 630 MB saíram em 5 s e voltaram em 34 s. No celular de verdade, **sem teste**.
+10. **Testado** com clique e toque de verdade, no celular e no computador simulados (94 checagens): ida e volta byte a byte, a página aberta sem código e sem internet, PDF de 12 MB, a página salva de novo pelo navegador e as larguras de 320 a 1440 px. **Sem teste** no Safari do iPhone e num Android de verdade; que a prévia de arquivos do iPhone não roda código vem de relato, não de teste nosso.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

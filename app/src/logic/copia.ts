@@ -7,6 +7,9 @@
 // de loja. Leva as pessoas e os pets, os prazos e os documentos com a foto ou o PDF. A ficha de
 // emergência fica de fora de propósito ("nunca sai deste aparelho",
 // DECISOES.md 05/10/2026), mesmo sendo a própria pessoa exportando.
+//
+// Desde 24/12/2026 (parte 131) o arquivo é uma página que abre sem o Acervo
+// (paginaDaCopia.ts e leituraDaCopia.ts); a cópia em .json de antes continua entrando.
 import {
   aplicarPassoFeitoDeFora,
   aplicarPendenciaDoSync,
@@ -18,6 +21,7 @@ import {
 import { aplicarDocumentoDaCopia, lerArquivo, listarDocumentos } from '../db/documentos';
 import { aplicarPessoaDaCopia, DadosPessoa, listarPessoas } from '../db/pessoas';
 import { base64ParaBytes, bytesParaBase64 } from './base64';
+import { abrirCopia, FonteDaCopia, fonteDeTexto } from './leituraDaCopia';
 
 export const FORMATO_COPIA = 'acervo-copia';
 // Versão 3 (01/12/2026): leva também os passos feitos sem prazo do guia
@@ -30,6 +34,8 @@ export interface ArquivoNaCopia {
   id: string;
   nome: string;
   mime: string;
+  // Em bytes, desde 24/12/2026: a importação confere que o arquivo chegou inteiro.
+  tamanho?: number;
   base64: string;
 }
 
@@ -63,26 +69,41 @@ export interface Copia {
   passosFeitos: PassoFeitoRow[];
 }
 
-async function arquivoNaCopia(id: string): Promise<ArquivoNaCopia | null> {
+async function arquivoNaCopia(id: string, semBytes: boolean): Promise<ArquivoNaCopia | null> {
   const lido = await lerArquivo(id);
-  return lido ? { id, nome: lido.nome, mime: lido.mime, base64: bytesParaBase64(lido.bytes) } : null;
+  return lido
+    ? { id, nome: lido.nome, mime: lido.mime, tamanho: lido.bytes.length, base64: semBytes ? '' : bytesParaBase64(lido.bytes) }
+    : null;
+}
+
+export async function lerBase64(id: string): Promise<string> {
+  const lido = await lerArquivo(id);
+  if (!lido) throw new Error('Uma foto ou um PDF não abriu. Tente de novo.');
+  return bytesParaBase64(lido.bytes);
 }
 
 // A cópia inteira ou, com `soDe`, a de uma pessoa só: o perfil dela, os
 // documentos, os prazos e os passos dela, no mesmo formato, que volta pelo mesmo
-// "Importar uma cópia".
-export async function montarCopia(agora: Date = new Date(), soDe?: string): Promise<Copia> {
+// "Importar uma cópia". Com `semBytes`, as fotos e os PDFs ficam no banco e quem
+// escreve o arquivo lê um de cada vez (exportarDados.ts).
+export async function montarCopia(
+  agora: Date = new Date(),
+  soDe?: string,
+  { semBytes = false }: { semBytes?: boolean } = {}
+): Promise<Copia> {
   const pessoas: PessoaNaCopia[] = [];
   for (const { fotoId, ...p } of await listarPessoas()) {
     if (soDe && p.id !== soDe) continue;
-    pessoas.push({ ...p, foto: fotoId ? await arquivoNaCopia(fotoId) : null });
+    pessoas.push({ ...p, foto: fotoId ? await arquivoNaCopia(fotoId, semBytes) : null });
   }
   const documentos: DocumentoNaCopia[] = [];
   for (const d of await listarDocumentos()) {
     if (soDe && d.donoId !== soDe) continue;
     const arquivos: ArquivoNaCopia[] = [];
     for (const a of d.arquivos) {
-      const lido = await arquivoNaCopia(a.id);
+      const lido = semBytes
+        ? { id: a.id, nome: a.nome, mime: a.mime, tamanho: a.tamanho, base64: '' }
+        : await arquivoNaCopia(a.id, false);
       if (lido) arquivos.push(lido);
     }
     documentos.push({
@@ -117,15 +138,13 @@ export interface ResultadoImportacao {
   passosFeitos: number;
 }
 
-// Aceita a cópia atual e a antiga (só pendências, de antes de 29/11/2026).
-// Nada é apagado: o que já está no aparelho e é mais novo que a cópia fica.
-export async function aplicarCopia(texto: string): Promise<ResultadoImportacao> {
-  let dados: Partial<Copia> & { pendencias?: unknown; documentos?: unknown };
-  try {
-    dados = JSON.parse(texto);
-  } catch {
-    throw new Error('Esse arquivo não é uma cópia do Acervo.');
-  }
+// Aceita a página, a cópia em .json e a primeira de todas (só pendências, de
+// antes de 29/11/2026). Nada é apagado: o que já está no aparelho e é mais novo
+// que a cópia fica. Arquivo cortado para aqui, antes de gravar qualquer coisa.
+export async function aplicarCopia(entrada: string | FonteDaCopia): Promise<ResultadoImportacao> {
+  const lida = await abrirCopia(typeof entrada === 'string' ? fonteDeTexto(entrada) : entrada);
+  const dados = lida.dados as (Partial<Copia> & { pendencias?: unknown; documentos?: unknown }) | null;
+  const comBytes = async (a: ArquivoNaCopia) => ({ id: a.id, nome: a.nome, mime: a.mime, bytes: base64ParaBytes(await lida.base64De(a)) });
   if (!dados || !Array.isArray(dados.pendencias)) {
     throw new Error('Esse arquivo não é uma cópia do Acervo.');
   }
@@ -139,18 +158,15 @@ export async function aplicarCopia(texto: string): Promise<ResultadoImportacao> 
   let pessoas = 0;
   for (const p of (Array.isArray(dados.pessoas) ? dados.pessoas : []) as PessoaNaCopia[]) {
     if (!p?.id || !p.nome || !p.atualizado_em) continue;
-    const foto = p.foto ? { id: p.foto.id, nome: p.foto.nome, mime: p.foto.mime, bytes: base64ParaBytes(p.foto.base64) } : null;
-    if (await aplicarPessoaDaCopia(p, foto)) pessoas++;
+    if (await aplicarPessoaDaCopia(p, p.foto ? await comBytes(p.foto) : null)) pessoas++;
   }
   // Documentos antes das pendências: a pendência de validade aponta pro
   // documento (origem_no_id) e precisa achá-lo já gravado.
   let documentos = 0;
   for (const d of (Array.isArray(dados.documentos) ? dados.documentos : []) as DocumentoNaCopia[]) {
-    const gravou = await aplicarDocumentoDaCopia(
-      d,
-      (d.arquivos ?? []).map((a) => ({ id: a.id, nome: a.nome, mime: a.mime, bytes: base64ParaBytes(a.base64) }))
-    );
-    if (gravou) documentos++;
+    const arquivos = [];
+    for (const a of d.arquivos ?? []) arquivos.push(await comBytes(a));
+    if (await aplicarDocumentoDaCopia(d, arquivos)) documentos++;
   }
   let pendencias = 0;
   for (const p of dados.pendencias as PendenciaRow[]) {

@@ -1,36 +1,51 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-// Abre o seletor de arquivo do sistema e devolve o texto do arquivo escolhido
-// (29/11/2026, "Importar uma cópia"). Nada de digitar caminho: no app de loja
-// é o seletor do celular; no web app, o do navegador. Devolve null se a
-// pessoa desistir.
+// Abre o seletor de arquivo do sistema e devolve de onde ler a cópia escolhida
+// (29/11/2026, "Importar uma cópia"; por pedaços no navegador desde 24/12/2026).
+// Nada de digitar caminho: no app de loja é o seletor do celular; no web app, o
+// do navegador. Devolve null se a pessoa desistir.
 import { Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
+import { FonteDaCopia, fonteDeTexto } from './leituraDaCopia';
 
-export async function escolherArquivoDeTexto(): Promise<string | null> {
+function fonteDoNavegador(arquivo: Blob): FonteDaCopia {
+  // Uma letra por byte, qualquer que seja o byte: a posição no texto é a posição
+  // no arquivo, mesmo se o navegador salvou a página de novo com acento.
+  const letras = new TextDecoder('latin1');
+  return {
+    tamanho: arquivo.size,
+    ler: async (inicio, fim) => letras.decode(await arquivo.slice(inicio, fim).arrayBuffer()),
+    texto: () =>
+      arquivo.text().catch(() => {
+        throw new Error('Esse arquivo é grande demais pra este aparelho. Faça uma cópia nova no Acervo e importe a nova.');
+      }),
+  };
+}
+
+export async function escolherCopia(): Promise<FonteDaCopia | null> {
   if (Platform.OS === 'web') {
     const doc = (globalThis as unknown as { document: any }).document;
     return new Promise((resolver) => {
       const campo = doc.createElement('input');
       campo.type = 'file';
-      campo.accept = '.json,application/json';
-      campo.onchange = async () => {
+      campo.accept = '.html,.json,text/html,application/json';
+      campo.onchange = () => {
         const arquivo = campo.files?.[0];
-        resolver(arquivo ? await arquivo.text() : null);
+        resolver(arquivo ? fonteDoNavegador(arquivo) : null);
       };
       campo.oncancel = () => resolver(null);
       campo.click();
     });
   }
   const r = await DocumentPicker.getDocumentAsync({
-    type: ['application/json', 'text/plain', '*/*'],
+    type: ['text/html', 'application/json', 'text/plain', '*/*'],
     copyToCacheDirectory: true,
     multiple: false,
   });
   if (r.canceled || !r.assets?.[0]) return null;
-  return new File(r.assets[0].uri).text();
+  return fonteDeTexto(await new File(r.assets[0].uri).text());
 }
 
 // Área Documentos (29/11/2026): foto ou PDF de um documento, em bytes.
