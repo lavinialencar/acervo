@@ -54,6 +54,8 @@ describe('doses lidas da carteira', () => {
         linha([0, '\u201cInfluenza Trivalente'], [200, 'DoseÚnica'], [280, '05/05/2025'], [380, '\u2014FL7789']),
         linha([0, 'V1O'], [200, '\u201c1ºDose'], [280, '06/05/2025'], [380, '\u201cVT998|']),
         linha([0, 'Í'], [20, 'Febre'], [70, 'Amarela'], [200, 'Reforço'], [280, '07/05/2025'], [380, 'FA3310']),
+        linha([0, 'f'], [20, 'Hepatite'], [90, 'B'], [200, '2ª Dose'], [280, '08/05/2025'], [380, 'HB1002']),
+        linha([0, 'H'], [20, 'influenzae'], [90, 'B'], [200, '1ª Dose'], [280, '09/05/2025'], [380, 'HI1002']),
       ],
       { hoje }
     );
@@ -61,6 +63,8 @@ describe('doses lidas da carteira', () => {
       ['Influenza Trivalente', 'Dose única', 'FL7789'],
       ['V10', '1ª dose', 'VT998'],
       ['Febre Amarela', 'Reforço', 'FA3310'],
+      ['Hepatite B', '2ª dose', 'HB1002'],
+      ['H influenzae B', '1ª dose', 'HI1002'],
     ]);
   });
 
