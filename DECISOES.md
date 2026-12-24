@@ -1429,6 +1429,14 @@ Ela respondeu ao painel de 30 telas com o sim aos 9 números separados: 24, 6, 1
 13. **"Documentos por família" virou "Documentos por tipo"** na aba Acervo e no /app: com a família cadastrada, a palavra passou a dizer outra coisa.
 14. **Falta da fase 1:** exportar por pessoa num arquivo que abre sem o Acervo e volta pelo Importar.
 
+## 24/12/2026, parte 130: publicar o app sem deixar ninguém com a tela em branco
+Achado na conferência no ar da parte 129. Uns dois minutos depois de publicar, o app abriu em branco uma vez, e um minuto depois já abria. O navegador daquela hora não foi examinado; a causa abaixo foi reproduzida no Mac.
+1. **A causa:** a versão nova chega aos servidores da Cloudflare aos poucos. A página nova podia pedir um código que ainda não estava ali, e o servidor devolvia a página do app no lugar dele, com ordem de guardar por um ano. **Naquele navegador o app seguia em branco mesmo recarregando**, até a versão seguinte. Reproduzido com o código, com o trabalhador do banco e com o banco.
+2. **Arquivo que não existe agora dá 404, sem cópia** (`app/worker/arquivos.mjs`). Recarregar resolve. Endereço de página continua abrindo o app em qualquer caminho.
+3. **O Worker passou a rodar também em `/_expo` e `/assets`.** Fora dele, a Cloudflare responde o 404 sozinha e aplica o "guardar por um ano" do `_headers`. Custa mais execuções do Worker por visita nova; fonte, ícone e sw.js seguem fora.
+4. **Publicar é `npm run publicar`, em dois passos** (`app/scripts/publicar.mjs`): primeiro os arquivos novos, com a página de antes; depois de um minuto firme, a página nova. Os arquivos da versão anterior ficam por mais uma versão, pra quem está com ela aberta. Descartado: a página tentar de novo sozinha, que não pegaria o arquivo do banco.
+5. **Testado:** o Worker de verdade rodando no Mac (10 checagens), a publicação contra um servidor de mentira (5) e o app aberto com cada arquivo faltando.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

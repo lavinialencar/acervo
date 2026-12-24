@@ -1,7 +1,8 @@
 // App no navegador (06/12/2026): Worker de arquivos estáticos. Desde 18/12/2026 (DECISOES parte 90) um script
 // pequeno (worker/contador.js) roda na frente da página do app só pra somar aberturas por dia, sem nada da pessoa.
 // A Cloudflare passou a criar projeto novo como Worker (o "pages project create" virou isto).
-// Publicar: npm run build:web && npx wrangler deploy
+// Publicar: npm run publicar (monta e publica em dois passos, scripts/publicar.mjs). Nunca só "wrangler deploy": a
+// página nova chega antes do código dela e o app abre em branco por um ou dois minutos (DECISOES parte 130).
 {
   "name": "acervo-app",
   "main": "worker/contador.js",
@@ -9,10 +10,12 @@
   "assets": {
     "directory": "./dist-web",
     "binding": "ASSETS",
-    // O app tem uma página só; qualquer endereço abre o index.html.
-    "not_found_handling": "single-page-application",
-    // O script só roda na página; código, imagem e fonte saem direto dos arquivos, sem passar por ele.
-    "run_worker_first": ["/*", "!/_expo/*", "!/assets/*", "!/fonts/*", "!/*.png", "!/*.svg", "!/*.webmanifest", "!/robots.txt", "!/sw.js"]
+    // O que não é arquivo cai no Worker (worker/arquivos.mjs): endereço de página abre o app, arquivo que falta dá 404.
+    "not_found_handling": "none",
+    // O script roda na página e nos arquivos que mudam de nome a cada versão (_expo e assets). Tem que rodar neles: se o
+    // endereço está na lista de exceção, a Cloudflare responde o 404 sozinha, com o "guardar por um ano" do _headers.
+    // Fonte, ícone e sw.js têm nome fixo e saem direto dos arquivos.
+    "run_worker_first": ["/*", "!/fonts/*", "!/*.png", "!/*.svg", "!/*.webmanifest", "!/robots.txt", "!/sw.js"]
   },
   // Banco da contagem, o mesmo do site (tabela aberturas_app, criada por worker/aberturas.sql).
   "d1_databases": [{ "binding": "VISITAS", "database_name": "acervo-visitas", "database_id": "efc65563-65e3-498f-a36f-f6dee1d6413b" }],
