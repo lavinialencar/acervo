@@ -2,12 +2,11 @@
 // Moldura de toda página: SEO (Google, Bing e buscadores de IA), fontes e estilo global.
 // A Inter vem numa fonte variável só (um arquivo de 48 KB no lugar de um por peso, 23 KB cada): mesmo desenho, menos
 // bytes e menos pedidos antes do primeiro texto. A @fontsource/inter fica no projeto pras imagens geradas (og.ts).
-import "@fontsource-variable/inter/wght.css";
-// Rubik 400 só nos números grandes de contagem (sem negrito, pedido dela em 04/12/2026): o navegador baixa o arquivo
-// só na página que usa esse peso
-import "@fontsource/rubik/latin-400.css";
-import "@fontsource/rubik/latin-600.css";
+// A letra dos títulos vai dentro do HTML e a do texto é pedida já no <head>: nada troca de letra depois de aparecer.
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import "../styles/fontes.css";
 import "../styles/global.css";
+import "../styles/entrada.css";
 import Topo from "../components/Topo.astro";
 import Filtros from "../components/Filtros.astro";
 import Rodape from "../components/Rodape.astro";
@@ -32,6 +31,10 @@ const og = new URL(imagem, Astro.site).toString();
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {/* antes da primeira pintura: liga o estado de antes das animações (styles/entrada.css). Se os scripts não chegarem em
+      3 s, desliga sozinho e tudo aparece pronto. */}
+  <script is:inline>(function(){var h=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.IntersectionObserver)return;function mostra(){h.removeAttribute("data-anima")}h.setAttribute("data-anima","");setTimeout(mostra,3000);addEventListener("beforeprint",mostra)})()</script>
+  <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
   <title>{titulo}</title>
   <meta name="description" content={descricao} />
   <link rel="canonical" href={url} />
@@ -61,6 +64,8 @@ const og = new URL(imagem, Astro.site).toString();
   <slot name="head" />
 </head>
 <body>
+  {/* a letra dos títulos já veio no HTML: abrir agora, e não quando o primeiro título for desenhado, senão ele falta por um quadro */}
+  <script is:inline>document.fonts&&document.fonts.load("600 1em Rubik")</script>
   <Filtros />
   <a class="pular" href="#conteudo">Pular pro conteúdo</a>
   <Topo />

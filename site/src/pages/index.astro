@@ -1,8 +1,6 @@
 ---
 import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
-// a Rubik 400 só nos números em cartão do "Por que confiar"; o resto do site usa só a 600 (Base.astro)
-import "@fontsource/rubik/latin-400.css";
 import Desenho from "../components/Desenho.astro";
 import BlocoApp from "../components/BlocoApp.astro";
 import ChamadaDireito from "../components/ChamadaDireito.astro";
@@ -154,17 +152,21 @@ const dados = [
 
 <script>
   import { gsap } from "gsap";
-  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  import { podeAnimar, solta } from "../scripts/entrada";
 
   // Topo: a flor se desenha à mão, traço por traço, e o nó azul pousa por último. A outra animação da página é a do
-  // Por que confiar, mais abaixo, com a mesma assinatura.
+  // Por que confiar, mais abaixo, com a mesma assinatura. Até o script chegar, o quadro está vazio (styles/entrada.css): a
+  // flor nunca aparece pronta pra depois sumir e recomeçar.
   const flor = document.querySelector<SVGSVGElement>(".h-desenho svg");
-  if (flor && !reduz) {
+  if (flor && podeAnimar()) {
     const tracos = [...flor.querySelectorAll<SVGGeometryElement>("path, rect, ellipse, line, polyline")];
-    tracos.forEach((t) => { const n = t.getTotalLength(); t.style.strokeDasharray = `${n}`; t.style.strokeDashoffset = `${n}`; });
-    gsap.timeline({ defaults: { ease: "power2.inOut" } })
+    // a folga de 12 esconde a ponta redonda do traço: sem ela, cada traço à espera da vez deixava um pingo no quadro
+    tracos.forEach((t) => { const n = t.getTotalLength(); t.style.strokeDasharray = `${n} ${n + 24}`; t.style.strokeDashoffset = `${n + 12}`; });
+    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } })
       .to(tracos, { strokeDashoffset: 0, duration: 1.1, stagger: 0.18 })
       .fromTo(flor.querySelectorAll("circle"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, ease: "back.out(2.6)" }, "-=0.35");
+    window.addEventListener("beforeprint", () => tl.progress(1));
+    solta(flor.closest(".h-desenho"));
   }
 
   // Campo do topo: a primeira letra abre a busca do site com o texto já escrito (sem JS, vai pra lista filtrada).
@@ -206,7 +208,7 @@ const dados = [
     // vai ser bem a identidade do Acervo"): a assinatura da marca, a linha reta se desenha e o ponto azul pousa. Toca
     // uma vez, quando o bloco chega a 60% da altura da tela. Nenhum texto some, só os fios e os marcadores, que são
     // enfeite (aria-hidden). Quem pede menos movimento vê tudo parado desde o começo.
-    let estado: "espera" | "tocando" | "feito" = reduz ? "feito" : "espera";
+    let estado: "espera" | "tocando" | "feito" = podeAnimar() ? "espera" : "feito";
     let tl: gsap.core.Timeline | null = null;
     const marcadores = [...fig.querySelectorAll<HTMLElement>(".an-m, .tr-notas .marcador")];
 
@@ -287,6 +289,7 @@ const dados = [
       }, { rootMargin: "0px 0px -40% 0px" });
       olho.observe(fig);
     }
+    solta(fig);
 
     // passar o mouse numa nota ou num alvo acende o fio dos dois (ajuda, não é preciso pra entender)
     const acende = (n: string | null) => {
