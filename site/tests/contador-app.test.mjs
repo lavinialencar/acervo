@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import contador from "../../app/worker/contador.js";
 import { abertura, origemDoApp } from "../../app/worker/aberturas.mjs";
+import { servir } from "../../app/worker/arquivos.mjs";
 
 const CHROME = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
 const AGORA = Date.parse("2026-12-18T23:30:00Z"); // 20h30 em Brasília
@@ -55,4 +56,29 @@ test("o Worker devolve a resposta dos arquivos intacta e grava depois, sem derru
   assert.equal(gravados[0][1], "site");
   const semBanco = await contador.fetch(pedido("/"), { ASSETS: { fetch: async () => servido } }, { waitUntil: () => {} });
   assert.equal(semBanco, servido);
+});
+
+test("endereço de página abre o app em qualquer caminho; arquivo que não existe é 404 sem cópia", async () => {
+  const pedidos = [];
+  const assets = {
+    fetch: async (r) => {
+      const c = new URL(r.url).pathname;
+      pedidos.push(c);
+      return c === "/" ? html() : new Response(null, { status: 404 });
+    },
+  };
+  const semModo = (c) => new Request(`https://app.acervodocs.com${c}`);
+  for (const p of [pedido("/"), pedido("/guia/abono?x=1"), pedido("/guia/lei-8.213"), semModo("/guia/abono")]) {
+    const r = await servir(p, assets);
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get("content-type"), /text\/html/);
+  }
+  const script = { "sec-fetch-mode": "no-cors" };
+  for (const p of [pedido("/_expo/static/js/web/index-velho.js", script), pedido("/_expo/static/js/web/index-velho.js"), pedido("/assets/sem-ponto", script), pedido("/nao-existe.png", script), semModo("/nao-existe.png")]) {
+    pedidos.length = 0;
+    const r = await servir(p, assets);
+    assert.equal(r.status, 404);
+    assert.equal(r.headers.get("cache-control"), "no-store");
+    assert.equal(pedidos.length, 1);
+  }
 });

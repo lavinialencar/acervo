@@ -13,12 +13,13 @@
 // COOP e COEP do public/_headers, que o banco do app no navegador precisa); a gravação vai depois (waitUntil), e
 // qualquer erro é engolido. Sem o banco ligado (binding VISITAS), só repassa.
 import { SQL_ABRIU, abertura } from "./aberturas.mjs";
+import { servir } from "./arquivos.mjs";
 
 // O ponto de entrada do Worker só pode exportar o handler; as regras ficam em aberturas.mjs (testadas em
 // site/tests/contador-app.test.mjs).
 export default {
   async fetch(request, env, ctx) {
-    const resposta = await env.ASSETS.fetch(request);
+    const resposta = await servir(request, env.ASSETS);
     try {
       const a = env.VISITAS ? abertura(request, resposta) : null;
       if (a) ctx.waitUntil(env.VISITAS.prepare(SQL_ABRIU).bind(a.dia, a.origem).run().catch(() => {}));

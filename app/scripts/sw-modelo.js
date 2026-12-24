@@ -24,8 +24,8 @@ const ESPERA_DA_PAGINA = 4000;
 // sai com o endereço final; a cópia fica no nome que o app usa.
 const noServidor = (caminho) => caminho.split('/').map(encodeURIComponent).join('/');
 
-// O servidor responde a página do app pra qualquer endereço que não existe. Um código pedido no meio de uma
-// publicação voltaria como página, e guardar isso deixaria o app sem abrir. Por isso cada resposta é conferida.
+// Um código pedido no meio de uma publicação pode ainda não estar no servidor (volta 404; até a parte 130, voltava a
+// página do app), e guardar isso deixaria o app sem abrir. Por isso cada resposta é conferida.
 async function guardarTudo() {
   const cache = await caches.open(CACHE);
   const feitos = await Promise.allSettled(
