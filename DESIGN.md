@@ -151,6 +151,8 @@ Duas famílias sem serifa de peso médio, as duas no Google Fonts com `latin-ext
 
 **Por que Rubik.** Os cantos levemente arredondados trazem o toque humano que a autora pediu sem virar letra desenhada, e ecoam os cantos do bloco do símbolo. **Fallback:** `'Inter', system-ui, sans-serif` no título; `system-ui, -apple-system, sans-serif` no corpo.
 
+**Nada troca de letra depois de aparecer** (24/12/2026, `DECISOES.md` parte 133, `site/src/styles/fontes.css`). A Rubik 600 dos títulos vai dentro do HTML, só com as letras do português (12 KB). A Inter é pedida no alto da página em `font-display: optional`: ou chega a tempo da primeira pintura, ou aquela visita segue com a reserva (Arial com as medidas da Inter). `swap` fica proibido na primeira tela.
+
 **Regras.** Texto, número e data nunca tremem. Nada de ponto médio (·) como separador: use espaço ou quebra de linha. Nada de travessão. Aspas retas. Título em frase normal (só a primeira palavra e nome próprio com maiúscula). O rótulo de categoria e data acima do título do guia ("Morte e luto", "Conferido em 29/11/2026") é dado, separado por espaço, e fica acima do título por decisão dela ao revisar as pranchas em 29/11/2026: "O rótulo tá aprovado, sim. Só cuidado com esse pontinho". É exceção consciente à regra geral de não pôr rótulo acima de título (o revisor da `impeccable` apontou; a decisão dela vale).
 
 ## 4. Marca
@@ -269,8 +271,9 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 1. **Por página, só o topo e um bloco-chave animam.** Troca a regra antiga "GSAP só no topo" (`DECISOES.md` parte 47, item 6; a flor como única animação do topo vem da parte 32) pelo pedido dela na parte 59.
 2. **O texto nasce no lugar.** Não some, não sobe e não sai de desfoque: está sempre na página, pra quem não rola, pra robô e pra leitor de tela. Só o enfeite espera a vez (fio, eixo, ponto e marcador, que são `aria-hidden`).
 3. **Toca uma vez** e não repete quando a rolagem volta. Se a tela muda no meio (fonte que chegou, janela que mudou de tamanho), a animação termina na hora, sem fio pela metade.
-4. **Menos movimento:** com `prefers-reduced-motion: reduce`, o GSAP nem começa. A flor, os fios, os marcadores, o eixo e os pontos já aparecem prontos.
-5. **Animação com GSAP, nunca CSS puro:** entrada, desenho e rolagem. O CSS fica só na transição curta de passar o mouse e de abrir e fechar (cor, seta que anda, seta que gira), de 0,15 a 0,2 s.
+4. **Nada aparece pronto pra depois sumir e recomeçar** (24/12/2026, `DECISOES.md` parte 133). O que vai se desenhar já nasce escondido, na primeira pintura: o estado de antes mora em `site/src/styles/entrada.css`, ligado por um script miúdo no `<head>`, e o script do bloco só assume (`scripts/entrada.ts`: `podeAnimar()` antes, `solta(bloco)` depois). Bloco novo que anima ao entrar ganha a linha dele nesse arquivo. Se o script demorar mais de 3 s, tudo aparece pronto e não anima mais.
+5. **Menos movimento:** com `prefers-reduced-motion: reduce`, o GSAP nem começa. A flor, os fios, os marcadores, o eixo e os pontos já aparecem prontos.
+6. **Animação com GSAP, nunca CSS puro:** entrada, desenho e rolagem. O CSS fica só na transição curta de passar o mouse e de abrir e fechar (cor, seta que anda, seta que gira), de 0,15 a 0,2 s.
 
 **Onde anima hoje** (main `cb39f91`, `site/src/pages/index.astro` e `site/src/scripts/guia.ts`; o /app desde a main `053a937`, `site/src/pages/app.astro`, `DECISOES.md` parte 64, item 7):
 

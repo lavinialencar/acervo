@@ -18,9 +18,6 @@ import TelaCentral from "../components/TelaCentral.astro";
 import { APP_WEB_URL, APP_EM_BREVE } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
 import { cadeadoSvg } from "../data/icones";
-// A Inter do texto pré-carregada só aqui (04/12/2026): sem ela, a abertura do topo quebra numa linha a menos com a fonte de
-// reserva e, quando a Inter chega, o celular logo abaixo desce 27 px (Lighthouse: CLS 0,12 no celular). Mesmo arquivo que o CSS pede.
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 const REPO = "https://github.com/lavinialencar/acervo";
 const nApp = guiasApp.length;
@@ -68,7 +65,6 @@ const avisos = [
 ];
 ---
 <Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis, sem conta e de código aberto." caminho="/app" dados={dados} imagem="/og-app.png">
-  <link slot="head" rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
   <section class="miolo topo-app">
     <div class="topo-txt">
       <h1>Sua papelada, em dia.</h1>
@@ -464,17 +460,19 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 <script>
   import { gsap } from "gsap";
+  import { podeAnimar, solta } from "../scripts/entrada";
   // A assinatura da marca (DESIGN.md seção 9, parte 64): a linha reta se desenha e o ponto azul pousa, com as curvas da
   // home (power2.inOut no traço, back.out(2.6) no pouso). Só o topo e o "Como funciona" animam. Texto nenhum some: só
   // as linhas, os fios e os pontos, que são enfeite (aria-hidden). A posição mora toda no CSS; o script só esconde e
   // anima transform, opacidade e as variáveis --f, --g, --x e --y, que valem 1 sem ele.
-  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // O estado de antes (linha sem desenhar, ponto escondido) já vem do styles/entrada.css, desde a primeira pintura.
   const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
 
   // Topo, ao abrir a página: as linhas entre os dias da Central se desenham, uma depois da outra, o + azul pousa e,
   // de 1000 px pra cima, um fio sai do celular até cada aviso e o nó pousa no fim dele.
   const cel = document.querySelector<HTMLElement>(".cel-tela");
-  if (cel && !reduz) {
+  if (cel && podeAnimar()) {
+    const palco = cel.closest(".palco");
     const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
     const mais = cel.querySelector<HTMLElement>(".cel-mais");
     const fios = [...document.querySelectorAll<HTMLElement>(".palco .fio")].filter((f) => f.offsetWidth > 0);
@@ -486,16 +484,21 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
       gsap.set(pontos, { clearProps: "transform,opacity,visibility" });
       window.removeEventListener("beforeprint", pronto);
     };
+    // os valores de partida entram na hora, antes do solta(): o fromTo da linha do tempo só escreve no quadro seguinte
+    gsap.set(linhas, { "--f": 0 });
+    gsap.set(pontos, { y: -10, scale: 0.6, autoAlpha: 0 });
+    if (fios.length) gsap.set(fios, { "--g": 0 });
     const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
-    tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.8, stagger: 0.18 });
-    if (mais) tl.fromTo(mais, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, "-=0.35");
+    tl.to(linhas, { "--f": 1, duration: 0.8, stagger: 0.18 });
+    if (mais) tl.to(mais, { ...pousa }, "-=0.35");
     if (fios.length) {
       tl.addLabel("fios", "-=0.2");
-      tl.fromTo(fios, { "--g": 0 }, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
-      nos.forEach((n, i) => tl.fromTo(n, { y: -10, scale: 0.6, autoAlpha: 0 }, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
+      tl.to(fios, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
+      nos.forEach((n, i) => tl.to(n, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
     }
     const pronto = () => { tl.progress(1).kill(); fim(); };
     window.addEventListener("beforeprint", pronto);
+    solta(palco);
   }
 
   // Como funciona, o bloco-chave: a linha reta liga os 3 passos e cada marcador pousa quando a linha chega nele. Toca
@@ -503,7 +506,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   // de estado do guia (scripts/guia.ts, movimento): aberta já abaixo da lista, entrando por cima, impressa ou com a tela
   // mudando no meio, a lista aparece pronta.
   const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
-  if (ol && !reduz && ol.getBoundingClientRect().bottom >= 0) {
+  if (ol && podeAnimar() && ol.getBoundingClientRect().bottom >= 0) {
     const itens = [...ol.querySelectorAll<HTMLLIElement>(":scope > li")];
     const marcas = itens.map((li) => li.querySelector<HTMLElement>(".marcador")).filter((m): m is HTMLElement => !!m);
     const largo = window.matchMedia("(min-width: 900px)");
@@ -574,4 +577,5 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
     });
     tamanho.observe(ol);
   }
+  solta(ol);
 </script>

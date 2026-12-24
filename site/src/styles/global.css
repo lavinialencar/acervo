@@ -6,8 +6,8 @@
   --no-claro-forte:#E3E6F5;
   /* prazo da lei: tinta com contorno, sem vermelho (V2). O vermelho #B3261E saiu. */
   --legal:var(--tinta); --legal-claro:var(--fosco);
-  --ff:"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ft:"Rubik","Inter Variable","Inter",system-ui,sans-serif;
+  --ff:"Inter Variable","Inter","Inter reserva",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ft:"Rubik","Rubik reserva","Inter Variable","Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
