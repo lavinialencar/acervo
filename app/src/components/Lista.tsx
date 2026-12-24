@@ -48,6 +48,7 @@ export function Linha({
   perigo,
   indicador,
   aberta,
+  expandida,
 }: {
   icone?: React.ReactNode;
   titulo: string;
@@ -61,6 +62,8 @@ export function Linha({
   indicador?: Indicador;
   // No computador (D3), a linha do item aberto no painel da direita.
   aberta?: boolean;
+  // A linha que abre e fecha o que vem embaixo dela, no mesmo grupo.
+  expandida?: boolean;
 }) {
   const ponta: Indicador = indicador ?? (aoTocar ? 'tela' : 'nenhum');
   const conteudo = (
@@ -79,6 +82,7 @@ export function Linha({
     <Pressable
       accessibilityRole={ponta === 'fora' ? 'link' : 'button'}
       {...marcaAberta(aberta)}
+      {...(expandida === undefined ? null : { 'aria-expanded': expandida })}
       style={({ pressed }) => [estilos.linha, fio, pressed && estilos.linhaApertada, aberta && estilos.linhaAberta]}
       onPress={aoTocar}
     >
@@ -89,7 +93,51 @@ export function Linha({
   );
 }
 
+// Passos dentro do grupo, logo depois da linha que os abre (23/12/2026): número
+// na bolinha azul e o que tocar em negrito (trecho entre **).
+export function PassosNumerados({ passos }: { passos: string[] }) {
+  return (
+    <View style={estilos.passos}>
+      {passos.map((passo, i) => (
+        <View key={passo} style={estilos.passo}>
+          <Text style={estilos.passoNumero}>{i + 1}</Text>
+          <Text style={estilos.passoTexto}>
+            {semViuva(passo)
+              .split('**')
+              .map((trecho, j) =>
+                j % 2 ? (
+                  <Text key={j} style={estilos.passoForte}>
+                    {trecho}
+                  </Text>
+                ) : (
+                  trecho
+                )
+              )}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 const estilos = StyleSheet.create({
+  passos: { gap: 14, paddingLeft: 16, paddingRight: 16, paddingTop: 4, paddingBottom: 18 },
+  passo: { flexDirection: 'row', gap: 14 },
+  passoNumero: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    lineHeight: 26,
+    textAlign: 'center',
+    overflow: 'hidden',
+    fontSize: 13,
+    fontFamily: fonte.negrito,
+    fontVariant: ['tabular-nums'],
+    color: cor.papel,
+    backgroundColor: cor.no,
+  },
+  passoTexto: { flex: 1, paddingTop: 2, fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta },
+  passoForte: { fontFamily: fonte.semiNegrito },
   titulo: { paddingHorizontal: 24, paddingTop: 28, paddingBottom: 10, gap: 2 },
   tituloTexto: { fontSize: 18, lineHeight: 22, fontFamily: fonte.titulo, color: cor.tinta },
   tituloFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.fraco },

@@ -1401,6 +1401,17 @@ Ela viu três estruturas novas de sumário e escolheu a 4: ele mora na barra que
 7. **Sem JavaScript**, o sumário aparece aberto no fluxo da página.
 8. **Testado** nos 69 guias a 1280, 1100, 1000, 768, 390, 360 e 320: sem estouro, sem nome cortado (também rolando devagar), sem palavra sozinha, alvo de 44 px.
 
+## 23/12/2026, parte 128: o app abre sem internet ("evolui o app, o que falta?")
+O /app promete "Funciona sem internet" e a parte 119 decidiu que o guardado abre sem conexão. No navegador isso não era verdade: recarregar sem internet dava a página de erro. Agora abre.
+1. **O navegador guarda o app** (`app/scripts/sw-modelo.js`): página, código, banco e fontes, 27 arquivos, 3 MB. A lista e a versão são escritas no fim do `npm run build:web`, e o build para se faltar uma peça que o app precisa pra abrir.
+2. **Com internet, a página vem sempre da rede:** a pessoa abre a versão mais nova e o contador de aberturas segue contando. A cópia entra quando não há rede, quando o servidor dá erro ou depois de 4 segundos de espera.
+3. **A cópia é inteira ou não existe.** O servidor devolve a página do app pra arquivo que não acha; cada resposta é conferida antes de guardar. A versão nova só vale com as abas fechadas, pra página e código serem sempre da mesma versão.
+4. **"Pôr na tela de início" nos Ajustes** (no computador, "Instalar no computador"), pedido nas proteções do navegador de `docs/loja/lancamento.md`. Onde o navegador deixa, abre o pedido dele; onde não deixa, a linha abre os passos ali mesmo, com número na bolinha azul e o que tocar em negrito. No iPhone o app da tela de início começa vazio (ele separa os dados: web.dev/learn/pwa/installation), então quem já guardou algo vê também os passos da cópia, que leva os documentos junto. A linha some depois de instalado. O pedido automático do navegador fica desligado: o caminho é só esse.
+5. **Foto e arquivo:** no celular e no tablet, "Tirar foto" abre a câmera direto, e "Escolher arquivo" aceita vários de uma vez. As fotos entram como "Foto 1", "Foto 2". Arquivo que não serve fica de fora sem perder os outros. "Tirar" na lista virou "Remover", pra não confundir com "Tirar foto".
+6. **Quatro tipos novos de documento:** carteirinha do plano de saúde, Cartão do SUS, carteira de vacinação e RG Animal. Ficam na família "outros".
+7. **Fonte que falha não segura mais a abertura:** uma fonte que não chegasse deixava a tela em branco.
+8. **Testado** com clique e toque de verdade, no celular e no computador simulados: documento com foto guardado, internet cortada, navegador fechado e aberto de novo, todas as abas, foto abrindo, versão nova publicada, servidor com erro e rede parada. **Sem teste** no Safari do iPhone e num Android de verdade.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

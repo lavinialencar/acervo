@@ -12,7 +12,7 @@
     // O app tem uma página só; qualquer endereço abre o index.html.
     "not_found_handling": "single-page-application",
     // O script só roda na página; código, imagem e fonte saem direto dos arquivos, sem passar por ele.
-    "run_worker_first": ["/*", "!/_expo/*", "!/assets/*", "!/fonts/*", "!/*.png", "!/*.svg", "!/*.webmanifest", "!/robots.txt"]
+    "run_worker_first": ["/*", "!/_expo/*", "!/assets/*", "!/fonts/*", "!/*.png", "!/*.svg", "!/*.webmanifest", "!/robots.txt", "!/sw.js"]
   },
   // Banco da contagem, o mesmo do site (tabela aberturas_app, criada por worker/aberturas.sql).
   "d1_databases": [{ "binding": "VISITAS", "database_name": "acervo-visitas", "database_id": "efc65563-65e3-498f-a36f-f6dee1d6413b" }],

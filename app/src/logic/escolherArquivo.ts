@@ -33,8 +33,7 @@ export async function escolherArquivoDeTexto(): Promise<string | null> {
   return new File(r.assets[0].uri).text();
 }
 
-// Área Documentos (29/11/2026): foto ou PDF de um documento, em bytes. No
-// navegador do celular o mesmo campo oferece tirar a foto na hora.
+// Área Documentos (29/11/2026): foto ou PDF de um documento, em bytes.
 export interface ArquivoEscolhido {
   nome: string;
   mime: string;
@@ -56,36 +55,99 @@ export function mimeDoArquivo(nome: string, mimeInformado?: string | null): stri
   return MIME_POR_EXTENSAO[ext] ?? (mimeInformado || 'application/octet-stream');
 }
 
-export async function escolherArquivoDeDocumento(): Promise<ArquivoEscolhido | null> {
+// O celular e o tablet têm câmera à mão; no computador o navegador ignora o
+// pedido de câmera e abriria a mesma janela de arquivos do outro botão. No app
+// de loja a câmera entra junto com a leitura de documento, no binário novo.
+export function podeTirarFoto(): boolean {
+  if (Platform.OS !== 'web') return false;
+  const janela = globalThis as unknown as { matchMedia?: (regra: string) => { matches: boolean } };
+  return janela.matchMedia?.('(pointer: coarse)').matches ?? false;
+}
+
+// Um ou vários de uma vez (frente e verso, por exemplo). Lista vazia se a
+// pessoa desistir. Com `camera`, o navegador do celular abre a câmera de trás
+// direto (23/12/2026): no Android novo, o campo de arquivo comum nem sempre
+// mostra a câmera entre as opções.
+export async function escolherArquivosDeDocumento({ camera = false } = {}): Promise<ArquivoEscolhido[]> {
   if (Platform.OS === 'web') {
     const doc = (globalThis as unknown as { document: any }).document;
-    return new Promise((resolver) => {
+    return new Promise((resolver, falhar) => {
       const campo = doc.createElement('input');
       campo.type = 'file';
-      campo.accept = 'image/*,application/pdf';
+      campo.accept = camera ? 'image/*' : 'image/*,application/pdf';
+      if (camera) campo.setAttribute('capture', 'environment');
+      else campo.multiple = true;
+      // Dentro da página, escondido: fora dela, o Safari pode descartar o campo
+      // com a câmera aberta, e a foto se perde.
+      campo.style.display = 'none';
+      doc.body.appendChild(campo);
       campo.onchange = async () => {
-        const arquivo = campo.files?.[0];
-        if (!arquivo) return resolver(null);
-        resolver({
-          nome: arquivo.name,
-          mime: mimeDoArquivo(arquivo.name, arquivo.type),
-          bytes: new Uint8Array(await arquivo.arrayBuffer()),
-        });
+        campo.remove();
+        try {
+          const lidos: ArquivoEscolhido[] = [];
+          for (const arquivo of Array.from((campo.files ?? []) as ArrayLike<any>)) {
+            lidos.push({
+              nome: arquivo.name,
+              mime: mimeDoArquivo(arquivo.name, arquivo.type),
+              bytes: new Uint8Array(await arquivo.arrayBuffer()),
+            });
+          }
+          resolver(lidos);
+        } catch (e) {
+          falhar(e);
+        }
       };
-      campo.oncancel = () => resolver(null);
+      campo.oncancel = () => {
+        campo.remove();
+        resolver([]);
+      };
       campo.click();
     });
   }
   const r = await DocumentPicker.getDocumentAsync({
     type: ['image/*', 'application/pdf'],
     copyToCacheDirectory: true,
-    multiple: false,
+    multiple: true,
   });
-  const asset = r.canceled ? null : r.assets?.[0];
-  if (!asset) return null;
-  return {
-    nome: asset.name,
-    mime: mimeDoArquivo(asset.name, asset.mimeType),
-    bytes: await new File(asset.uri).bytes(),
-  };
+  if (r.canceled) return [];
+  return Promise.all(
+    (r.assets ?? []).map(async (asset) => ({
+      nome: asset.name,
+      mime: mimeDoArquivo(asset.name, asset.mimeType),
+      bytes: await new File(asset.uri).bytes(),
+    }))
+  );
+}
+
+// A câmera dá o mesmo nome pra toda foto ("image.jpg") ou um número sem
+// sentido. Na lista do documento fica "Foto 1", "Foto 2".
+export function nomeDaFoto(nomesNaLista: string[], nomeOriginal: string): string {
+  const ext = nomeOriginal.includes('.') ? nomeOriginal.split('.').pop()!.toLowerCase() : 'jpg';
+  const usados = nomesNaLista.map((n) => Number(/^Foto (\d+)\./.exec(n)?.[1] ?? 0));
+  return `Foto ${Math.max(0, ...usados) + 1}.${ext}`;
+}
+
+// Separa o que entra do que não entra, com o motivo escrito uma vez só pra
+// lista toda: escolher 10 arquivos com 2 errados guarda os 8.
+export function separarAceitos(
+  escolhidos: ArquivoEscolhido[],
+  mimesAceitos: readonly string[],
+  tamanhoMaximo: number
+): { aceitos: ArquivoEscolhido[]; aviso: { titulo: string; frase: string } | null } {
+  const tipoErrado = escolhidos.filter((a) => !mimesAceitos.includes(a.mime));
+  const grandes = escolhidos.filter((a) => mimesAceitos.includes(a.mime) && a.bytes.length > tamanhoMaximo);
+  const aceitos = escolhidos.filter((a) => !tipoErrado.includes(a) && !grandes.includes(a));
+  const foraDaLista = [...tipoErrado, ...grandes];
+  if (foraDaLista.length === 0) return { aceitos, aviso: null };
+  const frases = [];
+  if (tipoErrado.length > 0) frases.push('Use foto (JPG, PNG, HEIC) ou PDF.');
+  if (grandes.length > 0) frases.push('O máximo é 15 MB por arquivo. Tente uma foto com menos resolução.');
+  if (escolhidos.length > 1) frases.push(`Não entrou: ${foraDaLista.map((a) => a.nome).join(', ')}.`);
+  const titulo =
+    foraDaLista.length > 1
+      ? `${foraDaLista.length} arquivos não entraram`
+      : tipoErrado.length > 0
+        ? 'Esse tipo de arquivo não entra'
+        : 'Arquivo grande demais';
+  return { aceitos, aviso: { titulo, frase: frases.join(' ') } };
 }

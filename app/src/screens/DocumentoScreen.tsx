@@ -23,7 +23,7 @@ import { TelaErro } from '../components/TelaErro';
 import { RootStackParamList } from '../navigation/types';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { alerta } from '../logic/alerta';
-import { ArquivoEscolhido, escolherArquivoDeDocumento } from '../logic/escolherArquivo';
+import { ArquivoEscolhido, escolherArquivosDeDocumento, nomeDaFoto, podeTirarFoto, separarAceitos } from '../logic/escolherArquivo';
 import { abrirArquivo } from '../logic/salvarArquivo';
 import { formatarTamanho, rotuloArquivo, validadeNoCartao } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
@@ -101,6 +101,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const noPainel = useNoPainel();
   const computador = useComputador();
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const [comCamera] = useState(podeTirarFoto);
   const [carregado, setCarregado] = useState(criando);
   const [erro, setErro] = useState(false);
   // O que está na tela agora (o rascunho) e o que está no banco.
@@ -201,27 +202,21 @@ export function DocumentoScreen({ route, navigation }: Props) {
     return !resp.observacao.trim();
   }
 
-  async function anexar() {
+  async function anexar(camera: boolean) {
     try {
-      const escolhido = await escolherArquivoDeDocumento();
-      if (!escolhido) return;
-      if (!MIMES_ACEITOS.includes(escolhido.mime)) {
-        alerta('Esse tipo de arquivo não entra', 'Use foto (JPG, PNG, HEIC) ou PDF.');
-        return;
+      const { aceitos, aviso } = separarAceitos(await escolherArquivosDeDocumento({ camera }), MIMES_ACEITOS, TAMANHO_MAXIMO_BYTES);
+      if (aceitos.length > 0) {
+        const agora = Date.now();
+        setArquivos((lista) => {
+          const nova = [...lista];
+          aceitos.forEach((a, i) => {
+            const nome = camera ? nomeDaFoto(nova.map((x) => x.nome), a.nome) : a.nome;
+            nova.push({ ...a, nome, id: `novo-${agora}-${i}`, tamanho: a.bytes.length, novo: true });
+          });
+          return nova;
+        });
       }
-      if (escolhido.bytes.length > TAMANHO_MAXIMO_BYTES) {
-        alerta('Arquivo grande demais', 'O máximo é 15 MB. Tente uma foto com menos resolução.');
-        return;
-      }
-      setArquivos((lista) => [
-        ...lista,
-        {
-          ...escolhido,
-          id: `novo-${Date.now()}`,
-          tamanho: escolhido.bytes.length,
-          novo: true,
-        },
-      ]);
+      if (aviso) alerta(aviso.titulo, aviso.frase);
     } catch {
       alerta('Não deu pra abrir o arquivo', 'Tente de novo ou escolha outro.');
     }
@@ -386,6 +381,18 @@ export function DocumentoScreen({ route, navigation }: Props) {
     );
   }
 
+  function botaoDeAnexar(rotulo: string, camera: boolean) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        style={({ pressed }) => [botaoNeutro, computador ? botaoNoComputador : estilos.botaoAnexar, pressed && botaoNeutroApertado]}
+        onPress={() => anexar(camera)}
+      >
+        <Text style={botaoNeutroTexto}>{rotulo}</Text>
+      </Pressable>
+    );
+  }
+
   function resposta(p: PerguntaDocumento) {
     if (p === 'tipo') {
       return (
@@ -453,18 +460,17 @@ export function DocumentoScreen({ route, navigation }: Props) {
                 <Text style={estilos.acaoTexto}>Abrir</Text>
               </Pressable>
               <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => tirar(a)}>
-                <Text style={estilos.acaoTextoFraco}>Tirar</Text>
+                <Text style={estilos.acaoTextoFraco}>Remover</Text>
               </Pressable>
             </View>
           ))}
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [botaoNeutro, computador && botaoNoComputador, pressed && botaoNeutroApertado]}
-            onPress={anexar}
-          >
-            <Text style={botaoNeutroTexto}>Anexar foto ou PDF</Text>
-          </Pressable>
-          <Text style={estilos.ajuda}>{semViuva('Fica só neste aparelho. A sincronização não leva documentos.')}</Text>
+          <View style={estilos.anexar}>
+            {comCamera ? botaoDeAnexar('Tirar foto', true) : null}
+            {botaoDeAnexar(comCamera ? 'Escolher arquivo' : 'Anexar foto ou PDF', false)}
+          </View>
+          <Text style={estilos.ajuda}>
+            {semViuva('Pode ser mais de um, como a frente e o verso. Fica só neste aparelho: a sincronização não leva documentos.')}
+          </Text>
         </>
       );
     }
@@ -595,6 +601,9 @@ const estilos = StyleSheet.create({
     fontFamily: fonte.regular,
   },
   inputMultilinha: { minHeight: 72, textAlignVertical: 'top' },
+  // Lado a lado no celular; em tela muito estreita, um embaixo do outro.
+  anexar: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  botaoAnexar: { flexGrow: 1, flexBasis: 140, paddingHorizontal: 12 },
   arquivo: {
     flexDirection: 'row',
     alignItems: 'center',
