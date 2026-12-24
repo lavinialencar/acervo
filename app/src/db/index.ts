@@ -3,6 +3,7 @@
 
 import * as SQLite from 'expo-sqlite';
 import { TipoPrazo } from '../types/modelo';
+import { ehDeSaude } from '../logic/saude';
 import { avisarMudanca } from './mudancas';
 
 // Banco local, sem cifra na v0.1 (a decisão de 05/10/2026 pede SQLCipher ou
@@ -116,6 +117,20 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       atualizado_em TEXT NOT NULL,
       PRIMARY KEY (guia_id, passo_id)
     );
+
+    -- Vacina e saúde de cada perfil (24/12/2026, DECISOES parte 133): condição,
+    -- alergia, remédio, dose e cirurgia, um por linha (db/saude.ts). Fora do
+    -- grafo de propósito: nada daqui entra na sincronização nem na cópia comum.
+    CREATE TABLE IF NOT EXISTS saude (
+      id TEXT PRIMARY KEY,
+      pessoa_id TEXT NOT NULL,
+      tipo TEXT NOT NULL,
+      dados TEXT NOT NULL,
+      arquivado_em TEXT,
+      criado_em TEXT NOT NULL,
+      atualizado_em TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_saude_pessoa ON saude (pessoa_id);
   `);
 
   // Coluna nova em banco que já existia antes de 25/11/2026 (detalhe da
@@ -135,6 +150,14 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
     } catch {
       // coluna já existe
     }
+  }
+
+  // O dia em que o PDF foi baixado do Meu SUS (24/12/2026): ele é um retrato
+  // daquele dia, e a tela de vacinas diz qual.
+  try {
+    await db.execAsync('ALTER TABLE arquivos ADD COLUMN baixado_em TEXT;');
+  } catch {
+    // coluna já existe
   }
 
   // Identidade V2 (29/11/2026): o card da Central mostra só a fonte. Pendência
@@ -211,10 +234,12 @@ async function semOsDeFalecidos<T extends { pessoa_id?: string | null }>(linhas:
 }
 
 // Pro sync (ver app/src/sync/clienteSync.ts): todas, inclusive concluída,
-// porque o outro aparelho precisa saber que foi concluída também.
+// porque o outro aparelho precisa saber que foi concluída também. A cópia comum
+// lê daqui também. O prazo da próxima dose nunca sai por nenhum dos dois: dado de
+// saúde fica no aparelho (DECISOES.md, 12/11/2026 e parte 133).
 export async function listarPendenciasParaSync(): Promise<PendenciaRow[]> {
   const db = await getDb();
-  return db.getAllAsync<PendenciaRow>('SELECT * FROM pendencias');
+  return (await db.getAllAsync<PendenciaRow>('SELECT * FROM pendencias')).filter((p) => !ehDeSaude(p));
 }
 
 export async function criarPendencia(
@@ -324,12 +349,12 @@ export interface FichaEmergenciaRow {
 }
 
 // Ajustes > Apagar todos os dados (25/11/2026). Zera pendências, ficha de
-// emergência, documentos, pessoas e pets, os arquivos deles e config; nunca mexe no pareamento de sync (desparear é ação
+// emergência, documentos, pessoas e pets, vacina e saúde, os arquivos deles e config; nunca mexe no pareamento de sync (desparear é ação
 // separada, já existe em app/src/sync/clienteSync.ts).
 export async function apagarTodosOsDados(): Promise<void> {
   const db = await getDb();
   await db.execAsync(
-    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config; DELETE FROM passos_feitos;'
+    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config; DELETE FROM passos_feitos; DELETE FROM saude;'
   );
 }
 

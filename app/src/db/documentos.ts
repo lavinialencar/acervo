@@ -77,6 +77,8 @@ export interface ArquivoInfo {
   nome: string;
   mime: string;
   tamanho: number;
+  // AAAA-MM-DD, só no PDF da carteira de vacinação.
+  baixadoEm?: string | null;
 }
 
 export interface Documento extends DadosDocumento {
@@ -152,7 +154,7 @@ export async function salvarDocumento(d: DadosDocumento & { id?: string }): Prom
 async function arquivosDe(documentoId: string): Promise<ArquivoInfo[]> {
   const db = await getDb();
   return db.getAllAsync<ArquivoInfo>(
-    'SELECT id, nome, mime, tamanho FROM arquivos WHERE no_id = ? ORDER BY criado_em ASC',
+    'SELECT id, nome, mime, tamanho, baixado_em AS baixadoEm FROM arquivos WHERE no_id = ? ORDER BY criado_em ASC',
     [documentoId]
   );
 }
@@ -187,7 +189,7 @@ export async function buscarDocumento(id: string): Promise<Documento | null> {
 
 export async function anexarArquivo(
   documentoId: string,
-  arquivo: { nome: string; mime: string; bytes: Uint8Array }
+  arquivo: { nome: string; mime: string; bytes: Uint8Array; baixadoEm?: string | null }
 ): Promise<string> {
   if (!MIMES_ACEITOS.includes(arquivo.mime)) {
     throw new Error('Esse tipo de arquivo não entra. Use foto (JPG, PNG, HEIC) ou PDF.');
@@ -200,8 +202,8 @@ export async function anexarArquivo(
   if (!doc) throw new Error('Documento não encontrado.');
   const id = Crypto.randomUUID();
   await db.runAsync(
-    'INSERT INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [id, documentoId, arquivo.nome, arquivo.mime, arquivo.bytes.length, arquivo.bytes, new Date().toISOString()]
+    'INSERT INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em, baixado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    [id, documentoId, arquivo.nome, arquivo.mime, arquivo.bytes.length, arquivo.bytes, new Date().toISOString(), arquivo.baixadoEm ?? null]
   );
   return id;
 }
@@ -225,6 +227,39 @@ export async function apagarDocumento(id: string): Promise<void> {
   await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [id]);
   await db.runAsync('DELETE FROM pendencias WHERE id = ?', [idPendenciaDeValidade(id)]);
   await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'documento'", [id]);
+}
+
+// ---- A carteira de vacinação do perfil (DECISOES parte 133) ----
+
+export const TIPO_CARTEIRA = 'Carteira de vacinação';
+
+export const carteirasDe = (documentos: Documento[], pessoaId: string): Documento[] =>
+  documentos.filter((d) => d.tipoDocumento === TIPO_CARTEIRA && d.donoId === pessoaId);
+
+// Guarda a foto ou o PDF na carteira do perfil, que é o documento essencial dele;
+// sem carteira ainda, ela nasce aqui. Se o arquivo não entrar, a carteira nova
+// também não fica.
+export async function guardarNaCarteira(
+  pessoaId: string,
+  arquivos: { nome: string; mime: string; bytes: Uint8Array; baixadoEm?: string | null }[]
+): Promise<void> {
+  const [carteira] = carteirasDe(await listarDocumentos(), pessoaId);
+  const id = await salvarDocumento(carteira ?? { nome: TIPO_CARTEIRA, tipoDocumento: TIPO_CARTEIRA, donoId: pessoaId });
+  try {
+    for (const a of arquivos) await anexarArquivo(id, a);
+  } catch (e) {
+    if (!carteira) await apagarDocumento(id);
+    throw e;
+  }
+}
+
+// O dia em que o PDF foi baixado. O documento conta como mexido, pra data ir
+// junto na próxima cópia.
+export async function anotarBaixadoEm(documentoId: string, arquivoId: string, dia: string | null): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('UPDATE arquivos SET baixado_em = ? WHERE id = ?', [dia, arquivoId]);
+  const doc = await buscarDocumento(documentoId);
+  if (doc) await salvarDocumento(doc);
 }
 
 // Importar vários de uma vez (24/12/2026, DECISOES parte 132). Cada arquivo é lido na vez dele, porque 20 fotos juntas
@@ -273,7 +308,7 @@ export async function documentoComArquivoIgual(bytes: Uint8Array): Promise<strin
 // documento são trocados pelos da cópia.
 export async function aplicarDocumentoDaCopia(
   doc: DadosDocumento & { id: string; criado_em: string; atualizado_em: string },
-  arquivos: { id: string; nome: string; mime: string; bytes: Uint8Array }[]
+  arquivos: { id: string; nome: string; mime: string; bytes: Uint8Array; baixadoEm?: string | null }[]
 ): Promise<boolean> {
   validarDados(doc);
   const db = await getDb();
@@ -290,8 +325,8 @@ export async function aplicarDocumentoDaCopia(
   await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [doc.id]);
   for (const a of arquivos) {
     await db.runAsync(
-      'INSERT OR REPLACE INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [a.id, doc.id, a.nome, a.mime, a.bytes.length, a.bytes, doc.atualizado_em]
+      'INSERT OR REPLACE INTO arquivos (id, no_id, nome, mime, tamanho, conteudo, criado_em, baixado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [a.id, doc.id, a.nome, a.mime, a.bytes.length, a.bytes, doc.atualizado_em, a.baixadoEm ?? null]
     );
   }
   return true;

@@ -94,7 +94,7 @@ describe('arquivos do documento', () => {
     expect(lido!.nome).toBe('frente.jpg');
     expect(Array.from(lido!.bytes)).toEqual([1, 2, 3, 250]);
     expect((await docs.buscarDocumento(id))!.arquivos).toEqual([
-      { id: arquivoId, nome: 'frente.jpg', mime: 'image/jpeg', tamanho: 4 },
+      { id: arquivoId, nome: 'frente.jpg', mime: 'image/jpeg', tamanho: 4, baixadoEm: null },
     ]);
   });
 
