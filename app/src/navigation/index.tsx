@@ -24,7 +24,7 @@ import { PessoaScreen } from '../screens/PessoaScreen';
 import { PessoaDadosScreen } from '../screens/PessoaDadosScreen';
 import { FalecimentoScreen } from '../screens/FalecimentoScreen';
 import { RootStackParamList, TabParamList } from './types';
-import { createPilhaDividida, useBarraLateral } from './PilhaDividida';
+import { createPilhaDividida, useBarraLateral, useComputador } from './PilhaDividida';
 import { BarraLateral } from './BarraLateral';
 import { SoNaFrente } from './SoNaFrente';
 import { GuardaRolagem } from './GuardaRolagem';
@@ -184,6 +184,7 @@ function ConteudoLimitado({ children }: { children: React.ReactNode }) {
 // Desde 17/12/2026 são 5: a aba Acervo entrou em segundo, com a direção 2.
 function Abas() {
   const barraLateral = useBarraLateral();
+  const computador = useComputador();
   const abas = (
     <Tab.Navigator
       // No navegador, de 800 px pra cima, a barra lateral com o acervo
@@ -229,7 +230,7 @@ function Abas() {
     </Tab.Navigator>
   );
   if (!NO_NAVEGADOR) return abas;
-  return <GuardaRolagem arranjo={barraLateral ? 'lateral' : 'embaixo'}>{abas}</GuardaRolagem>;
+  return <GuardaRolagem arranjo={computador ? 'dois' : barraLateral ? 'lateral' : 'embaixo'}>{abas}</GuardaRolagem>;
 }
 
 const estilosAba = StyleSheet.create({
