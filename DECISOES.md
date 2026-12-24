@@ -1514,7 +1514,7 @@ Ela mandou quatro telas de um app com gente desenhada à mão, duas folhas de í
 6. **Uma fonte só**, em `desenhos/`, grava o mesmo caminho no site e no app. Antes eram dois geradores e dois resultados quase iguais.
 7. **A home não pisca** (parte 133): a pessoa está lá desde a primeira pintura, e só as folhas de papel esperam pra cair.
 8. **Peso:** a home foi de 33 pra cerca de 70 KB na primeira visita. O desenho vai dentro da página de propósito: em arquivo separado, ele apareceria depois.
-9. **Achado no teste da abertura:** em "Prazos", no celular, a primeira tabela aparecia inteira e sumia quando os assuntos se fechavam. Agora eles já nascem fechados. Sem o script, continua tudo aberto.
+9. **Achado no teste da abertura:** em "Prazos", no celular, a primeira tabela aparecia inteira e sumia quando os assuntos se fechavam. Agora eles já nascem fechados. Sem JavaScript, continua tudo aberto.
 10. **Imagem de compartilhar o site:** a pessoa da home entrou no lugar do calendário. A do /app não tem desenho e ficou como estava.
 11. **Não entrou ainda:** cena própria do Acervo, feita pra ele. A coleção mostra gente lendo, no celular e com caixa, mas não alguém num balcão de cartório.
 

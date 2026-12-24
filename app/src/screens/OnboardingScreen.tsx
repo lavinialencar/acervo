@@ -227,8 +227,9 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
   const largo = Platform.OS === 'web' && ehComputador(width);
   // No celular a cena mora numa caixa de altura fixa, encostada embaixo: as três
   // têm formatos diferentes, e assim o título não pula de lugar de um passo pro
-  // outro. Em tela baixa a caixa encolhe antes do texto.
-  const alturaCena = Math.min(270, Math.round(height * 0.32));
+  // outro. O texto e os botões ocupam uns 418 px: em tela baixa (iPhone SE com as
+  // barras do navegador) a cena cede o lugar, e abaixo de 90 px ela sai.
+  const alturaCena = Math.min(270, Math.round(height * 0.32), height - 418);
   const voltar = () => (passo === 0 ? onSair() : setPasso((p) => p - 1));
   // Seta de voltar no alto, a mesma do cabeçalho do resto do app (os passos
   // ficam fora da navegação): do primeiro passo volta pra capa (ou pros
@@ -260,9 +261,11 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
     <View style={[styles.container, { paddingTop: 12 + insets.top, paddingBottom: 32 + insets.bottom }]}>
       {botaoVoltar}
       <View style={styles.conteudo}>
-        <View style={[styles.desenho, { height: alturaCena }]}>
-          <Cena nome={atual.cena} largura={Math.min(width - 48, 342)} altura={alturaCena} />
-        </View>
+        {alturaCena >= 90 ? (
+          <View style={[styles.desenho, { height: alturaCena }]}>
+            <Cena nome={atual.cena} largura={Math.min(width - 48, 342)} altura={alturaCena} />
+          </View>
+        ) : null}
         <Text style={styles.titulo}>{tituloDoPasso(atual.titulo)}</Text>
         <Text style={styles.texto}>{semViuva(atual.texto)}</Text>
       </View>
