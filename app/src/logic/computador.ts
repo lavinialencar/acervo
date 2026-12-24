@@ -85,6 +85,32 @@ export function telasQueFicam(nomes: readonly string[], indice: number, alvo: st
   return origem + 1;
 }
 
+// O mesmo, pela largura da janela agora: sem a barra lateral (abaixo de 800) a
+// pilha é a comum, que não corta nada, e o voltar passa por todas as telas.
+export function telasAoAbrir(
+  largura: number,
+  nomes: readonly string[],
+  indice: number,
+  alvo: string,
+  origem: number | null
+): number {
+  return temBarraLateral(largura) ? telasQueFicam(nomes, indice, alvo, origem) : nomes.length;
+}
+
+// Como a pilha do navegador aparece em cada largura: uma tela ocupando tudo
+// (celular), uma tela numa coluna ao lado da barra, ou a lista e o item aberto
+// lado a lado. Fora dos dois painéis, a tela de cima é a única que aparece.
+export type Arranjo = 'celular' | 'coluna' | 'dois';
+
+export function arranjoDaPilha(
+  largura: number,
+  nomes: readonly string[],
+  indice: number
+): { arranjo: Arranjo; lista: number; detalhe: number | null } {
+  const arranjo: Arranjo = ehComputador(largura) ? 'dois' : temBarraLateral(largura) ? 'coluna' : 'celular';
+  return { arranjo, ...paineisDaPilha(nomes, indice) };
+}
+
 // Largura da lista do meio, quando a pessoa não escolheu outra: uns 36% do que
 // sobra da barra, entre 390 e 420.
 export function larguraDaLista(larguraDaJanela: number, barra: number = LARGURA_BARRA): number {

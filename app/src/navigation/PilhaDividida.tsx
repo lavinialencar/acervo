@@ -2,7 +2,8 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
-import { Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Dimensions, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { getHeaderTitle, Header, SafeAreaProviderCompat, Screen } from '@react-navigation/elements';
 import {
   createNavigatorFactory,
   StackActions,
@@ -27,11 +28,11 @@ import type {
 import { BotaoVoltar } from '../components/BotaoVoltar';
 import { aoMudarDados } from '../db/mudancas';
 import {
+  arranjoDaPilha,
   ehComputador,
   LARGURA_MAXIMA_CONTEUDO,
   limitesDasLarguras,
-  paineisDaPilha,
-  telasQueFicam,
+  telasAoAbrir,
   temBarraLateral,
 } from '../logic/computador';
 import { cor, fonte } from '../theme/tokens';
@@ -41,12 +42,16 @@ import { escolherLargura, useLarguras } from './larguras';
 // Pilha dividida (direção D3, 18/12/2026): a mesma pilha de telas de cada aba,
 // mostrada em dois painéis no computador. A lista fica no meio e a tela de cima
 // abre à direita (R72 Day One, R74 Bear, R75 TickTick, as escolhas dela no
-// painel de referências). No celular a aba usa a pilha de sempre; as duas
-// guardam o mesmo estado, então nada se perde ao mudar a largura da janela.
-// Entre 800 e 1177 px (21/12/2026, parte 111) a barra lateral já aparece, mas
-// os dois painéis não cabem: a pilha dividida mostra uma tela só, como a do
+// painel de referências). Entre 800 e 1177 px (21/12/2026, parte 111) a barra
+// lateral já aparece, mas os dois painéis não cabem: uma tela só, como no
 // celular, numa coluna de até 760, e o roteador continua cortando o que não
 // aparece, pra a barra não empilhar telas a cada clique.
+// Desde 24/12/2026 (parte 134) ela é a pilha do navegador em qualquer largura,
+// inclusive no celular. Antes o celular usava a pilha da biblioteca, e passar de
+// 800 ou de 1178 px (deitar o celular, girar o tablet, alargar a janela) montava
+// as telas de novo: o cadastro pela metade sumia. Agora cada tela da pilha fica
+// num lugar fixo da árvore, com a chave da rota, e a largura só muda o estilo.
+// REGRA: nada aqui pode trocar o tipo ou a ordem do que envolve a tela.
 
 export type ItemAberto = { nome: string; params: Record<string, unknown> | undefined };
 type Painel = { papel: 'lista' | 'detalhe'; aberto: ItemAberto | null };
@@ -87,8 +92,8 @@ export function useBarraLateral(): boolean {
   return Platform.OS === 'web' && temBarraLateral(width);
 }
 
-// A tela recarrega quando algo é gravado no banco (db/mudancas.ts). E carrega ao aparecer do lado de um item já aberto:
-// alargar a janela monta a lista de novo sem dar o foco a ela, e ela ficava em branco (24/12/2026, parte 132).
+// A tela recarrega quando algo é gravado no banco (db/mudancas.ts). E carrega ao ser montada sem o foco, que é o caso da
+// lista do lado de um item já aberto: sem isto ela ficava em branco (24/12/2026, parte 132).
 export function useRecarregarAoMudar(carregar: () => unknown): void {
   const focada = useIsFocused();
   useEffect(() => {
@@ -99,8 +104,9 @@ export function useRecarregarAoMudar(carregar: () => unknown): void {
 }
 
 // O roteador da pilha comum, com uma regra a mais: antes de abrir uma tela,
-// corta o que já não aparece (logic/computador.ts, telasQueFicam). Tocar em
-// outro item da lista troca o que está aberto, em vez de empilhar.
+// corta o que já não aparece (logic/computador.ts, telasAoAbrir). Tocar em
+// outro item da lista troca o que está aberto, em vez de empilhar. Abaixo de
+// 800 px não corta nada: é a pilha comum.
 function RoteadorDividido(opcoes: StackRouterOptions) {
   const base = StackRouter(opcoes);
   return {
@@ -119,7 +125,8 @@ function RoteadorDividido(opcoes: StackRouterOptions) {
       ) {
         const nomes = estado.routes.map((r) => r.name);
         const origem = acao.source ? estado.routes.findIndex((r) => r.key === acao.source) : -1;
-        const ficam = telasQueFicam(nomes, estado.index, acao.payload.name, origem >= 0 ? origem : null);
+        const largura = Dimensions.get('window').width;
+        const ficam = telasAoAbrir(largura, nomes, estado.index, acao.payload.name, origem >= 0 ? origem : null);
         if (ficam < estado.routes.length) {
           const cortado = { ...estado, routes: estado.routes.slice(0, ficam), index: ficam - 1 };
           return base.getStateForAction(cortado, acao, config);
@@ -181,12 +188,13 @@ function PilhaDivididaNavigator({
     return () => parar?.();
   }, [navigation]);
 
-  const { lista, detalhe } = paineisDaPilha(
+  // Quem aparece e onde, pela largura (logic/computador.ts, arranjoDaPilha).
+  const { arranjo, lista, detalhe } = arranjoDaPilha(
+    width,
     state.routes.map((r) => r.name),
     state.index
   );
-  const rotaLista = state.routes[lista];
-  const rotaDetalhe = detalhe === null ? null : state.routes[detalhe];
+  const dois = arranjo === 'dois';
   // O item que a lista abriu é a tela logo acima dela, mesmo que outra tenha
   // aberto por cima à direita (o documento de uma pendência, a data de um guia):
   // a linha dele continua marcada.
@@ -202,70 +210,85 @@ function PilhaDivididaNavigator({
   const voltarPara = (indice: number) =>
     navigation.dispatch({ ...StackActions.pop(state.index - indice), target: state.key });
 
-  // Entre 800 e 1177 px: uma tela só, a de cima, com a seta de voltar quando há
-  // pra onde voltar, como a pilha do celular. As de baixo continuam montadas e
-  // escondidas, pra a busca e a rolagem da lista estarem lá ao voltar.
-  if (!ehComputador(width)) {
-    return render(
-      <View style={estilos.unica}>
-        <View style={estilos.unicaColuna}>
-          {state.routes.map((rota, i) => {
-            const opcoes = descriptors[rota.key].options;
-            const naFrente = i === state.index;
-            return (
-              <View key={rota.key} style={[estilos.tela, !naFrente && estilos.escondida]} aria-hidden={!naFrente}>
-                {opcoes.headerShown === false ? null : (
-                  <Topo aoVoltar={i > 0 ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />
-                )}
-                <View style={estilos.tela}>{descriptors[rota.key].render()}</View>
-              </View>
-            );
-          })}
-        </View>
-      </View>
+  // O topo da tela: no celular, o cabeçalho da biblioteca, igual ao da pilha
+  // comum; com a barra lateral, a faixa Topo. Nulo quando não tem. Opção nova de
+  // cabeçalho numa tela (botão à direita, busca) precisa entrar aqui e no Topo.
+  function topoDa(i: number): React.ReactElement | null {
+    const rota = state.routes[i];
+    const opcoes = descriptors[rota.key].options;
+    if (dois) {
+      if (i === lista) return i > 0 ? <Topo aoVoltar={() => voltarPara(i - 1)} titulo={opcoes.title} /> : null;
+      return <Topo aoVoltar={i - lista > 1 ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />;
+    }
+    if (opcoes.headerShown === false) return null;
+    if (arranjo === 'coluna') return <Topo aoVoltar={i > 0 ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />;
+    const debaixo = i > 0 ? descriptors[state.routes[i - 1].key] : undefined;
+    return (
+      <Header
+        title={getHeaderTitle(opcoes, rota.name)}
+        back={debaixo ? { title: getHeaderTitle(debaixo.options, debaixo.route.name), href: undefined } : undefined}
+        headerLeft={opcoes.headerLeft}
+        headerTitleStyle={opcoes.headerTitleStyle}
+        headerTintColor={opcoes.headerTintColor}
+        headerShadowVisible={opcoes.headerShadowVisible}
+      />
     );
   }
 
+  // Todas as telas da pilha continuam montadas; as que não aparecem ficam
+  // escondidas, pra a busca, a rolagem e o que foi digitado estarem lá ao voltar.
   return render(
-    <View style={estilos.linha}>
-      <View style={[estilos.lista, { width: larguras.lista }]}>
-        {lista > 0 ? (
-          <Topo aoVoltar={() => voltarPara(lista - 1)} titulo={descriptors[rotaLista.key].options.title} />
-        ) : null}
-        <View style={estilos.tela}>
-          <PainelContexto.Provider value={painelDaLista}>{descriptors[rotaLista.key].render()}</PainelContexto.Provider>
+    <SafeAreaProviderCompat style={estilosDoArranjo[arranjo]}>
+      {state.routes.map((rota, i) => {
+        const { navigation: daTela, options: opcoes, render: desenhar } = descriptors[rota.key];
+        const naLista = dois && i === lista;
+        const visivel = naLista || i === state.index;
+        const topo = topoDa(i);
+        return (
+          <View
+            key={rota.key}
+            style={[
+              arranjo === 'celular' && StyleSheet.absoluteFill,
+              arranjo === 'coluna' && estilos.coluna,
+              dois && (naLista ? [estilos.lista, { width: larguras.lista }] : estilos.detalhe),
+              !visivel && estilos.escondida,
+            ]}
+          >
+            <Screen
+              focused={visivel}
+              route={rota}
+              navigation={daTela}
+              headerShown={topo !== null}
+              header={topo}
+              style={[arranjo !== 'celular' && estilos.semFundo, dois && !naLista && estilos.detalheConteudo]}
+            >
+              <View style={[estilos.tela, opcoes.contentStyle]}>
+                <PainelContexto.Provider value={!dois || !visivel ? null : naLista ? painelDaLista : painelDoDetalhe}>
+                  {desenhar()}
+                </PainelContexto.Provider>
+              </View>
+            </Screen>
+            {naLista ? (
+              <Divisoria
+                ativa={abaNaFrente}
+                rotulo="Largura da lista"
+                valor={larguras.lista}
+                minimo={limites.minimo}
+                maximo={limites.maximo}
+                aoArrastar={(v) => escolherLargura('lista', v, false)}
+                aoSoltar={(v) => escolherLargura('lista', v, true)}
+                aoPadrao={() => escolherLargura('lista', undefined, true)}
+              />
+            ) : null}
+          </View>
+        );
+      })}
+      {dois && detalhe === null ? (
+        <View style={estilos.vazio}>
+          <Text style={estilos.vazioTexto}>O que você abrir na lista aparece aqui.</Text>
         </View>
-        <Divisoria
-          ativa={abaNaFrente}
-          rotulo="Largura da lista"
-          valor={larguras.lista}
-          minimo={limites.minimo}
-          maximo={limites.maximo}
-          aoArrastar={(v) => escolherLargura('lista', v, false)}
-          aoSoltar={(v) => escolherLargura('lista', v, true)}
-          aoPadrao={() => escolherLargura('lista', undefined, true)}
-        />
-      </View>
-      <View style={estilos.detalhe}>
-        {rotaDetalhe && detalhe !== null ? (
-          <View style={estilos.detalheConteudo}>
-            <Topo
-              aoVoltar={detalhe - lista > 1 ? () => voltarPara(detalhe - 1) : undefined}
-              titulo={descriptors[rotaDetalhe.key].options.title}
-            />
-            <View style={estilos.tela}>
-              <PainelContexto.Provider value={painelDoDetalhe}>
-                {descriptors[rotaDetalhe.key].render()}
-              </PainelContexto.Provider>
-            </View>
-          </View>
-        ) : (
-          <View style={estilos.vazio}>
-            <Text style={estilos.vazioTexto}>O que você abrir na lista aparece aqui.</Text>
-          </View>
-        )}
-      </View>
-    </View>
+      ) : null}
+    </SafeAreaProviderCompat>
   );
 }
 
@@ -287,13 +310,12 @@ function Topo({ aoVoltar, titulo }: { aoVoltar?: () => void; titulo?: string }) 
 }
 
 const estilos = StyleSheet.create({
-  linha: { flex: 1, flexDirection: 'row', backgroundColor: cor.papel },
   // zIndex pra área de pegar da Divisoria passar por cima do item aberto.
   lista: { borderRightWidth: 1, borderRightColor: cor.linha, zIndex: 1 },
   tela: { flex: 1 },
   // O item aberto fica no meio do painel da direita, com até 760 de largura.
   detalhe: { flex: 1, alignItems: 'center' },
-  detalheConteudo: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
+  detalheConteudo: { width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
   // 6 dos lados: a ponta da seta cai nos 24 do texto da tela, como no celular.
   topo: { height: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6 },
   topoTitulo: { flex: 1, fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, paddingHorizontal: 10 },
@@ -301,9 +323,16 @@ const estilos = StyleSheet.create({
   vazioTexto: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
   // Entre 800 e 1177: a coluna de até 760 no meio do espaço ao lado da barra,
   // com papel dos lados (era o cinza do index.html até 21/12/2026).
-  unica: { flex: 1, alignItems: 'center', backgroundColor: cor.papel },
-  unicaColuna: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
+  coluna: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
   escondida: { display: 'none' },
+  semFundo: { backgroundColor: 'transparent' },
+});
+
+// O que segura as telas, em cada arranjo.
+const estilosDoArranjo = StyleSheet.create({
+  celular: {},
+  coluna: { alignItems: 'center', backgroundColor: cor.papel },
+  dois: { flexDirection: 'row', backgroundColor: cor.papel },
 });
 
 export type PilhaDivididaTypeBag<

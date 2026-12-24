@@ -2,12 +2,14 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import {
+  arranjoDaPilha,
   ehComputador,
   itemAtivoDaBarra,
   larguraDaLista,
   limitarLarguras,
   limitesDasLarguras,
   paineisDaPilha,
+  telasAoAbrir,
   telasQueFicam,
   temBarraLateral,
   BARRA_MAXIMA,
@@ -131,6 +133,41 @@ describe('telasQueFicam', () => {
   it('um aviso abre a pendência ao lado da lista que já está no meio', () => {
     expect(telasQueFicam(['CentralInicio', 'PendenciaDetalhe', 'Documento'], 2, 'PendenciaDetalhe', null)).toBe(1);
     expect(telasQueFicam(['AcervoInicio', 'Documentos', 'Documento'], 2, 'PendenciaDetalhe', null)).toBe(2);
+  });
+});
+
+describe('telasAoAbrir (24/12/2026, parte 134: uma pilha só no navegador)', () => {
+  const nomes = ['CentralInicio', 'PendenciaDetalhe', 'Documento'];
+
+  it('abaixo de 800 não corta nada, seja quem for que pediu: é a pilha comum', () => {
+    for (const largura of [320, 390, 768, 799]) {
+      for (const origem of [null, 0, 1, 2]) {
+        for (const alvo of ['PendenciaDetalhe', 'Documento', 'CentralInicio']) {
+          expect(telasAoAbrir(largura, nomes, 2, alvo, origem)).toBe(nomes.length);
+        }
+      }
+    }
+  });
+
+  it('de 800 pra cima corta como antes', () => {
+    for (const largura of [800, 844, 1177, 1178, 1920]) {
+      for (const origem of [null, 0, 1, 2]) {
+        expect(telasAoAbrir(largura, nomes, 2, 'PendenciaDetalhe', origem)).toBe(
+          telasQueFicam(nomes, 2, 'PendenciaDetalhe', origem)
+        );
+      }
+    }
+  });
+});
+
+describe('arranjoDaPilha', () => {
+  it('muda o arranjo em 800 e em 1178, sem mudar quem é a lista e quem é o item', () => {
+    const nomes = ['AcervoInicio', 'Documentos', 'Documento'];
+    const em = (largura: number) => arranjoDaPilha(largura, nomes, 2);
+    expect(em(799)).toEqual({ arranjo: 'celular', lista: 1, detalhe: 2 });
+    expect(em(800)).toEqual({ arranjo: 'coluna', lista: 1, detalhe: 2 });
+    expect(em(LARGURA_COMPUTADOR - 1)).toEqual({ arranjo: 'coluna', lista: 1, detalhe: 2 });
+    expect(em(LARGURA_COMPUTADOR)).toEqual({ arranjo: 'dois', lista: 1, detalhe: 2 });
   });
 });
 

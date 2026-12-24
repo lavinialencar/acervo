@@ -1476,6 +1476,16 @@ Ela viu na home: o desenho aparecia pronto, sumia e se desenhava do zero, e os t
 5. **As saídas:** sem JavaScript, na impressão, com menos movimento ou com o script cortado, tudo aparece pronto. Script que chega depois de 3 s não esconde de novo o que a pessoa já viu.
 6. **Teste novo** (`entrada-site.mjs`, no Brain): segura o script e a fonte de propósito e confere, quadro a quadro, que nada aparece antes da hora, some ou muda de lugar, em 11 páginas, no computador e no celular. O site de antes passava em 31 de 106. As páginas prontas ficaram iguais às de antes (diferença de até 0,13% dos pontos).
 
+## 24/12/2026, parte 134: deitar o celular não apaga mais o cadastro pela metade ("Conserta agora")
+Achado no teste da parte 132: com um cadastro pela metade, deitar o celular voltava pra primeira pergunta, sem as respostas.
+1. **Causa:** o app no navegador tinha dois jeitos de empilhar telas, um abaixo e outro acima de 800 px de largura. Passar de um pro outro montava a tela de novo, vazia. Em 1178 px, onde aparecem os dois painéis, acontecia igual. Valia pra documento, pessoa, evento marcado, ficha, falecimento, buscas, trecho da lista e o passo do "Como funciona".
+2. **Conserto na raiz:** uma pilha só no navegador, em qualquer largura. Cada tela tem lugar fixo, e a largura muda só o desenho em volta. Descartado: guardar rascunho em cada cadastro, porque toda tela nova teria que lembrar de fazer isso, e a que esquecesse perderia dado.
+3. **A lista também fica no trecho em que estava.** A barra sai de baixo e vai pro lado, e o navegador jogava a rolagem pro alto. O app anota o primeiro item à vista antes da troca e põe ele de volta, com até 20 px de diferença. Anotar o número da rolagem não servia: com outra largura, o mesmo número mostra outro trecho.
+4. **No celular de pé nada muda pra quem usa.** O cabeçalho é o mesmo da biblioteca. Comparadas 35 telas do app antigo e do novo em 390, 768, 900 e 1280 px e no celular deitado (844 por 390), com o recorte do iPhone fingido e usando o voltar e o avançar do navegador: nenhum ponto diferente, e o leitor de tela ouve o mesmo.
+5. **No app de loja, sem mudança:** lá a pilha é a do sistema e não troca com a largura.
+6. **Regra:** no navegador, a largura muda estilo, nunca o que envolve a tela. O teste marca os campos e as listas da página e acusa se um deles for montado de novo, mesmo que a tela pareça igual.
+7. **Testado** com toque e clique de verdade no Helium sem janela: 10 telas pela metade, no celular, no tablet e no computador, girando e voltando (30 de 30; no app antigo, nenhuma passava no celular nem no tablet). A comparação de imagem foi no Chromium puro. **Sem teste** no iPhone e num Android de verdade, com o teclado aberto na hora de girar.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

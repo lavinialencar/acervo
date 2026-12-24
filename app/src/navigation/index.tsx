@@ -24,9 +24,10 @@ import { PessoaScreen } from '../screens/PessoaScreen';
 import { PessoaDadosScreen } from '../screens/PessoaDadosScreen';
 import { FalecimentoScreen } from '../screens/FalecimentoScreen';
 import { RootStackParamList, TabParamList } from './types';
-import { createPilhaDividida, useBarraLateral } from './PilhaDividida';
+import { createPilhaDividida, useBarraLateral, useComputador } from './PilhaDividida';
 import { BarraLateral } from './BarraLateral';
 import { SoNaFrente } from './SoNaFrente';
+import { GuardaRolagem } from './GuardaRolagem';
 import { LARGURA_MAXIMA_CONTEUDO } from '../logic/computador';
 import { cor, fonte } from '../theme/tokens';
 
@@ -38,10 +39,11 @@ const PilhaFicha = createNativeStackNavigator<RootStackParamList>();
 const PilhaAjustes = createNativeStackNavigator<RootStackParamList>();
 // No computador (D3, 18/12/2026), Central, Acervo e Guias mostram a mesma pilha
 // em dois painéis: a lista no meio e o item aberto à direita
-// (navigation/PilhaDividida.tsx). As telas são as mesmas. Desde 21/12/2026
-// (parte 111) a pilha dividida vale desde 800 px, junto com a barra lateral:
-// entre 800 e 1177 ela mostra uma tela só, mas corta o que não aparece, pra os
-// cliques na barra não empilharem telas.
+// (navigation/PilhaDividida.tsx). As telas são as mesmas. Desde 24/12/2026
+// (parte 134) a pilha dividida é a do navegador em qualquer largura: trocar de
+// pilha em 800 px montava as telas de novo, e deitar o celular no meio de um
+// cadastro apagava as respostas. No app instalado fica a pilha nativa.
+const NO_NAVEGADOR = Platform.OS === 'web';
 const DivididaCentral = createPilhaDividida<RootStackParamList>();
 const DivididaAcervo = createPilhaDividida<RootStackParamList>();
 const DivididaGuias = createPilhaDividida<RootStackParamList>();
@@ -89,7 +91,7 @@ const semCabecalho = { headerShown: false };
 // Desde 17/12/2026 Documentos mora na aba Acervo; o Documento (um só) fica
 // também na Central, porque a pendência de validade e a grade do + abrem ele.
 function AbaCentral() {
-  const Navegador = useBarraLateral() ? DivididaCentral.Navigator : PilhaCentral.Navigator;
+  const Navegador = NO_NAVEGADOR ? DivididaCentral.Navigator : PilhaCentral.Navigator;
   return (
     <Navegador screenOptions={opcoesDaPilha}>
       <PilhaCentral.Screen name="CentralInicio" component={CentralScreen} options={semCabecalho} />
@@ -106,7 +108,7 @@ function AbaCentral() {
 // só. Os blocos abrem Documentos (inteiro, por família ou o que vence em
 // breve) e os prazos da lei; a busca abre documento, guia e prazo.
 function AbaAcervo() {
-  const Navegador = useBarraLateral() ? DivididaAcervo.Navigator : PilhaAcervo.Navigator;
+  const Navegador = NO_NAVEGADOR ? DivididaAcervo.Navigator : PilhaAcervo.Navigator;
   return (
     <Navegador screenOptions={opcoesDaPilha}>
       <PilhaAcervo.Screen name="AcervoInicio" component={AcervoScreen} options={semCabecalho} />
@@ -126,7 +128,7 @@ function AbaAcervo() {
 }
 
 function AbaGuias() {
-  const Navegador = useBarraLateral() ? DivididaGuias.Navigator : PilhaGuias.Navigator;
+  const Navegador = NO_NAVEGADOR ? DivididaGuias.Navigator : PilhaGuias.Navigator;
   return (
     <Navegador screenOptions={opcoesDaPilha}>
       <PilhaGuias.Screen name="GuiasInicio" component={GuiasScreen} options={semCabecalho} />
@@ -163,12 +165,15 @@ function AbaAjustes() {
 
 // Ficha e Ajustes não se dividem: com a barra lateral (desde 800 px) o
 // conteúdo fica com até 760 de largura, no meio do espaço ao lado da barra, em
-// vez de esticar a tela toda.
+// vez de esticar a tela toda. As duas caixas existem em qualquer largura do
+// navegador e só o estilo muda: tirar e pôr uma caixa em volta da pilha monta a
+// tela de novo e apaga a resposta da Ficha (24/12/2026, parte 134).
 function ConteudoLimitado({ children }: { children: React.ReactNode }) {
-  if (!useBarraLateral()) return <>{children}</>;
+  const barraLateral = useBarraLateral();
+  if (!NO_NAVEGADOR) return <>{children}</>;
   return (
-    <View style={estilosAba.fundo}>
-      <View style={estilosAba.limitado}>{children}</View>
+    <View style={barraLateral ? estilosAba.fundo : estilosAba.inteiro}>
+      <View style={barraLateral ? estilosAba.limitado : estilosAba.inteiro}>{children}</View>
     </View>
   );
 }
@@ -179,7 +184,8 @@ function ConteudoLimitado({ children }: { children: React.ReactNode }) {
 // Desde 17/12/2026 são 5: a aba Acervo entrou em segundo, com a direção 2.
 function Abas() {
   const barraLateral = useBarraLateral();
-  return (
+  const computador = useComputador();
+  const abas = (
     <Tab.Navigator
       // No navegador, de 800 px pra cima, a barra lateral com o acervo
       // (navigation/BarraLateral.tsx). Até 21/12/2026 ela começava em 1178 e,
@@ -223,6 +229,8 @@ function Abas() {
       <Tab.Screen name="Ajustes" component={AbaAjustes} options={{ tabBarLabel: ROTULO.Ajustes }} />
     </Tab.Navigator>
   );
+  if (!NO_NAVEGADOR) return abas;
+  return <GuardaRolagem arranjo={computador ? 'dois' : barraLateral ? 'lateral' : 'embaixo'}>{abas}</GuardaRolagem>;
 }
 
 const estilosAba = StyleSheet.create({
@@ -232,6 +240,7 @@ const estilosAba = StyleSheet.create({
   // a margem dele.
   voltar: Platform.OS === 'web' ? { marginLeft: 6 } : {},
   pilulaAtiva: { backgroundColor: cor.noClaro },
+  inteiro: { flex: 1 },
   fundo: { flex: 1, alignItems: 'center', backgroundColor: cor.papel },
   limitado: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },
 });
