@@ -49,9 +49,11 @@ it('luto não ganha cor viva', () => {
   }
 });
 
-it('a validade do documento é lilás, e verde na família do trânsito', () => {
+it('a validade do documento tem a cor da família dele', () => {
   const p = { id: 'doc:d1:validade', origem_guia_id: null, origem_no_id: 'd1' };
-  expect(corDoPrazo(p, () => 'RG')).toBe('blocoLilas');
+  expect(corDoPrazo(p, () => 'RG ou CIN')).toBe('blocoLilas');
+  expect(corDoPrazo(p, () => 'Passaporte')).toBe('blocoRosa');
+  expect(corDoPrazo(p, () => null)).toBe('blocoLilasClaro');
   expect(corDoPrazo(p, () => 'CNH')).toBe('blocoVerde');
 });
 

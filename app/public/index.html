@@ -31,6 +31,9 @@
       [role="button"]:focus-visible, [role="link"]:focus-visible, [role="tab"]:focus-visible, [role="radio"]:focus-visible, [role="switch"]:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #2D3980; outline-offset: 2px; }
       /* Na barra lateral azul (parte 139) o anel é branco. */
       [role="navigation"] :focus-visible, nav :focus-visible { outline-color: #FFFFFF; }
+      /* A barra que flutua cobre o pé da tela no celular (components/BarraFlutuante.tsx): o que recebe o foco do
+         teclado para acima dela, e não escondido embaixo. */
+      @media (max-width: 799px) { #root div { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
       /* O botão pequeno tem 4 px de folga em volta da pílula pra dar 44 de
          toque (components/BotaoPequeno.tsx): o anel entra 2 px e fica a 2 px
          da pílula, como nos outros botões. */

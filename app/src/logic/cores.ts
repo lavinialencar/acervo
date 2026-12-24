@@ -7,7 +7,7 @@ import type { PendenciaRow } from '../db';
 import { corBase, corTema } from '../theme/tokensGerados';
 import type { PassoGuia } from '../types/modelo';
 import { ehValidadeDeDocumento } from './acervo';
-import { familiaDoDocumento } from './familiaDocumento';
+import { familiaDoDocumento, type FamiliaDocumento } from './familiaDocumento';
 import { idPendenciaDoPasso, temPrazo } from './passoFeito';
 import { ehDeSaude } from './saude';
 
@@ -41,16 +41,27 @@ const RODA: CorDeBloco[] = ['blocoAmarelo', 'blocoVerde', 'blocoRosa', 'blocoLil
 // Luto não entra na roda colorida.
 const RODA_DO_LUTO: CorDeBloco[] = ['blocoCinza', 'blocoLilasClaro'];
 
+// O documento tem a cor da família dele, a mesma no cartão da carteira, na lista por
+// tipo e no bloco da validade que vence.
+export const COR_DA_FAMILIA: Record<FamiliaDocumento, CorDeBloco> = {
+  identidade: 'blocoLilas',
+  transito: 'blocoVerde',
+  viagem: 'blocoRosa',
+  registro: 'blocoAmarelo',
+  outros: 'blocoLilasClaro',
+};
+
+export function corDoDocumento(tipo: string | null | undefined): CorDeBloco {
+  return COR_DA_FAMILIA[familiaDoDocumento(tipo)];
+}
+
 type Prazo = Pick<PendenciaRow, 'id' | 'origem_guia_id' | 'origem_no_id'> & { pessoa_id?: string | null };
 
 export function corDoPrazo(
   p: Prazo,
   tipoDoDocumento: (documentoId: string) => string | null | undefined = () => null
 ): CorDeBloco {
-  if (ehValidadeDeDocumento(p)) {
-    const deTransito = p.origem_no_id && familiaDoDocumento(tipoDoDocumento(p.origem_no_id)) === 'transito';
-    return deTransito ? 'blocoVerde' : 'blocoLilas';
-  }
+  if (ehValidadeDeDocumento(p)) return corDoDocumento(p.origem_no_id ? tipoDoDocumento(p.origem_no_id) : null);
   if (ehDeSaude(p)) return 'blocoVerde';
   const guia = p.origem_guia_id ? getGuia(p.origem_guia_id) : undefined;
   if (!guia) return 'blocoLilasClaro';

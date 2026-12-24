@@ -14,9 +14,10 @@ import { guias } from '../data/guias';
 import { IconeBarra, type NomeIconeBarra } from '../components/IconeBarra';
 import { Simbolo } from '../components/Simbolo';
 import { documentosPorFamilia, guiasAbertos, resumoDoAcervo, ROTULO_FAMILIA } from '../logic/acervo';
+import { COR_DA_FAMILIA } from '../logic/cores';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
 import { BARRA_MINIMA, itemAtivoDaBarra, limitesDasLarguras } from '../logic/computador';
-import { cor, corFamiliaDocumento, fonte } from '../theme/tokens';
+import { cor, fonte } from '../theme/tokens';
 import { Divisoria } from './Divisoria';
 import { escolherLargura, useLarguras } from './larguras';
 import { useComputador } from './PilhaDividida';
@@ -293,10 +294,9 @@ function Item({
 
 // A cor da família, como na aba Acervo, no tamanho do ícone da barra.
 function Amostra({ familia }: { familia: FamiliaDocumento }) {
-  const c = corFamiliaDocumento[familia];
   return (
-    <View style={[estilos.amostra, { backgroundColor: c.fundo }, c.contorno ? { borderWidth: 1, borderColor: c.contorno } : null]}>
-      <View style={[estilos.amostraNo, { backgroundColor: c.no }]} />
+    <View style={[estilos.amostra, { backgroundColor: cor[COR_DA_FAMILIA[familia]] }]}>
+      <View style={estilos.amostraNo} />
     </View>
   );
 }
@@ -329,5 +329,5 @@ const estilos = StyleSheet.create({
   numeroMarcado: { color: cor.no },
   secao: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.blocoLilasClaro, paddingHorizontal: 10, paddingTop: 20, paddingBottom: 8 },
   amostra: { width: 20, height: 20, borderRadius: 6 },
-  amostraNo: { position: 'absolute', right: 3, bottom: 3, width: 5, height: 5, borderRadius: 2.5 },
+  amostraNo: { position: 'absolute', right: 3, bottom: 3, width: 5, height: 5, borderRadius: 2.5, backgroundColor: cor.no },
 });

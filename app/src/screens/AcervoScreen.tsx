@@ -21,10 +21,11 @@ import { Avatar } from '../components/Avatar';
 import { TelaErro } from '../components/TelaErro';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { NavegacaoAba } from '../navigation/types';
-import { cor, corFamiliaDocumento, fonte } from '../theme/tokens';
+import { cor, fonte } from '../theme/tokens';
 import { MARGEM_DO_BLOCO, medidasDosBlocos, type MedidasDosBlocos } from '../logic/blocos';
 import { semViuva } from '../logic/texto';
 import { buscarGuias, prepararBusca } from '../logic/buscaGuias';
+import { COR_DA_FAMILIA } from '../logic/cores';
 import { buscarDocumentos, FamiliaDocumento, familiaDoDocumento } from '../logic/familiaDocumento';
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import {
@@ -460,10 +461,9 @@ function Resultados({
 // A cor da família, como o cartão da carteira: o fundo claro e o nó na cor
 // forte.
 function Amostra({ familia }: { familia: FamiliaDocumento }) {
-  const c = corFamiliaDocumento[familia];
   return (
-    <View style={[estilos.amostra, { backgroundColor: c.fundo }, c.contorno ? { borderWidth: 1, borderColor: c.contorno } : null]}>
-      <View style={[estilos.amostraNo, { backgroundColor: c.no }]} />
+    <View style={[estilos.amostra, { backgroundColor: cor[COR_DA_FAMILIA[familia]] }]}>
+      <View style={estilos.amostraNo} />
     </View>
   );
 }
@@ -501,7 +501,7 @@ const estilos = StyleSheet.create({
   fichaDesenho: { position: 'absolute', right: 16, bottom: 14 },
   fichaNome: { fontSize: 22, lineHeight: 27, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.2 },
   amostra: { width: 30, height: 30, borderRadius: 8 },
-  amostraNo: { position: 'absolute', right: 5, bottom: 5, width: 7, height: 7, borderRadius: 3.5 },
+  amostraNo: { position: 'absolute', right: 5, bottom: 5, width: 7, height: 7, borderRadius: 3.5, backgroundColor: cor.no },
   semAchado: { alignItems: 'center', paddingHorizontal: 32, paddingTop: 24, gap: 6 },
   semAchadoTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta, textAlign: 'center' },
   semAchadoFrase: { fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },

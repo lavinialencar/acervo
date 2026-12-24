@@ -19,12 +19,13 @@ import { MaisNoTitulo } from '../components/MaisNoTitulo';
 import { marcaAberta, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
 import { validadeNoCartao } from '../logic/validadeDocumento';
+import { corDoDocumento } from '../logic/cores';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
 import { ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
 import { semViuva } from '../logic/texto';
 import { escolherLote } from '../logic/escolherArquivo';
 import { deixarLote } from '../logic/loteEscolhido';
-import { cor, corFamiliaDocumento, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 // Documentos como carteira (DESIGN.md seções 2 e 7, camada de telas de
 // 30/11/2026 e cartão de 01/12/2026). Cada documento é um cartão de cor
@@ -193,7 +194,6 @@ export function DocumentosScreen() {
           )
         }
         renderItem={({ item, index }) => {
-          const familia = corFamiliaDocumento[familiaDoDocumento(item.tipoDocumento)];
           const validade = validadeNoCartao(item.validade);
           const qtd = item.arquivos.length;
           const tipo = item.tipoDocumento && item.tipoDocumento !== 'Outro' ? item.tipoDocumento : 'Documento';
@@ -207,8 +207,7 @@ export function DocumentosScreen() {
               {...marcaAberta(painel ? aberto : undefined)}
               style={({ pressed }) => [
                 estilos.cartao,
-                { backgroundColor: familia.fundo },
-                familia.contorno ? { borderWidth: 1, borderColor: familia.contorno } : null,
+                { backgroundColor: cor[corDoDocumento(item.tipoDocumento)] },
                 index > 0 && estilos.cartaoEmpilhado,
                 pressed && estilos.cartaoApertado,
                 aberto && estilos.cartaoAberto,
@@ -230,7 +229,7 @@ export function DocumentosScreen() {
                 <Text style={estilos.anexos}>
                   {qtd === 0 ? 'sem arquivo' : qtd === 1 ? '1 arquivo' : `${qtd} arquivos`}
                 </Text>
-                <DesenhoDocumento corTraco={cor.tinta} corNo={familia.no} tamanho={76} />
+                <DesenhoDocumento corTraco={cor.tinta} corNo={cor.no} tamanho={76} />
               </View>
             </Pressable>
           );
