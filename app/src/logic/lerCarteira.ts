@@ -106,13 +106,14 @@ const conhecida = (t: string) => VACINAS.some((v) => ` ${limpa(t)} `.includes(` 
 
 function lerNome(linha: Palavra[], daData: Palavra[], lote: string | null, colunas: Coluna[] | null, antes: Palavra[] | undefined): string {
   const livres = (l: Palavra[]) => l.filter((p) => !daData.includes(p) && !SEM_NOME.test(limpa(p.t)) && !(lote && p.t.includes(lote)));
-  // O leitor de foto troca o zero de V10 pela letra O, e lê o resto de um fio da tabela como uma letra fina ("Í Febre Amarela").
+  // O leitor de foto troca o zero de V10 pela letra O, e lê o resto de um fio da tabela como uma letra solta ("Í Febre
+  // Amarela"). O H fica, por causa de "H influenzae".
   const escrito = (l: Palavra[]) =>
     l
       .map((p) => p.t.replace(/^v1o$/i, 'V10'))
       .join(' ')
       .replace(/^[^\p{L}\d]+|[^\p{L}\d)]+$/gu, '')
-      .replace(/^[iíìîïlj]\s+(?=\p{L}{2})/iu, '');
+      .replace(/^(?!h)\p{L}\s+(?=\p{L}{3})/iu, '');
   if (colunas) {
     const naDele = escrito(livres(naColuna(linha, colunas, 'nome')));
     if (temLetra(naDele)) return naDele;
