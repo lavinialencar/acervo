@@ -128,7 +128,7 @@ const leis = [
           <p class="cel-s">4 pessoas, R$ 800 por mês, no Cadastro Único</p>
           {telaExemplo.map((a, i) => (
             <div class={`linha-b${i === telaExemplo.length - 1 ? " ultimo" : ""}`}>
-              <span class="nd"><Desenho nome={desenhoDe[a.id] ?? "moedas"} pequeno /></span>
+              <span class="nd"><Desenho nome={desenhoDe[a.id] ?? "moedas"} /></span>
               <span class="dc"><b class="cola">{a.nome}</b><span class={`selo ${a.selo[1]}`}>{a.selo[0]}</span></span>
             </div>
           ))}
@@ -235,7 +235,7 @@ const leis = [
     <ul class="grade-b" role="list">
       {beneficios.map((b) => (
         <li class="regra" id={`regra-${b.id}`}>
-          <div class="r-cab"><span class="r-ico" aria-hidden="true"><Desenho nome={desenhoDe[b.id] ?? "moedas"} pequeno /></span><h3>{b.nome}</h3></div>
+          <div class="r-cab"><span class="r-ico" aria-hidden="true"><Desenho nome={desenhoDe[b.id] ?? "moedas"} /></span><h3>{b.nome}</h3></div>
           <p>{b.regra}</p>
           <div class="c-pe">
             {b.guia && <a class="onde" href={b.guia.href}>{b.guia.nome}</a>}

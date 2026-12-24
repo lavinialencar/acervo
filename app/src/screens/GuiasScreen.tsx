@@ -71,9 +71,7 @@ export function GuiasScreen() {
               o guia mais perto em contorno azul e o pedido do guia. Tudo à
               esquerda, num eixo só (auditoria de 21/12/2026, item 18). */}
           <View style={styles.vazioTopo}>
-            <View style={styles.vazioDesenho}>
-              <Desenho nome="lupa" tamanho={150} />
-            </View>
+            <Desenho nome="lupa" tamanho={150} />
             <Text style={styles.vazioTitulo}>{semViuva('Nenhum guia com essas palavras.')}</Text>
           </View>
           {maisPerto ? (
@@ -161,8 +159,6 @@ const styles = StyleSheet.create({
   cartaoTituloAoLado: { flex: 1 },
   vazio: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 40, gap: 10 },
   vazioTopo: { alignItems: 'flex-start', gap: 4 },
-  // O -10 da primeira entrada, que tira parte do respiro do próprio desenho.
-  vazioDesenho: { marginLeft: -10 },
   vazioTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta },
   vazioTexto: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular },
   sugestao: { borderWidth: 1.5, borderColor: cor.no, borderRadius: raio.card, padding: 12, gap: 2 },

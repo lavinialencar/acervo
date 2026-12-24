@@ -23,9 +23,9 @@ export const EVENTOS_DA_GRADE: EventoDaGrade[] = [
   { guiaId: 'filho', nome: 'Bebê nasceu', frase: 'Registro e licença', desenho: 'sapatinho', pergunta: 'Quando o bebê nasceu?', rotuloDoDia: 'do bebê' },
   { guiaId: 'pensao-morte-inventario', nome: 'Alguém morreu', frase: 'Óbito e pensão', desenho: 'flor', pergunta: 'Em que dia foi a morte?' },
   { guiaId: 'multa', nome: 'Recebi uma multa', frase: 'Defesa e recurso', desenho: 'carro' },
-  { guiaId: 'perda-documentos-golpe', nome: 'Caí num golpe', frase: 'Banco e Pix', desenho: 'celular' },
+  { guiaId: 'perda-documentos-golpe', nome: 'Caí num golpe', frase: 'Banco e Pix', desenho: 'alerta' },
   { guiaId: 'mudanca-endereco', nome: 'Mudei de casa', frase: 'Endereço nos órgãos', desenho: 'casa', pergunta: 'Quando foi a mudança?' },
-  { guiaId: 'rescisao', nome: 'Saí do emprego', frase: 'Rescisão e FGTS', desenho: 'pasta' },
+  { guiaId: 'rescisao', nome: 'Saí do emprego', frase: 'Rescisão e FGTS', desenho: 'maleta' },
 ];
 
 const DA_GRADE = new Map(EVENTOS_DA_GRADE.map((e) => [e.guiaId, e]));

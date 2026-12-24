@@ -185,7 +185,7 @@ export function DocumentosScreen() {
             <Text style={estilos.semAchado}>Nenhum documento nesta lista agora.</Text>
           ) : (
             <TelaVazia
-              desenho="caixaAberta"
+              cena="guardar"
               titulo="Nenhum documento guardado ainda."
               frase="Guarde a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes."
               acao="Guardar o primeiro"

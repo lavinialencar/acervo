@@ -5,6 +5,8 @@ import fs from 'fs';
 import path from 'path';
 import { guias } from '../data/guias';
 import { ICONES_TEMA, TEMA_DO_GUIA } from '../components/iconesTemaGerados';
+import { DESENHOS } from '../components/desenhosGerados';
+import { CENAS } from '../components/cenasGeradas';
 
 // Trava dos ícones de tema da lista de Guias (21/12/2026, parte 111): os mesmos
 // 18 do site, e cada guia do app com o tema que o site dá a ele. O site quebra o
@@ -42,10 +44,21 @@ describe('ícones de tema dos guias', () => {
     }
   });
 
-  it('cada ícone tem um nó só e algum traço', () => {
-    for (const [nome, ic] of Object.entries(ICONES_TEMA)) {
-      expect({ nome, nos: ic.nos.length }).toEqual({ nome, nos: 1 });
-      expect(ic.tracos.length).toBeGreaterThan(0);
+  it('o desenho de cada tema é o mesmo do site', () => {
+    const site = fs.readFileSync(path.join(raiz, 'site/src/data/icones.ts'), 'utf8');
+    const doSite = Object.fromEntries([...site.matchAll(/^ {2}(\w+): \{ tema: .*traco: "(\w+)"/gm)].map((m) => [m[1], m[2]]));
+    expect(ICONES_TEMA).toEqual(doSite);
+  });
+
+  it('todo desenho tem traço preto e uma parte pintada, e nada além disso', () => {
+    for (const [nome, d] of Object.entries({ ...DESENHOS, ...CENAS })) {
+      expect({ nome, tinta: d.tinta.length > 0, cor: d.cor.length > 0 }).toEqual({ nome, tinta: true, cor: true });
+      for (const c of [...d.tinta, ...d.cor]) expect(c).toMatch(/^[Mm]/);
     }
+  });
+
+  it('dois temas nunca usam o mesmo desenho', () => {
+    const usados = Object.values(ICONES_TEMA);
+    expect(new Set(usados).size).toBe(usados.length);
   });
 });

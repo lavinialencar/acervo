@@ -382,7 +382,7 @@ const estilos = StyleSheet.create({
   notaTitulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   notaTexto: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },
   botoes: { marginTop: 28, gap: 10 },
-  desenho: { marginLeft: -10, marginBottom: 14 },
+  desenho: { marginBottom: 14 },
   // Um pedaço por arquivo: enche conforme lê.
   barra: { flexDirection: 'row', gap: 4, marginTop: 24 },
   pedaco: { flex: 1, height: 8, borderRadius: 4, backgroundColor: cor.linha },

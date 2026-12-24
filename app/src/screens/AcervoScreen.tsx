@@ -177,7 +177,7 @@ export function AcervoScreen() {
             </View>
             <View style={estilosDosBlocos.fileira}>
               <BlocoDeNumero
-                desenho="caixaAberta"
+                desenho="livro"
                 numero={resumo.guiasAbertos}
                 nome="Guias abertos"
                 // Sem guia aberto a tela é curta e não rola: o bloco leva pra aba
@@ -232,7 +232,7 @@ export function AcervoScreen() {
               ) : (
                 <Linha
                   primeira
-                  icone={<Desenho nome="caixaAberta" tamanho={30} />}
+                  icone={<Desenho nome="livro" tamanho={30} />}
                   titulo="Nenhum guia aberto"
                   frase="Marque o que aconteceu no + da Central e o guia aparece aqui."
                   aoTocar={() => navigation.navigate('Guias')}

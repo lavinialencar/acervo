@@ -15,7 +15,7 @@ import { situacaoValidade } from './validadeDocumento';
 // https://claude.ai/artifact/SQqsH55U4KXktdbyivwhQ8, escolhida por ela: "Direção
 // 2"). Só conta e texto; as telas desenham.
 
-// Desenho de cada guia, entre os 10 do app (DESIGN.md seção 8). Os 6 da grade
+// Desenho de cada guia, entre os do app (DESIGN.md seção 8). Os 6 da grade
 // do + usam o desenho de lá; os outros vão pelo assunto; o que sobra fica com
 // o documento.
 const DESENHO_DO_GUIA: Record<string, NomeDesenho> = {
@@ -25,7 +25,7 @@ const DESENHO_DO_GUIA: Record<string, NomeDesenho> = {
   'guarda-compartilhada': 'sapatinho',
   'pensao-alimenticia': 'sapatinho',
   'pensao-por-morte': 'flor',
-  testamento: 'flor',
+  testamento: 'vela',
   sinistro: 'carro',
   'cnh-vencida': 'carro',
   'transferencia-veiculo': 'carro',
@@ -33,20 +33,20 @@ const DESENHO_DO_GUIA: Record<string, NomeDesenho> = {
   'financiamento-consorcio-imovel': 'casa',
   usucapiao: 'casa',
   'corte-energia': 'casa',
-  'cancelamento-servicos': 'celular',
-  'compra-arrependimento-defeito': 'celular',
-  'seguro-desemprego': 'pasta',
-  fgts: 'pasta',
-  'aviso-previo': 'pasta',
-  'carteira-trabalho-digital': 'pasta',
-  'decimo-terceiro': 'pasta',
-  'falta-justificada': 'pasta',
-  'abono-salarial': 'pasta',
-  'renda-autonomo': 'pasta',
-  'marca-e-sociedade': 'pasta',
-  aposentadoria: 'pasta',
-  'auxilio-incapacidade': 'pasta',
-  'prova-de-vida': 'pasta',
+  'cancelamento-servicos': 'sacola',
+  'compra-arrependimento-defeito': 'sacola',
+  'seguro-desemprego': 'maleta',
+  fgts: 'cofrinho',
+  'aviso-previo': 'maleta',
+  'carteira-trabalho-digital': 'maleta',
+  'decimo-terceiro': 'maleta',
+  'falta-justificada': 'maleta',
+  'abono-salarial': 'maleta',
+  'renda-autonomo': 'maleta',
+  'marca-e-sociedade': 'maleta',
+  aposentadoria: 'maleta',
+  'auxilio-incapacidade': 'maleta',
+  'prova-de-vida': 'maleta',
 };
 const DA_GRADE = new Map(EVENTOS_DA_GRADE.map((e) => [e.guiaId, e.desenho]));
 

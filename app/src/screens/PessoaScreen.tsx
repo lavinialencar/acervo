@@ -215,7 +215,7 @@ export function PessoaScreen({ route }: Props) {
           {pet ? null : (
             <View style={estilosDosBlocos.fileira}>
               <BlocoDeNumero
-                desenho="caixaAberta"
+                desenho="livro"
                 numero={guiasDela.length}
                 nome="Guias abertos"
                 aoTocar={() =>

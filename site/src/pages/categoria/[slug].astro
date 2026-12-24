@@ -19,7 +19,7 @@ const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "Item
       <p>{c.frase}</p>
     </div>
     {/* no celular o quadro é de 64 px: lá entra a versão pequena do desenho, com traço grosso (DESIGN.md seção 8) */}
-    <span class="quadro" aria-hidden="true"><Desenho nome={c.desenho} class="ds-grande" /><Desenho nome={c.desenho} pequeno class="ds-pequeno" /></span>
+    <span class="quadro" aria-hidden="true"><Desenho nome={c.desenho} /></span>
   </div>
   <div class="miolo">
     {lista.length ? <ListaGuias lista={lista} semCategoria /> : <p class="vazio">Os guias deste assunto entram aqui depois de conferidos na fonte. Enquanto isso, veja <a href="/guias">todos os guias</a>.</p>}
@@ -35,7 +35,6 @@ const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "Item
 h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-height:1.04;margin-top:16px}
 .cab p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);margin:14px 0 0}
 .quadro{aspect-ratio:1/1}
-.quadro :global(.ds-pequeno){display:none}
 .vazio{font-size:18px;color:var(--fraco)}
 /* celular (21/12/2026): o desenho em 64 px à esquerda do título, no meio da altura dele, como o cabeçalho de grupo de
    Todos os guias; a trilha e a frase na largura toda. Antes o quadro de 140 px descia sozinho depois da frase e o
@@ -47,7 +46,6 @@ h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-he
   .quadro{grid-column:1;grid-row:2;width:64px;border-radius:14px;margin-top:16px}
   h1{grid-column:2;grid-row:2;align-self:center;margin-top:16px}
   .cab p{grid-column:1/-1;grid-row:3}
-  .quadro :global(.ds-grande){display:none}
-  .quadro :global(.ds-pequeno){display:block;width:48px}
+  .quadro :global(svg){width:48px}
 }
 </style>

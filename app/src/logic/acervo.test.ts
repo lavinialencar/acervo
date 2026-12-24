@@ -53,7 +53,7 @@ describe('desenho de cada guia e de cada prazo', () => {
 
   it('guia fora da grade vai pelo assunto, e o resto fica com o documento', () => {
     expect(desenhoDoGuia('cnh-vencida')).toBe('carro');
-    expect(desenhoDoGuia('fgts')).toBe('pasta');
+    expect(desenhoDoGuia('fgts')).toBe('cofrinho');
     expect(desenhoDoGuia('passaporte')).toBe('documento');
     expect(desenhoDoGuia('guia-que-nao-existe')).toBe('documento');
     expect(desenhoDoGuia(null)).toBe('documento');
