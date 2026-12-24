@@ -3,6 +3,7 @@
 
 const mockPlatform = { OS: 'ios' as 'ios' | 'web' };
 jest.mock('react-native', () => ({ Platform: mockPlatform }));
+jest.mock('expo-sqlite', () => require('../db/testFakeExpoSqlite'));
 
 const mockEscritas: { destino: unknown; nome: string; conteudo?: string }[] = [];
 
@@ -37,6 +38,7 @@ jest.mock('expo-sharing', () => ({
 const mockMontarCopia = jest.fn();
 jest.mock('./copia', () => ({
   montarCopia: (...a: unknown[]) => mockMontarCopia(...a),
+  lerBase64: async () => 'AAEC',
 }));
 
 // Import tardio de propósito (não top-level): com import no topo, o require
@@ -44,6 +46,7 @@ jest.mock('./copia', () => ({
 // jest.mock acima surtir efeito nesta combinação de babel-preset-expo + ts,
 // e o teste pega o File nativo de verdade em vez do falso.
 const { exportarDados } = require('./exportarDados');
+const { abrirCopia, fonteDeTexto } = require('./leituraDaCopia');
 
 const PENDENCIA = {
   id: 'p1',
@@ -63,7 +66,7 @@ beforeEach(() => {
   mockIsAvailableAsync.mockReset();
   mockShareAsync.mockReset();
   mockMontarCopia.mockReset();
-  mockMontarCopia.mockResolvedValue({ formato: 'acervo-copia', versao: 4, exportadoEm: 'x', pessoas: [], pendencias: [PENDENCIA], documentos: [] });
+  mockMontarCopia.mockResolvedValue({ formato: 'acervo-copia', versao: 4, exportadoEm: '2026-11-29T12:00:00.000Z', pessoas: [], pendencias: [PENDENCIA], documentos: [], passosFeitos: [] });
 });
 
 describe('exportarDados', () => {
@@ -73,18 +76,18 @@ describe('exportarDados', () => {
     await exportarDados();
 
     expect(mockEscritas).toHaveLength(1);
-    const conteudo = JSON.parse(mockEscritas[0].conteudo!);
+    const conteudo = (await abrirCopia(fonteDeTexto(mockEscritas[0].conteudo!))).dados;
     expect(conteudo.formato).toBe('acervo-copia');
     expect(conteudo.pendencias).toEqual([PENDENCIA]);
   });
 
-  it('salva o arquivo em Paths.cache, com nome acervo-copia-<dia>.json', async () => {
+  it('salva o arquivo em Paths.cache, com nome acervo-copia-<dia>.html', async () => {
     mockIsAvailableAsync.mockResolvedValue(false);
 
     await exportarDados(new Date('2026-11-29T12:00:00.000Z'));
 
     expect(mockEscritas[0].destino).toBe('CACHE_DIR_FALSO');
-    expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.json');
+    expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.html');
   });
 
   it('o dia do nome do arquivo é o local, mesmo às 23h30, quando em UTC já é amanhã', async () => {
@@ -92,7 +95,7 @@ describe('exportarDados', () => {
 
     await exportarDados(new Date(2026, 10, 29, 23, 30));
 
-    expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.json');
+    expect(mockEscritas[0].nome).toBe('acervo-copia-2026-11-29.html');
   });
 
   it('devolve o que entrou na cópia, pra tela dizer em números', async () => {
@@ -100,16 +103,26 @@ describe('exportarDados', () => {
     mockMontarCopia.mockResolvedValue({
       formato: 'acervo-copia',
       versao: 2,
-      exportadoEm: 'x',
-      pessoas: [{ id: 'a' }],
+      exportadoEm: '2026-11-29T12:00:00.000Z',
+      passosFeitos: [],
+      pessoas: [{ id: 'a', nome: 'Ana', perfil: 'filho', criado_em: 'x', foto: null }],
       pendencias: [PENDENCIA, { ...PENDENCIA, id: 'p2' }],
       documentos: [
-        { id: 'd1', nome: 'RG', arquivos: [{ id: 'a1' }, { id: 'a2' }] },
+        { id: 'd1', nome: 'RG', arquivos: ['a1', 'a2'].map((id) => ({ id, nome: 'f.jpg', mime: 'image/jpeg', base64: 'AAEC' })) },
         { id: 'd2', nome: 'CNH', arquivos: [] },
       ],
     });
 
     await expect(exportarDados()).resolves.toEqual({ pessoas: 1, prazos: 2, documentos: 2, arquivos: 2 });
+  });
+
+  it('de uma pessoa só: pede a cópia dela e põe o nome dela no arquivo, sem acento', async () => {
+    mockIsAvailableAsync.mockResolvedValue(false);
+
+    await exportarDados(new Date(2026, 11, 24), { id: 'v1', nome: 'Vó Ângela / 2' });
+
+    expect(mockMontarCopia).toHaveBeenCalledWith(expect.any(Date), 'v1', { semBytes: true });
+    expect(mockEscritas[0].nome).toBe('acervo-vo-angela-2-2026-12-24.html');
   });
 
   it('chama Sharing.shareAsync quando a partilha está disponível (nativo)', async () => {
@@ -120,7 +133,7 @@ describe('exportarDados', () => {
     expect(mockShareAsync).toHaveBeenCalledTimes(1);
     const [uri, opts] = mockShareAsync.mock.calls[0];
     expect(uri).toBe(mockEscritas[0] && `file://falso/${mockEscritas[0].nome}`);
-    expect(opts).toMatchObject({ mimeType: 'application/json' });
+    expect(opts).toMatchObject({ mimeType: 'text/html' });
   });
 
   it('não chama Sharing.shareAsync quando a partilha não está disponível (web)', async () => {
@@ -142,7 +155,7 @@ describe('exportarDados', () => {
     await exportarDados();
 
     expect(cliques).toHaveLength(1);
-    expect(cliques[0]).toMatch(/^acervo-copia-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(cliques[0]).toMatch(/^acervo-copia-\d{4}-\d{2}-\d{2}\.html$/);
     expect(link.href).toMatch(/^blob:/);
     expect(mockEscritas).toHaveLength(0);
     delete (globalThis as any).document;

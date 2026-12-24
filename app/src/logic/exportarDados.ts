@@ -1,28 +1,45 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { montarCopia } from './copia';
+import { fontesDaPagina } from '../theme/fontesDaPagina';
+import { semAcento } from './buscaGuias';
+import { lerBase64, montarCopia } from './copia';
+import { escreverPagina } from './paginaDaCopia';
 import { salvarArquivo } from './salvarArquivo';
 import { paraDataIso } from './validadeDocumento';
 import { ResumoCopia } from './resumoCopia';
 
-// Ajustes > Exportar meus dados (25/11/2026). Desde 29/11/2026 sai a cópia
-// completa (pendências e documentos com a foto ou o PDF, ver copia.ts), que
-// volta pelo "Importar uma cópia". A ficha de emergência continua de fora de
-// propósito, pra manter a promessa "nunca sai deste aparelho" (DECISOES.md
+// Ajustes > Fazer cópia agora (25/11/2026) e Perfil > Exportar perfil
+// (24/12/2026, DECISOES.md parte 131). Sai um arquivo só, com os documentos, as
+// fotos e os PDFs, que abre em qualquer navegador sem o Acervo e volta pelo
+// "Importar uma cópia" (paginaDaCopia.ts). A ficha de emergência continua de fora
+// de propósito, pra manter a promessa "nunca sai deste aparelho" (DECISOES.md
 // 05/10, README princípio 2) mesmo quando é a própria pessoa exportando.
 //
 // Devolve o que entrou na cópia, pra tela dizer em números (30/11/2026). O
 // dia do nome do arquivo é o dia local: em UTC, uma cópia feita às 22h no
 // Brasil sairia com a data de amanhã.
-export async function exportarDados(agora: Date = new Date()): Promise<ResumoCopia> {
-  const copia = await montarCopia(agora);
-  const dia = paraDataIso(agora);
-  await salvarArquivo(`acervo-copia-${dia}.json`, JSON.stringify(copia), 'application/json', 'Exportar dados do Acervo');
+export async function exportarDados(
+  agora: Date = new Date(),
+  soDe?: { id: string; nome: string }
+): Promise<ResumoCopia> {
+  const [copia, fontes] = await Promise.all([montarCopia(agora, soDe?.id, { semBytes: true }), fontesDaPagina()]);
+  const nome = `acervo-${soDe ? nomeNoArquivo(soDe.nome) : 'copia'}-${paraDataIso(agora)}.html`;
+  await salvarArquivo(
+    nome,
+    (escrever) => escreverPagina(copia, { soDe: soDe?.id, fontes }, lerBase64, escrever),
+    'text/html',
+    soDe ? `Exportar o perfil de ${soDe.nome}` : 'Cópia do Acervo'
+  );
   return {
     pessoas: copia.pessoas.length,
     prazos: copia.pendencias.length,
     documentos: copia.documentos.length,
     arquivos: copia.documentos.reduce((n, d) => n + d.arquivos.length, 0),
   };
+}
+
+// "Vó Ângela" vira "vo-angela": nome de arquivo que todo aparelho aceita.
+function nomeNoArquivo(nome: string): string {
+  return semAcento(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'perfil';
 }

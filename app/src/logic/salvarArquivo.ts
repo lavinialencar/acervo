@@ -9,15 +9,24 @@ import { Platform } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
+//
+// Arquivo grande chega em pedaços (24/12/2026): no navegador, cada pedaço vira
+// Blob na hora e sai da memória da página.
+export type Escritor = (escrever: (pedaco: string) => void) => Promise<void>;
+
 export async function salvarArquivo(
   nome: string,
-  conteudo: string,
+  conteudo: string | Escritor,
   mimeType: string,
   tituloDialogo: string
 ): Promise<void> {
   if (Platform.OS === 'web') {
     const doc = (globalThis as unknown as { document: any }).document;
-    const blob = new Blob([conteudo], { type: mimeType });
+    const partes: Blob[] = [];
+    const guardar = (pedaco: string) => partes.push(new Blob([pedaco]));
+    if (typeof conteudo === 'string') guardar(conteudo);
+    else await conteudo(guardar);
+    const blob = new Blob(partes, { type: mimeType });
     const url = URL.createObjectURL(blob);
     const link = doc.createElement('a');
     link.href = url;
@@ -29,8 +38,10 @@ export async function salvarArquivo(
     return;
   }
 
+  const partes: string[] = [];
+  if (typeof conteudo !== 'string') await conteudo((pedaco) => partes.push(pedaco));
   const arquivo = new File(Paths.cache, nome);
-  await arquivo.write(conteudo);
+  await arquivo.write(typeof conteudo === 'string' ? conteudo : partes.join(''));
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(arquivo.uri, { mimeType, dialogTitle: tituloDialogo });
   }

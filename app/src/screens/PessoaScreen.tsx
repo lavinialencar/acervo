@@ -17,6 +17,8 @@ import { IconeCerto, IconeMais } from '../components/Icones';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { TelaErro } from '../components/TelaErro';
 import { alerta } from '../logic/alerta';
+import { exportarDados } from '../logic/exportarDados';
+import { textoPerfilExportado } from '../logic/resumoCopia';
 import { desenhoDoGuia, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } from '../logic/acervo';
 import { EssencialNaTela, linhaDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
 import { semViuva } from '../logic/texto';
@@ -50,6 +52,7 @@ export function PessoaScreen({ route }: Props) {
   const [dados, setDados] = useState<Dados | null>(null);
   const [erro, setErro] = useState(false);
   const [historicoInteiro, setHistoricoInteiro] = useState(false);
+  const [exportando, setExportando] = useState(false);
   // Apagar grava várias vezes, e cada gravação recarrega a tela: a volta
   // acontece uma vez só, pra lista de onde a pessoa veio.
   const saiu = useRef(false);
@@ -117,6 +120,21 @@ export function PessoaScreen({ route }: Props) {
   const essenciais = situacaoDosEssenciais(pessoa, documentos);
   const vencem = documentos.filter((d) => vencePerto(d.validade)).length;
   const verDocumentos = () => navigation.navigate('Documentos', { donoId: id });
+
+  // Não conta como cópia de segurança: a frase "A última foi hoje" dos Ajustes
+  // fala da família inteira.
+  async function exportar() {
+    if (exportando) return;
+    setExportando(true);
+    try {
+      const resumo = await exportarDados(new Date(), pessoa);
+      alerta('Perfil exportado', textoPerfilExportado(resumo));
+    } catch (e) {
+      alerta('Não deu pra exportar', (e as Error).message);
+    } finally {
+      setExportando(false);
+    }
+  }
 
   function apagarConfirmando() {
     alerta(
@@ -272,6 +290,12 @@ export function PessoaScreen({ route }: Props) {
             titulo="Dados do perfil"
             frase={pessoa.nascimento ? `Nome, foto e nascimento, ${dataBr(pessoa.nascimento)}` : 'Nome, foto e nascimento'}
             aoTocar={() => navigation.navigate('PessoaDados', { id })}
+          />
+          <Linha
+            titulo={exportando ? 'Exportando…' : 'Exportar perfil'}
+            frase="Um arquivo que abre sem o Acervo, sem senha"
+            aoTocar={exportar}
+            indicador="nenhum"
           />
           <Linha
             titulo={morreu ? 'Falecimento registrado' : 'Registrar falecimento'}

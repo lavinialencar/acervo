@@ -25,11 +25,23 @@ export function resumoCopia({ pessoas, prazos, documentos }: ResumoCopia): strin
   return `${comeco}${contagem(prazos, 'prazo', 'prazos', 'nenhum prazo')} e ${contagem(documentos, 'documento', 'documentos', 'nenhum documento')}`;
 }
 
+const comArquivos = (n?: number) => (n ? `, com ${contagem(n, 'arquivo', 'arquivos', '')}` : '');
+
 export function textoCopiaPronta(resumo: ResumoCopia): string {
-  const arquivos = resumo.arquivos ? `, com ${contagem(resumo.arquivos, 'arquivo', 'arquivos', '')}` : '';
   return (
-    `Na cópia: ${resumoCopia(resumo)}${arquivos}. ` +
+    `Na cópia: ${resumoCopia(resumo)}${comArquivos(resumo.arquivos)}. ` +
+    'Ela abre em qualquer navegador e não tem senha: guarde num lugar só seu. ' +
     'A ficha de emergência fica de fora de propósito: ela nunca sai deste aparelho.'
+  );
+}
+
+// O arquivo de uma pessoa só (24/12/2026): costuma ir pra outra pessoa, então a
+// frase diz o que ela vai ver.
+export function textoPerfilExportado(resumo: ResumoCopia): string {
+  const { prazos, documentos, arquivos } = resumo;
+  return (
+    `No arquivo: ${resumoCopia({ prazos, documentos })}${comArquivos(arquivos)}. ` +
+    'Ele abre em qualquer navegador e não tem senha: quem receber vê tudo.'
   );
 }
 
