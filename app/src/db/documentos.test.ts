@@ -149,3 +149,39 @@ describe('apagar', () => {
     expect((await docs.listarDocumentos()).map((d) => d.nome)).toEqual(['Certidão de nascimento', 'CPF', 'Passaporte']);
   });
 });
+
+describe('importar vários de uma vez', () => {
+  const lido = (byte: number) => ({ nome: `${byte}.jpg`, mime: 'image/jpeg', ler: async () => new Uint8Array([byte, 7, 7]) });
+
+  it('guarda cada documento com os arquivos dele, e o Desfazer tira só os do lote', async () => {
+    const antes = await docs.salvarDocumento(CNH);
+    const ids = await docs.guardarVarios([
+      { dados: { nome: 'RG', tipoDocumento: 'RG ou CIN', donoId: 'ana' }, arquivos: [lido(1), lido(2)] },
+      { dados: { nome: 'Passaporte', tipoDocumento: 'Passaporte', validade: '2034-09-01' }, arquivos: [lido(3)] },
+    ]);
+    const rg = await docs.buscarDocumento(ids[0]);
+    expect(rg).toMatchObject({ nome: 'RG', donoId: 'ana' });
+    expect(rg!.arquivos.map((a) => a.nome)).toEqual(['1.jpg', '2.jpg']);
+    await docs.apagarVarios(ids);
+    expect((await docs.listarDocumentos()).map((d) => d.id)).toEqual([antes]);
+  });
+
+  it('se um arquivo falha no meio, nada do lote fica', async () => {
+    const quebrado = { nome: 'x.jpg', mime: 'image/jpeg', ler: () => Promise.reject(new Error('sumiu')) };
+    await expect(
+      docs.guardarVarios([
+        { dados: { nome: 'RG', tipoDocumento: 'RG ou CIN' }, arquivos: [lido(1)] },
+        { dados: { nome: 'CNH', tipoDocumento: 'CNH' }, arquivos: [quebrado] },
+      ])
+    ).rejects.toThrow('sumiu');
+    expect(await docs.listarDocumentos()).toEqual([]);
+  });
+
+  it('acha o documento que já guarda o mesmo arquivo; mesmo tamanho com outro conteúdo não conta', async () => {
+    const id = await docs.salvarDocumento(CNH);
+    await docs.anexarArquivo(id, FOTO);
+    expect(await docs.documentoComArquivoIgual(new Uint8Array(FOTO.bytes))).toBe('CNH da Lavínia');
+    expect(await docs.documentoComArquivoIgual(new Uint8Array([1, 2, 3, 251]))).toBeNull();
+    expect(await docs.documentoComArquivoIgual(new Uint8Array([9]))).toBeNull();
+  });
+});

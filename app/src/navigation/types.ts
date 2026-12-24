@@ -30,6 +30,9 @@ export type RootStackParamList = {
   // Documento novo pode já vir com o tipo e o dono (documentos essenciais do
   // perfil): as perguntas começam na primeira que falta.
   Documento: { id?: string; donoId?: string; tipo?: string };
+  // Importar vários de uma vez (DECISOES parte 132). Os arquivos escolhidos vêm
+  // por logic/loteEscolhido.ts; com donoId, o lote inteiro é daquela pessoa.
+  ImportarVarios: { donoId?: string } | undefined;
   // Pessoas e pets da família (24/12/2026): a lista, o perfil, as perguntas de quem
   // é (sem id, perfil novo) e o registro do falecimento.
   Pessoas: undefined;

@@ -13,6 +13,7 @@ import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
 import { DesenhoDocumento } from '../components/Desenhos';
 import { TelaVazia } from '../components/TelaVazia';
+import { Grupo, Linha } from '../components/Lista';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
 import { marcaAberta, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
@@ -20,6 +21,8 @@ import { validadeNoCartao } from '../logic/validadeDocumento';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
 import { ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
 import { semViuva } from '../logic/texto';
+import { escolherLote } from '../logic/escolherArquivo';
+import { deixarLote } from '../logic/loteEscolhido';
 import { cor, corFamiliaDocumento, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 // Documentos como carteira (DESIGN.md seções 2 e 7, camada de telas de
@@ -101,6 +104,14 @@ export function DocumentosScreen() {
         ? `Documentos de ${nomeDoDono}`
         : 'Seus documentos';
   const novo = () => navigation.navigate('Documento', donoFiltro ? { donoId: donoFiltro } : {});
+  // A janela de arquivos abre no próprio toque; a tela de importar vem com a
+  // lista pronta.
+  async function importar() {
+    const arquivos = await escolherLote();
+    if (arquivos.length === 0) return;
+    deixarLote(arquivos);
+    navigation.navigate('ImportarVarios', donoFiltro ? { donoId: donoFiltro } : {});
+  }
   const subtitulo = soVencendo
     ? 'Validade nos próximos 30 dias, quando o Acervo avisa.'
     : 'Foto, PDF e validade, guardados só neste aparelho.';
@@ -158,6 +169,13 @@ export function DocumentosScreen() {
             {opcoes.length > 0 ? (
               <Escolhas rotulo="Ver os documentos de" opcoes={opcoes} valor={escolhido} aoEscolher={filtrar} style={estilos.filtro} />
             ) : null}
+            {(daLista.length > 0 || donoFiltro) && !familiaFiltro && !soVencendo ? (
+              <View style={estilos.importar}>
+                <Grupo>
+                  <Linha primeira titulo="Importar vários de uma vez" frase="Até 20 fotos e PDFs. O Acervo lê e separa por tipo." aoTocar={importar} />
+                </Grupo>
+              </View>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
@@ -172,6 +190,7 @@ export function DocumentosScreen() {
               frase="Guarde a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes."
               acao="Guardar o primeiro"
               aoTocar={novo}
+              segunda={{ acao: 'Importar vários de uma vez', aoTocar: importar }}
             />
           )
         }
@@ -258,6 +277,8 @@ const estilos = StyleSheet.create({
     backgroundColor: cor.papel,
   },
   filtro: { marginTop: 12 },
+  // O grupo da lista já tem a borda de 24 dele.
+  importar: { marginTop: 14, marginHorizontal: -24 },
   semAchado: { fontSize: 14, color: cor.fraco, paddingHorizontal: 24, paddingTop: 8 },
   cartao: {
     height: ALTURA_CARTAO,

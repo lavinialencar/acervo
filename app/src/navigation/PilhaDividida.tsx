@@ -87,8 +87,14 @@ export function useBarraLateral(): boolean {
   return Platform.OS === 'web' && temBarraLateral(width);
 }
 
-// A tela recarrega quando algo é gravado no banco (db/mudancas.ts).
+// A tela recarrega quando algo é gravado no banco (db/mudancas.ts). E carrega ao aparecer do lado de um item já aberto:
+// alargar a janela monta a lista de novo sem dar o foco a ela, e ela ficava em branco (24/12/2026, parte 132).
 export function useRecarregarAoMudar(carregar: () => unknown): void {
+  const focada = useIsFocused();
+  useEffect(() => {
+    if (!focada) void carregar();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [carregar]);
   useEffect(() => aoMudarDados(() => void carregar()), [carregar]);
 }
 

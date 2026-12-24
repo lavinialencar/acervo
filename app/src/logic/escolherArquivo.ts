@@ -9,6 +9,7 @@ import { Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import { FonteDaCopia, fonteDeTexto } from './leituraDaCopia';
+import type { ArquivoDoLote } from './leitura/tipos';
 
 function fonteDoNavegador(arquivo: Blob): FonteDaCopia {
   // Uma letra por byte, qualquer que seja o byte: a posição no texto é a posição
@@ -135,6 +136,45 @@ export async function escolherArquivosDeDocumento({ camera = false, soUmaFoto = 
   );
 }
 
+// Importar vários de uma vez (24/12/2026, DECISOES parte 132): só o nome e o tamanho de cada um. O conteúdo é lido
+// depois, um por vez: 20 fotos de celular na memória ao mesmo tempo derrubam a página.
+export async function escolherLote(): Promise<ArquivoDoLote[]> {
+  if (Platform.OS === 'web') {
+    const doc = (globalThis as unknown as { document: any }).document;
+    return new Promise((resolver) => {
+      const campo = doc.createElement('input');
+      campo.type = 'file';
+      campo.accept = 'image/*,application/pdf';
+      campo.multiple = true;
+      campo.style.display = 'none';
+      doc.body.appendChild(campo);
+      campo.onchange = () => {
+        campo.remove();
+        resolver(
+          Array.from((campo.files ?? []) as ArrayLike<any>).map((f) => ({
+            nome: f.name,
+            mime: mimeDoArquivo(f.name, f.type),
+            tamanho: f.size,
+            ler: async () => new Uint8Array(await f.arrayBuffer()),
+            blob: f,
+          }))
+        );
+      };
+      campo.oncancel = () => {
+        campo.remove();
+        resolver([]);
+      };
+      campo.click();
+    });
+  }
+  const r = await DocumentPicker.getDocumentAsync({ type: ['image/*', 'application/pdf'], copyToCacheDirectory: true, multiple: true });
+  if (r.canceled) return [];
+  return (r.assets ?? []).map((asset) => {
+    const arquivo = new File(asset.uri);
+    return { nome: asset.name, mime: mimeDoArquivo(asset.name, asset.mimeType), tamanho: asset.size ?? arquivo.size ?? 0, ler: () => arquivo.bytes() };
+  });
+}
+
 // A câmera dá o mesmo nome pra toda foto ("image.jpg") ou um número sem
 // sentido. Na lista do documento fica "Foto 1", "Foto 2".
 export function nomeDaFoto(nomesNaLista: string[], nomeOriginal: string): string {
@@ -145,13 +185,14 @@ export function nomeDaFoto(nomesNaLista: string[], nomeOriginal: string): string
 
 // Separa o que entra do que não entra, com o motivo escrito uma vez só pra
 // lista toda: escolher 10 arquivos com 2 errados guarda os 8.
-export function separarAceitos(
-  escolhidos: ArquivoEscolhido[],
+export function separarAceitos<T extends { nome: string; mime: string } & ({ bytes: Uint8Array } | { tamanho: number })>(
+  escolhidos: T[],
   mimesAceitos: readonly string[],
   tamanhoMaximo: number
-): { aceitos: ArquivoEscolhido[]; aviso: { titulo: string; frase: string } | null } {
+): { aceitos: T[]; aviso: { titulo: string; frase: string } | null } {
+  const tamanho = (a: T) => ('bytes' in a ? a.bytes.length : a.tamanho);
   const tipoErrado = escolhidos.filter((a) => !mimesAceitos.includes(a.mime));
-  const grandes = escolhidos.filter((a) => mimesAceitos.includes(a.mime) && a.bytes.length > tamanhoMaximo);
+  const grandes = escolhidos.filter((a) => mimesAceitos.includes(a.mime) && tamanho(a) > tamanhoMaximo);
   const aceitos = escolhidos.filter((a) => !tipoErrado.includes(a) && !grandes.includes(a));
   const foraDaLista = [...tipoErrado, ...grandes];
   if (foraDaLista.length === 0) return { aceitos, aviso: null };

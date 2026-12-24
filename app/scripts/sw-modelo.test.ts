@@ -8,11 +8,16 @@ import { runInNewContext } from 'vm';
 const CODIGO = '/_expo/static/js/web/index-abc.js';
 const FONTE = '/fonts/rubik.woff2';
 const DESENHO = '/assets/@react-navigation/voltar@2x.png';
+const LEITOR = '/assets/leitura-1/tesseract.min.js';
 const PAGINA = `<script src="${CODIGO}"></script>`;
 type Resposta = { status?: number; tipo?: string; corpo?: string; redirected?: boolean };
 
 // Um navegador de mentira: rede, cópias guardadas e os três eventos do sw.js.
-function navegador(rede: (caminho: string) => Resposta | Error | Promise<never>, copias = new Map<string, Map<string, any>>()) {
+function navegador(
+  rede: (caminho: string) => Resposta | Error | Promise<never>,
+  copias = new Map<string, Map<string, any>>(),
+  espaco = { cheio: false }
+) {
   const ouvintes: Record<string, (e: any) => void> = {};
   const pedidos: string[] = [];
   const responder = (r: Resposta) => {
@@ -32,7 +37,11 @@ function navegador(rede: (caminho: string) => Resposta | Error | Promise<never>,
     open: async (nome: string) => {
       if (!copias.has(nome)) copias.set(nome, new Map());
       const c = copias.get(nome)!;
-      return { put: async (k: string, v: any) => void c.set(k, v), match: async (k: string) => c.get(k) };
+      const put = async (k: string, v: any) => {
+        if (espaco.cheio) throw new Error('QuotaExceededError');
+        c.set(k, v);
+      };
+      return { put, match: async (k: string) => c.get(k) };
     },
     keys: async () => [...copias.keys()],
     delete: async (nome: string) => copias.delete(nome),
@@ -40,6 +49,8 @@ function navegador(rede: (caminho: string) => Resposta | Error | Promise<never>,
   const texto = readFileSync(join(__dirname, 'sw-modelo.js'), 'utf8')
     .replace("'__VERSAO__'", "'v2'")
     .replace("['__ARQUIVOS__']", JSON.stringify(['/', CODIGO, FONTE, DESENHO]))
+    .replace("['__LEITURA__']", JSON.stringify([LEITOR]))
+    .replace("'__PASTA_DA_LEITURA__'", "'leitura-1'")
     .replace('ESPERA_DA_PAGINA = 4000', 'ESPERA_DA_PAGINA = 20');
   runInNewContext(texto, {
     self: { location: { origin: 'https://app.teste' }, addEventListener: (n: string, f: any) => (ouvintes[n] = f) },
@@ -132,6 +143,36 @@ describe('sw.js: o app abre sem internet', () => {
     await n.instalar();
     await n.ativar();
     expect([...n.copias.keys()]).toEqual(['outra-coisa', 'acervo-app-v2']);
+  });
+
+  it('o leitor de foto não vem na instalação: é guardado no primeiro uso e depois abre sem rede', async () => {
+    let ligada = true;
+    const n = navegador((c) => (ligada ? inteira(c) : new Error('sem rede')));
+    await n.instalar();
+    expect(n.pedidos).not.toContain(LEITOR);
+    expect((await n.pedir(LEITOR)).corpo).toBe(LEITOR);
+    ligada = false;
+    expect((await n.pedir(LEITOR)).corpo).toBe(LEITOR);
+    expect(n.pedidos.filter((c) => c === LEITOR)).toHaveLength(1);
+  });
+
+  it('versão nova do app não apaga o leitor guardado, só o de outra pasta', async () => {
+    const n = navegador(inteira, new Map([['acervo-leitura-leitura-1', new Map()], ['acervo-leitura-leitura-0', new Map()]]));
+    await n.instalar();
+    await n.ativar();
+    expect([...n.copias.keys()]).toEqual(['acervo-leitura-leitura-1', 'acervo-app-v2']);
+  });
+
+  it('leitor com erro do servidor não é guardado, e aparelho sem espaço lê do mesmo jeito', async () => {
+    const espaco = { cheio: false };
+    let boa = false;
+    const n = navegador((c) => (c === LEITOR && !boa ? { status: 404 } : inteira(c)), new Map(), espaco);
+    await n.instalar();
+    expect((await n.pedir(LEITOR)).status).toBe(404);
+    boa = true;
+    espaco.cheio = true;
+    expect((await n.pedir(LEITOR)).corpo).toBe(LEITOR);
+    expect(n.copias.get('acervo-leitura-leitura-1')!.size).toBe(0);
   });
 
   it('não mexe em envio, em outro site nem em arquivo fora da lista', async () => {
