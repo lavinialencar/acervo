@@ -169,7 +169,7 @@ export function DocumentosScreen() {
             {opcoes.length > 0 ? (
               <Escolhas rotulo="Ver os documentos de" opcoes={opcoes} valor={escolhido} aoEscolher={filtrar} style={estilos.filtro} />
             ) : null}
-            {daLista.length > 0 && !familiaFiltro && !soVencendo ? (
+            {(daLista.length > 0 || donoFiltro) && !familiaFiltro && !soVencendo ? (
               <View style={estilos.importar}>
                 <Grupo>
                   <Linha primeira titulo="Importar vários de uma vez" frase="Até 20 fotos e PDFs. O Acervo lê e separa por tipo." aoTocar={importar} />

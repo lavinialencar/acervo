@@ -1450,6 +1450,23 @@ Fecha a fase 1 do arquivo da vida (item 14 da parte 129): ninguém fica preso ao
 9. **Cópia grande:** a primeira versão derrubava a página com 280 MB de fotos. No navegador, o arquivo agora é escrito e lido uma foto de cada vez. Medido no computador: 630 MB saíram em 5 s e voltaram em 34 s. No celular de verdade, **sem teste**. No app de loja, que ainda não saiu, o arquivo é montado e lido inteiro na memória: a resolver antes de publicar nas lojas.
 10. **Testado** com clique e toque de verdade, no celular e no computador simulados (94 checagens): ida e volta byte a byte, a página aberta sem código e sem internet, PDF de 12 MB, a página salva de novo pelo navegador e as larguras de 320 a 1440 px. **Sem teste** no Safari do iPhone e num Android de verdade; que a prévia de arquivos do iPhone não roda código vem de relato, não de teste nosso.
 
+## 24/12/2026, parte 132: importar vários de uma vez, lido no aparelho e conferido antes de guardar ("Faça esta tarefa aqui")
+Tela 18 do painel de 23/12, a mais pedida pelos relatos de quem larga app de documento: cadastrar um por um.
+1. **Até 20 fotos e PDFs por vez.** O que passar de 20 fica esperando, e o botão "Ler os outros N" aparece depois de guardar.
+2. **O app lê no próprio aparelho** o que está escrito e sugere tipo, dono e validade. Nada sai: os dois leitores (Tesseract.js pra foto, PDF.js pra PDF) são servidos do endereço do Acervo, nunca de fora. São baixados no primeiro uso, 2,9 MB o de foto e 0,55 MB o de PDF, e depois disso funcionam sem internet. Ficam fora da cópia que abre o app, pra ele não pesar pra quem não usa.
+3. **Descartado:** mandar a foto pra um serviço de leitura (quebra "tudo fica no aparelho") e ler só PDF. A medida decidiu: uma foto leva perto de 1 s no computador e 2 s com o processador 4 vezes mais lento.
+4. **Nada é guardado antes do botão.** A conferência separa em "Não reconheci", "Confira" e "Tudo certo", e só o que ficou sem tipo pede resposta à mão. Sem resposta, entra como "Outro".
+5. **Na dúvida, o app não chuta:** pergunta. Dono só é dado como certo quando o nome está no campo do nome do documento e serve pra uma pessoa só; solto no meio do texto, vira "Confira".
+6. **Data achada é sugestão desmarcada.** O aviso só nasce no que a pessoa marcar, um a um ou todos.
+7. **Repetido fica de fora**, com o motivo (igual a outro da lista, ou já guardado), e dá pra guardar mesmo assim.
+8. **Frente e verso:** o app sugere juntar duas fotos do mesmo tipo tiradas em seguida. Quem junta é a pessoa.
+9. **Um arquivo ruim não derruba os outros.** PDF com senha e HEIC que o navegador não abre entram sem leitura. Se um falhar na hora de guardar, nenhum entra.
+10. **Depois de guardar dá pra desfazer**, e a conferência volta com as respostas.
+11. **O lote mora fora da tela.** Deitar o celular troca a pilha de telas em 800 px, e a conferência inteira sumia. Na mesma obra: a lista do lado ficava em branco quando a janela era alargada com um item aberto.
+12. **No app de loja a leitura ainda não existe:** o lote funciona, e a pessoa diz o que é cada arquivo.
+13. **Medido com documentos de mentira**, feitos aqui: 54 de 54 tipos certos em PDF, foto boa e foto média; em foto ruim, 8 de 18, e as outras 10 viraram "Não reconheci". Nenhum palpite errado dado como certo, nem em 37 PDFs públicos. **O acerto em documento de verdade não foi medido.**
+14. **Testado** com clique e toque de verdade em celular e computador simulados: o caminho inteiro com 23 arquivos, sem internet, parar no meio, deitar o aparelho, 20 fotos de 8 MB com o processador freado, larguras de 320 a 1440 px e nenhum pedido pra fora. **Sem teste** em iPhone e Android de verdade.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

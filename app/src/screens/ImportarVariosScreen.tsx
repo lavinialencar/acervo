@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import { usePreventRemove } from '@react-navigation/native';
@@ -16,7 +16,7 @@ import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { alerta } from '../logic/alerta';
 import { escolherLote, separarAceitos } from '../logic/escolherArquivo';
 import { abrirLeitor, LE_NO_APARELHO } from '../logic/leitura/lerNoAparelho';
-import type { ArquivoDoLote, Leitor } from '../logic/leitura/tipos';
+import type { ArquivoDoLote } from '../logic/leitura/tipos';
 import {
   comLeitura,
   daPraLerDeNovo,
@@ -34,6 +34,7 @@ import {
   textoDosAvisos,
   type ItemDoLote,
 } from '../logic/lote';
+import { esquecerLote, useLoteAberto } from '../logic/loteAberto';
 import { pegarLote } from '../logic/loteEscolhido';
 import { reconhecer } from '../logic/reconhecer';
 import { semViuva } from '../logic/texto';
@@ -53,7 +54,6 @@ import {
 } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ImportarVarios'>;
-type Fase = 'escolher' | 'lendo' | 'conferir' | 'guardando' | 'guardado';
 
 async function somaDe(bytes: Uint8Array): Promise<string> {
   const soma = new Uint8Array(await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, bytes as unknown as BufferSource));
@@ -66,88 +66,63 @@ async function somaDe(bytes: Uint8Array): Promise<string> {
 export function ImportarVariosScreen({ route, navigation }: Props) {
   const donoInicial = route.params?.donoId ?? null;
   const computador = useComputador();
-  const [fase, setFase] = useState<Fase>('escolher');
-  const [itens, setItens] = useState<ItemDoLote[]>([]);
-  const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
-  const [andamento, setAndamento] = useState({ feitos: 0, total: 0 });
-  const [recusados, setRecusados] = useState<{ titulo: string; frase: string } | null>(null);
-  const [sobra, setSobra] = useState<ArquivoDoLote[]>([]);
-  const [aberto, setAberto] = useState<string | null>(null);
-  const [guardados, setGuardados] = useState<{ ids: string[]; frase: string }>({ ids: [], frase: '' });
-  const leitor = useRef<Leitor | null>(null);
-  const parou = useRef(false);
-  const somas = useRef(new Map<string, string>());
+  const lote = useLoteAberto(route.key);
+  const { fase, itens, pessoas, andamento, recusados, sobra, aberto, guardados } = lote.estado;
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const alturaNaLista = useRef(0);
 
   const lerLote = useCallback(
     async (lista: ItemDoLote[]) => {
       const gente = await listarPessoas().catch(() => [] as PessoaGuardada[]);
-      setPessoas(gente);
-      const fila = new Set(daPraLerDeNovo(lista).map((i) => i.id));
-      let atual = lista;
-      const trocar = (id: string, muda: (i: ItemDoLote) => ItemDoLote) => {
-        atual = atual.map((i) => (i.id === id ? muda(i) : i));
-        setItens(atual);
-      };
-      parou.current = false;
-      const l = abrirLeitor();
-      leitor.current = l;
-      setItens(atual);
-      setAndamento({ feitos: 0, total: fila.size });
-      setFase('lendo');
-      let feitos = 0;
-      for (const id of fila) {
-        if (parou.current) break;
-        const item = atual.find((i) => i.id === id)!;
+      const fila = daPraLerDeNovo(lista).map((i) => i.id);
+      const total = fila.length;
+      const trocar = (id: string, muda: (i: ItemDoLote) => ItemDoLote) => lote.mudarItens((l) => l.map((i) => (i.id === id ? muda(i) : i)));
+      const leitor = abrirLeitor();
+      lote.leitor = leitor;
+      lote.parou = false;
+      lote.mudar({ itens: lista, pessoas: gente, andamento: { feitos: 0, total }, fase: 'lendo' });
+      for (const [n, id] of fila.entries()) {
+        if (lote.parou) break;
+        const { arquivo } = lista.find((i) => i.id === id)!;
         try {
-          const bytes = await item.arquivo.ler();
+          const bytes = await arquivo.ler();
           // A soma antes da leitura: o leitor de PDF fica com os bytes.
           const soma = await somaDe(bytes);
-          const igual = atual.find((i) => i.id !== id && somas.current.get(i.id) === soma);
+          const igual = lista.find((i) => i.id !== id && lote.somas.get(i.id) === soma);
           const noAcervo = await documentoComArquivoIgual(bytes);
-          somas.current.set(id, soma);
+          lote.somas.set(id, soma);
           const repetido = noAcervo ? { nome: noAcervo, noAcervo: true } : igual ? { nome: igual.arquivo.nome, noAcervo: false } : null;
-          const leitura = await l.ler(item.arquivo, bytes);
-          if (parou.current && leitura.falta === 'sem-leitor') break;
+          const leitura = await leitor.ler(arquivo, bytes);
+          // Parou no meio deste: fica sem ler, e "Ler agora" começa por ele.
+          if (lote.parou && leitura.falta === 'sem-leitor') break;
           const r = reconhecer(leitura.linhas, gente);
           trocar(id, (i) => ({ ...comLeitura(i, leitura, r, donoInicial), repetido, fora: repetido !== null }));
         } catch {
           // O celular não entregou o arquivo (mudou de lugar, ou está só na nuvem). Os outros seguem.
           trocar(id, (i) => ({ ...i, quebrado: true, fora: true }));
         }
-        feitos += 1;
-        setAndamento({ feitos, total: fila.size });
+        lote.mudar({ andamento: { feitos: n + 1, total } });
       }
-      l.fechar();
-      setFase('conferir');
+      leitor.fechar();
+      lote.mudar({ fase: 'conferir' });
     },
-    [donoInicial]
+    [donoInicial, lote]
   );
 
   const receber = useCallback(
     (arquivos: ArquivoDoLote[]) => {
       if (arquivos.length === 0) return;
       const { aceitos, aviso } = separarAceitos(arquivos, MIMES_ACEITOS, TAMANHO_MAXIMO_BYTES);
-      setRecusados(aviso);
-      setSobra(aceitos.slice(MAXIMO_NO_LOTE));
-      somas.current.clear();
-      setAberto(null);
-      if (aceitos.length === 0) return setFase('escolher');
+      lote.somas.clear();
+      lote.mudar({ recusados: aviso, sobra: aceitos.slice(MAXIMO_NO_LOTE), aberto: null });
+      if (aceitos.length === 0) return lote.mudar({ fase: 'escolher' });
       void lerLote(aceitos.slice(0, MAXIMO_NO_LOTE).map((a, n) => novoItem(`arquivo-${n + 1}`, a, donoInicial)));
     },
-    [donoInicial, lerLote]
+    [donoInicial, lerLote, lote]
   );
 
   // O lote escolhido na tela de onde a pessoa veio.
   useEffect(() => receber(pegarLote()), [receber]);
-  useEffect(
-    () => () => {
-      parou.current = true;
-      leitor.current?.fechar();
-    },
-    []
-  );
 
   // Sair com o lote aberto: primeiro fecha o arquivo que está aberto, depois pergunta. Nada foi guardado ainda.
   const temLote = fase === 'lendo' || fase === 'conferir' || fase === 'guardando';
@@ -156,7 +131,14 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
     if (fase === 'guardando') return;
     alerta('Sair sem guardar?', 'Os arquivos continuam onde estavam, mas a conferência se perde.', [
       { text: 'Ficar', style: 'cancel' },
-      { text: 'Sair', style: 'destructive', onPress: () => navigation.dispatch(data.action) },
+      {
+        text: 'Sair',
+        style: 'destructive',
+        onPress: () => {
+          navigation.dispatch(data.action);
+          esquecerLote(route.key);
+        },
+      },
     ]);
   });
   useEffect(() => {
@@ -174,42 +156,40 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chave]);
 
-  function fecharItem() {
-    setAberto(null);
-  }
-
-  function parar() {
-    parou.current = true;
-    leitor.current?.fechar();
-  }
+  const abrirItem = (id: string) => lote.mudar({ aberto: id });
+  const fecharItem = () => lote.mudar({ aberto: null });
 
   async function guardar() {
     const documentos = documentosDoLote(itens);
-    if (documentos.length === 0) return;
-    setAndamento({ feitos: 0, total: documentos.length });
-    setFase('guardando');
+    const total = documentos.length;
+    if (total === 0) return;
+    lote.mudar({ andamento: { feitos: 0, total }, fase: 'guardando' });
     try {
       const ids = await guardarVarios(
         documentos.map((d) => ({ dados: { nome: d.nome, tipoDocumento: d.tipo, validade: d.validade, donoId: d.donoId }, arquivos: d.arquivos })),
-        (feitos) => setAndamento({ feitos, total: documentos.length })
+        (feitos) => lote.mudar({ andamento: { feitos, total } })
       );
       // Uma vez só pro lote inteiro, e a permissão só quando nasce data pra avisar.
       if (documentos.some((d) => d.validade)) await pedirPermissaoAvisos();
       await atualizarAvisos();
-      setGuardados({ ids, frase: textoDosAvisos(documentos) });
       alturaNaLista.current = 0;
-      setFase('guardado');
+      lote.mudar({ guardados: { ids, frase: textoDosAvisos(documentos) }, fase: 'guardado' });
     } catch (e) {
-      setFase('conferir');
+      lote.mudar({ fase: 'conferir' });
       alerta('Não deu pra guardar', `${e instanceof Error ? e.message : ''}\n\nNenhum dos arquivos entrou. Tente de novo ou guarde menos de cada vez.`.trim());
     }
+  }
+
+  function verDocumentos() {
+    navigation.goBack();
+    esquecerLote(route.key);
   }
 
   async function desfazer() {
     try {
       await apagarVarios(guardados.ids);
       await atualizarAvisos();
-      setFase('conferir');
+      lote.mudar({ fase: 'conferir' });
     } catch {
       alerta('Não deu pra desfazer', 'Os documentos estão na sua lista, e dá pra apagar por lá.');
     }
@@ -275,7 +255,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
         <Text style={estilos.arquivo} numberOfLines={1}>
           {atual ?? ' '}
         </Text>
-        {lendo ? <View style={estilos.botoes}>{botao('Parar de ler', parar, true)}</View> : null}
+        {lendo ? <View style={estilos.botoes}>{botao('Parar de ler', () => lote.parar(), true)}</View> : null}
       </ScrollView>
     );
   }
@@ -292,7 +272,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
         <Text style={estilos.frase}>{semViuva(guardados.frase)}</Text>
         <View style={estilos.botoes}>
           {sobra.length > 0 ? botao(sobra.length === 1 ? 'Ler o que faltou' : `Ler os outros ${sobra.length}`, () => receber(sobra)) : null}
-          {botao('Ver documentos', () => navigation.goBack(), sobra.length > 0)}
+          {botao('Ver documentos', verDocumentos, sobra.length > 0)}
           {botao('Desfazer', desfazer, true)}
         </View>
       </ScrollView>
@@ -320,12 +300,12 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
             itens={itens}
             pessoas={pessoas}
             computador={computador}
-            aoResponder={(r) => setItens((l) => responder(l, itemAberto.id, r))}
+            aoResponder={(r) => lote.mudarItens((l) => responder(l, itemAberto.id, r))}
             aoJuntar={(com) => {
-              setItens((l) => juntar(l, itemAberto.id, com));
-              setAberto(com);
+              lote.mudarItens((l) => juntar(l, itemAberto.id, com));
+              abrirItem(com);
             }}
-            aoSeparar={(id) => setItens((l) => separar(l, id))}
+            aoSeparar={(id) => lote.mudarItens((l) => separar(l, id))}
             aoFechar={fecharItem}
           />
         ) : (
@@ -359,10 +339,10 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
             <ConferenciaDoLote
               itens={itens}
               pessoas={pessoas}
-              aoAbrir={setAberto}
-              aoMarcarData={(id, comValidade) => setItens((l) => responder(l, id, { comValidade }))}
-              aoMarcarTodas={(marcadas) => setItens((l) => marcarTodasAsDatas(l, marcadas))}
-              aoJuntar={(id, com) => setItens((l) => juntar(l, id, com))}
+              aoAbrir={abrirItem}
+              aoMarcarData={(id, comValidade) => lote.mudarItens((l) => responder(l, id, { comValidade }))}
+              aoMarcarTodas={(marcadas) => lote.mudarItens((l) => marcarTodasAsDatas(l, marcadas))}
+              aoJuntar={(id, com) => lote.mudarItens((l) => juntar(l, id, com))}
             />
           </View>
         )}

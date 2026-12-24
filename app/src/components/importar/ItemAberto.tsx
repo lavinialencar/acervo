@@ -215,7 +215,10 @@ export function ItemAberto({
     const ultima = estado.tela.qual === 'uma' || ehUltima(ordem, estado.tela);
     // Com o tipo por escolher, a conta das perguntas ainda pode mudar ("Outro" pede o nome): some até saber.
     const progresso = ordem.length > 1 && rascunho.tipo ? emQualPergunta(ordem, estado.tela) : null;
-    const volta = podeVoltar(estado.tela) ? { rotulo: estado.tela.qual === 'uma' ? 'Cancelar' : 'Pergunta anterior', aoTocar: aoVoltar } : undefined;
+    // Na primeira pergunta não há anterior: volta pra lista, que no computador não tem seta do alto.
+    const volta = podeVoltar(estado.tela)
+      ? { rotulo: estado.tela.qual === 'uma' ? 'Cancelar' : 'Pergunta anterior', aoTocar: aoVoltar }
+      : { rotulo: 'Voltar pra lista', aoTocar: aoFechar };
     return (
       <>
         <CabecalhoDaPergunta pergunta={TEXTO[p]} progresso={progresso} />

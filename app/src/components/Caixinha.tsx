@@ -4,6 +4,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { IconeCerto } from './Icones';
+import { semViuva } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
 
 // Marcar ou não marcar (24/12/2026, DECISOES parte 132): a caixa e a frase são um toque só, de 44.
@@ -28,7 +29,7 @@ export function Caixinha({
       onPress={() => aoMudar(!marcada)}
     >
       <View style={[estilos.caixa, marcada && estilos.caixaMarcada]}>{marcada ? <IconeCerto corTraco={cor.papel} tamanho={16} traco={2.6} /> : null}</View>
-      <Text style={[estilos.texto, marcada && estilos.textoMarcado]}>{rotulo}</Text>
+      <Text style={[estilos.texto, marcada && estilos.textoMarcado]}>{semViuva(rotulo)}</Text>
     </Pressable>
   );
 }

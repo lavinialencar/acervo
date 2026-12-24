@@ -10,6 +10,7 @@ import {
   ItemDoLote,
   juntar,
   marcarTodasAsDatas,
+  nomeCurto,
   nomeLegivel,
   nomeNaTela,
   novoItem,
@@ -37,6 +38,7 @@ describe('nome de quem não foi reconhecido', () => {
     ['a1b2c3d4-e5f6-7890.pdf', null],
     ['Recibo_da_academia.pdf', 'Recibo da academia'],
     ['laudo joelho (1).pdf', 'Laudo joelho'],
+    ['recibo-da-academia.pdf', 'Recibo da academia'],
   ])('%s vira %s', (nome, certo) => expect(nomeLegivel(nome)).toBe(certo));
 
   it('sem nome que preste, usa a posição na lista', () => {
@@ -123,7 +125,9 @@ describe('frente e verso', () => {
 
   it('sugere o par, e só quando é um só', () => {
     expect(parDe([frente, verso], frente)?.id).toBe('v');
-    expect(parDe([frente, verso, { ...verso, id: 'w' }], frente)).toBeNull();
+    // Vários do mesmo tipo (o RG da casa toda): só o que foi fotografado logo antes ou logo depois.
+    expect(parDe([frente, verso, { ...verso, id: 'w' }], frente)?.id).toBe('v');
+    expect(parDe([{ ...verso, id: 'w' }, frente, verso], frente)).toBeNull();
     expect(parDe([{ ...frente, donoId: 'joao' }, verso], { ...frente, donoId: 'joao' })).toBeNull();
     const pdf = { ...frente, arquivo: arquivo('rg.pdf', 'application/pdf') };
     expect(parDe([pdf, verso], pdf)).toBeNull();
@@ -145,4 +149,9 @@ describe('frente e verso', () => {
     expect(tres.filter((i) => i.juntoDe === 'f').map((i) => i.id)).toEqual(['v', 'x']);
     expect(juntar(tres, 'f', 'v')).toBe(tres);
   });
+});
+
+it('encurta o nome comprido no meio, com o fim à vista', () => {
+  expect(nomeCurto('rgVerso-boa.jpg')).toBe('rgVerso-boa.jpg');
+  expect(nomeCurto('WhatsApp Image 2026-12-01 at 10.22.31 (2).jpeg')).toBe('WhatsApp...2).jpeg');
 });

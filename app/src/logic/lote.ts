@@ -41,7 +41,7 @@ const NOME_DE_MAQUINA = /^(img|image|imagem|dsc|dscn|pxl|foto|photo|picture|scan
 
 export function nomeLegivel(nomeDoArquivo: string): string | null {
   const semExtensao = nomeDoArquivo.replace(/\.[a-z0-9]{2,5}$/i, '');
-  const nome = semExtensao.replace(/[_+]+/g, ' ').replace(/\s*\(\d+\)$/, '').replace(/\s+/g, ' ').trim();
+  const nome = semExtensao.replace(/[_+]+|(?<=\p{L})-(?=\p{L})/gu, ' ').replace(/\s*\(\d+\)$/, '').replace(/\s+/g, ' ').trim();
   const letras = nome.match(/\p{L}/gu)?.length ?? 0;
   const codigo = !/\s/.test(nome) && (nome.match(/\d/g)?.length ?? 0) >= 6;
   if (letras < 3 || codigo || NOME_DE_MAQUINA.test(nome)) return null;
@@ -196,14 +196,18 @@ export function textoDosAvisos(documentos: Pick<DocumentoDoLote, 'validade'>[]):
 const DE_DUAS_FACES = new Set(['RG ou CIN', 'CNH', 'Título de eleitor', 'Carteirinha do plano de saúde', 'Cartão do SUS', 'Carteira de trabalho', 'Carteira de vacinação', 'RG Animal']);
 
 // Duas fotos do mesmo documento da mesma pessoa parecem frente e verso. O Acervo só sugere: quem junta é a pessoa.
-// Uma face costuma vir sem nome (a frente do RG antigo), então dono que não foi achado não atrapalha.
+// Uma face costuma vir sem nome (a frente do RG antigo), então dono que não foi achado não atrapalha. Com mais de um
+// candidato (o RG da casa toda), vale o vizinho: frente e verso são fotografados um depois do outro.
 export function parDe(itens: ItemDoLote[], item: ItemDoLote): ItemDoLote | null {
   const serve = (i: ItemDoLote) => !i.juntoDe && !i.fora && ehFoto(i) && juntosDe(itens, i.id).length === 0;
   if (!serve(item) || !DE_DUAS_FACES.has(item.tipo)) return null;
   const pares = itens.filter(
     (i) => i.id !== item.id && serve(i) && i.tipo === item.tipo && (i.donoId === item.donoId || !i.donoId || !item.donoId)
   );
-  return pares.length === 1 ? pares[0] : null;
+  if (pares.length < 2) return pares[0] ?? null;
+  const lugar = (i: ItemDoLote) => itens.findIndex((x) => x.id === i.id);
+  const vizinhos = pares.filter((i) => Math.abs(lugar(i) - lugar(item)) === 1);
+  return vizinhos.length === 1 ? vizinhos[0] : null;
 }
 
 // Junta `id` em `com`. O que `id` já tinha junto vai também, e o documento fica com a resposta mais completa das duas
@@ -271,10 +275,15 @@ export function porQueNao(item: ItemDoLote): string | null {
   return null;
 }
 
+// Nome de arquivo dentro de uma frase: o do WhatsApp tem 60 letras. Fica o começo e o fim, que é onde ele muda.
+export function nomeCurto(nome: string): string {
+  return nome.length <= 18 ? nome : `${nome.slice(0, 8).trimEnd()}...${nome.slice(-7).replace(/^[\s._-]+/, '')}`;
+}
+
 export function porQueFora(item: ItemDoLote): string {
   if (item.quebrado) return porQueNao(item)!;
   if (!item.repetido) return 'Você tirou da lista.';
-  return item.repetido.noAcervo ? `Já está no Acervo, em "${item.repetido.nome}".` : `Igual a "${item.repetido.nome}", desta lista.`;
+  return item.repetido.noAcervo ? `Já está no Acervo, em "${item.repetido.nome}".` : `Igual a "${nomeCurto(item.repetido.nome)}", desta lista.`;
 }
 
 // O próximo arquivo a ler: nem lido, nem quebrado.

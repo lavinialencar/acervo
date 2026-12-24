@@ -13,6 +13,7 @@ import {
   comDataAchada,
   gruposDoLote,
   juntosDe,
+  nomeCurto,
   nomeNaTela,
   oQueOlhar,
   parDe,
@@ -53,8 +54,8 @@ export function ConferenciaDoLote({
     jaOferecido.add(outro.id);
     return (
       <View style={estilos.extra}>
-        <Text style={estilos.extraTexto}>{semViuva(`Parece a outra face de ${outro.arquivo.nome}.`)}</Text>
-        <BotaoPequeno rotulo="Juntar" accessibilityLabel={`Juntar ${item.arquivo.nome} com ${outro.arquivo.nome}`} aoTocar={() => aoJuntar(outro.id, item.id)} />
+        <Text style={estilos.extraTexto}>{semViuva(`Parece a outra face de ${nomeCurto(outro.arquivo.nome)}`)}</Text>
+        <BotaoPequeno style={estilos.noMeio} rotulo="Juntar" accessibilityLabel={`Juntar ${item.arquivo.nome} com ${outro.arquivo.nome}`} aoTocar={() => aoJuntar(outro.id, item.id)} />
       </View>
     );
   }
@@ -66,8 +67,10 @@ export function ConferenciaDoLote({
     const titulo = semResposta && !item.fora ? 'Que documento é?' : nome;
     const juntos = juntosDe(itens, item.id);
     const arquivos = [item, ...juntos].map((i) => i.arquivo.nome).join(' e ');
-    const olhar = item.fora ? porQueFora(item) : (oQueOlhar(item) ?? porQueNao(item));
     const deQuem = item.fora || semResposta || pessoas.length === 0 ? null : (dono?.nome ?? DA_CASA);
+    // Só o dono em dúvida: o pedido vai na linha dele, e o cartão não ganha mais uma.
+    const soODono = deQuem !== null && item.certeza === 'confira' && item.olhar.join() === 'dono';
+    const olhar = item.fora ? porQueFora(item) : (oQueOlhar(item) ?? porQueNao(item));
     const corDoFio = item.fora || semResposta ? cor.fracoMais : item.certeza === 'confira' ? cor.ambar : cor.no;
     return (
       <View key={item.id} style={!primeiro && estilos.comFio}>
@@ -84,11 +87,16 @@ export function ConferenciaDoLote({
           </View>
           <View style={estilos.texto}>
             <Text style={[estilos.titulo, semResposta && !item.fora && estilos.pergunta, item.fora && estilos.deFora]}>{semViuva(titulo)}</Text>
-            {deQuem ? <Text style={estilos.dono}>{deQuem}</Text> : null}
+            {deQuem ? (
+              <Text style={estilos.dono}>
+                {deQuem}
+                {soODono ? <Text style={estilos.donoEmDuvida}>, confira</Text> : null}
+              </Text>
+            ) : null}
             <Text style={estilos.arquivo} numberOfLines={1}>
               {arquivos}
             </Text>
-            {olhar ? <Text style={estilos.olhar}>{semViuva(olhar)}</Text> : null}
+            {olhar && !soODono ? <Text style={estilos.olhar}>{semViuva(olhar)}</Text> : null}
           </View>
           <Text style={estilos.seta}>›</Text>
         </Pressable>
@@ -97,7 +105,7 @@ export function ConferenciaDoLote({
             style={estilos.caixinha}
             marcada={item.comValidade}
             aoMudar={(m) => aoMarcarData(item.id, m)}
-            rotulo={`Vence em ${dataBr(item.validade)}, avisar antes`}
+            rotulo={`Vence em ${dataBr(item.validade)}, avisar`}
           />
         ) : null}
         {item.fora ? null : par(item)}
@@ -110,9 +118,9 @@ export function ConferenciaDoLote({
       {comData.length > 1 ? (
         <View style={estilos.datas}>
           <Text style={estilos.datasTexto}>
-            {semViuva(`Achei a validade de ${comData.length} documentos. O aviso só é criado nos que você marcar.`)}
+            {semViuva(`Achei a validade de ${comData.length} documentos. Marque quais quer com aviso.`)}
           </Text>
-          <BotaoPequeno rotulo={todasMarcadas ? 'Desmarcar' : 'Marcar todos'} aoTocar={() => aoMarcarTodas(!todasMarcadas)} />
+          <BotaoPequeno style={estilos.noMeio} rotulo={todasMarcadas ? 'Desmarcar' : 'Marcar todos'} aoTocar={() => aoMarcarTodas(!todasMarcadas)} />
         </View>
       ) : null}
       {gruposDoLote(itens).map((g) => (
@@ -150,11 +158,13 @@ const estilos = StyleSheet.create({
   pergunta: { color: cor.noEscuro },
   deFora: { color: cor.fraco },
   dono: { fontSize: 13.5, lineHeight: 18, fontFamily: fonte.medio, color: cor.tinta2 },
+  donoEmDuvida: { fontFamily: fonte.semiNegrito, color: cor.tinta },
   arquivo: { fontSize: 12.5, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco },
-  olhar: { fontSize: 12.5, lineHeight: 17, fontFamily: fonte.semiNegrito, color: cor.tinta2, marginTop: 2 },
+  olhar: { fontSize: 12.5, lineHeight: 17, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 2 },
   seta: { fontSize: 20, color: cor.fraco, paddingLeft: 8 },
   // Na coluna do texto do cartão: 12 da borda, 48 da folha, 44 do fio e 10.
   caixinha: { marginLeft: 82, marginRight: 12, marginTop: -8, marginBottom: 6 },
-  extra: { flexDirection: 'row', alignItems: 'center', gap: 12, marginLeft: 114, marginRight: 12, marginTop: -6, marginBottom: 8 },
-  extraTexto: { flex: 1, fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2 },
+  extra: { flexDirection: 'row', alignItems: 'center', gap: 12, marginLeft: 114, marginRight: 12, marginTop: -2, marginBottom: 10 },
+  noMeio: { alignSelf: 'center' },
+  extraTexto: { flex: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2 },
 });
