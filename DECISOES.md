@@ -1500,7 +1500,7 @@ Telas 4, 8 e 9 do painel de 23/12, na ordem do `mapa-arquivo-da-vida` (Fase 2).
 10. **Fora da sincronização**, mesmo quando ela existir. A tabela é à parte, e um teste acusa se um registro de saúde entrar no que é enviado.
 11. **Sair pela metade pergunta antes**, e deitar o celular não apaga resposta.
 12. **No app de loja ainda não existe a leitura da carteira.** O resto funciona.
-13. **Medido com papel de mentira**, feito aqui: 5 de 5 doses com nome e data certos em foto reta, em foto torta na sombra e em PDF de três folhas; 2 de 2 numa carteira de pet. Um número de lote saiu com um caractere a mais na foto, e é pra isso que existe a conferência. **O acerto em carteira de verdade e em letra de mão não foi medido.**
+13. **Medido com papel de mentira**, feito aqui: 5 de 5 doses com nome e data certos em foto reta, em foto torta na sombra e em PDF de três folhas; 2 de 2 numa carteira de pet. Um número de lote saiu com um caractere a mais na foto, e é pra isso que existe a conferência. Navegador que embaralha a imagem por privacidade (Helium, Brave) pode ler a mesma foto de um jeito diferente a cada vez: num teste, uma letra solta entrou no nome da vacina, e a mesma dose apareceu duas vezes, uma da foto e uma do PDF. **O acerto em carteira de verdade e em letra de mão não foi medido.**
 14. **Testado** com clique e toque de verdade em celular e computador simulados: o caminho inteiro, as duas cópias de ida e volta, banco da versão antiga aberto na nova, larguras de 320 a 1440 px e nenhum pedido pra fora. **Sem teste** em iPhone e Android de verdade.
 15. **Ficou pra depois:** implante com etiqueta, tipos novos de documento de pet, dois números de registro no mesmo pet, um evento pra vários pets e ficha de emergência por perfil.
 
