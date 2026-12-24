@@ -21,6 +21,7 @@
 |---|---|
 | [`app/`](app/) | o app: Expo, React Native e TypeScript, com os dados num SQLite no próprio aparelho |
 | [`site/`](site/) | o site de guias, estático, feito em Astro; os passos de cada guia vêm de `app/src/data/guias/`, a mesma fonte do app |
+| [`desenhos/`](desenhos/) | a fonte dos desenhos do site e do app, com o crédito de cada coleção |
 | [`sync-server/`](sync-server/) | o servidor do sync entre aparelhos (opcional, cifrado de ponta a ponta), em Cloudflare Workers e D1 |
 | [`docs/pesquisa/`](docs/pesquisa/) | a pesquisa de cada guia, lida na fonte oficial, com a data da consulta |
 | [`docs/seo/`](docs/seo/) | como o site é achado no Google, no Bing e nas IAs |
