@@ -67,16 +67,17 @@ export function podeTirarFoto(): boolean {
 // Um ou vários de uma vez (frente e verso, por exemplo). Lista vazia se a
 // pessoa desistir. Com `camera`, o navegador do celular abre a câmera de trás
 // direto (23/12/2026): no Android novo, o campo de arquivo comum nem sempre
-// mostra a câmera entre as opções.
-export async function escolherArquivosDeDocumento({ camera = false } = {}): Promise<ArquivoEscolhido[]> {
+// mostra a câmera entre as opções. Com `soUmaFoto`, a foto do perfil: uma só, e
+// sem PDF.
+export async function escolherArquivosDeDocumento({ camera = false, soUmaFoto = false } = {}): Promise<ArquivoEscolhido[]> {
   if (Platform.OS === 'web') {
     const doc = (globalThis as unknown as { document: any }).document;
     return new Promise((resolver, falhar) => {
       const campo = doc.createElement('input');
       campo.type = 'file';
-      campo.accept = camera ? 'image/*' : 'image/*,application/pdf';
+      campo.accept = camera || soUmaFoto ? 'image/*' : 'image/*,application/pdf';
       if (camera) campo.setAttribute('capture', 'environment');
-      else campo.multiple = true;
+      else campo.multiple = !soUmaFoto;
       // Dentro da página, escondido: fora dela, o Safari pode descartar o campo
       // com a câmera aberta, e a foto se perde.
       campo.style.display = 'none';
@@ -105,9 +106,9 @@ export async function escolherArquivosDeDocumento({ camera = false } = {}): Prom
     });
   }
   const r = await DocumentPicker.getDocumentAsync({
-    type: ['image/*', 'application/pdf'],
+    type: soUmaFoto ? ['image/*'] : ['image/*', 'application/pdf'],
     copyToCacheDirectory: true,
-    multiple: true,
+    multiple: !soUmaFoto,
   });
   if (r.canceled) return [];
   return Promise.all(

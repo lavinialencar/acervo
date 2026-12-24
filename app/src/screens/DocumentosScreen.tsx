@@ -6,6 +6,9 @@ import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 import { RouteProp, useFocusEffect, useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
+import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
+import { Escolhas } from '../components/Escolhas';
 import { TelaErro } from '../components/TelaErro';
 import { IconeMais } from '../components/Icones';
 import { DesenhoDocumento } from '../components/Desenhos';
@@ -29,7 +32,7 @@ const ALTURA_CARTAO = 196;
 const FAIXA_A_VISTA = 92;
 
 // Desde 17/12/2026 a tela abre pela aba Acervo: inteira (bloco Documentos),
-// só uma família (linha de "Documentos por família") ou só o que vence nos
+// só uma família (linha de "Documentos por tipo") ou só o que vence nos
 // próximos 30 dias (bloco "Vence em breve").
 
 export function DocumentosScreen() {
@@ -37,7 +40,10 @@ export function DocumentosScreen() {
   const filtro = useRoute<RouteProp<RootStackParamList, 'Documentos'>>().params;
   const familiaFiltro = filtro?.familia;
   const soVencendo = filtro?.vencendo === true;
-  const filtrado = Boolean(familiaFiltro || soVencendo);
+  const donoFiltro = filtro?.donoId;
+  const filtrado = Boolean(familiaFiltro || soVencendo || donoFiltro);
+  const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
+  const [deQuem, setDeQuem] = useState<FiltroDeDono>('todos');
   const [documentos, setDocumentos] = useState<Documento[]>([]);
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
@@ -46,7 +52,9 @@ export function DocumentosScreen() {
   const carregar = useCallback(async () => {
     setErro(false);
     try {
-      setDocumentos(await listarDocumentos());
+      const [docs, gente] = await Promise.all([listarDocumentos(), listarPessoas()]);
+      setDocumentos(docs);
+      setPessoas(gente);
     } catch {
       setErro(true);
     } finally {
@@ -66,12 +74,33 @@ export function DocumentosScreen() {
       documentos.filter(
         (d) =>
           (!familiaFiltro || familiaDoDocumento(d.tipoDocumento) === familiaFiltro) &&
-          (!soVencendo || vencePerto(d.validade))
+          (!soVencendo || (vencePerto(d.validade) && !ehDeFalecido(pessoas)(d))) &&
+          (!donoFiltro || d.donoId === donoFiltro)
       ),
-    [documentos, familiaFiltro, soVencendo]
+    [documentos, familiaFiltro, soVencendo, donoFiltro, pessoas]
   );
-  const achados = useMemo(() => buscarDocumentos(daLista, busca), [daLista, busca]);
-  const titulo = familiaFiltro ? ROTULO_FAMILIA[familiaFiltro] : soVencendo ? 'Vence em breve' : 'Seus documentos';
+  // Filtro por perfil (tela 6 do painel): só quando a lista tem dois donos ou
+  // mais; a escolha que sumiu da lista volta pra "Todos".
+  const opcoes = useMemo(() => opcoesDoFiltro(daLista, (d) => d.donoId, pessoas), [daLista, pessoas]);
+  const escolhido = opcoes.some((o) => o.valor === deQuem) ? deQuem : 'todos';
+  const achados = useMemo(
+    () =>
+      buscarDocumentos(
+        filtrarPorDono(daLista, escolhido, (d) => d.donoId, pessoas),
+        busca,
+        (d) => donoDe(pessoas, d.donoId)?.nome
+      ),
+    [daLista, escolhido, pessoas, busca]
+  );
+  const nomeDoDono = donoDe(pessoas, donoFiltro)?.nome;
+  const titulo = familiaFiltro
+    ? ROTULO_FAMILIA[familiaFiltro]
+    : soVencendo
+      ? 'Vence em breve'
+      : nomeDoDono
+        ? `Documentos de ${nomeDoDono}`
+        : 'Seus documentos';
+  const novo = () => navigation.navigate('Documento', donoFiltro ? { donoId: donoFiltro } : {});
   const subtitulo = soVencendo
     ? 'Validade nos próximos 30 dias, quando o Acervo avisa.'
     : 'Foto, PDF e validade, guardados só neste aparelho.';
@@ -85,6 +114,15 @@ export function DocumentosScreen() {
   useEffect(() => {
     if (focada && painel && !painel.aberto && primeiroId) navigation.navigate('Documento', { id: primeiroId });
   }, [focada, painel, primeiroId, navigation]);
+
+  // Trocar o filtro com um documento aberto à direita que sai da lista: abre o
+  // primeiro dos que ficaram.
+  function filtrar(novo: FiltroDeDono) {
+    setDeQuem(novo);
+    if (!abertoId) return;
+    const ficam = filtrarPorDono(daLista, novo, (d) => d.donoId, pessoas);
+    if (ficam.length > 0 && !ficam.some((d) => d.id === abertoId)) navigation.navigate('Documento', { id: ficam[0].id });
+  }
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
@@ -100,7 +138,7 @@ export function DocumentosScreen() {
             {painel ? (
               <View style={estilos.tituloComMais}>
                 <Text style={estilos.titulo}>{titulo}</Text>
-                <MaisNoTitulo rotulo="Guardar documento" aoTocar={() => navigation.navigate('Documento', {})} />
+                <MaisNoTitulo rotulo="Guardar documento" aoTocar={novo} />
               </View>
             ) : (
               <Text style={estilos.titulo}>{titulo}</Text>
@@ -117,6 +155,9 @@ export function DocumentosScreen() {
                 autoCorrect={false}
               />
             ) : null}
+            {opcoes.length > 0 ? (
+              <Escolhas rotulo="Ver os documentos de" opcoes={opcoes} valor={escolhido} aoEscolher={filtrar} style={estilos.filtro} />
+            ) : null}
           </View>
         }
         ListEmptyComponent={
@@ -130,7 +171,7 @@ export function DocumentosScreen() {
               titulo="Nenhum documento guardado ainda."
               frase="Guarde a foto do RG, da CNH ou de uma certidão. Com a validade anotada, o Acervo avisa 30 dias antes."
               acao="Guardar o primeiro"
-              aoTocar={() => navigation.navigate('Documento', {})}
+              aoTocar={novo}
             />
           )
         }
@@ -139,11 +180,13 @@ export function DocumentosScreen() {
           const validade = validadeNoCartao(item.validade);
           const qtd = item.arquivos.length;
           const tipo = item.tipoDocumento && item.tipoDocumento !== 'Outro' ? item.tipoDocumento : 'Documento';
+          const dono = donoDe(pessoas, item.donoId)?.nome;
+          const tipoEDono = dono ? `${tipo}, ${dono}` : tipo;
           const aberto = item.id === abertoId;
           return (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`${item.nome}, ${tipo}, ${validade}`}
+              accessibilityLabel={`${item.nome}, ${tipoEDono}, ${validade}`}
               {...marcaAberta(painel ? aberto : undefined)}
               style={({ pressed }) => [
                 estilos.cartao,
@@ -158,7 +201,7 @@ export function DocumentosScreen() {
               <View style={estilos.faixa}>
                 <View style={estilos.faixaTexto}>
                   <Text style={estilos.tipo} numberOfLines={1}>
-                    {tipo}
+                    {tipoEDono}
                   </Text>
                   <Text style={estilos.nome} numberOfLines={2}>
                     {semViuva(item.nome)}
@@ -184,7 +227,7 @@ export function DocumentosScreen() {
           accessibilityRole="button"
           accessibilityLabel="Guardar documento"
           style={({ pressed }) => [estilos.mais, pressed && { backgroundColor: cor.noEscuro }]}
-          onPress={() => navigation.navigate('Documento', {})}
+          onPress={novo}
         >
           <IconeMais corTraco={cor.papel} tamanho={30} />
         </Pressable>
@@ -214,6 +257,7 @@ const estilos = StyleSheet.create({
     color: cor.tinta,
     backgroundColor: cor.papel,
   },
+  filtro: { marginTop: 12 },
   semAchado: { fontSize: 14, color: cor.fraco, paddingHorizontal: 24, paddingTop: 8 },
   cartao: {
     height: ALTURA_CARTAO,

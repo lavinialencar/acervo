@@ -7,6 +7,9 @@
 // visuais ("3 prazos e 3 documentos").
 
 export interface ResumoCopia {
+  // Pessoas e pets (24/12/2026). Zero não entra na frase: quem não cadastrou
+  // ninguém não precisa ler "nenhuma pessoa".
+  pessoas?: number;
   prazos: number;
   documentos: number;
   arquivos?: number;
@@ -17,8 +20,9 @@ function contagem(n: number, singular: string, plural: string, nenhum: string): 
   return n === 1 ? `1 ${singular}` : `${n} ${plural}`;
 }
 
-export function resumoCopia({ prazos, documentos }: ResumoCopia): string {
-  return `${contagem(prazos, 'prazo', 'prazos', 'nenhum prazo')} e ${contagem(documentos, 'documento', 'documentos', 'nenhum documento')}`;
+export function resumoCopia({ pessoas, prazos, documentos }: ResumoCopia): string {
+  const comeco = pessoas ? `${contagem(pessoas, 'perfil', 'perfis', '')}, ` : '';
+  return `${comeco}${contagem(prazos, 'prazo', 'prazos', 'nenhum prazo')} e ${contagem(documentos, 'documento', 'documentos', 'nenhum documento')}`;
 }
 
 export function textoCopiaPronta(resumo: ResumoCopia): string {

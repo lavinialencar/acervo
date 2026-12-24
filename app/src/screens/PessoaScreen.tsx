@@ -1,0 +1,402 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
+import { Documento, listarDocumentos } from '../db/documentos';
+import { apagarPessoa, buscarPessoa, marcarNaoTem, PessoaGuardada } from '../db/pessoas';
+import { guias } from '../data/guias';
+import { atualizarAvisos } from '../avisos';
+import { Avatar } from '../components/Avatar';
+import { BlocoDeNumero, estilosDosBlocos } from '../components/BlocoDeNumero';
+import { Desenho } from '../components/Desenhos';
+import { IconeCerto, IconeMais } from '../components/Icones';
+import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
+import { TelaErro } from '../components/TelaErro';
+import { alerta } from '../logic/alerta';
+import { desenhoDoGuia, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } from '../logic/acervo';
+import { EssencialNaTela, linhaDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
+import { semViuva } from '../logic/texto';
+import { dataBr, validadeNoCartao } from '../logic/validadeDocumento';
+import { useRecarregarAoMudar } from '../navigation/PilhaDividida';
+import { NavegacaoAba, RootStackParamList } from '../navigation/types';
+import { cor, fonte, tituloDeTela } from '../theme/tokens';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'Pessoa'>;
+type Dados = {
+  pessoa: PessoaGuardada;
+  documentos: Documento[];
+  abertas: PendenciaRow[];
+  historico: PendenciaRow[];
+  passos: PassoFeitoRow[];
+};
+
+// O guia de quem fica, quando alguém da família morre.
+const GUIA_DE_QUEM_FICA = 'pensao-morte-inventario';
+const HISTORICO_A_VISTA = 5;
+
+// O perfil (24/12/2026): o rosto grande e os contadores 2 por 2 (tela 13 do
+// painel), os documentos essenciais que faltam (tela 29), os guias em
+// andamento e o que já passou. No perfil de quem morreu ficam a data, os
+// documentos e o histórico; nada ali vence nem cobra.
+export function PessoaScreen({ route }: Props) {
+  const navigation = useNavigation<NavegacaoAba>();
+  const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const [yDosGuias, setYDosGuias] = useState(0);
+  const { id } = route.params;
+  const [dados, setDados] = useState<Dados | null>(null);
+  const [erro, setErro] = useState(false);
+  const [historicoInteiro, setHistoricoInteiro] = useState(false);
+  // Apagar grava várias vezes, e cada gravação recarrega a tela: a volta
+  // acontece uma vez só, pra lista de onde a pessoa veio.
+  const saiu = useRef(false);
+  const sair = useCallback(() => {
+    if (saiu.current) return;
+    saiu.current = true;
+    if (navigation.canGoBack()) navigation.goBack();
+  }, [navigation]);
+
+  const carregar = useCallback(async () => {
+    setErro(false);
+    try {
+      const [pessoa, documentos, todas, passos] = await Promise.all([
+        buscarPessoa(id),
+        listarDocumentos(),
+        listarPendencias({ incluirConcluidas: true, incluirDeFalecidos: true }),
+        listarPassosFeitos(),
+      ]);
+      if (!pessoa) {
+        sair();
+        return;
+      }
+      const dela = todas.filter((p) => p.pessoa_id === id);
+      setDados({
+        pessoa,
+        documentos: documentos.filter((d) => d.donoId === id),
+        abertas: pessoa.falecimento ? [] : dela.filter((p) => !p.concluida_em),
+        historico: dela.filter((p) => pessoa.falecimento || p.concluida_em).reverse(),
+        passos: passos.filter((p) => p.pessoa_id === id),
+      });
+    } catch {
+      setErro(true);
+    }
+  }, [id, sair]);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregar();
+    }, [carregar])
+  );
+  useRecarregarAoMudar(carregar);
+
+  // Registrar ou tirar o falecimento muda a tela inteira: ela volta pro topo.
+  const falecimento = dados?.pessoa.falecimento;
+  useEffect(() => {
+    rolagem.current?.scrollTo({ y: 0, animated: false });
+  }, [id, falecimento]);
+  useEffect(() => {
+    saiu.current = false;
+  }, [id]);
+
+  const guiasDela = useMemo(
+    () =>
+      !dados || dados.pessoa.falecimento
+        ? []
+        : guiasAbertos(guias, [...dados.abertas, ...dados.historico], dados.passos),
+    [dados]
+  );
+
+  if (erro) return <TelaErro onTentarDeNovo={carregar} />;
+  if (!dados || dados.pessoa.id !== id) return <View style={estilos.container} />;
+  const { pessoa, documentos, abertas, historico } = dados;
+  const morreu = Boolean(pessoa.falecimento);
+  const pet = pessoa.perfil === 'pet';
+  const essenciais = situacaoDosEssenciais(pessoa, documentos);
+  const vencem = documentos.filter((d) => vencePerto(d.validade)).length;
+  const verDocumentos = () => navigation.navigate('Documentos', { donoId: id });
+
+  function apagarConfirmando() {
+    alerta(
+      `Apagar o perfil de ${pessoa.nome}?`,
+      'Os documentos continuam no seu Acervo, como "Da família". Os prazos dos guias marcados nesse perfil saem. Não dá pra desfazer.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Apagar perfil',
+          style: 'destructive',
+          onPress: async () => {
+            await apagarPessoa(id);
+            await atualizarAvisos();
+            sair();
+          },
+        },
+      ]
+    );
+  }
+
+  const noHistorico = historicoInteiro ? historico : historico.slice(0, HISTORICO_A_VISTA);
+
+  return (
+    <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo}>
+      <View style={estilos.topo}>
+        <Avatar pessoa={pessoa} tamanho={104} />
+        <Text style={estilos.nome} accessibilityRole="header">
+          {semViuva(pessoa.nome)}
+        </Text>
+        <Text style={estilos.quem}>{linhaDaPessoa(pessoa)}</Text>
+      </View>
+
+      {morreu ? (
+        <View style={estilos.respiro}>
+          <Text style={estilos.semAviso}>{semViuva('Nenhum prazo deste perfil avisa mais. Os documentos continuam guardados.')}</Text>
+          <Grupo>
+            <Linha
+              primeira
+              icone={<Desenho nome="pasta" tamanho={30} />}
+              titulo="Documentos"
+              valor={String(documentos.length)}
+              aoTocar={verDocumentos}
+            />
+            {pet ? null : (
+              <Linha
+                icone={<Desenho nome="flor" tamanho={30} />}
+                titulo="O que a família precisa fazer"
+                frase="Pensão, inventário e os prazos de cada um"
+                aoTocar={() => navigation.navigate('GuiaDetalhe', { guiaId: GUIA_DE_QUEM_FICA, donoId: null })}
+              />
+            )}
+          </Grupo>
+        </View>
+      ) : (
+        <View style={estilosDosBlocos.blocos}>
+          <View style={estilosDosBlocos.fileira}>
+            <BlocoDeNumero desenho="pasta" numero={documentos.length} nome="Documentos" aoTocar={verDocumentos} />
+            <BlocoDeNumero
+              desenho="documento"
+              numero={abertas.length}
+              nome="Prazos"
+              aoTocar={() => navigation.navigate('Prazos', { donoId: id })}
+            />
+          </View>
+          {/* Os guias do app são todos de gente: no pet, a fileira de baixo sai. */}
+          {pet ? null : (
+            <View style={estilosDosBlocos.fileira}>
+              <BlocoDeNumero
+                desenho="caixaAberta"
+                numero={guiasDela.length}
+                nome="Guias abertos"
+                aoTocar={() =>
+                  guiasDela.length > 0
+                    ? rolagem.current?.scrollTo({ y: yDosGuias, animated: true })
+                    : navigation.navigate('Guias')
+                }
+              />
+              <BlocoDeNumero
+                desenho="calendario"
+                numero={vencem}
+                nome="Vence em breve"
+                aoTocar={() => navigation.navigate('Documentos', { donoId: id, vencendo: true })}
+              />
+            </View>
+          )}
+        </View>
+      )}
+
+      {morreu ? null : (
+        <>
+          <TituloDeGrupo titulo="Documentos essenciais" frase={textoDosEssenciais(essenciais.guardados, essenciais.total)} />
+          {essenciais.total > 0 ? <Progresso feitos={essenciais.guardados} total={essenciais.total} /> : null}
+          <Grupo>
+            {essenciais.itens.map((e, i) => (
+              <LinhaDoEssencial
+                key={e.id}
+                item={e}
+                primeira={i === 0}
+                aoGuardar={() => navigation.navigate('Documento', { donoId: id, tipo: e.tipos[0] })}
+                aoAbrir={(documentoId) => navigation.navigate('Documento', { id: documentoId })}
+                aoMudarNaoTem={(naoTem) => marcarNaoTem(id, e.id, naoTem)}
+              />
+            ))}
+          </Grupo>
+        </>
+      )}
+
+      {guiasDela.length > 0 ? (
+        <View onLayout={(e) => setYDosGuias(e.nativeEvent.layout.y)}>
+          <TituloDeGrupo titulo="Guias em andamento" />
+          <Grupo>
+            {guiasDela.map((g, i) => (
+              <Linha
+                key={g.guia.id}
+                primeira={i === 0}
+                icone={<Desenho nome={desenhoDoGuia(g.guia.id)} tamanho={30} />}
+                titulo={g.nome}
+                frase={textoFeitos(g.feitos, g.total)}
+                aoTocar={() => navigation.navigate('GuiaDetalhe', { guiaId: g.guia.id, donoId: id })}
+              />
+            ))}
+          </Grupo>
+        </View>
+      ) : null}
+
+      {historico.length > 0 ? (
+        <>
+          <TituloDeGrupo titulo="Histórico" />
+          <Grupo>
+            {noHistorico.map((p, i) => (
+              <Linha
+                key={p.id}
+                primeira={i === 0}
+                titulo={tituloNaLinha(p)}
+                frase={
+                  p.concluida_em
+                    ? `Feito em ${new Date(p.concluida_em).toLocaleDateString('pt-BR')}`
+                    : `A data era ${new Date(p.data_vencimento).toLocaleDateString('pt-BR')}`
+                }
+              />
+            ))}
+            {noHistorico.length < historico.length ? (
+              <Linha titulo={`Ver os ${historico.length}`} indicador="nenhum" aoTocar={() => setHistoricoInteiro(true)} />
+            ) : null}
+          </Grupo>
+        </>
+      ) : null}
+
+      <View style={estilos.respiro}>
+        <Grupo>
+          <Linha
+            primeira
+            titulo="Dados do perfil"
+            frase={pessoa.nascimento ? `Nome, foto e nascimento, ${dataBr(pessoa.nascimento)}` : 'Nome, foto e nascimento'}
+            aoTocar={() => navigation.navigate('PessoaDados', { id })}
+          />
+          <Linha
+            titulo={morreu ? 'Falecimento registrado' : 'Registrar falecimento'}
+            frase={morreu ? 'Mudar a data ou tirar o registro' : 'Para os avisos deste perfil e guarda a data'}
+            aoTocar={() => navigation.navigate('Falecimento', { id })}
+          />
+        </Grupo>
+      </View>
+      <View style={estilos.respiro}>
+        <Grupo>
+          <Linha
+            primeira
+            perigo
+            icone={<Desenho nome="lixeira" tamanho={30} />}
+            titulo="Apagar perfil"
+            frase="Os documentos continuam no seu Acervo"
+            aoTocar={apagarConfirmando}
+            indicador="nenhum"
+          />
+        </Grupo>
+      </View>
+    </ScrollView>
+  );
+}
+
+// Barra em pedaços, um por documento (tela 29): dá pra contar quantos faltam.
+function Progresso({ feitos, total }: { feitos: number; total: number }) {
+  return (
+    <View style={estilos.progresso} aria-hidden>
+      {Array.from({ length: total }, (_, i) => (
+        <View key={i} style={[estilos.pedaco, i < feitos && estilos.pedacoFeito]} />
+      ))}
+    </View>
+  );
+}
+
+// O que falta tem o + no círculo tracejado e o "Não tem" ao lado; o guardado, o
+// certo e a validade; o que a pessoa não tem fica quieto e fora da conta.
+function LinhaDoEssencial({
+  item,
+  primeira,
+  aoGuardar,
+  aoAbrir,
+  aoMudarNaoTem,
+}: {
+  item: EssencialNaTela<Documento>;
+  primeira: boolean;
+  aoGuardar: () => void;
+  aoAbrir: (documentoId: string) => void;
+  aoMudarNaoTem: (naoTem: boolean) => void;
+}) {
+  if (item.estado === 'guardado') {
+    return (
+      <Linha
+        primeira={primeira}
+        icone={
+          <View style={[estilos.marca, estilos.marcaCerta]}>
+            <IconeCerto corTraco={cor.verdeTexto} tamanho={18} />
+          </View>
+        }
+        titulo={item.nome}
+        frase={validadeNoCartao(item.documento!.validade)}
+        aoTocar={() => aoAbrir(item.documento!.id)}
+      />
+    );
+  }
+  const falta = item.estado === 'falta';
+  return (
+    <View style={[estilos.essencial, !primeira && estilos.essencialComFio]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Guardar: ${item.nome}`}
+        disabled={!falta}
+        style={({ pressed }) => [estilos.essencialToque, pressed && estilos.essencialApertado]}
+        onPress={aoGuardar}
+      >
+        <View style={[estilos.marca, falta && estilos.marcaFalta]}>
+          {falta ? <IconeMais corTraco={cor.no} tamanho={18} /> : null}
+        </View>
+        <View style={estilos.essencialTexto}>
+          <Text style={[estilos.essencialNome, !falta && estilos.essencialQuieto]}>{semViuva(item.nome)}</Text>
+          <Text style={estilos.essencialFrase}>{falta ? 'Guardar foto ou PDF' : 'Fora da conta'}</Text>
+        </View>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={falta ? `Não tem: ${item.nome}` : `Tem, pôr na conta: ${item.nome}`}
+        style={estilos.naoTem}
+        onPress={() => aoMudarNaoTem(falta)}
+      >
+        <Text style={estilos.naoTemTexto}>{falta ? 'Não tem' : 'Tem'}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  container: { flex: 1, backgroundColor: cor.papel },
+  conteudo: { paddingBottom: 48 },
+  topo: { alignItems: 'center', paddingHorizontal: 24, paddingTop: 8, paddingBottom: 8 },
+  nome: { ...tituloDeTela, textAlign: 'center', marginTop: 14 },
+  quem: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', marginTop: 4 },
+  respiro: { marginTop: 24 },
+  semAviso: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: fonte.regular,
+    color: cor.tinta2,
+    paddingHorizontal: 24,
+    paddingBottom: 14,
+  },
+  progresso: { flexDirection: 'row', gap: 4, marginHorizontal: 24, marginBottom: 12 },
+  pedaco: { flex: 1, height: 6, borderRadius: 3, backgroundColor: cor.fosco },
+  pedacoFeito: { backgroundColor: cor.no },
+  marca: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  marcaCerta: { backgroundColor: cor.verdeClaro },
+  marcaFalta: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: cor.no },
+  essencial: { flexDirection: 'row', alignItems: 'stretch', minHeight: 56 },
+  essencialComFio: { borderTopWidth: 1, borderTopColor: cor.linha },
+  essencialToque: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, paddingLeft: 14 },
+  essencialApertado: { backgroundColor: cor.fosco },
+  essencialTexto: { flex: 1, gap: 1 },
+  essencialNome: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  essencialQuieto: { color: cor.fraco },
+  essencialFrase: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco },
+  naoTem: { minWidth: 72, justifyContent: 'center', alignItems: 'flex-end', paddingLeft: 10, paddingRight: 14 },
+  naoTemTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
+});

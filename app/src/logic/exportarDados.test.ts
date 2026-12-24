@@ -63,7 +63,7 @@ beforeEach(() => {
   mockIsAvailableAsync.mockReset();
   mockShareAsync.mockReset();
   mockMontarCopia.mockReset();
-  mockMontarCopia.mockResolvedValue({ formato: 'acervo-copia', versao: 2, exportadoEm: 'x', pendencias: [PENDENCIA], documentos: [] });
+  mockMontarCopia.mockResolvedValue({ formato: 'acervo-copia', versao: 4, exportadoEm: 'x', pessoas: [], pendencias: [PENDENCIA], documentos: [] });
 });
 
 describe('exportarDados', () => {
@@ -101,6 +101,7 @@ describe('exportarDados', () => {
       formato: 'acervo-copia',
       versao: 2,
       exportadoEm: 'x',
+      pessoas: [{ id: 'a' }],
       pendencias: [PENDENCIA, { ...PENDENCIA, id: 'p2' }],
       documentos: [
         { id: 'd1', nome: 'RG', arquivos: [{ id: 'a1' }, { id: 'a2' }] },
@@ -108,7 +109,7 @@ describe('exportarDados', () => {
       ],
     });
 
-    await expect(exportarDados()).resolves.toEqual({ prazos: 2, documentos: 2, arquivos: 2 });
+    await expect(exportarDados()).resolves.toEqual({ pessoas: 1, prazos: 2, documentos: 2, arquivos: 2 });
   });
 
   it('chama Sharing.shareAsync quando a partilha está disponível (nativo)', async () => {

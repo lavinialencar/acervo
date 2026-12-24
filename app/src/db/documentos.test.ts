@@ -68,6 +68,23 @@ describe('salvarDocumento', () => {
   });
 });
 
+describe('de quem é o documento (24/12/2026)', () => {
+  it('o dono e o número ficam ao editar só a observação, e o prazo da validade leva o dono', async () => {
+    const id = await docs.salvarDocumento({ ...CNH, donoId: 'ana', numero: ' 123 ' });
+    const doc = (await docs.buscarDocumento(id))!;
+    expect(doc).toMatchObject({ donoId: 'ana', numero: '123' });
+    await docs.salvarDocumento({ ...doc, observacao: 'na gaveta' });
+    expect(await docs.buscarDocumento(id)).toMatchObject({ donoId: 'ana', numero: '123', observacao: 'na gaveta' });
+    expect((await db.buscarPendencia(docs.idPendenciaDeValidade(id)))!.pessoa_id).toBe('ana');
+  });
+
+  it('trocar o dono troca o dono do prazo da validade', async () => {
+    const id = await docs.salvarDocumento({ ...CNH, donoId: 'ana' });
+    await docs.salvarDocumento({ ...CNH, id, donoId: null });
+    expect((await db.buscarPendencia(docs.idPendenciaDeValidade(id)))!.pessoa_id).toBeNull();
+  });
+});
+
 describe('arquivos do documento', () => {
   it('guarda a foto dentro do banco e lê de volta byte a byte', async () => {
     const id = await docs.salvarDocumento(CNH);

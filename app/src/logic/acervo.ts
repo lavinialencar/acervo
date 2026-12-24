@@ -5,7 +5,7 @@ import type { Guia } from '../types/modelo';
 import type { NomeDesenho } from '../components/desenhosGerados';
 import type { PendenciaRow, PassoFeitoRow } from '../db';
 import { EVENTOS_DA_GRADE, nomeDoEvento } from './eventosGrade';
-import { estadosDoGuia, progresso } from './passoFeito';
+import { donosMarcados, estadosDoGuia, passosDoDono, pendenciasDoDono, progresso } from './passoFeito';
 import { FamiliaDocumento, familiaDoDocumento } from './familiaDocumento';
 import { semAcento } from './buscaGuias';
 import { situacaoValidade } from './validadeDocumento';
@@ -83,6 +83,8 @@ export function desenhoDaPendencia(
 export interface GuiaAberto {
   guia: Guia;
   nome: string;
+  // De quem é a marcação: o mesmo guia aparece uma vez pra cada pessoa.
+  donoId: string | null;
   feitos: number;
   total: number;
 }
@@ -92,18 +94,19 @@ export interface GuiaAberto {
 // primeiro; os sem prazo aberto no fim, pelo nome.
 export function guiasAbertos(
   guias: Guia[],
-  pendencias: Pick<PendenciaRow, 'id' | 'concluida_em' | 'origem_guia_id' | 'data_vencimento'>[],
-  passosFeitos: Pick<PassoFeitoRow, 'guia_id' | 'passo_id' | 'feito_em'>[]
+  pendencias: Pick<PendenciaRow, 'id' | 'concluida_em' | 'origem_guia_id' | 'data_vencimento' | 'pessoa_id'>[],
+  passosFeitos: Pick<PassoFeitoRow, 'guia_id' | 'passo_id' | 'feito_em' | 'pessoa_id'>[]
 ): GuiaAberto[] {
   const abertos: (GuiaAberto & { proximo: string | null })[] = [];
   for (const guia of guias) {
-    const dele = pendencias.filter((p) => p.origem_guia_id === guia.id);
-    const feitosDele = passosFeitos.filter((r) => r.guia_id === guia.id);
-    if (dele.length === 0 && !feitosDele.some((r) => r.feito_em)) continue;
-    const { feitos, total } = progresso(estadosDoGuia(guia, dele, feitosDele));
-    if (total === 0 || feitos >= total) continue;
-    const proximo = dele.filter((p) => !p.concluida_em).map((p) => p.data_vencimento).sort()[0] ?? null;
-    abertos.push({ guia, nome: nomeDoEvento(guia), feitos, total, proximo });
+    for (const donoId of donosMarcados(guia.id, pendencias, passosFeitos)) {
+      const dele = pendenciasDoDono(pendencias.filter((p) => p.origem_guia_id === guia.id), donoId);
+      const feitosDele = passosDoDono(passosFeitos.filter((r) => r.guia_id === guia.id), donoId);
+      const { feitos, total } = progresso(estadosDoGuia(guia, dele, feitosDele));
+      if (total === 0 || feitos >= total) continue;
+      const proximo = dele.filter((p) => !p.concluida_em).map((p) => p.data_vencimento).sort()[0] ?? null;
+      abertos.push({ guia, nome: nomeDoEvento(guia), donoId, feitos, total, proximo });
+    }
   }
   return abertos
     .sort((a, b) => {
@@ -131,16 +134,18 @@ export interface ResumoAcervo {
 // inclusive o que já passou (a tela dele mostra os dois). "Vence em breve" é
 // documento com validade de hoje a 30 dias, a mesma janela do aviso.
 export function resumoDoAcervo(
-  documentos: { validade?: string | null }[],
+  documentos: { validade?: string | null; donoId?: string | null }[],
   pendenciasAbertas: Pick<PendenciaRow, 'tipo_prazo'>[],
   quantosGuiasAbertos: number,
-  hoje: Date = new Date()
+  hoje: Date = new Date(),
+  // Quem morreu não gera aviso de validade (logic/pessoas.ts, ehDeFalecido).
+  semAviso: (d: { donoId?: string | null }) => boolean = () => false
 ): ResumoAcervo {
   return {
     documentos: documentos.length,
     prazosDaLei: pendenciasAbertas.filter((p) => p.tipo_prazo === 'legal').length,
     guiasAbertos: quantosGuiasAbertos,
-    venceEmBreve: documentos.filter((d) => vencePerto(d.validade, hoje)).length,
+    venceEmBreve: documentos.filter((d) => vencePerto(d.validade, hoje) && !semAviso(d)).length,
   };
 }
 
@@ -163,7 +168,7 @@ export interface GrupoFamilia<T> {
   documentos: T[];
 }
 
-// "Documentos por família": só as famílias que têm documento, na ordem da
+// "Documentos por tipo": só as famílias que têm documento, na ordem da
 // carteira.
 export function documentosPorFamilia<T extends { nome: string; tipoDocumento?: string | null }>(
   documentos: T[]

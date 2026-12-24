@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
@@ -16,6 +16,9 @@ import {
   TAMANHO_MAXIMO_BYTES,
   TIPOS_DOCUMENTO,
 } from '../db/documentos';
+import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { DA_CASA, donoDe } from '../logic/pessoas';
+import { Escolhas } from '../components/Escolhas';
 import { CampoData } from '../components/CampoData';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
 import { Grupo, Linha } from '../components/Lista';
@@ -47,7 +50,7 @@ import {
 import {
   documentoOpcional,
   nomeDoDocumento,
-  PERGUNTAS_DOCUMENTO,
+  perguntasDoDocumento,
   ROTULO_DOCUMENTO,
   TEXTO_DA_PERGUNTA_DOCUMENTO,
   type PerguntaDocumento,
@@ -73,12 +76,16 @@ type ArquivoNaTela = (ArquivoInfo & { novo?: false }) | (ArquivoEscolhido & { id
 
 type Respostas = {
   tipo: string;
+  dono: string | null;
+  numero: string;
   nome: string;
   validade: string | null;
   observacao: string;
 };
 const EM_BRANCO: Respostas = {
   tipo: '',
+  dono: null,
+  numero: '',
   nome: '',
   validade: null,
   observacao: '',
@@ -98,15 +105,23 @@ const AVISO_VALIDADE = 'Confira a validade: preencha dia, mês e ano com uma dat
 export function DocumentoScreen({ route, navigation }: Props) {
   const idInicial = route.params?.id;
   const criando = !idInicial;
+  // Vindo do perfil (documento essencial que falta), o tipo e o dono já estão
+  // respondidos.
+  const { donoId: donoInicial, tipo: tipoInicial } = route.params ?? {};
+  const emBrancoAqui = useMemo<Respostas>(
+    () => ({ ...EM_BRANCO, dono: donoInicial ?? null, tipo: tipoInicial ?? '', nome: tipoInicial ?? '' }),
+    [donoInicial, tipoInicial]
+  );
   const noPainel = useNoPainel();
   const computador = useComputador();
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [comCamera] = useState(podeTirarFoto);
-  const [carregado, setCarregado] = useState(criando);
+  const [carregado, setCarregado] = useState(false);
+  const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
   const [erro, setErro] = useState(false);
   // O que está na tela agora (o rascunho) e o que está no banco.
-  const [resp, setResp] = useState<Respostas>(EM_BRANCO);
-  const [guardadas, setGuardadas] = useState<Respostas>(EM_BRANCO);
+  const [resp, setResp] = useState<Respostas>(emBrancoAqui);
+  const [guardadas, setGuardadas] = useState<Respostas>(emBrancoAqui);
   const [arquivos, setArquivos] = useState<ArquivoNaTela[]>([]);
   const [arquivosGuardados, setArquivosGuardados] = useState<ArquivoNaTela[]>([]);
   const [removidos, setRemovidos] = useState<string[]>([]);
@@ -117,9 +132,13 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const [salvo, setSalvo] = useState(false);
 
   const carregar = useCallback(async () => {
-    if (!idInicial) return;
     setErro(false);
     try {
+      setPessoas(await listarPessoas());
+      if (!idInicial) {
+        setCarregado(true);
+        return;
+      }
       const doc = await buscarDocumento(idInicial);
       if (!doc) {
         navigation.goBack();
@@ -127,6 +146,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
       }
       const r: Respostas = {
         tipo: doc.tipoDocumento,
+        dono: doc.donoId ?? null,
+        numero: doc.numero ?? '',
         nome: doc.nome,
         validade: doc.validade ?? null,
         observacao: doc.observacao ?? '',
@@ -153,13 +174,24 @@ export function DocumentoScreen({ route, navigation }: Props) {
     setSalvo(false);
     setValidadeOk(true);
     if (!idInicial) {
-      setResp(EM_BRANCO);
-      setGuardadas(EM_BRANCO);
+      setResp(emBrancoAqui);
+      setGuardadas(emBrancoAqui);
       setArquivos([]);
       setArquivosGuardados([]);
       setRemovidos([]);
     }
-  }, [idInicial]);
+  }, [idInicial, emBrancoAqui]);
+
+  const perguntas = perguntasDoDocumento({ tipo: resp.tipo, temPessoas: pessoas.length > 0, criando });
+  // Tipo e dono vindos do perfil: abre na primeira pergunta sem resposta. Pra
+  // conferir as duas primeiras, "Pergunta anterior".
+  useEffect(() => {
+    if (!carregado || !criando || !tipoInicial || !donoInicial) return;
+    const primeira = perguntas.findIndex((p) => p !== 'tipo' && p !== 'dono');
+    setEstado({ tela: { qual: 'pergunta', indice: primeira }, faltou: false });
+    // Só ao abrir: depois, quem anda é a pessoa.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [carregado, criando, tipoInicial, donoInicial]);
 
   // Pergunta nova começa do alto da tela. Só quando a tela muda: responder
   // ou ver o aviso não mexe na rolagem.
@@ -171,7 +203,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
   if (!carregado) return <View style={estilos.container} />;
 
-  const pergunta = perguntaNaTela(PERGUNTAS_DOCUMENTO, estado.tela);
+  const pergunta = perguntaNaTela(perguntas, estado.tela);
 
   // Muda de tela. A data pela metade some com a pergunta (os campos voltam
   // da validade guardada), então a trava dela sai junto.
@@ -196,6 +228,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   function emBranco(p: PerguntaDocumento): boolean {
     if (p === 'tipo') return !resp.tipo;
+    if (p === 'dono') return false;
+    if (p === 'numero') return !resp.numero.trim();
     if (p === 'validade') return resp.validade === null && validadeOk;
     if (p === 'arquivo') return arquivos.length === 0;
     if (p === 'nome') return !resp.nome.trim();
@@ -256,6 +290,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
         tipoDocumento: resp.tipo,
         validade: resp.validade,
         observacao: resp.observacao,
+        numero: resp.numero,
+        donoId: resp.dono,
       });
       await gravarArquivos(id);
       // Permissão de aviso só quando nasce uma data pra avisar.
@@ -287,6 +323,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
           tipoDocumento: dados.tipo,
           validade: dados.validade,
           observacao: dados.observacao,
+          numero: dados.numero,
+          donoId: dados.dono,
         });
         if (chave === 'validade' && dados.validade) await pedirPermissaoAvisos();
       }
@@ -304,7 +342,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
   async function aoContinuar() {
     if (salvando || !pergunta) return;
     const completa = pergunta === 'tipo' ? Boolean(resp.tipo) : pergunta === 'validade' ? validadeOk : true;
-    const passo = continuar(PERGUNTAS_DOCUMENTO, estado, completa);
+    const passo = continuar(perguntas, estado, completa);
     if (!passo.salvar) {
       irPara(passo.estado);
       return;
@@ -349,6 +387,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   function respostaNaLista(p: PerguntaDocumento): string {
     if (p === 'tipo') return guardadas.tipo;
+    if (p === 'dono') return donoDe(pessoas, guardadas.dono)?.nome ?? DA_CASA;
+    if (p === 'numero') return guardadas.numero.trim() || 'Sem número';
     if (p === 'validade') return validadeNoCartao(guardadas.validade);
     if (p === 'arquivo') {
       const qtd = arquivosGuardados.length;
@@ -369,7 +409,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
         ) : null}
         <View style={estilos.lista}>
           <Grupo>
-            {PERGUNTAS_DOCUMENTO.map((p, i) => (
+            {perguntas.map((p, i) => (
               <Linha key={p} primeira={i === 0} titulo={ROTULO_DOCUMENTO[p]} frase={respostaNaLista(p)} aoTocar={() => abrirResposta(p)} />
             ))}
           </Grupo>
@@ -417,6 +457,38 @@ export function DocumentoScreen({ route, navigation }: Props) {
             );
           })}
         </View>
+      );
+    }
+    if (p === 'dono') {
+      return (
+        <Escolhas
+          rotulo="De quem é"
+          opcoes={[...pessoas.map((x) => ({ valor: x.id, rotulo: x.nome })), { valor: 'casa', rotulo: DA_CASA }]}
+          valor={donoDe(pessoas, resp.dono)?.id ?? 'casa'}
+          aoEscolher={(v) => {
+            setResp((r) => ({ ...r, dono: v === 'casa' ? null : v }));
+            setEstado(respondeu);
+          }}
+        />
+      );
+    }
+    if (p === 'numero') {
+      return (
+        <>
+          <TextInput
+            style={[estilos.input, computador && campoNoComputador]}
+            value={resp.numero}
+            onChangeText={(numero) => {
+              setResp((r) => ({ ...r, numero }));
+              setEstado(respondeu);
+            }}
+            placeholder="Como está no documento"
+            placeholderTextColor={cor.fraco}
+            autoCorrect={false}
+            accessibilityLabel="Número do documento"
+          />
+          <Text style={estilos.ajuda}>{semViuva('Fica aqui pra ler ou copiar no balcão, mesmo sem internet.')}</Text>
+        </>
       );
     }
     if (p === 'validade') {
@@ -507,10 +579,10 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   function perguntaAberta(p: PerguntaDocumento) {
     const aviso = !estado.faltou ? null : p === 'tipo' && !resp.tipo ? AVISO_TIPO : p === 'validade' && !validadeOk ? AVISO_VALIDADE : null;
-    const salvaAgora = estado.tela.qual === 'uma' || ehUltima(PERGUNTAS_DOCUMENTO, estado.tela);
+    const salvaAgora = estado.tela.qual === 'uma' || ehUltima(perguntas, estado.tela);
     return (
       <>
-        <CabecalhoDaPergunta pergunta={TEXTO_DA_PERGUNTA_DOCUMENTO[p]} progresso={emQualPergunta(PERGUNTAS_DOCUMENTO, estado.tela)} />
+        <CabecalhoDaPergunta pergunta={TEXTO_DA_PERGUNTA_DOCUMENTO[p]} progresso={emQualPergunta(perguntas, estado.tela)} />
         {resposta(p)}
         <RodapeDaPergunta
           rotulo={salvaAgora ? 'Salvar' : 'Continuar'}
@@ -526,8 +598,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
               : undefined
           }
           aoPular={
-            podePular(PERGUNTAS_DOCUMENTO, estado.tela, documentoOpcional(p), emBranco(p))
-              ? () => irPara(pular(PERGUNTAS_DOCUMENTO, estado))
+            podePular(perguntas, estado.tela, documentoOpcional(p), emBranco(p))
+              ? () => irPara(pular(perguntas, estado))
               : undefined
           }
           computador={computador}

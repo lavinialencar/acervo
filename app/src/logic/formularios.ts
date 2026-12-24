@@ -4,14 +4,38 @@
 // As perguntas do Novo documento e da Ficha de emergência, uma por tela
 // (logic/umaPorVez.ts, 21/12/2026).
 
-// Novo documento: o tipo, depois a validade, depois o arquivo e, no fim, o
-// nome e a observação. Só o tipo é obrigatório; a validade pode ficar vazia
+// Novo documento: o tipo, de quem é, o número, a validade, o arquivo e, no fim,
+// o nome e a observação. Só o tipo é obrigatório; a validade pode ficar vazia
 // ("Sem validade"), mas não pela metade.
-export const PERGUNTAS_DOCUMENTO = ['tipo', 'validade', 'arquivo', 'nome', 'observacao'] as const;
+export const PERGUNTAS_DOCUMENTO = ['tipo', 'dono', 'numero', 'validade', 'arquivo', 'nome', 'observacao'] as const;
 export type PerguntaDocumento = (typeof PERGUNTAS_DOCUMENTO)[number];
+
+// O número só é perguntado de cara no que se lê no balcão; nos outros, a pessoa
+// anota pela lista das respostas, se quiser.
+const TIPOS_COM_NUMERO = ['Carteirinha do plano de saúde', 'Cartão do SUS', 'RG Animal'];
+
+// "De quem é" só existe quando há alguém cadastrado: sem ninguém, seria uma
+// pergunta de uma resposta só.
+export function perguntasDoDocumento({
+  tipo,
+  temPessoas,
+  criando,
+}: {
+  tipo: string;
+  temPessoas: boolean;
+  criando: boolean;
+}): PerguntaDocumento[] {
+  return PERGUNTAS_DOCUMENTO.filter((p) => {
+    if (p === 'dono') return temPessoas;
+    if (p === 'numero') return !criando || TIPOS_COM_NUMERO.includes(tipo);
+    return true;
+  });
+}
 
 export const TEXTO_DA_PERGUNTA_DOCUMENTO: Record<PerguntaDocumento, string> = {
   tipo: 'Qual documento é?',
+  dono: 'De quem é?',
+  numero: 'Quer anotar o número?',
   validade: 'Até quando ele vale?',
   arquivo: 'Quer guardar a foto ou o PDF?',
   nome: 'Que nome vai aparecer no Acervo?',
@@ -21,6 +45,8 @@ export const TEXTO_DA_PERGUNTA_DOCUMENTO: Record<PerguntaDocumento, string> = {
 // O nome da resposta na lista de quem edita (os rótulos de antes).
 export const ROTULO_DOCUMENTO: Record<PerguntaDocumento, string> = {
   tipo: 'Qual documento',
+  dono: 'De quem é',
+  numero: 'Número',
   validade: 'Validade',
   arquivo: 'Foto ou PDF',
   nome: 'Nome',

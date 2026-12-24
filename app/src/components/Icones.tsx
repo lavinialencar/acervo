@@ -100,6 +100,9 @@ export const IconeVoltar = desenho([
   'M14.9 5.4C12.7 7.7 10.5 9.8 8.4 12.1C10.6 14.3 12.8 16.4 15.1 18.6',
 ]);
 
+// O certo do documento já guardado, no perfil (24/12/2026).
+export const IconeCerto = desenho(['M4.7 12.9C6.6 14.3 8.4 16.0 9.8 17.9C12.5 13.4 15.6 9.6 19.4 6.2'], 2.4);
+
 // O + do botão de marcar evento. Traço mais grosso, como na tela aprovada.
 export const IconeMais = desenho(
   ['M12.2 4.9C11.7 9.6 12.4 14.4 11.8 19.1', 'M4.9 12.2C9.6 11.7 14.4 12.4 19.1 11.8'],

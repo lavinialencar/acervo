@@ -22,6 +22,7 @@ export function CampoData({
   textoVazio,
   aoMudarValida,
   mostrarErro,
+  jaPassou = false,
 }: {
   valor: string | null; // AAAA-MM-DD
   aoMudar: (iso: string | null) => void;
@@ -32,11 +33,22 @@ export function CampoData({
   aoMudarValida?: (valida: boolean) => void;
   // A tela tentou salvar com a data pela metade: mostra o erro já.
   mostrarErro?: boolean;
+  // Nascimento e falecimento: a data não pode ser depois de hoje.
+  jaPassou?: boolean;
 }) {
   if (Platform.OS === 'web') {
-    return <TresCamposNoNavegador valor={valor} aoMudar={aoMudar} rotulo={rotulo} aoMudarValida={aoMudarValida} mostrarErro={mostrarErro} />;
+    return (
+      <TresCamposNoNavegador
+        valor={valor}
+        aoMudar={aoMudar}
+        rotulo={rotulo}
+        aoMudarValida={aoMudarValida}
+        mostrarErro={mostrarErro}
+        jaPassou={jaPassou}
+      />
+    );
   }
-  return <CampoDoAparelho valor={valor} aoMudar={aoMudar} rotulo={rotulo} textoVazio={textoVazio} />;
+  return <CampoDoAparelho valor={valor} aoMudar={aoMudar} rotulo={rotulo} textoVazio={textoVazio} jaPassou={jaPassou} />;
 }
 
 type Campos = Record<CampoDaData, string>;
@@ -50,12 +62,14 @@ function TresCamposNoNavegador({
   rotulo,
   aoMudarValida,
   mostrarErro,
+  jaPassou,
 }: {
   valor: string | null;
   aoMudar: (iso: string | null) => void;
   rotulo: string;
   aoMudarValida?: (valida: boolean) => void;
   mostrarErro?: boolean;
+  jaPassou: boolean;
 }) {
   const [campos, setCampos] = useState<Campos>(() => camposDoValor(valor));
   // A última data que veio de fora ou que saiu daqui. Quando a tela carrega a
@@ -71,13 +85,13 @@ function TresCamposNoNavegador({
 
   function mudar(novos: Campos) {
     setCampos(novos);
-    const { iso, valida } = lerValidade(novos.dia, novos.mes, novos.ano);
+    const { iso, valida } = lerValidade(novos.dia, novos.mes, novos.ano, !jaPassou);
     ultima.current = iso;
     aoMudar(iso);
     aoMudarValida?.(valida);
   }
 
-  const { lida } = lerValidade(campos.dia, campos.mes, campos.ano);
+  const { lida } = lerValidade(campos.dia, campos.mes, campos.ano, !jaPassou);
   // O erro só aparece com os três campos cheios, como no Marcar evento, ou
   // quando a pessoa toca em Continuar ou Salvar com a data pela metade
   // (mostrarErro): aí o campo que falta fica marcado, em vez de um aviso em
@@ -107,11 +121,13 @@ function CampoDoAparelho({
   aoMudar,
   rotulo,
   textoVazio,
+  jaPassou,
 }: {
   valor: string | null;
   aoMudar: (iso: string | null) => void;
   rotulo: string;
   textoVazio: string;
+  jaPassou: boolean;
 }) {
   const [aberto, setAberto] = useState(false);
   const data = valor ? new Date(valor + 'T00:00:00') : new Date();
@@ -137,6 +153,7 @@ function CampoDoAparelho({
           mode="date"
           display={Platform.OS === 'ios' ? 'inline' : 'default'}
           locale="pt-BR"
+          maximumDate={jaPassou ? new Date() : undefined}
           onChange={aoEscolher}
         />
       ) : null}

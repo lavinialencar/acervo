@@ -1,9 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { DataEmTresCampos } from '../components/DataEmTresCampos';
+import { Escolhas } from '../components/Escolhas';
+import { RodapeDaPergunta } from '../components/PerguntaPorVez';
+import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { listarPendencias } from '../db';
+import { DA_CASA, donoDe, donosDoGuia, donoSugerido } from '../logic/pessoas';
+import { donosMarcados } from '../logic/passoFeito';
 import { useComputador } from '../navigation/PilhaDividida';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
@@ -36,6 +42,43 @@ export function MarcarEventoScreen({ route }: Props) {
   const [salvando, setSalvando] = useState(false);
   const campoDia = useRef<React.ComponentRef<typeof TextInput>>(null);
   const computador = useComputador();
+  // De quem é (24/12/2026): só pergunta quando há alguém cadastrado e o guia
+  // não é de quem ficou (logic/pessoas.ts, guiaPodeTerDono). Mudando a data de
+  // uma marcação que já existe, o dono é o dela.
+  const donoFixo = route.params.donoId;
+  const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
+  // De quem este guia já tem data. Escolher um deles troca a data dele, e a
+  // tela avisa.
+  const [comData, setComData] = useState<(string | null)[]>([]);
+  // Indefinido: falta escolher.
+  const [donoId, setDonoId] = useState<string | null | undefined>(donoFixo ?? null);
+  const guiaId = route.params.guiaId;
+  // Uma pergunta por vez: de quem é e, depois, a data. Sem ninguém cadastrado,
+  // só a data, como antes.
+  const [etapa, setEtapa] = useState<'lendo' | 'dono' | 'data'>(donoFixo === undefined ? 'lendo' : 'data');
+  const [faltouDono, setFaltouDono] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    setDonoId(donoFixo ?? null);
+    setFaltouDono(false);
+    Promise.all([listarPessoas(), listarPendencias({ incluirConcluidas: true })])
+      .then(([gente, prazosDaqui]) => {
+        if (!vivo) return;
+        const marcados = donosMarcados(guiaId, prazosDaqui, []);
+        setPessoas(gente);
+        setComData(marcados);
+        const podem = donoFixo === undefined ? donosDoGuia(guiaId, gente) : [];
+        if (podem.length > 0) setDonoId(donoSugerido(podem, marcados));
+        setEtapa(podem.length > 0 ? 'dono' : 'data');
+      })
+      .catch(() => {
+        // Sem a lista, o prazo entra como "Da família".
+        if (vivo) setEtapa('data');
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [guiaId, donoFixo]);
 
   useLayoutEffect(() => {
     if (guia) navigation.setOptions({ title: nomeDoEvento(guia) });
@@ -53,7 +96,10 @@ export function MarcarEventoScreen({ route }: Props) {
   // estar no futuro; nos outros guias, o evento já aconteceu.
   const podeSerFutura = guia.perguntaData != null;
   const lida = lerTresCampos(dia, mes, ano, { podeSerFutura, hoje });
-  const prazos = lida.iso ? prazosDoEvento(guia, lida.iso) : [];
+  const prazos = lida.iso ? prazosDoEvento(guia, lida.iso, donoId ?? null) : [];
+  const donos = donoFixo === undefined ? donosDoGuia(guia.id, pessoas) : [];
+  const parado = !lida.iso || salvando;
+  const nomeDoDono = donoDe(pessoas, donoId)?.nome;
 
   function usarAtalho(qual: Atalho) {
     setAtalho(qual);
@@ -74,9 +120,10 @@ export function MarcarEventoScreen({ route }: Props) {
 
   async function criar() {
     if (!lida.iso || salvando) return;
+    if (donoId === undefined) return;
     setSalvando(true);
     try {
-      await marcarEvento(guia!, lida.iso);
+      await marcarEvento(guia!, lida.iso, donoId);
       // Permissão de aviso só agora, quando acabou de nascer prazo com data.
       await pedirPermissaoAvisos();
       await atualizarAvisos();
@@ -95,10 +142,41 @@ export function MarcarEventoScreen({ route }: Props) {
   };
   const camposCheios = dia.length > 0 && mes.length > 0 && ano.length === 4;
 
+  if (etapa === 'lendo') return <View style={estilos.container} />;
+  if (etapa === 'dono') {
+    return (
+      <ScrollView key="dono" style={estilos.container} contentContainerStyle={estilos.conteudo}>
+        <Text style={estilos.titulo}>De quem é?</Text>
+        <Text style={estilos.subtitulo}>{semViuva('Os prazos entram no perfil de quem você escolher.')}</Text>
+        <Escolhas
+          rotulo="De quem é"
+          opcoes={[...donos.map((p) => ({ valor: p.id, rotulo: p.nome })), { valor: 'casa', rotulo: DA_CASA }]}
+          valor={donoId === undefined ? '' : (donoId ?? 'casa')}
+          aoEscolher={(v) => {
+            setDonoId(v === 'casa' ? null : v);
+            setFaltouDono(false);
+          }}
+          style={estilos.donos}
+        />
+        {donoId !== undefined && comData.includes(donoId) ? (
+          <Text style={estilos.jaTemData}>{semViuva('Já tem data marcada. A nova entra no lugar dela.')}</Text>
+        ) : null}
+        <RodapeDaPergunta
+          rotulo="Continuar"
+          aviso={faltouDono ? 'Escolha uma das opções.' : null}
+          aoContinuar={() => (donoId === undefined ? setFaltouDono(true) : setEtapa('data'))}
+          computador={computador}
+        />
+      </ScrollView>
+    );
+  }
+
   return (
-    <ScrollView style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
+    <ScrollView key="data" style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
       <Text style={estilos.titulo}>{semViuva(perguntaDaData(guia))}</Text>
-      <Text style={estilos.subtitulo}>É daqui que sai cada prazo.</Text>
+      <Text style={estilos.subtitulo}>
+        {semViuva(nomeDoDono ? `É daqui que sai cada prazo de ${nomeDoDono}.` : 'É daqui que sai cada prazo.')}
+      </Text>
 
       <View style={estilos.atalhos} accessibilityRole="radiogroup">
         {(
@@ -149,18 +227,23 @@ export function MarcarEventoScreen({ route }: Props) {
 
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ disabled: !lida.iso || salvando }}
-        disabled={!lida.iso || salvando}
+        accessibilityState={{ disabled: parado }}
+        disabled={parado}
         style={({ pressed }) => [
           estilos.botao,
           computador && botaoNoComputador,
-          (!lida.iso || salvando) && estilos.botaoParado,
+          parado && estilos.botaoParado,
           pressed && botaoApertado,
         ]}
         onPress={criar}
       >
         <Text style={estilos.botaoTexto}>{rotuloCriarPrazos(contarPrazos(guia))}</Text>
       </Pressable>
+      {donos.length > 0 ? (
+        <Pressable accessibilityRole="button" style={estilos.volta} onPress={() => setEtapa('dono')}>
+          <Text style={estilos.voltaTexto}>Pergunta anterior</Text>
+        </Pressable>
+      ) : null}
     </ScrollView>
   );
 }
@@ -187,6 +270,10 @@ const estilos = StyleSheet.create({
   chipTextoAtivo: { color: cor.noEscuro },
   data: { marginTop: 8 },
   erro: { fontSize: 13, color: cor.tinta, fontFamily: fonte.semiNegrito },
+  donos: { marginTop: 10 },
+  volta: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: 2 },
+  voltaTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.fraco },
+  jaTemData: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2 },
   previa: {
     borderWidth: 1,
     borderColor: cor.linha,

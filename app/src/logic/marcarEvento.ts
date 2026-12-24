@@ -14,7 +14,8 @@ import { idPendenciaDoPasso } from './passoFeito';
 // O id da pendência NÃO leva a data do evento (decisão de 26/11/2026,
 // DECISOES.md): marcar o mesmo guia de novo sempre sobrescreve a marcação
 // anterior (criarPendencia faz INSERT OR REPLACE), em vez de deixar um
-// segundo conjunto de pendências esquecido na Central com a data errada.
+// segundo conjunto de pendências esquecido na Central com a data errada. Desde
+// 24/12/2026 isso vale por pessoa: marcar pra Ana não apaga a marcação do João.
 // Quantos prazos com data o guia cria ao marcar o evento: os mesmos passos
 // que marcarEvento transforma em pendência.
 export function contarPrazos(guia: Guia): number {
@@ -40,7 +41,7 @@ export interface PrazoDoEvento {
 // Os prazos com data que o evento gera, sem gravar nada: a prévia da tela de
 // marcar (DESIGN.md seção 7, data em três campos: "Vão entrar 3 prazos com
 // data") e o próprio marcarEvento usam a mesma conta.
-export function prazosDoEvento(guia: Guia, dataEventoISO: string): PrazoDoEvento[] {
+export function prazosDoEvento(guia: Guia, dataEventoISO: string, donoId: string | null = null): PrazoDoEvento[] {
   const dataEvento = new Date(dataEventoISO + 'T00:00:00');
   if (Number.isNaN(dataEvento.getTime())) {
     throw new Error('Data do evento inválida. Use o formato AAAA-MM-DD.');
@@ -57,7 +58,7 @@ export function prazosDoEvento(guia: Guia, dataEventoISO: string): PrazoDoEvento
     prazos.push({
       // Desde 01/12/2026 o id vem do id fixo do passo (guia:<guia>:<passo>),
       // não do título: é a mesma chave do "feito" do guia.
-      id: idPendenciaDoPasso(guia.id, passo.id),
+      id: idPendenciaDoPasso(guia.id, passo.id, donoId),
       titulo: passo.titulo,
       fonte: passo.fonte,
       tipoPrazo: passo.tipoPrazo,
@@ -67,8 +68,8 @@ export function prazosDoEvento(guia: Guia, dataEventoISO: string): PrazoDoEvento
   return prazos;
 }
 
-export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<number> {
-  const prazos = prazosDoEvento(guia, dataEventoISO);
+export async function marcarEvento(guia: Guia, dataEventoISO: string, donoId: string | null = null): Promise<number> {
+  const prazos = prazosDoEvento(guia, dataEventoISO, donoId);
   for (const prazo of prazos) {
     await criarPendencia({
       id: prazo.id,
@@ -80,6 +81,7 @@ export async function marcarEvento(guia: Guia, dataEventoISO: string): Promise<n
       tipo_prazo: prazo.tipoPrazo,
       origem_no_id: null,
       origem_guia_id: guia.id,
+      pessoa_id: donoId,
     });
   }
   return prazos.length;

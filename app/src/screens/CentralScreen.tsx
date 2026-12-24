@@ -4,6 +4,10 @@ import { useFocusEffect, useIsFocused, useNavigation, useRoute, RouteProp } from
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listarPendencias, PendenciaRow } from '../db';
 import { listarDocumentos } from '../db/documentos';
+import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
+import { Avatar } from '../components/Avatar';
+import { Escolhas } from '../components/Escolhas';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { Desenho } from '../components/Desenhos';
 import { TelaErro } from '../components/TelaErro';
@@ -50,6 +54,11 @@ export function CentralScreen() {
   const topoSeguro = useSafeAreaInsets().top;
   const route = useRoute<RouteProp<RootStackParamList, 'Prazos'>>();
   const soDaLei = route.params?.filtro === 'legal';
+  // Aberta do perfil: só os prazos daquela pessoa ou pet.
+  const soDe = route.params?.donoId;
+  const dentro = soDaLei || Boolean(soDe);
+  const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
+  const [deQuem, setDeQuem] = useState<FiltroDeDono>('todos');
   const [pendencias, setPendencias] = useState<PendenciaRow[]>([]);
   const [tipoDoDocumento, setTipoDoDocumento] = useState<Map<string, string | null | undefined>>(new Map());
   const [carregando, setCarregando] = useState(false);
@@ -60,8 +69,9 @@ export function CentralScreen() {
     setCarregando(true);
     setErro(false);
     try {
-      const [lista, documentos] = await Promise.all([listarPendencias(), listarDocumentos()]);
+      const [lista, documentos, gente] = await Promise.all([listarPendencias(), listarDocumentos(), listarPessoas()]);
       setPendencias(lista);
+      setPessoas(gente);
       setTipoDoDocumento(new Map(documentos.map((d) => [d.id, d.tipoDocumento])));
     } catch {
       setErro(true);
@@ -78,9 +88,16 @@ export function CentralScreen() {
   );
   useRecarregarAoMudar(carregar);
 
+  const daTela = useMemo(
+    () => pendencias.filter((p) => (!soDaLei || p.tipo_prazo === 'legal') && (!soDe || p.pessoa_id === soDe)),
+    [pendencias, soDaLei, soDe]
+  );
+  // Filtro por perfil (tela 6 do painel), só com dois donos ou mais na lista.
+  const opcoes = useMemo(() => opcoesDoFiltro(daTela, (p) => p.pessoa_id, pessoas), [daTela, pessoas]);
+  const escolhido = opcoes.some((o) => o.valor === deQuem) ? deQuem : 'todos';
   const visiveis = useMemo(
-    () => (soDaLei ? pendencias.filter((p) => p.tipo_prazo === 'legal') : pendencias),
-    [pendencias, soDaLei]
+    () => filtrarPorDono(daTela, escolhido, (p) => p.pessoa_id, pessoas),
+    [daTela, escolhido, pessoas]
   );
   const secoes = useMemo(
     () => separarEmGrupos(visiveis).map((g) => ({ grupo: g.grupo, data: g.itens })),
@@ -99,14 +116,31 @@ export function CentralScreen() {
     if (focada && painel && !painel.aberto && primeiroId) navigation.navigate('PendenciaDetalhe', { id: primeiroId });
   }, [focada, painel, primeiroId, navigation]);
 
+  // Trocar o filtro com um prazo aberto à direita que sai da lista: abre o
+  // primeiro dos que ficaram.
+  function filtrar(novo: FiltroDeDono) {
+    setDeQuem(novo);
+    if (!abertoId) return;
+    const ficam = filtrarPorDono(daTela, novo, (p) => p.pessoa_id, pessoas);
+    if (ficam.length > 0 && !ficam.some((p) => p.id === abertoId)) navigation.navigate('PendenciaDetalhe', { id: ficam[0].id });
+  }
+
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
   const passaram = contarQuePassaram(visiveis.map((p) => p.data_vencimento));
 
-  const cabecalho = soDaLei ? (
+  const nomeSoDe = donoDe(pessoas, soDe)?.nome;
+  const filtroPorDono =
+    opcoes.length > 0 ? (
+      <Escolhas rotulo="Ver os prazos de" opcoes={opcoes} valor={escolhido} aoEscolher={filtrar} style={styles.filtro} />
+    ) : null;
+  const cabecalho = dentro ? (
     <View style={[styles.cabecalho, styles.cabecalhoDentro]}>
-      <Text style={styles.titulo}>Prazos da lei</Text>
-      <Text style={styles.subtitulo}>{semViuva('Os prazos escritos em lei, do mais perto pro mais longe.')}</Text>
+      <Text style={styles.titulo}>{soDaLei ? 'Prazos da lei' : nomeSoDe ? `Prazos de ${nomeSoDe}` : 'Prazos'}</Text>
+      <Text style={styles.subtitulo}>
+        {semViuva(soDaLei ? 'Os prazos escritos em lei, do mais perto pro mais longe.' : 'Do mais perto pro mais longe.')}
+      </Text>
+      {filtroPorDono}
     </View>
   ) : (
     <View style={[styles.cabecalho, { paddingTop: Math.max(TOPO_DA_DATA, topoSeguro) }]}>
@@ -120,6 +154,7 @@ export function CentralScreen() {
         <Text style={styles.titulo}>Central</Text>
       )}
       <Text style={styles.subtitulo}>{subtituloCentral(visiveis.length, passaram)}</Text>
+      {filtroPorDono}
     </View>
   );
 
@@ -130,17 +165,21 @@ export function CentralScreen() {
         keyExtractor={(item) => item.id}
         stickySectionHeadersEnabled={false}
         refreshControl={<RefreshControl refreshing={carregando} onRefresh={carregar} />}
-        contentContainerStyle={[styles.lista, soDaLei && styles.listaSemMais]}
+        contentContainerStyle={[styles.lista, dentro && styles.listaSemMais]}
         ListHeaderComponent={cabecalho}
         ListEmptyComponent={
           carregado ? (
             <View style={styles.vazio}>
-              {soDaLei ? (
+              {dentro ? (
                 <TelaVazia
                   desenho="calendario"
                   tamanhoDesenho={140}
-                  titulo="Nenhum prazo da lei agora."
-                  frase="Quando um guia marcar um prazo escrito em lei, ele aparece aqui com a fonte."
+                  titulo={soDaLei ? 'Nenhum prazo da lei agora.' : 'Nenhum prazo agora.'}
+                  frase={
+                    soDaLei
+                      ? 'Quando um guia marcar um prazo escrito em lei, ele aparece aqui com a fonte.'
+                      : 'Quando um guia marcar um prazo pra esse perfil, ele aparece aqui com a data.'
+                  }
                   acao="Abrir os guias"
                   aoTocar={() => navigation.navigate('Guias')}
                 />
@@ -173,10 +212,11 @@ export function CentralScreen() {
           const deDocumento = ehValidadeDeDocumento(item);
           const titulo = tituloNaLinha(item);
           const aberta = item.id === abertoId;
+          const dono = donoDe(pessoas, item.pessoa_id);
           return (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`${titulo}, ${dia.numero} ${dia.mes || dia.semana}`}
+              accessibilityLabel={`${titulo}, ${dono ? `${dono.nome}, ` : ''}${dia.numero} ${dia.mes || dia.semana}`}
               {...marcaAberta(painel ? aberta : undefined)}
               style={({ pressed }) => [styles.linha, pressed && styles.linhaApertada]}
               onPress={() => navigation.navigate('PendenciaDetalhe', { id: item.id })}
@@ -206,6 +246,14 @@ export function CentralScreen() {
                 {passou ? (
                   <Text style={styles.passouTexto}>{semViuva(comMaiuscula(situacaoPrazo(item.data_vencimento).texto))}</Text>
                 ) : null}
+                {dono && !soDe ? (
+                  <View style={styles.dono}>
+                    <Avatar pessoa={dono} tamanho={20} fundo={aberta ? cor.papel : undefined} />
+                    <Text style={styles.donoNome} numberOfLines={1}>
+                      {dono.nome}
+                    </Text>
+                  </View>
+                ) : null}
                 <View style={styles.meta}>
                   {deDocumento ? null : <BadgeTipoPrazo tipo={item.tipo_prazo} />}
                   <Text style={styles.fonte}>
@@ -221,7 +269,7 @@ export function CentralScreen() {
       {/* O + é a marca em ação (DESIGN.md seções 7 e 9): abre a grade "O que
           aconteceu?" (X1). Azul cheio, sem sombra, o único botão cheio da
           tela, com o + desenhado à mão em branco. Só na Central. */}
-      {soDaLei || painel ? null : (
+      {dentro || painel ? null : (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Marcar algo que aconteceu"
@@ -322,6 +370,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontVariant: ['tabular-nums'],
   },
+  filtro: { marginTop: 14, marginBottom: 6 },
+  dono: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 5 },
+  donoNome: { flexShrink: 1, fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4, marginTop: 6 },
   fonte: { fontSize: 12.5, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco, flexShrink: 1 },
   vazio: { paddingTop: 24 },

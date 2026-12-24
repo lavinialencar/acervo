@@ -26,8 +26,8 @@ export function textoPrazosNoCalendario(quantos: number): string {
   return `${quantos} por vir`;
 }
 
-export function textoApagarTudo(prazos: number, documentos: number): string {
-  if (prazos === 0 && documentos === 0) return 'Não tem prazo nem documento guardado neste aparelho.';
-  const r = resumoCopia({ prazos, documentos });
+export function textoApagarTudo(prazos: number, documentos: number, pessoas = 0): string {
+  if (prazos === 0 && documentos === 0 && pessoas === 0) return 'Não tem prazo nem documento guardado neste aparelho.';
+  const r = resumoCopia({ pessoas, prazos, documentos });
   return `${r[0].toUpperCase()}${r.slice(1)} saem deste aparelho. Faça a cópia antes.`;
 }
