@@ -174,7 +174,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
         />
         {/* Os guias abertos estão no começo da aba Acervo, em "Seus guias". */}
         <Bloco
-          desenho="caixaAberta"
+          desenho="livro"
           nome="Guias abertos"
           numero={numeros?.resumo.guiasAbertos}
           marcado={false}

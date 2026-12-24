@@ -5,6 +5,7 @@ import type { CompositeNavigationProp, NavigatorScreenParams } from '@react-navi
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
+import type { TipoSaude } from '../logic/saude';
 
 // Desde 01/12/2026 cada aba tem a própria pilha de telas, pra barra de abas
 // ficar visível no guia, na pendência e em Documentos (DESIGN.md seção 7).
@@ -39,6 +40,13 @@ export type RootStackParamList = {
   Pessoa: { id: string };
   PessoaDados: { id?: string };
   Falecimento: { id: string };
+  // Vacina e saúde de um perfil (DECISOES parte 135). `id` é o do perfil; no
+  // registro, o dele, e sem id é um novo.
+  Vacinas: { id: string };
+  FichaDeSaude: { id: string };
+  RegistroDeSaude: { id?: string; pessoaId: string; tipo: TipoSaude };
+  LerCarteira: { id: string };
+  ResumoDeSaude: { id: string };
   // Folha do + e a data em três campos (DESIGN.md seção 7, X1 e X2).
   OQueAconteceu: undefined;
   // Com donoId (ou nulo, "Da família"), muda a data daquela marcação; sem dizer,

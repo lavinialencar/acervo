@@ -23,6 +23,11 @@ import { PessoasScreen } from '../screens/PessoasScreen';
 import { PessoaScreen } from '../screens/PessoaScreen';
 import { PessoaDadosScreen } from '../screens/PessoaDadosScreen';
 import { FalecimentoScreen } from '../screens/FalecimentoScreen';
+import { VacinasScreen } from '../screens/VacinasScreen';
+import { FichaDeSaudeScreen } from '../screens/FichaDeSaudeScreen';
+import { RegistroDeSaudeScreen } from '../screens/RegistroDeSaudeScreen';
+import { LerCarteiraScreen } from '../screens/LerCarteiraScreen';
+import { ResumoDeSaudeScreen } from '../screens/ResumoDeSaudeScreen';
 import { RootStackParamList, TabParamList } from './types';
 import { createPilhaDividida, useBarraLateral, useComputador } from './PilhaDividida';
 import { BarraLateral } from './BarraLateral';
@@ -123,6 +128,11 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="Pessoa" component={PessoaScreen} />
       <PilhaAcervo.Screen name="PessoaDados" component={PessoaDadosScreen} />
       <PilhaAcervo.Screen name="Falecimento" component={FalecimentoScreen} />
+      <PilhaAcervo.Screen name="Vacinas" component={VacinasScreen} />
+      <PilhaAcervo.Screen name="FichaDeSaude" component={FichaDeSaudeScreen} />
+      <PilhaAcervo.Screen name="RegistroDeSaude" component={RegistroDeSaudeScreen} />
+      <PilhaAcervo.Screen name="LerCarteira" component={LerCarteiraScreen} />
+      <PilhaAcervo.Screen name="ResumoDeSaude" component={ResumoDeSaudeScreen} />
     </Navegador>
   );
 }

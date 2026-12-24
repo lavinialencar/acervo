@@ -3,7 +3,8 @@
 
 import { fontesDaPagina } from '../theme/fontesDaPagina';
 import { semAcento } from './buscaGuias';
-import { lerBase64, montarCopia } from './copia';
+import { contarSaude } from '../db/saude';
+import { lerBase64, montarCopia, montarCopiaDaSaude } from './copia';
 import { escreverPagina } from './paginaDaCopia';
 import { salvarArquivo } from './salvarArquivo';
 import { paraDataIso } from './validadeDocumento';
@@ -36,10 +37,23 @@ export async function exportarDados(
     prazos: copia.pendencias.length,
     documentos: copia.documentos.length,
     arquivos: copia.documentos.reduce((n, d) => n + d.arquivos.length, 0),
+    saudeDeFora: await contarSaude(soDe?.id),
   };
 }
 
+// Ajustes > Cópia da saúde (24/12/2026, parte 135): o arquivo que a cópia comum deixa de fora.
+export async function exportarSaude(agora: Date = new Date()): Promise<{ registros: number; pessoas: number }> {
+  const [copia, fontes] = await Promise.all([montarCopiaDaSaude(agora, { semBytes: true }), fontesDaPagina()]);
+  await salvarArquivo(
+    `acervo-saude-${paraDataIso(agora)}.html`,
+    (escrever) => escreverPagina(copia, { fontes }, lerBase64, escrever),
+    'text/html',
+    'Cópia da saúde'
+  );
+  return { registros: copia.saude!.length, pessoas: copia.pessoas.length };
+}
+
 // "Vó Ângela" vira "vo-angela": nome de arquivo que todo aparelho aceita.
-function nomeNoArquivo(nome: string): string {
+export function nomeNoArquivo(nome: string): string {
   return semAcento(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'perfil';
 }

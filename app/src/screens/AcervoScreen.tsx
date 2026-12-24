@@ -8,6 +8,7 @@ import { usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDivid
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { comNomeDaDose } from '../db/saude';
 import { buscarPessoas, comDonoNaFrente, donoDe, ehDeFalecido, linhaDaPessoa, nomeCurto } from '../logic/pessoas';
 import { guias } from '../data/guias';
 import { Desenho } from '../components/Desenhos';
@@ -66,7 +67,7 @@ export function AcervoScreen() {
         listarPessoas(),
       ]);
       setDocumentos(docs);
-      setPendencias(todas);
+      setPendencias(await comNomeDaDose(todas));
       setPassos(feitos);
       setPessoas(gente);
     } catch {
@@ -176,7 +177,7 @@ export function AcervoScreen() {
             </View>
             <View style={estilosDosBlocos.fileira}>
               <BlocoDeNumero
-                desenho="caixaAberta"
+                desenho="livro"
                 numero={resumo.guiasAbertos}
                 nome="Guias abertos"
                 // Sem guia aberto a tela é curta e não rola: o bloco leva pra aba
@@ -231,7 +232,7 @@ export function AcervoScreen() {
               ) : (
                 <Linha
                   primeira
-                  icone={<Desenho nome="caixaAberta" tamanho={30} />}
+                  icone={<Desenho nome="livro" tamanho={30} />}
                   titulo="Nenhum guia aberto"
                   frase="Marque o que aconteceu no + da Central e o guia aparece aqui."
                   aoTocar={() => navigation.navigate('Guias')}

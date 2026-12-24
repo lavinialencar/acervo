@@ -16,16 +16,16 @@ export type Escritor = (escrever: (pedaco: string) => void) => Promise<void>;
 
 export async function salvarArquivo(
   nome: string,
-  conteudo: string | Escritor,
+  conteudo: string | Uint8Array | Escritor,
   mimeType: string,
   tituloDialogo: string
 ): Promise<void> {
   if (Platform.OS === 'web') {
     const doc = (globalThis as unknown as { document: any }).document;
     const partes: Blob[] = [];
-    const guardar = (pedaco: string) => partes.push(new Blob([pedaco]));
-    if (typeof conteudo === 'string') guardar(conteudo);
-    else await conteudo(guardar);
+    const guardar = (pedaco: string | Uint8Array) => partes.push(new Blob([pedaco as BlobPart]));
+    if (typeof conteudo === 'function') await conteudo(guardar);
+    else guardar(conteudo);
     const blob = new Blob(partes, { type: mimeType });
     const url = URL.createObjectURL(blob);
     const link = doc.createElement('a');
@@ -39,9 +39,9 @@ export async function salvarArquivo(
   }
 
   const partes: string[] = [];
-  if (typeof conteudo !== 'string') await conteudo((pedaco) => partes.push(pedaco));
+  if (typeof conteudo === 'function') await conteudo((pedaco) => partes.push(pedaco));
   const arquivo = new File(Paths.cache, nome);
-  await arquivo.write(typeof conteudo === 'string' ? conteudo : partes.join(''));
+  await arquivo.write(typeof conteudo === 'function' ? partes.join('') : conteudo);
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(arquivo.uri, { mimeType, dialogTitle: tituloDialogo });
   }

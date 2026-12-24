@@ -13,6 +13,8 @@ export interface ResumoCopia {
   prazos: number;
   documentos: number;
   arquivos?: number;
+  // Registros de vacina e de saúde que existem e não vão neste arquivo.
+  saudeDeFora?: number;
 }
 
 function contagem(n: number, singular: string, plural: string, nenhum: string): string {
@@ -31,7 +33,8 @@ export function textoCopiaPronta(resumo: ResumoCopia): string {
   return (
     `Na cópia: ${resumoCopia(resumo)}${comArquivos(resumo.arquivos)}. ` +
     'Ela abre em qualquer navegador e não tem senha: guarde num lugar só seu. ' +
-    'A ficha de emergência fica de fora de propósito: ela nunca sai deste aparelho.'
+    'A ficha de emergência fica de fora de propósito: ela nunca sai deste aparelho.' +
+    (resumo.saudeDeFora ? ' As doses anotadas e a ficha de saúde vão num arquivo separado: faça também a cópia da saúde, em Seus dados.' : '')
   );
 }
 
@@ -41,10 +44,24 @@ export function textoPerfilExportado(resumo: ResumoCopia): string {
   const { prazos, documentos, arquivos } = resumo;
   return (
     `No arquivo: ${resumoCopia({ prazos, documentos })}${comArquivos(arquivos)}. ` +
-    'Ele abre em qualquer navegador e não tem senha: quem receber vê tudo.'
+    'Ele abre em qualquer navegador e não tem senha: quem receber vê tudo.' +
+    (resumo.saudeDeFora ? ' As doses anotadas e a ficha de saúde não foram.' : '')
   );
 }
 
 export function textoCopiaImportada(resumo: ResumoCopia): string {
   return `Entraram ${resumoCopia(resumo)}. O que já estava aqui e era mais novo ficou como estava.`;
+}
+
+export const registrosDeSaude = (n: number) => contagem(n, 'registro de saúde', 'registros de saúde', 'nenhum registro de saúde');
+
+export function textoSaudePronta({ registros: n, pessoas }: { registros: number; pessoas: number }): string {
+  return (
+    `No arquivo: ${registrosDeSaude(n)} de ${contagem(pessoas, 'perfil', 'perfis', 'nenhum perfil')}. ` +
+    'Ele abre em qualquer navegador e não tem senha: guarde num lugar só seu. As fotos e os PDFs da carteira vão na cópia comum.'
+  );
+}
+
+export function textoSaudeImportada(n: number): string {
+  return `${n === 1 ? 'Entrou' : 'Entraram'} ${registrosDeSaude(n)}. O que já estava aqui e era mais novo ficou como estava.`;
 }

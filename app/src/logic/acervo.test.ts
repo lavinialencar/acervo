@@ -65,6 +65,7 @@ describe('desenho de cada guia e de cada prazo', () => {
     expect(desenhoDaPendencia({ id: 'doc:cnh:validade', origem_no_id: 'cnh', origem_guia_id: null }, tipo)).toBe('carro');
     expect(desenhoDaPendencia({ id: 'doc:rg:validade', origem_no_id: 'rg', origem_guia_id: null }, tipo)).toBe('documento');
     expect(desenhoDaPendencia({ id: 'guia:filho:registro', origem_no_id: null, origem_guia_id: 'filho' })).toBe('sapatinho');
+    expect(desenhoDaPendencia({ id: 'vac:1:proxima', origem_no_id: null, origem_guia_id: null })).toBe('documento');
     expect(desenhoDaPendencia({ id: 'solta', origem_no_id: null, origem_guia_id: null })).toBe('calendario');
   });
 });

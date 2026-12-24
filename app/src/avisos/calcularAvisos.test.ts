@@ -39,6 +39,15 @@ describe('calcularAvisos', () => {
     expect(dia.corpo).toBe('Vence hoje, 20/12/2026. Toque pra ver o que fazer.');
   });
 
+  it('a próxima dose é a data anotada, e não um vencimento', () => {
+    const corpos = calcularAvisos([pendencia({ id: 'vac:1:proxima' })], agora).map((a) => a.corpo);
+    expect(corpos).toEqual([
+      'A data anotada é daqui a 7 dias, 20/12/2026. Toque pra ver qual é.',
+      'A data anotada é amanhã, 20/12/2026. Toque pra ver qual é.',
+      'A data anotada é hoje, 20/12/2026. Toque pra ver qual é.',
+    ]);
+  });
+
   it('validade de documento avisa com mais folga: 30 dias, 7 dias e o dia', () => {
     const avisos = calcularAvisos(
       [pendencia({ id: 'doc:abc:validade', titulo: 'Vence: CNH', data_vencimento: venceEm(2027, 3, 10) })],

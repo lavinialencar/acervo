@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useEffect, useState } from 'react';
-import { Image, Platform, StyleSheet, Text, View } from 'react-native';
-import { lerArquivo } from '../db/documentos';
-import { bytesParaBase64 } from '../logic/base64';
+import React from 'react';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import { useFoto } from './useFoto';
 import { inicialDoNome } from '../logic/pessoas';
 import { cor, fonte } from '../theme/tokens';
 
@@ -12,14 +11,6 @@ import { cor, fonte } from '../theme/tokens';
 // redondo, com a foto ou, sem foto, a inicial do nome. A foto é lida do banco
 // aqui, uma por vez; a lista só leva o id dela.
 type Dono = { nome: string; fotoId: string | null };
-
-async function enderecoDaFoto(fotoId: string): Promise<{ uri: string; soltar?: () => void } | null> {
-  const foto = await lerArquivo(fotoId);
-  if (!foto) return null;
-  if (Platform.OS !== 'web') return { uri: `data:${foto.mime};base64,${bytesParaBase64(foto.bytes)}` };
-  const uri = URL.createObjectURL(new Blob([foto.bytes as BlobPart], { type: foto.mime }));
-  return { uri, soltar: () => URL.revokeObjectURL(uri) };
-}
 
 export function Avatar({
   pessoa,
@@ -33,30 +24,7 @@ export function Avatar({
   // Num cartão já azul (o aberto no computador), a inicial fica sobre branco.
   fundo?: string;
 }) {
-  const { fotoId } = pessoa;
-  const [uri, setUri] = useState<string | null>(null);
-
-  useEffect(() => {
-    let vivo = true;
-    let soltar: (() => void) | undefined;
-    setUri(null);
-    if (fotoId) {
-      enderecoDaFoto(fotoId)
-        .then((e) => {
-          if (!vivo) return e?.soltar?.();
-          soltar = e?.soltar;
-          setUri(e?.uri ?? null);
-        })
-        .catch(() => {
-          // Sem a foto, fica a inicial.
-        });
-    }
-    return () => {
-      vivo = false;
-      soltar?.();
-    };
-  }, [fotoId]);
-
+  const uri = useFoto(pessoa.fotoId);
   const forma = { width: tamanho, height: tamanho, borderRadius: tamanho / 2 };
   return (
     // O nome já está escrito ao lado: o leitor de tela não precisa ouvir de novo.
