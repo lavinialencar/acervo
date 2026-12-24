@@ -40,7 +40,7 @@ const PilhaAjustes = createNativeStackNavigator<RootStackParamList>();
 // No computador (D3, 18/12/2026), Central, Acervo e Guias mostram a mesma pilha
 // em dois painéis: a lista no meio e o item aberto à direita
 // (navigation/PilhaDividida.tsx). As telas são as mesmas. Desde 24/12/2026
-// (parte 133) a pilha dividida é a do navegador em qualquer largura: trocar de
+// (parte 134) a pilha dividida é a do navegador em qualquer largura: trocar de
 // pilha em 800 px montava as telas de novo, e deitar o celular no meio de um
 // cadastro apagava as respostas. No app instalado fica a pilha nativa.
 const NO_NAVEGADOR = Platform.OS === 'web';
@@ -167,7 +167,7 @@ function AbaAjustes() {
 // conteúdo fica com até 760 de largura, no meio do espaço ao lado da barra, em
 // vez de esticar a tela toda. As duas caixas existem em qualquer largura do
 // navegador e só o estilo muda: tirar e pôr uma caixa em volta da pilha monta a
-// tela de novo e apaga a resposta da Ficha (24/12/2026, parte 133).
+// tela de novo e apaga a resposta da Ficha (24/12/2026, parte 134).
 function ConteudoLimitado({ children }: { children: React.ReactNode }) {
   const barraLateral = useBarraLateral();
   if (!NO_NAVEGADOR) return <>{children}</>;

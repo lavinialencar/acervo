@@ -6,9 +6,9 @@ import type { PessoaGuardada } from '../db/pessoas';
 import type { ArquivoDoLote, Leitor } from './leitura/tipos';
 import type { ItemDoLote } from './lote';
 
-// O lote aberto mora fora da tela (24/12/2026, DECISOES parte 132). Deitar o celular passa de 800 px, a pilha de telas
-// troca e a tela é montada de novo: guardado nela, o trabalho de conferir 20 arquivos sumia. Aqui a leitura segue e nada se
-// perde. Só na memória: fechar a página ou sair da tela apaga.
+// O lote aberto mora fora da tela (24/12/2026, DECISOES parte 132). Até a parte 134, deitar o celular montava a
+// tela de novo, e o trabalho de conferir 20 arquivos sumia. Isso não acontece mais, mas a leitura continua aqui fora: ela
+// segue enquanto a tela se redesenha. Só na memória: fechar a página ou sair da tela apaga.
 export interface EstadoDoLote {
   fase: 'escolher' | 'lendo' | 'conferir' | 'guardando' | 'guardado';
   itens: ItemDoLote[];

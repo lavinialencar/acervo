@@ -14,7 +14,7 @@ import { cor } from '../theme/tokens';
 // pra cima essas telas já têm as duas colunas delas; abaixo de 800, nada muda.
 // As duas caixas existem em qualquer largura e só o estilo muda: tirar e pôr uma
 // caixa montava a tela de novo, e girar o aparelho no passo 2 de "Como funciona"
-// voltava pro passo 1 (24/12/2026, parte 133).
+// voltava pro passo 1 (24/12/2026, parte 134).
 export function ColunaDaFaixa({ children }: { children: React.ReactNode }) {
   const { width } = useWindowDimensions();
   if (Platform.OS !== 'web') return <>{children}</>;

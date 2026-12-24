@@ -46,7 +46,7 @@ import { escolherLargura, useLarguras } from './larguras';
 // lateral já aparece, mas os dois painéis não cabem: uma tela só, como no
 // celular, numa coluna de até 760, e o roteador continua cortando o que não
 // aparece, pra a barra não empilhar telas a cada clique.
-// Desde 24/12/2026 (parte 133) ela é a pilha do navegador em qualquer largura,
+// Desde 24/12/2026 (parte 134) ela é a pilha do navegador em qualquer largura,
 // inclusive no celular. Antes o celular usava a pilha da biblioteca, e passar de
 // 800 ou de 1178 px (deitar o celular, girar o tablet, alargar a janela) montava
 // as telas de novo: o cadastro pela metade sumia. Agora cada tela da pilha fica
@@ -92,8 +92,8 @@ export function useBarraLateral(): boolean {
   return Platform.OS === 'web' && temBarraLateral(width);
 }
 
-// A tela recarrega quando algo é gravado no banco (db/mudancas.ts). E carrega ao aparecer do lado de um item já aberto:
-// alargar a janela monta a lista de novo sem dar o foco a ela, e ela ficava em branco (24/12/2026, parte 132).
+// A tela recarrega quando algo é gravado no banco (db/mudancas.ts). E carrega ao ser montada sem o foco, que é o caso da
+// lista do lado de um item já aberto: sem isto ela ficava em branco (24/12/2026, parte 132).
 export function useRecarregarAoMudar(carregar: () => unknown): void {
   const focada = useIsFocused();
   useEffect(() => {
@@ -211,7 +211,8 @@ function PilhaDivididaNavigator({
     navigation.dispatch({ ...StackActions.pop(state.index - indice), target: state.key });
 
   // O topo da tela: no celular, o cabeçalho da biblioteca, igual ao da pilha
-  // comum; com a barra lateral, a faixa Topo. Nulo quando não tem.
+  // comum; com a barra lateral, a faixa Topo. Nulo quando não tem. Opção nova de
+  // cabeçalho numa tela (botão à direita, busca) precisa entrar aqui e no Topo.
   function topoDa(i: number): React.ReactElement | null {
     const rota = state.routes[i];
     const opcoes = descriptors[rota.key].options;

@@ -136,7 +136,7 @@ describe('telasQueFicam', () => {
   });
 });
 
-describe('telasAoAbrir (24/12/2026, parte 133: uma pilha só no navegador)', () => {
+describe('telasAoAbrir (24/12/2026, parte 134: uma pilha só no navegador)', () => {
   const nomes = ['CentralInicio', 'PendenciaDetalhe', 'Documento'];
 
   it('abaixo de 800 não corta nada, seja quem for que pediu: é a pilha comum', () => {

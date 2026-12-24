@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 // Deitar o celular troca a barra de baixo pela barra lateral, e a biblioteca põe
 // a barra lateral antes das telas: o navegador tira as telas do lugar e põe de
-// volta, e tudo o que estava rolado volta pro alto (24/12/2026, parte 133). As
+// volta, e tudo o que estava rolado volta pro alto (24/12/2026, parte 134). As
 // telas são as mesmas, então basta anotar, logo antes da troca, o primeiro texto
 // ou desenho à vista em cada lista, e pôr ele de volta no mesmo ponto logo depois.
 // Anotar o número da rolagem não serve: a largura muda, os cartões mudam de
