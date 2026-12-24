@@ -1454,18 +1454,18 @@ Fecha a fase 1 do arquivo da vida (item 14 da parte 129): ninguém fica preso ao
 Tela 18 do painel de 23/12, a mais pedida pelos relatos de quem larga app de documento: cadastrar um por um.
 1. **Até 20 fotos e PDFs por vez.** O que passar de 20 fica esperando, e o botão "Ler os outros N" aparece depois de guardar.
 2. **O app lê no próprio aparelho** o que está escrito e sugere tipo, dono e validade. Nada sai: os dois leitores (Tesseract.js pra foto, PDF.js pra PDF) são servidos do endereço do Acervo, nunca de fora. São baixados no primeiro uso, 2,9 MB o de foto e 0,55 MB o de PDF, e depois disso funcionam sem internet. Ficam fora da cópia que abre o app, pra ele não pesar pra quem não usa.
-3. **Descartado:** mandar a foto pra um serviço de leitura (quebra "tudo fica no aparelho") e ler só PDF. A medida decidiu: uma foto leva perto de 1 s no computador e 2 s com o processador 4 vezes mais lento.
+3. **Descartado:** mandar a foto pra um serviço de leitura (quebra "tudo fica no aparelho") e ler só PDF. A medida decidiu: uma foto leva perto de 1 s no computador e 2 s com a página freada 4 vezes.
 4. **Nada é guardado antes do botão.** A conferência separa em "Não reconheci", "Confira" e "Tudo certo", e só o que ficou sem tipo pede resposta à mão. Sem resposta, entra como "Outro".
 5. **Na dúvida, o app não chuta:** pergunta. Dono só é dado como certo quando o nome está no campo do nome do documento e serve pra uma pessoa só; solto no meio do texto, vira "Confira".
 6. **Data achada é sugestão desmarcada.** O aviso só nasce no que a pessoa marcar, um a um ou todos.
 7. **Repetido fica de fora**, com o motivo (igual a outro da lista, ou já guardado), e dá pra guardar mesmo assim.
-8. **Frente e verso:** o app sugere juntar duas fotos do mesmo tipo tiradas em seguida. Quem junta é a pessoa.
+8. **Frente e verso:** o app sugere juntar dois arquivos do mesmo tipo que ainda não têm donos diferentes. Com três ou mais, só os que vieram um depois do outro. Pode sugerir errado (duas fotos da mesma carteirinha), por isso quem junta é a pessoa.
 9. **Um arquivo ruim não derruba os outros.** PDF com senha e HEIC que o navegador não abre entram sem leitura. Se um falhar na hora de guardar, nenhum entra.
 10. **Depois de guardar dá pra desfazer**, e a conferência volta com as respostas.
 11. **O lote mora fora da tela.** Deitar o celular troca a pilha de telas em 800 px, e a conferência inteira sumia. Na mesma obra: a lista do lado ficava em branco quando a janela era alargada com um item aberto.
 12. **No app de loja a leitura ainda não existe:** o lote funciona, e a pessoa diz o que é cada arquivo.
-13. **Medido com documentos de mentira**, feitos aqui: 54 de 54 tipos certos em PDF, foto boa e foto média; em foto ruim, 8 de 18, e as outras 10 viraram "Não reconheci". Nenhum palpite errado dado como certo, nem em 37 PDFs públicos. **O acerto em documento de verdade não foi medido.**
-14. **Testado** com clique e toque de verdade em celular e computador simulados: o caminho inteiro com 23 arquivos, sem internet, parar no meio, deitar o aparelho, 20 fotos de 8 MB com o processador freado, larguras de 320 a 1440 px e nenhum pedido pra fora. **Sem teste** em iPhone e Android de verdade.
+13. **Medido com documentos de mentira**, feitos aqui: 54 de 54 tipos certos em PDF, foto boa e foto média; em foto ruim, 7 ou 8 de 18, e as outras viraram "Não reconheci". Nenhum palpite errado dado como certo, nem em 37 PDFs públicos. Navegador que embaralha a imagem por privacidade (Helium, Brave) pode ler a mesma foto de um jeito diferente a cada vez: num teste, a validade de um passaporte sumiu. **O acerto em documento de verdade não foi medido.**
+14. **Testado** com clique e toque de verdade em celular e computador simulados: o caminho inteiro com 23 arquivos, sem internet, parar no meio, deitar o aparelho, 20 fotos de 12 megapixels e 8 MB com a página freada (20 s pra ler, 8 s pra guardar, até 561 MB de memória), larguras de 320 a 1440 px e nenhum pedido pra fora. **Sem teste** em iPhone e Android de verdade.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

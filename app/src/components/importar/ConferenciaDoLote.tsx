@@ -54,7 +54,12 @@ export function ConferenciaDoLote({
     jaOferecido.add(outro.id);
     return (
       <View style={estilos.extra}>
-        <Text style={estilos.extraTexto}>{semViuva(`Parece a outra face de ${nomeCurto(outro.arquivo.nome)}`)}</Text>
+        <View style={estilos.extraTextos}>
+          <Text style={estilos.extraTexto}>{semViuva('Parece a outra face de')}</Text>
+          <Text style={estilos.extraTexto} numberOfLines={1}>
+            {nomeCurto(outro.arquivo.nome)}
+          </Text>
+        </View>
         <BotaoPequeno style={estilos.noMeio} rotulo="Juntar" accessibilityLabel={`Juntar ${item.arquivo.nome} com ${outro.arquivo.nome}`} aoTocar={() => aoJuntar(outro.id, item.id)} />
       </View>
     );
@@ -166,5 +171,6 @@ const estilos = StyleSheet.create({
   caixinha: { marginLeft: 82, marginRight: 12, marginTop: -8, marginBottom: 6 },
   extra: { flexDirection: 'row', alignItems: 'center', gap: 12, marginLeft: 114, marginRight: 12, marginTop: -2, marginBottom: 10 },
   noMeio: { alignSelf: 'center' },
-  extraTexto: { flex: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2 },
+  extraTextos: { flex: 1, minWidth: 0 },
+  extraTexto: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2 },
 });

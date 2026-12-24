@@ -141,6 +141,10 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
       },
     ]);
   });
+  // Sem lote aberto não há o que perguntar: sair pela seta só larga o que ficou na memória.
+  useEffect(() => {
+    if (!temLote) return navigation.addListener('beforeRemove', () => esquecerLote(route.key));
+  }, [navigation, route.key, temLote]);
   useEffect(() => {
     if (Platform.OS !== 'web' || !temLote) return;
     const janela = globalThis as any;
