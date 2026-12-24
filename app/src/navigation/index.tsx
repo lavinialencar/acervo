@@ -5,7 +5,8 @@ import * as Notifications from 'expo-notifications';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { BotaoVoltar } from '../components/BotaoVoltar';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { IconeBarra, type NomeIconeBarra } from '../components/IconeBarra';
+import { BarraFlutuante } from '../components/BarraFlutuante';
+import { type NomeIconeBarra } from '../components/IconeBarra';
 import { CentralScreen } from '../screens/CentralScreen';
 import { AcervoScreen } from '../screens/AcervoScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
@@ -55,9 +56,7 @@ const DivididaGuias = createPilhaDividida<RootStackParamList>();
 
 type NomeAba = keyof TabParamList;
 
-// Ícones clássicos (DESIGN.md seção 7, parte 137): 24 px, linha na aba fechada
-// e cheio na aberta. A aba ativa tem o ícone sobre uma pílula noClaro de 52 por 30 e o rótulo em noEscuro, pra não
-// depender só da cor (auditoria de 30/11/2026, P35).
+// Ícones clássicos (DESIGN.md seção 7, parte 137): linha na aba fechada e cheio na aberta.
 const ICONE: Record<NomeAba, NomeIconeBarra> = {
   Central: 'casa',
   Acervo: 'gaveteiro',
@@ -200,32 +199,13 @@ function Abas() {
       // No navegador, de 800 px pra cima, a barra lateral com o acervo
       // (navigation/BarraLateral.tsx). Até 21/12/2026 ela começava em 1178 e,
       // entre 800 e 1177, ficava a barra de baixo numa coluna de 760.
-      tabBar={barraLateral ? (props) => <BarraLateral {...props} /> : undefined}
+      // Embaixo, a barra flutuante (components/BarraFlutuante.tsx, parte 139).
+      tabBar={(props) =>
+        barraLateral ? <BarraLateral {...props} /> : <BarraFlutuante {...props} icones={ICONE} nomes={ROTULO} />
+      }
       // A aba que não está na frente sai do Tab do teclado (navigation/SoNaFrente.tsx).
       screenLayout={({ children, navigation }) => <SoNaFrente navigation={navigation}>{children}</SoNaFrente>}
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarPosition: barraLateral ? 'left' : 'bottom',
-        tabBarActiveTintColor: cor.noEscuro,
-        tabBarInactiveTintColor: cor.fraco,
-        tabBarLabelStyle: { fontFamily: fonte.semiNegrito, fontSize: 11, lineHeight: 15, flexShrink: 0 },
-        tabBarIconStyle: { width: 52, height: 30 },
-        tabBarStyle: {
-          backgroundColor: cor.papel,
-          borderTopColor: cor.linha,
-          borderTopWidth: 1,
-          height: 68,
-          paddingBottom: 10,
-          paddingTop: 6,
-        },
-        tabBarIcon: ({ color, focused }) => {
-          return (
-            <View style={[estilosAba.pilula, focused && estilosAba.pilulaAtiva]}>
-              <IconeBarra nome={ICONE[route.name as NomeAba]} corTraco={color} cheio={focused} />
-            </View>
-          );
-        },
-      })}
+      screenOptions={{ headerShown: false, tabBarPosition: barraLateral ? 'left' : 'bottom' }}
     >
       <Tab.Screen name="Central" component={AbaCentral} options={{ tabBarLabel: ROTULO.Central }} />
       <Tab.Screen name="Acervo" component={AbaAcervo} options={{ tabBarLabel: ROTULO.Acervo }} />
@@ -243,12 +223,10 @@ function Abas() {
 }
 
 const estilosAba = StyleSheet.create({
-  pilula: { width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   // No navegador o cabeçalho começa na borda: com 6, a ponta da seta fica na
   // linha dos 24 do texto, como em "Como funciona". O cabeçalho nativo já tem
   // a margem dele.
   voltar: Platform.OS === 'web' ? { marginLeft: 6 } : {},
-  pilulaAtiva: { backgroundColor: cor.noClaro },
   inteiro: { flex: 1 },
   fundo: { flex: 1, alignItems: 'center', backgroundColor: cor.papel },
   limitado: { flex: 1, width: '100%', maxWidth: LARGURA_MAXIMA_CONTEUDO },

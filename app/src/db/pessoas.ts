@@ -34,6 +34,8 @@ export interface PessoaGuardada extends DadosPessoa {
   criado_em: string;
   atualizado_em: string;
   fotoId: string | null;
+  // Quantos perfis foram criados antes: a cor do rosto sai daqui (logic/cores.ts).
+  vez: number;
 }
 
 export interface FotoDaPessoa {
@@ -75,9 +77,11 @@ interface NoRow {
   dados: string;
   criado_em: string;
   atualizado_em: string;
+  vez: number;
 }
 
-const CAMPOS = 'SELECT id, dados, criado_em, atualizado_em FROM nos';
+const CAMPOS = `SELECT id, dados, criado_em, atualizado_em,
+  (SELECT COUNT(*) FROM nos antes WHERE antes.tipo = 'pessoa' AND antes.criado_em < nos.criado_em) AS vez FROM nos`;
 
 async function fotoDe(id: string): Promise<string | null> {
   const db = await getDb();
@@ -92,6 +96,7 @@ async function montar(row: NoRow): Promise<PessoaGuardada> {
     criado_em: row.criado_em,
     atualizado_em: row.atualizado_em,
     fotoId: await fotoDe(row.id),
+    vez: row.vez,
   };
 }
 

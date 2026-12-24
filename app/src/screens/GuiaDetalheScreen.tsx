@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, Linking, Pressable, useWindowDimensions } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { ArteDoAssunto } from '../components/ArteDoAssunto';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { corDoGuia, corDoPasso, textoSobre } from '../logic/cores';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
@@ -106,6 +110,9 @@ export function GuiaDetalheScreen({ route }: Props) {
   // Marcado = algum passo com prazo tem a pendência pelo id fixo do passo.
   const eventoMarcado = guia.passos.some((p) => temPrazo(p) && estados.get(p.id) !== 'sem-evento');
 
+  const fundo = corDoGuia(guia.id);
+  const sobre = { color: textoSobre(fundo) };
+
   // No guia com prazo, as marcações que existem, quando alguma é de uma pessoa;
   // no sem prazo, todo mundo que pode ser o dono.
   const donosNaTela: (string | null)[] = temPassoComPrazo
@@ -137,9 +144,32 @@ export function GuiaDetalheScreen({ route }: Props) {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
-      <Text style={styles.titulo}>{semViuva(nomeDoEvento(guia))}</Text>
-      {nomeDoEvento(guia) !== guia.titulo ? <Text style={styles.tituloGuia}>{semViuva(guia.titulo)}</Text> : null}
-      <Text style={styles.resumo}>{semViuva(guia.resumo)}</Text>
+      {/* O topo na cor do assunto (parte 139), como no site: o nome, o resumo e,
+          ao lado de quem mora no assunto, quantos passos já foram (M2). */}
+      <View style={[styles.topo, { backgroundColor: cor[fundo] }]}>
+        <Text style={[styles.titulo, sobre]}>{semViuva(nomeDoEvento(guia))}</Text>
+        {nomeDoEvento(guia) !== guia.titulo ? <Text style={[styles.tituloGuia, sobre]}>{semViuva(guia.titulo)}</Text> : null}
+        <Text style={[styles.resumo, sobre]}>{semViuva(guia.resumo)}</Text>
+        <View style={styles.topoPe}>
+          <View style={styles.progresso} accessible accessibilityLabel={`${conta.feitos} de ${conta.total} passos feitos`}>
+            {diaDoEvento != null && diaDoEvento >= 0 ? <Text style={[styles.progressoTexto, sobre]}>{textoDoDia(guia, diaDoEvento)}</Text> : null}
+            <Text style={[styles.progressoTexto, sobre]}>
+              <Text style={styles.progressoNumero}>
+                {conta.feitos} de {conta.total}
+              </Text>{' '}
+              feitos
+            </Text>
+            <View style={[styles.barra, fundo === 'no' && styles.barraNoAzul]}>
+              <View
+                style={[styles.barraCheia, fundo === 'no' && { backgroundColor: cor.papel }, { width: `${conta.total ? (conta.feitos / conta.total) * 100 : 0}%` }]}
+              />
+            </View>
+          </View>
+          <View style={styles.arte} aria-hidden pointerEvents="none">
+            <ArteDoAssunto guiaId={guia.id} altura={estreito ? 104 : 124} />
+          </View>
+        </View>
+      </View>
 
       {donosNaTela.length > 0 ? (
         <View style={styles.deQuem}>
@@ -152,20 +182,6 @@ export function GuiaDetalheScreen({ route }: Props) {
           />
         </View>
       ) : null}
-
-      {/* Progresso (DESIGN.md seção 7, M2). */}
-      <View style={styles.progresso} accessibilityLabel={`${conta.feitos} de ${conta.total} passos feitos`}>
-        <Text style={styles.progressoTexto}>
-          <Text style={styles.progressoNumero}>
-            {conta.feitos} de {conta.total}
-          </Text>{' '}
-          feitos
-        </Text>
-        {diaDoEvento != null && diaDoEvento >= 0 ? <Text style={styles.progressoTexto}>{textoDoDia(guia, diaDoEvento)}</Text> : null}
-      </View>
-      <View style={styles.barra}>
-        <View style={[styles.barraCheia, { width: `${conta.total ? (conta.feitos / conta.total) * 100 : 0}%` }]} />
-      </View>
 
       {/* Marcar o que aconteceu abre a data em três campos (X2). */}
       {temPassoComPrazo ? (
@@ -211,13 +227,19 @@ export function GuiaDetalheScreen({ route }: Props) {
               key={passo.id}
               style={[styles.cartao, estreito && styles.cartaoEstreito, ehAgora && styles.cartaoAgora]}
             >
-              <View style={[styles.prazo, estreito && styles.prazoEstreito, ehAgora && styles.prazoAgora]}>
+              <View
+                style={[
+                  styles.prazo,
+                  estreito && styles.prazoEstreito,
+                  bloco && !feito && { backgroundColor: cor[ehAgora ? 'no' : corDoPasso(guia.id, passo.id)] },
+                ]}
+              >
                 {bloco ? (
                   <>
-                    <Text style={[styles.prazoNumero, ehAgora && { color: cor.noEscuro }, feito && styles.prazoNumeroFeito]}>
+                    <Text style={[styles.prazoNumero, ehAgora && { color: cor.papel }, feito && styles.prazoNumeroFeito]}>
                       {bloco.numero}
                     </Text>
-                    <Text style={[styles.prazoUnidade, ehAgora && { color: cor.noEscuro }]}>{bloco.unidade}</Text>
+                    <Text style={[styles.prazoUnidade, ehAgora && { color: cor.papel }, feito && styles.prazoNumeroFeito]}>{bloco.unidade}</Text>
                   </>
                 ) : (
                   // "sem prazo" só no passo que não tem prazo; o de prazo da lei
@@ -310,6 +332,7 @@ export function GuiaDetalheScreen({ route }: Props) {
           ))}
         </View>
       ) : null}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }
@@ -323,16 +346,20 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   // Borda de 24, a mesma do título e dos cartões (auditoria de 21/12/2026,
   // item 13; eram 20 com 4 a mais só no texto).
-  conteudo: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 56 },
-  titulo: { ...tituloDeTela, fontSize: 26, lineHeight: 30 },
+  conteudo: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 24 },
+  topo: { marginHorizontal: MARGEM_DO_BLOCO - 24, borderRadius: raio.blocoCor, overflow: 'hidden', paddingHorizontal: 18, paddingTop: 18 },
+  topoPe: { flexDirection: 'row', alignItems: 'flex-end', gap: 14, marginTop: 10 },
+  arte: { marginRight: -8 },
+  titulo: { ...tituloDeTela, fontSize: 28, lineHeight: 32 },
   tituloGuia: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 6 },
-  resumo: { fontSize: 14, color: cor.tinta2, marginTop: 6, lineHeight: 21 },
-  progresso: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
-  progressoTexto: { fontSize: 13, fontFamily: fonte.regular, color: cor.tinta2 },
-  progressoNumero: { fontFamily: fonte.negrito, color: cor.tinta2 },
-  barra: { height: 6, borderRadius: 3, backgroundColor: cor.fosco, overflow: 'hidden', marginTop: 8 },
+  resumo: { fontSize: 15, fontFamily: fonte.regular, color: cor.tinta, marginTop: 6, lineHeight: 22 },
+  progresso: { flex: 1, paddingBottom: 20 },
+  progressoTexto: { fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.tinta },
+  progressoNumero: { fontFamily: fonte.negrito },
+  barra: { height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.7)', overflow: 'hidden', marginTop: 6 },
+  barraNoAzul: { backgroundColor: 'rgba(255,255,255,0.28)' },
   barraCheia: { height: '100%', backgroundColor: cor.no },
-  botaoMarcar: { ...botaoPadrao, marginTop: 14 },
+  botaoMarcar: { ...botaoPadrao, marginTop: 14, marginHorizontal: MARGEM_DO_BLOCO - 24 },
   botaoMarcarTexto: botaoPadraoTexto,
   deQuem: { marginTop: 18, gap: 8 },
   deQuemRotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
@@ -340,38 +367,36 @@ const styles = StyleSheet.create({
   botaoTexto: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', marginTop: 4 },
   botaoTextoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
   botaoApertado,
-  cartoes: { gap: 10, marginTop: 12, marginBottom: 20 },
-  // Passo do guia (DESIGN.md seção 7): fundo card, contorno linha, raio 16;
-  // à esquerda o prazo em Rubik 600 26 num bloco fosco.
+  cartoes: { gap: 10, marginTop: 12, marginBottom: 20, marginHorizontal: MARGEM_DO_BLOCO - 24 },
+  // Passo do guia (DESIGN.md seção 7): fundo fosco, sem contorno (parte 139); à
+  // esquerda o prazo em Rubik 600 26, na cor que ele tem na Central. O passo de
+  // agora fica em lilás claro, com o prazo no azul, como o bloco grande.
   cartao: {
     flexDirection: 'row',
     gap: 12,
     padding: 12,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    borderRadius: raio.card,
-    backgroundColor: cor.card,
+    borderRadius: 22,
+    backgroundColor: cor.fosco,
   },
   cartaoEstreito: { gap: 10 },
-  cartaoAgora: { borderWidth: 1.5, borderColor: cor.no },
+  cartaoAgora: { backgroundColor: cor.blocoLilasClaro },
   prazo: {
     width: 62,
     minHeight: 58,
-    borderRadius: 12,
-    backgroundColor: cor.fosco,
+    borderRadius: 14,
+    backgroundColor: cor.blocoCinza,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 6,
     alignSelf: 'flex-start',
   },
   prazoEstreito: { width: 54 },
-  prazoAgora: { backgroundColor: cor.noClaro },
   prazoNumero: { fontSize: 26, lineHeight: 28, fontFamily: fonte.titulo, color: cor.tinta, fontVariant: ['tabular-nums'] },
   // Passo feito: sem opacidade no cartão (com 60%, "sem prazo", a fonte e os
   // botões caíam de 2,5 a 3,6:1). O número vai pro `fraco` da unidade e o
   // título pro `tinta2`; tudo segue acima de 4,5:1.
   prazoNumeroFeito: { color: cor.fraco },
-  prazoUnidade: { fontSize: 11, fontFamily: fonte.medio, color: cor.fraco },
+  prazoUnidade: { fontSize: 11, fontFamily: fonte.medio, color: cor.tinta },
   prazoSem: { fontSize: 11, lineHeight: 14, fontFamily: fonte.semiNegrito, color: cor.fraco, textAlign: 'center' },
   cartaoCorpo: { flex: 1, gap: 3 },
   passoTitulo: { fontSize: 15, fontFamily: fonte.negrito, color: cor.tinta, lineHeight: 20 },

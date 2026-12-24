@@ -1,15 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
+import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { marcaAberta, usePainelDaLista } from '../navigation/PilhaDividida';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
-import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '../theme/tokens';
 import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
 import { buscarGuias, guiaMaisPerto, prepararBusca } from '../logic/buscaGuias';
 import { Desenho } from '../components/Desenhos';
-import { IconeTema, temaDoGuia } from '../components/IconeTema';
+import { IconeTema } from '../components/IconeTema';
 
 // Decisão de 05/10/2026: motor de guias com os 3 que já têm pesquisa com
 // fonte na v0.1: filho, sinistro e multa. "Guia sem fonte é pior que guia nenhum."
@@ -47,10 +50,7 @@ export function GuiasScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.cabecalho}>
-        <Text style={styles.titulo}>Guias por evento</Text>
-        <Text style={styles.subtitulo}>O que fazer e em que prazo, por evento.</Text>
-      </View>
+      <CabecalhoDeAba titulo="Guias por evento" frase="O que fazer e em que prazo." />
 
       <TextInput
         accessibilityLabel="Buscar guia por evento"
@@ -79,7 +79,7 @@ export function GuiasScreen() {
               <Text style={styles.vazioTexto}>O mais perto do que você escreveu:</Text>
               <Pressable
                 accessibilityRole="button"
-                style={({ pressed }) => [styles.sugestao, pressed && { backgroundColor: cor.noClaro }]}
+                style={({ pressed }) => [styles.sugestao, pressed && { backgroundColor: cor.noClaro2 }]}
                 onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: maisPerto.id })}
               >
                 <Text style={styles.sugestaoTitulo}>{semViuva(maisPerto.titulo)}</Text>
@@ -103,16 +103,19 @@ export function GuiasScreen() {
               </Pressable>
             </View>
           )}
+          <EspacoDaBarra />
         </ScrollView>
       ) : (
         <FlatList
           data={filtrados}
           keyExtractor={(g) => g.id}
+          ListFooterComponent={<EspacoDaBarra />}
+          keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => (
             <Pressable
               accessibilityRole="button"
               {...marcaAberta(painel ? item.id === abertoId : undefined)}
-              style={[styles.cartao, item.id === abertoId && styles.cartaoAberto]}
+              style={({ pressed }) => [styles.cartao, pressed && styles.cartaoApertado, item.id === abertoId && styles.cartaoAberto]}
               onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: item.id })}
             >
               {/* Ícone do tema à esquerda do título, como no cartão de guia do
@@ -123,11 +126,7 @@ export function GuiasScreen() {
                   "e-MEC" partia no hífen e deixava "MEC" sozinho a 390: o
                   hífen do título não quebra. */}
               <View style={[styles.cartaoCabeca, estreito && styles.cartaoCabecaEstreita]}>
-                {temaDoGuia(item.id) ? (
-                  <View aria-hidden>
-                    <IconeTema tema={temaDoGuia(item.id)!} tamanho={44} />
-                  </View>
-                ) : null}
+                <IconeTema guiaId={item.id} tamanho={estreito ? 44 : 48} />
                 <Text style={[styles.cartaoTitulo, styles.cartaoTituloAoLado]}>{semViuva(hifenQueNaoQuebra(item.titulo))}</Text>
               </View>
               <Text style={styles.cartaoResumo}>{semViuva(item.resumo)}</Text>
@@ -142,16 +141,13 @@ export function GuiasScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 10 },
-  titulo: tituloDeTela,
-  subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6 },
-  // Busca e cartões na borda de 24 do título (auditoria de 21/12/2026, item
-  // 13; eram 16). Contorno da busca em fracoMais, 4,1:1: borda de campo pede
-  // 3:1, e linha dava 1,27:1 (item 11).
-  busca: { marginHorizontal: 24, marginBottom: 8, borderWidth: 1, borderColor: cor.fracoMais, borderRadius: raio.botao, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
-  cartao: { padding: 16, marginHorizontal: 24, marginVertical: 6, borderRadius: raio.card, backgroundColor: cor.card, borderWidth: 1, borderColor: cor.linha },
-  cartaoAberto: { backgroundColor: cor.noClaro, borderColor: cor.no },
-  cartaoTitulo: { fontSize: 16, fontFamily: fonte.semiNegrito, color: cor.tinta, lineHeight: 21 },
+  // Busca cheia em lilás claro e cartão em fosco, sem contorno, na borda dos
+  // blocos (parte 139): a mesma lista do site, com a cor só no quadrado do ícone.
+  busca: { marginHorizontal: MARGEM_DO_BLOCO, marginBottom: 8, minHeight: 50, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, fontSize: 16, fontFamily: fonte.regular, color: cor.tinta, backgroundColor: cor.blocoLilasClaro },
+  cartao: { padding: 16, marginHorizontal: MARGEM_DO_BLOCO, marginVertical: 5, borderRadius: raio.blocoCor, backgroundColor: cor.fosco },
+  cartaoApertado: { backgroundColor: cor.blocoLilasClaro },
+  cartaoAberto: { backgroundColor: cor.noClaro2 },
+  cartaoTitulo: { fontSize: 17, fontFamily: fonte.titulo, color: cor.tinta, lineHeight: 21 },
   cartaoResumo: { fontSize: 14, color: cor.fraco, marginTop: 4, lineHeight: 20 },
   cartaoPassos: { fontSize: 12, fontFamily: fonte.semiNegrito, color: cor.fraco, marginTop: 8 },
   cartaoCabeca: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, marginBottom: 2 },
@@ -161,7 +157,7 @@ const styles = StyleSheet.create({
   vazioTopo: { alignItems: 'flex-start', gap: 4 },
   vazioTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta },
   vazioTexto: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular },
-  sugestao: { borderWidth: 1.5, borderColor: cor.no, borderRadius: raio.card, padding: 12, gap: 2 },
+  sugestao: { borderRadius: raio.blocoCor, backgroundColor: cor.blocoLilasClaro, padding: 16, gap: 2, marginHorizontal: MARGEM_DO_BLOCO - 24 },
   sugestaoTitulo: { fontSize: 15, fontFamily: fonte.negrito, color: cor.noEscuro, lineHeight: 20 },
   sugestaoResumo: { fontSize: 12.5, color: cor.fraco, lineHeight: 18 },
   pedir: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 4 },

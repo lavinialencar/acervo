@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Linking, Platform, ScrollView, Modal } from 'react-native';
+import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
@@ -7,7 +10,6 @@ import { listarDocumentos } from '../db/documentos';
 import { listarPessoas } from '../db/pessoas';
 import { contarSaude } from '../db/saude';
 import { Desenho } from '../components/Desenhos';
-import { IconeTema } from '../components/IconeTema';
 import { Grupo, Linha, PassosNumerados, TituloDeGrupo } from '../components/Lista';
 import { Simbolo } from '../components/Simbolo';
 import { textoApagarTudo, textoCopiaDaSaude, textoPrazosNoCalendario, textoUltimaCopia } from '../logic/ajustes';
@@ -25,7 +27,7 @@ import { ColunaDaFaixa } from '../components/ColunaDaFaixa';
 import { NavegacaoAba } from '../navigation/types';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { BotaoPequeno } from '../components/BotaoPequeno';
-import { cor, fonte, tituloDeTela } from '../theme/tokens';
+import { cor, fonte, raio } from '../theme/tokens';
 
 // Mapa de navegação, 24/11/2026: "hoje é só a aba Sync; não tem tema, sobre
 // o app, exportar dado". Essa tela vira o hub de config; Sincronização
@@ -197,11 +199,7 @@ export function AjustesScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
-      <View style={styles.cabecalho}>
-        <Text style={styles.titulo} accessibilityRole="header">
-          Ajustes
-        </Text>
-      </View>
+      <CabecalhoDeAba titulo="Ajustes" />
 
       {/* Cartão do topo (DESIGN.md seção 7, X3): o desenho do aparelho, onde
           os dados moram, quando foi a última cópia e o botão de fazer uma.
@@ -253,7 +251,7 @@ export function AjustesScreen() {
         />
         {contagem.saude > 0 ? (
           <Linha
-            icone={<IconeTema tema="saude" tamanho={30} />}
+            icone={<Desenho nome="estetoscopio" tamanho={30} />}
             titulo="Fazer a cópia da saúde"
             frase={textoCopiaDaSaude(ultimaDaSaude)}
             aoTocar={exportarDaSaude}
@@ -328,31 +326,27 @@ export function AjustesScreen() {
         </Grupo>
       </View>
       <ComoFuncionaPorCima visivel={vendoComoFunciona} aoFechar={() => setVendoComoFunciona(false)} />
+      <EspacoDaBarra />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingBottom: 40 },
-  cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 14 },
-  titulo: tituloDeTela,
-  // Mesmo fundo e contorno da lista (era `fosco` até 17/12/2026), com o
-  // botão secundário sem contorno (seção 7).
+  conteudo: { paddingBottom: 24 },
+  // Bloco de cor (parte 139), pra se separar das listas em lilás claro.
   cartaoCopia: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 12,
-    marginHorizontal: 24,
-    padding: 14,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    backgroundColor: cor.card,
+    marginHorizontal: MARGEM_DO_BLOCO,
+    padding: 18,
+    borderRadius: raio.blocoCor,
+    backgroundColor: cor.blocoLilas,
   },
   cartaoCopiaTexto: { flex: 1, gap: 2, alignItems: 'flex-start' },
   cartaoCopiaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  cartaoCopiaFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },
+  cartaoCopiaFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta },
   // O toque de 44 sobra 4 em cima e 4 embaixo da pílula: a pílula fica a 8 da
   // frase, como antes, e o cartão não cresce.
   miniBotao: { marginTop: 4, marginBottom: -4 },

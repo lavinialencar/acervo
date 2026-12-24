@@ -52,9 +52,9 @@ export function gerar(tokens = lerTokens()) {
     ...raios.map(([nome, { valor, papel }]) => `  ${camelo(nome)}: ${valor}, // ${papel}`),
     '} as const;',
     '',
-    '// A cor de cada tema da vida, a mesma no site e no app.',
+    '// O nome da cor de cada tema da vida, a mesma no site e no app (logic/cores.ts).',
     'export const corTema = {',
-    ...temas.map(([tema, nome]) => `  '${tema}': corBase.${camelo(nome)},`),
+    ...temas.map(([tema, nome]) => `  '${tema}': '${camelo(nome)}',`),
     '} as const;',
     '',
   ].join('\n');

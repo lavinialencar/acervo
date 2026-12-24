@@ -16,6 +16,7 @@ import {
   TAMANHO_MAXIMO_BYTES,
   TIPOS_DOCUMENTO,
 } from '../db/documentos';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { DA_CASA, donoDe } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
@@ -614,6 +615,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
           item 21). */}
       <Text style={estilos.titulo}>{criando ? 'Novo documento' : 'Editar documento'}</Text>
       {pergunta ? perguntaAberta(pergunta) : respostas()}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }
@@ -680,9 +682,7 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    backgroundColor: cor.card,
+    backgroundColor: cor.blocoLilasClaro,
     borderRadius: raio.botao,
     paddingLeft: 12,
     paddingVertical: 4,

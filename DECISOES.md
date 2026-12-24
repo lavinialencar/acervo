@@ -1545,6 +1545,27 @@ Pedido dela, com o print do menu do computador: "este ícone da barra aqui preci
 
 **Conferência:** `blocos-site.mjs`, em 20 páginas e 8 larguras: nada rola pro lado, nenhuma palavra sozinha, contraste, texto que não encosta no desenho, e cada bloco aberto com clique e com toque.
 
+## 24/12/2026, parte 139: o app inteiro em blocos
+
+**Pedido dela.** Depois da parte 138, "agora sim, vamos partir pra cima com essa escolha": os blocos no app, com a estante da vida na abertura, e a página do app no site mostrando o app como ele é.
+
+**O que mudou no app.**
+1. **Central:** o próximo prazo num bloco azul grande, com quanto falta em letra grande e a pessoa com o bicho; cada um dos outros num bloco de cor. Sai a linha do tempo da Central (parte 85); a do guia fica.
+2. **A cor é do assunto, não do lugar:** o mesmo passo tem a mesma cor na Central, no guia e na tela dele, e o documento tem uma cor só no cartão da carteira, na lista por tipo e no bloco da validade. Os cinco tons que eram só dos documentos saíram. Os perfis ganham cor pela ordem em que foram criados, então os quatro primeiros nunca repetem. Mora em `app/src/logic/cores.ts`.
+3. **Barra que flutua** no celular, com a aba aberta numa cápsula azul; no computador, a barra da esquerda é um bloco azul. Os ícones clássicos ficam (parte 137).
+4. **O + vai pro título em toda largura.** Ele flutuava no canto de baixo, que agora é da barra.
+5. **"O que aconteceu?"**, Acervo, guia, perfil, prazo, Ajustes e Ficha no mesmo desenho: bloco sem contorno, etiqueta clara, o bloco inteiro como botão.
+6. **Abertura:** a estante da vida, desenhada em código.
+7. **No computador** a Central, o Acervo e os Prazos usam a tela inteira e só se dividem quando um item abre.
+
+**O que mudou no site.** O celular de exemplo (`TelaCentral.astro`), que aparece na página do app, na home e no fim de cada guia, mostra a Central nova; a página do app ficou em blocos de cor, com os textos da Central refeitos.
+
+**O que não mudou.** Nenhum dado guardado: o banco é o mesmo, e quem já usa abre a versão nova com tudo no lugar. Prazo continua sem vermelho e sem "atrasado"; dose de vacina nunca "vence".
+
+**Dois defeitos achados no teste e corrigidos antes de publicar:** todo prazo saía da mesma cor (o passo era procurado num campo que é vazio em prazo de guia) e a barra cobria o botão que recebia o foco do teclado no pé da tela.
+
+**Peso:** o código do app foi de 640 para 688 KB já comprimido, quase tudo desenho em vetor.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

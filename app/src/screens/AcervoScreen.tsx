@@ -1,25 +1,31 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
-import { usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { comNomeDaDose } from '../db/saude';
 import { buscarPessoas, comDonoNaFrente, donoDe, ehDeFalecido, linhaDaPessoa, nomeCurto } from '../logic/pessoas';
 import { guias } from '../data/guias';
-import { Desenho } from '../components/Desenhos';
-import { BlocoDeNumero, estilosDosBlocos } from '../components/BlocoDeNumero';
-import { Avatar, PilhaDeAvatares } from '../components/Avatar';
+import { Cena, Desenho } from '../components/Desenhos';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
+import { Bloco, Etiqueta, Grade } from '../components/Bloco';
+import { BlocoDeNumero, contar } from '../components/BlocoDeNumero';
+import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
+import { MaisNoTitulo } from '../components/MaisNoTitulo';
+import { Avatar } from '../components/Avatar';
 import { TelaErro } from '../components/TelaErro';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { NavegacaoAba } from '../navigation/types';
-import { cor, corFamiliaDocumento, fonte, tituloDeTela } from '../theme/tokens';
+import { cor, fonte } from '../theme/tokens';
+import { MARGEM_DO_BLOCO, medidasDosBlocos, type MedidasDosBlocos } from '../logic/blocos';
 import { semViuva } from '../logic/texto';
 import { buscarGuias, prepararBusca } from '../logic/buscaGuias';
+import { COR_DA_FAMILIA } from '../logic/cores';
 import { buscarDocumentos, FamiliaDocumento, familiaDoDocumento } from '../logic/familiaDocumento';
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import {
@@ -35,13 +41,10 @@ import {
   tituloNaLinha,
 } from '../logic/acervo';
 
-// Aba Acervo (17/12/2026, direção 2 do painel de direções da Central, a que
-// ela escolheu; blocos do R39 Senhas e do R40 Lembretes, documentos por
-// família do R05 e R06). Tudo o que a pessoa guardou num lugar só: a busca em
-// todo o Acervo, 4 blocos com a contagem em tamanho de dado (24 px) e o
-// desenho à esquerda do nome, os guias em andamento e os documentos por
-// família. Só o azul do Acervo; o fundo dos blocos e das listas é `card`.
-// A Central fica com o dia (a linha do tempo).
+// Aba Acervo: tudo o que a pessoa guardou num lugar só. Desde 24/12/2026 (parte
+// 139) em blocos de cor, como a Central: a busca, os rostos da família, Documentos
+// no bloco azul grande e quatro blocos menores, os mesmos nomes da barra lateral.
+// Embaixo, os guias em andamento e os documentos por família, em lista.
 const MAX_GUIAS_NA_BUSCA = 5;
 
 export function AcervoScreen() {
@@ -105,22 +108,76 @@ export function AcervoScreen() {
     };
   }, [buscando, pessoas, documentos, busca, indexados, abertas]);
 
-  // No computador (D3): à direita, o guia em andamento tocado; sem nada aberto,
-  // o primeiro deles. Documentos, prazos e famílias trocam a lista do meio.
+  // No computador, o guia tocado em "Seus guias" abre à direita e fica marcado.
   const painel = usePainelDaLista();
-  const focada = useIsFocused();
-  const primeiroGuia = seusGuias[0]?.guia.id;
-  const primeiroDono = seusGuias[0]?.donoId ?? null;
   const guiaAberto = painel?.aberto?.nome === 'GuiaDetalhe' ? painel.aberto.params : undefined;
-  useEffect(() => {
-    if (focada && painel && !painel.aberto && primeiroGuia)
-      navigation.navigate('GuiaDetalhe', { guiaId: primeiroGuia, donoId: primeiroDono });
-  }, [focada, painel, primeiroGuia, primeiroDono, navigation]);
+  const medidas = medidasDosBlocos(useLarguraDaTela());
+  const largo = medidas.colunas === 3;
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
   const abrirDocumento = (d: Documento) => navigation.navigate('Documento', { id: d.id });
   const abrirPrazo = (p: PendenciaRow) => navigation.navigate('PendenciaDetalhe', { id: p.id });
+
+  const altura = largo ? medidas.pequeno : 132;
+  // Os quatro que ficam sempre; a Ficha só entra pra fechar a fileira de três.
+  const menores = [
+    <BlocoDeNumero
+      key="prazos"
+      desenho="martelo"
+      fundo="blocoAmarelo"
+      numero={resumo.prazosDaLei}
+      conta={resumo.prazosDaLei === 0 ? 'nenhum' : `${resumo.prazosDaLei} correndo`}
+      nome="Prazos da lei"
+      altura={altura}
+      aoTocar={() => navigation.navigate('Prazos', { filtro: 'legal' })}
+    />,
+    <BlocoDeNumero
+      key="guias"
+      desenho="livro"
+      fundo="blocoRosa"
+      numero={resumo.guiasAbertos}
+      conta={contar(resumo.guiasAbertos, 'guia', 'guias')}
+      nome="Guias abertos"
+      altura={altura}
+      // Sem guia aberto o bloco leva pra aba Guias, como a linha vazia de "Seus guias".
+      aoTocar={() =>
+        seusGuias.length > 0 ? rolagem.current?.scrollTo({ y: yDosGuias, animated: true }) : navigation.navigate('Guias')
+      }
+    />,
+    <BlocoDeNumero
+      key="vence"
+      desenho="calendario"
+      fundo="blocoVerde"
+      numero={resumo.venceEmBreve}
+      conta={resumo.venceEmBreve === 0 ? 'nenhum' : `${resumo.venceEmBreve} em 30 dias`}
+      nome="Vence em breve"
+      altura={altura}
+      aoTocar={() => navigation.navigate('Documentos', { vencendo: true })}
+    />,
+    <BlocoDeNumero
+      key="pessoas"
+      desenho="casa"
+      fundo="blocoLilas"
+      numero={pessoas.length}
+      conta={contar(pessoas.length, 'perfil', 'perfis', 'cadastrar')}
+      nome="Pessoas e pets"
+      altura={altura}
+      aoTocar={() => navigation.navigate('Pessoas')}
+    />,
+    <Bloco
+      key="ficha"
+      fundo="blocoCinza"
+      rotulo="Ficha de emergência"
+      aoTocar={() => navigation.navigate('FichaEmergencia')}
+      style={[estilos.ficha, { minHeight: altura }]}
+    >
+      <View style={estilos.fichaDesenho} aria-hidden pointerEvents="none">
+        <Desenho nome="coracao" tamanho={Math.round(altura * 0.5)} corpo />
+      </View>
+      <Text style={estilos.fichaNome}>{semViuva('Ficha de emergência')}</Text>
+    </Bloco>,
+  ];
 
   return (
     <ScrollView
@@ -130,14 +187,21 @@ export function AcervoScreen() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={carregando} onRefresh={carregar} />}
     >
-      <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Acervo</Text>
-        <Text style={estilos.subtitulo}>{semViuva('Tudo o que você guardou, num lugar só.')}</Text>
-      </View>
+      <CabecalhoDeAba
+        titulo="Acervo"
+        margem={medidas.margemDoTexto}
+        mais={
+          <MaisNoTitulo
+            rotulo="Guardar documento"
+            texto={largo ? 'Guardar documento' : undefined}
+            aoTocar={() => navigation.navigate('Documento', {})}
+          />
+        }
+      />
 
-      {/* O campo leva a borda (o anel de foco do navegador contorna o campo
-          inteiro, como em Documentos) e a lupa fica por cima, à esquerda. */}
-      <View style={estilos.busca}>
+      {/* O anel de foco do navegador contorna o campo inteiro, e a lupa fica por
+          cima, à esquerda. */}
+      <View style={[estilos.busca, { marginHorizontal: medidas.margem }]}>
         <TextInput
           accessibilityLabel="Buscar no Acervo"
           style={estilos.buscaCampo}
@@ -165,54 +229,20 @@ export function AcervoScreen() {
         />
       ) : (
         <>
-          <View style={estilosDosBlocos.blocos}>
-            <View style={estilosDosBlocos.fileira}>
-              <BlocoDeNumero desenho="pasta" numero={resumo.documentos} nome="Documentos" aoTocar={() => navigation.navigate('Documentos')} />
-              <BlocoDeNumero
-                desenho="documento"
-                numero={resumo.prazosDaLei}
-                nome="Prazos da lei"
-                aoTocar={() => navigation.navigate('Prazos', { filtro: 'legal' })}
-              />
+          {pessoas.length > 0 ? <Rostos pessoas={pessoas} margem={medidas.margem} aoAbrir={(id) => navigation.navigate('Pessoa', { id })} /> : null}
+
+          <View style={[estilos.blocos, { paddingHorizontal: medidas.margem, gap: medidas.vao }]}>
+            <View style={[largo && estilos.fileira, { gap: medidas.vao }]}>
+              <BlocoDosDocumentos total={resumo.documentos} medidas={medidas} aoTocar={() => navigation.navigate('Documentos')} />
+              {largo ? <View style={[estilos.aoLado, { gap: medidas.vao }]}>{menores.slice(0, 2)}</View> : null}
             </View>
-            <View style={estilosDosBlocos.fileira}>
-              <BlocoDeNumero
-                desenho="livro"
-                numero={resumo.guiasAbertos}
-                nome="Guias abertos"
-                // Sem guia aberto a tela é curta e não rola: o bloco leva pra aba
-                // Guias, como a linha vazia de "Seus guias".
-                aoTocar={() =>
-                  seusGuias.length > 0
-                    ? rolagem.current?.scrollTo({ y: yDosGuias, animated: true })
-                    : navigation.navigate('Guias')
-                }
-              />
-              <BlocoDeNumero
-                desenho="calendario"
-                numero={resumo.venceEmBreve}
-                nome="Vence em breve"
-                aoTocar={() => navigation.navigate('Documentos', { vencendo: true })}
-              />
-            </View>
+            <Grade colunas={medidas.colunas} vao={medidas.vao}>
+              {largo ? menores.slice(2) : menores.slice(0, 4)}
+            </Grade>
           </View>
 
-          {/* Pessoas e pets (24/12/2026): uma linha com os rostos, que abre a
-              família inteira. */}
-          <View style={estilos.pessoas}>
-            <Grupo>
-              <Linha
-                primeira
-                icone={pessoas.length > 0 ? <PilhaDeAvatares pessoas={pessoas} fundo={cor.card} /> : <Desenho nome="casa" tamanho={30} />}
-                titulo="Pessoas e pets"
-                frase={pessoas.length > 0 ? nomesDaFamilia(pessoas.map((p) => nomeCurto(p.nome))) : 'Cadastre a família, gente e bicho.'}
-                valor={pessoas.length > 0 ? String(pessoas.length) : undefined}
-                aoTocar={() => navigation.navigate('Pessoas')}
-              />
-            </Grupo>
-          </View>
-
-          <View onLayout={(e) => setYDosGuias(e.nativeEvent.layout.y)}>
+          <View style={largo && [estilos.listasLadoALado, { paddingHorizontal: medidas.margem - MARGEM_DO_BLOCO }]}>
+          <View style={largo && estilos.aoLado} onLayout={(e) => setYDosGuias(e.nativeEvent.layout.y)}>
             <TituloDeGrupo titulo="Seus guias" />
             <Grupo>
               {seusGuias.length > 0 ? (
@@ -241,6 +271,7 @@ export function AcervoScreen() {
             </Grupo>
           </View>
 
+          <View style={largo && estilos.aoLado}>
           <TituloDeGrupo titulo="Documentos por tipo" />
           <Grupo>
             {familias.length > 0 ? (
@@ -265,9 +296,60 @@ export function AcervoScreen() {
               />
             )}
           </Grupo>
+          </View>
+          </View>
         </>
       )}
+      <EspacoDaBarra />
     </ScrollView>
+  );
+}
+
+// A família no alto: um rosto por perfil, que abre direto. No celular passa de
+// lado quando não cabe.
+function Rostos({ pessoas, margem, aoAbrir }: { pessoas: PessoaGuardada[]; margem: number; aoAbrir: (id: string) => void }) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={estilos.rostos}
+      contentContainerStyle={{ paddingHorizontal: margem, gap: 12 }}
+    >
+      {pessoas.map((p) => (
+        <Pressable
+          key={p.id}
+          accessibilityRole="button"
+          accessibilityLabel={`Perfil de ${p.nome}`}
+          style={({ pressed }) => [estilos.rosto, pressed && estilos.rostoApertado]}
+          onPress={() => aoAbrir(p.id)}
+        >
+          <Avatar pessoa={p} tamanho={68} />
+          <Text style={estilos.rostoNome} numberOfLines={1}>
+            {nomeCurto(p.nome)}
+          </Text>
+        </Pressable>
+      ))}
+    </ScrollView>
+  );
+}
+
+function BlocoDosDocumentos({ total, medidas, aoTocar }: { total: number; medidas: MedidasDosBlocos; aoTocar: () => void }) {
+  const largo = medidas.colunas === 3;
+  const altura = largo ? medidas.altura : 196;
+  return (
+    <Bloco
+      fundo="no"
+      rotulo={`Documentos: ${total}`}
+      aoTocar={aoTocar}
+      style={[estilos.documentos, largo && { width: medidas.largura, paddingHorizontal: 25, paddingVertical: 23 }, { minHeight: altura }]}
+    >
+      <View style={estilos.documentosCena} aria-hidden pointerEvents="none">
+        <Cena nome="guardar" largura={medidas.largura * (largo ? 0.62 : 0.5)} altura={altura * (largo ? 0.84 : 0.8)} corNo={cor.blocoAmarelo} />
+      </View>
+      <Text style={[estilos.documentosNome, largo && estilos.documentosNomeLargo]}>Documentos</Text>
+      <View style={estilos.cresce} />
+      <Etiqueta fundo="no" texto={total === 0 ? 'guardar o primeiro' : `${total} no total`} />
+    </Bloco>
   );
 }
 
@@ -379,10 +461,9 @@ function Resultados({
 // A cor da família, como o cartão da carteira: o fundo claro e o nó na cor
 // forte.
 function Amostra({ familia }: { familia: FamiliaDocumento }) {
-  const c = corFamiliaDocumento[familia];
   return (
-    <View style={[estilos.amostra, { backgroundColor: c.fundo }, c.contorno ? { borderWidth: 1, borderColor: c.contorno } : null]}>
-      <View style={[estilos.amostraNo, { backgroundColor: c.no }]} />
+    <View style={[estilos.amostra, { backgroundColor: cor[COR_DA_FAMILIA[familia]] }]}>
+      <View style={estilos.amostraNo} />
     </View>
   );
 }
@@ -390,29 +471,37 @@ function Amostra({ familia }: { familia: FamiliaDocumento }) {
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingBottom: 40 },
-  cabecalho: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 16 },
-  titulo: tituloDeTela,
-  subtitulo: { fontSize: 14, lineHeight: 20, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular },
-  busca: { marginHorizontal: 24, justifyContent: 'center' },
-  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
-  // 1,27:1 (auditoria de 21/12/2026, item 11).
+  busca: { justifyContent: 'center', maxWidth: 520 },
   buscaCampo: {
-    minHeight: 48,
+    minHeight: 50,
     paddingVertical: 12,
-    paddingLeft: 44,
-    paddingRight: 12,
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: 12,
-    backgroundColor: cor.papel,
-    fontSize: 15,
+    paddingLeft: 46,
+    paddingRight: 14,
+    borderRadius: 16,
+    backgroundColor: cor.blocoLilasClaro,
+    fontSize: 16,
     fontFamily: fonte.regular,
     color: cor.tinta,
   },
-  buscaLupa: { position: 'absolute', left: 12 },
-  pessoas: { marginTop: 16 },
+  buscaLupa: { position: 'absolute', left: 14 },
+  rostos: { marginTop: 16, flexGrow: 0 },
+  rosto: { width: 72, alignItems: 'center', gap: 5 },
+  rostoApertado: { opacity: 0.8 },
+  rostoNome: { fontSize: 13, lineHeight: 17, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  blocos: { paddingTop: 16 },
+  fileira: { flexDirection: 'row' },
+  aoLado: { flex: 1 },
+  listasLadoALado: { flexDirection: 'row' },
+  cresce: { flexGrow: 1, minHeight: 10 },
+  documentos: { paddingHorizontal: 18, paddingVertical: 16 },
+  documentosCena: { position: 'absolute', right: -3, bottom: -3 },
+  documentosNome: { fontSize: 28, lineHeight: 33, fontFamily: fonte.titulo, color: cor.papel, letterSpacing: -0.5 },
+  documentosNomeLargo: { fontSize: 46, lineHeight: 52, letterSpacing: -1 },
+  ficha: { flex: 1, paddingHorizontal: 17, paddingVertical: 15 },
+  fichaDesenho: { position: 'absolute', right: 16, bottom: 14 },
+  fichaNome: { fontSize: 22, lineHeight: 27, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.2 },
   amostra: { width: 30, height: 30, borderRadius: 8 },
-  amostraNo: { position: 'absolute', right: 5, bottom: 5, width: 7, height: 7, borderRadius: 3.5 },
+  amostraNo: { position: 'absolute', right: 5, bottom: 5, width: 7, height: 7, borderRadius: 3.5, backgroundColor: cor.no },
   semAchado: { alignItems: 'center', paddingHorizontal: 32, paddingTop: 24, gap: 6 },
   semAchadoTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta, textAlign: 'center' },
   semAchadoFrase: { fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },

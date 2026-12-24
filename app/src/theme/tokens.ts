@@ -39,17 +39,6 @@ export const corNoPrazo = {
   sem_prazo: cor.fracoMais,
 } as const;
 
-// Cartão de documento pela família (DESIGN.md seção 2, regra 6, 01/12/2026):
-// tons claros e sólidos, texto em tinta, apoio em tinta2 (nunca fraco) e o
-// nó na cor forte da família. Os outros ficam em papel com contorno.
-export const corFamiliaDocumento = {
-  identidade: { fundo: '#C8D2EA', no: '#5B6478', contorno: null },
-  transito: { fundo: '#EADEC8', no: cor.ambarTexto, contorno: null },
-  viagem: { fundo: '#EAD1C8', no: '#9A5B44', contorno: null },
-  registro: { fundo: '#C8EAD2', no: '#5A7562', contorno: null },
-  outros: { fundo: cor.papel, no: cor.fracoMais, contorno: cor.linha },
-} as const;
-
 export const raio = {
   ...raioBase,
   // V1
@@ -100,7 +89,8 @@ export const botaoPequeno = {
   minHeight: 36,
   paddingHorizontal: 12,
   borderRadius: raio.botaoPequeno,
-  backgroundColor: cor.noClaro,
+  // Branco desde a parte 139: ele mora dentro de cartão de cor.
+  backgroundColor: cor.papel,
   justifyContent: 'center' as const,
 };
 export const botaoPequenoTexto = { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: cor.noEscuro };

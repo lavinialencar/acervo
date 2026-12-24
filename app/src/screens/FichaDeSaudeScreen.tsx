@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IconeMais } from '../components/Icones';
@@ -145,6 +146,7 @@ export function FichaDeSaudeScreen({ route }: Props) {
           {grupo(arquivados)}
         </>
       ) : null}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }

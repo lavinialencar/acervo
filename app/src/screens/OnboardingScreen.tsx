@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Linking, Platform, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Cena } from '../components/Desenhos';
+import { Estante } from '../components/Estante';
 import { Simbolo } from '../components/Simbolo';
 import { BotaoVoltar } from '../components/BotaoVoltar';
 import { lerConfig } from '../db';
@@ -47,22 +48,21 @@ const PASSOS: { titulo: string; texto: string; cena: NomeCena }[] = [
 
 // A cena ocupa o espaço que sobra no painel, sem distorcer e sem encostar na
 // borda. O tamanho vem da própria caixa, que muda com a altura da tela.
-function CenaQueCabe({ nome, rotulo }: { nome: NomeCena; rotulo?: string }) {
+function CenaQueCabe({ nome }: { nome: NomeCena }) {
   const [caixa, setCaixa] = useState<{ width: number; height: number } | null>(null);
   return (
     <View
       style={estiloCapa.cena}
       onLayout={(e) => setCaixa(e.nativeEvent.layout)}
-      accessible={rotulo ? true : undefined}
-      accessibilityRole={rotulo ? 'image' : undefined}
-      accessibilityLabel={rotulo}
     >
       {caixa ? <Cena nome={nome} largura={Math.min(caixa.width, 620)} altura={Math.min(caixa.height, 520)} /> : null}
     </View>
   );
 }
 
-// Capa (15/12/2026, reel de tela de entrada do helvio.dev, pedido dela "monta
+// Capa. Desde 24/12/2026 (parte 139) a imagem é a estante da vida, escolha dela:
+// alguém em cada nicho e a papelada nas gavetas.
+// A capa nasceu em 15/12/2026 (reel de tela de entrada do helvio.dev, pedido dela "monta
 // a abertura"): imagem de ponta a ponta em cima, símbolo e nome no meio, os
 // botões cheios embaixo ao alcance do polegar, a etiqueta "Último" em quem já
 // usou outro aparelho e a privacidade no pé. Os 3 passos continuam em
@@ -83,16 +83,24 @@ function CenaQueCabe({ nome, rotulo }: { nome: NomeCena; rotulo?: string }) {
 // uns 330 px). Só no navegador; no celular e no app instalado, nada muda.
 function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunciona: () => void }) {
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const largo = Platform.OS === 'web' && ehComputador(width);
   const [jaSincronizou, setJaSincronizou] = useState(false);
   useEffect(() => {
     lerConfig('sync_ultimo_jeito').then((v) => setJaSincronizou(Boolean(v)));
   }, []);
 
+  // A estante (parte 139): em pé e sangrando no alto do celular, quadrada no painel
+  // do computador. No celular alto ela para na altura dela, pra não cortar ninguém
+  // dos lados; no baixo, perde o pé.
   const imagem = (
-    <View style={[estiloCapa.imagem, largo && estiloCapa.imagemLarga]}>
-      <CenaQueCabe nome="papelada" rotulo="Uma pessoa cercada de papéis voando, desenhada à mão" />
+    <View
+      style={[estiloCapa.imagem, estiloCapa.estante, largo ? painelLargo(width, height) : { maxHeight: Math.round(width / 0.78) }]}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel="Uma estante desenhada à mão, com uma pessoa em cada nicho e as gavetas de documentos"
+    >
+      <Estante arranjo={largo || width >= 700 ? 'grande' : 'celular'} encaixe={largo ? 'xMidYMid slice' : 'xMidYMin slice'} />
     </View>
   );
 
@@ -103,11 +111,11 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
           <Simbolo tamanho={largo ? 28 : 34} />
           <Text style={[estiloCapa.nome, largo && estiloCapa.nomeLargo]}>acervo</Text>
         </View>
-        {/* No computador a frase é o título da coluna, no tamanho do primeiro
-            passo de "Como funciona" (Rubik 600 30), quebrada na vírgula: solta
-            na largura, ela partia em "com a lei de / cada um." */}
+        {/* Quebrada na vírgula: solta na largura, ela partia em "com a lei de /
+            cada um." No computador é o título da coluna, no tamanho do primeiro
+            passo de "Como funciona" (Rubik 600 30). */}
         <Text style={[estiloCapa.frase, largo && estiloCapa.fraseLarga]}>
-          {largo ? 'Os prazos da vida adulta,\ncom a lei de cada um.' : semViuva('Os prazos da vida adulta, com a lei de cada um.')}
+          {'Os prazos da vida adulta,\ncom a lei de cada um.'}
         </Text>
       </View>
 
@@ -141,7 +149,9 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
   if (largo) {
     return (
       <View style={[estiloCapa.container, estiloCapa.containerLargo]}>
-        <View style={estiloCapa.colunaTexto}>{texto}</View>
+        <View style={estiloCapa.colunaTexto}>
+          <View style={estiloCapa.colunaDentro}>{texto}</View>
+        </View>
         {imagem}
       </View>
     );
@@ -156,8 +166,10 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
 }
 
 const estiloCapa = StyleSheet.create({
-  container: { flex: 1, backgroundColor: cor.papel },
+  // Em tela alta o que sobra se divide entre a imagem, a marca e os botões.
+  container: { flex: 1, justifyContent: 'space-between', backgroundColor: cor.papel },
   imagem: { flex: 1, backgroundColor: cor.noClaro, overflow: 'hidden', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+  estante: { backgroundColor: cor.tinta },
   cena: { flex: 1, margin: 24, alignItems: 'center', justifyContent: 'center' },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
@@ -168,9 +180,9 @@ const estiloCapa = StyleSheet.create({
   // celular grande. No celular nada muda.
   acoes: { paddingHorizontal: 24, paddingTop: 18, gap: 10, width: '100%', maxWidth: 448, alignSelf: 'center' },
   // Duas colunas, de 1178 px pra cima (ver o comentário da Capa).
-  containerLargo: { flexDirection: 'row', padding: 24, gap: 24 },
-  colunaTexto: { width: 496, paddingHorizontal: 48, justifyContent: 'center' },
-  imagemLarga: { borderRadius: 28 },
+  containerLargo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', padding: 24, gap: 24 },
+  colunaTexto: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  colunaDentro: { width: '100%', maxWidth: 400 },
   marcaLarga: { alignItems: 'flex-start', paddingTop: 0, paddingHorizontal: 0, gap: 28 },
   nomeLargo: { fontSize: 25, lineHeight: 28, letterSpacing: -0.5 },
   fraseLarga: { fontSize: 30, lineHeight: 36, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5, textAlign: 'left', maxWidth: 400 },
@@ -191,6 +203,13 @@ const estiloCapa = StyleSheet.create({
   linkTexto: { color: cor.tinta, fontFamily: fonte.semiNegrito, fontSize: 14 },
   pe: { fontSize: 12, lineHeight: 17, fontFamily: fonte.regular, color: cor.fraco, textAlign: 'center' },
 });
+
+// O painel do computador é quadrado, como a estante, e o texto fica no meio do que
+// sobra. A coluna do texto tem pelo menos 448.
+function painelLargo(largura: number, altura: number) {
+  const lado = Math.min(altura - 48, largura - 448 - 72);
+  return { flex: undefined, width: lado, height: lado, borderRadius: 28 };
+}
 
 // Título que já vem com as palavras coladas à mão (espaço que não quebra) fica
 // como está; o semViuva colaria também o espaço que sobrou e a palavra partiria
@@ -243,12 +262,14 @@ export function ComoFunciona({ onSair, onConcluir, revendo = false }: { onSair: 
     return (
       <View style={[estiloCapa.container, estiloCapa.containerLargo]}>
         <View style={estiloCapa.colunaTexto}>
-          {botaoVoltar}
-          <Text style={styles.titulo}>{tituloDoPasso(atual.titulo)}</Text>
-          <Text style={[styles.texto, styles.textoLargo]}>{semViuva(atual.texto)}</Text>
-          <View style={[styles.rodape, styles.rodapeLargo]}>{rodape()}</View>
+          <View style={estiloCapa.colunaDentro}>
+            {botaoVoltar}
+            <Text style={styles.titulo}>{tituloDoPasso(atual.titulo)}</Text>
+            <Text style={[styles.texto, styles.textoLargo]}>{semViuva(atual.texto)}</Text>
+            <View style={[styles.rodape, styles.rodapeLargo]}>{rodape()}</View>
+          </View>
         </View>
-        <View style={[estiloCapa.imagem, estiloCapa.imagemLarga]}>
+        <View style={[estiloCapa.imagem, painelLargo(width, height)]}>
           <CenaQueCabe nome={atual.cena} />
         </View>
       </View>

@@ -2,39 +2,43 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { IconeMais } from './Icones';
-import { cor } from '../theme/tokens';
+import { cor, fonte } from '../theme/tokens';
 
-// O + no computador (D3, 18/12/2026): sai do canto de baixo e vai pro lado do
-// título da lista, preso a ela, como nas cinco referências que ela escolheu.
-// Em secundário (no-claro, + em no-escuro), num círculo de 36: botão no canto
-// de cima do título é discreto (pedido dela de 18/12/2026, DECISOES parte 88),
-// e o azul cheio fica só pro + que flutua no celular.
-export function MaisNoTitulo({ rotulo, aoTocar }: { rotulo: string; aoTocar: () => void }) {
+// O + da tela (parte 139): no canto direito do título, em lilás claro, no celular e
+// no computador. Até 24/12/2026 no celular ele era o círculo azul solto embaixo,
+// que agora brigaria com a barra flutuante. Com espaço, vem escrito.
+export function MaisNoTitulo({ rotulo, texto, aoTocar }: { rotulo: string; texto?: string; aoTocar: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={rotulo}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
         estilos.mais,
+        texto ? estilos.comTexto : null,
         (pressed || hovered) && estilos.maisApertado,
       ]}
       onPress={aoTocar}
     >
-      <IconeMais corTraco={cor.noEscuro} tamanho={20} />
+      <IconeMais corTraco={cor.noEscuro} tamanho={22} />
+      {texto ? <Text style={estilos.texto}>{texto}</Text> : null}
     </Pressable>
   );
 }
 
 const estilos = StyleSheet.create({
   mais: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: cor.noClaro,
+    minWidth: 48,
+    height: 48,
+    borderRadius: 16,
+    flexDirection: 'row',
+    gap: 9,
+    backgroundColor: cor.blocoLilasClaro,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  comTexto: { paddingLeft: 16, paddingRight: 20 },
   maisApertado: { backgroundColor: cor.noClaro2 },
+  texto: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
 });

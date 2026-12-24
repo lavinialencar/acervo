@@ -3,13 +3,14 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
 import { semViuva } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
 import { marcaAberta } from '../navigation/PilhaDividida';
 
 // Lista agrupada do app (DESIGN.md seção 7): a da aba Acervo (17/12/2026,
-// direção 2) e a dos Ajustes (17/12/2026, R54 e R56). Um grupo `card` raio
-// 14, fio reto de 1 px `linha` entre as linhas, o desenho de 30 px à esquerda
+// direção 2) e a dos Ajustes (17/12/2026, R54 e R56). Um grupo em lilás claro,
+// canto de 20, sem contorno (parte 139), fio entre as linhas, o desenho de 30 px à esquerda
 // do nome e o valor de agora à direita.
 //
 // O que vem na ponta direita (17/12/2026, parte 87, revisão do impeccable):
@@ -142,11 +143,9 @@ const estilos = StyleSheet.create({
   tituloTexto: { fontSize: 18, lineHeight: 22, fontFamily: fonte.titulo, color: cor.tinta },
   tituloFrase: { fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.fraco },
   grupo: {
-    marginHorizontal: 24,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    backgroundColor: cor.card,
+    marginHorizontal: MARGEM_DO_BLOCO,
+    borderRadius: 20,
+    backgroundColor: cor.blocoLilasClaro,
     overflow: 'hidden',
   },
   linha: {
@@ -158,9 +157,10 @@ const estilos = StyleSheet.create({
     paddingLeft: 14,
     paddingRight: 12,
   },
-  linhaComFio: { borderTopWidth: 1, borderTopColor: cor.linha },
-  linhaApertada: { backgroundColor: cor.fosco },
-  linhaAberta: { backgroundColor: cor.noClaro },
+  // O fio branco abre a caixa como um rasgo de papel, em vez de riscar por cima.
+  linhaComFio: { borderTopWidth: 1.5, borderTopColor: cor.papel },
+  linhaApertada: { backgroundColor: cor.noClaro2 },
+  linhaAberta: { backgroundColor: cor.papel },
   linhaTexto: { flex: 1, gap: 1 },
   linhaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
   linhaTituloPerigo: { color: cor.ambarTexto },

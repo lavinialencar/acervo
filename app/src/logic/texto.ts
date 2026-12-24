@@ -12,6 +12,17 @@ export function semViuva(texto: string): string {
   return t.slice(0, i) + ' ' + t.slice(i + 1);
 }
 
+// O mesmo, pra coluna estreita dos blocos: a última dupla só fica colada se couber
+// ("demais dependentes" não cabe em 148), e a letra diminui até a palavra mais
+// comprida entrar inteira. 0,57 é a largura média da letra das duas fontes.
+export function tituloQueCabe(texto: string, largura: number, letra: number, minima = 12): { texto: string; letra: number } {
+  const palavras = texto.trim().split(/\s+/);
+  const maior = Math.max(...palavras.flatMap((p) => p.split('-')).map((p) => p.length), 1);
+  const tamanho = Math.max(minima, Math.min(letra, Math.floor(largura / (maior * 0.57))));
+  const dupla = palavras.slice(-2).join(' ').length * tamanho * 0.57;
+  return { texto: palavras.length > 2 && dupla <= largura ? semViuva(texto) : texto.trim(), letra: tamanho };
+}
+
 // Hífen entre letras vira o hífen que não quebra (U+2011), na hora de mostrar:
 // "salário-maternidade" partia no hífen e deixava "maternidade" sozinha na
 // linha (auditoria de 21/12/2026, item 9). É o mesmo hífen da licença GPL 3.0

@@ -3,6 +3,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { usePreventRemove } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { BotaoPequeno } from '../components/BotaoPequeno';
@@ -207,6 +208,7 @@ export function LerCarteiraScreen({ route, navigation }: Props) {
           </>
         )}
       </View>
+      <EspacoDaBarra />
     </ScrollView>
   );
 }
@@ -305,7 +307,7 @@ const estilos = StyleSheet.create({
   falhas: { marginTop: 16 },
   botao: { marginTop: 20 },
   segundo: { marginTop: 10 },
-  cartao: { marginTop: 14, paddingHorizontal: 14, paddingTop: 6, paddingBottom: 8, borderRadius: 14, borderWidth: 1, borderColor: cor.linha, backgroundColor: cor.card },
+  cartao: { marginTop: 14, paddingHorizontal: 14, paddingTop: 6, paddingBottom: 8, borderRadius: raio.bloco, backgroundColor: cor.blocoLilasClaro },
   dentro: { paddingLeft: 32, gap: 4 },
   frase: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2, fontVariant: ['tabular-nums'] },
   jaTem: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },

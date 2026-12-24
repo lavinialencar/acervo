@@ -6,6 +6,7 @@ import {
   ehComputador,
   itemAtivoDaBarra,
   larguraDaLista,
+  larguraDaTela,
   limitarLarguras,
   limitesDasLarguras,
   paineisDaPilha,
@@ -164,10 +165,34 @@ describe('arranjoDaPilha', () => {
   it('muda o arranjo em 800 e em 1178, sem mudar quem é a lista e quem é o item', () => {
     const nomes = ['AcervoInicio', 'Documentos', 'Documento'];
     const em = (largura: number) => arranjoDaPilha(largura, nomes, 2);
-    expect(em(799)).toEqual({ arranjo: 'celular', lista: 1, detalhe: 2 });
-    expect(em(800)).toEqual({ arranjo: 'coluna', lista: 1, detalhe: 2 });
-    expect(em(LARGURA_COMPUTADOR - 1)).toEqual({ arranjo: 'coluna', lista: 1, detalhe: 2 });
-    expect(em(LARGURA_COMPUTADOR)).toEqual({ arranjo: 'dois', lista: 1, detalhe: 2 });
+    const quem = { lista: 1, detalhe: 2, inteira: false };
+    expect(em(799)).toEqual({ arranjo: 'celular', ...quem });
+    expect(em(800)).toEqual({ arranjo: 'coluna', ...quem });
+    expect(em(LARGURA_COMPUTADOR - 1)).toEqual({ arranjo: 'coluna', ...quem });
+    expect(em(LARGURA_COMPUTADOR)).toEqual({ arranjo: 'dois', ...quem });
+  });
+
+  it('lista em blocos fica inteira no computador até alguém tocar num bloco', () => {
+    expect(arranjoDaPilha(1440, ['CentralInicio'], 0).inteira).toBe(true);
+    expect(arranjoDaPilha(1440, ['CentralInicio', 'PendenciaDetalhe'], 1).inteira).toBe(false);
+    expect(arranjoDaPilha(1440, ['AcervoInicio', 'Prazos'], 1).inteira).toBe(true);
+    // Documentos, Pessoas e Guias continuam com o primeiro aberto ao lado.
+    expect(arranjoDaPilha(1440, ['AcervoInicio', 'Documentos'], 1).inteira).toBe(false);
+    // Sem os dois painéis não há o que dividir.
+    expect(arranjoDaPilha(1000, ['CentralInicio'], 0).inteira).toBe(false);
+  });
+});
+
+describe('larguraDaTela', () => {
+  const l = { barra: 248, lista: 420 };
+  it('desconta a barra e a outra metade', () => {
+    expect(larguraDaTela(390, l, 'celular', 'lista', false)).toBe(390);
+    expect(larguraDaTela(820, l, 'coluna', 'lista', false)).toBe(820 - BARRA_MINIMA);
+    expect(larguraDaTela(1100, l, 'coluna', 'lista', false)).toBe(760);
+    expect(larguraDaTela(1440, l, 'dois', 'lista', true)).toBe(1440 - 248);
+    expect(larguraDaTela(1440, l, 'dois', 'lista', false)).toBe(420);
+    expect(larguraDaTela(1440, l, 'dois', 'detalhe', false)).toBe(760);
+    expect(larguraDaTela(1200, l, 'dois', 'detalhe', false)).toBe(1200 - 248 - 420);
   });
 });
 

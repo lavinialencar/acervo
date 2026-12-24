@@ -61,6 +61,15 @@ export function ehLista(nome: string): boolean {
   return LISTAS.has(nome);
 }
 
+// As listas em blocos (24/12/2026, parte 139): sem nada aberto ocupam o espaço
+// todo ao lado da barra, como na imagem que ela escolheu, e ninguém abre o primeiro
+// item sozinho. Tocar num bloco divide a tela; o voltar do item devolve ela inteira.
+const LISTAS_INTEIRAS: ReadonlySet<string> = new Set(['CentralInicio', 'AcervoInicio', 'Prazos']);
+
+export function ehListaInteira(nome: string): boolean {
+  return LISTAS_INTEIRAS.has(nome);
+}
+
 // A lista do meio é a última lista até a tela de cima; o que está acima dela
 // abre à direita (só a tela de cima aparece; as do meio ficam pro voltar).
 export function paineisDaPilha(nomes: readonly string[], indice: number): { lista: number; detalhe: number | null } {
@@ -106,9 +115,26 @@ export function arranjoDaPilha(
   largura: number,
   nomes: readonly string[],
   indice: number
-): { arranjo: Arranjo; lista: number; detalhe: number | null } {
+): { arranjo: Arranjo; lista: number; detalhe: number | null; inteira: boolean } {
   const arranjo: Arranjo = ehComputador(largura) ? 'dois' : temBarraLateral(largura) ? 'coluna' : 'celular';
-  return { arranjo, ...paineisDaPilha(nomes, indice) };
+  const paineis = paineisDaPilha(nomes, indice);
+  const inteira = arranjo === 'dois' && paineis.detalhe === null && ehListaInteira(nomes[paineis.lista] ?? '');
+  return { arranjo, ...paineis, inteira };
+}
+
+// A largura que uma tela tem pra desenhar, já sem a barra lateral e a outra metade.
+export function larguraDaTela(
+  janela: number,
+  larguras: Larguras,
+  arranjo: Arranjo,
+  papel: 'lista' | 'detalhe',
+  inteira: boolean
+): number {
+  if (arranjo === 'celular') return janela;
+  if (arranjo === 'coluna') return Math.min(LARGURA_MAXIMA_CONTEUDO, janela - BARRA_MINIMA);
+  if (inteira) return janela - larguras.barra;
+  if (papel === 'lista') return larguras.lista;
+  return Math.min(LARGURA_MAXIMA_CONTEUDO, janela - larguras.barra - larguras.lista);
 }
 
 // Largura da lista do meio, quando a pessoa não escolheu outra: uns 36% do que

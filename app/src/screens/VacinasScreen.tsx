@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
@@ -174,6 +175,7 @@ export function VacinasScreen({ route }: Props) {
         </>
       ) : null}
       {pessoa.falecimento ? <Text style={[estilos.texto, estilos.respiro]}>{semViuva('Nenhuma data deste perfil avisa mais.')}</Text> : null}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }

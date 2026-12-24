@@ -25,8 +25,8 @@ const { noGuia = false } = Astro.props;
 </section>
 <style>
 /* o botão fecha a coluna do texto e a tela ocupa a direita: nada fica sozinho numa linha (item 35 do checklist). A tela
-   sai pelo pé do bloco e mostra só dias inteiros: em vez de cortar numa altura fixa (que partia um texto a 320 e 899 px),
-   os dias que não cabem saem da lista */
+   sai pelo pé do bloco e mostra só prazos inteiros: em vez de cortar numa altura fixa (que partia um texto a 320 e
+   899 px), a segunda fileira e a barra saem da tela */
 .appb{background:var(--bloco-lilas);border-radius:32px;padding:56px 56px 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 64px;align-items:center}
 .appb-txt{padding-bottom:56px}
 .appb h2{margin:0;font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height:1.02}
@@ -35,9 +35,9 @@ const { noGuia = false } = Astro.props;
 .appb-lista li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:12px;font-size:17px;font-weight:600;line-height:1.35}
 .appb-lista li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--no);margin-top:7px}
 .appb-cel{align-self:end}
-.appb-cel :global(.cel-tela > :nth-child(n+10)){display:none}
+.appb-cel :global(:is(.cb-p:nth-child(n+3),.cel-barra)){display:none}
 /* a moldura do celular em tinta, como o traço dos desenhos */
-.appb-cel :global(.cel-tela){padding-bottom:0;border:0;border-radius:36px 36px 0 0;box-shadow:0 0 0 9px var(--tinta)}
+.appb-cel :global(.cel-tela){padding-bottom:12px;border:0;border-radius:36px 36px 0 0;box-shadow:0 0 0 9px var(--tinta)}
 .appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
 @media (max-width:899px){
   .appb{grid-template-columns:minmax(0,1fr) 270px;gap:0 32px;padding:36px 32px 0}
@@ -49,25 +49,24 @@ const { noGuia = false } = Astro.props;
   .appb{grid-template-columns:minmax(0,1fr);gap:0;padding:32px 22px 0;border-radius:26px}
   .appb-txt :global(.botao){width:100%;justify-content:center}
   .appb-cel{width:min(320px,100% - 16px);justify-self:center}
-  .appb-cel :global(.cel-tela > :nth-child(n+8)){display:none}
 }
 </style>
 <script>
-  // As linhas entre os dias da tela se desenham uma vez, quando o bloco entra na tela, como no topo da página do app.
-  // O ponto de partida (32 px abaixo, sem as linhas) vem do styles/entrada.css, desde a primeira pintura. Página aberta já
+  // Os blocos da tela crescem um depois do outro, uma vez, quando a chamada entra na tela, como no topo da página do app.
+  // O ponto de partida (32 px abaixo, blocos a 94%) vem do styles/entrada.css, desde a primeira pintura. Página aberta já
   // abaixo do bloco, impressão ou menos movimento: a tela aparece pronta (--f vale 1 sem o script).
   import { gsap } from "gsap";
   import { podeAnimar, solta } from "../scripts/entrada";
   const cel = document.querySelector<HTMLElement>(".appb-cel");
   if (cel && podeAnimar() && cel.getBoundingClientRect().bottom >= 0) {
-    const linhas = [...cel.querySelectorAll<HTMLElement>(".dia")];
+    const blocos = [...cel.querySelectorAll<HTMLElement>(".dia")];
     gsap.set(cel, { y: 32 });
-    linhas.forEach((l) => l.style.setProperty("--f", "0"));
+    blocos.forEach((l) => l.style.setProperty("--f", "0"));
     let tl: gsap.core.Timeline | null = null;
     const fim = () => {
       olho.disconnect();
       window.removeEventListener("beforeprint", pronto);
-      linhas.forEach((l) => l.style.removeProperty("--f"));
+      blocos.forEach((l) => l.style.removeProperty("--f"));
       gsap.set(cel, { clearProps: "transform" });
     };
     const pronto = () => { tl?.kill(); fim(); };
@@ -75,7 +74,7 @@ const { noGuia = false } = Astro.props;
       if (!e.isIntersecting || tl) return;
       tl = gsap.timeline({ onComplete: fim });
       tl.fromTo(cel, { y: 32 }, { y: 0, duration: 0.7, ease: "power3.out" });
-      tl.fromTo(linhas, { "--f": 0 }, { "--f": 1, duration: 0.7, stagger: 0.16, ease: "power2.inOut" }, 0.2);
+      tl.fromTo(blocos, { "--f": 0 }, { "--f": 1, duration: 0.55, stagger: 0.1, ease: "back.out(1.8)" }, 0.2);
     }, { threshold: 0.2 });
     olho.observe(cel);
     window.addEventListener("beforeprint", pronto);

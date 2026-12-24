@@ -1,51 +1,80 @@
 ---
 // A tela Central do app, desenhada em HTML com dados de exemplo. Nasceu no topo da página do app e virou componente em
 // 23/12/2026, quando passou a aparecer também na chamada do fim do guia e do início (BlocoApp.astro, DECISOES parte 126).
-// Quem usa dá a largura e, se quiser, corta a altura. As linhas entre os dias valem 1 (--f); o script de cada página anima.
-import Desenho from "./Desenho.astro";
+// Em blocos desde 24/12/2026 (parte 139), como o app: o próximo prazo grande, em azul, e um bloco de cor pra cada um dos
+// outros. O dia de exemplo é 30/11/2026. Quem usa dá a largura e, se quiser, corta a altura. Cada bloco com a classe `dia`
+// cresce de 94% pra 100% quando --f vai de 0 a 1; o script de cada página anima, e sem ele --f vale 1.
+// Os ícones da barra são os do app (Phosphor Icons, licença MIT em LICENSES/phosphor-MIT.txt).
+import Cena from "./Cena.astro";
+const barra = [
+  "M224 120v96a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8v-52a4 4 0 0 0-4-4h-40a4 4 0 0 0-4 4v52a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-96a16 16 0 0 1 4.69-11.31l80-80a16 16 0 0 1 22.62 0l80 80A16 16 0 0 1 224 120",
+  "M144 192a8 8 0 0 1-8 8h-16a8 8 0 0 1 0-16h16a8 8 0 0 1 8 8M120 72h16a8 8 0 0 0 0-16h-16a8 8 0 0 0 0 16m16 48h-16a8 8 0 0 0 0 16h16a8 8 0 0 0 0-16m80-80v176a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V40a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16M56 152h144v-48H56Zm0-112v48h144V40Zm144 176v-48H56v48z",
+  "M232 48h-72a40 40 0 0 0-32 16a40 40 0 0 0-32-16H24a8 8 0 0 0-8 8v144a8 8 0 0 0 8 8h72a24 24 0 0 1 24 24a8 8 0 0 0 16 0a24 24 0 0 1 24-24h72a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8M96 192H32V64h64a24 24 0 0 1 24 24v112a39.8 39.8 0 0 0-24-8m128 0h-64a39.8 39.8 0 0 0-24 8V88a24 24 0 0 1 24-24h64Z",
+  "M72 144H32a8 8 0 0 1 0-16h35.72l13.62-20.44a8 8 0 0 1 13.32 0l25.34 38l9.34-14A8 8 0 0 1 136 128h24a8 8 0 0 1 0 16h-19.72l-13.62 20.44a8 8 0 0 1-13.32 0L88 126.42l-9.34 14A8 8 0 0 1 72 144M178 40c-20.65 0-38.73 8.88-50 23.89C116.73 48.88 98.65 40 78 40a62.07 62.07 0 0 0-62 62v2.25a8 8 0 1 0 16-.5V102a46.06 46.06 0 0 1 46-46c19.45 0 35.78 10.36 42.6 27a8 8 0 0 0 14.8 0c6.82-16.67 23.15-27 42.6-27a46.06 46.06 0 0 1 46 46c0 53.61-77.76 102.15-96 112.8c-10.83-6.31-42.63-26-66.68-52.21a8 8 0 1 0-11.8 10.82c31.17 34 72.93 56.68 74.69 57.63a8 8 0 0 0 7.58 0C136.21 228.66 240 172 240 102a62.07 62.07 0 0 0-62-62",
+  "M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m109.94-52.79a8 8 0 0 0-3.89-5.4l-29.83-17l-.12-33.62a8 8 0 0 0-2.83-6.08a111.9 111.9 0 0 0-36.72-20.67a8 8 0 0 0-6.46.59L128 41.85L97.88 25a8 8 0 0 0-6.47-.6a112.1 112.1 0 0 0-36.68 20.75a8 8 0 0 0-2.83 6.07l-.15 33.65l-29.83 17a8 8 0 0 0-3.89 5.4a106.5 106.5 0 0 0 0 41.56a8 8 0 0 0 3.89 5.4l29.83 17l.12 33.62a8 8 0 0 0 2.83 6.08a111.9 111.9 0 0 0 36.72 20.67a8 8 0 0 0 6.46-.59L128 214.15L158.12 231a7.9 7.9 0 0 0 3.9 1a8.1 8.1 0 0 0 2.57-.42a112.1 112.1 0 0 0 36.68-20.73a8 8 0 0 0 2.83-6.07l.15-33.65l29.83-17a8 8 0 0 0 3.89-5.4a106.5 106.5 0 0 0-.03-41.52m-15 34.91l-28.57 16.25a8 8 0 0 0-3 3c-.58 1-1.19 2.06-1.81 3.06a7.94 7.94 0 0 0-1.22 4.21l-.15 32.25a95.9 95.9 0 0 1-25.37 14.3L134 199.13a8 8 0 0 0-3.91-1h-3.83a8.1 8.1 0 0 0-4.1 1l-28.84 16.1A96 96 0 0 1 67.88 201l-.11-32.2a8 8 0 0 0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.1 8.1 0 0 0-3-3.06l-28.6-16.29a90.5 90.5 0 0 1 0-28.26l28.52-16.28a8 8 0 0 0 3-3c.58-1 1.19-2.06 1.81-3.06a7.94 7.94 0 0 0 1.22-4.21l.15-32.25a95.9 95.9 0 0 1 25.37-14.3L122 56.87a8 8 0 0 0 4.1 1h3.64a8.1 8.1 0 0 0 4.1-1l28.84-16.1A96 96 0 0 1 188.12 55l.11 32.2a8 8 0 0 0 1.22 4.22c.62 1 1.23 2 1.8 3.06a8.1 8.1 0 0 0 3 3.06l28.6 16.29a90.5 90.5 0 0 1 .05 28.29Z",
+];
+const outros = [
+  { n: "Teste do pezinho", t: "há 6 dias", d: "passou em 24/11", s: "recomendação", c: "amarelo" },
+  { n: "CNH", t: "15 dias", d: "vence em 15/12/2026", c: "verde" },
+  { n: "Incluir no plano de saúde", t: "19 dias", d: "até 19/12/2026", s: "prazo da lei", c: "rosa" },
+  { n: "RG do Rafael", t: "4 meses", d: "vence em 12/04/2027", c: "lilas" },
+];
 ---
 <div class="cel-tela">
-  <p class="cel-k">Segunda, 30 de novembro</p>
-  <p class="cel-t">Central</p>
-  <p class="cel-s">4 coisas pra resolver, 1 prazo já passou</p>
-  <p class="grupo-t">Passou do prazo</p>
-  <div class="dia ultimo"><span class="dn"><b class="num">24</b><span>ter</span><span>nov</span></span><span class="nd"><Desenho nome="berco" /></span><span class="dc"><b class="cola">Teste do pezinho</b><span class="atraso">Passou há 6 dias, em 24/11/2026</span><span class="selo pratica">recomendação</span></span></div>
-  <p class="grupo-t">Esta semana</p>
-  <div class="dia ultimo"><span class="dn"><b class="num">04</b><span>sex</span></span><span class="nd"><Desenho nome="berco" /></span><span class="dc"><b class="cola">Registrar no cartório</b><span class="selo legal">prazo da lei</span></span></div>
-  <p class="grupo-t">Mais pra frente</p>
-  <div class="dia"><span class="dn"><b class="num">15</b><span>ter</span><span>dez</span></span><span class="nd"><Desenho nome="carro" /></span><span class="dc"><b class="cola">CNH vence</b><span class="dd">Documento guardado no Acervo</span></span></div>
-  <div class="dia ultimo"><span class="dn"><b class="num">19</b><span>sáb</span><span>dez</span></span><span class="nd"><Desenho nome="berco" /></span><span class="dc"><b class="cola">Incluir no plano de saúde</b><span class="selo legal">prazo da lei</span></span></div>
-  <span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+  <div class="cel-cab"><p class="cel-t">Central</p><span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
+  <div class="dia cb-grande">
+    <span class="cb-n">Registrar o bebê no&nbsp;cartório</span>
+    <b class="cb-t num">4 dias</b>
+    <span class="cb-d num">até 04/12/2026</span>
+    <span class="cb-s">prazo da lei</span>
+    <Cena nome="bicho" cor="var(--bloco-amarelo)" class="cb-cena" />
+  </div>
+  <div class="cb-grade">
+    {outros.map((o) => (
+      <div class={`dia cb-p cb-${o.c}`}><span class="cb-n">{o.n}</span><b class="cb-t num">{o.t}</b><span class="cb-d num">{o.d}</span>{o.s && <span class="cb-s">{o.s}</span>}</div>
+    ))}
+  </div>
+  <div class="cel-barra">
+    {barra.map((d, i) => <span class:list={["cb-i", i === 0 && "aberta"]}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d={d} /></svg>{i === 0 && "Central"}</span>)}
+  </div>
 </div>
 <style>
-.cel-tela{position:relative;background:var(--papel);border-radius:36px;padding:28px 18px 78px;box-shadow:0 0 0 9px var(--tinta)}
-.cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
-.cel-t{font-family:var(--ft);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
-.cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 14px}
-.cel-mais{position:absolute;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--no);display:grid;place-items:center}
-.cel-mais svg{width:24px;height:24px}
-/* Central da direção 2 (17/12/2026, DECISOES parte 85): sem o cartão do próximo prazo, a linha do tempo do app.
-   A data à direita da sua coluna (número em 22 px, dia da semana e mês embaixo), o nó redondo com o desenho do
-   assunto e o título do grupo em caixa normal */
-.grupo-t{margin:14px 0 8px;font-family:var(--ft);font-weight:600;font-size:15px;line-height:1.2;color:var(--tinta)}
-.dia{display:grid;grid-template-columns:34px 32px minmax(0,1fr);gap:8px;padding:0 0 12px}
-/* o fio reto entre os nós do mesmo grupo mora num ::after, pra se desenhar na entrada (--f, de 0 a 1, pelo script);
-   sem script, na impressão e com menos movimento ele fica inteiro. O último do grupo não tem fio */
-.cel-tela .dia{position:relative}
-.cel-tela .dia::after{content:"";position:absolute;left:58px;top:16px;bottom:-16px;width:1px;background:var(--no);transform:scaleY(var(--f,1));transform-origin:center top}
-.cel-tela .dia.ultimo::after{display:none}
-.dn{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
-.dn b{font-family:var(--ft);font-weight:600;font-size:22px;line-height:1.05}
-.dn span{font-size:11px;font-weight:600;line-height:1.3;color:var(--fraco)}
-.nd{position:relative;z-index:1;width:32px;height:32px;border:1px solid var(--linha);border-radius:50%;background:var(--papel);display:grid;place-items:center}
-.nd svg{width:24px;height:24px}
-.dc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;padding-top:4px}
-.dc b{font-size:14.5px;line-height:1.3}
-.dd{font-size:12px;color:var(--fraco)}
-.atraso{font-size:12.5px;font-weight:600;color:var(--tinta)}
-.cel-tela .selo{font-size:11px}
+.cel-tela{position:relative;container-type:inline-size;background:var(--papel);border-radius:36px;padding:22px 12px 12px;box-shadow:0 0 0 9px var(--tinta)}
+.cel-cab{display:flex;align-items:center;justify-content:space-between;margin:0 6px 12px}
+.cel-t{margin:0;font-family:var(--ft);font-weight:700;font-size:28px;letter-spacing:-.025em;line-height:1.1}
+.cel-mais{width:40px;height:40px;border-radius:14px;background:var(--bloco-lilas-claro);color:var(--no-escuro);display:grid;place-items:center}
+.cel-mais svg{width:20px;height:20px}
+.cel-tela .dia{transform:scale(calc(.94 + .06 * var(--f,1)))}
+.cb-grande{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:196px;padding:15px 16px;border-radius:24px;background:var(--no);color:#fff;overflow:hidden}
+.cb-grande .cb-n{width:58%;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.3}
+.cb-grande .cb-t{font-size:40px;letter-spacing:-.03em;line-height:1.08;margin:3px 0 auto}
+.cb-grande :global(.cb-cena){position:absolute;right:-2px;bottom:-2px;width:53%;height:auto}
+.cb-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.cb-p{display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:12px 13px;border-radius:22px;color:var(--tinta)}
+.cb-n{font-family:var(--ft);font-weight:600;font-size:14.5px;line-height:1.25}
+.cb-t{font-family:var(--ft);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-top:auto}
+.cb-d,.cb-s{font-size:11.5px;line-height:1.4}
+.cb-p .cb-d{font-size:11px;letter-spacing:-.01em}
+.cb-s{font-weight:600}
+.cb-amarelo{background:var(--bloco-amarelo)}
+.cb-verde{background:var(--bloco-verde)}
+.cb-rosa{background:var(--bloco-rosa)}
+.cb-lilas{background:var(--bloco-lilas)}
+.cel-barra{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px;border-radius:24px;background:var(--papel);box-shadow:0 5px 18px rgba(21,23,28,.14),0 1px 3px rgba(21,23,28,.08)}
+.cb-i{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;height:40px;font-size:12.5px;font-weight:600;color:var(--tinta)}
+.cb-i svg{width:20px;height:20px;flex:none}
+.cb-i.aberta{flex:none;padding:0 13px;border-radius:17px;background:var(--no);color:#fff}
+/* celular de exemplo em tela de 320: a letra acompanha a coluna */
+@container (max-width:260px){
+  .cb-p{padding:11px 9px}
+  .cb-p :is(.cb-d,.cb-s){font-size:10.5px}
+  .cb-grande .cb-n{width:66%;font-size:12.5px}
+  .cb-p .cb-n{font-size:13px}
+  .cb-p .cb-t{font-size:17px}
+  .cb-grande .cb-t{font-size:34px}
+}
 @media print{
-  .cel-tela .dia::after{transform:none!important}
+  .cel-tela .dia{transform:none!important}
   .cel-mais{opacity:1!important;visibility:visible!important;transform:none!important}
 }
 </style>
