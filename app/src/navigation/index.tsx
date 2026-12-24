@@ -16,6 +16,7 @@ import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
 import { PendenciaDetalheScreen } from '../screens/PendenciaDetalheScreen';
 import { DocumentosScreen } from '../screens/DocumentosScreen';
 import { DocumentoScreen } from '../screens/DocumentoScreen';
+import { ImportarVariosScreen } from '../screens/ImportarVariosScreen';
 import { OQueAconteceuScreen } from '../screens/OQueAconteceuScreen';
 import { MarcarEventoScreen } from '../screens/MarcarEventoScreen';
 import { PessoasScreen } from '../screens/PessoasScreen';
@@ -111,6 +112,7 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="AcervoInicio" component={AcervoScreen} options={semCabecalho} />
       <PilhaAcervo.Screen name="Documentos" component={DocumentosScreen} />
       <PilhaAcervo.Screen name="Documento" component={DocumentoScreen} />
+      <PilhaAcervo.Screen name="ImportarVarios" component={ImportarVariosScreen} />
       <PilhaAcervo.Screen name="Prazos" component={CentralScreen} />
       <PilhaAcervo.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
       <PilhaAcervo.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />

@@ -22,6 +22,8 @@ const UM_MINUTO = 60_000;
 
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const listaDe = (sw) => JSON.parse(sw.match(/ARQUIVOS = (\[[\s\S]*?\]);/)[1]);
+// Os leitores de PDF e de foto (DECISOES parte 132). A versão que os trouxe é de 24/12/2026: antes dela, nenhum.
+const leitoresDe = (sw) => JSON.parse(sw.match(/DA_LEITURA = (\[[\s\S]*?\]);/)?.[1] ?? '[]');
 // O contador de aberturas trata HeadlessChrome como robô: a publicação não entra no número de uso.
 const pede = (caminho) =>
   fetch(NO_AR + caminho.split('/').map(encodeURIComponent).join('/'), { headers: { 'user-agent': 'HeadlessChrome publicar' }, cache: 'no-store' });
@@ -54,9 +56,9 @@ async function ateFirmar(nome, certo) {
 }
 
 const swNovo = readFileSync(join(dist, 'sw.js'), 'utf8');
-const novos = listaDe(swNovo);
+const novos = [...listaDe(swNovo), ...leitoresDe(swNovo)];
 const [paginaNoAr, swNoAr] = (await Promise.all([baixar('/'), baixar('/sw.js')])).map(String);
-const noAr = listaDe(swNoAr);
+const noAr = [...listaDe(swNoAr), ...leitoresDe(swNoAr)];
 const codigoNoAr = noAr.find((c) => /\/index-[^/]+\.js$/.test(c));
 if (!paginaNoAr.includes(codigoNoAr)) throw new Error('A página e o sw.js no ar são de versões diferentes: outra publicação está chegando. Espere uns minutos.');
 

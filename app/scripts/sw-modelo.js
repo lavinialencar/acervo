@@ -14,10 +14,15 @@
 // 2. O resto vem da cópia primeiro. O nome do arquivo de código muda a cada versão, então a cópia nunca fica velha.
 // 3. A versão nova é guardada inteira ou não é guardada, e só passa a valer com todas as abas do Acervo fechadas: a
 //    página e o código que abrem sem internet são sempre da mesma versão.
+// 4. Os leitores de PDF e de foto (DECISOES parte 132) não vêm na cópia de saída: cada arquivo deles é guardado na
+//    primeira vez que a pessoa importa, numa cópia à parte, que não se perde quando o app muda de versão.
 const VERSAO = '__VERSAO__';
 const ARQUIVOS = ['__ARQUIVOS__'];
+const DA_LEITURA = ['__LEITURA__'];
 const PREFIXO = 'acervo-app-';
 const CACHE = PREFIXO + VERSAO;
+const PREFIXO_DA_LEITURA = 'acervo-leitura-';
+const CACHE_DA_LEITURA = PREFIXO_DA_LEITURA + '__PASTA_DA_LEITURA__';
 const ESPERA_DA_PAGINA = 4000;
 
 // A Cloudflare redireciona endereço com @ pra versão %40, e uma resposta redirecionada não entra na cópia. O pedido já
@@ -51,11 +56,22 @@ async function guardarTudo() {
 
 async function apagarVersoesAntigas() {
   const nomes = await caches.keys();
-  await Promise.all(nomes.filter((n) => n.startsWith(PREFIXO) && n !== CACHE).map((n) => caches.delete(n)));
+  const velha = (n) => (n.startsWith(PREFIXO) && n !== CACHE) || (n.startsWith(PREFIXO_DA_LEITURA) && n !== CACHE_DA_LEITURA);
+  await Promise.all(nomes.filter(velha).map((n) => caches.delete(n)));
 }
 
 async function guardado(caminho) {
   return (await caches.open(CACHE)).match(caminho, { ignoreVary: true });
+}
+
+async function leitor(pedido, caminho) {
+  const cache = await caches.open(CACHE_DA_LEITURA);
+  const copia = await cache.match(caminho, { ignoreVary: true });
+  if (copia) return copia;
+  const r = await fetch(pedido);
+  // Sem espaço pra guardar, a leitura segue: só não vai valer sem internet.
+  if (r.ok && !r.redirected && r.status === 200) await cache.put(caminho, r.clone()).catch(() => {});
+  return r;
 }
 
 async function pagina(pedido) {
@@ -89,5 +105,7 @@ self.addEventListener('fetch', (evento) => {
     evento.respondWith(pagina(request));
   } else if (url.pathname !== '/' && ARQUIVOS.includes(url.pathname)) {
     evento.respondWith(guardado(url.pathname).then((copia) => copia || fetch(request)));
+  } else if (DA_LEITURA.includes(url.pathname)) {
+    evento.respondWith(leitor(request, url.pathname));
   }
 });

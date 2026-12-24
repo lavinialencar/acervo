@@ -5,7 +5,16 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Desenho } from './Desenhos';
 import { NomeDesenho } from './desenhosGerados';
-import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte } from '../theme/tokens';
+import {
+  botaoApertado,
+  botaoNeutro,
+  botaoNeutroApertado,
+  botaoNeutroTexto,
+  botaoPadrao,
+  botaoPadraoTexto,
+  cor,
+  fonte,
+} from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 
 // Tela vazia (DESIGN.md seção 7, 30/11/2026): desenho grande (cerca de 190
@@ -18,6 +27,7 @@ export function TelaVazia({
   frase,
   acao,
   aoTocar,
+  segunda,
   tamanhoDesenho = 190,
 }: {
   desenho: NomeDesenho;
@@ -25,6 +35,8 @@ export function TelaVazia({
   frase: string;
   acao?: string;
   aoTocar?: () => void;
+  // Outro caminho pro mesmo lugar, um degrau abaixo (botão neutro).
+  segunda?: { acao: string; aoTocar: () => void };
   // Menor onde a tela já tem cabeçalho e atalhos em cima (Central).
   tamanhoDesenho?: number;
 }) {
@@ -44,6 +56,15 @@ export function TelaVazia({
           <Text style={estilos.botaoTexto}>{acao}</Text>
         </Pressable>
       ) : null}
+      {segunda ? (
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => [estilos.segunda, pressed && botaoNeutroApertado]}
+          onPress={segunda.aoTocar}
+        >
+          <Text style={botaoNeutroTexto}>{segunda.acao}</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -58,4 +79,5 @@ const estilos = StyleSheet.create({
   frase: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2 },
   botao: { ...botaoPadrao, alignSelf: 'stretch', marginTop: 6 },
   botaoTexto: botaoPadraoTexto,
+  segunda: { ...botaoNeutro, alignSelf: 'stretch' },
 });

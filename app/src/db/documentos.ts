@@ -227,6 +227,46 @@ export async function apagarDocumento(id: string): Promise<void> {
   await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'documento'", [id]);
 }
 
+// Importar vários de uma vez (24/12/2026, DECISOES parte 132). Cada arquivo é lido na vez dele, porque 20 fotos juntas
+// não cabem na memória do navegador do celular. Se um falhar no meio, os que já entraram saem: ou o lote inteiro fica
+// guardado, ou nada. Devolve os ids, pro "Desfazer".
+export async function guardarVarios(
+  lote: { dados: DadosDocumento; arquivos: { nome: string; mime: string; ler: () => Promise<Uint8Array> }[] }[],
+  aoGuardar?: (feitos: number) => void
+): Promise<string[]> {
+  const ids: string[] = [];
+  try {
+    for (const { dados, arquivos } of lote) {
+      aoGuardar?.(ids.length);
+      const id = await salvarDocumento(dados);
+      ids.push(id);
+      for (const a of arquivos) await anexarArquivo(id, { nome: a.nome, mime: a.mime, bytes: await a.ler() });
+    }
+    return ids;
+  } catch (e) {
+    await apagarVarios(ids);
+    throw e;
+  }
+}
+
+export async function apagarVarios(ids: string[]): Promise<void> {
+  for (const id of ids) await apagarDocumento(id);
+}
+
+// O nome do documento que já guarda este mesmo arquivo, byte a byte; nulo se nenhum. O tamanho corta quase todos antes
+// de ler o conteúdo.
+export async function documentoComArquivoIgual(bytes: Uint8Array): Promise<string | null> {
+  const db = await getDb();
+  const mesmos = await db.getAllAsync<{ id: string; no_id: string }>('SELECT id, no_id FROM arquivos WHERE tamanho = ?', [bytes.length]);
+  for (const { id, no_id } of mesmos) {
+    const guardado = await lerArquivo(id);
+    if (!guardado || guardado.bytes.some((b, i) => b !== bytes[i])) continue;
+    const doc = await buscarDocumento(no_id);
+    if (doc) return doc.nome;
+  }
+  return null;
+}
+
 // Cópia de segurança (Ajustes > Exportar / Importar, 29/11/2026): grava um
 // documento vindo de uma cópia, com o mesmo id e as mesmas datas. Só
 // sobrescreve se a cópia for mais nova (mesma regra do sync); os arquivos do
