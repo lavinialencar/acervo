@@ -312,6 +312,8 @@ function BlocoGrande({ titulo, tempo, data, selo, dono, rotulo, aberto, aoTocar,
 // Sem nada marcado, o bloco grande explica e já é o botão.
 function SemPrazo({ medidas, aoTocar }: { medidas: MedidasDosBlocos; aoTocar: () => void }) {
   const largo = medidas.colunas === 3;
+  // Coluna mais estreita que a palavra partia "pendente" no meio (tablet deitado).
+  const { texto, letra } = tituloQueCabe('Nada pendente.', largo ? (medidas.largura - 50) * 0.46 : (medidas.largura - 36) * 0.62, largo ? 44 : 28);
   return (
     <Bloco
       fundo="no"
@@ -321,7 +323,7 @@ function SemPrazo({ medidas, aoTocar }: { medidas: MedidasDosBlocos; aoTocar: ()
     >
       <PessoaNoBloco nome="bicho" medidas={medidas} />
       <View style={[estilos.grande, largo && estilos.grandeLargo]}>
-        <Text style={[tituloDoBloco, estilos.branco, largo ? estilos.vazioTituloLargo : estilos.vazioTitulo]}>Nada pendente.</Text>
+        <Text style={[tituloDoBloco, estilos.branco, largo ? estilos.vazioTituloLargo : estilos.vazioTitulo, { fontSize: letra, lineHeight: Math.round(letra * 1.12) }]}>{texto}</Text>
         <View style={estilos.cresce} />
         <Text style={[estilos.vazioFrase, largo && estilos.vazioFraseLarga]}>
           {semViuva('Marque o que aconteceu e os prazos aparecem aqui, com a data de cada um.')}
@@ -415,8 +417,8 @@ const estilos = StyleSheet.create({
   grandeTituloLargo: { fontSize: 18, lineHeight: 24 },
   pessoa: { position: 'absolute', right: -4, bottom: -2 },
   pessoaLarga: { right: 14 },
-  vazioTitulo: { fontSize: 28, lineHeight: 32, width: '62%' },
-  vazioTituloLargo: { fontSize: 44, lineHeight: 48, width: '46%', letterSpacing: -1 },
+  vazioTitulo: { width: '62%' },
+  vazioTituloLargo: { width: '46%', letterSpacing: -1 },
   vazioFrase: { width: '46%', fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.papel },
   vazioFraseLarga: { width: '38%', fontSize: 16, lineHeight: 23 },
 
