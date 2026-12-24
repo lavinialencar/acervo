@@ -400,7 +400,7 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
       <Text style={estilos.titulo} accessibilityRole="header">
         {criando ? nomeDaTela.novo : semViuva(guardado?.nome ?? nomeDaTela.um)}
       </Text>
-      <Text style={estilos.subtitulo}>{criando ? pessoa.nome : semViuva(`${pessoa.nome}. Toque numa resposta pra mudar só ela.`)}</Text>
+      <Text style={estilos.subtitulo}>{semViuva(criando ? pessoa.nome : `${pessoa.nome}. Toque numa resposta pra mudar só ela.`)}</Text>
       {pergunta ? (
         perguntaAberta(pergunta)
       ) : guardado ? (

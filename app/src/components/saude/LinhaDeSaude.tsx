@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { fraseDoRegistro, type RegistroSaude } from '../../logic/saude';
+import { fraseDoArquivado, fraseDoRegistro, type RegistroSaude } from '../../logic/saude';
 import { semViuva } from '../../logic/texto';
 import { dataBr } from '../../logic/validadeDocumento';
 import { cor, fonte } from '../../theme/tokens';
@@ -21,7 +21,7 @@ export function LinhaDeSaude({
   semProxima?: boolean;
   aoTocar: () => void;
 }) {
-  const frase = fraseDoRegistro(registro);
+  const frase = registro.arquivadoEm ? fraseDoArquivado(registro) : fraseDoRegistro(registro);
   const etiqueta = [registro.lote && `Lote ${registro.lote}`, registro.marca].filter(Boolean).join(', ');
   const receita = registro.tipo === 'remedio' ? registro.comoToma : null;
   return (

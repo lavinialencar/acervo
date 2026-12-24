@@ -111,7 +111,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
       <Text style={styles.titulo}>{semViuva(pendencia.titulo)}</Text>
       {dose ? null : <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />}
       <Text style={styles.data}>
-        {dose ? textoDaProxima(pendencia.data_vencimento) : comMaiuscula(situacaoPrazo(pendencia.data_vencimento).texto)}
+        {dose ? semViuva(textoDaProxima(pendencia.data_vencimento)) : comMaiuscula(situacaoPrazo(pendencia.data_vencimento).texto)}
       </Text>
 
       {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
@@ -125,7 +125,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
           onPress={() => navigation.navigate('Acervo', { screen: 'Pessoa', params: { id: dono.id }, initial: false })}
         >
           <Text style={styles.cartaoGuiaRotulo}>De quem é</Text>
-          <Text style={styles.cartaoGuiaTexto}>{dono.nome}</Text>
+          <Text style={styles.cartaoGuiaTexto}>{semViuva(dono.nome)}</Text>
         </Pressable>
       ) : null}
 

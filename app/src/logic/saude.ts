@@ -300,12 +300,21 @@ const junta = (partes: (string | null | false)[]) => {
 };
 
 // A linha de baixo de cada registro, na lista da ficha.
+const TIPO_NA_LISTA: Record<TipoSaude, string> = { condicao: 'Condição', alergia: 'Alergia', remedio: 'Remédio', vacina: 'Vacina', cirurgia: 'Cirurgia' };
+
+// Nos arquivados, tudo junto na mesma lista, a frase começa dizendo o que é.
+export function fraseDoArquivado(r: RegistroSaude): string {
+  const tipo = (r.tipo === 'alergia' && rotuloDe(TIPOS_DE_REACAO, r.reacaoDe)) || TIPO_NA_LISTA[r.tipo];
+  const frase = fraseDoRegistro(r);
+  return frase ? `${tipo}. ${frase}` : tipo;
+}
+
 export function fraseDoRegistro(r: RegistroSaude): string {
   switch (r.tipo) {
     case 'condicao':
       return junta([rotuloDe(SITUACOES, r.situacao)?.toLowerCase() ?? null, r.data ? `diagnóstico em ${dataIncompletaBr(r.data)}` : null, r.quem]);
     case 'alergia':
-      return junta([rotuloDe(TIPOS_DE_REACAO, r.reacaoDe)?.toLowerCase() ?? null, r.reacao, quando(r)]);
+      return junta([r.reacao, quando(r)]);
     case 'remedio':
       return junta([
         rotuloDe(TOMA_OU_PAROU, r.toma)?.toLowerCase() ?? null,

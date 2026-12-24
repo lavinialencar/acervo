@@ -20,6 +20,7 @@ import {
   ehDeSaude,
   fraseDaFicha,
   fraseDasVacinas,
+  fraseDoArquivado,
   fraseDoRegistro,
   idDaProxima,
   doseDaProxima,
@@ -122,6 +123,9 @@ describe('listas e frases', () => {
     expect(fraseDoRegistro(reg('vacina', { dose: '2ª dose', data: '2026-01-10', local: 'Posto Central' }))).toBe('2ª dose, 10/01/2026, Posto Central');
     expect(fraseDoRegistro(reg('vacina', { categoria: 'vermifugo', naoSeiData: true }))).toBe('Vermífugo, sem saber a data');
     expect(fraseDoRegistro(reg('condicao', {}))).toBe('');
+    expect(fraseDoRegistro(reg('alergia', { reacaoDe: 'alergia', reacao: 'Mancha no braço' }))).toBe('Mancha no braço');
+    expect(fraseDoArquivado(reg('alergia', { reacaoDe: 'nao-caiu-bem' }))).toBe('Não caiu bem');
+    expect(fraseDoArquivado(reg('cirurgia', { data: '2015' }))).toBe('Cirurgia. 2015');
     expect(fraseDasVacinas([], [], false)).toBe('A foto da carteira e as doses');
     expect(fraseDasVacinas([reg('vacina', { data: '2026-01-10' })], ['2027-02-01', '2027-01-10'], true)).toBe('Próxima data anotada: 10/01/2027');
     expect(fraseDaFicha([reg('condicao', {}), reg('alergia', { reacaoDe: 'nao-caiu-bem' }), reg('remedio', { toma: 'parou' })])).toBe(

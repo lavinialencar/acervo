@@ -235,7 +235,7 @@ function CartaoDaDose({
       <View style={estilos.dentro}>
         <Text style={estilos.frase}>{semViuva(fraseDaDoseLida(dose))}</Text>
         {dose.jaTem ? <Text style={estilos.jaTem}>Já está nas suas doses</Text> : null}
-        <Text style={estilos.linhaDoPapel}>{`No papel: ${dose.linha}`}</Text>
+        <Text style={estilos.linhaDoPapel}>{semViuva(`No papel: ${dose.linha}`)}</Text>
         {aberta ? <Corrigir dose={dose} faltaNome={faltaNome} computador={computador} aoMudar={aoMudar} /> : null}
         <BotaoPequeno rotulo={aberta ? 'Pronto' : 'Corrigir'} accessibilityLabel={`${aberta ? 'Pronto' : 'Corrigir'}: ${nome}`} aoTocar={aoAbrir} />
       </View>
@@ -310,7 +310,8 @@ const estilos = StyleSheet.create({
   frase: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2, fontVariant: ['tabular-nums'] },
   jaTem: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   linhaDoPapel: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco },
-  corrigir: { gap: 14, paddingTop: 10, paddingBottom: 6 },
+  // Na largura do cartão: com o recuo da caixinha, o ano sai pra fora em tela de 320.
+  corrigir: { gap: 14, marginLeft: -32, paddingTop: 10, paddingBottom: 6 },
   campo: { gap: 8 },
   rotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   falta: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.ambarTexto },

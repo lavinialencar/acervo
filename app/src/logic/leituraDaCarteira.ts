@@ -51,7 +51,8 @@ export async function lerCarteira(leitura: RascunhoAberto<LeituraDaCarteira>, pe
   const leitor = abrirLeitor();
   leitura.mudar({ ...LEITURA_NOVA, fase: 'lendo', leitor });
   const [documentos, registros] = await Promise.all([listarDocumentos(), listarSaude(pessoaId, { comArquivados: true })]);
-  const arquivos = arquivosDaCarteira(carteirasDe(documentos, pessoaId));
+  // O PDF vem antes: a letra dele é exata, e a mesma dose lida de novo na foto não entra.
+  const arquivos = arquivosDaCarteira(carteirasDe(documentos, pessoaId)).sort((a, b) => Number(ehPdf(b)) - Number(ehPdf(a)));
   const doses: DoseNaConferencia[] = [];
   const falhas: string[] = [];
   let semLeitor = false;
