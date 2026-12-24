@@ -18,12 +18,26 @@ type PropsDesenho = {
   corTraco?: string;
   // Troca a cor da parte pintada (o cartão de documento usa a da família).
   corNo?: string;
+  // Pinta de branco o lado de dentro, pra ir em cima de um bloco de cor.
+  corpo?: boolean;
 };
 
-export function Desenho({ nome, tamanho = 190, corTraco = cor.tinta, corNo = cor.no }: PropsDesenho) {
-  const { tinta, cor: pintado, regra } = DESENHOS[nome];
+export function Desenho({ nome, tamanho = 190, corTraco = cor.tinta, corNo = cor.no, corpo = false }: PropsDesenho) {
   return (
     <Svg width={tamanho} height={tamanho} viewBox="0 0 24 24">
+      <TracosDoDesenho nome={nome} corTraco={corTraco} corNo={corNo} corpo={corpo} />
+    </Svg>
+  );
+}
+
+// Os caminhos do ícone sem o Svg em volta, pra entrar dentro de outra arte (a
+// estante da abertura). `corpo` pinta de branco o lado de dentro: em cima de um
+// bloco de cor o objeto precisa ser branco, senão a cor passa por ele.
+export function TracosDoDesenho({ nome, corTraco = cor.tinta, corNo = cor.no, corpo = false }: Omit<PropsDesenho, 'tamanho'>) {
+  const { tinta, cor: pintado, regra, papel } = DESENHOS[nome];
+  return (
+    <>
+      {corpo && papel ? <Path d={papel} fill={cor.papel} fillRule="evenodd" /> : null}
       <G fill={corTraco} fillRule={regra}>
         {tinta.map((d, i) => (
           <Path key={i} d={d} fillRule={regra} />
@@ -34,14 +48,17 @@ export function Desenho({ nome, tamanho = 190, corTraco = cor.tinta, corNo = cor
           <Path key={i} d={d} fillRule={regra} />
         ))}
       </G>
-    </Svg>
+    </>
   );
 }
 
-// Cena com gente (parte 136): só onde a tela está vazia ou explica alguma
-// coisa, uma por tela. Cabe em `largura` por `altura` sem distorcer.
-export function Cena({ nome, largura, altura }: { nome: NomeCena; largura: number; altura: number }) {
-  const { caixa, tinta, cor: pintado, folhas = [] } = CENAS[nome];
+type PropsCena = { nome: NomeCena; largura: number; altura: number; corNo?: string };
+
+// Cena com gente (parte 136): onde a tela está vazia ou explica alguma coisa e,
+// desde a parte 138, dentro dos blocos de cor. O corpo é branco (`papel`), então
+// ela vale em cima de qualquer fundo. Cabe em `largura` por `altura` sem distorcer.
+export function Cena({ nome, largura, altura, corNo }: PropsCena) {
+  const { caixa } = CENAS[nome];
   const escala = Math.min(largura / caixa[0], altura / caixa[1]);
   return (
     <Svg
@@ -49,13 +66,31 @@ export function Cena({ nome, largura, altura }: { nome: NomeCena; largura: numbe
       height={Math.round(caixa[1] * escala)}
       viewBox={`0 0 ${caixa[0]} ${caixa[1]}`}
     >
-      {pintado.map((d, i) => (
-        <Path key={`c${i}`} d={d} fill={cor.no} fillRule="evenodd" />
-      ))}
-      {[...tinta, ...folhas].map((d, i) => (
-        <Path key={`t${i}`} d={d} fill={cor.tinta} fillRule="evenodd" />
-      ))}
+      <TracosDaCena nome={nome} corNo={corNo} />
     </Svg>
+  );
+}
+
+// Cada folha de papel solta é um par: o branco dela e o traço dela.
+export function TracosDaCena({ nome, corNo = cor.no }: { nome: NomeCena; corNo?: string }) {
+  const { papel = [], tinta, cor: pintado, folhas = [] } = CENAS[nome];
+  const camadas: [string[], string][] = [
+    [papel, cor.papel],
+    [pintado, corNo],
+    [tinta, cor.tinta],
+  ];
+  return (
+    <>
+      {camadas.map(([caminhos, tom], c) =>
+        caminhos.map((d, i) => <Path key={`${c}.${i}`} d={d} fill={tom} fillRule="evenodd" />)
+      )}
+      {folhas.map(([branco, traco], i) => (
+        <G key={`f${i}`}>
+          <Path d={branco} fill={cor.papel} fillRule="evenodd" />
+          <Path d={traco} fill={cor.tinta} fillRule="evenodd" />
+        </G>
+      ))}
+    </>
   );
 }
 

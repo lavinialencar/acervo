@@ -1528,6 +1528,23 @@ Pedido dela, com o print do menu do computador: "este ícone da barra aqui preci
 4. **Ajustes virou engrenagem**, no lugar dos controles deslizantes: é a forma que todo mundo já lê como ajustes.
 5. **Uma cor só na barra:** cinza, e azul escuro no item aberto. O azul dentro de cada desenho disputava com a marca de "você está aqui".
 
+## 24/12/2026, parte 138: blocos de cor, com a pessoa dentro
+
+**Pedido dela.** Trazer pro site e pro app a interface do quadro de referência (a de blocos), e não só o traço do desenho. De uma prancha com três interfaces, seis aberturas de app e seis pessoas pra home, ela escolheu: os **blocos** ("gostei muito do blocos"), "Escolha o momento" do jeito que estava no computador e no celular, a Central em blocos, a **estante da vida** na abertura do app e a pessoa **em órbita** no topo da home. Uma mudança: "no topo [...] eu ia tirar esse fundo azul e deixar branco ainda".
+
+**O que mudou no site.**
+1. **Cor por assunto, numa tabela só** (`design/tokens.json`, `tema`): família amarelo, trabalho azul, casa rosa, documentos lilás, carro verde, consumo lilás claro, luto cinza, prazos azul-escuro. A home, a categoria, o topo do guia, a tabela de prazos e os ícones das listas leem dali.
+2. **Home:** topo branco com a pessoa em órbita e as folhas chegando; "Escolha o momento" em blocos; os números, o "Tenho direito?" e a chamada do app sem contorno, em bloco de cor.
+3. **Guia e categoria:** o cabeçalho é um bloco na cor do assunto, com o desenho dele. A linha do tempo, o sumário na barra e o topo sem botão, escolhidos por ela nas partes 123 a 127, ficaram como estavam.
+4. **Prazos:** o cabeçalho de cada tabela na cor do assunto; no celular, os assuntos fechados são faixas de cor.
+5. **Desenhos com corpo branco:** dentro de um bloco de cor a pessoa e o objeto precisam ser brancos por dentro, senão a cor passa por eles. O corpo mora junto da cena, em `desenhos/`, e `desenhos/corpos.json` guarda o dos ícones.
+
+**Regras que isto revoga.** "Uma cor de assinatura, em pouca dose", "nunca pinta card ou fundo inteiro", "uma pessoa por tela" (dentro dos blocos) e a recusa de 30/11 aos cartões de cor cheia na home. Continuam valendo: nenhum botão preto, nenhuma seta, um botão principal à vista, prazo sem vermelho, linha só onde separa dado.
+
+**Contraste.** Todo texto em cima de cor foi medido na página pronta: o menor é a etiqueta do bloco azul, 5,0:1. A primeira versão dessa etiqueta dava 4,3:1 e foi escurecida.
+
+**Conferência:** `blocos-site.mjs`, em 20 páginas e 8 larguras: nada rola pro lado, nenhuma palavra sozinha, contraste, texto que não encosta no desenho, e cada bloco aberto com clique e com toque.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

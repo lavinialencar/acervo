@@ -7,11 +7,12 @@ import { TRACOS, type NomeTraco } from "./tracos.ts";
 
 const TINTA = "#15171C", AZUL = "#4051B5";
 
-// O desenho em caminhos, na grade de 24, sem a tag <svg> em volta.
-export const tracoSvg = (nome: NomeTraco) => {
+// O desenho em caminhos, na grade de 24, sem a tag <svg> em volta. Em cima de um bloco de cor (`--traco` e `--pintura`, no
+// styles/global.css) as duas tintas trocam; a imagem de compartilhamento não lê variável, então o padrão é a cor em si.
+export const tracoSvg = (nome: NomeTraco, tinta = TINTA, azul = AZUL) => {
   const t = TRACOS[nome], regra = t.regra ? ` fill-rule="${t.regra}"` : "";
   const cam = (l: string[]) => l.map((d) => `<path d="${d}"/>`).join("");
-  return `<g fill="${TINTA}"${regra}>${cam(t.tinta)}</g><g fill="${AZUL}"${regra}>${cam(t.cor)}</g>`;
+  return `<g fill="${tinta}"${regra}>${cam(t.tinta)}</g><g fill="${azul}"${regra}>${cam(t.cor)}</g>`;
 };
 
 export const icones = {
@@ -51,7 +52,7 @@ export const iconeSvg = (t: Tema, tam = 44) =>
 
 // Lista longa: cada desenho entra uma vez só na página (<symbol>) e os cartões apontam pra ele.
 export const simbolosDe = (lista: Tema[], prefixo: string) =>
-  [...new Set(lista)].map((t) => `<symbol id="${prefixo}-${t}" viewBox="0 0 24 24">${tracoSvg(doTema(t))}</symbol>`).join("");
+  [...new Set(lista)].map((t) => `<symbol id="${prefixo}-${t}" viewBox="0 0 24 24">${tracoSvg(doTema(t), `var(--traco,${TINTA})`, `var(--pintura,${AZUL})`)}</symbol>`).join("");
 export const usoDe = (t: Tema, prefixo: string, tam = 44) =>
   `<svg width="${tam}" height="${tam}" aria-hidden="true" focusable="false"><use href="#${prefixo}-${t}"/></svg>`;
 

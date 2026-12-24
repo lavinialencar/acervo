@@ -1,51 +1,62 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Desenho from "../../components/Desenho.astro";
+import ArteDoTema from "../../components/ArteDoTema.astro";
 import ListaGuias from "../../components/ListaGuias.astro";
+import { temaDe } from "../../data/arteDosBlocos";
 import { categorias } from "../../data/categorias";
 import { guias } from "../../guias";
 import { comMarca } from "../../data/titulo";
 export function getStaticPaths() { return categorias.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props;
+const tema = temaDe(c.slug);
 const lista = guias.filter((g) => g.categoria === c.slug);
 const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "ItemList", name: `Guias de ${c.nome}`, inLanguage: "pt-BR",
   itemListElement: lista.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }] : [];
 ---
 <Base titulo={comMarca(`${c.nome}: guias com prazo e fonte oficial`)} descricao={`${c.frase} Guias grátis do Acervo, com passo a passo, prazo e a lei de cada regra.`} caminho={`/categoria/${c.slug}`} semIndex={lista.length === 0} dados={dados}>
   <div class="miolo cab">
-    <div>
+    <div class={`cab-bloco ${tema.classe}`} style={tema.estilo}>
       <nav class="trilha" aria-label="Você está em"><a href="/guias">Guias</a></nav>
       <h1>{c.nome}</h1>
       <p>{c.frase}</p>
+      <span class="cab-n num">{lista.length} {lista.length === 1 ? "guia" : "guias"}</span>
+      <ArteDoTema slug={c.slug} class="cab-arte" naHora />
     </div>
-    {/* no celular o quadro é de 64 px: lá entra a versão pequena do desenho, com traço grosso (DESIGN.md seção 8) */}
-    <span class="quadro" aria-hidden="true"><Desenho nome={c.desenho} /></span>
   </div>
   <div class="miolo">
     {lista.length ? <ListaGuias lista={lista} semCategoria /> : <p class="vazio">Os guias deste assunto entram aqui depois de conferidos na fonte. Enquanto isso, veja <a href="/guias">todos os guias</a>.</p>}
   </div>
 </Base>
 <style>
-.cab{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:center;padding-top:48px;padding-bottom:40px}
-.trilha a{position:relative;font-weight:600;font-size:14px;color:var(--fraco);text-decoration:none}
+/* topo do assunto: o bloco da home aberto na largura da página, com a mesma cor e a mesma pessoa (24/12/2026, parte 138) */
+.cab{padding-top:24px;padding-bottom:20px}
+.cab-bloco{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:340px;padding:28px 40px 32px;border-radius:32px}
+.trilha a{position:relative;font-weight:600;font-size:14.5px;color:inherit;text-decoration:none}
 /* alvo de toque de 45 px sem mexer no desenho nem no anel de foco (21/12/2026) */
 .trilha a::after{content:"";position:absolute;inset:-14px -4px}
-/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 (escolha dela em
-   05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
-h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-height:1.04;margin-top:16px}
-.cab p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);margin:14px 0 0}
-.quadro{aspect-ratio:1/1}
+.trilha a:hover{text-decoration:underline;text-underline-offset:.2em}
+.trilha a:focus-visible{outline-color:currentColor}
+h1{font-size:clamp(42px,6.4vw,76px);font-weight:600;letter-spacing:-.04em!important;line-height:.98;margin-top:24px;max-width:calc(100% - 380px)}
+.cab p{color:var(--texto-2);font-size:clamp(17.5px,1.6vw,20px);line-height:1.5;margin:18px 0 28px;max-width:calc(100% - 400px);text-wrap:balance}
+.cab-n{margin-top:auto;margin-left:-4px;padding:8px 14px;border-radius:12px;background:var(--pilula);font-size:15.5px;font-weight:650;line-height:1.3}
+.cab :global(.cab-arte){position:absolute;right:32px;bottom:0;width:372px}
+.cab :global(.cab-arte.objeto){width:252px;right:56px;bottom:40px}
 .vazio{font-size:18px;color:var(--fraco)}
-/* celular (21/12/2026): o desenho em 64 px à esquerda do título, no meio da altura dele, como o cabeçalho de grupo de
-   Todos os guias; a trilha e a frase na largura toda. Antes o quadro de 140 px descia sozinho depois da frase e o
-   primeiro cartão começava a 485 px do topo */
+@media (max-width:900px){
+  .cab-bloco{min-height:300px;padding:24px 28px 26px}
+  h1{max-width:calc(100% - 230px)}
+  .cab p{max-width:calc(100% - 250px)}
+  .cab :global(.cab-arte){width:250px;right:12px}
+  .cab :global(.cab-arte.objeto){width:180px;right:32px;bottom:32px}
+}
+/* celular: o texto em cima na largura toda, a etiqueta e a pessoa dividem o pé do bloco */
 @media (max-width:640px){
-  .cab{grid-template-columns:64px minmax(0,1fr);gap:0 14px;padding-bottom:32px}
-  .cab > div{display:contents}
-  .trilha{grid-column:1/-1;grid-row:1}
-  .quadro{grid-column:1;grid-row:2;width:64px;border-radius:14px;margin-top:16px}
-  h1{grid-column:2;grid-row:2;align-self:center;margin-top:16px}
-  .cab p{grid-column:1/-1;grid-row:3}
-  .quadro :global(svg){width:48px}
+  .cab{padding-top:8px;padding-inline:10px;padding-bottom:12px}
+  .cab-bloco{min-height:0;padding:18px 18px 18px;border-radius:24px}
+  h1{max-width:none;margin-top:16px}
+  .cab p{max-width:none;margin:12px 0 0}
+  .cab-n{margin-top:132px;font-size:14.5px}
+  .cab :global(.cab-arte){width:186px;right:8px}
+  .cab :global(.cab-arte.objeto){width:116px;right:22px;bottom:16px}
 }
 </style>

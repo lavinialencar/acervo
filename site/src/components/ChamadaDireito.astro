@@ -10,16 +10,18 @@
 // 21/12/2026 (DECISOES parte 107): com `noGuia`, o mesmo bloco entra no molde dos guias de Bolsa Família, BPC,
 // Cadastro Único e corte de energia, logo depois da barra do sumário. Lá ele já está dentro da coluna do guia (sem o
 // `miolo` de novo) e leva o espaço entre as seções do guia.
-import Desenho from "./Desenho.astro";
+// 24/12/2026 (parte 138): bloco verde inteiro, com as moedas de corpo branco e o botão azul, que some menos na cor.
+import { tracoSvg } from "../data/icones";
+import { TRACOS } from "../data/tracos";
 const { noGuia = false } = Astro.props as { noGuia?: boolean };
 ---
 <section class:list={["cd", { miolo: !noGuia, "cd-guia": noGuia }]} aria-labelledby="cd-t">
   <div class="cd-caixa em-fosco">
-    <span class="quadro cd-q" aria-hidden="true"><Desenho nome="moedas" /></span>
+    <span class="cd-q" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={`<path fill="#fff" d="${TRACOS.moedas.papel}"/>${tracoSvg("moedas")}`} /></span>
     <div class="cd-txt">
       <h2 id="cd-t">Tenho direito?</h2>
       <p>Responda 6 perguntas e veja se a sua casa pode ter <b>Bolsa Família, BPC ou Tarifa Social</b> de energia, com a lei de cada limite. A conta é feita no seu celular.</p>
-      <a class="botao" href="/tenho-direito">Responder as 6 perguntas</a>
+      <a class="botao principal" href="/tenho-direito">Responder as 6 perguntas</a>
     </div>
   </div>
 </section>
@@ -27,10 +29,10 @@ const { noGuia = false } = Astro.props as { noGuia?: boolean };
 .cd{margin-top:96px}
 /* no guia ela é a primeira coisa depois da barra do sumário: os 48 px são do .corpo */
 .cd.cd-guia{margin-top:0}
-.cd-caixa{background:var(--fosco);border-radius:22px;padding:40px 48px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px;align-items:center}
-.cd-q{width:168px;height:168px;background:none;overflow:visible}
-.cd-q :global(svg){width:128%;margin:-14%;max-width:none}
-.cd h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+.cd-caixa{background:var(--bloco-verde);border-radius:32px;padding:40px 48px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px;align-items:center}
+.cd-q{width:168px;height:168px}
+.cd-q svg{display:block;width:100%;height:100%;overflow:visible}
+.cd h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height:1.02}
 .cd p{margin:14px 0 22px;font-size:18px;color:var(--tinta-2)}
 /* de 1000 px pra cima, o botão à direita da frase, no meio da altura do bloco, como nos cartões de "Por que confiar":
    sozinho embaixo, o lado direito ficava vazio (regra do botão solto, 22/12/2026). Abaixo disso a coluna da frase
@@ -47,10 +49,9 @@ const { noGuia = false } = Astro.props as { noGuia?: boolean };
    app logo abaixo; a frase e o botão na largura toda (antes as moedas ficavam soltas em cima do título) */
 @media (max-width:720px){
   .cd{margin-top:80px}
-  .cd-caixa{grid-template-columns:54px minmax(0,1fr);column-gap:14px;row-gap:0;padding:28px 22px}
+  .cd-caixa{grid-template-columns:54px minmax(0,1fr);column-gap:14px;row-gap:0;padding:28px 22px;border-radius:26px}
   .cd-txt{display:contents}
   .cd-q{grid-column:1;grid-row:1;width:64px;height:64px;margin:-6px 0 -6px -10px}
-  .cd-q :global(svg){width:100%;margin:0}
   .cd h2{grid-column:2;grid-row:1;align-self:center}
   .cd p{grid-column:1/-1;margin:16px 0 22px}
   .cd .botao{grid-column:1/-1;width:100%;justify-content:center}

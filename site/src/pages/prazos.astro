@@ -7,15 +7,12 @@ import Base from "../layouts/Base.astro";
 import FaixaFiltro from "../components/FaixaFiltro.astro";
 import { guias } from "../guias";
 import { categoriaPorSlug, categorias } from "../data/categorias";
-import { resolverPasso, rotuloPrazo, dataBR } from "../data/tipos";
+import { temaDe } from "../data/arteDosBlocos";
+import { linhasDePrazo as linhas } from "../data/prazosNaTabela";
+import { rotuloPrazo, dataBR } from "../data/tipos";
 import { ZENODO } from "../data/config";
 import { comMarca } from "../data/titulo";
 
-const linhas = guias.flatMap((g) =>
-  g.secoes.flatMap((s) =>
-    s.passos.map((p) => ({ g, s, r: resolverPasso(g, p) })).filter((x) => x.r.prazo && x.r.tipoPrazo !== "sem_prazo"),
-  ),
-);
 const tira = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 // n\u00famero e unidade nunca se separam na quebra de linha ("at\u00e9 5 / meses" na coluna estreita do prazo, revis\u00e3o de 04/12/2026)
 const numUni = (t: string) => t.replace(/(\d+\u00ba?)\s+(?=(?:dias?|meses|m\u00eas|anos?|horas?|semanas?|minutos?)(?![a-z\u00e0-\u00fa]))/gi, "$1\u00a0");
@@ -51,12 +48,12 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
       chegar em 3 s, a marca sai sozinha e tudo fica aberto */}
   <script is:inline>if(matchMedia("(max-width: 760px)").matches){document.documentElement.setAttribute("data-fecha","");setTimeout(function(){document.documentElement.removeAttribute("data-fecha")},3000)}</script>
   {porCat.map(({ c, itens }) => (
-    <section class="miolo bloco" id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
+    <section class={`miolo bloco ${temaDe(c.slug).classe.includes("escuro") ? "no-escuro" : ""}`} style={temaDe(c.slug).estilo} id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
       <h2 id={`p-${c.slug}`}>{c.nome}</h2>
       {/* <table> de verdade (Google e IA leem tabela como tabela). Os role= repetem a semântica
           porque o display:grid das linhas apaga a tabela no leitor de tela de alguns navegadores. */}
       <table class="tabela" id={`t-${c.slug}`} role="table" aria-label={`Prazos de ${c.nome}`}>
-        <thead role="rowgroup"><tr class="cab" role="row"><th scope="col" role="columnheader">Prazo</th><th scope="col" role="columnheader">O quê</th><th scope="col" role="columnheader">Tipo</th><th scope="col" role="columnheader">Fonte</th></tr></thead>
+        <thead role="rowgroup"><tr class={`cab ${temaDe(c.slug).classe}`} role="row"><th scope="col" role="columnheader">Prazo</th><th scope="col" role="columnheader">O quê</th><th scope="col" role="columnheader">Tipo</th><th scope="col" role="columnheader">Fonte</th></tr></thead>
         <tbody role="rowgroup">
           {itens.map(({ g, s, r }) => (
             <tr class="lin" role="row" data-busca={tira(`${r.prazo} ${r.titulo} ${g.pergunta} ${rotuloPrazo[r.tipoPrazo]} ${r.fonte.nome} ${c.nome}`)}>
@@ -185,12 +182,12 @@ h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-he
 .bloco{margin-top:56px} /* o primeiro assunto: 24 px do topo e 56 aqui, 80 no total */
 .bloco + .bloco,.citar{margin-top:80px}
 h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
-.tabela{display:block;width:100%;border:1px solid var(--linha);border-radius:18px;overflow:hidden;border-spacing:0}
+.tabela{display:block;width:100%;border:1px solid var(--linha);border-radius:24px;overflow:hidden;border-spacing:0}
 .tabela thead,.tabela tbody{display:contents}
 .tabela th,.tabela td{display:block;padding:0;text-align:left;font-weight:inherit}
 /* 1ª coluna de 160 px: em 130, "até 90 dias do reconhecimento", "até o fim do benefício original" e "graduação: desde 1º/07/2025" passavam até 22 px da caixa e encostavam na coluna do lado (impeccable detect, 04/12/2026) */
 .cab,.lin{display:grid;grid-template-columns:160px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
-.cab{background:var(--card);font-size:13px;font-weight:700;color:var(--fraco)}
+.cab{font-size:14px;font-weight:700}
 .lin{border-top:1px solid var(--linha)}
 .lin > th{font-size:16px;font-weight:700}
 /* título do prazo em bloco, pra entrelinha de título valer: 1,6 de texto corrido deixava as 2 linhas frouxas (21/12/2026) */
@@ -218,28 +215,32 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--card);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
 @media (max-width:760px){
-  /* assunto fechado no celular: só o título (o script fecha; sem ele, tudo aberto). Depois de um assunto fechado,
-     56 px até o próximo título, o A do item 12 da prancha: a 80 px, a lista de títulos fechados ficava solta.
-     Depois de assunto aberto, filtrando, sem script e antes de "Como citar", continua 80 */
-  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:56px}
+  /* assunto fechado no celular: só a faixa na cor dele (o script fecha; sem ele, tudo aberto). Fechados, ficam empilhados
+     com 10 px entre um e outro, como os blocos da home (24/12/2026, parte 138). Depois de assunto aberto, filtrando, sem
+     script e antes de "Como citar", continua 80 */
+  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:10px}
   :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
   /* antes de o script chegar, o assunto já nasce com a cara de fechado e na altura do botão: sem isto a tabela aparecia
      inteira e sumia (24/12/2026, DECISOES.md parte 136). Quem marca e desmarca o <html> está logo acima dos assuntos */
   :global(html[data-fecha]) .bloco[data-grupo] .tabela{display:none}
-  :global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:56px}
-  :global(html[data-fecha]) .bloco[data-grupo] > h2{display:flex;justify-content:space-between;align-items:center;min-height:48px}
-  :global(html[data-fecha]) .bloco[data-grupo] > h2::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--fosco)}
+  :global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:10px}
+  :global(html[data-fecha]) .bloco[data-grupo] > h2{display:flex;justify-content:space-between;align-items:center;min-height:68px;margin:0;padding:0 14px 0 20px;border-radius:22px;background:var(--fundo)}
+  :global(html[data-fecha]) .no-escuro > h2{color:#fff}
+  :global(html[data-fecha]) .bloco[data-grupo] > h2::after{content:"";width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,#fff 64%,var(--fundo))}
   /* o botão nasce no script, fora do escopo do componente */
-  :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:48px;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:68px;margin:0;padding:0 14px 0 20px;border:0;border-radius:22px;background:var(--fundo);font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  .bloco h2{margin-bottom:12px}
+  .bloco[data-fechado] h2{margin-bottom:0}
+  :global(.no-escuro .abre-bloco){color:#fff}
   /* a contagem ao lado do nome, no desenho da dos atalhos do topo (FaixaFiltro): Inter 600, fraco, número tabular
      (21/12/2026). O botão herda a Rubik do título, então a letra vai escrita aqui */
-  :global(.abre-bloco .ab-n){margin-left:10px;font-family:var(--ff);font-weight:600;font-size:17px;letter-spacing:0;color:var(--fraco);font-variant-numeric:tabular-nums;white-space:nowrap}
+  :global(.abre-bloco .ab-n){margin-left:10px;font-family:var(--ff);font-weight:600;font-size:17px;letter-spacing:0;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
   /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
-  :global(.abre-bloco .mais){flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+  :global(.abre-bloco .mais){flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,#fff 64%,var(--fundo));position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
   :global(.abre-bloco .mais::before),:global(.abre-bloco .mais::after){content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
   :global(.abre-bloco .mais::after){transform:rotate(90deg)}
-  :global(.abre-bloco[aria-expanded="true"] .mais){transform:rotate(45deg);background:var(--no-claro)}
-  :global(.abre-bloco:focus-visible){outline-offset:4px}
+  :global(.abre-bloco[aria-expanded="true"] .mais){transform:rotate(45deg)}
+  :global(.abre-bloco:focus-visible){outline-offset:3px;border-radius:22px}
   .cab{display:none}
   .lin{grid-template-columns:1fr auto;gap:4px 12px;padding:16px}
   .lin > th{grid-column:1}

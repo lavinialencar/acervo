@@ -87,14 +87,21 @@ html{scrollbar-color:#C9CBD2 transparent}
 .selo.pratica{background:var(--verde-claro);color:var(--verde-texto)}
 .selo.sem_prazo{background:var(--fosco);color:var(--fraco)}
 
-/* desenho de traço seco: sempre sobre o fosco, nunca solto em branco puro */
+/* o quadro atrás de um desenho pequeno. Em cima de cor, o desenho de gente vem com o corpo em branco (Cena.astro) */
 .quadro{background:var(--fosco);border-radius:22px;display:grid;place-items:center;overflow:hidden}
 .quadro svg{width:78%;height:auto;display:block}
+
+/* bloco de cor inteira (24/12/2026, escolha dela, DECISOES.md parte 138): a cor vem do tema (data/arteDosBlocos.ts, `temaDe`)
+   ou de --fundo escrito no lugar. Em cima do azul o texto e o traço são brancos; nas outras cores, tinta. Medido: o menor
+   contraste é o do azul, 6,9:1. No papel a cor não imprime, então o texto volta pra tinta */
+.tema{--texto:var(--tinta);--texto-2:var(--tinta-2);--pilula:color-mix(in srgb,#fff 64%,var(--fundo));background:var(--fundo);color:var(--texto)}
+.tema-escuro{--texto:#fff;--texto-2:#fff;--pilula:color-mix(in srgb,#fff 14%,var(--fundo));--traco:#fff;--pintura:var(--bloco-amarelo)}
 
 @media print{
   .nao-imprime{display:none!important}
   body{font-size:12pt}
   a{color:inherit;text-decoration:none}
+  .tema{--texto:var(--tinta);--texto-2:var(--tinta-2);background:none}
 }
 /* esconde da tela e deixa pro leitor de tela (rótulo de campo que já tem o texto de exemplo) */
 .vis{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

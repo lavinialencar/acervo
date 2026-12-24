@@ -4,6 +4,6 @@
 import { desenhoSvg } from "../data/desenhos";
 interface Props { nome: string; class?: string; titulo?: string }
 const { nome, class: cls, titulo } = Astro.props;
-const [t, corpo] = desenhoSvg(nome);
+const [t, corpo] = desenhoSvg(nome, "var(--traco,#15171C)", "var(--pintura,#4051B5)");
 ---
 <svg class={cls} viewBox="0 0 400 400" role="img" aria-label={titulo ?? t} set:html={`<title>${titulo ?? t}</title>${corpo}`} />

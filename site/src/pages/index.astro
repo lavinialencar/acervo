@@ -70,7 +70,7 @@ const dados = [
         {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}>{a.rotulo}</a></li>)}
       </ul>
     </div>
-    <div class="quadro h-desenho" aria-hidden="true"><Cena nome="papelada" /></div>
+    <div class="h-desenho" aria-hidden="true"><Cena nome="orbita" /></div>
   </section>
 
   <section class="miolo momentos" aria-labelledby="momentos-t">
@@ -118,7 +118,7 @@ const dados = [
 
     <ul class="promessas" role="list">
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="conferido" /></span>
+        <span class="quadro p-quadro tema" style="--fundo:var(--bloco-amarelo)" aria-hidden="true"><Desenho nome="conferido" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
           <p><span class="fr"><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas toda semana.</span> <span class="fr">Se alguma mudou, o guia é revisto e ganha data nova.</span></p>
@@ -126,7 +126,7 @@ const dados = [
         <a class="botao p-prova" href="/novidades">Veja o que mudou</a>
       </li>
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="acordo" /></span>
+        <span class="quadro p-quadro tema" style="--fundo:var(--bloco-rosa)" aria-hidden="true"><Desenho nome="acordo" /></span>
         <div class="p-txt">
           <h3>Parceria sempre escrita</h3>
           <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim,</span> <span class="fr">marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
@@ -134,7 +134,7 @@ const dados = [
         <a class="botao p-prova" href="/sobre#parceria">Sobre o Acervo</a>
       </li>
       <li>
-        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="arquivo" /></span>
+        <span class="quadro p-quadro tema" style="--fundo:var(--bloco-verde)" aria-hidden="true"><Desenho nome="arquivo" /></span>
         <div class="p-txt">
           <h3>Organiza, não aconselha</h3>
           <p><span class="fr">A gente mostra o caminho e aponta o órgão oficial.</span> <b class="fr">Seu caso continua sendo seu.</b></p>
@@ -151,19 +151,28 @@ const dados = [
   import { gsap } from "gsap";
   import { podeAnimar, solta } from "../scripts/entrada";
 
-  // Topo: a papelada cai em volta da pessoa, folha por folha, cada uma com um balanço. A outra animação da página é a do
-  // Por que confiar, mais abaixo. A pessoa está lá desde a primeira pintura; só as folhas esperam escondidas
-  // (styles/entrada.css), então nada aparece pronto pra depois sumir e recomeçar.
+  // Topo: os papéis chegam de fora e param em órbita da pessoa, que já está lá desde a primeira pintura; depois ficam
+  // flutuando devagar, cada um no seu tempo. A outra animação da página é a do Por que confiar, mais abaixo. Só as folhas
+  // esperam escondidas (styles/entrada.css), então nada aparece pronto pra depois sumir e recomeçar.
   const topo = document.querySelector<HTMLElement>(".h-desenho");
   const folhas = topo ? gsap.utils.toArray<SVGGElement>(".folha", topo) : [];
   if (folhas.length && podeAnimar()) {
-    const tl = gsap.timeline();
+    const caixa = topo!.querySelector("svg")!.viewBox.baseVal;
+    const cx = caixa.width / 2, cy = caixa.height * 0.55;
+    // escondidas por aqui já, e não só na primeira batida do GSAP: senão apareciam prontas por um quadro ao soltar
+    gsap.set(folhas, { autoAlpha: 0 });
+    const flutua = gsap.timeline({ paused: true });
+    const chega = gsap.timeline({ onComplete: () => { flutua.play(); } });
     folhas.forEach((f, i) => {
-      const lado = i % 2 ? 1 : -1, t = 0.15 + i * 0.16;
-      tl.fromTo(f, { y: -210, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.5, ease: "power2.out" }, t)
-        .fromTo(f, { x: 46 * lado, rotation: 34 * lado, transformOrigin: "50% 50%" }, { x: 0, rotation: 0, duration: 1.7, ease: "back.out(1.9)" }, t);
+      const b = f.getBBox(), dx = b.x + b.width / 2 - cx, dy = b.y + b.height / 2 - cy, lado = dx < 0 ? -1 : 1;
+      const t = 0.1 + i * 0.09;
+      chega.fromTo(f, { x: dx * 0.55 + lado * 60, y: dy * 0.55 - 90, rotation: 70 * lado, scale: 0.7, autoAlpha: 0, transformOrigin: "50% 50%" },
+        { x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 1.25, ease: "back.out(1.25)" }, t);
+      flutua.to(f, { y: (i % 2 ? 1 : -1) * (10 + (i % 3) * 4), rotation: (i % 2 ? -1 : 1) * (3 + (i % 3)), duration: 2.6 + (i % 4) * 0.45, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0);
     });
-    window.addEventListener("beforeprint", () => tl.progress(1));
+    // fora da tela a flutuação para, pra não gastar bateria à toa
+    new IntersectionObserver(([e]) => { if (chega.progress() === 1) flutua.paused(!e.isIntersecting); }).observe(topo!);
+    window.addEventListener("beforeprint", () => { chega.progress(1); flutua.pause(0); });
     solta(topo);
   }
 
@@ -318,26 +327,27 @@ const dados = [
 </script>
 
 <style>
-/* topo (M6): título, busca e atalhos à esquerda, o desenho grande à direita num quadro fosco */
-.topo-h{padding-top:64px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
-.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5}
+/* topo (24/12/2026, DECISOES.md parte 138): tudo no branco, sem quadro atrás do desenho (pedido dela: "tirar esse fundo
+   azul e deixar branco"). Título grande e apertado, campo alto sem contorno, atalhos cheios, a pessoa em órbita à direita */
+.topo-h{padding-top:48px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:center}
+.topo-txt h1{font-size:clamp(46px,6.2vw,84px);letter-spacing:-.04em!important;line-height:.98}
+.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:22px 0 0;line-height:1.5}
 /* a busca vai até a borda da coluna, como o parágrafo de cima (21/12/2026; parava em 520 px) */
-.h-busca{display:flex;align-items:center;gap:10px;margin-top:32px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
-.h-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
-.h-busca svg{width:22px;height:22px;flex:none;color:var(--fraco)}
-.h-busca input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--tinta);padding:15px 0}
+.h-busca{display:flex;align-items:center;gap:12px;margin-top:32px;padding:0 22px;border-radius:20px;background:var(--bloco-lilas-claro);transition:box-shadow .15s}
+.h-busca:focus-within{box-shadow:0 0 0 3px var(--no)}
+.h-busca svg{width:24px;height:24px;flex:none;color:var(--no-escuro)}
+.h-busca input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:18px;color:var(--tinta);padding:20px 0}
 .h-busca input::placeholder{color:var(--fraco)}
 .h-busca input::-webkit-search-cancel-button{display:none}
-.h-atalhos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.h-atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s,background .15s}
-.h-atalhos a:hover{border-color:var(--no);color:var(--no-escuro);background:var(--no-claro)}
-.h-desenho{background:var(--fosco);border-radius:24px;height:clamp(360px,36vw,460px);display:grid;place-items:center}
-.h-desenho :global(svg){width:min(88%,470px);height:auto;overflow:visible}
+.h-atalhos{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.h-atalhos a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:13px;background:var(--fosco);color:var(--tinta);text-decoration:none;font-weight:600;font-size:14.5px;transition:color .15s,background .15s}
+.h-atalhos a:hover{color:var(--no-escuro);background:var(--bloco-lilas-claro)}
+.h-desenho{display:grid;place-items:center}
+.h-desenho :global(svg){width:100%;max-width:560px;height:auto;overflow:visible}
 
-/* momentos (M6): um cartão por momento, desenho pequeno num quadro fosco, o nome e quantos guias */
-.momentos{padding-top:8px}
-h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+/* momentos: os blocos de cor moram em components/Momentos.astro */
+.momentos{padding-top:0}
+h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height:1.02}
 .m-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .m-cats{margin-top:28px}
 
@@ -350,7 +360,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    lado esquerdo do texto?"; era o ícone sozinho em cima). O número é o título do cartão, então vale a regra do ícone ao lado
    do título. Cartão estreito (menos de 200 px por dentro, de 900 a 1050 px de tela, e no celular) põe a legenda na largura
    toda, pra ela não quebrar em 3 linhas; align-content:start segura número e legenda na mesma altura nos cartões da fileira */
-.prova-n div{container-type:inline-size;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center;align-content:start;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 24px}
+.prova-n div{container-type:inline-size;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center;align-content:start;background:var(--bloco-lilas-claro);border-radius:24px;padding:24px 22px 26px}
 .p-ic{grid-column:1;grid-row:1;display:block;width:40px;height:40px}
 .p-ic :global(svg){display:block;width:46px;height:46px;margin:-3px}
 /* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga.
@@ -443,7 +453,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    à regra do texto até a borda, só aqui). No celular a quebra cai onde couber.
    Terceiro pedido, no mesmo dia: a parceria quebra depois de "no fim," ("para dar um respiro entre o botão"); a coluna
    do texto encolhe pra frase mais longa que sobra e o vão até os botões cresce igual nas 3. */
-.promessas{list-style:none;margin:20px 0 0;padding:6px 24px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;display:grid;grid-template-columns:112px minmax(0,max-content) minmax(48px,1fr) max-content;column-gap:0}
+.promessas{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:112px minmax(0,max-content) minmax(48px,1fr) max-content;column-gap:0}
 .promessas li{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;padding:26px 0}
 .p-txt{grid-column:2;padding-left:24px}
 .promessas .p-prova{grid-column:4}
@@ -492,14 +502,18 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .p-txt{padding-left:0}
   .promessas .p-prova{grid-column:2;justify-self:start}
 }
+/* celular: o botão não cabe ao lado do título; fecha os blocos embaixo, na largura toda, em vez de ficar solto */
+@media (max-width:620px){
+  .momentos{display:flex;flex-direction:column}
+  .m-topo{display:contents}
+  .m-cats{margin-top:20px}
+  .m-todos{order:1;margin-top:10px;width:100%;justify-content:center}
+}
 @media (max-width:899px){
-  .topo-h{grid-template-columns:1fr;gap:24px;padding-top:36px;padding-bottom:64px}
-  .topo-txt h1{}
-  .h-busca{margin-top:24px}
-  /* quadro de 140 px (era 200), pra "Escolha o momento" subir na primeira tela do celular (21/12/2026); a flor encolhe
-     junto, na mesma proporção do quadro (170 de 200), pra não encostar na borda do quadro, que corta o que passa */
-  .h-desenho{height:auto;padding:20px 0 16px;border-radius:20px}
-  .h-desenho :global(svg){width:min(76%,290px)}
+  .topo-h{grid-template-columns:1fr;gap:20px;padding-top:28px;padding-bottom:56px}
+  .h-busca{margin-top:24px;padding:0 18px;border-radius:18px}
+  .h-busca input{padding:18px 0;font-size:17px}
+  .h-desenho :global(svg){width:min(100%,400px)}
   .prova{margin-top:96px}
   .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .prova-n div{padding:16px 16px 18px}
@@ -512,7 +526,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
   .tr-cab{padding-top:28px}
   .tr-sec{margin-top:28px;font-size:20px}
   .trecho{margin-bottom:64px}
-  .promessas{padding:4px 20px}
   .promessas{grid-template-columns:minmax(0,1fr)}
   /* o desenho de 56 px à esquerda do título, no meio da altura dele (21/12/2026; antes o quadro de 84 px ficava em cima
      do título); a frase e o botão voltam pra largura toda */

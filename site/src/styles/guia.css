@@ -1,24 +1,42 @@
 /* Página de guia. Tokens em global.css. Texto corrido até a borda do conteúdo (parte 52 da DECISOES.md),
    título em Rubik 600 e o resto em Inter (V2), cor concentrada no nó e no selo. Linha sempre reta. */
 
-.abre{padding-top:28px;padding-bottom:56px}
-.trilha{display:flex;gap:8px;font-size:14px;font-weight:600;margin-bottom:28px}
-.trilha a{position:relative;color:var(--fraco);text-decoration:none}
+/* topo do guia (24/12/2026, DECISOES.md parte 138): o topo mínimo que ela escolheu em 23/12 (trilha, título, resumo e a
+   linha da fonte; parte 123) dentro do bloco na cor do assunto, com quem mora nele à direita, saindo pelo pé */
+.abre{padding-top:24px;padding-bottom:40px}
+.abre-cor{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 316px;column-gap:32px;padding:28px 40px 36px;border-radius:32px}
+.trilha{grid-column:1/-1;display:flex;gap:8px;font-size:14.5px;font-weight:600;margin-bottom:28px;color:var(--texto)}
+.trilha a{position:relative;color:inherit;text-decoration:none}
 /* alvo de toque de 46 px sem mexer no desenho nem no anel de foco (revisão de design, 21/12/2026) */
 .trilha a::after{content:"";position:absolute;inset:-12px -4px}
-.trilha a:hover{color:var(--no-escuro);text-decoration:underline}
-.trilha span{color:var(--fraco)} /* o fraco-mais reprova como texto (DESIGN.md seção 2) */
-.abre-grade{display:block}
-.abre-txt{display:flex;flex-direction:column}
-/* título de topo a 60 px no computador, igual em toda página menos o início (escolha dela em 05/12/2026, prancha da
-   revisão geral, item 11); o piso do celular é o de antes */
-.abre h1{font-size:clamp(38px,5.6vw,60px);line-height:1.04}
-.resumo{font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:var(--tinta-2);margin:24px 0 0}
-/* topo mínimo (escolha dela em 23/12/2026, arranjo 3 da prancha do topo; DECISOES.md parte 123): trilha, título, resumo e a
-   linha da fonte. Saíram os dois botões e a fila de números; o WhatsApp foi pra barra (.sum-wa) */
-.fonte-oficial{display:flex;gap:10px;align-items:flex-start;margin:28px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
+.trilha a:hover{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.abre h1{grid-column:1;font-size:clamp(34px,4.9vw,58px);letter-spacing:-.035em!important;line-height:1.02}
+.resumo{grid-column:1;font-size:clamp(17.5px,1.6vw,20px);line-height:1.5;color:var(--texto-2);margin:20px 0 0}
+.fonte-oficial{grid-column:1;display:flex;gap:10px;align-items:flex-start;margin:28px 0 0;font-size:15px;line-height:1.5;color:var(--texto-2)}
 .fonte-oficial svg{flex:none;width:22px;height:22px;margin-top:1px}
-.fonte-oficial b{color:var(--tinta)}
+.fonte-oficial b{color:var(--texto)}
+.abre .abre-arte{position:absolute;right:28px;bottom:0;width:320px}
+.abre .abre-arte.objeto{width:236px;right:44px;bottom:32px}
+.tema:focus-within .trilha a:focus-visible{outline-color:currentColor}
+@media (max-width:1000px){
+  .abre-cor{grid-template-columns:minmax(0,1fr) 208px;column-gap:20px;padding:24px 28px 30px}
+  .abre .abre-arte{width:220px;right:12px}
+  .abre .abre-arte.objeto{width:160px;right:24px;bottom:24px}
+}
+/* celular: título e resumo na largura toda; a pessoa divide a última linha com a fonte e sai pelo pé do bloco */
+@media (max-width:640px){
+  .abre{padding-top:8px;padding-bottom:24px;padding-inline:10px}
+  .abre-cor{grid-template-columns:minmax(0,1fr) 132px;column-gap:12px;padding:18px 18px 20px;border-radius:24px}
+  .trilha{margin-bottom:18px}
+  .abre h1,.resumo{grid-column:1/-1}
+  /* no celular a linha da fonte diz só o que muda de guia pra guia; o resto dela está no pé da página e no "Sobre" */
+  .fo-mais{display:none}
+  .fonte-oficial{margin-top:20px;font-size:14.5px;min-height:92px;align-items:flex-start;flex-wrap:wrap;align-content:flex-end}
+  .fonte-oficial>span{flex:1;min-width:0}
+  .abre .abre-arte{width:140px;right:6px}
+  .abre .abre-arte.objeto{width:98px;right:18px;bottom:16px}
+}
+@media (max-width:350px){.abre .abre-arte{width:104px}.abre .abre-arte.objeto{width:78px;right:12px}}
 
 /* sumário na barra com progresso (escolha dela em 23/12/2026, estrutura 4; DECISOES.md parte 127). Parada, a barra é o
    sumário fechado: "Sumário" grande e quantas partes o guia tem. Presa, é o cabeçalho enxuto com o nome da parte na tela */
@@ -37,8 +55,8 @@
 .sum-guias svg{transition:transform .2s ease}
 .sum-guias[aria-expanded=true]{background:var(--no-claro);color:var(--no-escuro)}
 .sum-guias[aria-expanded=true] svg{transform:rotate(180deg)}
-.sum-busca{border:1.5px solid var(--linha);min-height:42px;padding:0 14px 0 12px;margin-left:4px}
-.sum-busca:hover{background:var(--papel);border-color:var(--no);color:var(--no-escuro)}
+.sum-busca{background:var(--bloco-lilas-claro);color:var(--no-escuro);padding:0 14px 0 12px;margin-left:4px}
+.sum-busca:hover{background:var(--no-claro-2);color:var(--no-escuro)}
 .sum-busca svg{width:19px;height:19px}
 .sum-wa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;margin-left:8px;border-radius:12px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
 .sum-wa:hover{background:var(--no-claro-2)}
@@ -102,9 +120,9 @@
    Título na largura toda; a calculadora numa faixa embaixo dele, com pergunta, campo e nota na mesma linha */
 .linha-cab{margin-bottom:20px}
 .linha-cab h2{font-size:clamp(26px,3vw,36px)}
-.calc{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:14px 20px;background:var(--card);border:1px solid var(--linha);border-radius:16px}
+.calc{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;background:var(--bloco-lilas-claro);border-radius:20px}
 .calc label{font-weight:700;font-size:15px}
-.calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1.5px solid #CFD1D8;border-radius:12px;padding:11px 14px;width:100%;max-width:220px;font-variant-numeric:tabular-nums}
+.calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;width:100%;max-width:220px;font-variant-numeric:tabular-nums}
 .calc input:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
 .calc p{flex:1 1 260px;margin:0;font-size:14.5px;color:var(--fraco)}
 /* nota do pé com a bolinha azul das listas do guia (escolha dela em 05/12/2026, prancha da revisão geral, item 4) */

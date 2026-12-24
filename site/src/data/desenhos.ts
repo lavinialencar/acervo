@@ -39,7 +39,7 @@ export const desenhos: Record<string, [NomeTraco]> = {
 };
 
 // O título e os caminhos, encaixados na grade de 400 com um respiro de 32 em volta (a grade que as páginas e o og usam).
-export const desenhoSvg = (nome: string): [string, string] => {
+export const desenhoSvg = (nome: string, tinta?: string, azul?: string): [string, string] => {
   const [traco] = desenhos[nome] ?? desenhos.documento;
-  return [TRACOS[traco].descricao, `<g transform="translate(32 32) scale(14)">${tracoSvg(traco)}</g>`];
+  return [TRACOS[traco].descricao, `<g transform="translate(32 32) scale(14)">${tracoSvg(traco, tinta, azul)}</g>`];
 };

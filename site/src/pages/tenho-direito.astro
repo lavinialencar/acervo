@@ -260,7 +260,7 @@ const leis = [
   <section class="miolo td-fecho" aria-labelledby="fecho-t">
     <h2 id="fecho-t">O Acervo tem muito mais.</h2>
     <p>São {guias.length}&nbsp;guias da vida adulta, cada prazo com a lei de onde saiu e a data em que a gente conferiu. E o app, que transforma cada guia em pendências com data.</p>
-    <div class="fecho-cats"><Momentos /></div>
+    <div class="fecho-cats"><Momentos compacto /></div>
     <div class="fecho-acao">
       <a class="botao principal grande" href="/guias">Ver os {guias.length} guias</a>
       <a class="botao grande" href="/app">Conhecer o app</a>
@@ -678,7 +678,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .no-av{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--no)}
 .a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
 .a3 .no-av{right:calc(100% - 5px)}
-.cel-tela{position:relative;background:var(--papel);border:1px solid var(--linha);border-radius:36px;padding:28px 20px 26px;box-shadow:0 0 0 10px var(--fosco)}
+.cel-tela{position:relative;background:var(--papel);border-radius:36px;padding:28px 20px 26px;box-shadow:0 0 0 9px var(--tinta)}
 .cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
 .cel-t{font-family:var(--ft);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
 .cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 18px}
@@ -709,7 +709,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .pg-lado{position:sticky;top:120px}
 .pg-lado h2{margin:0}
 .pg-intro{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
-.pg-caixa{background:var(--fosco);border:1px solid var(--linha);border-radius:24px;padding:36px 44px 40px;scroll-margin-top:96px}
+.pg-caixa{background:var(--bloco-lilas-claro);border-radius:var(--raio-bloco-cor);padding:36px 44px 40px;scroll-margin-top:96px}
 .pg-caixa [hidden]{display:none!important}
 /* botão com cara de link: Voltar e Mudar */
 .lk{background:none;border:0;padding:12px 0;margin:-12px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
@@ -718,7 +718,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 /* o alto: Voltar à esquerda, a conta à direita, e a linha reta que anda com o ponto azul na ponta */
 .pg-topo{display:flex;align-items:center;gap:16px;min-height:24px}
 .pg-conta{margin:0 0 0 auto;font-size:15px;font-weight:600;color:var(--tinta-2)}
-.pg-linha{position:relative;height:2px;margin:16px 0 0;background:var(--linha);border-radius:2px}
+.pg-linha{position:relative;height:2px;margin:16px 0 0;background:var(--bloco-lilas);border-radius:2px}
 .pg-feito{position:absolute;inset:0;background:var(--no);border-radius:2px;transform-origin:left center;transform:scaleX(0)}
 .pg-no{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--no)}
 /* sem script: as 6 em lista, separadas por uma linha, com o número de cada uma */
@@ -790,12 +790,12 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .td-res h2:focus{outline:none}
 .res-resumo{margin:14px 0 0;font-size:19px;color:var(--tinta-2)}
 .res-exemplo{margin:10px 0 0;font-size:16px;color:var(--tinta-2);text-wrap:pretty}
-.faixa{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding:16px 22px;background:var(--fosco);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.faixa{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding:16px 22px;background:var(--bloco-lilas-claro);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .grade-b{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .td-res > .botao{margin-top:28px}
 :global(.cartao),.regra{display:flex;flex-direction:column;padding:28px 30px 24px;border:1px solid var(--linha);border-radius:22px;background:var(--papel);scroll-margin-top:96px}
-.regra{background:var(--fosco)}
+.regra{background:var(--fosco);border-color:transparent}
 .regra:target{border-color:var(--no)}
 :global(.cartao.r-sim){border-color:#BfE3D2}
 :global(.cartao h3),.regra h3{font-size:clamp(20px,1.8vw,23px);letter-spacing:-.02em!important;line-height:1.2;margin:0}
