@@ -48,6 +48,15 @@ describe('pessoas e pets', () => {
     expect(lista[2]).toMatchObject({ especie: 'Cachorro', parentesco: null });
   });
 
+  it('a vez de cada perfil segue a ordem em que foi criado, e não a da lista', async () => {
+    await pessoas.salvarPessoa({ nome: 'Rex', perfil: 'pet' });
+    await new Promise((r) => setTimeout(r, 3));
+    const ana = await pessoas.salvarPessoa({ nome: 'Ana', perfil: 'titular' });
+    expect((await pessoas.listarPessoas()).map((p) => [p.nome, p.vez])).toEqual([['Ana', 1], ['Rex', 0]]);
+    await pessoas.salvarPessoa({ id: ana, nome: 'Ana Maria' });
+    expect((await pessoas.buscarPessoa(ana))?.vez).toBe(1);
+  });
+
   it('não tem limite de perfis', async () => {
     for (let i = 0; i < 30; i++) await pessoas.salvarPessoa({ nome: `Gato ${i}`, perfil: 'pet', especie: 'Gato' });
     expect(await pessoas.listarPessoas()).toHaveLength(30);

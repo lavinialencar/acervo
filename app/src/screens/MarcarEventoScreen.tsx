@@ -3,6 +3,7 @@
 
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { DataEmTresCampos } from '../components/DataEmTresCampos';
 import { Escolhas } from '../components/Escolhas';
 import { RodapeDaPergunta } from '../components/PerguntaPorVez';
@@ -167,6 +168,7 @@ export function MarcarEventoScreen({ route }: Props) {
           aoContinuar={() => (donoId === undefined ? setFaltouDono(true) : setEtapa('data'))}
           computador={computador}
         />
+        <EspacoDaBarra />
       </ScrollView>
     );
   }
@@ -244,6 +246,7 @@ export function MarcarEventoScreen({ route }: Props) {
           <Text style={estilos.voltaTexto}>Pergunta anterior</Text>
         </Pressable>
       ) : null}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }
@@ -275,11 +278,9 @@ const estilos = StyleSheet.create({
   voltaTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.fraco },
   jaTemData: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2 },
   previa: {
-    borderWidth: 1,
-    borderColor: cor.linha,
-    borderRadius: raio.card,
-    padding: 12,
-    backgroundColor: cor.card,
+    borderRadius: raio.bloco,
+    padding: 14,
+    backgroundColor: cor.blocoLilasClaro,
     gap: 8,
     marginTop: 6,
   },

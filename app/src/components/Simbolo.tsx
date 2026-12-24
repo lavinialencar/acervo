@@ -20,12 +20,14 @@ function espessura(tamanho: number): number {
   return 42;
 }
 
-export function Simbolo({ tamanho = 72 }: { tamanho?: number }) {
+// Em cima do azul da barra lateral ele vem inteiro em branco.
+export function Simbolo({ tamanho = 72, branco = false }: { tamanho?: number; branco?: boolean }) {
+  const traco = branco ? cor.papel : cor.tinta;
   return (
     <Svg width={tamanho} height={tamanho} viewBox="0 0 400 400" accessibilityLabel="acervo">
-      <Rect x={40} y={40} width={320} height={320} rx={80} fill="none" stroke={cor.tinta} strokeWidth={espessura(tamanho)} />
-      <Path d={A_RUBIK} fill={cor.tinta} />
-      <Circle cx={284} cy={250} r={26} fill={cor.no} />
+      <Rect x={40} y={40} width={320} height={320} rx={80} fill="none" stroke={traco} strokeWidth={espessura(tamanho)} />
+      <Path d={A_RUBIK} fill={traco} />
+      <Circle cx={284} cy={250} r={26} fill={branco ? cor.papel : cor.no} />
     </Svg>
   );
 }

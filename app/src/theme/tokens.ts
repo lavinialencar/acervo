@@ -100,7 +100,8 @@ export const botaoPequeno = {
   minHeight: 36,
   paddingHorizontal: 12,
   borderRadius: raio.botaoPequeno,
-  backgroundColor: cor.noClaro,
+  // Branco desde a parte 139: ele mora dentro de cartão de cor.
+  backgroundColor: cor.papel,
   justifyContent: 'center' as const,
 };
 export const botaoPequenoTexto = { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: cor.noEscuro };

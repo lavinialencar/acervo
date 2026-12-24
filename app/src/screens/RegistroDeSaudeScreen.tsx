@@ -3,6 +3,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { usePreventRemove } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
@@ -442,6 +443,7 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
           </View>
         </>
       ) : null}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }

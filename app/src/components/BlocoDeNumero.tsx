@@ -2,71 +2,75 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { type CorDeBloco, textoSobre } from '../logic/cores';
 import { semViuva } from '../logic/texto';
-import { cor, fonte } from '../theme/tokens';
+import { fonte } from '../theme/tokens';
 
-// Bloco com a contagem (R39 e R40, aba Acervo; tela 13, perfil): o desenho à
-// esquerda (ela pediu o ícone à esquerda em 05/12/2026), a contagem em Rubik
-// 600 24 tabular e o nome. Desde 21/12/2026 (auditoria, item 9) o desenho
-// divide a linha só com o número, e o nome desce pra largura toda do bloco,
-// como os números em cartões do site (parte 100): ao lado do desenho sobravam
-// 90 px a 360 e "Guias abertos" partia em duas linhas.
+// Bloco com a contagem (aba Acervo e perfil), em cor inteira desde a parte 139: o
+// nome em cima, a conta escrita na etiqueta embaixo e o desenho no canto direito.
 export function BlocoDeNumero({
   desenho,
+  fundo,
   numero,
+  conta,
   nome,
+  altura = 132,
   aoTocar,
 }: {
   desenho: NomeDesenho;
+  fundo: CorDeBloco;
   numero: number;
+  // O número por extenso: "3 correndo", "1 guia".
+  conta: string;
   nome: string;
+  altura?: number;
   aoTocar: () => void;
 }) {
+  const largo = altura > 160;
+  // Em 320 o desenho inteiro passava por baixo da etiqueta.
+  const parte = useWindowDimensions().width < 350 ? 0.38 : 0.5;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${nome}: ${numero}`}
-      style={({ pressed }) => [estilos.bloco, pressed && estilos.blocoApertado]}
-      onPress={aoTocar}
+    <Bloco
+      fundo={fundo}
+      rotulo={`${nome}: ${numero}`}
+      aoTocar={aoTocar}
+      style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
     >
-      <View style={estilos.topo}>
-        <Desenho nome={desenho} tamanho={30} />
-        <Text style={estilos.numero}>{numero}</Text>
+      <View style={[estilos.desenho, largo && estilos.desenhoLargo]} aria-hidden pointerEvents="none">
+        <Desenho nome={desenho} tamanho={Math.round(altura * parte)} corpo />
       </View>
       {/* Com 2 palavras o semViuva colaria as duas numa só; só junta as
           últimas quando há 3 ou mais. */}
-      <Text style={estilos.nome}>{nome.split(' ').length > 2 ? semViuva(nome) : nome}</Text>
-    </Pressable>
+      <Text style={[estilos.nome, largo && estilos.nomeLargo, { color: textoSobre(fundo) }]}>
+        {nome.split(' ').length > 2 ? semViuva(nome) : nome}
+      </Text>
+      <View style={estilos.cresce} />
+      <Etiqueta fundo={fundo} texto={conta} />
+    </Bloco>
   );
 }
 
+// "nenhum", "1 guia", "3 guias".
+export function contar(n: number, um: string, varios: string, zero = 'nenhum'): string {
+  return n === 0 ? zero : `${n} ${n === 1 ? um : varios}`;
+}
+
 export const estilosDosBlocos = StyleSheet.create({
-  blocos: { paddingHorizontal: 24, paddingTop: 16, gap: 10 },
+  blocos: { paddingHorizontal: MARGEM_DO_BLOCO, paddingTop: 16, gap: 10 },
   fileira: { flexDirection: 'row', gap: 10 },
 });
 
 const estilos = StyleSheet.create({
-  bloco: {
-    flex: 1,
-    gap: 4,
-    padding: 12,
-    minHeight: 76,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: cor.linha,
-    backgroundColor: cor.card,
-  },
-  blocoApertado: { backgroundColor: cor.fosco },
-  topo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  numero: {
-    fontSize: 24,
-    lineHeight: 30,
-    fontFamily: fonte.titulo,
-    color: cor.tinta,
-    fontVariant: ['tabular-nums'],
-  },
-  nome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  bloco: { flex: 1, paddingHorizontal: 13, paddingVertical: 12 },
+  blocoLargo: { paddingHorizontal: 17, paddingVertical: 15 },
+  cresce: { flexGrow: 1, minHeight: 10 },
+  nome: { fontSize: 18, lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.2 },
+  nomeLargo: { fontSize: 22, lineHeight: 27 },
+  desenho: { position: 'absolute', right: 6, bottom: 6 },
+  desenhoLargo: { right: 16, bottom: 14 },
 });

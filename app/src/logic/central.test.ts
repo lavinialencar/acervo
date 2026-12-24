@@ -1,47 +1,106 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { comMaiuscula, diaNaLinha, grupoDoPrazo, hojePorExtenso, separarEmGrupos } from './central';
+import { dataDoPrazo, dataFalada, ordemDaCentral, tempoDoPrazo } from './central';
 
-const local = (ano: number, mes: number, dia: number, hora = 9) => new Date(ano, mes - 1, dia, hora).toISOString();
-const hoje = new Date(2026, 10, 30, 15, 0); // segunda, 30/11/2026
+// Datas montadas no fuso local, como o app grava (toISOString de uma data
+// local), pra o teste valer igual no Mac (UTC-3) e na checagem do GitHub (UTC).
+const local = (ano: number, mes: number, dia: number, hora = 9, minuto = 0) =>
+  new Date(ano, mes - 1, dia, hora, minuto).toISOString();
+const hoje = new Date(2026, 11, 24, 15, 0); // 24/12/2026, de tarde
+const prazo = (id: string, iso: string) => ({ id, data_vencimento: iso });
+const ids = (l: { id: string }[]) => l.map((p) => p.id);
 
-const p = (id: string, iso: string, tipo = 'legal') => ({ id, data_vencimento: iso, tipo_prazo: tipo });
-
-describe('Central em grupos (DESIGN.md seção 7, M1)', () => {
-  it('passou, esta semana (hoje e mais 6 dias) e mais pra frente', () => {
-    expect(grupoDoPrazo(-1)).toBe('passou');
-    expect(grupoDoPrazo(0)).toBe('semana');
-    expect(grupoDoPrazo(6)).toBe('semana');
-    expect(grupoDoPrazo(7)).toBe('depois');
+describe('ordemDaCentral', () => {
+  it('sem prazo não há bloco grande', () => {
+    expect(ordemDaCentral([], hoje)).toEqual({ destaque: null, outros: [] });
   });
 
-  it('separa na ordem dos grupos e não mostra grupo vazio', () => {
-    const lista = [p('a', local(2026, 11, 24)), p('b', local(2026, 12, 4)), p('c', local(2026, 12, 19))];
-    const grupos = separarEmGrupos(lista, hoje);
-    expect(grupos.map((g) => g.grupo)).toEqual(['passou', 'semana', 'depois']);
-    expect(grupos.map((g) => g.itens.map((i) => i.id))).toEqual([['a'], ['b'], ['c']]);
-    expect(separarEmGrupos([p('b', local(2026, 12, 4))], hoje).map((g) => g.grupo)).toEqual(['semana']);
+  it('o bloco grande é o próximo prazo, e o que já passou vem logo depois dele', () => {
+    const lista = [
+      prazo('passou-longe', local(2026, 11, 1)),
+      prazo('passou-ontem', local(2026, 12, 23)),
+      prazo('amanha', local(2026, 12, 25)),
+      prazo('janeiro', local(2027, 1, 4)),
+    ];
+    const { destaque, outros } = ordemDaCentral(lista, hoje);
+    expect(destaque?.id).toBe('amanha');
+    expect(ids(outros)).toEqual(['passou-longe', 'passou-ontem', 'janeiro']);
   });
 
-  it('o dia na linha: dia da semana sempre, e o mês fora desta semana', () => {
-    expect(diaNaLinha(local(2026, 12, 4), 'semana', hoje)).toEqual({ numero: '04', semana: 'sex', mes: '' });
-    expect(diaNaLinha(local(2026, 11, 24), 'passou', hoje)).toEqual({ numero: '24', semana: 'ter', mes: 'nov' });
-    expect(diaNaLinha(local(2026, 12, 19), 'depois', hoje)).toEqual({ numero: '19', semana: 'sáb', mes: 'dez' });
+  it('o prazo de hoje ainda é o próximo, mesmo com a hora já passada', () => {
+    const { destaque } = ordemDaCentral([prazo('cedo', local(2026, 12, 24, 8)), prazo('amanha', local(2026, 12, 25))], hoje);
+    expect(destaque?.id).toBe('cedo');
   });
 
-  it('em outro ano, o ano vem junto do mês', () => {
-    expect(diaNaLinha(local(2031, 3, 2), 'depois', hoje)).toMatchObject({ numero: '02', mes: 'mar 2031' });
-    expect(diaNaLinha(local(2025, 8, 10), 'passou', hoje)).toMatchObject({ numero: '10', mes: 'ago 2025' });
-  });
-
-  it('a data por extenso acima do título', () => {
-    expect(hojePorExtenso(hoje)).toBe('Segunda, 30 de novembro');
-    expect(hojePorExtenso(new Date(2026, 2, 1))).toBe('Domingo, 1 de março');
+  it('quando todos já passaram, o grande é o que passou por último', () => {
+    const { destaque, outros } = ordemDaCentral([prazo('a', local(2026, 10, 1)), prazo('b', local(2026, 12, 20))], hoje);
+    expect(destaque?.id).toBe('b');
+    expect(ids(outros)).toEqual(['a']);
   });
 });
 
-it('comMaiuscula põe maiúscula só na primeira letra', () => {
-  expect(comMaiuscula('passou há 6 dias, em 24/11/2026')).toBe('Passou há 6 dias, em 24/11/2026');
-  expect(comMaiuscula('')).toBe('');
+describe('tempoDoPrazo', () => {
+  it.each([
+    [local(2026, 12, 24, 8), 'hoje'],
+    [local(2026, 12, 25), 'amanhã'],
+    [local(2027, 1, 4), '11 dias'],
+    [local(2027, 3, 24), '90 dias'],
+    [local(2027, 3, 25), '3 meses'],
+    [local(2027, 4, 23), '3 meses'],
+    [local(2027, 4, 24), '4 meses'],
+    [local(2028, 11, 24), '23 meses'],
+    [local(2028, 12, 24), '2 anos'],
+    [local(2036, 12, 23), '9 anos'],
+    [local(2026, 12, 23), 'ontem'],
+    [local(2026, 12, 18), 'há 6 dias'],
+    [local(2026, 8, 24), 'há 4 meses'],
+    [local(2023, 12, 24), 'há 3 anos'],
+  ])('%s vira %s', (iso, texto) => {
+    expect(tempoDoPrazo(iso, hoje)).toBe(texto);
+  });
+
+  it('nunca arredonda pra mais o tempo que falta', () => {
+    // 31/01 está a 7 dias de completar 3 meses de 07/11: são 2 meses inteiros.
+    expect(tempoDoPrazo(local(2027, 5, 31), new Date(2027, 1, 1))).toBe('3 meses');
+    expect(tempoDoPrazo(local(2027, 5, 31), new Date(2027, 0, 31))).toBe('4 meses');
+  });
+});
+
+describe('dataDoPrazo', () => {
+  it('o prazo diz até quando, e o que passou diz que passou', () => {
+    expect(dataDoPrazo(local(2027, 1, 4), 'prazo', hoje)).toBe('até 04/01/2027');
+    expect(dataDoPrazo(local(2026, 12, 18), 'prazo', hoje)).toBe('passou em 18/12/2026');
+  });
+
+  it('no bloco pequeno, o que passou há menos de um ano fica sem o ano', () => {
+    expect(dataDoPrazo(local(2026, 12, 18), 'prazo', hoje, true)).toBe('passou em 18/12');
+    expect(dataDoPrazo(local(2026, 8, 1), 'documento', hoje, true)).toBe('venceu em 01/08');
+    expect(dataDoPrazo(local(2025, 12, 18), 'prazo', hoje, true)).toBe('passou em 18/12/2025');
+    expect(dataDoPrazo(local(2027, 1, 4), 'prazo', hoje, true)).toBe('até 04/01/2027');
+  });
+
+  it('só validade de documento vence', () => {
+    expect(dataDoPrazo(local(2027, 1, 12), 'documento', hoje)).toBe('vence em 12/01/2027');
+    expect(dataDoPrazo(local(2026, 12, 1), 'documento', hoje)).toBe('venceu em 01/12/2026');
+  });
+
+  it('a dose mostra a data do papel, sem dizer que venceu ou atrasou', () => {
+    expect(dataDoPrazo(local(2027, 1, 12), 'dose', hoje)).toBe('anotada: 12/01/2027');
+    expect(dataDoPrazo(local(2026, 12, 1), 'dose', hoje)).toBe('anotada: 01/12/2026');
+  });
+
+  it('nenhum texto diz "atrasado"', () => {
+    for (const tipo of ['prazo', 'documento', 'dose'] as const) {
+      const iso = local(2026, 11, 3);
+      expect(`${tempoDoPrazo(iso, hoje)} ${dataDoPrazo(iso, tipo, hoje)}`).not.toMatch(/atras/);
+    }
+  });
+});
+
+describe('dataFalada', () => {
+  it('diz o dia da semana, e o ano só quando não é o de hoje', () => {
+    expect(dataFalada(local(2026, 12, 25), hoje)).toBe('25 dez, sex');
+    expect(dataFalada(local(2027, 1, 4), hoje)).toBe('04 jan 2027, seg');
+  });
 });

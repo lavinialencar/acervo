@@ -4,6 +4,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { usePreventRemove } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
@@ -49,7 +50,7 @@ import {
   botaoPadrao,
   botaoPadraoTexto,
   cor,
-  fonte,
+  fonte, raio,
   tituloDeTela,
 } from '../theme/tokens';
 
@@ -234,6 +235,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
         </Text>
         {recusa}
         <View style={estilos.botoes}>{botao('Escolher fotos e PDFs', async () => receber(await escolherLote()))}</View>
+        <EspacoDaBarra />
       </ScrollView>
     );
   }
@@ -260,6 +262,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
           {atual ?? ' '}
         </Text>
         {lendo ? <View style={estilos.botoes}>{botao('Parar de ler', () => lote.parar(), true)}</View> : null}
+        <EspacoDaBarra />
       </ScrollView>
     );
   }
@@ -279,6 +282,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
           {botao('Ver documentos', verDocumentos, sobra.length > 0)}
           {botao('Desfazer', desfazer, true)}
         </View>
+        <EspacoDaBarra />
       </ScrollView>
     );
   }
@@ -350,6 +354,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
             />
           </View>
         )}
+        {itemAberto ? <EspacoDaBarra /> : null}
       </ScrollView>
       {itemAberto ? null : (
         <View style={[estilos.pe, computador && estilos.peNoComputador]}>
@@ -363,6 +368,7 @@ export function ImportarVariosScreen({ route, navigation }: Props) {
           >
             <Text style={botaoPadraoTexto}>{rotuloDeGuardar(itens)}</Text>
           </Pressable>
+          <EspacoDaBarra />
         </View>
       )}
     </View>
@@ -376,7 +382,7 @@ const estilos = StyleSheet.create({
   cabecalho: { paddingHorizontal: 24, paddingTop: 16 },
   titulo: { ...tituloDeTela, fontVariant: ['tabular-nums'] },
   frase: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 8, fontVariant: ['tabular-nums'] },
-  nota: { marginTop: 16, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, backgroundColor: cor.fosco, gap: 2 },
+  nota: { marginTop: 16, paddingVertical: 12, paddingHorizontal: 14, borderRadius: raio.bloco, backgroundColor: cor.blocoLilasClaro, gap: 2 },
   notaComBotao: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10 },
   notaCresce: { flex: 1 },
   notaTitulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },

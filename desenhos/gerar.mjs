@@ -131,7 +131,8 @@ import type { NomeDesenho } from './desenhosGerados';
 type Cor = keyof typeof corBase;
 export type Peca =
   | { cena: NomeCena; x: number; base: number; s: number; cor: Cor }
-  | { folha: number; x: number; y: number; s: number; rot: number }
+  // meio: o centro da folha na cena dela, pra girar em volta dele.
+  | { folha: number; x: number; y: number; s: number; rot: number; meio: number[] }
   | { icone: NomeDesenho; x: number; y: number; tam: number; cor: Cor }
   | { etiqueta: number[] }
   | { frente: number[]; cor: Cor };
@@ -158,6 +159,12 @@ grava('site/src/data/tracos.ts', ts(TIPO_TRACO, 'NomeTraco', 'Traco', 'TRACOS', 
 grava('site/src/data/cenas.ts', ts(TIPO_CENA, 'NomeCena', 'Cena', 'CENAS', cenas));
 grava('app/src/components/desenhosGerados.ts', ts(TIPO_TRACO, 'NomeDesenho', 'Traco', 'DESENHOS', so(tracos, NO_APP.desenhos)));
 grava('app/src/components/cenasGeradas.ts', ts(TIPO_CENA, 'NomeCena', 'Cena', 'CENAS', so(cenas, NO_APP.cenas)));
-grava('app/src/components/estanteGerada.ts', cabeca(TIPO_ESTANTE) + `export const ESTANTE: Record<'grande' | 'celular', Estante> = ${linhas(estante())};
+const estantes = estante();
+for (const { nichos } of Object.values(estantes)) for (const { pecas } of nichos) for (const p of pecas) {
+  if (!('folha' in p)) continue;
+  const [x0, y0, x1, y1] = caixa([cenas.papelada.folhas[p.folha][1]]);
+  p.meio = [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)];
+}
+grava('app/src/components/estanteGerada.ts', cabeca(TIPO_ESTANTE) + `export const ESTANTE: Record<'grande' | 'celular', Estante> = ${linhas(estantes)};
 `);
 console.log(Object.keys(tracos).length, 'ícones:', Object.keys(colecao).length, 'da coleção e', Object.keys(proprios).length, 'próprios;', Object.keys(cenas).length, 'cenas');

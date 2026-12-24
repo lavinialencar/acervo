@@ -38,14 +38,14 @@ export const raioBase = {
   blocoCor: 26, // bloco de cor inteira (temas da home, Central e Acervo)
 } as const;
 
-// A cor de cada tema da vida, a mesma no site e no app.
+// O nome da cor de cada tema da vida, a mesma no site e no app (logic/cores.ts).
 export const corTema = {
-  'familia': corBase.blocoAmarelo,
-  'trabalho-e-renda': corBase.no,
-  'casa': corBase.blocoRosa,
-  'documentos-e-golpe': corBase.blocoLilas,
-  'carro-e-transito': corBase.blocoVerde,
-  'consumo': corBase.blocoLilasClaro,
-  'perda-e-luto': corBase.blocoCinza,
-  'prazos': corBase.noEscuro,
+  'familia': 'blocoAmarelo',
+  'trabalho-e-renda': 'no',
+  'casa': 'blocoRosa',
+  'documentos-e-golpe': 'blocoLilas',
+  'carro-e-transito': 'blocoVerde',
+  'consumo': 'blocoLilasClaro',
+  'perda-e-luto': 'blocoCinza',
+  'prazos': 'noEscuro',
 } as const;

@@ -3,6 +3,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
@@ -12,9 +13,8 @@ import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
 import { atualizarAvisos } from '../avisos';
 import { Avatar } from '../components/Avatar';
-import { BlocoDeNumero, estilosDosBlocos } from '../components/BlocoDeNumero';
+import { BlocoDeNumero, contar, estilosDosBlocos } from '../components/BlocoDeNumero';
 import { Desenho } from '../components/Desenhos';
-import { IconeTema } from '../components/IconeTema';
 import { IconeCerto, IconeMais } from '../components/Icones';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { TelaErro } from '../components/TelaErro';
@@ -203,10 +203,19 @@ export function PessoaScreen({ route }: Props) {
       ) : (
         <View style={estilosDosBlocos.blocos}>
           <View style={estilosDosBlocos.fileira}>
-            <BlocoDeNumero desenho="pasta" numero={documentos.length} nome="Documentos" aoTocar={verDocumentos} />
             <BlocoDeNumero
-              desenho="documento"
+              desenho="pasta"
+              fundo="blocoLilas"
+              numero={documentos.length}
+              conta={documentos.length === 0 ? 'nenhum' : `${documentos.length} no total`}
+              nome="Documentos"
+              aoTocar={verDocumentos}
+            />
+            <BlocoDeNumero
+              desenho="martelo"
+              fundo="blocoAmarelo"
               numero={abertas.length}
+              conta={abertas.length === 0 ? 'nenhum' : `${abertas.length} correndo`}
               nome="Prazos"
               aoTocar={() => navigation.navigate('Prazos', { donoId: id })}
             />
@@ -216,7 +225,9 @@ export function PessoaScreen({ route }: Props) {
             <View style={estilosDosBlocos.fileira}>
               <BlocoDeNumero
                 desenho="livro"
+                fundo="blocoRosa"
                 numero={guiasDela.length}
+                conta={contar(guiasDela.length, 'guia', 'guias')}
                 nome="Guias abertos"
                 aoTocar={() =>
                   guiasDela.length > 0
@@ -226,7 +237,9 @@ export function PessoaScreen({ route }: Props) {
               />
               <BlocoDeNumero
                 desenho="calendario"
+                fundo="blocoVerde"
                 numero={vencem}
+                conta={vencem === 0 ? 'nenhum' : `${vencem} em 30 dias`}
                 nome="Vence em breve"
                 aoTocar={() => navigation.navigate('Documentos', { donoId: id, vencendo: true })}
               />
@@ -247,7 +260,7 @@ export function PessoaScreen({ route }: Props) {
               aoTocar={() => navigation.navigate('Vacinas', { id })}
             />
             <Linha
-              icone={<IconeTema tema="saude" tamanho={30} />}
+              icone={<Desenho nome="estetoscopio" tamanho={30} />}
               titulo="Ficha de saúde"
               frase={fraseDaFicha(daFicha)}
               aoTocar={() => navigation.navigate('FichaDeSaude', { id })}
@@ -350,6 +363,7 @@ export function PessoaScreen({ route }: Props) {
           />
         </Grupo>
       </View>
+      <EspacoDaBarra />
     </ScrollView>
   );
 }

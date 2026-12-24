@@ -30,6 +30,8 @@ import { aoMudarDados } from '../db/mudancas';
 import {
   arranjoDaPilha,
   ehComputador,
+  ehListaInteira,
+  larguraDaTela,
   LARGURA_MAXIMA_CONTEUDO,
   limitesDasLarguras,
   telasAoAbrir,
@@ -57,6 +59,14 @@ export type ItemAberto = { nome: string; params: Record<string, unknown> | undef
 type Painel = { papel: 'lista' | 'detalhe'; aberto: ItemAberto | null };
 
 const PainelContexto = createContext<Painel | null>(null);
+const LarguraContexto = createContext<number | null>(null);
+
+// Quanta largura esta tela tem: a da janela no celular, a do painel no computador.
+// Vem da conta, e não de medir depois de desenhar, pra nada mudar de lugar ao abrir.
+export function useLarguraDaTela(): number {
+  const { width } = useWindowDimensions();
+  return useContext(LarguraContexto) ?? width;
+}
 
 // Na lista do meio do computador: o que está aberto à direita (ou nulo). Fora
 // dela (celular, ou a própria tela aberta), devolve nulo.
@@ -189,7 +199,7 @@ function PilhaDivididaNavigator({
   }, [navigation]);
 
   // Quem aparece e onde, pela largura (logic/computador.ts, arranjoDaPilha).
-  const { arranjo, lista, detalhe } = arranjoDaPilha(
+  const { arranjo, lista, detalhe, inteira } = arranjoDaPilha(
     width,
     state.routes.map((r) => r.name),
     state.index
@@ -218,7 +228,9 @@ function PilhaDivididaNavigator({
     const opcoes = descriptors[rota.key].options;
     if (dois) {
       if (i === lista) return i > 0 ? <Topo aoVoltar={() => voltarPara(i - 1)} titulo={opcoes.title} /> : null;
-      return <Topo aoVoltar={i - lista > 1 ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />;
+      // Ao lado de uma lista em blocos o item sempre fecha, e a lista volta inteira.
+      const fecha = i - lista > 1 || ehListaInteira(state.routes[lista].name);
+      return <Topo aoVoltar={fecha ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />;
     }
     if (opcoes.headerShown === false) return null;
     if (arranjo === 'coluna') return <Topo aoVoltar={i > 0 ? () => voltarPara(i - 1) : undefined} titulo={opcoes.title} />;
@@ -250,7 +262,7 @@ function PilhaDivididaNavigator({
             style={[
               arranjo === 'celular' && StyleSheet.absoluteFill,
               arranjo === 'coluna' && estilos.coluna,
-              dois && (naLista ? [estilos.lista, { width: larguras.lista }] : estilos.detalhe),
+              dois && (naLista ? (inteira ? estilos.tela : [estilos.lista, { width: larguras.lista }]) : estilos.detalhe),
               !visivel && estilos.escondida,
             ]}
           >
@@ -263,12 +275,14 @@ function PilhaDivididaNavigator({
               style={[arranjo !== 'celular' && estilos.semFundo, dois && !naLista && estilos.detalheConteudo]}
             >
               <View style={[estilos.tela, opcoes.contentStyle]}>
-                <PainelContexto.Provider value={!dois || !visivel ? null : naLista ? painelDaLista : painelDoDetalhe}>
-                  {desenhar()}
-                </PainelContexto.Provider>
+                <LarguraContexto.Provider value={larguraDaTela(width, larguras, arranjo, naLista ? 'lista' : 'detalhe', inteira && naLista)}>
+                  <PainelContexto.Provider value={!dois || !visivel ? null : naLista ? painelDaLista : painelDoDetalhe}>
+                    {desenhar()}
+                  </PainelContexto.Provider>
+                </LarguraContexto.Provider>
               </View>
             </Screen>
-            {naLista ? (
+            {naLista && !inteira ? (
               <Divisoria
                 ativa={abaNaFrente}
                 rotulo="Largura da lista"
@@ -283,7 +297,7 @@ function PilhaDivididaNavigator({
           </View>
         );
       })}
-      {dois && detalhe === null ? (
+      {dois && detalhe === null && !inteira ? (
         <View style={estilos.vazio}>
           <Text style={estilos.vazioTexto}>O que você abrir na lista aparece aqui.</Text>
         </View>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { hifenQueNaoQuebra, semViuva } from './texto';
+import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from './texto';
 
 describe('semViuva', () => {
   it('junta as duas últimas palavras com espaço que não quebra', () => {
@@ -18,5 +18,19 @@ describe('hifenQueNaoQuebra', () => {
   });
   it('não mexe em hífen solto nem entre números', () => {
     expect(hifenQueNaoQuebra('Lei 8.213-91 - art. 71')).toBe('Lei 8.213-91 - art. 71');
+  });
+});
+
+describe('tituloQueCabe', () => {
+  it('cola a última dupla só quando ela cabe na coluna', () => {
+    expect(tituloQueCabe('Pedir a pensão: demais dependentes', 148, 16)).toEqual({ texto: 'Pedir a pensão: demais dependentes', letra: 16 });
+    expect(tituloQueCabe('Atualizar o CRLV, mesmo município', 148, 16).texto).toBe(semViuva('Atualizar o CRLV, mesmo município'));
+    expect(tituloQueCabe('Atualizar o CRLV, mesmo município', 113, 16).texto).toBe('Atualizar o CRLV, mesmo município');
+  });
+
+  it('diminui a letra até a palavra mais comprida entrar inteira, com piso', () => {
+    expect(tituloQueCabe('Responsabilidade do condutor', 113, 16).letra).toBe(12);
+    expect(tituloQueCabe('Pedir o arrependimento', 113, 16).letra).toBe(14);
+    expect(tituloQueCabe('Salário-maternidade', 148, 16).letra).toBe(16);
   });
 });

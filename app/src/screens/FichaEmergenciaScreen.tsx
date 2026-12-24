@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Platform } from 'react-native';
+import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { alerta } from '../logic/alerta';
 import { semViuva } from '../logic/texto';
 import { lerFichaEmergencia, salvarFichaEmergencia } from '../db';
@@ -24,7 +26,7 @@ import {
   type Estado,
 } from '../logic/umaPorVez';
 import { CAMPOS_FICHA, fichaNaPrimeiraVez, PERGUNTA_TELA_DE_BLOQUEIO, perguntasDaFicha } from '../logic/formularios';
-import { campoNoComputador, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { campoNoComputador, cor, fonte, raio } from '../theme/tokens';
 import { mostrarNotificacaoFichaEmergencia, removerNotificacaoFichaEmergencia } from '../notificacoes/fichaEmergencia';
 import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaIOS';
 
@@ -289,7 +291,7 @@ export function FichaEmergenciaScreen() {
 
   return (
     <ScrollView ref={rolagem} style={styles.container} contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
-      <Text style={styles.titulo}>Ficha de emergência</Text>
+      <CabecalhoDeAba titulo="Ficha de emergência" margem={0} />
       {/* No navegador não há tela de bloqueio nem o interruptor (item 15), então
           a frase não fala dele. */}
       <Text style={styles.aviso}>
@@ -300,17 +302,17 @@ export function FichaEmergenciaScreen() {
             )}
       </Text>
       {pergunta ? perguntaAberta(pergunta) : respostas()}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 56 },
-  titulo: tituloDeTela,
+  conteudo: { paddingHorizontal: 24, paddingBottom: 24 },
   // Abertura em tinta2, como nas outras telas: o âmbar é do "regulamento" e
   // a ficha é só opcional (auditoria de 21/12/2026, item 22).
-  aviso: { fontSize: 14, color: cor.tinta2, marginTop: 8, lineHeight: 20 },
+  aviso: { fontSize: 14, color: cor.tinta2, marginTop: -6, lineHeight: 20 },
   salvo: {
     fontSize: 13,
     lineHeight: 18,

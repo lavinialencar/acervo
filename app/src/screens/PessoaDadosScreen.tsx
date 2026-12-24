@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { Perfil } from '../types/modelo';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { TAMANHO_MAXIMO_BYTES } from '../db/documentos';
 import { listarPessoas, PessoaGuardada, salvarPessoa, trocarFoto } from '../db/pessoas';
 import { Avatar } from '../components/Avatar';
@@ -381,6 +382,7 @@ export function PessoaDadosScreen({ route, navigation }: Props) {
           </View>
         </>
       ) : null}
+      <EspacoDaBarra />
     </ScrollView>
   );
 }

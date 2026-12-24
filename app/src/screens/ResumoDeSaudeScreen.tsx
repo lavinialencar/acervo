@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Escolhas } from '../components/Escolhas';
@@ -89,6 +90,7 @@ export function ResumoDeSaudeScreen({ route, navigation }: Props) {
         </Pressable>
       ) : null}
       <Text style={[estilos.texto, proprios.aviso]}>{semViuva(avisoDoResumo(pessoa))}</Text>
+      <EspacoDaBarra />
     </ScrollView>
   );
 }

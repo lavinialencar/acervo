@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator, Linking } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -206,6 +207,7 @@ export function SincronizacaoScreen() {
           </Text>
         </Text>
       </View>
+      <EspacoDaBarra />
     </View>
   );
 }

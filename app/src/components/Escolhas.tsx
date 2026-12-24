@@ -7,7 +7,7 @@ import { cor, fonte, raio } from '../theme/tokens';
 
 // Uma escolha entre poucas, em chips (o desenho do tipo do documento): de quem
 // é, quem é a pessoa, e o filtro por perfil da Central e da carteira. 44 de
-// toque; o contorno de 1,5 do escolhido não muda o tamanho do chip.
+// toque. Desde a parte 139 sem contorno: lilás claro, e o escolhido em azul cheio.
 export function Escolhas<T extends string>({
   opcoes,
   valor,
@@ -53,12 +53,10 @@ const estilos = StyleSheet.create({
     maxWidth: '100%',
     justifyContent: 'center',
     borderRadius: raio.botao,
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    backgroundColor: cor.papel,
-    paddingHorizontal: 12,
+    backgroundColor: cor.blocoLilasClaro,
+    paddingHorizontal: 14,
   },
-  chipAtivo: { borderColor: cor.no, borderWidth: 1.5, backgroundColor: cor.noClaro, paddingHorizontal: 11.5 },
-  texto: { fontSize: 14, fontFamily: fonte.medio, color: cor.tinta },
-  textoAtivo: { color: cor.noEscuro, fontFamily: fonte.semiNegrito },
+  chipAtivo: { backgroundColor: cor.no },
+  texto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  textoAtivo: { color: cor.papel },
 });

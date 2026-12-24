@@ -25,7 +25,8 @@ import { useComputador } from './PilhaDividida';
 // abas de baixo, as cinco abas com o nome e, embaixo, o acervo da pessoa (os
 // blocos e as famílias de documentos da aba Acervo), como as coleções na barra
 // do Things, do Sunsama, do Day One, do Bear e do TickTick, as cinco escolhas
-// dela. Fundo `card`, a linha marcada em `noClaro` com o texto em `noEscuro`.
+// dela. Desde a parte 139 o fundo é o azul da marca, com tudo em branco, e a
+// linha marcada é branca com o texto em azul: a mesma cápsula da barra do celular.
 // Desde 21/12/2026 (parte 111) ela aparece desde 800 px; abaixo de 1178, onde
 // os dois painéis não cabem, fica presa na largura mínima (232), sem a
 // divisória de arrastar e sem mexer na largura que a pessoa escolheu.
@@ -110,7 +111,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
     <View style={[estilos.barra, { width: largura }]} accessibilityRole="navigation">
       <ScrollView contentContainerStyle={estilos.conteudo}>
         <View style={estilos.marca}>
-          <Simbolo tamanho={28} />
+          <Simbolo tamanho={28} branco />
           <Text style={estilos.marcaTexto}>Acervo</Text>
         </View>
 
@@ -219,9 +220,9 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
   );
 }
 
-// Uma cor só na barra inteira: cinza em linha, azul escuro e cheio no item aberto.
+// Branco em linha, azul e cheio no item aberto.
 function Icone({ nome, marcado }: { nome: NomeIconeBarra; marcado: boolean }) {
-  return <IconeBarra nome={nome} corTraco={marcado ? cor.noEscuro : cor.fraco} cheio={marcado} tamanho={22} />;
+  return <IconeBarra nome={nome} corTraco={marcado ? cor.no : cor.papel} cheio={marcado} tamanho={22} />;
 }
 
 function Bloco({
@@ -303,14 +304,12 @@ function Amostra({ familia }: { familia: FamiliaDocumento }) {
 const estilos = StyleSheet.create({
   // zIndex pra área de pegar da Divisoria passar por cima da lista ao lado.
   barra: {
-    backgroundColor: cor.card,
-    borderRightWidth: 1,
-    borderRightColor: cor.linha,
+    backgroundColor: cor.no,
     zIndex: 1,
   },
   conteudo: { paddingHorizontal: 12, paddingTop: 20, paddingBottom: 24 },
   marca: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingTop: 2, paddingBottom: 22 },
-  marcaTexto: { fontSize: 19, fontFamily: fonte.titulo, color: cor.tinta },
+  marcaTexto: { fontSize: 19, fontFamily: fonte.titulo, color: cor.papel },
   item: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -318,17 +317,17 @@ const estilos = StyleSheet.create({
     // 44 de toque: desde a parte 111 a barra também aparece em tablet (800 a 1177 px)
     height: 44,
     paddingHorizontal: 10,
-    borderRadius: 10,
+    borderRadius: 14,
     marginBottom: 2,
   },
-  itemSobre: { backgroundColor: cor.fosco },
-  itemMarcado: { backgroundColor: cor.noClaro },
+  itemSobre: { backgroundColor: cor.noEscuro },
+  itemMarcado: { backgroundColor: cor.papel },
   icone: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center' },
-  nome: { flex: 1, fontSize: 15, fontFamily: fonte.medio, color: cor.tinta },
-  nomeMarcado: { fontFamily: fonte.semiNegrito, color: cor.noEscuro },
-  numero: { fontSize: 13, fontFamily: fonte.medio, color: cor.fraco, fontVariant: ['tabular-nums'] },
-  numeroMarcado: { color: cor.noEscuro },
-  secao: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.fraco, paddingHorizontal: 10, paddingTop: 20, paddingBottom: 8 },
+  nome: { flex: 1, fontSize: 15, fontFamily: fonte.medio, color: cor.papel },
+  nomeMarcado: { fontFamily: fonte.semiNegrito, color: cor.no },
+  numero: { fontSize: 13, fontFamily: fonte.medio, color: cor.blocoLilasClaro, fontVariant: ['tabular-nums'] },
+  numeroMarcado: { color: cor.no },
+  secao: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.blocoLilasClaro, paddingHorizontal: 10, paddingTop: 20, paddingBottom: 8 },
   amostra: { width: 20, height: 20, borderRadius: 6 },
   amostraNo: { position: 'absolute', right: 3, bottom: 3, width: 5, height: 5, borderRadius: 2.5 },
 });

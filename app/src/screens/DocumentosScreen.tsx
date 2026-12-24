@@ -3,6 +3,8 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { EspacoDaBarra } from '../components/BarraFlutuante';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
 import { RouteProp, useFocusEffect, useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
@@ -10,7 +12,6 @@ import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
 import { TelaErro } from '../components/TelaErro';
-import { IconeMais } from '../components/Icones';
 import { DesenhoDocumento } from '../components/Desenhos';
 import { TelaVazia } from '../components/TelaVazia';
 import { Grupo, Linha } from '../components/Lista';
@@ -146,14 +147,10 @@ export function DocumentosScreen() {
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={estilos.cabecalho}>
-            {painel ? (
-              <View style={estilos.tituloComMais}>
-                <Text style={estilos.titulo}>{titulo}</Text>
-                <MaisNoTitulo rotulo="Guardar documento" aoTocar={novo} />
-              </View>
-            ) : (
+            <View style={estilos.tituloComMais}>
               <Text style={estilos.titulo}>{titulo}</Text>
-            )}
+              <MaisNoTitulo rotulo="Guardar documento" aoTocar={novo} />
+            </View>
             <Text style={estilos.subtitulo}>{semViuva(subtitulo)}</Text>
             {daLista.length > 0 ? (
               <TextInput
@@ -178,6 +175,7 @@ export function DocumentosScreen() {
             ) : null}
           </View>
         }
+        ListFooterComponent={<EspacoDaBarra />}
         ListEmptyComponent={
           !carregado ? undefined : daLista.length > 0 ? (
             <Text style={estilos.semAchado}>Nenhum documento com esse nome.</Text>
@@ -239,42 +237,30 @@ export function DocumentosScreen() {
         }}
       />
 
-      {/* O + desta tela guarda um documento novo (DESIGN.md seção 7: um por
-          tela, o único botão cheio). No computador ele fica no título. */}
-      {painel ? null : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Guardar documento"
-          style={({ pressed }) => [estilos.mais, pressed && { backgroundColor: cor.noEscuro }]}
-          onPress={novo}
-        >
-          <IconeMais corTraco={cor.papel} tamanho={30} />
-        </Pressable>
-      )}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  lista: { paddingBottom: 104, flexGrow: 1 },
+  lista: { paddingBottom: 24, flexGrow: 1 },
   cabecalho: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16 },
   titulo: tituloDeTela,
   tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, lineHeight: 20 },
-  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
-  // 1,27:1 (auditoria de 21/12/2026, item 11).
+  // Campo de busca cheio em lilás claro, sem contorno, na borda dos cartões
+  // (parte 139), como na aba Acervo e no site.
   busca: {
     marginTop: 16,
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: raio.botao,
-    paddingHorizontal: 14,
+    marginHorizontal: MARGEM_DO_BLOCO - 24,
+    minHeight: 50,
+    borderRadius: 16,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 15,
     fontFamily: fonte.regular,
     color: cor.tinta,
-    backgroundColor: cor.papel,
+    backgroundColor: cor.blocoLilasClaro,
   },
   filtro: { marginTop: 12 },
   // O grupo da lista já tem a borda de 24 dele.
@@ -282,9 +268,8 @@ const estilos = StyleSheet.create({
   semAchado: { fontSize: 14, color: cor.fraco, paddingHorizontal: 24, paddingTop: 8 },
   cartao: {
     height: ALTURA_CARTAO,
-    // Na borda de 24 do título (auditoria de 21/12/2026, item 13; eram 16).
-    marginHorizontal: 24,
-    borderRadius: raio.bloco,
+    marginHorizontal: MARGEM_DO_BLOCO,
+    borderRadius: raio.blocoCor,
     paddingVertical: 14,
     paddingHorizontal: 16,
     justifyContent: 'space-between',
@@ -309,15 +294,4 @@ const estilos = StyleSheet.create({
   },
   rodape: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   anexos: { fontSize: 12.5, fontFamily: fonte.medio, color: cor.tinta2, paddingBottom: 6 },
-  mais: {
-    position: 'absolute',
-    right: 24,
-    bottom: 24,
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: cor.no,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 });

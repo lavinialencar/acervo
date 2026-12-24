@@ -28,13 +28,17 @@ const ESCOLHA = {
 const dirSite = join(raiz, 'site', 'src', 'guias');
 const dirApp = join(raiz, 'app', 'src', 'data', 'guias');
 const temasPorGuia = {};
+const categoriaDoGuia = {};
 for (const arq of readdirSync(dirSite).filter((a) => a.endsWith('.ts'))) {
   const texto = readFileSync(join(dirSite, arq), 'utf8');
   const doApp = texto.match(/from "\.\.\/\.\.\/\.\.\/app\/src\/data\/guias\/(\w+)"/);
   const tema = texto.match(/^\s*tema: "(\w+)"/m);
+  const categoria = texto.match(/^\s*categoria: "([\w-]+)"/m);
   if (!doApp || !tema) continue;
   const id = readFileSync(join(dirApp, `${doApp[1]}.ts`), 'utf8').match(/^\s*id: ['"]([\w-]+)['"]/m)[1];
   (temasPorGuia[id] ??= new Set()).add(tema[1]);
+  if (!categoria) throw new Error(`${arq} sem categoria`);
+  if ((categoriaDoGuia[id] ??= categoria[1]) !== categoria[1]) throw new Error(`${id} tem duas categorias no site`);
 }
 const temaDoGuia = {};
 for (const [id, temas] of Object.entries(temasPorGuia).sort()) {
@@ -58,6 +62,9 @@ export const ICONES_TEMA: Record<TemaIcone, NomeDesenho> = ${JSON.stringify(Obje
 
 // O tema de cada guia do app (id do guia), como nos guias do site.
 export const TEMA_DO_GUIA: Record<string, TemaIcone> = ${JSON.stringify(temaDoGuia, null, 2)};
+
+// O assunto de cada guia do app, o mesmo do site: dele sai a cor (logic/cores.ts).
+export const CATEGORIA_DO_GUIA: Record<string, string> = ${JSON.stringify(Object.fromEntries(Object.entries(categoriaDoGuia).sort()), null, 2)};
 `;
 writeFileSync(join(raiz, 'app', 'src', 'components', 'iconesTemaGerados.ts'), ts);
 console.log(`temas: ${Object.keys(icones).length}; guias com tema: ${Object.keys(temaDoGuia).length}`);
