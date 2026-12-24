@@ -20,13 +20,17 @@ const PREFIXO = 'acervo-app-';
 const CACHE = PREFIXO + VERSAO;
 const ESPERA_DA_PAGINA = 4000;
 
+// A Cloudflare redireciona endereço com @ pra versão %40, e uma resposta redirecionada não entra na cópia. O pedido já
+// sai com o endereço final; a cópia fica no nome que o app usa.
+const noServidor = (caminho) => caminho.split('/').map(encodeURIComponent).join('/');
+
 // O servidor responde a página do app pra qualquer endereço que não existe. Um código pedido no meio de uma
 // publicação voltaria como página, e guardar isso deixaria o app sem abrir. Por isso cada resposta é conferida.
 async function guardarTudo() {
   const cache = await caches.open(CACHE);
   const feitos = await Promise.allSettled(
     ARQUIVOS.map(async (caminho) => {
-      const r = await fetch(caminho, caminho === '/' ? { cache: 'reload' } : undefined);
+      const r = await fetch(noServidor(caminho), caminho === '/' ? { cache: 'reload' } : undefined);
       const ehPagina = (r.headers.get('content-type') || '').includes('text/html');
       if (!r.ok || r.redirected || ehPagina !== (caminho === '/')) throw new Error('Arquivo errado: ' + caminho);
       await cache.put(caminho, r);

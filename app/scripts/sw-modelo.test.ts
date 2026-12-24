@@ -7,6 +7,7 @@ import { runInNewContext } from 'vm';
 
 const CODIGO = '/_expo/static/js/web/index-abc.js';
 const FONTE = '/fonts/rubik.woff2';
+const DESENHO = '/assets/@react-navigation/voltar@2x.png';
 const PAGINA = `<script src="${CODIGO}"></script>`;
 type Resposta = { status?: number; tipo?: string; corpo?: string; redirected?: boolean };
 
@@ -38,7 +39,7 @@ function navegador(rede: (caminho: string) => Resposta | Error | Promise<never>,
   };
   const texto = readFileSync(join(__dirname, 'sw-modelo.js'), 'utf8')
     .replace("'__VERSAO__'", "'v2'")
-    .replace("['__ARQUIVOS__']", JSON.stringify(['/', CODIGO, FONTE]))
+    .replace("['__ARQUIVOS__']", JSON.stringify(['/', CODIGO, FONTE, DESENHO]))
     .replace('ESPERA_DA_PAGINA = 4000', 'ESPERA_DA_PAGINA = 20');
   runInNewContext(texto, {
     self: { location: { origin: 'https://app.teste' }, addEventListener: (n: string, f: any) => (ouvintes[n] = f) },
@@ -73,7 +74,7 @@ describe('sw.js: o app abre sem internet', () => {
   it('guarda a página, o código e as fontes ao instalar', async () => {
     const n = navegador(inteira);
     await n.instalar();
-    expect([...n.copias.get('acervo-app-v2')!.keys()]).toEqual(['/', CODIGO, FONTE]);
+    expect([...n.copias.get('acervo-app-v2')!.keys()]).toEqual(['/', CODIGO, FONTE, DESENHO]);
   });
 
   it('sem rede, a página e o código saem da cópia', async () => {
@@ -104,6 +105,12 @@ describe('sw.js: o app abre sem internet', () => {
     expect((await n.pedir('/', 'navigate')).corpo).toBe(PAGINA);
     modo = 'parada';
     expect((await n.pedir('/', 'navigate')).corpo).toBe(PAGINA);
+  });
+
+  it('endereço com @: pede do jeito que a Cloudflare não redireciona e acha pelo nome que o app usa', async () => {
+    const n = navegador((caminho) => (caminho.includes('@') ? { redirected: true } : inteira(caminho)));
+    await n.instalar();
+    expect((await n.pedir(DESENHO)).corpo).toBe('/assets/%40react-navigation/voltar%402x.png');
   });
 
   it('não guarda nada quando um arquivo volta como página, redirecionado ou de outra versão', async () => {
