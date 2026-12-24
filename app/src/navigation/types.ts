@@ -16,7 +16,7 @@ export type RootStackParamList = {
   FichaInicio: undefined;
   AjustesInicio: undefined;
   // donoId: de quem é a marcação aberta. Sem dizer, a primeira que existir;
-  // nulo é "Da casa" (24/12/2026).
+  // nulo é "Da família" (24/12/2026).
   GuiaDetalhe: { guiaId: string; donoId?: string | null };
   PendenciaDetalhe: { id: string };
   Sincronizacao: undefined;
@@ -30,7 +30,7 @@ export type RootStackParamList = {
   // Documento novo pode já vir com o tipo e o dono (documentos essenciais do
   // perfil): as perguntas começam na primeira que falta.
   Documento: { id?: string; donoId?: string; tipo?: string };
-  // Pessoas e pets da casa (24/12/2026): a lista, o perfil, as perguntas de quem
+  // Pessoas e pets da família (24/12/2026): a lista, o perfil, as perguntas de quem
   // é (sem id, perfil novo) e o registro do falecimento.
   Pessoas: undefined;
   Pessoa: { id: string };
@@ -38,7 +38,7 @@ export type RootStackParamList = {
   Falecimento: { id: string };
   // Folha do + e a data em três campos (DESIGN.md seção 7, X1 e X2).
   OQueAconteceu: undefined;
-  // Com donoId (ou nulo, "Da casa"), muda a data daquela marcação; sem dizer,
+  // Com donoId (ou nulo, "Da família"), muda a data daquela marcação; sem dizer,
   // a tela pergunta de quem é.
   MarcarEvento: { guiaId: string; donoId?: string | null };
 };

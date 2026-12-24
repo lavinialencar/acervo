@@ -55,7 +55,7 @@ export function passosDoDono<T extends { passo_id: string; pessoa_id?: string | 
     );
 }
 
-// De quem o guia já está marcado: "Da casa" (nulo) primeiro, depois cada pessoa.
+// De quem o guia já está marcado: "Da família" (nulo) primeiro, depois cada pessoa.
 export function donosMarcados(
   guiaId: string,
   pendencias: { origem_guia_id?: string | null; pessoa_id?: string | null }[],

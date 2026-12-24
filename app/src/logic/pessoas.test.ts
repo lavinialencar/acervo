@@ -81,8 +81,8 @@ describe('de quem é', () => {
 
   const itens = [{ d: 'a' }, { d: null }, { d: 'sumiu' }, { d: 'r' }];
   const dono = (i: { d: string | null }) => i.d;
-  it('filtro: cada um que tem algo e "Da casa"; dono que não está aqui conta como da casa', () => {
-    expect(opcoesDoFiltro(itens, dono, [eu, ana, rex]).map((o) => o.rotulo)).toEqual(['Todos', 'Ana Lima', 'Rex', 'Da casa']);
+  it('filtro: cada um que tem algo e "Da família"; dono que não está aqui conta como da família', () => {
+    expect(opcoesDoFiltro(itens, dono, [eu, ana, rex]).map((o) => o.rotulo)).toEqual(['Todos', 'Ana Lima', 'Rex', 'Da família']);
     expect(filtrarPorDono(itens, 'casa', dono, [ana, rex])).toHaveLength(2);
     expect(filtrarPorDono(itens, 'a', dono, [ana, rex])).toEqual([{ d: 'a' }]);
     expect(filtrarPorDono(itens, 'todos', dono, [])).toHaveLength(4);

@@ -55,7 +55,7 @@ export interface DadosDocumento {
   observacao?: string | null;
   // O número da carteirinha, do cartão ou do RG, pra ler e copiar no balcão.
   numero?: string | null;
-  // De quem é (db/pessoas.ts). Nulo é "Da casa".
+  // De quem é (db/pessoas.ts). Nulo é "Da família".
   donoId?: string | null;
 }
 

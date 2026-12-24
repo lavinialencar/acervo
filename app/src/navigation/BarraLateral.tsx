@@ -191,7 +191,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
         {numeros && numeros.familias.length > 0 ? (
           <>
             <Text style={estilos.secao} accessibilityRole="header">
-              Documentos por família
+              Documentos por tipo
             </Text>
             {numeros.familias.map((f) => (
               <Item

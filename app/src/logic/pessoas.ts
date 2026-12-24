@@ -5,7 +5,7 @@ import type { Perfil } from '../types/modelo';
 import { semAcento } from './buscaGuias';
 import { dataBr } from './validadeDocumento';
 
-// Pessoas e pets da casa (24/12/2026, DECISOES.md partes 113, 114 e 129): gente
+// Pessoas e pets da família (24/12/2026, DECISOES.md partes 113, 114 e 129): gente
 // e bicho na mesma lista (telas 24 e 6 do painel de referências), o perfil com
 // contadores (tela 13) e os documentos essenciais que faltam (tela 29). Só conta
 // e texto; as telas desenham e db/pessoas.ts grava.
@@ -113,10 +113,10 @@ export function ordenarPessoas<T extends Pick<PessoaNaTela, 'perfil' | 'falecime
 
 // ---- De quem é cada coisa ----
 
-export const DA_CASA = 'Da casa';
+export const DA_CASA = 'Da família';
 
 // O dono, quando ele existe neste aparelho. Id de alguém que não está aqui (um
-// prazo que veio de outro aparelho) conta como "Da casa", pra nunca sumir do
+// prazo que veio de outro aparelho) conta como "Da família", pra nunca sumir do
 // filtro.
 export function donoDe<T extends { id: string }>(pessoas: T[], id: string | null | undefined): T | null {
   return id ? (pessoas.find((p) => p.id === id) ?? null) : null;
@@ -140,7 +140,7 @@ export function tituloComDono(titulo: string, dono: Pick<PessoaNaTela, 'nome'> |
 }
 
 // O filtro da Central e da carteira: "Todos", cada um que tem algo na lista e
-// "Da casa", se sobrar coisa sem dono. Com menos de dois donos não há o que
+// "Da família", se sobrar coisa sem dono. Com menos de dois donos não há o que
 // filtrar, e as opções nem aparecem.
 export type FiltroDeDono = 'todos' | 'casa' | (string & {});
 
@@ -259,7 +259,7 @@ export function perguntasDaPessoa(perfil: Perfil | '', criando: boolean): Pergun
 export const pessoaOpcional = (q: PerguntaPessoa): boolean => q === 'nascimento' || q === 'foto' || q === 'especie';
 
 export function textoDaPerguntaPessoa(q: PerguntaPessoa, perfil: Perfil | ''): string {
-  if (q === 'quem') return 'Quem você quer pôr no Acervo?';
+  if (q === 'quem') return 'Quem você quer pôr no seu Acervo?';
   if (q === 'nome') return perfil === 'titular' ? 'Qual é o seu nome?' : perfil === 'pet' ? 'Qual é o nome do pet?' : 'Qual é o nome dessa pessoa?';
   if (q === 'especie') return 'Que bicho é?';
   if (q === 'nascimento') return perfil === 'titular' ? 'Quando você nasceu?' : 'Quando nasceu?';
@@ -289,7 +289,7 @@ export function donosDoGuia<T extends PessoaNaTela>(guiaId: string, pessoas: T[]
   return guiaPodeTerDono(guiaId) ? pessoas.filter((p) => p.perfil !== 'pet' && !p.falecimento) : [];
 }
 
-// Quem já vem escolhido ao marcar a data: "Da casa", se ela ainda não tem essa
+// Quem já vem escolhido ao marcar a data: "Da família", se ela ainda não tem essa
 // marcação; senão, a única pessoa que falta. Com mais de uma, ninguém: quem diz
 // é a pessoa (indefinido).
 export function donoSugerido(donos: { id: string }[], comData: (string | null)[]): string | null | undefined {

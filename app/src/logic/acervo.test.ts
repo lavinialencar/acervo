@@ -127,7 +127,7 @@ describe('blocos da aba Acervo', () => {
   });
 });
 
-describe('documentos por família', () => {
+describe('documentos por tipo', () => {
   it('só famílias com documento, na ordem da carteira', () => {
     const docs = [
       { nome: 'Passaporte', tipoDocumento: 'Passaporte' },

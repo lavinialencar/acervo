@@ -240,7 +240,7 @@ export function AcervoScreen() {
             </Grupo>
           </View>
 
-          <TituloDeGrupo titulo="Documentos por família" />
+          <TituloDeGrupo titulo="Documentos por tipo" />
           <Grupo>
             {familias.length > 0 ? (
               familias.map((f, i) => (

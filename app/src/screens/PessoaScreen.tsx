@@ -121,7 +121,7 @@ export function PessoaScreen({ route }: Props) {
   function apagarConfirmando() {
     alerta(
       `Apagar o perfil de ${pessoa.nome}?`,
-      'Os documentos continuam no Acervo, como "Da casa". Os prazos dos guias marcados nesse perfil saem. Não dá pra desfazer.',
+      'Os documentos continuam no seu Acervo, como "Da família". Os prazos dos guias marcados nesse perfil saem. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -287,7 +287,7 @@ export function PessoaScreen({ route }: Props) {
             perigo
             icone={<Desenho nome="lixeira" tamanho={30} />}
             titulo="Apagar perfil"
-            frase="Os documentos continuam no Acervo"
+            frase="Os documentos continuam no seu Acervo"
             aoTocar={apagarConfirmando}
             indicador="nenhum"
           />

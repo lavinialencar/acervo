@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-// Pessoas e pets da casa (24/12/2026, fase 1A do arquivo da vida).
+// Pessoas e pets da família (24/12/2026, fase 1A do arquivo da vida).
 //
 // - Cada um é um nó do grafo (`nos`, tipo 'pessoa'), como desenhado em
 //   05/10/2026. Nome, perfil, parentesco livre, espécie, nascimento e
@@ -9,7 +9,7 @@
 // - A foto vai na tabela `arquivos`, como a do documento, e a lista leva só o id
 //   dela: os bytes são lidos pelo desenho, um por vez.
 // - De quem é cada coisa: `donoId` no documento e `pessoa_id` no prazo e no
-//   passo feito. Sem dono é "Da casa".
+//   passo feito. Sem dono é "Da família".
 // - Cadastrar gente e pet nunca é cobrado nem limitado (parte 114).
 import * as Crypto from 'expo-crypto';
 import type { Perfil } from '../types/modelo';

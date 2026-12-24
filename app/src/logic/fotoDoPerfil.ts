@@ -14,9 +14,12 @@ export async function prepararFotoDoPerfil(foto: ArquivoEscolhido): Promise<Arqu
   if (Platform.OS !== 'web') return foto;
   const janela = globalThis as unknown as {
     document: any;
-    createImageBitmap: (b: Blob) => Promise<{ width: number; height: number; close: () => void }>;
+    createImageBitmap: (b: Blob, o: { imageOrientation: 'from-image' }) => Promise<{ width: number; height: number; close: () => void }>;
   };
-  const imagem = await janela.createImageBitmap(new Blob([foto.bytes as BlobPart], { type: foto.mime }));
+  // A câmera do celular grava deitado e anota o giro: 'from-image' aplica.
+  const imagem = await janela.createImageBitmap(new Blob([foto.bytes as BlobPart], { type: foto.mime }), {
+    imageOrientation: 'from-image',
+  });
   const corte = Math.min(imagem.width, imagem.height);
   const lado = Math.min(LADO, corte);
   const tela = janela.document.createElement('canvas');

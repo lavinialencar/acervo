@@ -142,7 +142,7 @@ describe('cópia de segurança', () => {
     expect((await b.db.listarPassosFeitos('filho'))[0]).toMatchObject({ pessoa_id: ana, passo_id: `vacinas:${ana}` });
   });
 
-  it('versão 3, sem pessoas, continua entrando, e tudo fica "Da casa"', async () => {
+  it('versão 3, sem pessoas, continua entrando, e tudo fica "Da família"', async () => {
     const b = carregar();
     const v3 = {
       formato: 'acervo-copia',

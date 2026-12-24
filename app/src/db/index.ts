@@ -178,7 +178,7 @@ export interface PendenciaRow {
   tipo_prazo: TipoPrazo;
   origem_no_id: string | null;
   origem_guia_id?: string | null;
-  // De quem é: o id em `nos` (db/pessoas.ts). Nulo é "Da casa".
+  // De quem é: o id em `nos` (db/pessoas.ts). Nulo é "Da família".
   pessoa_id?: string | null;
   concluida_em: string | null;
   criado_em: string;

@@ -32,7 +32,7 @@ const ALTURA_CARTAO = 196;
 const FAIXA_A_VISTA = 92;
 
 // Desde 17/12/2026 a tela abre pela aba Acervo: inteira (bloco Documentos),
-// só uma família (linha de "Documentos por família") ou só o que vence nos
+// só uma família (linha de "Documentos por tipo") ou só o que vence nos
 // próximos 30 dias (bloco "Vence em breve").
 
 export function DocumentosScreen() {

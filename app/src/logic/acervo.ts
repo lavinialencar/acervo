@@ -168,7 +168,7 @@ export interface GrupoFamilia<T> {
   documentos: T[];
 }
 
-// "Documentos por família": só as famílias que têm documento, na ordem da
+// "Documentos por tipo": só as famílias que têm documento, na ordem da
 // carteira.
 export function documentosPorFamilia<T extends { nome: string; tipoDocumento?: string | null }>(
   documentos: T[]
