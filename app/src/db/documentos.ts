@@ -237,18 +237,20 @@ export const carteirasDe = (documentos: Documento[], pessoaId: string): Document
   documentos.filter((d) => d.tipoDocumento === TIPO_CARTEIRA && d.donoId === pessoaId);
 
 // Guarda a foto ou o PDF na carteira do perfil, que é o documento essencial dele;
-// sem carteira ainda, ela nasce aqui. Se o arquivo não entrar, a carteira nova
-// também não fica.
+// sem carteira ainda, ela nasce aqui. Entram todos ou nenhum.
 export async function guardarNaCarteira(
   pessoaId: string,
   arquivos: { nome: string; mime: string; bytes: Uint8Array; baixadoEm?: string | null }[]
-): Promise<void> {
+): Promise<string[]> {
   const [carteira] = carteirasDe(await listarDocumentos(), pessoaId);
   const id = await salvarDocumento(carteira ?? { nome: TIPO_CARTEIRA, tipoDocumento: TIPO_CARTEIRA, donoId: pessoaId });
+  const ids: string[] = [];
   try {
-    for (const a of arquivos) await anexarArquivo(id, a);
+    for (const a of arquivos) ids.push(await anexarArquivo(id, a));
+    return ids;
   } catch (e) {
     if (!carteira) await apagarDocumento(id);
+    else for (const arquivo of ids) await removerArquivo(arquivo);
     throw e;
   }
 }

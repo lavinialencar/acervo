@@ -10,10 +10,12 @@ import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { buscarPessoa, PessoaGuardada } from '../db/pessoas';
+import { comNomeDaDose } from '../db/saude';
 import { botaoNeutro, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { situacaoPrazo } from '../logic/prazo';
 import { comMaiuscula } from '../logic/central';
+import { doseDaProxima, textoDaProxima } from '../logic/saude';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PendenciaDetalhe'>;
 
@@ -46,7 +48,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
         return;
       }
       setDono(deQuem);
-      setPendencia(encontrada);
+      setPendencia(encontrada && (await comNomeDaDose([encontrada]))[0]);
     } catch {
       setErro(true);
     }
@@ -66,6 +68,14 @@ export function PendenciaDetalheScreen({ route }: Props) {
   if (!pendencia) return <View style={styles.container} onLayout={medir} />;
 
   const guia = pendencia.origem_guia_id ? getGuia(pendencia.origem_guia_id) : null;
+  // A próxima dose anotada (DECISOES parte 133): sem selo de prazo, sem "Adiar" (a data é a do papel) e sem "vence".
+  const dose = doseDaProxima(pendencia.id);
+  const abrirDose = (id?: string) =>
+    navigation.navigate('Acervo', {
+      screen: 'RegistroDeSaude',
+      params: { id, pessoaId: pendencia.pessoa_id!, tipo: 'vacina' },
+      initial: false,
+    });
 
   async function marcarConcluida() {
     await concluirPendencia(pendencia!.id);
@@ -82,7 +92,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
   }
 
   function apagarConfirmando() {
-    alerta('Apagar esta pendência?', 'Não dá pra desfazer.', [
+    alerta('Apagar esta pendência?', dose ? 'Só o aviso sai. A dose continua anotada.' : 'Não dá pra desfazer.', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Apagar',
@@ -99,8 +109,10 @@ export function PendenciaDetalheScreen({ route }: Props) {
   return (
     <View style={styles.container} onLayout={medir}>
       <Text style={styles.titulo}>{semViuva(pendencia.titulo)}</Text>
-      <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />
-      <Text style={styles.data}>{comMaiuscula(situacaoPrazo(pendencia.data_vencimento).texto)}</Text>
+      {dose ? null : <BadgeTipoPrazo tipo={pendencia.tipo_prazo} />}
+      <Text style={styles.data}>
+        {dose ? textoDaProxima(pendencia.data_vencimento) : comMaiuscula(situacaoPrazo(pendencia.data_vencimento).texto)}
+      </Text>
 
       {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
       {pendencia.descricao ? <Text style={styles.descricao}>{semViuva(pendencia.descricao)}</Text> : null}
@@ -130,6 +142,13 @@ export function PendenciaDetalheScreen({ route }: Props) {
         </Pressable>
       ) : null}
 
+      {dose ? (
+        <Pressable accessibilityRole="button" style={styles.cartaoGuia} onPress={() => abrirDose(dose)}>
+          <Text style={styles.cartaoGuiaRotulo}>De qual dose veio</Text>
+          <Text style={styles.cartaoGuiaTexto}>{semViuva(pendencia.titulo.replace(/^Próxima dose: /, ''))}</Text>
+        </Pressable>
+      ) : null}
+
       {guia ? (
         <Pressable
           accessibilityRole="button"
@@ -149,8 +168,12 @@ export function PendenciaDetalheScreen({ route }: Props) {
         <Pressable accessibilityRole="button" style={[styles.botaoCheio, emLinha && styles.naLinha]} onPress={marcarConcluida}>
           <Text style={styles.botaoChetoTexto}>Marcar concluída</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" style={[styles.botaoFundoFraco, emLinha && styles.naLinha]} onPress={adiarUmaSemana}>
-          <Text style={styles.botaoFundoFracoTexto}>Adiar 7 dias</Text>
+        <Pressable
+          accessibilityRole="button"
+          style={[styles.botaoFundoFraco, emLinha && styles.naLinha]}
+          onPress={dose ? () => abrirDose() : adiarUmaSemana}
+        >
+          <Text style={styles.botaoFundoFracoTexto}>{dose ? 'Anotar a dose nova' : 'Adiar 7 dias'}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" style={emLinha ? [styles.botaoPerigoNaLinha, styles.naLinha] : styles.botaoPerigo} onPress={apagarConfirmando}>
           <Text style={styles.botaoPerigoTexto}>Apagar</Text>

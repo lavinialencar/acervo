@@ -223,7 +223,7 @@ export function abrirLeitor(): Leitor {
     }
   }
 
-  async function lerPdf(bytes: Uint8Array): Promise<Leitura> {
+  async function lerPdf(bytes: Uint8Array, paginas: number): Promise<Leitura> {
     let lib: any;
     try {
       lib = await pegarPdf();
@@ -236,8 +236,8 @@ export function abrirLeitor(): Leitor {
       const linhas: Palavra[][] = [];
       let miniatura: string | null = null;
       let falta: Leitura['falta'];
-      // As duas primeiras páginas bastam pra saber o que é: título, nome e datas vêm no começo.
-      for (let n = 1; n <= Math.min(2, doc.numPages); n++) {
+      // Pra saber o que é, as duas primeiras bastam: título, nome e datas vêm no começo. A carteira de vacinação pede mais.
+      for (let n = 1; n <= Math.min(paginas, doc.numPages); n++) {
         const pagina = await doc.getPage(n);
         const [, y0, , y1] = pagina.view;
         const texto = await pagina.getTextContent();
@@ -256,7 +256,7 @@ export function abrirLeitor(): Leitor {
           }
           d?.soltar();
         }
-        // A segunda página continua embaixo da primeira, longe o bastante pra um rótulo não puxar valor da outra.
+        // Cada página continua embaixo da anterior, longe o bastante pra um rótulo não puxar valor da outra.
         const abaixo = n === 1 ? 0 : Math.max(0, ...linhas.flat().map((p) => p.y1)) + 1000;
         linhas.push(...daPagina.map((l) => l.map((p) => ({ ...p, y0: p.y0 + abaixo, y1: p.y1 + abaixo }))));
       }
@@ -270,10 +270,10 @@ export function abrirLeitor(): Leitor {
   }
 
   return {
-    ler: async (arquivo, bytes) => {
+    ler: async (arquivo, bytes, paginas = 2) => {
       const nada: Leitura = { linhas: [], miniatura: null, falta: 'sem-leitor' };
       if (fechado) return nada;
-      const lendo = arquivo.mime === 'application/pdf' ? lerPdf(bytes) : lerFoto(arquivo, bytes);
+      const lendo = arquivo.mime === 'application/pdf' ? lerPdf(bytes, paginas) : lerFoto(arquivo, bytes);
       const limite = PACIENCIA_COM_O_ARQUIVO + (foto && pdf ? 0 : PACIENCIA_COM_O_LEITOR);
       const r = await Promise.race([comLimite(lendo, limite).catch(() => nada), fechou]);
       return r === 'fechou' ? nada : r;

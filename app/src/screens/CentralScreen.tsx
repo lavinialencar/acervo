@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listarPendencias, PendenciaRow } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { comNomeDaDose } from '../db/saude';
 import { donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
 import { Avatar } from '../components/Avatar';
 import { Escolhas } from '../components/Escolhas';
@@ -21,6 +22,7 @@ import { semViuva } from '../logic/texto';
 import { contarQuePassaram, situacaoPrazo, subtituloCentral } from '../logic/prazo';
 import { comMaiuscula, diaNaLinha, hojePorExtenso, ROTULO_GRUPO, separarEmGrupos, GrupoCentral } from '../logic/central';
 import { desenhoDaPendencia, ehValidadeDeDocumento, tituloNaLinha } from '../logic/acervo';
+import { ehDeSaude, textoDaProxima } from '../logic/saude';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
@@ -70,7 +72,7 @@ export function CentralScreen() {
     setErro(false);
     try {
       const [lista, documentos, gente] = await Promise.all([listarPendencias(), listarDocumentos(), listarPessoas()]);
-      setPendencias(lista);
+      setPendencias(await comNomeDaDose(lista));
       setPessoas(gente);
       setTipoDoDocumento(new Map(documentos.map((d) => [d.id, d.tipoDocumento])));
     } catch {
@@ -210,6 +212,7 @@ export function CentralScreen() {
           const passou = grupo === 'passou';
           const ultimo = index === section.data.length - 1;
           const deDocumento = ehValidadeDeDocumento(item);
+          const deSaude = ehDeSaude(item);
           const titulo = tituloNaLinha(item);
           const aberta = item.id === abertoId;
           const dono = donoDe(pessoas, item.pessoa_id);
@@ -244,7 +247,9 @@ export function CentralScreen() {
               <View style={styles.linhaTexto}>
                 <Text style={styles.passo}>{semViuva(titulo)}</Text>
                 {passou ? (
-                  <Text style={styles.passouTexto}>{semViuva(comMaiuscula(situacaoPrazo(item.data_vencimento).texto))}</Text>
+                  <Text style={styles.passouTexto}>
+                    {semViuva(deSaude ? textoDaProxima(item.data_vencimento) : comMaiuscula(situacaoPrazo(item.data_vencimento).texto))}
+                  </Text>
                 ) : null}
                 {dono && !soDe ? (
                   <View style={styles.dono}>
@@ -255,7 +260,7 @@ export function CentralScreen() {
                   </View>
                 ) : null}
                 <View style={styles.meta}>
-                  {deDocumento ? null : <BadgeTipoPrazo tipo={item.tipo_prazo} />}
+                  {deDocumento || deSaude ? null : <BadgeTipoPrazo tipo={item.tipo_prazo} />}
                   <Text style={styles.fonte}>
                     {semViuva(deDocumento ? 'Documento guardado no Acervo' : (item.descricao ?? ''))}
                   </Text>

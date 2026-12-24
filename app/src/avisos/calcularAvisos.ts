@@ -9,6 +9,8 @@
 // testado sozinho e usado pelos dois caminhos: notificação agendada no app de
 // loja (agendarAvisos.ts) e arquivo de calendário no web app (calendario.ts).
 
+import { ehDeSaude } from '../logic/saude';
+
 export interface PendenciaParaAviso {
   id: string;
   titulo: string;
@@ -51,6 +53,12 @@ export function dataBR(d: Date): string {
   return `${dd}/${mm}/${d.getFullYear()}`;
 }
 
+// A próxima dose que está no papel (DECISOES parte 133): a data de alguém, não um vencimento.
+function fraseDaDose(dias: number): string {
+  if (dias === 0) return 'A data anotada é hoje';
+  return dias === 1 ? 'A data anotada é amanhã' : `A data anotada é daqui a ${dias} dias`;
+}
+
 function frase(dias: number): string {
   if (dias === 0) return 'Vence hoje';
   if (dias === 1) return 'Vence amanhã';
@@ -79,7 +87,9 @@ export function calcularAvisos(
         diasAntes: dias,
         quando,
         titulo: p.titulo,
-        corpo: `${frase(dias)}, ${dataBR(vencimento)}. Toque pra ver o que fazer.`,
+        corpo: ehDeSaude(p)
+          ? `${fraseDaDose(dias)}, ${dataBR(vencimento)}. Toque pra ver qual é.`
+          : `${frase(dias)}, ${dataBR(vencimento)}. Toque pra ver o que fazer.`,
       });
     }
   }

@@ -6,13 +6,15 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
-import { Documento, listarDocumentos } from '../db/documentos';
+import { carteirasDe, Documento, listarDocumentos } from '../db/documentos';
 import { apagarPessoa, buscarPessoa, marcarNaoTem, PessoaGuardada } from '../db/pessoas';
+import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
 import { atualizarAvisos } from '../avisos';
 import { Avatar } from '../components/Avatar';
 import { BlocoDeNumero, estilosDosBlocos } from '../components/BlocoDeNumero';
 import { Desenho } from '../components/Desenhos';
+import { IconeTema } from '../components/IconeTema';
 import { IconeCerto, IconeMais } from '../components/Icones';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { TelaErro } from '../components/TelaErro';
@@ -21,8 +23,9 @@ import { exportarDados } from '../logic/exportarDados';
 import { textoPerfilExportado } from '../logic/resumoCopia';
 import { desenhoDoGuia, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } from '../logic/acervo';
 import { EssencialNaTela, linhaDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
+import { fraseDaFicha, fraseDasVacinas, idDaProxima, type RegistroSaude } from '../logic/saude';
 import { semViuva } from '../logic/texto';
-import { dataBr, validadeNoCartao } from '../logic/validadeDocumento';
+import { dataBr, paraDataIso, validadeNoCartao } from '../logic/validadeDocumento';
 import { useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
@@ -34,6 +37,7 @@ type Dados = {
   abertas: PendenciaRow[];
   historico: PendenciaRow[];
   passos: PassoFeitoRow[];
+  saude: RegistroSaude[];
 };
 
 // O guia de quem fica, quando alguém da família morre.
@@ -65,23 +69,25 @@ export function PessoaScreen({ route }: Props) {
   const carregar = useCallback(async () => {
     setErro(false);
     try {
-      const [pessoa, documentos, todas, passos] = await Promise.all([
+      const [pessoa, documentos, todas, passos, saude] = await Promise.all([
         buscarPessoa(id),
         listarDocumentos(),
         listarPendencias({ incluirConcluidas: true, incluirDeFalecidos: true }),
         listarPassosFeitos(),
+        listarSaude(id),
       ]);
       if (!pessoa) {
         sair();
         return;
       }
-      const dela = todas.filter((p) => p.pessoa_id === id);
+      const dela = await comNomeDaDose(todas.filter((p) => p.pessoa_id === id));
       setDados({
         pessoa,
         documentos: documentos.filter((d) => d.donoId === id),
         abertas: pessoa.falecimento ? [] : dela.filter((p) => !p.concluida_em),
         historico: dela.filter((p) => pessoa.falecimento || p.concluida_em).reverse(),
         passos: passos.filter((p) => p.pessoa_id === id),
+        saude,
       });
     } catch {
       setErro(true);
@@ -114,12 +120,18 @@ export function PessoaScreen({ route }: Props) {
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
   if (!dados || dados.pessoa.id !== id) return <View style={estilos.container} />;
-  const { pessoa, documentos, abertas, historico } = dados;
+  const { pessoa, documentos, abertas, historico, saude } = dados;
   const morreu = Boolean(pessoa.falecimento);
   const pet = pessoa.perfil === 'pet';
   const essenciais = situacaoDosEssenciais(pessoa, documentos);
   const vencem = documentos.filter((d) => vencePerto(d.validade)).length;
   const verDocumentos = () => navigation.navigate('Documentos', { donoId: id });
+  const doses = saude.filter((r) => r.tipo === 'vacina');
+  const daFicha = saude.filter((r) => r.tipo !== 'vacina');
+  const temCarteira = carteirasDe(documentos, id).some((d) => d.arquivos.length > 0);
+  const hoje = paraDataIso(new Date());
+  // As datas do papel que ainda vão avisar.
+  const proximas = doses.flatMap((d) => (d.proxima && d.proxima >= hoje && abertas.some((p) => p.id === idDaProxima(d.id)) ? [d.proxima] : []));
 
   // Não conta como cópia de segurança: a frase "A última foi hoje" dos Ajustes
   // fala da família inteira.
@@ -139,7 +151,7 @@ export function PessoaScreen({ route }: Props) {
   function apagarConfirmando() {
     alerta(
       `Apagar o perfil de ${pessoa.nome}?`,
-      'Os documentos continuam no seu Acervo, como "Da família". Os prazos dos guias marcados nesse perfil saem. Não dá pra desfazer.',
+      'Os documentos continuam no seu Acervo, como "Da família". Os prazos, as doses anotadas e a ficha de saúde desse perfil saem. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -221,6 +233,27 @@ export function PessoaScreen({ route }: Props) {
             </View>
           )}
         </View>
+      )}
+
+      {morreu && saude.length === 0 && !temCarteira ? null : (
+        <>
+          <TituloDeGrupo titulo="Saúde" />
+          <Grupo>
+            <Linha
+              primeira
+              icone={<Desenho nome="documento" tamanho={30} />}
+              titulo="Vacinas"
+              frase={fraseDasVacinas(doses, proximas, temCarteira)}
+              aoTocar={() => navigation.navigate('Vacinas', { id })}
+            />
+            <Linha
+              icone={<IconeTema tema="saude" tamanho={30} />}
+              titulo="Ficha de saúde"
+              frase={fraseDaFicha(daFicha)}
+              aoTocar={() => navigation.navigate('FichaDeSaude', { id })}
+            />
+          </Grupo>
+        </>
       )}
 
       {morreu ? null : (

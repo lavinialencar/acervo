@@ -3,6 +3,8 @@
 
 import { compararDatas, dataIncompletaBr, ehDataIncompleta } from './dataIncompleta';
 import { semAcento } from './buscaGuias';
+import { isoDeData } from './dataTresCampos';
+import { diasAte } from './prazo';
 import { dataBr } from './validadeDocumento';
 
 // Vacina e saúde de cada pessoa e de cada pet (24/12/2026, DECISOES parte 133).
@@ -108,6 +110,16 @@ export const doseDaProxima = (pendenciaId: string): string | null => /^vac:(.+):
 // "Adiar", em todo lugar que pergunta por aqui.
 export function ehDeSaude(p: { id: string }): boolean {
   return p.id.startsWith('vac:');
+}
+
+// Dita como data anotada, nunca como prazo que vence ou atrasa: o Acervo não sabe se a dose ainda vale.
+export function textoDaProxima(iso: string, hoje: Date = new Date()): string {
+  const dias = diasAte(iso, hoje);
+  const data = dataBr(isoDeData(new Date(iso)));
+  if (dias < 0) return `A data anotada era ${data}`;
+  if (dias === 0) return `A data anotada é hoje, ${data}`;
+  if (dias === 1) return `A data anotada é amanhã, ${data}`;
+  return `A data anotada é ${data}, daqui a ${dias} dias`;
 }
 
 // ---- O que vai pro banco ----

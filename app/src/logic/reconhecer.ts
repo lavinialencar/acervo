@@ -29,7 +29,7 @@ const NADA: Reconhecido = { certeza: 'nao', tipo: '', nome: '', donoId: null, va
 
 // ---- Palavras ----
 
-const limpa = (t: string) => semAcento(t).replace(/[^a-z0-9]+/g, ' ').trim();
+export const limpa = (t: string) => semAcento(t).replace(/[^a-z0-9]+/g, ' ').trim();
 
 // Uma letra errada em palavra comprida ainda é a palavra: "HABILITAGAO". Em palavra curta, não ("rg" e "rq").
 function parecida(lida: string, certa: string): boolean {
@@ -178,7 +178,7 @@ function acharRegras(palavras: string[]): Regra[] {
 
 // ---- Datas ----
 
-function dataValida(ano: number, mes: string | number, dia: string | number): string | null {
+export function dataValida(ano: number, mes: string | number, dia: string | number): string | null {
   const [m, d] = [Number(mes), Number(dia)];
   const data = new Date(ano, m - 1, d);
   if (ano < 1900 || data.getFullYear() !== ano || data.getMonth() !== m - 1 || data.getDate() !== d) return null;
@@ -187,12 +187,12 @@ function dataValida(ano: number, mes: string | number, dia: string | number): st
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-interface DataLida extends Omit<Palavra, 't'> {
+export interface DataLida extends Omit<Palavra, 't'> {
   iso: string;
 }
 
 // "14/08/2031", "14.08.2031", "01 SET/SEP 2034" e "14 de agosto de 2031".
-function datasDaLinha(linha: Palavra[]): DataLida[] {
+export function datasDaLinha(linha: Palavra[]): DataLida[] {
   const datas: DataLida[] = [];
   const junta = (iso: string | null, partes: Palavra[]) => {
     if (iso) datas.push({ iso, x0: partes[0].x0, x1: partes.at(-1)!.x1, y0: partes[0].y0, y1: partes[0].y1 });
