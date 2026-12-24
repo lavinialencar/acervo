@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import pacote from './pacote.json';
+import { apagarFios, tirarSombra } from './semFios';
 import type { ArquivoDoLote, Leitor, Leitura, Palavra } from './tipos';
 
 // Lê PDF e foto dentro do navegador (24/12/2026, DECISOES parte 132). Os dois leitores ficam fora do código do app, em
@@ -110,6 +111,14 @@ function desenhar(d: Desenhavel, lado: number, giro: 0 | 90 | 180 | 270 = 0): an
   return tela;
 }
 
+function limparFolha(tela: any): void {
+  const c = tela.getContext('2d');
+  const imagem = c.getImageData(0, 0, tela.width, tela.height);
+  apagarFios(imagem.data, tela.width, tela.height);
+  tirarSombra(imagem.data, tela.width, tela.height);
+  c.putImageData(imagem, 0, 0);
+}
+
 type Lida = { linhas: Palavra[][]; boas: number; letras: number };
 
 async function lerTela(foto: any, tela: any): Promise<Lida> {
@@ -137,8 +146,13 @@ async function lerTela(foto: any, tela: any): Promise<Lida> {
 
 // Foto tirada com o celular deitado em cima da mesa sai de lado e volta quase sem palavra. Só aí o leitor tenta os
 // outros três lados, em tamanho pequeno, e lê direito o melhor. Paisagem e selfie não têm letra nenhuma: nem tenta.
-async function lerDesenho(foto: any, d: Desenhavel): Promise<Lida> {
-  const dePe = await lerTela(foto, desenhar(d, LADO_DA_LEITURA));
+async function lerDesenho(foto: any, d: Desenhavel, tabela: boolean): Promise<Lida> {
+  const folha = (giro?: 90 | 180 | 270) => {
+    const tela = desenhar(d, LADO_DA_LEITURA, giro);
+    if (tabela) limparFolha(tela);
+    return tela;
+  };
+  const dePe = await lerTela(foto, folha());
   if (dePe.boas >= PALAVRAS_DE_QUEM_LEU || dePe.letras < 10) return dePe;
   let melhor: { giro: 90 | 180 | 270; boas: number } | null = null;
   for (const giro of [90, 270, 180] as const) {
@@ -146,7 +160,7 @@ async function lerDesenho(foto: any, d: Desenhavel): Promise<Lida> {
     if (boas > Math.max(dePe.boas, melhor?.boas ?? 0)) melhor = { giro, boas };
     if (boas >= PALAVRAS_DE_QUEM_LEU) break;
   }
-  return melhor ? lerTela(foto, desenhar(d, LADO_DA_LEITURA, melhor.giro)) : dePe;
+  return melhor ? lerTela(foto, folha(melhor.giro)) : dePe;
 }
 
 const miniaturaDe = (d: Desenhavel): string =>
@@ -201,7 +215,7 @@ export function abrirLeitor(): Leitor {
   const pegarFoto = () => (foto ??= leitorDeFoto());
   const pegarPdf = () => (pdf ??= leitorDePdf());
 
-  async function lerFoto(arquivo: ArquivoDoLote, bytes: Uint8Array): Promise<Leitura> {
+  async function lerFoto(arquivo: ArquivoDoLote, bytes: Uint8Array, tabela: boolean): Promise<Leitura> {
     let d: Desenhavel;
     try {
       d = await abrirFoto(arquivo.blob ?? new Blob([bytes as BlobPart], { type: arquivo.mime }));
@@ -216,14 +230,14 @@ export function abrirLeitor(): Leitor {
       } catch {
         return { linhas: [], miniatura, falta: 'sem-leitor' };
       }
-      const { linhas } = await lerDesenho(leitor, d).catch(() => ({ linhas: [] }));
+      const { linhas } = await lerDesenho(leitor, d, tabela).catch(() => ({ linhas: [] }));
       return linhas.length ? { linhas, miniatura } : { linhas, miniatura, falta: 'sem-texto' };
     } finally {
       d.soltar();
     }
   }
 
-  async function lerPdf(bytes: Uint8Array): Promise<Leitura> {
+  async function lerPdf(bytes: Uint8Array, paginas: number, tabela: boolean): Promise<Leitura> {
     let lib: any;
     try {
       lib = await pegarPdf();
@@ -236,8 +250,8 @@ export function abrirLeitor(): Leitor {
       const linhas: Palavra[][] = [];
       let miniatura: string | null = null;
       let falta: Leitura['falta'];
-      // As duas primeiras páginas bastam pra saber o que é: título, nome e datas vêm no começo.
-      for (let n = 1; n <= Math.min(2, doc.numPages); n++) {
+      // Pra saber o que é, as duas primeiras bastam: título, nome e datas vêm no começo. A carteira de vacinação pede mais.
+      for (let n = 1; n <= Math.min(paginas, doc.numPages); n++) {
         const pagina = await doc.getPage(n);
         const [, y0, , y1] = pagina.view;
         const texto = await pagina.getTextContent();
@@ -249,14 +263,14 @@ export function abrirLeitor(): Leitor {
           // Papel escaneado: a página é uma foto, e quem lê é o leitor de foto.
           if (d && semTexto) {
             try {
-              daPagina = (await lerDesenho(await pegarFoto(), d)).linhas;
+              daPagina = (await lerDesenho(await pegarFoto(), d, tabela)).linhas;
             } catch {
               falta = 'sem-leitor';
             }
           }
           d?.soltar();
         }
-        // A segunda página continua embaixo da primeira, longe o bastante pra um rótulo não puxar valor da outra.
+        // Cada página continua embaixo da anterior, longe o bastante pra um rótulo não puxar valor da outra.
         const abaixo = n === 1 ? 0 : Math.max(0, ...linhas.flat().map((p) => p.y1)) + 1000;
         linhas.push(...daPagina.map((l) => l.map((p) => ({ ...p, y0: p.y0 + abaixo, y1: p.y1 + abaixo }))));
       }
@@ -270,10 +284,10 @@ export function abrirLeitor(): Leitor {
   }
 
   return {
-    ler: async (arquivo, bytes) => {
+    ler: async (arquivo, bytes, { paginas = 2, tabela = false } = {}) => {
       const nada: Leitura = { linhas: [], miniatura: null, falta: 'sem-leitor' };
       if (fechado) return nada;
-      const lendo = arquivo.mime === 'application/pdf' ? lerPdf(bytes) : lerFoto(arquivo, bytes);
+      const lendo = arquivo.mime === 'application/pdf' ? lerPdf(bytes, paginas, tabela) : lerFoto(arquivo, bytes, tabela);
       const limite = PACIENCIA_COM_O_ARQUIVO + (foto && pdf ? 0 : PACIENCIA_COM_O_LEITOR);
       const r = await Promise.race([comLimite(lendo, limite).catch(() => nada), fechou]);
       return r === 'fechou' ? nada : r;

@@ -8,6 +8,7 @@ import { EVENTOS_DA_GRADE, nomeDoEvento } from './eventosGrade';
 import { donosMarcados, estadosDoGuia, passosDoDono, pendenciasDoDono, progresso } from './passoFeito';
 import { FamiliaDocumento, familiaDoDocumento } from './familiaDocumento';
 import { semAcento } from './buscaGuias';
+import { ehDeSaude } from './saude';
 import { situacaoValidade } from './validadeDocumento';
 
 // A aba Acervo e a linha do tempo da Central (17/12/2026, direção 2 do painel
@@ -68,7 +69,7 @@ export function tituloNaLinha(p: Pick<PendenciaRow, 'id' | 'titulo'>): string {
 
 // O desenho do nó da linha do tempo: o do guia de onde o prazo veio; na
 // validade de documento, o carro pra documento de trânsito e o documento pros
-// outros.
+// outros; na próxima dose, o da carteira.
 export function desenhoDaPendencia(
   p: Pick<PendenciaRow, 'id' | 'origem_guia_id' | 'origem_no_id'>,
   tipoDoDocumento: (documentoId: string) => string | null | undefined = () => null
@@ -76,6 +77,7 @@ export function desenhoDaPendencia(
   if (ehValidadeDeDocumento(p)) {
     return p.origem_no_id && familiaDoDocumento(tipoDoDocumento(p.origem_no_id)) === 'transito' ? 'carro' : 'documento';
   }
+  if (ehDeSaude(p)) return 'documento';
   if (p.origem_guia_id) return desenhoDoGuia(p.origem_guia_id);
   return 'calendario';
 }

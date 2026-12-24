@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import type { PessoaGuardada } from '../../db/pessoas';
+import { parentescoNaTela } from '../../logic/pessoas';
+import { semViuva } from '../../logic/texto';
+import { dataBr } from '../../logic/validadeDocumento';
+import { cor, fonte, tituloDeTela } from '../../theme/tokens';
+import { Avatar } from '../Avatar';
+
+// O título da tela e, embaixo, de quem ela é: o cartão da carteirinha (tela 9 do painel).
+export function TopoDoPerfil({ titulo, pessoa }: { titulo: string; pessoa: PessoaGuardada }) {
+  const linha = [
+    pessoa.perfil === 'titular' ? null : parentescoNaTela(pessoa),
+    pessoa.nascimento ? `nascimento em ${dataBr(pessoa.nascimento)}` : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
+  return (
+    <View style={estilos.topo}>
+      <Text style={estilos.titulo} accessibilityRole="header">
+        {titulo}
+      </Text>
+      <View style={estilos.cartao}>
+        <Avatar pessoa={pessoa} tamanho={56} fundo={cor.papel} />
+        <View style={estilos.textos}>
+          <Text style={estilos.nome}>{semViuva(pessoa.nome)}</Text>
+          {linha ? <Text style={estilos.linha}>{semViuva(linha[0].toUpperCase() + linha.slice(1))}</Text> : null}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  topo: { paddingHorizontal: 24, paddingTop: 16 },
+  titulo: tituloDeTela,
+  cartao: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 16, padding: 14, borderRadius: 14, backgroundColor: cor.noClaro },
+  textos: { flex: 1, gap: 2 },
+  nome: { fontSize: 18, lineHeight: 23, fontFamily: fonte.titulo, color: cor.tinta },
+  linha: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },
+});

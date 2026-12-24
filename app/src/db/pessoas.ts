@@ -14,6 +14,7 @@
 import * as Crypto from 'expo-crypto';
 import type { Perfil } from '../types/modelo';
 import { getDb } from './index';
+import { apagarSaudeDe } from './saude';
 import { ordenarPessoas } from '../logic/pessoas';
 import { dataBr } from '../logic/validadeDocumento';
 
@@ -161,7 +162,8 @@ export async function marcarNaoTem(id: string, essencialId: string, naoTem: bool
 
 // Apagar o perfil é escolha da pessoa, nunca automático. Os documentos ficam no
 // Acervo, sem dono, com o aviso de validade; os prazos dos guias marcados pra
-// ela saem junto, porque o id deles leva a pessoa.
+// ela saem junto, porque o id deles leva a pessoa. Vacina e saúde também saem:
+// "Da família" não tem ficha.
 export async function apagarPessoa(id: string): Promise<void> {
   const db = await getDb();
   const agora = new Date().toISOString();
@@ -175,6 +177,7 @@ export async function apagarPessoa(id: string): Promise<void> {
       doc.id,
     ]);
   }
+  await apagarSaudeDe(id);
   await db.runAsync('DELETE FROM pendencias WHERE pessoa_id = ? AND origem_guia_id IS NOT NULL', [id]);
   await db.runAsync('UPDATE pendencias SET pessoa_id = NULL, atualizado_em = ? WHERE pessoa_id = ?', [agora, id]);
   await db.runAsync('DELETE FROM passos_feitos WHERE pessoa_id = ?', [id]);

@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+
+import { facesDaCarteira, nomesNaCarteira, type NaCarteira } from './carteira';
+
+const arquivo = (nome: string, mime = 'image/jpeg'): NaCarteira => ({ id: nome, nome, mime, tamanho: 1, baixadoEm: null, documentoId: 'd' }) as NaCarteira;
+const foto = { nome: 'IMG_0001.JPG', mime: 'image/jpeg' };
+
+describe('a carteira de papel', () => {
+  it('a primeira foto é a frente e a segunda o verso, e o PDF fica com o nome dele', () => {
+    expect(nomesNaCarteira([], [foto, foto, foto, { nome: 'minha.pdf', mime: 'application/pdf' }])).toEqual(['Frente.jpg', 'Verso.jpg', 'Foto 3.jpg', 'minha.pdf']);
+    expect(nomesNaCarteira([], [foto], 'Verso')).toEqual(['Verso.jpg']);
+    expect(nomesNaCarteira([arquivo('Verso.jpg')], [foto])).toEqual(['Frente.jpg']);
+    expect(nomesNaCarteira([arquivo('Frente.jpg'), arquivo('Verso.jpg'), arquivo('Foto 3.jpg')], [foto])).toEqual(['Foto 4.jpg']);
+  });
+
+  it('a foto que já estava guardada com outro nome ocupa a face livre', () => {
+    const { frente, verso, outras, pdfs } = facesDaCarteira([arquivo('scan.png'), arquivo('Frente.jpg'), arquivo('c.pdf', 'application/pdf'), arquivo('x.png')]);
+    expect([frente?.nome, verso?.nome, outras.map((o) => o.nome), pdfs.map((p) => p.nome)]).toEqual(['Frente.jpg', 'scan.png', ['x.png'], ['c.pdf']]);
+  });
+});

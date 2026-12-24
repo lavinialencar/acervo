@@ -8,6 +8,7 @@ import { usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDivid
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { comNomeDaDose } from '../db/saude';
 import { buscarPessoas, comDonoNaFrente, donoDe, ehDeFalecido, linhaDaPessoa, nomeCurto } from '../logic/pessoas';
 import { guias } from '../data/guias';
 import { Desenho } from '../components/Desenhos';
@@ -66,7 +67,7 @@ export function AcervoScreen() {
         listarPessoas(),
       ]);
       setDocumentos(docs);
-      setPendencias(todas);
+      setPendencias(await comNomeDaDose(todas));
       setPassos(feitos);
       setPessoas(gente);
     } catch {

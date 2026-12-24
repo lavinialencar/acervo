@@ -39,7 +39,7 @@ describe('cópia de segurança', () => {
     const b = carregar();
     const r = await b.copia.aplicarCopia(texto);
 
-    expect(r).toEqual({ pessoas: 0, pendencias: 2, documentos: 1, passosFeitos: 0 }); // registro e "Vence: CNH"
+    expect(r).toEqual({ pessoas: 0, pendencias: 2, documentos: 1, passosFeitos: 0, saude: 0, daSaude: false }); // registro e "Vence: CNH"
     const doc = await b.docs.buscarDocumento(idDoc);
     expect(doc).toMatchObject({ nome: 'CNH', validade: '2027-03-10' });
     const foto = await b.docs.lerArquivo(doc!.arquivos[0].id);
@@ -88,13 +88,13 @@ describe('cópia de segurança', () => {
         },
       ],
     };
-    expect(await b.copia.aplicarCopia(JSON.stringify(antiga))).toEqual({ pessoas: 0, pendencias: 1, documentos: 0, passosFeitos: 0 });
+    expect(await b.copia.aplicarCopia(JSON.stringify(antiga))).toEqual({ pessoas: 0, pendencias: 1, documentos: 0, passosFeitos: 0, saude: 0, daSaude: false });
   });
 
   it('aceita a cópia versão 2, sem passos feitos', async () => {
     const b = carregar();
     const v2 = { formato: 'acervo-copia', versao: 2, exportadoEm: '2026-11-30T10:00:00.000Z', pendencias: [], documentos: [] };
-    expect(await b.copia.aplicarCopia(JSON.stringify(v2))).toEqual({ pessoas: 0, pendencias: 0, documentos: 0, passosFeitos: 0 });
+    expect(await b.copia.aplicarCopia(JSON.stringify(v2))).toEqual({ pessoas: 0, pendencias: 0, documentos: 0, passosFeitos: 0, saude: 0, daSaude: false });
   });
 
   it('versão 3: os passos feitos vão e voltam, inclusive o desmarcado (01/12/2026)', async () => {
@@ -105,7 +105,7 @@ describe('cópia de segurança', () => {
     const texto = JSON.stringify(copia);
 
     const b = carregar();
-    expect(await b.copia.aplicarCopia(texto)).toEqual({ pessoas: 0, pendencias: 0, documentos: 0, passosFeitos: 2 });
+    expect(await b.copia.aplicarCopia(texto)).toEqual({ pessoas: 0, pendencias: 0, documentos: 0, passosFeitos: 2, saude: 0, daSaude: false });
     const feitos = await b.db.listarPassosFeitos('filho');
     expect(feitos.find((r) => r.passo_id === 'licenca-paternidade')?.feito_em).toBe('2026-11-21T10:00:00.000Z');
     expect(feitos.find((r) => r.passo_id === 'vacinas')?.feito_em).toBeNull();
@@ -132,7 +132,7 @@ describe('cópia de segurança', () => {
 
     const b = carregar();
     const pb = require('../db/pessoas') as typeof import('../db/pessoas');
-    expect(await b.copia.aplicarCopia(texto)).toEqual({ pessoas: 2, pendencias: 1, documentos: 1, passosFeitos: 1 });
+    expect(await b.copia.aplicarCopia(texto)).toEqual({ pessoas: 2, pendencias: 1, documentos: 1, passosFeitos: 1, saude: 0, daSaude: false });
     expect(await pb.buscarPessoa(ana)).toMatchObject({ nome: 'Ana', parentesco: 'sobrinha', nascimento: '2020-05-02' });
     const rexLa = await pb.buscarPessoa(rex);
     expect(rexLa).toMatchObject({ especie: 'Cachorro', falecimento: '2026-12-01' });
@@ -154,7 +154,7 @@ describe('cópia de segurança', () => {
       ],
       passosFeitos: [{ guia_id: 'filho', passo_id: 'vacinas', feito_em: '2026-12-02T00:00:00.000Z', atualizado_em: '2026-12-02T00:00:00.000Z' }],
     };
-    expect(await b.copia.aplicarCopia(JSON.stringify(v3))).toEqual({ pessoas: 0, pendencias: 0, documentos: 1, passosFeitos: 1 });
+    expect(await b.copia.aplicarCopia(JSON.stringify(v3))).toEqual({ pessoas: 0, pendencias: 0, documentos: 1, passosFeitos: 1, saude: 0, daSaude: false });
     expect((await b.docs.buscarDocumento('d1'))!.donoId).toBeNull();
     expect((await b.db.listarPassosFeitos('filho'))[0].pessoa_id).toBeNull();
   });

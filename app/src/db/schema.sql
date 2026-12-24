@@ -75,7 +75,24 @@ CREATE TABLE IF NOT EXISTS arquivos (
   mime TEXT NOT NULL,
   tamanho INTEGER NOT NULL,
   conteudo BLOB NOT NULL,
-  criado_em TEXT NOT NULL
+  criado_em TEXT NOT NULL,
+  baixado_em TEXT -- AAAA-MM-DD em que o PDF foi baixado do Meu SUS (24/12/2026)
 );
 
 CREATE INDEX IF NOT EXISTS idx_arquivos_no ON arquivos (no_id);
+
+-- Vacina e saude por perfil (24/12/2026): condicao, alergia, remedio, vacina e
+-- cirurgia, um registro por linha, com os campos em `dados` (app/src/logic/saude.ts).
+-- Fora do grafo, da sincronizacao e da copia comum. A proxima dose escrita no papel
+-- vira pendencia com id `vac:<registro>:proxima`.
+CREATE TABLE IF NOT EXISTS saude (
+  id TEXT PRIMARY KEY,
+  pessoa_id TEXT NOT NULL,
+  tipo TEXT NOT NULL,
+  dados TEXT NOT NULL,
+  arquivado_em TEXT,
+  criado_em TEXT NOT NULL,
+  atualizado_em TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_saude_pessoa ON saude (pessoa_id);

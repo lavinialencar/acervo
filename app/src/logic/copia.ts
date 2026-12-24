@@ -20,8 +20,10 @@ import {
 } from '../db';
 import { aplicarDocumentoDaCopia, lerArquivo, listarDocumentos } from '../db/documentos';
 import { aplicarPessoaDaCopia, DadosPessoa, listarPessoas } from '../db/pessoas';
+import { aplicarRegistroDaCopia, buscarRegistro, listarPrazosDeSaude, listarSaude } from '../db/saude';
 import { base64ParaBytes, bytesParaBase64 } from './base64';
 import { abrirCopia, FonteDaCopia, fonteDeTexto } from './leituraDaCopia';
+import { doseDaProxima, ehDeSaude, type RegistroSaude } from './saude';
 
 export const FORMATO_COPIA = 'acervo-copia';
 // Versão 3 (01/12/2026): leva também os passos feitos sem prazo do guia
@@ -29,6 +31,10 @@ export const FORMATO_COPIA = 'acervo-copia';
 // a foto e a data de falecimento, e de quem é cada documento e cada prazo. Lê as
 // versões 1, 2 e 3.
 export const VERSAO_COPIA = 4;
+// A cópia da saúde (24/12/2026, parte 135) é outro arquivo: a comum abre em qualquer navegador sem senha, e vai pra
+// parente, contador e nuvem. Um Acervo de antes não conhece a versão 5 e recusa, em vez de importar sem a saúde e
+// ficar calado.
+export const VERSAO_COPIA_DA_SAUDE = 5;
 
 export interface ArquivoNaCopia {
   id: string;
@@ -36,6 +42,8 @@ export interface ArquivoNaCopia {
   mime: string;
   // Em bytes, desde 24/12/2026: a importação confere que o arquivo chegou inteiro.
   tamanho?: number;
+  // O dia em que o PDF da carteira de vacinação foi baixado.
+  baixadoEm?: string | null;
   base64: string;
 }
 
@@ -67,6 +75,8 @@ export interface Copia {
   pendencias: PendenciaRow[];
   documentos: DocumentoNaCopia[];
   passosFeitos: PassoFeitoRow[];
+  // Só na cópia da saúde.
+  saude?: RegistroSaude[];
 }
 
 async function arquivoNaCopia(id: string, semBytes: boolean): Promise<ArquivoNaCopia | null> {
@@ -104,7 +114,7 @@ export async function montarCopia(
       const lido = semBytes
         ? { id: a.id, nome: a.nome, mime: a.mime, tamanho: a.tamanho, base64: '' }
         : await arquivoNaCopia(a.id, false);
-      if (lido) arquivos.push(lido);
+      if (lido) arquivos.push(a.baixadoEm ? { ...lido, baixadoEm: a.baixadoEm } : lido);
     }
     documentos.push({
       id: d.id,
@@ -131,11 +141,43 @@ export async function montarCopia(
   };
 }
 
+// Os registros de saúde da família inteira, arquivado incluído, com as pessoas deles e o aviso de cada próxima dose. As
+// fotos e os PDFs da carteira vão na cópia comum, com os documentos.
+export async function montarCopiaDaSaude(agora: Date = new Date(), { semBytes = false }: { semBytes?: boolean } = {}): Promise<Copia> {
+  const saude = await listarSaude(undefined, { comArquivados: true });
+  const donos = new Set(saude.map((r) => r.pessoaId));
+  const pessoas: PessoaNaCopia[] = [];
+  for (const { fotoId, ...p } of await listarPessoas()) {
+    if (donos.has(p.id)) pessoas.push({ ...p, foto: fotoId ? await arquivoNaCopia(fotoId, semBytes) : null });
+  }
+  return {
+    formato: FORMATO_COPIA,
+    versao: VERSAO_COPIA_DA_SAUDE,
+    exportadoEm: agora.toISOString(),
+    pessoas,
+    pendencias: await listarPrazosDeSaude(),
+    documentos: [],
+    passosFeitos: [],
+    saude,
+  };
+}
+
 export interface ResultadoImportacao {
   pessoas: number;
   pendencias: number;
   documentos: number;
   passosFeitos: number;
+  saude: number;
+  // Era a cópia da saúde.
+  daSaude: boolean;
+}
+
+// O aviso da próxima dose só entra se a dose que ficou aqui ainda tem essa data: o registro deste aparelho pode ser mais
+// novo que o da cópia.
+async function avisoAindaVale(p: PendenciaRow): Promise<boolean> {
+  const dose = await buscarRegistro(doseDaProxima(p.id) ?? '');
+  if (!dose?.proxima || dose.arquivadoEm) return false;
+  return Math.abs(new Date(`${dose.proxima}T00:00:00`).getTime() - new Date(p.data_vencimento).getTime()) < 86_400_000;
 }
 
 // Aceita a página, a cópia em .json e a primeira de todas (só pendências, de
@@ -144,14 +186,20 @@ export interface ResultadoImportacao {
 export async function aplicarCopia(entrada: string | FonteDaCopia): Promise<ResultadoImportacao> {
   const lida = await abrirCopia(typeof entrada === 'string' ? fonteDeTexto(entrada) : entrada);
   const dados = lida.dados as (Partial<Copia> & { pendencias?: unknown; documentos?: unknown }) | null;
-  const comBytes = async (a: ArquivoNaCopia) => ({ id: a.id, nome: a.nome, mime: a.mime, bytes: base64ParaBytes(await lida.base64De(a)) });
+  const comBytes = async (a: ArquivoNaCopia) => ({
+    id: a.id,
+    nome: a.nome,
+    mime: a.mime,
+    baixadoEm: a.baixadoEm ?? null,
+    bytes: base64ParaBytes(await lida.base64De(a)),
+  });
   if (!dados || !Array.isArray(dados.pendencias)) {
     throw new Error('Esse arquivo não é uma cópia do Acervo.');
   }
   if (dados.formato != null && dados.formato !== FORMATO_COPIA) {
     throw new Error('Esse arquivo não é uma cópia do Acervo.');
   }
-  if ((dados.versao ?? 1) > VERSAO_COPIA) {
+  if ((dados.versao ?? 1) > VERSAO_COPIA_DA_SAUDE) {
     throw new Error('Essa cópia veio de uma versão mais nova do Acervo. Atualize o app e tente de novo.');
   }
   // As pessoas primeiro: documento e prazo dizem de quem são.
@@ -168,9 +216,15 @@ export async function aplicarCopia(entrada: string | FonteDaCopia): Promise<Resu
     for (const a of d.arquivos ?? []) arquivos.push(await comBytes(a));
     if (await aplicarDocumentoDaCopia(d, arquivos)) documentos++;
   }
+  // Os registros de saúde antes dos avisos deles.
+  let saude = 0;
+  for (const r of (Array.isArray(dados.saude) ? dados.saude : []) as RegistroSaude[]) {
+    if (await aplicarRegistroDaCopia(r)) saude++;
+  }
   let pendencias = 0;
   for (const p of dados.pendencias as PendenciaRow[]) {
     if (!p?.id || !p.titulo || !p.data_vencimento || !p.atualizado_em) continue;
+    if (ehDeSaude(p) && !(await avisoAindaVale(p))) continue;
     await aplicarPendenciaDoSync(p);
     pendencias++;
   }
@@ -179,5 +233,5 @@ export async function aplicarCopia(entrada: string | FonteDaCopia): Promise<Resu
   for (const r of (Array.isArray(dados.passosFeitos) ? dados.passosFeitos : []) as PassoFeitoRow[]) {
     if (await aplicarPassoFeitoDeFora(r)) passosFeitos++;
   }
-  return { pessoas, pendencias, documentos, passosFeitos };
+  return { pessoas, pendencias, documentos, passosFeitos, saude, daSaude: Array.isArray(dados.saude) };
 }

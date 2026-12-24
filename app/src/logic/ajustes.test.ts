@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { textoApagarTudo, textoPrazosNoCalendario, textoUltimaCopia } from './ajustes';
+import { textoApagarTudo, textoCopiaDaSaude, textoPrazosNoCalendario, textoUltimaCopia } from './ajustes';
 
 const hoje = new Date(2026, 11, 1, 15, 0);
 
@@ -11,6 +11,14 @@ describe('Ajustes que explicam (DESIGN.md seção 7, X3)', () => {
     expect(textoUltimaCopia(new Date(2026, 11, 1, 8).toISOString(), hoje)).toBe('Faça uma cópia de vez em quando. A última foi hoje.');
     expect(textoUltimaCopia(new Date(2026, 10, 30, 22).toISOString(), hoje)).toBe('Faça uma cópia de vez em quando. A última foi ontem.');
     expect(textoUltimaCopia(new Date(2026, 10, 19, 10).toISOString(), hoje)).toBe('Faça uma cópia de vez em quando. A última foi há 12 dias.');
+  });
+
+  it('a cópia da saúde diz por que é separada e quando foi a última', () => {
+    const porque = 'Doses e ficha vão num arquivo separado, porque a cópia não tem senha.';
+    expect(textoCopiaDaSaude(null, hoje)).toBe(`${porque} Você ainda não fez nenhuma.`);
+    expect(textoCopiaDaSaude(new Date(2026, 11, 1, 8).toISOString(), hoje)).toBe(`${porque} A última foi hoje.`);
+    expect(textoCopiaDaSaude(new Date(2026, 10, 19, 10).toISOString(), hoje)).toBe(`${porque} A última foi há 12 dias.`);
+    expect(textoApagarTudo(1, 2, 1, 3)).toBe('1 perfil, 1 prazo e 2 documentos saem deste aparelho, com as vacinas e a ficha de saúde. Faça as duas cópias antes.');
   });
 
   it('apagar tudo diz quantos itens saem, como na tela aprovada', () => {
