@@ -1,12 +1,13 @@
 ---
-// Cena com gente (DESIGN.md seção 8, 24/12/2026, DECISOES.md parte 136): uma por página, onde a página se apresenta ou
-// está vazia, nunca ao lado de dado. As folhas da `papelada` saem num <g class="folha"> cada uma, pra caírem no topo da
-// home. Sempre dentro de um bloco com aria-hidden: o título ao lado já diz o assunto.
+// Cena com gente (DESIGN.md seção 8, DECISOES.md partes 136 e 138). O corpo vem em branco por baixo, então a pessoa pode
+// ficar em cima de um bloco de cor; `cor` troca a parte pintada pela que contrasta com o bloco. As folhas saem num
+// <g class="folha"> cada uma, pra se mexerem sozinhas no topo da home. Sempre dentro de um bloco com aria-hidden: o
+// título ao lado já diz o assunto.
 import { CENAS, type NomeCena } from "../data/cenas";
-interface Props { nome: NomeCena; class?: string }
-const { nome, class: cls } = Astro.props;
-const { caixa, tinta, cor, folhas = [] } = CENAS[nome];
+interface Props { nome: NomeCena; cor?: string; class?: string }
+const { nome, cor: pintura = "var(--no)", class: cls } = Astro.props;
+const { caixa, papel = [], tinta, cor, folhas = [] } = CENAS[nome];
 const cam = (l: string[]) => l.map((d) => `<path d="${d}"/>`).join("");
-const corpo = `<g fill="#4051B5">${cam(cor)}</g><g fill="#15171C">${cam(tinta)}${folhas.map((d) => `<g class="folha"><path d="${d}"/></g>`).join("")}</g>`;
+const corpo = `<g fill="#fff">${cam(papel)}</g><g fill="${pintura}">${cam(cor)}</g><g fill="#15171C">${cam(tinta)}${folhas.map(([a, b]) => `<g class="folha"><path fill="#fff" d="${a}"/><path d="${b}"/></g>`).join("")}</g>`;
 ---
 <svg class={cls} viewBox={`0 0 ${caixa[0]} ${caixa[1]}`} fill-rule="evenodd" focusable="false" set:html={corpo} />

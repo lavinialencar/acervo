@@ -1,5 +1,6 @@
 ---
 import type { GuiaSite } from "../data/tipos";
+import { temaDe } from "../data/arteDosBlocos";
 import { categoriaPorSlug } from "../data/categorias";
 import { dataBR } from "../data/tipos";
 import { simbolosDe, usoDe } from "../data/icones";
@@ -20,7 +21,7 @@ const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`$
     <li data-busca={textoBusca(g)}>
       <a href={`/guias/${g.slug}`}>
         <span class="lg-cab">
-          <span class="lg-i" set:html={usoDe(g.tema, prefixo)} />
+          <span class={`lg-i ${temaDe(g.categoria).classe}`} style={temaDe(g.categoria).estilo} set:html={usoDe(g.tema, prefixo)} />
           <span class="lg-tt">
             {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
             <span class="lg-t">{g.pergunta}</span>
@@ -35,15 +36,16 @@ const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`$
 <style>
 .lg-simbolos{position:absolute}
 .lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px 26px;border:1px solid var(--linha);border-radius:20px;text-decoration:none;color:var(--tinta);transition:border-color .2s, background .2s}
-.lg a:hover{border-color:var(--no);background:var(--card)}
+.lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:22px 24px;border-radius:24px;background:var(--fosco);text-decoration:none;color:var(--tinta);transition:background .2s}
+.lg a:hover{background:var(--bloco-lilas-claro)}
 /* ícone do tema à esquerda do título, 44 px (correção dela de 05/12/2026: "esse icons e pra ficar ao lado esquerdo do
    titulo", DECISOES.md parte 70; desfaz o "em cima" da parte 69). Só o título divide a linha com o ícone: o resumo e a
    data voltam pra largura toda do cartão, texto até a borda. Decorativo (aria-hidden): o título já diz o assunto. */
 .lg-cab{display:flex;align-items:flex-start;gap:14px}
 .lg-tt{display:flex;flex-direction:column;gap:6px;min-width:0}
-.lg-i{flex:none;line-height:0}
-.lg-i :global(svg){display:block;width:44px;height:44px}
+/* o ícone num quadrado na cor do assunto, a mesma do bloco da home (24/12/2026, parte 138) */
+.lg-i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:15px;line-height:0}
+.lg-i :global(svg){display:block;width:42px;height:42px}
 .lg-c{font-size:13.5px;font-weight:700;color:var(--no-escuro)}
 .lg-t{font-family:var(--ft);font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
 .lg-r{color:var(--fraco);font-size:15.5px;line-height:1.5}
@@ -53,5 +55,6 @@ const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`$
 @media (max-width:760px){.lg{grid-template-columns:1fr}}
 /* celular estreito: o ícone ao lado tira 58 px do título, e a 360 px "licença-maternidade" (protegida da quebra no
    hífen) passava 10 px da coluna. Respiro lateral do cartão de 26 pra 20 e ícone a 12 px do título (parte 70). */
-@media (max-width:400px){.lg a{padding:24px 20px}.lg-cab{gap:12px}}
+@media (max-width:400px){.lg a{padding:20px 18px}.lg-cab{gap:12px}.lg-i{width:48px;height:48px;border-radius:13px}.lg-i :global(svg){width:37px;height:37px}}
+@media (max-width:340px){.lg a{padding:18px 16px}.lg-i{width:42px;height:42px}.lg-i :global(svg){width:33px;height:33px}.lg-t{font-size:19px}}
 </style>

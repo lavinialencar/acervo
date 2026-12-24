@@ -26,6 +26,7 @@ export function lerTokens() {
 export function gerar(tokens = lerTokens()) {
   const cores = Object.entries(tokens.cor);
   const raios = Object.entries(tokens.raio);
+  const temas = Object.entries(tokens.tema);
   const aviso = 'Gerado por design/gerar-tokens.mjs a partir de design/tokens.json. Não edite aqui: mude o JSON e rode o gerador.';
 
   const css = [
@@ -33,6 +34,7 @@ export function gerar(tokens = lerTokens()) {
     ':root{',
     ...cores.map(([nome, { valor, papel }]) => `  --${nome}:${valor}; /* ${papel} */`),
     ...raios.map(([nome, { valor, papel }]) => `  --raio-${nome}:${valor}px; /* ${papel} */`),
+    ...temas.map(([tema, nome]) => `  --tema-${tema}:var(--${nome});`),
     '}',
     '',
   ].join('\n');
@@ -48,6 +50,11 @@ export function gerar(tokens = lerTokens()) {
     '',
     'export const raioBase = {',
     ...raios.map(([nome, { valor, papel }]) => `  ${camelo(nome)}: ${valor}, // ${papel}`),
+    '} as const;',
+    '',
+    '// A cor de cada tema da vida, a mesma no site e no app.',
+    'export const corTema = {',
+    ...temas.map(([tema, nome]) => `  '${tema}': corBase.${camelo(nome)},`),
     '} as const;',
     '',
   ].join('\n');

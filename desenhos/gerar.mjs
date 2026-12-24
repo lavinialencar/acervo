@@ -19,6 +19,7 @@ import { svgPathProperties } from 'svg-path-properties';
 import { colecao } from './colecao.mjs';
 import { proprios } from './proprios.mjs';
 import { gesto } from './pincel.mjs';
+import { estante } from './estante.mjs';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..');
@@ -64,44 +65,52 @@ for (const [nome, { d, tinta, cor }] of Object.entries(proprios)) {
   };
 }
 
-// Cenas: gente desenhada à mão (Open Doodles, CC0), grade de 1024 por 768,
-// cortada no tamanho do desenho. Na `papelada` as folhas saem separadas da
-// pessoa, pra caírem uma por uma no topo da home.
+// Cenas: gente desenhada à mão (Open Doodles, CC0), numa grade de uns 1000,
+// cortada no tamanho do desenho. Cada SVG de cenas/ tem o corpo em branco (pra
+// pessoa ficar em cima de qualquer cor), a parte pintada em azul e a tinta. As
+// folhas voando vêm num <g class="folha"> cada uma, pra se mexerem sozinhas.
 const DESCRICAO = {
+  orbita: 'pessoa meditando, com os papéis em volta',
   papelada: 'pessoa cercada de papéis voando',
   celular: 'pessoa deitada mexendo no celular',
   leitura: 'pessoa lendo ao lado de uma pilha de livros',
   guardar: 'pessoa arrumando uma caixa',
   bicho: 'pessoa fazendo carinho num cachorro',
+  planta: 'pessoa abraçando um vaso de planta',
+  sentada: 'pessoa sentada no chão, olhando de lado',
   queda: 'pessoa caindo devagar',
 };
-const FOLHAS = [[0, 1, 2, 3, 17, 26], [4, 5, 6, 23], [7, 8, 9, 22], [10, 11], [12, 13, 21], [14, 15, 24]];
 const cenas = {};
 for (const [nome, descricao] of Object.entries(DESCRICAO)) {
   const svg = readFileSync(join(aqui, 'cenas', `${nome}.svg`), 'utf8');
-  const cena = { descricao, tinta: [], cor: [] };
-  // Cada desenho tem a cor no próprio caminho ou no grupo em volta dele.
-  let doGrupo = '';
-  for (const m of svg.matchAll(/<g fill="([^"]+)"|<path([^>]*)>/g)) {
-    if (m[1]) { doGrupo = m[1]; continue; }
-    const pega = (n) => m[2].match(new RegExp(`(?:^|\\s)${n}="([^"]*)"`))?.[1];
+  const cena = { descricao, papel: [], tinta: [], cor: [], folhas: [] };
+  // Cada caminho tem a cor nele mesmo ou no grupo em volta.
+  let doGrupo = '', folha = null;
+  for (const m of svg.matchAll(/<g class="(folha)"|<g fill="([^"]+)"|<path([^>]*)>|(<\/g>)/g)) {
+    if (m[1]) { cena.folhas.push((folha = ['', ''])); continue; }
+    if (m[2]) { doGrupo = m[2]; continue; }
+    if (m[4]) { folha = null; continue; }
+    const pega = (n) => m[3].match(new RegExp(`(?:^|\\s)${n}="([^"]*)"`))?.[1];
     const [tx, ty] = (pega('transform')?.match(/-?[\d.]+/g) ?? [0, 0]).map(Number);
-    cena[/4051B5/i.test(pega('fill') ?? doGrupo) ? 'cor' : 'tinta'].push(svgpath(pega('d')).abs().translate(tx, ty).toString());
+    const tinge = pega('fill') ?? doGrupo;
+    const d = svgpath(pega('d')).abs().translate(tx, ty).toString();
+    if (folha) folha[/^#fff/i.test(tinge) ? 0 : 1] += d;
+    else cena[/4051B5/i.test(tinge) ? 'cor' : /^#fff/i.test(tinge) ? 'papel' : 'tinta'].push(d);
   }
   if (!cena.tinta.length || !cena.cor.length) throw new Error(`cena "${nome}" sem tinta ou sem cor`);
-  if (nome === 'papelada') {
-    const pedacos = cena.tinta[1].split(/(?=M)/);
-    const naFolha = new Set(FOLHAS.flat());
-    cena.folhas = FOLHAS.map((f) => f.map((i) => pedacos[i]).join(''));
-    cena.tinta[1] = pedacos.filter((_, i) => !naFolha.has(i)).join('');
-  }
-  const [x0, y0, x1, y1] = caixa([...cena.tinta, ...cena.cor, ...(cena.folhas ?? [])]).map(Math.round);
+  const [x0, y0, x1, y1] = caixa([...cena.tinta, ...cena.cor, ...cena.folhas.map((f) => f[1])]).map(Math.round);
   // Ponto inteiro numa grade de uns 950: na tela dá no máximo meio pixel.
   const enxuga = (d) => svgpath(d).translate(4 - x0, 4 - y0).round(0).rel().toString();
   cena.caixa = [x1 - x0 + 8, y1 - y0 + 8];
-  for (const k of ['tinta', 'cor', 'folhas']) if (cena[k]) cena[k] = cena[k].map(enxuga);
+  for (const k of ['papel', 'tinta', 'cor']) cena[k] = cena[k].map(enxuga);
+  cena.folhas = cena.folhas.map((f) => f.map(enxuga));
+  for (const k of ['papel', 'folhas']) if (!cena[k].length) delete cena[k];
   cenas[nome] = cena;
 }
+
+// Corpo em branco dos ícones que ficam em cima de um bloco de cor (corpos.json).
+const corpos = JSON.parse(readFileSync(join(aqui, 'corpos.json'), 'utf8'));
+for (const [nome, d] of Object.entries(corpos)) { if (!tracos[nome]) throw new Error(`corpos.json tem "${nome}", que não é ícone`); tracos[nome].papel = d; }
 
 const cabeca = (o) => `// SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
@@ -111,9 +120,22 @@ ${o}
 `;
 const TIPO_TRACO = `// Ícones: Freehand, da Streamline (streamlinehq.com), CC BY 4.0, com as cores trocadas pelas do Acervo;
 // os que a coleção não tem são próprios. Grade de 24, contorno preenchido.
-export interface Traco { descricao: string; tinta: string[]; cor: string[]; regra?: "evenodd" }`;
+// papel: o corpo em branco, só nos que ficam em cima de um bloco de cor.
+export interface Traco { descricao: string; tinta: string[]; cor: string[]; regra?: "evenodd"; papel?: string }`;
 const TIPO_CENA = `// Cenas: Open Doodles, de Pablo Stanley (opendoodles.com), CC0, com as cores trocadas pelas do Acervo.
-export interface Cena { descricao: string; caixa: [number, number]; tinta: string[]; cor: string[]; folhas?: string[] }`;
+export interface Cena { descricao: string; caixa: [number, number]; papel?: string[]; tinta: string[]; cor: string[]; folhas?: string[][] }`;
+const TIPO_ESTANTE = `// A estante da vida, a arte da abertura do app: o arranjo dos nichos e as linhas do móvel (desenhos/estante.mjs).
+import type { corBase } from '../theme/tokensGerados';
+import type { NomeCena } from './cenasGeradas';
+import type { NomeDesenho } from './desenhosGerados';
+type Cor = keyof typeof corBase;
+export type Peca =
+  | { cena: NomeCena; x: number; base: number; s: number; cor: Cor }
+  | { folha: number; x: number; y: number; s: number; rot: number }
+  | { icone: NomeDesenho; x: number; y: number; tam: number; cor: Cor }
+  | { etiqueta: number[] }
+  | { frente: number[]; cor: Cor };
+export interface Estante { caixa: [number, number]; nichos: { x: number; y: number; w: number; h: number; fundo: Cor; pecas: Peca[] }[]; linhas: string[] }`;
 const grava = (arq, txt) => { writeFileSync(join(raiz, arq), txt); console.log(arq, Math.round(txt.length / 1024) + ' KB'); };
 
 const NO_APP = {
@@ -122,9 +144,9 @@ const NO_APP = {
     'casa', 'calendario', 'maleta', 'pasta', 'documento', 'caixaAberta', 'lupa', 'lixeira', 'celular', 'alerta', 'aparelho', 'sapatinho', 'flor', 'carro',
     // temas dos guias que ainda não estão acima
     'mamadeira', 'urso', 'aliancas', 'moedas', 'martelo', 'vela', 'chave', 'recibo', 'cofrinho', 'bengala', 'calculadora', 'identidade', 'estetoscopio', 'volante', 'triangulo', 'sacola',
-    'livro',
+    'livro', 'coracao',
   ],
-  cenas: ['papelada', 'celular', 'leitura', 'guardar', 'bicho'],
+  cenas: ['papelada', 'celular', 'leitura', 'guardar', 'bicho', 'planta', 'sentada'],
 };
 const so = (o, nomes) => Object.fromEntries(nomes.map((n) => { if (!o[n]) throw new Error(`falta "${n}"`); return [n, o[n]]; }));
 const linhas = (o) => `{\n${Object.entries(o).map(([n, v]) => `  ${n}: ${JSON.stringify(v)},`).join('\n')}\n}`;
@@ -136,4 +158,6 @@ grava('site/src/data/tracos.ts', ts(TIPO_TRACO, 'NomeTraco', 'Traco', 'TRACOS', 
 grava('site/src/data/cenas.ts', ts(TIPO_CENA, 'NomeCena', 'Cena', 'CENAS', cenas));
 grava('app/src/components/desenhosGerados.ts', ts(TIPO_TRACO, 'NomeDesenho', 'Traco', 'DESENHOS', so(tracos, NO_APP.desenhos)));
 grava('app/src/components/cenasGeradas.ts', ts(TIPO_CENA, 'NomeCena', 'Cena', 'CENAS', so(cenas, NO_APP.cenas)));
+grava('app/src/components/estanteGerada.ts', cabeca(TIPO_ESTANTE) + `export const ESTANTE: Record<'grande' | 'celular', Estante> = ${linhas(estante())};
+`);
 console.log(Object.keys(tracos).length, 'ícones:', Object.keys(colecao).length, 'da coleção e', Object.keys(proprios).length, 'próprios;', Object.keys(cenas).length, 'cenas');

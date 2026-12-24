@@ -1,0 +1,24 @@
+---
+// Quem mora no bloco de cor de cada tema: gente (um arquivo próprio, /arte/bicho.svg) ou o objeto do tema, com o corpo em
+// branco. Usado nos blocos da home, no topo de cada guia e no topo de cada assunto. Sempre dentro de um bloco com a cor
+// do tema (data/arteDosBlocos.ts, `temaDe`). Decorativo: o título do bloco já diz o assunto.
+import Desenho from "./Desenho.astro";
+import { ARTE_DO_TEMA } from "../data/arteDosBlocos";
+import { categoriaPorSlug } from "../data/categorias";
+import { CENAS } from "../data/cenas";
+import { TRACOS } from "../data/tracos";
+interface Props { slug: string; class?: string; naHora?: boolean }
+const { slug, class: cls, naHora = false } = Astro.props;
+const arte = ARTE_DO_TEMA[slug];
+const cam = (l: string[]) => l.map((d) => `<path d="${d}"/>`).join("");
+const objeto = arte && "traco" in arte ? ((t, r = t.regra ? ` fill-rule="${t.regra}"` : "") => `${t.papel ? `<path fill="#fff" fill-rule="evenodd" d="${t.papel}"/>` : ""}<g fill="#15171C"${r}>${cam(t.tinta)}</g><g fill="${arte.pintura}"${r}>${cam(t.cor)}</g>`)(TRACOS[arte.traco]) : "";
+---
+<span class:list={["arte", arte && "cena" in arte ? "gente" : "objeto", cls]} aria-hidden="true">
+  {arte && "cena" in arte
+    ? <img src={`/arte/${arte.cena}.svg`} alt="" width={CENAS[arte.cena].caixa[0]} height={CENAS[arte.cena].caixa[1]} loading={naHora ? "eager" : "lazy"} decoding="async" />
+    : objeto ? <svg viewBox="0 0 24 24" set:html={objeto} /> : <Desenho nome={categoriaPorSlug(slug)?.desenho ?? "documento"} />}
+</span>
+<style>
+.arte{display:block;pointer-events:none}
+.arte > :global(*){display:block;width:100%;height:auto}
+</style>

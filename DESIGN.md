@@ -60,6 +60,8 @@
 | Desenho de linha fina com grão e um ponto azul; só objeto, nunca gente | Traço de pincel preto com uma parte pintada de azul; gente em cena onde a tela está vazia ou onde a pessoa chega (24/12/2026, seção 8, parte 136) |
 | Ajustes em linhas soltas sobre o `papel`, cartão do topo `fosco` com botão de contorno | Ajustes em grupos na lista da aba Acervo (R54 e R56, `DECISOES.md` partes 86 e 87): Avisos e Seus dados, cada um com uma frase do que faz; o valor de agora à direita; Sobre e Apagar sozinhos no fim, sem título; seta só na linha que abre outra tela; cartão do topo `card` com o botão secundário sem contorno |
 
+**Blocos de cor, 24/12/2026 (`DECISOES.md` parte 138).** Escolha da autora numa prancha de três interfaces desenhadas a partir de um quadro que ela trouxe: a dos blocos. Vale no site e no app. Cada assunto tem a sua cor, em bloco inteiro, e a pessoa ou o objeto do assunto mora dentro dele. **O fundo da página continua branco, e o topo da home também** (pedido dela). O que muda está nas seções 2 (cor do assunto), 6 (raio e contorno), 7 (blocos, cabeçalho, campo) e 8 (gente dentro do bloco). **O que não muda:** a linha do tempo e o sumário na barra do guia (partes 123 a 127), os selos de prazo, a barra com ícone clássico (parte 137) e a voz.
+
 ## 1. Direção
 
 **O traço é a vida, o nó é o Acervo.** O desenho à mão mostra a vida do jeito que ela chega (o vaso de flor, o sapatinho, o calendário). A linha reta e o ponto azul mostram o Acervo pondo cada coisa no lugar. É a frase que resolve qualquer dúvida de peça nova.
@@ -95,10 +97,25 @@
 | `ambar` | `#E2A33B` | nó de evento, regulamento |
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
+**A cor de cada assunto** (24/12/2026, parte 138). Mora em `design/tokens.json`, em `tema`, e sai como `--tema-<slug>` no site e `corTema` no app. É uma tabela só: tela nenhuma escolhe cor por posição na lista.
+
+| Assunto | Cor | Hex | Texto em cima |
+|---|---|---|---|
+| Família | `bloco-amarelo` | `#FFC93C` | `tinta` (11,7:1) |
+| Trabalho e renda | `no` | `#4051B5` | branco (6,9:1) |
+| Casa | `bloco-rosa` | `#F5B3CB` | `tinta` (10,4:1) |
+| Documentos e golpe | `bloco-lilas` | `#C3CBF5` | `tinta` (11,3:1) |
+| Carro e trânsito | `bloco-verde` | `#BFE3CF` | `tinta` (12,9:1) |
+| Consumo | `bloco-lilas-claro` | `#E9ECFB` | `tinta` (15,2:1) |
+| Morte e luto | `bloco-cinza` | `#E3E5EE` | `tinta` (14,3:1) |
+| Todos os prazos | `no-escuro` | `#2D3980` | branco (10,5:1) |
+
+Texto de apoio em cima de bloco é `tinta-2` (de 7,0 a 10,3:1). `fraco` só no `bloco-lilas-claro` e no `bloco-cinza`; nos outros cai pra 3,7 a 4,6:1 e reprova.
+
 **Regras de cor.**
-1. **Uma cor de assinatura, em pouca dose.** O azul aparece no ponto do símbolo, no +, no marcador numerado, no fio de 1 px que liga e no eixo com ponto da linha do tempo (seção 9), no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
+1. **A assinatura é o azul; a cor do assunto vem em bloco inteiro** (24/12/2026, parte 138; até aqui era "uma cor de assinatura, em pouca dose", e nenhuma cor pintava cartão ou fundo). Bloco de cor é o assunto (home, categoria, topo do guia, tabela de prazos) ou a tela do app; texto corrido, lista e formulário seguem em branco ou `bloco-lilas-claro`. No luto o bloco é cinza, sem cor viva. O azul aparece no ponto do símbolo, no +, no marcador numerado, no fio de 1 px que liga e no eixo com ponto da linha do tempo (seção 9), no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
 2. **Verde e âmbar dizem o tipo do passo** e nunca viram botão.
-3. **Dose por momento.** A única variável é o fundo do desenho: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
+3. **Dose por momento.** Desde 24/12/2026 quem dá a dose é a cor do assunto (tabela acima). Onde o desenho ainda mora num quadro sem assunto, a variável segue sendo o fundo dele: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
 5. **Nada preto em botão ou pílula** (regra dela de 24/11/2026). Preto só em texto, linha e contorno. Nenhum cartão de documento em tinta cheia: vira bloco preto.
 6. **A cor do cartão de documento diz a família do documento** (01/12/2026, "cartão 1" com "um pouco mais de cor sólida"). Tons claros e sólidos (saturação 45, luminosidade 85, o matiz de cada família), texto em `tinta`, texto de apoio em `tinta-2` (nunca `fraco`, que cai pra 4,2 a 4,9:1 nesses fundos) e o nó na cor forte da família. Não se mistura com a cor do tipo de prazo, que continua só no selo e no nó.
@@ -182,12 +199,17 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 
 **Linha sempre reta e limpa** (regra fixa da autora, 29/11/2026: "todas as linhas têm que ser reta normal"). Vale pra linha do tempo, divisor, contorno e ligação. Nenhum filtro de tremida em interface; a trava do build do site já quebra se isso voltar. Exceção (01/12/2026, `DECISOES.md` parte 40): o círculo do marcador numerado é desenho e leva a tremida `seco-fino`; mora só em `.marcador::after`, a única linha de interface que a trava (`site/scripts/conferir.mjs`) aceita. A linha que liga um passo ao outro e a que liga o marcador à nota continuam retas.
 
-**Sem gradiente, sem sombra.** Nem no +. Profundidade vem de contorno de 1 px `linha` e de fundo `card` ou `fosco`.
+**Sem gradiente, sem sombra.** Nem no +. Uma exceção: a barra de abas do app, que flutua sobre a lista e precisa se separar dela (24/12/2026, parte 138). Bloco de cor não leva contorno: a cor já separa. Profundidade vem de contorno de 1 px `linha` e de fundo `card` ou `fosco`.
 
-**Raios:** botão 12 px; selo 6 px; card 14 a 16 px; bloco grande (desenho, chamada pro app) 18 a 24 px; moldura de celular em apresentação 44 px.
+**Raios:** bloco de cor 26 px, 22 no celular (`bloco-cor`, 24/12/2026, parte 138); botão 12 px; selo 6 px; card 14 a 16 px; bloco grande (desenho, chamada pro app) 18 a 24 px; moldura de celular em apresentação 44 px.
 
 ## 7. Componentes
 
+- **Blocos do "Escolha o momento"** (24/12/2026, parte 138, `site/src/components/Momentos.astro`; palavras dela: "tá maravilhoso isso"): 4 colunas, Família 2 por 2, Trabalho 2 por 1, o resto 1 por 1; no tablet e no celular, 2 colunas com Família e Trabalho na largura toda. Nome em Rubik 600 em cima, à esquerda; a contagem numa etiqueta clara embaixo; a pessoa ou o objeto à direita, saindo pela borda do bloco. Assunto novo entra no tamanho pequeno, sem esticar os outros. O texto nunca passa por cima do desenho.
+- **Topo da home** (24/12/2026, parte 138): fundo branco, título até 84 px, o campo de busca e a pessoa em órbita: ela medita e as folhas chegam e ficam flutuando em volta. É a promessa do Acervo desenhada, a papelada em ordem.
+- **Cabeçalho na cor do assunto** (24/12/2026, parte 138; `GuiaPagina.astro`, `categoria/[slug].astro`): trilha, título, resumo e a linha da fonte dentro do bloco, com o desenho do assunto à direita. No celular a linha da fonte fica só com "Fonte oficial em cada passo" e a data, ao lado do desenho.
+- **Campo e caixa de pergunta** (24/12/2026, parte 138): campo de busca cheio em `bloco-lilas-claro`, sem contorno; a caixa que faz uma pergunta (data do guia, "Tenho direito?") no mesmo lilás, com o campo branco dentro. O campo de texto dentro da caixa segue com contorno, pra se ver onde escrever.
+- **Etiqueta** (24/12/2026, parte 138): contagem ou estado em cima de um bloco, Inter 600 15, raio 11, fundo branco a 64% (branco a 14% nos blocos azuis, 5,0:1). Informa, não é botão.
 - **Botões, sem contorno** (04/12/2026, C28 e C30): altura 48, raio 12, Inter 600 15 px, só o rótulo: nenhum botão leva a seta → (21/12/2026, pedido dela, `DECISOES.md` parte 102: "pode tirar de TODOS"); o pequeno, dentro de cartão, tem a pílula de 30 a 36 dentro de um toque de 44 (`components/BotaoPequeno.tsx`, 21/12/2026). Foco em botão, link, aba, campo, opção e interruptor: anel `no-escuro` (#2D3980) de 2 px a 2 px de distância; no botão pequeno o anel fica a 2 px da pílula.
   - **Secundário, o de quase tudo:** fundo `no-claro`, texto `no-escuro` (9,0:1); hover `no-claro-2`. Em bloco `fosco` o `no-claro` quase some (diferença de cor 4,6, contra 7,8 sobre `papel`), então ali o fundo é `no-claro-2` e o hover `#D5DAF1`. Sobre cartão de cor (família do documento, resumo da Central), branco a 72% com texto `no-escuro` (9,3 a 9,7:1); hover branco cheio.
   - **Principal, só no site:** `no` cheio, texto branco (6,9:1), hover `no-escuro` (10,5:1). No máximo um à vista, na ação que a página existe pra levar: baixar na página do app. Nunca dois lado a lado. O início ficou sem principal em 18/12/2026: o "Ver os guias" de "Escolha o momento" virou secundário, no canto do título (parte 88).
@@ -254,7 +276,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 1. **O traço:** preto (`tinta`), fino na ponta e grosso no meio, com a curva um pouco torta. É contorno cheio, não linha com espessura: a grossura acompanha o tamanho sozinha, então não existe versão pequena, filtro nem grão no desenho.
 2. **A parte pintada:** uma por desenho, em `no`, e é a parte que diz do que se trata (a pasta aberta na gaveta, o visor do estetoscópio, o blusão da pessoa). Verde e âmbar saíram do desenho: a cor já tem outro trabalho no Acervo, a de dizer o tipo do prazo. Única troca: no cartão de documento a parte pintada leva a cor da família.
 3. **O objeto é do dia a dia** e brasileiro onde der: sem cifrão de dólar, sem placa de outro país. O cofrinho e o recibo da coleção perderam o cifrão.
-4. **Gente entra em cena, uma por tela, e só onde a pessoa chega ou a tela está vazia:** topo da home, capa do app, os 3 passos de "Como funciona", Documentos e Pessoas vazios, página que não existe. **Nunca ao lado de dado**, nunca em guia (quem acabou de perder alguém não precisa de um boneco) e nunca cena de alegria em assunto de morte. Mascote, personagem com nome e foto de banco continuam fora.
+4. **Gente dentro do bloco** (24/12/2026, parte 138): nos blocos de assunto a pessoa mora dentro da cor, com o corpo branco, e aí pode haver mais de uma na tela (a home tem quatro, contando a do topo). Fora dos blocos segue a regra de antes: gente entra em cena, uma por tela, e só onde a pessoa chega ou a tela está vazia:** topo da home, capa do app, os 3 passos de "Como funciona", Documentos e Pessoas vazios, página que não existe. **Nunca ao lado de dado**, nunca em guia (quem acabou de perder alguém não precisa de um boneco) e nunca cena de alegria em assunto de morte. Mascote, personagem com nome e foto de banco continuam fora.
 5. **Ícone que acompanha título fica à esquerda dele, alinhado pelo topo, nunca em cima** (correção dela de 05/12/2026, parte 70). Se o título passar da coluna no celular, sai respiro do cartão antes de encolher o ícone ou partir a palavra.
 6. **Aba do app em uma cor só:** ali a cor já diz qual aba está aberta.
 
@@ -409,6 +431,6 @@ Mais: frase curta; nunca "você deveria"; caixa alta só em rótulo; sem travess
 - **Ponto médio como separador** (29/11): lido como cara de IA.
 - **Botão flutuante preto** (V1): vetado pela regra de botão sem preto (24/11).
 - **Direção C, Tinta** (30/11/2026): fundo escuro na entrada, na câmera do documento e na linha do tempo, desenho branco, azul claro novo `#8B96FF` e botão de contorno branco. Não escolhida.
-- **Cartões de cor cheia na home do site** (B6, 30/11/2026): a home ficou com o traço, porque é onde a pessoa chega.
+- **Cartões de cor cheia na home do site** (B6, 30/11/2026; **revisto em 24/12/2026, parte 138**: os blocos de cor voltaram por escolha dela, agora com gente dentro): a home ficou com o traço, porque é onde a pessoa chega.
 - **Central com a semana numa faixa e guia com desenho em cada passo** (A1 e A2, 30/11/2026): no lugar entraram os cartões do B.
 - **Serifa no título** (30/11/2026): cinco destaques dela (01, 33, 58, 59, 61) usam serifa; ela não abriu a regra, então segue Rubik. No mesmo item estava "gente no desenho", com dois destaques (48 e 58): essa ela abriu em 24/12/2026 (parte 136).

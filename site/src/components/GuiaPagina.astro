@@ -4,9 +4,11 @@
 // passos numerados com fonte, "o que vão te pedir", cuidados, perguntas, ajuda e o app.
 import { iconeSvg, traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
+import ArteDoTema from "./ArteDoTema.astro";
 import BlocoApp from "./BlocoApp.astro";
 import ChamadaDireito from "./ChamadaDireito.astro";
 import Passo from "./Passo.astro";
+import { temaDe } from "../data/arteDosBlocos";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
 import { textoComTabela } from "../../../app/src/logic/tabelaDoPasso";
@@ -20,6 +22,7 @@ import "../styles/guia.css";
 interface Props { g: GuiaSite }
 const { g } = Astro.props;
 const cat = categoriaPorSlug(g.categoria);
+const tema = temaDe(g.categoria);
 // O campo de data só aparece quando algum marco da linha do tempo dá pra calcular (dias ou meses).
 const calcula = !!g.linha?.marcos.some((m) => m.dias || m.meses);
 const caminho = `/guias/${g.slug}`;
@@ -133,16 +136,15 @@ const dados = [
 <Base titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
   <article class="guia" data-guia={g.slug}>
     <header class="miolo abre">
+      <div class={`abre-cor ${tema.classe}`} style={tema.estilo}>
       <nav class="trilha nao-imprime" aria-label="Você está em">
         <a href="/guias">Guias</a><span aria-hidden="true">/</span><a href={`/categoria/${cat.slug}`}>{cat.nome}</a>
       </nav>
-      <div class="abre-grade">
-        <div class="abre-txt">
-          <h1>{g.pergunta}</h1>
-          <p class="resumo">{g.resumo}</p>
-        </div>
+      <h1>{g.pergunta}</h1>
+      <p class="resumo">{g.resumo}</p>
+      <p class="fonte-oficial"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time>.<span class="fo-mais"> Quem dita o prazo é a lei ou o órgão; o Acervo só reúne, com o link de cada um. Grátis, sem cadastro.</span></span></p>
+      <ArteDoTema slug={cat.slug} class="abre-arte nao-imprime" naHora />
       </div>
-      <p class="fonte-oficial"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z" fill="none" stroke="#1F9D6C" stroke-width="1.9" stroke-linecap="round"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7" fill="none" stroke="#1F9D6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)} /><span><b>Fonte oficial em cada passo.</b> Conferido na fonte em <time datetime={g.conferidoEm}>{dataBR(g.conferidoEm)}</time>. Quem dita o prazo é a lei ou o órgão; o Acervo só reúne, com o link de cada um. Grátis, sem cadastro.</span></p>
     </header>
 
     {/* Sumário na barra (escolha dela em 23/12/2026; DECISOES.md parte 127). Parada, logo depois do topo, a barra diz

@@ -21,6 +21,12 @@ export const corBase = {
   ambar: '#E2A33B', // nó de evento, regulamento (só forma)
   ambarClaro: '#FBF1DE', // fundo do selo de regulamento
   ambarTexto: '#8A5A0B', // texto do selo de regulamento
+  blocoAmarelo: '#FFC93C', // bloco de cor inteira; texto em tinta
+  blocoRosa: '#F5B3CB', // bloco de cor inteira; texto em tinta
+  blocoVerde: '#BFE3CF', // bloco de cor inteira; texto em tinta
+  blocoLilas: '#C3CBF5', // bloco de cor inteira; texto em tinta
+  blocoLilasClaro: '#E9ECFB', // bloco de cor inteira e campo; texto em tinta
+  blocoCinza: '#E3E5EE', // bloco de luto e de espera; texto em tinta
 } as const;
 
 export const raioBase = {
@@ -29,4 +35,17 @@ export const raioBase = {
   selo: 6, // selo de prazo
   card: 16, // card do app
   bloco: 20, // bloco grande, cartão de guia na lista do site
+  blocoCor: 26, // bloco de cor inteira (temas da home, Central e Acervo)
+} as const;
+
+// A cor de cada tema da vida, a mesma no site e no app.
+export const corTema = {
+  'familia': corBase.blocoAmarelo,
+  'trabalho-e-renda': corBase.no,
+  'casa': corBase.blocoRosa,
+  'documentos-e-golpe': corBase.blocoLilas,
+  'carro-e-transito': corBase.blocoVerde,
+  'consumo': corBase.blocoLilasClaro,
+  'perda-e-luto': corBase.blocoCinza,
+  'prazos': corBase.noEscuro,
 } as const;
