@@ -77,13 +77,23 @@ export function rotuloDeInstalar(jeito: JeitoDeInstalar): string {
   return noCelular ? 'Pôr na tela de início' : NO_COMPUTADOR;
 }
 
-export function textoDaTelaDeInicio(jeito: JeitoDeInstalar): string {
-  if (jeito === 'iphone') {
-    return (
-      '1. No Safari, toque em Compartilhar.\n' +
-      '2. Escolha "Adicionar à Tela de Início". Se aparecer "Abrir como app web", deixe ligado.\n\n' +
-      'No iPhone e no iPad, o app da tela de início começa vazio. Já guardou algo aqui? Toque antes em "Fazer cópia agora" e, no app novo, em "Importar uma cópia".'
-    );
+// O caminho quando o navegador não tem pedido de instalar. O trecho entre **
+// sai em negrito. No iPhone cada app da tela de início guarda os dados
+// separados do Safari (web.dev/learn/pwa/installation), então quem já guardou
+// algo leva pela cópia, que inclui os documentos.
+export function passosDaTelaDeInicio(jeito: JeitoDeInstalar, temDados: boolean): string[] {
+  if (jeito === 'menu') {
+    return [
+      'Abra o **menu do navegador**.',
+      'Toque em **Instalar app** ou **Adicionar à tela inicial**. O que você já guardou aparece lá também.',
+    ];
   }
-  return 'Abra o menu do navegador e toque em "Instalar app" ou "Adicionar à tela inicial". O que você já guardou aparece lá também.';
+  if (jeito !== 'iphone') return [];
+  const adicionar = ['No Safari, toque em **Compartilhar**.', 'Escolha **Adicionar à Tela de Início**.'];
+  if (!temDados) return [...adicionar, 'Abra o Acervo **sempre por lá**. O que você guarda no Safari não aparece no app da tela de início.'];
+  return [
+    'Toque em **Fazer cópia agora**, no alto desta tela. O app da tela de início começa vazio.',
+    ...adicionar,
+    'Abra o Acervo por lá e, nos Ajustes, toque em **Importar uma cópia**.',
+  ];
 }

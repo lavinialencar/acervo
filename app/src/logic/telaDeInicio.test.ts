@@ -21,10 +21,13 @@ function abrir(nav: object, { standalone = false, os = 'web' } = {}) {
 }
 
 describe('pôr na tela de início', () => {
-  it('iPhone e iPad: o caminho pelo Compartilhar, com o aviso de que começa vazio', () => {
+  it('iPhone e iPad: o caminho pelo Compartilhar; quem já guardou algo leva pela cópia', () => {
     const { m } = abrir({ userAgent: IPHONE });
     expect(m.jeitoDeInstalar()).toBe('iphone');
-    expect(m.textoDaTelaDeInicio('iphone')).toMatch(/começa vazio/);
+    expect(m.passosDaTelaDeInicio('iphone', false)).toHaveLength(3);
+    const comDados = m.passosDaTelaDeInicio('iphone', true);
+    expect(comDados[0]).toMatch(/Fazer cópia agora.*começa vazio/);
+    expect(comDados[3]).toMatch(/Importar uma cópia/);
     expect(abrir({ userAgent: MAC, platform: 'MacIntel', maxTouchPoints: 5 }).m.jeitoDeInstalar()).toBe('iphone');
   });
 
@@ -38,6 +41,7 @@ describe('pôr na tela de início', () => {
   it('com o pedido do navegador, o botão abre o pedido uma vez só', async () => {
     const { m, ouvintes } = abrir({ userAgent: ANDROID });
     expect(m.jeitoDeInstalar()).toBe('menu');
+    expect(m.passosDaTelaDeInicio('menu', true)).toHaveLength(2);
     const mudou = jest.fn();
     m.aoMudarInstalacao(mudou);
     const pedido = { preventDefault: jest.fn(), prompt: jest.fn(async () => ({})) };

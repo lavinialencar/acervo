@@ -5,14 +5,14 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { Desenho } from '../components/Desenhos';
-import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
+import { Grupo, Linha, PassosNumerados, TituloDeGrupo } from '../components/Lista';
 import { Simbolo } from '../components/Simbolo';
 import { textoApagarTudo, textoPrazosNoCalendario, textoUltimaCopia } from '../logic/ajustes';
 import { semViuva } from '../logic/texto';
 import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
 import { contarNoCalendario } from '../avisos/calendario';
 import { exportarDados } from '../logic/exportarDados';
-import { NO_COMPUTADOR, aoMudarInstalacao, jeitoDeInstalar, pedirInstalacao, rotuloDeInstalar, textoDaTelaDeInicio } from '../logic/telaDeInicio';
+import { NO_COMPUTADOR, aoMudarInstalacao, jeitoDeInstalar, pedirInstalacao, passosDaTelaDeInicio, rotuloDeInstalar } from '../logic/telaDeInicio';
 import { textoCopiaImportada, textoCopiaPronta } from '../logic/resumoCopia';
 import { aplicarCopia } from '../logic/copia';
 import { escolherArquivoDeTexto } from '../logic/escolherArquivo';
@@ -71,6 +71,8 @@ export function AjustesScreen() {
   const [contagem, setContagem] = useState({ prazos: 0, documentos: 0, noCalendario: 0 });
   const [vendoComoFunciona, setVendoComoFunciona] = useState(false);
   const [instalar, setInstalar] = useState(jeitoDeInstalar);
+  const [verPassos, setVerPassos] = useState(false);
+  const passos = passosDaTelaDeInicio(instalar, contagem.prazos + contagem.documentos > 0);
   useEffect(() => aoMudarInstalacao(() => setInstalar(jeitoDeInstalar())), []);
 
   // Cada vez que a aba aparece: quando foi a última cópia e quanto tem
@@ -239,10 +241,13 @@ export function AjustesScreen() {
               icone={<Desenho nome={rotuloDeInstalar(instalar) === NO_COMPUTADOR ? 'caixaAberta' : 'aparelho'} tamanho={30} />}
               titulo={rotuloDeInstalar(instalar)}
               frase="Abre como app, com ou sem internet"
-              aoTocar={() => (instalar === 'pedido' ? pedirInstalacao() : alerta(rotuloDeInstalar(instalar), textoDaTelaDeInicio(instalar)))}
+              valor={instalar === 'pedido' ? undefined : verPassos ? 'Fechar' : 'Ver como'}
+              aoTocar={() => (instalar === 'pedido' ? pedirInstalacao() : setVerPassos((v) => !v))}
               indicador="nenhum"
+              expandida={instalar === 'pedido' ? undefined : verPassos}
             />
           ) : null}
+          {verPassos && passos.length > 0 ? <PassosNumerados passos={passos} /> : null}
           <Linha
             primeira={instalar === 'nenhum'}
             icone={<Desenho nome="documento" tamanho={30} />}
