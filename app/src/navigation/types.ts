@@ -40,7 +40,7 @@ export type RootStackParamList = {
   Pessoa: { id: string };
   PessoaDados: { id?: string };
   Falecimento: { id: string };
-  // Vacina e saúde de um perfil (DECISOES parte 133). `id` é o do perfil; no
+  // Vacina e saúde de um perfil (DECISOES parte 135). `id` é o do perfil; no
   // registro, o dele, e sem id é um novo.
   Vacinas: { id: string };
   FichaDeSaude: { id: string };

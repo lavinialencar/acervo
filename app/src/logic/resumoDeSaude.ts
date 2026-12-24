@@ -21,7 +21,7 @@ import {
 } from './saude';
 import { dataBr, paraDataIso } from './validadeDocumento';
 
-// O resumo pra levar na consulta (tela 4 do painel, 24/12/2026, DECISOES parte 133): a pessoa escolhe o período e sai um
+// O resumo pra levar na consulta (tela 4 do painel, 24/12/2026, DECISOES parte 135): a pessoa escolhe o período e sai um
 // PDF com o que ela mesma anotou. Nenhuma palavra que interprete: o app não diz o que está em dia, nem o que mudou.
 
 export const PERIODOS = [

@@ -229,7 +229,7 @@ export async function apagarDocumento(id: string): Promise<void> {
   await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'documento'", [id]);
 }
 
-// ---- A carteira de vacinação do perfil (DECISOES parte 133) ----
+// ---- A carteira de vacinação do perfil (DECISOES parte 135) ----
 
 export const TIPO_CARTEIRA = 'Carteira de vacinação';
 

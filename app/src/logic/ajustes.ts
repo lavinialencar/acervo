@@ -26,7 +26,7 @@ export function textoPrazosNoCalendario(quantos: number): string {
   return `${quantos} por vir`;
 }
 
-// A linha "Cópia da saúde" (24/12/2026, parte 133) diz por que ela é outro arquivo e quando foi a última.
+// A linha "Cópia da saúde" (24/12/2026, parte 135) diz por que ela é outro arquivo e quando foi a última.
 export function textoCopiaDaSaude(ultimaIso: string | null, hoje: Date = new Date()): string {
   const porque = 'Doses e ficha vão num arquivo separado, porque a cópia não tem senha.';
   if (!ultimaIso) return `${porque} Você ainda não fez nenhuma.`;

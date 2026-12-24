@@ -27,7 +27,7 @@ import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto } from 
 type Props = NativeStackScreenProps<RootStackParamList, 'Vacinas'>;
 type Dados = { pessoa: PessoaGuardada; arquivos: NaCarteira[]; registros: RegistroSaude[] };
 
-// As vacinas de um perfil (24/12/2026, DECISOES parte 133; telas 8 e 9 do painel): a carteira de papel, as doses que a
+// As vacinas de um perfil (24/12/2026, DECISOES parte 135; telas 8 e 9 do painel): a carteira de papel, as doses que a
 // pessoa anotou e, no pet, vermífugo e antipulgas à parte. Mostra o que está escrito e não calcula nada.
 export function VacinasScreen({ route }: Props) {
   const { id } = route.params;

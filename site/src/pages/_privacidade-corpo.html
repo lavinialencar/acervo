@@ -4,13 +4,17 @@
 
   <h2>O que o Acervo guarda</h2>
   <p>Tudo que você digita no app (eventos marcados, pendências, datas, anotações) fica salvo num banco de dados local, dentro do próprio aparelho, da mesma forma que um app de notas guarda localmente. O&nbsp;Acervo não exige <sem-quebra>e-mail</sem-quebra>, telefone, nome ou qualquer cadastro para funcionar. Não existe tela de login.</p>
-  <p>No Acervo aberto pelo navegador (web app), esse banco fica no armazenamento do próprio navegador, no seu aparelho. O&nbsp;navegador pode apagar dados de site quando falta espaço, por isso o app pede pra guardar de forma permanente e oferece "Fazer cópia agora" e "Importar uma cópia" em Ajustes. A&nbsp;cópia é um arquivo que você guarda onde quiser. Ela não tem senha: quem tiver o arquivo vê o que está nele. A&nbsp;ficha de emergência não entra nela.</p>
+  <p>No Acervo aberto pelo navegador (web app), esse banco fica no armazenamento do próprio navegador, no seu aparelho. O&nbsp;navegador pode apagar dados de site quando falta espaço, por isso o app pede pra guardar de forma permanente e oferece "Fazer cópia agora" e "Importar uma cópia" em Ajustes. A&nbsp;cópia é um arquivo que você guarda onde quiser. Ela não tem senha: quem tiver o arquivo vê o que está nele. Por isso as doses de vacina e a ficha de saúde vão em outro arquivo, a cópia da saúde, que você só faz se quiser. A&nbsp;ficha de emergência não entra em nenhuma das duas.</p>
 
   <h2>Leitura das fotos e dos PDFs</h2>
   <p>Quando você importa vários arquivos de uma vez no navegador, o app lê o que está escrito neles pra sugerir o tipo do documento, de quem ele é e a validade. A&nbsp;leitura é feita no seu aparelho, por dois programas livres, o Tesseract e o PDF.js, que o navegador baixa do próprio endereço do Acervo na primeira vez. Nenhum arquivo é enviado, nem o texto lido. Esse texto não é guardado: ficam o arquivo e as respostas que você conferiu.</p>
+  <p>A carteira de vacinação é lida do mesmo jeito, quando você toca em "Ler as doses da carteira". De cada dose que você guardar, fica também a linha do papel de onde ela saiu, pra você poder comparar depois.</p>
+
+  <h2>Vacinas e ficha de saúde</h2>
+  <p>Cada perfil pode ter vacinas e uma ficha de saúde, com condições, alergias, remédios e cirurgias. É dado sensível, e só existe se você anotar. Fica no banco do seu aparelho e não vai pra nenhum servidor, nem com a sincronização ligada. Os&nbsp;arquivos que você pode baixar (a cópia da saúde, o resumo pra consulta e a carteira em PDF) são feitos no aparelho e não têm senha. O&nbsp;Acervo mostra o que foi anotado. Ele não calcula reforço, não diz se a vacina está em dia e não dá conselho de saúde.</p>
 
   <h2>Ficha de emergência</h2>
-  <p>A ficha de emergência é a única parte do app pensada para guardar dado sensível de saúde, e é opt-in: só existe se você preencher. Por decisão de projeto, <strong>a ficha de emergência nunca sai do aparelho</strong>, mesmo que a sincronização esteja ativada. Ela nunca é enviada a nenhum servidor.</p>
+  <p>A ficha de emergência também guarda dado sensível de saúde, e só existe se você preencher. Por decisão de projeto, <strong>a ficha de emergência nunca sai do aparelho</strong>, mesmo que a sincronização esteja ativada. Ela nunca é enviada a nenhum servidor.</p>
 
   <h2>Sincronização entre aparelhos (serviço pago, opcional)</h2>
   <p>O app funciona inteiro, pra sempre, sem pagar nada. Quem quiser usar o Acervo em mais de um aparelho pode ativar a sincronização paga. Antes de qualquer dado sair do aparelho, ele é cifrado (<sem-quebra>AES-256-GCM</sem-quebra>) com uma chave que só existe nos seus próprios aparelhos; o servidor de sincronização guarda e repassa blocos cifrados, sem conseguir ler o conteúdo. O&nbsp;pareamento entre aparelhos usa um código único gerado na hora, não uma conta com <sem-quebra>e-mail</sem-quebra> e senha.</p>

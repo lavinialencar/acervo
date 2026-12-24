@@ -27,7 +27,7 @@ async function abrir(a: NaCarteira) {
   else alerta('Não deu pra abrir', 'Tente de novo.');
 }
 
-// A carteira de papel (telas 8 e 9 do painel, 24/12/2026, DECISOES parte 133): a frente e o verso lado a lado, o resto
+// A carteira de papel (telas 8 e 9 do painel, 24/12/2026, DECISOES parte 135): a frente e o verso lado a lado, o resto
 // das fotos e cada PDF com o dia em que foi baixado. Tudo é gravado na hora, no documento "Carteira de vacinação".
 export function CarteiraDePapel({ pessoaId, arquivos, aoVerDocumento }: { pessoaId: string; arquivos: NaCarteira[]; aoVerDocumento: (id: string) => void }) {
   const computador = useComputador();

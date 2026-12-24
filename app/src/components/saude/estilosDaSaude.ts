@@ -4,7 +4,7 @@
 import { StyleSheet } from 'react-native';
 import { cor, fonte } from '../../theme/tokens';
 
-// O que as telas de vacina e de saúde têm igual (DECISOES parte 133).
+// O que as telas de vacina e de saúde têm igual (DECISOES parte 135).
 export const estilosDaSaude = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingBottom: 48 },

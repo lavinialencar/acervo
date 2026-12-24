@@ -53,7 +53,7 @@ export function dataBR(d: Date): string {
   return `${dd}/${mm}/${d.getFullYear()}`;
 }
 
-// A próxima dose que está no papel (DECISOES parte 133): a data de alguém, não um vencimento.
+// A próxima dose que está no papel (DECISOES parte 135): a data de alguém, não um vencimento.
 function fraseDaDose(dias: number): string {
   if (dias === 0) return 'A data anotada é hoje';
   return dias === 1 ? 'A data anotada é amanhã' : `A data anotada é daqui a ${dias} dias`;

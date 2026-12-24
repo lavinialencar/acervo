@@ -38,7 +38,7 @@ import {
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LerCarteira'>;
 
-// As doses lidas da carteira (tela 8 do painel, 24/12/2026, DECISOES parte 133): cada uma com a caixinha, o que foi lido e
+// As doses lidas da carteira (tela 8 do painel, 24/12/2026, DECISOES parte 135): cada uma com a caixinha, o que foi lido e
 // a linha do papel embaixo, pra comparar. Nada é guardado antes do botão, e a próxima data nunca vem preenchida.
 export function LerCarteiraScreen({ route, navigation }: Props) {
   const { id } = route.params;

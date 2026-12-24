@@ -3,7 +3,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-// O rascunho de um formulário mora fora da tela (24/12/2026, DECISOES parte 133), como o lote de logic/loteAberto.ts.
+// O rascunho de um formulário mora fora da tela (24/12/2026, DECISOES parte 135), como o lote de logic/loteAberto.ts.
 // Deitar o celular passa de 800 px, a pilha de telas troca e a tela é montada de novo: guardado nela, o que a pessoa já
 // tinha respondido sumia. Só na memória: guardar, sair da tela ou fechar a página apaga.
 export class RascunhoAberto<E extends object> {

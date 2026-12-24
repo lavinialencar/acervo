@@ -8,7 +8,7 @@ import { parentescoNaTela, type PessoaNaTela } from './pessoas';
 import { CATEGORIAS, ordenarPorData, rotuloDe, type RegistroSaude } from './saude';
 import { dataBr, paraDataIso } from './validadeDocumento';
 
-// A carteira de vacinação em PDF (tela 9 do painel, 24/12/2026, DECISOES parte 133): pro hotel do pet, a escola, a viagem.
+// A carteira de vacinação em PDF (tela 9 do painel, 24/12/2026, DECISOES parte 135): pro hotel do pet, a escola, a viagem.
 // Só o que está anotado e as fotos do papel. Quem morreu não ganha "próxima".
 
 const TRACO = '-';

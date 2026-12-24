@@ -81,7 +81,7 @@ const OUTRA_DOSE = 'Outra';
 const DE_TEXTO: PerguntaSaude[] = ['nome', 'lote', 'marca', 'local', 'quem', 'reacao', 'comoToma', 'observacao'];
 const DE_LINHAS: PerguntaSaude[] = ['reacao', 'comoToma', 'observacao'];
 
-// Um registro de saúde (24/12/2026, DECISOES parte 133): condição, alergia, remédio, dose ou cirurgia. Uma pergunta por
+// Um registro de saúde (24/12/2026, DECISOES parte 135): condição, alergia, remédio, dose ou cirurgia. Uma pergunta por
 // vez no novo, e a lista das respostas no que já existe. Nada é gravado até o Salvar, e o que foi respondido
 // sobrevive a deitar o celular (logic/rascunhoAberto.ts).
 export function RegistroDeSaudeScreen({ route, navigation }: Props) {

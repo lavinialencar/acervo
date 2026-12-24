@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-// Vacina e saúde por perfil (24/12/2026, DECISOES parte 133).
+// Vacina e saúde por perfil (24/12/2026, DECISOES parte 135).
 //
 // - Mora na tabela `saude`, só dela: fora do grafo e fora da sincronização.
 // - A foto e o PDF da carteira são o documento "Carteira de vacinação" do perfil

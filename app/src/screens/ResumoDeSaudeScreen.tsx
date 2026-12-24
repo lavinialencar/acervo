@@ -25,7 +25,7 @@ import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto } from 
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ResumoDeSaude'>;
 
-// O resumo pra levar na consulta (tela 4 do painel, 24/12/2026, DECISOES parte 133): o período, quanto entra de cada
+// O resumo pra levar na consulta (tela 4 do painel, 24/12/2026, DECISOES parte 135): o período, quanto entra de cada
 // coisa e o PDF. Tudo feito no aparelho.
 export function ResumoDeSaudeScreen({ route, navigation }: Props) {
   const { id } = route.params;

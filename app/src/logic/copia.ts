@@ -31,7 +31,7 @@ export const FORMATO_COPIA = 'acervo-copia';
 // a foto e a data de falecimento, e de quem é cada documento e cada prazo. Lê as
 // versões 1, 2 e 3.
 export const VERSAO_COPIA = 4;
-// A cópia da saúde (24/12/2026, parte 133) é outro arquivo: a comum abre em qualquer navegador sem senha, e vai pra
+// A cópia da saúde (24/12/2026, parte 135) é outro arquivo: a comum abre em qualquer navegador sem senha, e vai pra
 // parente, contador e nuvem. Um Acervo de antes não conhece a versão 5 e recusa, em vez de importar sem a saúde e
 // ficar calado.
 export const VERSAO_COPIA_DA_SAUDE = 5;

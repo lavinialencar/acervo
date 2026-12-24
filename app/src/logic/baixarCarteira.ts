@@ -17,7 +17,7 @@ async function foto(id: string): Promise<FotoJpeg | null> {
   return lida ? fotoParaPdf(lida) : null;
 }
 
-// A carteira em PDF (tela 9 do painel, DECISOES parte 133), feita e guardada no próprio aparelho. Devolve quantas fotos
+// A carteira em PDF (tela 9 do painel, DECISOES parte 135), feita e guardada no próprio aparelho. Devolve quantas fotos
 // não entraram, pra tela dizer.
 export async function baixarCarteira(pessoa: PessoaGuardada, doses: RegistroSaude[], arquivos: NaCarteira[]): Promise<number> {
   const { frente, verso, outras, pdfs } = facesDaCarteira(arquivos);

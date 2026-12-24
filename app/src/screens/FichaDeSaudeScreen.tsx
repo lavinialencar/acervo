@@ -23,7 +23,7 @@ import { cor } from '../theme/tokens';
 type Props = NativeStackScreenProps<RootStackParamList, 'FichaDeSaude'>;
 type Dados = { pessoa: PessoaGuardada; temCarteira: boolean; registros: RegistroSaude[] };
 
-// A ficha de saúde de um perfil (24/12/2026, DECISOES parte 133), na ordem do resumo internacional do paciente (IPS): o
+// A ficha de saúde de um perfil (24/12/2026, DECISOES parte 135), na ordem do resumo internacional do paciente (IPS): o
 // que tem, alergia, o que não caiu bem, remédio, vacina e cirurgia. É o que a pessoa anotou, sem nenhuma conta em cima.
 export function FichaDeSaudeScreen({ route }: Props) {
   const { id } = route.params;

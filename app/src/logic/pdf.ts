@@ -3,7 +3,7 @@
 
 import { corBase as c } from '../theme/tokensGerados';
 
-// Um PDF escrito aqui mesmo (24/12/2026, DECISOES parte 133): folha A4 com título, texto, tabela e foto, que é o que a
+// Um PDF escrito aqui mesmo (24/12/2026, DECISOES parte 135): folha A4 com título, texto, tabela e foto, que é o que a
 // carteira de vacinação e o resumo pra consulta usam. Sem biblioteca nova e sem mandar nada pra fora: dado de saúde
 // não passa por servidor nem pra virar arquivo.
 //

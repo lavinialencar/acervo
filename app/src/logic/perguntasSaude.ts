@@ -19,7 +19,7 @@ import {
 } from './saude';
 import { dataBr } from './validadeDocumento';
 
-// As perguntas de cada registro de saúde (24/12/2026, DECISOES parte 133), uma por vez. Só o nome é obrigatório: papel
+// As perguntas de cada registro de saúde (24/12/2026, DECISOES parte 135), uma por vez. Só o nome é obrigatório: papel
 // antigo quase nunca tem tudo, e campo em branco é melhor que campo inventado.
 export type PerguntaSaude =
   | 'categoria'

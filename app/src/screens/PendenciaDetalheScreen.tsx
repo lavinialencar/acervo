@@ -68,7 +68,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
   if (!pendencia) return <View style={styles.container} onLayout={medir} />;
 
   const guia = pendencia.origem_guia_id ? getGuia(pendencia.origem_guia_id) : null;
-  // A próxima dose anotada (DECISOES parte 133): sem selo de prazo, sem "Adiar" (a data é a do papel) e sem "vence".
+  // A próxima dose anotada (DECISOES parte 135): sem selo de prazo, sem "Adiar" (a data é a do papel) e sem "vence".
   const dose = doseDaProxima(pendencia.id);
   const abrirDose = (id?: string) =>
     navigation.navigate('Acervo', {

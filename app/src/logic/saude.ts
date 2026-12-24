@@ -7,7 +7,7 @@ import { isoDeData } from './dataTresCampos';
 import { diasAte } from './prazo';
 import { dataBr } from './validadeDocumento';
 
-// Vacina e saúde de cada pessoa e de cada pet (24/12/2026, DECISOES parte 133).
+// Vacina e saúde de cada pessoa e de cada pet (24/12/2026, DECISOES parte 135).
 // Só regra e texto; db/saude.ts grava e as telas desenham.
 //
 // O Acervo guarda o que a pessoa ou quem aplicou escreveu, e mostra igual. Ele

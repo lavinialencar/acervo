@@ -41,7 +41,7 @@ export async function exportarDados(
   };
 }
 
-// Ajustes > Cópia da saúde (24/12/2026, parte 133): o arquivo que a cópia comum deixa de fora.
+// Ajustes > Cópia da saúde (24/12/2026, parte 135): o arquivo que a cópia comum deixa de fora.
 export async function exportarSaude(agora: Date = new Date()): Promise<{ registros: number; pessoas: number }> {
   const [copia, fontes] = await Promise.all([montarCopiaDaSaude(agora, { semBytes: true }), fontesDaPagina()]);
   await salvarArquivo(

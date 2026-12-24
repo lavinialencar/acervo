@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-// Apaga os fios da tabela antes de ler a foto da carteira (24/12/2026, DECISOES parte 133). Com os fios, o leitor junta
+// Apaga os fios da tabela antes de ler a foto da carteira (24/12/2026, DECISOES parte 135). Com os fios, o leitor junta
 // a tabela inteira num borrão e não acha dose nenhuma. Medido com 9 fotos de mentira (retas, tortas, na sombra e
 // pequenas): sem os fios e sem a sombra, toda dose saiu na linha dela, com o nome e a data certos.
 //

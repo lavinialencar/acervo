@@ -3,7 +3,7 @@
 
 import type { ArquivoInfo } from '../db/documentos';
 
-// A carteira de papel na tela (24/12/2026, DECISOES parte 133): frente, verso, as outras fotos e os PDFs.
+// A carteira de papel na tela (24/12/2026, DECISOES parte 135): frente, verso, as outras fotos e os PDFs.
 export type NaCarteira = ArquivoInfo & { documentoId: string };
 export const FACES = ['Frente', 'Verso'] as const;
 export type Face = (typeof FACES)[number];

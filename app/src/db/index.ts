@@ -118,7 +118,7 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       PRIMARY KEY (guia_id, passo_id)
     );
 
-    -- Vacina e saúde de cada perfil (24/12/2026, DECISOES parte 133): condição,
+    -- Vacina e saúde de cada perfil (24/12/2026, DECISOES parte 135): condição,
     -- alergia, remédio, dose e cirurgia, um por linha (db/saude.ts). Fora do
     -- grafo de propósito: nada daqui entra na sincronização nem na cópia comum.
     CREATE TABLE IF NOT EXISTS saude (
@@ -236,7 +236,7 @@ async function semOsDeFalecidos<T extends { pessoa_id?: string | null }>(linhas:
 // Pro sync (ver app/src/sync/clienteSync.ts): todas, inclusive concluída,
 // porque o outro aparelho precisa saber que foi concluída também. A cópia comum
 // lê daqui também. O prazo da próxima dose nunca sai por nenhum dos dois: dado de
-// saúde fica no aparelho (DECISOES.md, 12/11/2026 e parte 133).
+// saúde fica no aparelho (DECISOES.md, 12/11/2026 e parte 135).
 export async function listarPendenciasParaSync(): Promise<PendenciaRow[]> {
   const db = await getDb();
   return (await db.getAllAsync<PendenciaRow>('SELECT * FROM pendencias')).filter((p) => !ehDeSaude(p));

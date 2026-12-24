@@ -3,7 +3,7 @@
 
 import { isoDeData, lerTresCampos, type CampoDaData } from './dataTresCampos';
 
-// A data que a pessoa lembra (24/12/2026, DECISOES parte 133): "2009", "maio de
+// A data que a pessoa lembra (24/12/2026, DECISOES parte 135): "2009", "maio de
 // 2009" ou o dia inteiro. Uma cirurgia antiga ou o começo de um remédio quase
 // nunca tem dia certo, e obrigar a inventar um seria guardar um dado errado.
 // Guardada como AAAA, AAAA-MM ou AAAA-MM-DD, que também ordena sozinha.

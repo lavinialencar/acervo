@@ -100,7 +100,7 @@ function passoNaPagina(r: PassoFeitoRow): { quando: string; html: string } | nul
   return { quando: r.feito_em, html: linha(passo.titulo, `Feito em ${diaDoInstante(r.feito_em)}`, `Guia: ${nomeDoEvento(guia)}`) };
 }
 
-// Na cópia da saúde (24/12/2026, parte 133), cada registro com tudo o que a pessoa escreveu, nas palavras das perguntas
+// Na cópia da saúde (24/12/2026, parte 135), cada registro com tudo o que a pessoa escreveu, nas palavras das perguntas
 // do app. O arquivado também está aqui, dito que está.
 function registroNaPagina(r: RegistroSaude, pet: boolean): string {
   const rascunho = rascunhoDe(r);
