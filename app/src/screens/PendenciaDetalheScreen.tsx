@@ -137,7 +137,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
               {dono ? (
                 <View style={styles.dono}>
                   <Avatar pessoa={dono} tamanho={26} fundo={cor.papel} />
-                  <Text style={[styles.donoNome, sobre]}>{dono.nome}</Text>
+                  <Text style={[styles.donoNome, sobre]}>{semViuva(dono.nome)}</Text>
                 </View>
               ) : null}
               {dose || deDocumento ? null : <Etiqueta fundo={fundo} texto={ROTULO_PRAZO[pendencia.tipo_prazo]} />}

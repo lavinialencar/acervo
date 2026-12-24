@@ -138,12 +138,13 @@ export function CentralScreen() {
     };
   };
 
+  const nomeDeMarcar = tituloQueCabe('Marcar o que aconteceu', medidas.coluna - 32, medidas.coluna < 150 ? 14 : 16);
   // Os atalhos do fim. No computador o + do alto já diz "Marcar o que aconteceu".
   const atalhos = [
     ...(medidas.colunas === 2
       ? [
           <Bloco key="marcar" fundo="blocoLilas" rotulo="Marcar o que aconteceu" aoTocar={marcar} style={[estilos.pequeno, { minHeight: medidas.pequeno }]}>
-            <Text style={estilos.nomeDoPrazo}>Marcar o que aconteceu</Text>
+            <Text style={[estilos.nomeDoPrazo, { fontSize: nomeDeMarcar.letra }]}>{nomeDeMarcar.texto}</Text>
             <View style={estilos.maisNoPe}>
               <IconeMais corTraco={cor.noEscuro} tamanho={24} />
             </View>
@@ -314,13 +315,13 @@ function SemPrazo({ medidas, aoTocar }: { medidas: MedidasDosBlocos; aoTocar: ()
   return (
     <Bloco
       fundo="no"
-      rotulo="Nada pendente ainda. Marcar o que aconteceu"
+      rotulo="Nada pendente. Marcar o que aconteceu"
       aoTocar={aoTocar}
       style={[largo ? { width: medidas.largura } : null, { minHeight: medidas.altura + (largo ? 0 : 60) }]}
     >
       <PessoaNoBloco nome="bicho" medidas={medidas} />
       <View style={[estilos.grande, largo && estilos.grandeLargo]}>
-        <Text style={[tituloDoBloco, estilos.branco, largo ? estilos.vazioTituloLargo : estilos.vazioTitulo]}>Nada pendente ainda.</Text>
+        <Text style={[tituloDoBloco, estilos.branco, largo ? estilos.vazioTituloLargo : estilos.vazioTitulo]}>Nada pendente.</Text>
         <View style={estilos.cresce} />
         <Text style={[estilos.vazioFrase, largo && estilos.vazioFraseLarga]}>
           {semViuva('Marque o que aconteceu e os prazos aparecem aqui, com a data de cada um.')}

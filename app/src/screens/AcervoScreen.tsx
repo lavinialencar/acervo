@@ -175,7 +175,7 @@ export function AcervoScreen() {
       <View style={estilos.fichaDesenho} aria-hidden pointerEvents="none">
         <Desenho nome="coracao" tamanho={Math.round(altura * 0.5)} corpo />
       </View>
-      <Text style={estilos.fichaNome}>Ficha de emergência</Text>
+      <Text style={estilos.fichaNome}>{semViuva('Ficha de emergência')}</Text>
     </Bloco>,
   ];
 
