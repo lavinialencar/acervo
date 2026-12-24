@@ -28,7 +28,7 @@ Ela pediu foco no web app ("será focado em web app"). O Acervo estreia no naveg
 **O que é comigo agora, nesta ordem:**
 1. Código de acesso da Hotmart, como em `docs/loja/codigo-de-acesso.md`: servidor (aviso, código, renovação, reembolso, 6 aparelhos, 90 dias) e app ("Tenho um código", próxima cobrança, cancelar, sincronizar ao abrir).
 2. Tela da oferta: planos, preço, link do checkout da Hotmart e "Tenho um código".
-3. Proteções do navegador: tela de início (manifesto e o passo a passo do iPhone), armazenamento persistente e lembrete de cópia.
+3. Proteções do navegador: tela de início (manifesto e o passo a passo do iPhone), armazenamento persistente e lembrete de cópia. **Feito** (o passo a passo entrou nos Ajustes em 23/12/2026, junto com abrir sem internet, `DECISOES.md` parte 128).
 4. Publicar o web app e o servidor de sync no Cloudflare, com o "publica" dela.
 5. Política de privacidade: a Hotmart recebe os dados de quem compra por ela.
 

@@ -3,6 +3,8 @@ import { AppState, Platform, Text, View } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { atualizarAvisos } from './src/avisos';
 import { pedirGuardaPermanente } from './src/logic/guardaPermanente';
+import { abrirSemInternet } from './src/logic/semInternet';
+import { ouvirPedidoDeInstalar } from './src/logic/telaDeInicio';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -29,11 +31,17 @@ if (Platform.OS !== 'web') {
   });
 }
 
+// No navegador: guarda o app pra abrir sem internet e fica com o pedido de
+// instalar, que chega uma vez só (src/logic/semInternet.ts e telaDeInicio.ts).
+abrirSemInternet();
+ouvirPedidoDeInstalar();
+
 type Abertura = 'carregando' | 'onboarding' | 'app';
 
 export default function App() {
   // Inter no texto e Rubik 600 no título (DESIGN.md V2, seção 3); no navegador, em WOFF2 (src/theme/fontesDoApp.web.ts).
-  const [fontesProntas] = useFonts(FONTES_DO_APP);
+  // Fonte que falhou não segura a abertura: sem este erro, uma só que não chegasse deixava a tela em branco pra sempre.
+  const [fontesProntas, fonteComErro] = useFonts(FONTES_DO_APP);
   const [abertura, setAbertura] = useState<Abertura>('carregando');
 
   useEffect(() => {
@@ -54,7 +62,7 @@ export default function App() {
     return () => inscricao.remove();
   }, [abertura]);
 
-  if (!fontesProntas || abertura === 'carregando') {
+  if ((!fontesProntas && !fonteComErro) || abertura === 'carregando') {
     return <View style={{ flex: 1, backgroundColor: cor.papel }} />;
   }
 

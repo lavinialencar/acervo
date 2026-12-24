@@ -21,7 +21,7 @@ describe('familiaDoDocumento (DESIGN.md seção 2, regra 6)', () => {
   });
 
   it('os outros e documento sem tipo ficam em papel', () => {
-    for (const tipo of ['Carteira de trabalho', 'Comprovante de residência', 'Apólice de seguro', 'Contrato', 'Outro']) {
+    for (const tipo of ['Carteira de trabalho', 'Comprovante de residência', 'Apólice de seguro', 'Contrato', 'Carteirinha do plano de saúde', 'Cartão do SUS', 'Carteira de vacinação', 'RG Animal', 'Outro']) {
       expect(familiaDoDocumento(tipo)).toBe('outros');
     }
     expect(familiaDoDocumento(null)).toBe('outros');

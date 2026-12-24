@@ -32,6 +32,13 @@ export const TIPOS_DOCUMENTO = [
   'Comprovante de residência',
   'Apólice de seguro',
   'Contrato',
+  // Os 4 abaixo entraram em 23/12/2026 (arquivo da vida, partes 113, 114 e
+  // 119): a carteirinha abre sem internet na recepção, e o RG Animal é o do
+  // SinPatinhas, com o QR dele.
+  'Carteirinha do plano de saúde',
+  'Cartão do SUS',
+  'Carteira de vacinação',
+  'RG Animal',
   'Outro',
 ] as const;
 
