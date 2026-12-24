@@ -20,6 +20,7 @@ export async function exportarDados(agora: Date = new Date()): Promise<ResumoCop
   const dia = paraDataIso(agora);
   await salvarArquivo(`acervo-copia-${dia}.json`, JSON.stringify(copia), 'application/json', 'Exportar dados do Acervo');
   return {
+    pessoas: copia.pessoas.length,
     prazos: copia.pendencias.length,
     documentos: copia.documentos.length,
     arquivos: copia.documentos.reduce((n, d) => n + d.arquivos.length, 0),

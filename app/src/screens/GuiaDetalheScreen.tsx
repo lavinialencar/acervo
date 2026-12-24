@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, Linking, Pressable, useWindowDimensions } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -6,7 +6,19 @@ import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
-import { estadosDoGuia, idPendenciaDoPasso, marcarPassoFeito, progresso, temPrazo } from '../logic/passoFeito';
+import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { DA_CASA, donoDe, donosDoGuia } from '../logic/pessoas';
+import { Escolhas } from '../components/Escolhas';
+import {
+  donosMarcados,
+  estadosDoGuia,
+  idPendenciaDoPasso,
+  marcarPassoFeito,
+  passosDoDono,
+  pendenciasDoDono,
+  progresso,
+  temPrazo,
+} from '../logic/passoFeito';
 import { blocoDoPrazo, dataDoEvento, diasDesde, fraseDoPasso, passoDeAgora, passosNaOrdem } from '../logic/guiaCartoes';
 import { nomeDoEvento, textoDoDia } from '../logic/eventosGrade';
 import { atualizarAvisos } from '../avisos';
@@ -30,8 +42,12 @@ type Props = NativeStackScreenProps<RootStackParamList, 'GuiaDetalhe'>;
 export function GuiaDetalheScreen({ route }: Props) {
   const guia = getGuia(route.params.guiaId);
   const navigation = useNavigation<NavegacaoAba>();
-  const [pendencias, setPendencias] = useState<PendenciaRow[]>([]);
-  const [feitosSemPrazo, setFeitosSemPrazo] = useState<PassoFeitoRow[]>([]);
+  const [todasDoGuia, setTodasDoGuia] = useState<PendenciaRow[]>([]);
+  const [todosFeitos, setTodosFeitos] = useState<PassoFeitoRow[]>([]);
+  const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
+  // De quem é a marcação na tela (24/12/2026): a que a pessoa tocou, a que
+  // veio de "Seus guias" ou, sem dizer, a primeira que existir.
+  const [escolhido, setEscolhido] = useState<string | null | undefined>(route.params.donoId);
   const [abertos, setAbertos] = useState<Set<string>>(new Set());
   const computador = useComputador();
   // Abaixo de 380 px o quadro do tempo encolhe pra o título do passo ter mais
@@ -40,10 +56,31 @@ export function GuiaDetalheScreen({ route }: Props) {
 
   const carregar = useCallback(async () => {
     if (!guia) return;
-    const [todas, feitos] = await Promise.all([listarPendencias({ incluirConcluidas: true }), listarPassosFeitos(guia.id)]);
-    setPendencias(todas.filter((p) => p.origem_guia_id === guia.id));
-    setFeitosSemPrazo(feitos);
+    const [todas, feitos, gente] = await Promise.all([
+      listarPendencias({ incluirConcluidas: true }),
+      listarPassosFeitos(guia.id),
+      listarPessoas(),
+    ]);
+    setTodasDoGuia(todas.filter((p) => p.origem_guia_id === guia.id));
+    setTodosFeitos(feitos);
+    setPessoas(gente);
   }, [guia]);
+
+  // Outra marcação do mesmo guia aberta por fora (computador, "Seus guias").
+  useEffect(() => setEscolhido(route.params.donoId), [route.params.guiaId, route.params.donoId]);
+
+  const marcados = useMemo(
+    () => (guia ? donosMarcados(guia.id, todasDoGuia, todosFeitos) : []),
+    [guia, todasDoGuia, todosFeitos]
+  );
+  const temPassoComPrazo = guia?.passos.some(temPrazo) ?? false;
+  const podemSerDonos = useMemo(() => (guia ? donosDoGuia(guia.id, pessoas) : []), [guia, pessoas]);
+  // Guia com prazo passa a ser de alguém ao marcar a data; o sem prazo, só de
+  // escolher o nome aqui.
+  const vale = (d: string | null) => d === null || marcados.includes(d) || (!temPassoComPrazo && podemSerDonos.some((p) => p.id === d));
+  const donoId = escolhido !== undefined && vale(escolhido) ? escolhido : (marcados[0] ?? null);
+  const pendencias = useMemo(() => pendenciasDoDono(todasDoGuia, donoId), [todasDoGuia, donoId]);
+  const feitosSemPrazo = useMemo(() => passosDoDono(todosFeitos, donoId), [todosFeitos, donoId]);
 
   useFocusEffect(
     useCallback(() => {
@@ -66,14 +103,24 @@ export function GuiaDetalheScreen({ route }: Props) {
   const diaDoEvento = evento && guia.perguntaData == null ? diasDesde(evento) : null;
   const agora = passoDeAgora(guia, estados, pendencias);
   const pendenciaPorId = new Map(pendencias.map((p) => [p.id, p]));
-  const temPassoComPrazo = guia.passos.some(temPrazo);
   // Marcado = algum passo com prazo tem a pendência pelo id fixo do passo.
   const eventoMarcado = guia.passos.some((p) => temPrazo(p) && estados.get(p.id) !== 'sem-evento');
+
+  // No guia com prazo, as marcações que existem, quando alguma é de uma pessoa;
+  // no sem prazo, todo mundo que pode ser o dono.
+  const donosNaTela: (string | null)[] = temPassoComPrazo
+    ? marcados.some((d) => d !== null)
+      ? marcados
+      : []
+    : podemSerDonos.length > 0
+      ? [...podemSerDonos.map((p) => p.id), null]
+      : [];
+  const podeMarcarPraOutra = eventoMarcado && [null, ...podemSerDonos.map((p) => p.id)].some((d) => !marcados.includes(d));
 
   async function alternarFeito(passoId: string, feito: boolean) {
     const passo = guia!.passos.find((p) => p.id === passoId);
     if (!passo) return;
-    if (await marcarPassoFeito(guia!, passo, feito)) {
+    if (await marcarPassoFeito(guia!, passo, feito, donoId)) {
       if (temPrazo(passo)) await atualizarAvisos();
       await carregar();
     }
@@ -94,6 +141,18 @@ export function GuiaDetalheScreen({ route }: Props) {
       {nomeDoEvento(guia) !== guia.titulo ? <Text style={styles.tituloGuia}>{semViuva(guia.titulo)}</Text> : null}
       <Text style={styles.resumo}>{semViuva(guia.resumo)}</Text>
 
+      {donosNaTela.length > 0 ? (
+        <View style={styles.deQuem}>
+          <Text style={styles.deQuemRotulo}>De quem é</Text>
+          <Escolhas
+            rotulo="De quem é"
+            opcoes={donosNaTela.map((d) => ({ valor: d ?? 'casa', rotulo: donoDe(pessoas, d)?.nome ?? DA_CASA }))}
+            valor={donoId ?? 'casa'}
+            aoEscolher={(v) => setEscolhido(v === 'casa' ? null : v)}
+          />
+        </View>
+      ) : null}
+
       {/* Progresso (DESIGN.md seção 7, M2). */}
       <View style={styles.progresso} accessibilityLabel={`${conta.feitos} de ${conta.total} passos feitos`}>
         <Text style={styles.progressoTexto}>
@@ -110,19 +169,32 @@ export function GuiaDetalheScreen({ route }: Props) {
 
       {/* Marcar o que aconteceu abre a data em três campos (X2). */}
       {temPassoComPrazo ? (
-        <Pressable
-          accessibilityRole="button"
-          style={({ pressed }) => [
-            eventoMarcado ? styles.botaoTexto : styles.botaoMarcar,
-            !eventoMarcado && computador && botaoNoComputador,
-            pressed && styles.botaoApertado,
-          ]}
-          onPress={() => navigation.navigate('MarcarEvento', { guiaId: guia.id })}
-        >
-          <Text style={eventoMarcado ? styles.botaoTextoRotulo : styles.botaoMarcarTexto}>
-            {eventoMarcado ? 'Mudar a data do evento' : 'Marcar que isso aconteceu'}
-          </Text>
-        </Pressable>
+        <View style={eventoMarcado && styles.acoesDoEvento}>
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              eventoMarcado ? styles.botaoTexto : styles.botaoMarcar,
+              !eventoMarcado && computador && botaoNoComputador,
+              pressed && styles.botaoApertado,
+            ]}
+            onPress={() =>
+              navigation.navigate('MarcarEvento', eventoMarcado ? { guiaId: guia.id, donoId } : { guiaId: guia.id })
+            }
+          >
+            <Text style={eventoMarcado ? styles.botaoTextoRotulo : styles.botaoMarcarTexto}>
+              {eventoMarcado ? 'Mudar a data do evento' : 'Marcar que isso aconteceu'}
+            </Text>
+          </Pressable>
+          {podeMarcarPraOutra ? (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.botaoTexto, pressed && styles.botaoApertado]}
+              onPress={() => navigation.navigate('MarcarEvento', { guiaId: guia.id })}
+            >
+              <Text style={styles.botaoTextoRotulo}>Marcar pra outra pessoa</Text>
+            </Pressable>
+          ) : null}
+        </View>
       ) : null}
 
       <View style={styles.cartoes}>
@@ -262,6 +334,9 @@ const styles = StyleSheet.create({
   barraCheia: { height: '100%', backgroundColor: cor.no },
   botaoMarcar: { ...botaoPadrao, marginTop: 14 },
   botaoMarcarTexto: botaoPadraoTexto,
+  deQuem: { marginTop: 18, gap: 8 },
+  deQuemRotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  acoesDoEvento: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 },
   botaoTexto: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', marginTop: 4 },
   botaoTextoRotulo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
   botaoApertado,

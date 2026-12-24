@@ -26,14 +26,16 @@ export function familiaDoDocumento(tipo: string | null | undefined): FamiliaDocu
 
 // Busca no topo da carteira (DESIGN.md seção 7): pelo nome e pelo tipo, sem
 // acento e pelo começo de cada palavra ("cert" acha "Certidão de casamento").
+// Desde 24/12/2026 também pelo nome do dono: "rg ana".
 export function buscarDocumentos<T extends { nome: string; tipoDocumento?: string | null }>(
   docs: T[],
-  texto: string
+  texto: string,
+  nomeDoDono: (doc: T) => string | null | undefined = () => null
 ): T[] {
   const termos = semAcento(texto).split(/[^a-z0-9]+/).filter(Boolean);
   if (termos.length === 0) return docs;
   return docs.filter((d) => {
-    const palavras = semAcento(`${d.nome} ${d.tipoDocumento ?? ''}`).split(/[^a-z0-9]+/).filter(Boolean);
+    const palavras = semAcento(`${d.nome} ${d.tipoDocumento ?? ''} ${nomeDoDono(d) ?? ''}`).split(/[^a-z0-9]+/).filter(Boolean);
     return termos.every((t) => palavras.some((p) => p.startsWith(t)));
   });
 }

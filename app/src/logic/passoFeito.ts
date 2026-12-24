@@ -26,8 +26,45 @@ export function temPrazo(passo: PassoGuia): boolean {
   return passo.prazoDiasAPartirDoEvento != null || passo.prazoMesesAPartirDoEvento != null;
 }
 
-export function idPendenciaDoPasso(guiaId: string, passoId: string): string {
-  return `guia:${guiaId}:${passoId}`;
+// O mesmo guia pode valer pra duas pessoas (a CNH da mãe e a do pai): a
+// marcação é o guia mais a pessoa (24/12/2026, parte 129). Sem pessoa, a chave
+// é a de sempre, então tudo o que já estava marcado continua lido.
+export function chaveDoPasso(passoId: string, donoId?: string | null): string {
+  return donoId ? `${passoId}:${donoId}` : passoId;
+}
+
+export function idPendenciaDoPasso(guiaId: string, passoId: string, donoId?: string | null): string {
+  return `guia:${guiaId}:${chaveDoPasso(passoId, donoId)}`;
+}
+
+// As linhas de uma marcação só, com a chave de sempre (sem a pessoa no fim):
+// daqui pra frente o guia inteiro (estado, data do evento, passo de agora) faz a
+// conta sem saber que existem outras. Quem é o dono vem da coluna pessoa_id,
+// nunca do id.
+export function pendenciasDoDono<T extends { id: string; pessoa_id?: string | null }>(linhas: T[], donoId: string | null): T[] {
+  return linhas
+    .filter((l) => (l.pessoa_id ?? null) === donoId)
+    .map((l) => (donoId && l.id.endsWith(`:${donoId}`) ? { ...l, id: l.id.slice(0, -donoId.length - 1) } : l));
+}
+
+export function passosDoDono<T extends { passo_id: string; pessoa_id?: string | null }>(linhas: T[], donoId: string | null): T[] {
+  return linhas
+    .filter((l) => (l.pessoa_id ?? null) === donoId)
+    .map((l) =>
+      donoId && l.passo_id.endsWith(`:${donoId}`) ? { ...l, passo_id: l.passo_id.slice(0, -donoId.length - 1) } : l
+    );
+}
+
+// De quem o guia já está marcado: "Da casa" (nulo) primeiro, depois cada pessoa.
+export function donosMarcados(
+  guiaId: string,
+  pendencias: { origem_guia_id?: string | null; pessoa_id?: string | null }[],
+  passosFeitos: { guia_id: string; feito_em: string | null; pessoa_id?: string | null }[]
+): (string | null)[] {
+  const donos = new Set<string | null>();
+  for (const p of pendencias) if (p.origem_guia_id === guiaId) donos.add(p.pessoa_id ?? null);
+  for (const r of passosFeitos) if (r.guia_id === guiaId && r.feito_em) donos.add(r.pessoa_id ?? null);
+  return [...donos].sort((a, b) => (a === null ? -1 : b === null ? 1 : 0));
 }
 
 export type EstadoDoPasso = 'feito' | 'aberto' | 'sem-evento';
@@ -58,26 +95,31 @@ export function progresso(estados: Map<string, EstadoDoPasso>): { feitos: number
   return { feitos, total: estados.size };
 }
 
-export async function lerEstadosDoGuia(guia: Guia): Promise<Map<string, EstadoDoPasso>> {
+export async function lerEstadosDoGuia(guia: Guia, donoId: string | null = null): Promise<Map<string, EstadoDoPasso>> {
   const [pendencias, feitos] = await Promise.all([
     listarPendencias({ incluirConcluidas: true }),
     listarPassosFeitos(guia.id),
   ]);
   return estadosDoGuia(
     guia,
-    pendencias.filter((p) => p.origem_guia_id === guia.id),
-    feitos
+    pendenciasDoDono(pendencias.filter((p) => p.origem_guia_id === guia.id), donoId),
+    passosDoDono(feitos, donoId)
   );
 }
 
 // Marca ou desmarca. Devolve false quando o passo tem prazo e o evento ainda
 // não foi marcado (não existe pendência pra concluir).
-export async function marcarPassoFeito(guia: Guia, passo: PassoGuia, feito: boolean): Promise<boolean> {
+export async function marcarPassoFeito(
+  guia: Guia,
+  passo: PassoGuia,
+  feito: boolean,
+  donoId: string | null = null
+): Promise<boolean> {
   if (!temPrazo(passo)) {
-    await gravarPassoFeito(guia.id, passo.id, feito);
+    await gravarPassoFeito(guia.id, chaveDoPasso(passo.id, donoId), feito, new Date(), donoId);
     return true;
   }
-  const id = idPendenciaDoPasso(guia.id, passo.id);
+  const id = idPendenciaDoPasso(guia.id, passo.id, donoId);
   if (!(await buscarPendencia(id))) return false;
   if (feito) await concluirPendencia(id);
   else await reabrirPendencia(id);

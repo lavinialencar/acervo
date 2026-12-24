@@ -22,11 +22,12 @@ import {
   fichaNaPrimeiraVez,
   nomeDoDocumento,
   perguntasDaFicha,
-  PERGUNTAS_DOCUMENTO,
+  perguntasDoDocumento,
   type PerguntaDocumento,
 } from './formularios';
 
-const ORDEM = PERGUNTAS_DOCUMENTO;
+// Sem ninguém cadastrado, o caminho de sempre, com 5 perguntas.
+const ORDEM = perguntasDoDocumento({ tipo: 'CNH', temPessoas: false, criando: true });
 type E = Estado<PerguntaDocumento>;
 const naPergunta = (indice: number): E => ({
   tela: { qual: 'pergunta', indice },
@@ -159,6 +160,13 @@ describe('editar uma resposta só', () => {
 });
 
 describe('respostas do documento e da ficha', () => {
+  it('"De quem é" só com alguém cadastrado; o número, só no que se lê no balcão ou na edição', () => {
+    const perguntas = (tipo: string, temPessoas: boolean, criando = true) => perguntasDoDocumento({ tipo, temPessoas, criando });
+    expect(perguntas('CNH', true)).toEqual(['tipo', 'dono', 'validade', 'arquivo', 'nome', 'observacao']);
+    expect(perguntas('Carteirinha do plano de saúde', false)).toEqual(['tipo', 'numero', 'validade', 'arquivo', 'nome', 'observacao']);
+    expect(perguntas('CNH', true, false)).toHaveLength(7);
+  });
+
   it('nome em branco vira o tipo, e o "Outro" vira "Documento"', () => {
     expect(nomeDoDocumento('  ', 'CNH')).toBe('CNH');
     expect(nomeDoDocumento('', 'Outro')).toBe('Documento');

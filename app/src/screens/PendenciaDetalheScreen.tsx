@@ -2,13 +2,14 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, LayoutChangeEvent } from 'react-native';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import type { NativeStackScreenProps, NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { buscarPendencia, concluirPendencia, adiarPendencia, apagarPendencia, PendenciaRow } from '../db';
 import { atualizarAvisos } from '../avisos';
 import { getGuia } from '../data/guias';
 import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { TelaErro } from '../components/TelaErro';
-import { RootStackParamList } from '../navigation/types';
+import { NavegacaoAba, RootStackParamList } from '../navigation/types';
+import { buscarPessoa, PessoaGuardada } from '../db/pessoas';
 import { botaoNeutro, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 import { semViuva } from '../logic/texto';
 import { situacaoPrazo } from '../logic/prazo';
@@ -20,8 +21,9 @@ type Props = NativeStackScreenProps<RootStackParamList, 'PendenciaDetalhe'>;
 // ou ver de qual guia veio". Esta tela resolve isso, chamada da Central em
 // vez de concluir na hora.
 export function PendenciaDetalheScreen({ route }: Props) {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<NavegacaoAba>();
   const [pendencia, setPendencia] = useState<PendenciaRow | null>(null);
+  const [dono, setDono] = useState<PessoaGuardada | null>(null);
   const [erro, setErro] = useState(false);
   // Com largura (computador, tablet, celular deitado), as três ações ficam
   // numa linha só, logo depois do conteúdo, em três colunas iguais. No
@@ -37,10 +39,13 @@ export function PendenciaDetalheScreen({ route }: Props) {
       const encontrada = await buscarPendencia(route.params.id);
       // Sumiu enquanto esta tela estava embaixo (ex.: o documento dela foi
       // apagado): volta em vez de ficar uma tela em branco.
-      if (!encontrada && navigation.canGoBack()) {
+      // Prazo de quem morreu saiu da Central: a tela dele também sai.
+      const deQuem = encontrada?.pessoa_id ? await buscarPessoa(encontrada.pessoa_id) : null;
+      if ((!encontrada || deQuem?.falecimento) && navigation.canGoBack()) {
         navigation.goBack();
         return;
       }
+      setDono(deQuem);
       setPendencia(encontrada);
     } catch {
       setErro(true);
@@ -100,6 +105,18 @@ export function PendenciaDetalheScreen({ route }: Props) {
       {/* A fonte manda (DESIGN.md V2, seção 10): sempre à vista. */}
       {pendencia.descricao ? <Text style={styles.descricao}>{semViuva(pendencia.descricao)}</Text> : null}
 
+      {/* O perfil mora na aba Acervo; a volta leva pro começo dela. */}
+      {dono ? (
+        <Pressable
+          accessibilityRole="button"
+          style={styles.cartaoGuia}
+          onPress={() => navigation.navigate('Acervo', { screen: 'Pessoa', params: { id: dono.id }, initial: false })}
+        >
+          <Text style={styles.cartaoGuiaRotulo}>De quem é</Text>
+          <Text style={styles.cartaoGuiaTexto}>{dono.nome}</Text>
+        </Pressable>
+      ) : null}
+
       {/* Validade anotada num documento (doc:<id>:validade) leva de volta a
           ele, pra conferir a foto ou trocar a data depois de renovar. */}
       {pendencia.id.startsWith('doc:') && pendencia.origem_no_id ? (
@@ -117,7 +134,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
         <Pressable
           accessibilityRole="button"
           style={styles.cartaoGuia}
-          onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: guia.id })}
+          onPress={() => navigation.navigate('GuiaDetalhe', { guiaId: guia.id, donoId: pendencia.pessoa_id ?? null })}
         >
           <Text style={styles.cartaoGuiaRotulo}>De qual guia veio</Text>
           <Text style={styles.cartaoGuiaTexto}>{semViuva(guia.titulo)}</Text>

@@ -15,18 +15,32 @@ export type RootStackParamList = {
   GuiasInicio: undefined;
   FichaInicio: undefined;
   AjustesInicio: undefined;
-  GuiaDetalhe: { guiaId: string };
+  // donoId: de quem é a marcação aberta. Sem dizer, a primeira que existir;
+  // nulo é "Da casa" (24/12/2026).
+  GuiaDetalhe: { guiaId: string; donoId?: string | null };
   PendenciaDetalhe: { id: string };
   Sincronizacao: undefined;
   // Documentos abre inteiro, ou só uma família ou só o que vence em breve
   // (blocos e linhas da aba Acervo, 17/12/2026).
-  Documentos: { familia?: FamiliaDocumento; vencendo?: boolean } | undefined;
-  // A linha do tempo da Central só com os prazos da lei (bloco da aba Acervo).
-  Prazos: { filtro: 'legal' };
-  Documento: { id?: string };
+  // Com donoId, só os de uma pessoa ou pet (blocos do perfil).
+  Documentos: { familia?: FamiliaDocumento; vencendo?: boolean; donoId?: string } | undefined;
+  // A linha do tempo da Central só com os prazos da lei (bloco da aba Acervo)
+  // ou só com os de uma pessoa ou pet (bloco do perfil).
+  Prazos: { filtro?: 'legal'; donoId?: string };
+  // Documento novo pode já vir com o tipo e o dono (documentos essenciais do
+  // perfil): as perguntas começam na primeira que falta.
+  Documento: { id?: string; donoId?: string; tipo?: string };
+  // Pessoas e pets da casa (24/12/2026): a lista, o perfil, as perguntas de quem
+  // é (sem id, perfil novo) e o registro do falecimento.
+  Pessoas: undefined;
+  Pessoa: { id: string };
+  PessoaDados: { id?: string };
+  Falecimento: { id: string };
   // Folha do + e a data em três campos (DESIGN.md seção 7, X1 e X2).
   OQueAconteceu: undefined;
-  MarcarEvento: { guiaId: string };
+  // Com donoId (ou nulo, "Da casa"), muda a data daquela marcação; sem dizer,
+  // a tela pergunta de quem é.
+  MarcarEvento: { guiaId: string; donoId?: string | null };
 };
 
 export type TabParamList = {

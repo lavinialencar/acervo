@@ -39,6 +39,9 @@ export const TIPOS_DOCUMENTO = [
   'Cartão do SUS',
   'Carteira de vacinação',
   'RG Animal',
+  // A declaração de matrícula, o histórico ou o boletim (24/12/2026, o lugar da
+  // escola no perfil do filho, parte 119).
+  'Documento da escola',
   'Outro',
 ] as const;
 
@@ -50,6 +53,23 @@ export interface DadosDocumento {
   tipoDocumento: string;
   validade?: string | null; // AAAA-MM-DD
   observacao?: string | null;
+  // O número da carteirinha, do cartão ou do RG, pra ler e copiar no balcão.
+  numero?: string | null;
+  // De quem é (db/pessoas.ts). Nulo é "Da casa".
+  donoId?: string | null;
+}
+
+// O objeto que vai pro banco, campo a campo. Um lugar só: campo novo que
+// faltasse aqui se perderia ao editar ou ao importar a cópia.
+function dadosPraGravar(d: DadosDocumento): DadosDocumento {
+  return {
+    nome: d.nome.trim(),
+    tipoDocumento: d.tipoDocumento,
+    validade: d.validade || null,
+    observacao: d.observacao?.trim() || null,
+    numero: d.numero?.trim() || null,
+    donoId: d.donoId || null,
+  };
 }
 
 export interface ArquivoInfo {
@@ -95,14 +115,15 @@ async function sincronizarPendenciaDeValidade(id: string, d: DadosDocumento, ago
   // mantém o "concluída" de quem já resolveu.
   const concluida = existente && existente.data_vencimento === vencimento ? existente.concluida_em : null;
   await db.runAsync(
-    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
-     VALUES (?, ?, ?, ?, 'regulamento', ?, NULL, ?, ?, ?)`,
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, pessoa_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, 'regulamento', ?, NULL, ?, ?, ?, ?)`,
     [
       idPendencia,
       `Vence: ${d.nome.trim()}`,
       'Data de validade que você anotou neste documento.',
       vencimento,
       id,
+      d.donoId ?? null,
       concluida,
       existente?.criado_em ?? agora,
       agora,
@@ -115,12 +136,7 @@ export async function salvarDocumento(d: DadosDocumento & { id?: string }): Prom
   const db = await getDb();
   const agora = new Date().toISOString();
   const id = d.id ?? Crypto.randomUUID();
-  const dados: DadosDocumento = {
-    nome: d.nome.trim(),
-    tipoDocumento: d.tipoDocumento,
-    validade: d.validade || null,
-    observacao: d.observacao?.trim() || null,
-  };
+  const dados = dadosPraGravar(d);
   const existente = await db.getFirstAsync<{ criado_em: string }>(
     "SELECT criado_em FROM nos WHERE id = ? AND tipo = 'documento'",
     [id]
@@ -226,12 +242,7 @@ export async function aplicarDocumentoDaCopia(
     [doc.id]
   );
   if (local && local.atualizado_em >= doc.atualizado_em) return false;
-  const dados: DadosDocumento = {
-    nome: doc.nome,
-    tipoDocumento: doc.tipoDocumento,
-    validade: doc.validade ?? null,
-    observacao: doc.observacao ?? null,
-  };
+  const dados = dadosPraGravar(doc);
   await db.runAsync(
     `INSERT OR REPLACE INTO nos (id, tipo, dados, criado_em, atualizado_em) VALUES (?, 'documento', ?, ?, ?)`,
     [doc.id, JSON.stringify(dados), doc.criado_em, doc.atualizado_em]

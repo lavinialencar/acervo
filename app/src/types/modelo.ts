@@ -15,12 +15,19 @@ export interface No {
   atualizadoEm: string;
 }
 
+// Quem mora na casa, gente e bicho (24/12/2026, fase 1A do arquivo da vida). O
+// que é gravado está em app/src/db/pessoas.ts. `parentesco` é livre: vale o que
+// a pessoa escrever ("sobrinha", "madrinha").
+export type Perfil = 'titular' | 'conjuge' | 'filho' | 'pai_mae' | 'pet' | 'outro';
+
 export interface Pessoa extends No {
   tipo: 'pessoa';
   nome: string;
+  perfil: Perfil;
+  parentesco?: string;
+  especie?: string;
   nascimento?: string;
-  perfil: 'titular' | 'conjuge' | 'filho' | 'pai_mae' | 'pet' | 'outro';
-  uf?: string;
+  falecimento?: string;
 }
 
 export interface Item extends No {

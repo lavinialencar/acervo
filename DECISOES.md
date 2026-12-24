@@ -1412,6 +1412,22 @@ O /app promete "Funciona sem internet" e a parte 119 decidiu que o guardado abre
 7. **Fonte que falha não segura mais a abertura:** uma fonte que não chegasse deixava a tela em branco.
 8. **Testado** com clique e toque de verdade, no celular e no computador simulados: documento com foto guardado, internet cortada, navegador fechado e aberto de novo, todas as abas, foto abrindo, versão nova publicada, servidor com erro e rede parada. **Sem teste** no Safari do iPhone e num Android de verdade.
 
+## 24/12/2026, parte 129: pessoas e pets no app ("Pode começar")
+Ela respondeu ao painel de 30 telas com o sim aos 9 números separados: 24, 6, 13, 29, 18, 20, 8, 9 e 4. Esta entrega usa os quatro primeiros. O 18 (importar vários de uma vez), o 8, o 9 e o 4 (vacina e saúde) e o 20 (garantia) vêm depois, porque todos precisam saber de quem é cada coisa.
+1. **A família numa lista só** (tela 24): gente e bicho, um cartão por perfil com foto ou inicial, quem é, a idade e o que já tem guardado. Sem limite de perfis e sem preço (parte 116). Mora na aba Acervo, numa linha com os rostos; no computador, também na barra da esquerda.
+2. **O perfil** (tela 13): foto grande, quatro contadores (documentos, prazos, guias abertos, vence em breve), guias em andamento e histórico.
+3. **Documentos essenciais** (tela 29): barra em pedaços e "Faltam 3 de 5". Adulto: RG ou CIN, certidão, plano de saúde ou SUS e vacinação. Até 18 anos, mais o documento da escola. Cachorro e gato: RG Animal e vacinação; outro bicho, só vacinação. A lista é nossa, não é exigência de lei: "Não tem" tira o item da conta.
+4. **De quem é** (tela 6): o documento, a data marcada num guia e o prazo ganharam dono, que pode ser "Da casa". A Central e a carteira mostram o filtro por perfil quando a lista tem dois donos ou mais. O mesmo guia pode valer pra duas pessoas, cada uma com seus passos feitos. Os dois guias de quem perdeu alguém nunca têm dono: o prazo é de quem ficou.
+5. **Registrar falecimento** (parte 114): para todo aviso do perfil e guarda a data. Documentos e histórico ficam, e dá pra tirar o registro. No navegador, a tela avisa que o prazo já levado pro calendário do celular continua lá.
+6. **Apagar perfil** só pela mão da pessoa, com confirmação: os documentos ficam, como "Da casa"; os prazos dos guias daquele perfil saem.
+7. **O que o cadastro pergunta:** quem é, nome e nascimento (dá pra pular); no pet, também o bicho e a foto. Nunca CPF, nunca dado de saúde. **A UF ficou de fora:** nada no app usa ainda, e a regra é não pedir o que a tarefa não precisa.
+8. **Número do documento:** pergunta nova só na carteirinha do plano, no Cartão do SUS e no RG Animal, que são lidos em voz alta no balcão. Nos outros, dá pra anotar depois.
+9. **Foto do perfil** cortada no quadrado do meio e guardada em até 512 px, no aparelho. Foto que o navegador não abre recebe aviso na hora.
+10. **Cópia na versão 4:** leva os perfis, a foto e o dono de cada coisa. As cópias antigas continuam entrando. **Fora da sincronização:** nome, foto e nascimento ficam no aparelho.
+11. **Sem desenho novo:** quem não tem foto aparece com a inicial do nome.
+12. **Testado** com clique e toque de verdade: 72 checagens no celular e no computador, 66 de largura entre 320 e 1440 px com nome comprido, 8 abrindo na versão nova um banco criado na antiga. **Sem teste** no Safari do iPhone e num Android de verdade.
+13. **Falta da fase 1:** exportar por pessoa num arquivo que abre sem o Acervo e volta pelo Importar.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

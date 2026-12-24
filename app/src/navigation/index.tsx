@@ -18,6 +18,10 @@ import { DocumentosScreen } from '../screens/DocumentosScreen';
 import { DocumentoScreen } from '../screens/DocumentoScreen';
 import { OQueAconteceuScreen } from '../screens/OQueAconteceuScreen';
 import { MarcarEventoScreen } from '../screens/MarcarEventoScreen';
+import { PessoasScreen } from '../screens/PessoasScreen';
+import { PessoaScreen } from '../screens/PessoaScreen';
+import { PessoaDadosScreen } from '../screens/PessoaDadosScreen';
+import { FalecimentoScreen } from '../screens/FalecimentoScreen';
 import { RootStackParamList, TabParamList } from './types';
 import { createPilhaDividida, useBarraLateral } from './PilhaDividida';
 import { BarraLateral } from './BarraLateral';
@@ -111,6 +115,10 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
       <PilhaAcervo.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaAcervo.Screen name="MarcarEvento" component={MarcarEventoScreen} />
+      <PilhaAcervo.Screen name="Pessoas" component={PessoasScreen} />
+      <PilhaAcervo.Screen name="Pessoa" component={PessoaScreen} />
+      <PilhaAcervo.Screen name="PessoaDados" component={PessoaDadosScreen} />
+      <PilhaAcervo.Screen name="Falecimento" component={FalecimentoScreen} />
     </Navegador>
   );
 }

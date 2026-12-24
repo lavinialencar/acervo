@@ -54,6 +54,7 @@ const LISTAS: ReadonlySet<string> = new Set([
   'FichaInicio',
   'Documentos',
   'Prazos',
+  'Pessoas',
 ]);
 
 export function ehLista(nome: string): boolean {
@@ -145,6 +146,7 @@ export function itemAtivoDaBarra(aba: string, pilha?: PilhaNaBarra): string {
   const { lista } = paineisDaPilha(pilha.nomes, pilha.indice);
   const nome = pilha.nomes[lista];
   const params = pilha.params[lista] ?? {};
+  if (nome === 'Pessoas' || typeof params.donoId === 'string') return 'pessoas';
   if (nome === 'Prazos') return 'prazos';
   if (nome === 'Documentos') {
     if (typeof params.familia === 'string') return `familia:${params.familia}`;

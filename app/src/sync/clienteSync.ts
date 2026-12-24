@@ -165,7 +165,7 @@ export async function sincronizar(baseUrl: string = SYNC_API_BASE_URL): Promise<
   const pendencias = await listarPendenciasParaSync();
   // Passos feitos sem prazo vão no mesmo pacote cifrado (01/12/2026). Pacote
   // antigo, sem o campo, continua valendo.
-  const passosFeitos = await listarPassosFeitos();
+  const passosFeitos = await listarPassosFeitos(undefined, { incluirDeFalecidos: true });
   const blobParaEnviar = await cifrar(JSON.stringify({ pendencias, passosFeitos }), chave);
 
   const envio = await fetch(`${baseUrl}/sync`, {

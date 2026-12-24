@@ -53,9 +53,9 @@ export function lerTresCampos(
 // vazia ("Sem validade") ou ser uma data que existe, no passado ou no futuro.
 // Pela metade não vale: a pergunta da validade não deixa continuar e diz por
 // escrito o que falta, em vez de virar "sem validade" calada.
-export function lerValidade(dia: string, mes: string, ano: string): { iso: string | null; valida: boolean; lida: ResultadoData | null } {
+export function lerValidade(dia: string, mes: string, ano: string, podeSerFutura = true): { iso: string | null; valida: boolean; lida: ResultadoData | null } {
   if (!dia && !mes && !ano) return { iso: null, valida: true, lida: null };
-  const lida = lerTresCampos(dia, mes, ano, { podeSerFutura: true });
+  const lida = lerTresCampos(dia, mes, ano, { podeSerFutura });
   return { iso: lida.iso ?? null, valida: Boolean(lida.iso), lida };
 }
 

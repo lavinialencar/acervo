@@ -7,6 +7,8 @@ import { CommonActions, type NavigationState, type PartialState } from '@react-n
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
 import { Documento, listarDocumentos } from '../db/documentos';
+import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { ehDeFalecido } from '../logic/pessoas';
 import { aoMudarDados } from '../db/mudancas';
 import { guias } from '../data/guias';
 import { Desenho } from '../components/Desenhos';
@@ -46,7 +48,7 @@ const ROTULO: Record<string, string> = {
   Ajustes: 'Ajustes',
 };
 
-type Dados = { documentos: Documento[]; pendencias: PendenciaRow[]; passos: PassoFeitoRow[] };
+type Dados = { documentos: Documento[]; pendencias: PendenciaRow[]; passos: PassoFeitoRow[]; pessoas: PessoaGuardada[] };
 
 type Pilha = NavigationState | PartialState<NavigationState> | undefined;
 
@@ -69,12 +71,13 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
 
   const carregar = useCallback(async () => {
     try {
-      const [documentos, pendencias, passos] = await Promise.all([
+      const [documentos, pendencias, passos, pessoas] = await Promise.all([
         listarDocumentos(),
         listarPendencias({ incluirConcluidas: true }),
         listarPassosFeitos(),
+        listarPessoas(),
       ]);
-      setDados({ documentos, pendencias, passos });
+      setDados({ documentos, pendencias, passos, pessoas });
     } catch {
       // A barra fica sem os números; as telas mostram o erro.
     }
@@ -91,7 +94,8 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
     const seusGuias = guiasAbertos(guias, dados.pendencias, dados.passos);
     return {
       central: abertas.length,
-      resumo: resumoDoAcervo(dados.documentos, abertas, seusGuias.length),
+      resumo: resumoDoAcervo(dados.documentos, abertas, seusGuias.length, new Date(), ehDeFalecido(dados.pessoas)),
+      pessoas: dados.pessoas.length,
       familias: documentosPorFamilia(dados.documentos),
     };
   }, [dados]);
@@ -147,6 +151,13 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
         <Text style={estilos.secao} accessibilityRole="header">
           Seu acervo
         </Text>
+        <Bloco
+          desenho="casa"
+          nome="Pessoas e pets"
+          numero={numeros?.pessoas}
+          marcado={ativo === 'pessoas'}
+          aoTocar={() => abrirNoAcervo('Pessoas')}
+        />
         <Bloco
           desenho="pasta"
           nome="Documentos"

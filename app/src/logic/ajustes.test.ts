@@ -16,6 +16,7 @@ describe('Ajustes que explicam (DESIGN.md seção 7, X3)', () => {
   it('apagar tudo diz quantos itens saem, como na tela aprovada', () => {
     expect(textoApagarTudo(3, 3)).toBe('3 prazos e 3 documentos saem deste aparelho. Faça a cópia antes.');
     expect(textoApagarTudo(1, 0)).toBe('1 prazo e nenhum documento saem deste aparelho. Faça a cópia antes.');
+    expect(textoApagarTudo(0, 0, 1)).toBe('1 perfil, nenhum prazo e nenhum documento saem deste aparelho. Faça a cópia antes.');
     expect(textoApagarTudo(0, 0)).toBe('Não tem prazo nem documento guardado neste aparelho.');
   });
 

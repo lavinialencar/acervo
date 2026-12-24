@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS pendencias (
   tipo_prazo TEXT NOT NULL CHECK (tipo_prazo IN ('legal', 'regulamento', 'pratica', 'sem_prazo')),
   origem_no_id TEXT REFERENCES nos (id) ON DELETE SET NULL,
   origem_guia_id TEXT, -- id do guia que gerou (app/src/data/guias), pra linkar de volta na tela de detalhe (25/11/2026)
+  pessoa_id TEXT, -- de quem e: id de um no 'pessoa' (24/12/2026); nulo e "Da casa"
   concluida_em TEXT,
   criado_em TEXT NOT NULL
 );
@@ -58,6 +59,10 @@ CREATE TABLE IF NOT EXISTS config (
   chave TEXT PRIMARY KEY,
   valor TEXT NOT NULL
 );
+
+-- Pessoas e pets (24/12/2026): cada um e um no `nos` de tipo 'pessoa' (nome,
+-- perfil, parentesco livre, especie, nascimento, falecimento em `dados`); a
+-- foto fica em `arquivos`, como a do documento. Ver app/src/db/pessoas.ts.
 
 -- Arquivos dos documentos (29/11/2026): o documento em si e um no `nos` de
 -- tipo 'documento' (nome, tipo, validade, observacao em `dados`); a foto ou o

@@ -4,6 +4,7 @@ import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { apagarTodosOsDados, lerConfig, listarPendencias, salvarConfig } from '../db';
 import { listarDocumentos } from '../db/documentos';
+import { listarPessoas } from '../db/pessoas';
 import { Desenho } from '../components/Desenhos';
 import { Grupo, Linha, PassosNumerados, TituloDeGrupo } from '../components/Lista';
 import { Simbolo } from '../components/Simbolo';
@@ -68,11 +69,11 @@ export function AjustesScreen() {
   const navigation = useNavigation<NavegacaoAba<'Ajustes'>>();
   const [exportando, setExportando] = useState(false);
   const [ultimaCopia, setUltimaCopia] = useState<string | null>(null);
-  const [contagem, setContagem] = useState({ prazos: 0, documentos: 0, noCalendario: 0 });
+  const [contagem, setContagem] = useState({ pessoas: 0, prazos: 0, documentos: 0, noCalendario: 0 });
   const [vendoComoFunciona, setVendoComoFunciona] = useState(false);
   const [instalar, setInstalar] = useState(jeitoDeInstalar);
   const [verPassos, setVerPassos] = useState(false);
-  const passos = passosDaTelaDeInicio(instalar, contagem.prazos + contagem.documentos > 0);
+  const passos = passosDaTelaDeInicio(instalar, contagem.pessoas + contagem.prazos + contagem.documentos > 0);
   useEffect(() => aoMudarInstalacao(() => setInstalar(jeitoDeInstalar())), []);
 
   // Cada vez que a aba aparece: quando foi a última cópia e quanto tem
@@ -80,13 +81,15 @@ export function AjustesScreen() {
   // (DESIGN.md, X3).
   const carregar = useCallback(async () => {
     try {
-      const [ultima, pendencias, documentos] = await Promise.all([
+      const [ultima, pendencias, documentos, pessoas] = await Promise.all([
         lerConfig('ultima_copia'),
         listarPendencias(),
         listarDocumentos(),
+        listarPessoas(),
       ]);
       setUltimaCopia(ultima);
       setContagem({
+        pessoas: pessoas.length,
         prazos: pendencias.length,
         documentos: documentos.length,
         noCalendario: contarNoCalendario(pendencias, new Date()),
@@ -124,7 +127,7 @@ export function AjustesScreen() {
       const r = await aplicarCopia(texto);
       await atualizarAvisos();
       await carregar();
-      alerta('Cópia importada', textoCopiaImportada({ prazos: r.pendencias, documentos: r.documentos }));
+      alerta('Cópia importada', textoCopiaImportada({ pessoas: r.pessoas, prazos: r.pendencias, documentos: r.documentos }));
     } catch (e) {
       alerta('Não deu pra importar', (e as Error).message);
     }
@@ -144,7 +147,7 @@ export function AjustesScreen() {
   function apagarConfirmando() {
     alerta(
       'Apagar todos os dados?',
-      'Todas as pendências, os documentos e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
+      'As pessoas e os pets, as pendências, os documentos e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -213,7 +216,7 @@ export function AjustesScreen() {
           primeira
           icone={<Desenho nome="pasta" tamanho={30} />}
           titulo="Importar uma cópia"
-          frase="Traz de volta os prazos e os documentos"
+          frase="Traz de volta pessoas, prazos e documentos"
           aoTocar={importar}
           indicador="nenhum"
         />
@@ -278,7 +281,7 @@ export function AjustesScreen() {
             perigo
             icone={<Desenho nome="lixeira" tamanho={30} />}
             titulo="Apagar todos os dados"
-            frase={textoApagarTudo(contagem.prazos, contagem.documentos)}
+            frase={textoApagarTudo(contagem.prazos, contagem.documentos, contagem.pessoas)}
             aoTocar={apagarConfirmando}
             indicador="nenhum"
           />

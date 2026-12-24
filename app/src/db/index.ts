@@ -127,6 +127,16 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
     // coluna já existe, segue o jogo
   }
 
+  // De quem é o prazo e o passo feito (24/12/2026, pessoas e pets). Nulo é "Da
+  // casa": tudo o que foi guardado antes continua valendo, sem dono.
+  for (const tabela of ['pendencias', 'passos_feitos']) {
+    try {
+      await db.execAsync(`ALTER TABLE ${tabela} ADD COLUMN pessoa_id TEXT;`);
+    } catch {
+      // coluna já existe
+    }
+  }
+
   // Identidade V2 (29/11/2026): o card da Central mostra só a fonte. Pendência
   // criada antes guardava 'Guia "Nome" · fonte' na descrição; fica só a fonte.
   await db.execAsync(
@@ -168,17 +178,36 @@ export interface PendenciaRow {
   tipo_prazo: TipoPrazo;
   origem_no_id: string | null;
   origem_guia_id?: string | null;
+  // De quem é: o id em `nos` (db/pessoas.ts). Nulo é "Da casa".
+  pessoa_id?: string | null;
   concluida_em: string | null;
   criado_em: string;
   atualizado_em: string;
 }
 
-export async function listarPendencias(opts: { incluirConcluidas?: boolean } = {}): Promise<PendenciaRow[]> {
+// Quem morreu não gera aviso nem aparece na lista do que falta fazer
+// (DECISOES.md, parte 114). A regra mora aqui, num lugar só: a Central, os
+// avisos, o calendário e os contadores leem por esta função. Nada é apagado,
+// então tirar o registro traz tudo de volta. O histórico do perfil pede com
+// `incluirDeFalecidos`.
+export async function listarPendencias(
+  opts: { incluirConcluidas?: boolean; incluirDeFalecidos?: boolean } = {}
+): Promise<PendenciaRow[]> {
   const db = await getDb();
   const where = opts.incluirConcluidas ? '' : 'WHERE concluida_em IS NULL';
-  return db.getAllAsync<PendenciaRow>(
+  const todas = await db.getAllAsync<PendenciaRow>(
     `SELECT * FROM pendencias ${where} ORDER BY data_vencimento ASC`
   );
+  return opts.incluirDeFalecidos ? todas : semOsDeFalecidos(todas);
+}
+
+async function semOsDeFalecidos<T extends { pessoa_id?: string | null }>(linhas: T[]): Promise<T[]> {
+  const db = await getDb();
+  const pessoas = await db.getAllAsync<{ id: string; dados: string }>("SELECT id, dados FROM nos WHERE tipo = 'pessoa'");
+  const falecidos = new Set(
+    pessoas.filter((p) => (JSON.parse(p.dados) as { falecimento?: string | null }).falecimento).map((p) => p.id)
+  );
+  return falecidos.size === 0 ? linhas : linhas.filter((l) => !l.pessoa_id || !falecidos.has(l.pessoa_id));
 }
 
 // Pro sync (ver app/src/sync/clienteSync.ts): todas, inclusive concluída,
@@ -194,8 +223,8 @@ export async function criarPendencia(
   const db = await getDb();
   const agora = new Date().toISOString();
   await db.runAsync(
-    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
-     VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, pessoa_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
     [
       p.id,
       p.titulo,
@@ -204,6 +233,7 @@ export async function criarPendencia(
       p.tipo_prazo,
       p.origem_no_id,
       p.origem_guia_id ?? null,
+      p.pessoa_id ?? null,
       agora,
       agora,
     ]
@@ -269,8 +299,8 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
   }
 
   await db.runAsync(
-    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, concluida_em, criado_em, atualizado_em)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT OR REPLACE INTO pendencias (id, titulo, descricao, data_vencimento, tipo_prazo, origem_no_id, origem_guia_id, pessoa_id, concluida_em, criado_em, atualizado_em)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       p.id,
       p.titulo,
@@ -279,6 +309,7 @@ export async function aplicarPendenciaDoSync(p: PendenciaRow): Promise<void> {
       p.tipo_prazo,
       origemNo,
       p.origem_guia_id ?? null,
+      p.pessoa_id ?? null,
       p.concluida_em,
       p.criado_em,
       p.atualizado_em,
@@ -293,7 +324,7 @@ export interface FichaEmergenciaRow {
 }
 
 // Ajustes > Apagar todos os dados (25/11/2026). Zera pendências, ficha de
-// emergência, documentos e seus arquivos (29/11/2026) e config; nunca mexe no pareamento de sync (desparear é ação
+// emergência, documentos, pessoas e pets, os arquivos deles e config; nunca mexe no pareamento de sync (desparear é ação
 // separada, já existe em app/src/sync/clienteSync.ts).
 export async function apagarTodosOsDados(): Promise<void> {
   const db = await getDb();
@@ -323,24 +354,39 @@ export async function salvarFichaEmergencia(ativa: boolean, dados: Record<string
 // pra regra de qual lugar guarda cada passo.
 export interface PassoFeitoRow {
   guia_id: string;
+  // O id do passo, com ":<pessoa>" no fim quando o guia é de alguém
+  // (logic/passoFeito.ts, chaveDoPasso).
   passo_id: string;
+  pessoa_id?: string | null;
   feito_em: string | null;
   atualizado_em: string;
 }
 
-export async function listarPassosFeitos(guiaId?: string): Promise<PassoFeitoRow[]> {
+// Como nas pendências, o guia de quem morreu sai de "Seus guias"; a cópia e a
+// sincronização pedem tudo.
+export async function listarPassosFeitos(
+  guiaId?: string,
+  opts: { incluirDeFalecidos?: boolean } = {}
+): Promise<PassoFeitoRow[]> {
   const db = await getDb();
-  return guiaId
+  const todos = await (guiaId
     ? db.getAllAsync<PassoFeitoRow>('SELECT * FROM passos_feitos WHERE guia_id = ?', [guiaId])
-    : db.getAllAsync<PassoFeitoRow>('SELECT * FROM passos_feitos');
+    : db.getAllAsync<PassoFeitoRow>('SELECT * FROM passos_feitos'));
+  return opts.incluirDeFalecidos ? todos : semOsDeFalecidos(todos);
 }
 
-export async function gravarPassoFeito(guiaId: string, passoId: string, feito: boolean, agora: Date = new Date()): Promise<void> {
+export async function gravarPassoFeito(
+  guiaId: string,
+  passoId: string,
+  feito: boolean,
+  agora: Date = new Date(),
+  pessoaId: string | null = null
+): Promise<void> {
   const db = await getDb();
   const iso = agora.toISOString();
   await db.runAsync(
-    `INSERT OR REPLACE INTO passos_feitos (guia_id, passo_id, feito_em, atualizado_em) VALUES (?, ?, ?, ?)`,
-    [guiaId, passoId, feito ? iso : null, iso]
+    `INSERT OR REPLACE INTO passos_feitos (guia_id, passo_id, pessoa_id, feito_em, atualizado_em) VALUES (?, ?, ?, ?, ?)`,
+    [guiaId, passoId, pessoaId, feito ? iso : null, iso]
   );
 }
 
@@ -355,8 +401,8 @@ export async function aplicarPassoFeitoDeFora(r: PassoFeitoRow): Promise<boolean
   );
   if (local && local.atualizado_em >= r.atualizado_em) return false;
   await db.runAsync(
-    `INSERT OR REPLACE INTO passos_feitos (guia_id, passo_id, feito_em, atualizado_em) VALUES (?, ?, ?, ?)`,
-    [r.guia_id, r.passo_id, r.feito_em ?? null, r.atualizado_em]
+    `INSERT OR REPLACE INTO passos_feitos (guia_id, passo_id, pessoa_id, feito_em, atualizado_em) VALUES (?, ?, ?, ?, ?)`,
+    [r.guia_id, r.passo_id, r.pessoa_id ?? null, r.feito_em ?? null, r.atualizado_em]
   );
   return true;
 }
