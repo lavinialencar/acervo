@@ -21,12 +21,18 @@ export const corBase = {
   ambar: '#E2A33B', // nó de evento, regulamento (só forma)
   ambarClaro: '#FBF1DE', // fundo do selo de regulamento
   ambarTexto: '#8A5A0B', // texto do selo de regulamento
-  blocoAmarelo: '#FFC93C', // bloco de cor inteira; texto em tinta
-  blocoRosa: '#F5B3CB', // bloco de cor inteira; texto em tinta
-  blocoVerde: '#BFE3CF', // bloco de cor inteira; texto em tinta
-  blocoLilas: '#C3CBF5', // bloco de cor inteira; texto em tinta
-  blocoLilasClaro: '#E9ECFB', // bloco de cor inteira e campo; texto em tinta
+  amarelo: '#FFC93C', // a parte pintada do desenho; nunca fundo de bloco
+  blocoNoite: '#1B2148', // bloco de cor inteira; texto em branco
+  blocoMedio: '#97ACF3', // bloco de cor inteira; texto em tinta
+  blocoCeu: '#C0CEF9', // bloco de cor inteira; texto em tinta
+  blocoClaro: '#D6DFFB', // bloco de cor inteira; texto em tinta
+  blocoLilasClaro: '#E9ECFB', // bloco de cor inteira; texto em tinta
   blocoCinza: '#E3E5EE', // bloco de luto e de espera; texto em tinta
+  docIdentidade: '#C3CBF5', // só cartão de documento; texto em tinta
+  docTransito: '#BFE3CF', // só cartão de documento; texto em tinta
+  docViagem: '#F5B3CB', // só cartão de documento; texto em tinta
+  docRegistro: '#FFC93C', // só cartão de documento; texto em tinta
+  docOutros: '#E9ECFB', // só cartão de documento; texto em tinta
 } as const;
 
 export const raioBase = {
@@ -40,11 +46,11 @@ export const raioBase = {
 
 // O nome da cor de cada tema da vida, a mesma no site e no app (logic/cores.ts).
 export const corTema = {
-  'familia': 'blocoAmarelo',
-  'trabalho-e-renda': 'no',
-  'casa': 'blocoRosa',
-  'documentos-e-golpe': 'blocoLilas',
-  'carro-e-transito': 'blocoVerde',
+  'familia': 'no',
+  'trabalho-e-renda': 'blocoNoite',
+  'casa': 'blocoCeu',
+  'documentos-e-golpe': 'blocoMedio',
+  'carro-e-transito': 'blocoClaro',
   'consumo': 'blocoLilasClaro',
   'perda-e-luto': 'blocoCinza',
   'prazos': 'noEscuro',

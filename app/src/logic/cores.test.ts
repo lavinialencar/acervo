@@ -4,7 +4,7 @@
 import { CATEGORIA_DO_GUIA } from '../components/iconesTemaGerados';
 import { guias } from '../data/guias';
 import type { Guia } from '../types/modelo';
-import { corDaPessoa, corDoGuia, corDoPrazo, textoSobre } from './cores';
+import { corDaPessoa, corDoDocumento, corDoGuia, corDoPrazo, textoSobre } from './cores';
 import { prazosDoEvento } from './marcarEvento';
 
 jest.mock('../db', () => ({}));
@@ -23,15 +23,15 @@ it('todo guia do app tem assunto e cor', () => {
 });
 
 it('a cor do assunto é a mesma do site', () => {
-  expect(corDoGuia('filho')).toBe('blocoAmarelo');
-  expect(corDoGuia('rescisao')).toBe('no');
-  expect(corDoGuia('mudanca-endereco')).toBe('blocoRosa');
+  expect(corDoGuia('filho')).toBe('no');
+  expect(corDoGuia('rescisao')).toBe('blocoNoite');
+  expect(corDoGuia('mudanca-endereco')).toBe('blocoCeu');
   expect(corDoGuia('pensao-morte-inventario')).toBe('blocoCinza');
   expect(corDoGuia(null)).toBe('blocoLilasClaro');
 });
 
-it('o azul fica só pro próximo prazo: nenhum prazo menor é azul', () => {
-  for (const g of guias) expect(coresDosPrazos(g, null)).not.toContain('no');
+it('a cor escura fica só pro próximo prazo: nenhum prazo menor é escuro', () => {
+  for (const g of guias) for (const c of coresDosPrazos(g, null)) expect(textoSobre(c)).toBe('#15171C');
 });
 
 it('dois prazos seguidos do mesmo guia nunca têm a mesma cor', () => {
@@ -49,12 +49,19 @@ it('luto não ganha cor viva', () => {
   }
 });
 
-it('a validade do documento tem a cor da família dele', () => {
+it('o cartão do documento tem a cor da família dele', () => {
+  expect(corDoDocumento('RG ou CIN')).toBe('docIdentidade');
+  expect(corDoDocumento('Passaporte')).toBe('docViagem');
+  expect(corDoDocumento('CNH')).toBe('docTransito');
+  expect(corDoDocumento(null)).toBe('docOutros');
+});
+
+it('a validade que vence é azul como os outros prazos', () => {
   const p = { id: 'doc:d1:validade', origem_guia_id: null, origem_no_id: 'd1' };
-  expect(corDoPrazo(p, () => 'RG ou CIN')).toBe('blocoLilas');
-  expect(corDoPrazo(p, () => 'Passaporte')).toBe('blocoRosa');
+  expect(corDoPrazo(p, () => 'RG ou CIN')).toBe('blocoCeu');
+  expect(corDoPrazo(p, () => 'Passaporte')).toBe('blocoMedio');
   expect(corDoPrazo(p, () => null)).toBe('blocoLilasClaro');
-  expect(corDoPrazo(p, () => 'CNH')).toBe('blocoVerde');
+  expect(corDoPrazo(p, () => 'CNH')).toBe('blocoClaro');
 });
 
 it('as quatro primeiras pessoas têm cores diferentes', () => {
@@ -62,7 +69,8 @@ it('as quatro primeiras pessoas têm cores diferentes', () => {
   expect(corDaPessoa(4)).toBe(corDaPessoa(0));
 });
 
-it('o texto é branco só no azul', () => {
+it('o texto é branco só nas escuras', () => {
   expect(textoSobre('no')).toBe('#FFFFFF');
-  expect(textoSobre('blocoAmarelo')).toBe('#15171C');
+  expect(textoSobre('blocoNoite')).toBe('#FFFFFF');
+  expect(textoSobre('blocoMedio')).toBe('#15171C');
 });

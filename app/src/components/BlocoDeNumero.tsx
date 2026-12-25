@@ -7,9 +7,9 @@ import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
-import { type CorDeBloco, textoSobre } from '../logic/cores';
+import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
 import { semViuva } from '../logic/texto';
-import { fonte } from '../theme/tokens';
+import { cor, fonte } from '../theme/tokens';
 
 // Bloco com a contagem (aba Acervo e perfil), em cor inteira desde a parte 139: o
 // nome em cima, a conta escrita na etiqueta embaixo e o desenho no canto direito.
@@ -42,7 +42,7 @@ export function BlocoDeNumero({
       style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
     >
       <View style={[estilos.desenho, largo && estilos.desenhoLargo]} aria-hidden pointerEvents="none">
-        <Desenho nome={desenho} tamanho={Math.round(altura * parte)} corpo />
+        <Desenho nome={desenho} tamanho={Math.round(altura * parte)} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
       </View>
       {/* Com 2 palavras o semViuva colaria as duas numa só; só junta as
           últimas quando há 3 ou mais. */}

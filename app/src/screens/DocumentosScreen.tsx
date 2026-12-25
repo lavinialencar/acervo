@@ -259,7 +259,9 @@ const estilos = StyleSheet.create({
     fontSize: 15,
     fontFamily: fonte.regular,
     color: cor.tinta,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.papel,
+    borderWidth: 1,
+    borderColor: cor.fracoMais,
   },
   filtro: { marginTop: 12 },
   // O grupo da lista já tem a borda de 24 dele.

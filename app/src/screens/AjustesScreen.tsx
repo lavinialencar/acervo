@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
     marginHorizontal: MARGEM_DO_BLOCO,
     padding: 18,
     borderRadius: raio.blocoCor,
-    backgroundColor: cor.blocoLilas,
+    backgroundColor: cor.blocoCeu,
   },
   cartaoCopiaTexto: { flex: 1, gap: 2, alignItems: 'flex-start' },
   cartaoCopiaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },

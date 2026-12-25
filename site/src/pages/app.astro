@@ -300,11 +300,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    O que era tópico de cada função foi pra lista do "E mais" */
 .grade-rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
 /* em blocos de cor desde 24/12/2026 (parte 139), como a home e o app; a tela de exemplo vai em branco por cima */
-.rec{display:flex;flex-direction:column;background:var(--bloco-lilas);border-radius:32px;padding:32px 32px 36px}
-.rec:nth-child(2){background:var(--bloco-amarelo)}
+.rec{display:flex;flex-direction:column;background:var(--bloco-ceu);border-radius:32px;padding:32px 32px 36px}
+.rec:nth-child(2){background:var(--bloco-medio)}
 .rec:nth-child(3){background:var(--bloco-lilas-claro)}
-.rec:nth-child(4){background:var(--bloco-verde)}
-.rec:nth-child(5){background:var(--bloco-rosa)}
+.rec:nth-child(4){background:var(--bloco-claro)}
+.rec:nth-child(5){background:var(--bloco-ceu)}
 .rec:nth-child(6){background:var(--bloco-cinza)}
 .rec h3{font-size:clamp(20px,1.8vw,23px);margin:0 0 10px;line-height:1.2}
 .rec > p{margin:0;color:var(--tinta-2);font-size:16.5px;line-height:1.55}
@@ -352,10 +352,10 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .d-val{grid-column:2;grid-row:1;font-size:13px;font-weight:600;white-space:nowrap}
 .d-no{position:absolute;right:16px;bottom:14px;width:12px;height:12px;border-radius:50%;background:var(--no)}
 .doc:not(:last-child) .d-no{display:none}
-.doc.ident{background:var(--bloco-lilas)}
-.doc.transito{background:var(--bloco-verde)}
-.doc.viagem{background:var(--bloco-rosa)}
-.doc.certidao{background:var(--bloco-amarelo)}
+.doc.ident{background:var(--doc-identidade)}
+.doc.transito{background:var(--doc-transito)}
+.doc.viagem{background:var(--doc-viagem)}
+.doc.certidao{background:var(--doc-registro)}
 .mini-docs li > span:last-child{grid-column:2;font-size:13.5px;color:var(--fraco)}
 .mini-cal li{grid-template-columns:44px minmax(0,1fr)}
 .mini-cal .dia{grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--linha);border-radius:10px;font-weight:700;font-size:17px;line-height:1;gap:8px;padding:6px 0}
@@ -376,7 +376,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini{background:var(--papel);border-radius:22px;padding:14px;width:100%;max-width:340px}
 .mini-t{font-family:var(--ft);font-weight:600;font-size:18px;margin:0}
 /* a tela do prazo no app: o bloco na cor dele, com o tempo em letra grande */
-.mini-bloco{background:var(--bloco-verde);border-radius:18px;padding:14px 16px}
+.mini-bloco{background:var(--bloco-lilas-claro);border-radius:18px;padding:14px 16px}
 .mini-q{font-family:var(--ft);font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 2px}
 .mini-f{font-size:13.5px;color:var(--tinta-2);margin:12px 4px 14px}
 .mini-d{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;margin:0}
@@ -385,9 +385,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-b span{background:var(--no-claro);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
 .mini-b span + span{background:var(--fosco);color:var(--tinta)}
 /* privacidade em frase grande, como o meio da página do Gentler Streak (escolha 04 dela), sem gradiente e sem sombra:
-   num bloco lilás desde a parte 139. O cadeado fica à esquerda do título (parte 70) */
+   num bloco fosco desde a parte 141. O cadeado fica à esquerda do título (parte 70) */
 .cofre{margin-top:120px}
-.cofre-caixa{background:var(--bloco-lilas);border-radius:32px;padding:64px 56px 52px;text-align:center}
+.cofre-caixa{background:var(--fosco);border-radius:32px;padding:64px 56px 52px;text-align:center}
 .cofre-cab{display:flex;align-items:flex-start;justify-content:center;gap:16px}
 .cadeado{flex:none;margin-top:-4px}
 .cofre-cab h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}

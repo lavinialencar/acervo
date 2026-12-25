@@ -143,7 +143,7 @@ export function CentralScreen() {
   const atalhos = [
     ...(medidas.colunas === 2
       ? [
-          <Bloco key="marcar" fundo="blocoLilas" rotulo="Marcar o que aconteceu" aoTocar={marcar} style={[estilos.pequeno, { minHeight: medidas.pequeno }]}>
+          <Bloco key="marcar" fundo="blocoCeu" rotulo="Marcar o que aconteceu" aoTocar={marcar} style={[estilos.pequeno, { minHeight: medidas.pequeno }]}>
             <Text style={[estilos.nomeDoPrazo, { fontSize: nomeDeMarcar.letra }]}>{nomeDeMarcar.texto}</Text>
             <View style={estilos.maisNoPe}>
               <IconeMais corTraco={cor.noEscuro} tamanho={24} />
@@ -171,7 +171,7 @@ export function CentralScreen() {
     />,
     <Atalho
       key="ficha"
-      fundo="blocoLilas"
+      fundo="blocoCeu"
       nome="Ficha"
       conta="de emergência"
       medidas={medidas}
@@ -339,7 +339,7 @@ function PessoaNoBloco({ nome, medidas }: { nome: 'bicho'; medidas: MedidasDosBl
   const largo = medidas.colunas === 3;
   return (
     <View style={[estilos.pessoa, largo && estilos.pessoaLarga]} aria-hidden pointerEvents="none">
-      <Cena nome={nome} largura={medidas.largura * (largo ? 0.56 : 0.52)} altura={medidas.altura * (largo ? 0.9 : 0.82)} corNo={cor.blocoAmarelo} />
+      <Cena nome={nome} largura={medidas.largura * (largo ? 0.56 : 0.52)} altura={medidas.altura * (largo ? 0.9 : 0.82)} corNo={cor.amarelo} />
     </View>
   );
 }

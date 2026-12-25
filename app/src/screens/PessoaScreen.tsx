@@ -205,7 +205,7 @@ export function PessoaScreen({ route }: Props) {
           <View style={estilosDosBlocos.fileira}>
             <BlocoDeNumero
               desenho="pasta"
-              fundo="blocoLilas"
+              fundo="blocoCeu"
               numero={documentos.length}
               conta={documentos.length === 0 ? 'nenhum' : `${documentos.length} no total`}
               nome="Documentos"
@@ -213,7 +213,7 @@ export function PessoaScreen({ route }: Props) {
             />
             <BlocoDeNumero
               desenho="martelo"
-              fundo="blocoAmarelo"
+              fundo="blocoLilasClaro"
               numero={abertas.length}
               conta={abertas.length === 0 ? 'nenhum' : `${abertas.length} correndo`}
               nome="Prazos"
@@ -225,7 +225,7 @@ export function PessoaScreen({ route }: Props) {
             <View style={estilosDosBlocos.fileira}>
               <BlocoDeNumero
                 desenho="livro"
-                fundo="blocoRosa"
+                fundo="blocoClaro"
                 numero={guiasDela.length}
                 conta={contar(guiasDela.length, 'guia', 'guias')}
                 nome="Guias abertos"
@@ -237,7 +237,7 @@ export function PessoaScreen({ route }: Props) {
               />
               <BlocoDeNumero
                 desenho="calendario"
-                fundo="blocoVerde"
+                fundo="blocoMedio"
                 numero={vencem}
                 conta={vencem === 0 ? 'nenhum' : `${vencem} em 30 dias`}
                 nome="Vence em breve"

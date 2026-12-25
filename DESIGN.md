@@ -97,20 +97,22 @@
 | `ambar` | `#E2A33B` | nó de evento, regulamento |
 | `ambar-claro` / `ambar-texto` | `#FBF1DE` / `#8A5A0B` | selo de regulamento |
 
-**A cor de cada assunto** (24/12/2026, parte 138). Mora em `design/tokens.json`, em `tema`, e sai como `--tema-<slug>` no site e `corTema` no app. É uma tabela só: tela nenhuma escolhe cor por posição na lista.
+**A cor de cada assunto** (24/12/2026, parte 138; em azul e amarelo desde 25/12/2026, parte 141). Mora em `design/tokens.json`, em `tema`, e sai como `--tema-<slug>` no site e `corTema` no app. É uma tabela só: tela nenhuma escolhe cor por posição na lista.
 
 | Assunto | Cor | Hex | Texto em cima |
 |---|---|---|---|
-| Família | `bloco-amarelo` | `#FFC93C` | `tinta` (11,7:1) |
-| Trabalho e renda | `no` | `#4051B5` | branco (6,9:1) |
-| Casa | `bloco-rosa` | `#F5B3CB` | `tinta` (10,4:1) |
-| Documentos e golpe | `bloco-lilas` | `#C3CBF5` | `tinta` (11,3:1) |
-| Carro e trânsito | `bloco-verde` | `#BFE3CF` | `tinta` (12,9:1) |
+| Família | `no` | `#4051B5` | branco (6,9:1) |
+| Trabalho e renda | `bloco-noite` | `#1B2148` | branco (15,5:1) |
+| Casa | `bloco-ceu` | `#C0CEF9` | `tinta` (11,5:1) |
+| Documentos e golpe | `bloco-medio` | `#97ACF3` | `tinta` (8,1:1) |
+| Carro e trânsito | `bloco-claro` | `#D6DFFB` | `tinta` (13,5:1) |
 | Consumo | `bloco-lilas-claro` | `#E9ECFB` | `tinta` (15,2:1) |
 | Morte e luto | `bloco-cinza` | `#E3E5EE` | `tinta` (14,3:1) |
 | Todos os prazos | `no-escuro` | `#2D3980` | branco (10,5:1) |
 
-Texto de apoio em cima de bloco é `tinta-2` (de 7,0 a 10,3:1). `fraco` só no `bloco-lilas-claro` e no `bloco-cinza`; nos outros cai pra 3,7 a 4,6:1 e reprova.
+**O amarelo (`amarelo`, `#FFC93C`) é só a parte pintada do desenho**, nunca fundo de bloco: é o oposto do azul na roda de cores, e em dose pequena ele aponta a pessoa sem disputar com a marca. Nos blocos escuros o traço do ícone é branco. Onde a cor é o próprio traço (a sacola, a flor), a pintura é `no`: linha amarela some no azul-claro (1,2 a 1,4:1).
+
+Texto de apoio em cima de bloco é `tinta-2` (de 5,5 a 10,3:1). `fraco` só no `bloco-lilas-claro`, no `bloco-cinza` e no `bloco-claro`; no `bloco-ceu` e no `bloco-medio` cai pra 4,1 e 2,9:1 e reprova.
 
 **Regras de cor.**
 1. **A assinatura é o azul; a cor do assunto vem em bloco inteiro** (24/12/2026, parte 138; até aqui era "uma cor de assinatura, em pouca dose", e nenhuma cor pintava cartão ou fundo). Bloco de cor é o assunto (home, categoria, topo do guia, tabela de prazos) ou a tela do app; texto corrido, lista e formulário seguem em branco ou `bloco-lilas-claro`. No luto o bloco é cinza, sem cor viva. O azul aparece no ponto do símbolo, no +, no marcador numerado, no fio de 1 px que liga e no eixo com ponto da linha do tempo (seção 9), no contorno de destaque (card "Guias por evento", passo de agora) e nas ações: o botão principal do site cheio, o secundário em `no-claro`. Nunca pinta card ou fundo inteiro. Desde 01/12/2026 o cartão de documento tem cor sólida clara pela família (regra 6), e o resumo do próximo prazo na Central usa a cor da identidade, `#C8D2EA`, com texto em `tinta`. Nenhum dos dois é azul cheio; texto azul sobre eles só em `no-escuro` (6,9:1).
@@ -118,15 +120,15 @@ Texto de apoio em cima de bloco é `tinta-2` (de 7,0 a 10,3:1). `fraco` só no `
 3. **Dose por momento.** Desde 24/12/2026 quem dá a dose é a cor do assunto (tabela acima). Onde o desenho ainda mora num quadro sem assunto, a variável segue sendo o fundo dele: `fosco` por padrão, `no-claro` nos guias de coisa boa (bebê, casamento, união estável, gestante, diploma, marca registrada). Fonte, nó e traço nunca mudam.
 4. **Selo de prazo:** lei em `tinta` sobre `fosco` com contorno `tinta`; regulamento em `ambar-texto` sobre `ambar-claro`; recomendação em `verde-texto` sobre `verde-claro`; sem prazo em `fraco` sobre `fosco`. Sem vermelho: prazo não é alarme.
 5. **Nada preto em botão ou pílula** (regra dela de 24/11/2026). Preto só em texto, linha e contorno. Nenhum cartão de documento em tinta cheia: vira bloco preto.
-6. **A cor do cartão de documento diz a família do documento, na paleta dos blocos** (24/12/2026, parte 139; de 01/12 até aqui eram cinco tons claros só deles, "cartão 1" com "um pouco mais de cor sólida"). A mesma cor vale no cartão da carteira, na lista por tipo e no bloco da validade na Central. Texto em `tinta`, o nó e o detalhe do desenho em `no`. Não se mistura com o tipo de prazo, que fica escrito na etiqueta. Mora em `app/src/logic/cores.ts` (`COR_DA_FAMILIA`).
+6. **A cor do cartão de documento diz a família do documento, e é o único lugar do Acervo fora do azul** (24/12/2026, parte 139; cores só dele desde 25/12/2026, parte 141: "o documentos fica como está"). A mesma cor vale no cartão da carteira e na lista por tipo. A validade que vence, na Central, é um prazo como os outros e fica em azul. Texto em `tinta`, o nó e o detalhe do desenho em `no`. Não se mistura com o tipo de prazo, que fica escrito na etiqueta. Mora em `app/src/logic/cores.ts` (`COR_DA_FAMILIA`).
 
 | Família | Bloco | `tinta` por cima |
 |---|---|---|
-| Identidade (RG, CIN, CPF, título de eleitor) | `bloco-lilas` (#C3CBF5) | 11,3:1 |
-| Trânsito (CNH, documento do carro) | `bloco-verde` (#BFE3CF) | 12,9:1 |
-| Viagem (passaporte) | `bloco-rosa` (#F5B3CB) | 10,4:1 |
-| Registro civil (certidões) | `bloco-amarelo` (#FFC93C) | 11,7:1 |
-| Os outros (carteira de trabalho, comprovante, apólice, contrato, outro) | `bloco-lilas-claro` (#E9ECFB) | 15,2:1 |
+| Identidade (RG, CIN, CPF, título de eleitor) | `doc-identidade` (#C3CBF5) | 11,3:1 |
+| Trânsito (CNH, documento do carro) | `doc-transito` (#BFE3CF) | 12,9:1 |
+| Viagem (passaporte) | `doc-viagem` (#F5B3CB) | 10,4:1 |
+| Registro civil (certidões) | `doc-registro` (#FFC93C) | 11,7:1 |
+| Os outros (carteira de trabalho, comprovante, apólice, contrato, outro) | `doc-outros` (#E9ECFB) | 15,2:1 |
 
 **Contraste (WCAG 2.1, conferido em 29/11/2026).**
 
@@ -222,7 +224,7 @@ Escala de 4 px. Lateral de tela 24 px no app; no site, gutter de 16 px no mínim
 - **Cards de atalho (Central)** (saíram em 17/12/2026, direção 2; Documentos e os guias abertos agora estão na aba Acervo): "Guias por evento" com fundo `papel` e contorno `no` de 1,5; "Documentos" com fundo `card` e contorno `linha`. Até 29/11/2026 o segundo era "Ficha de emergência", que tem aba própria logo abaixo; Documentos não tinha outra entrada. Na Central nova o lugar deles ainda está aberto (seção 11).
 - **Resumo da Central** (30/11/2026; saiu em 17/12/2026, direção 2: o próximo prazo da lei já é a primeira linha do grupo dele, e a contagem fica no bloco "Prazos da lei" da aba Acervo): cartão raio 20 com o rótulo "Próximo prazo da lei", o passo em Inter 700 17 px, os dias que faltam em Rubik 600 48 px tabular e a fonte embaixo. Um por tela, só na Central. Fundo `#C8D2EA` (a cor da identidade nos cartões), texto `tinta`; texto azul ali só em `no-escuro`.
 - **Central em blocos** (24/12/2026, parte 139, `app/src/screens/CentralScreen.tsx`; palavras dela: "o bloco tá funcionando", "uma presença"): o próximo prazo no bloco grande, sempre `no`, com o nome do passo, quanto falta em letra grande (54 px no celular, até 92 no computador), a data, o tipo de prazo e a pessoa sentada com o bicho. Cada um dos outros tem um bloco pequeno: nome em Rubik 600 16, o tempo em 23, a data, o dono e o tipo. A cor vem do passo ou da família do documento, nunca do lugar na grade (`logic/cores.ts`): o mesmo passo tem a mesma cor na Central, no guia e na tela dele, e vizinhos na ordem do guia têm cores diferentes. O que passou diz "há 6 dias" e "passou em 24/11"; a frase do topo conta quantos passaram. Nunca "atrasado", nunca vermelho; "Venceu" só na validade de documento. Os últimos blocos são atalhos (marcar um evento, documentos, guias abertos) e entram só os que completam a fileira. Sem prazo nenhum, o bloco grande diz "Nada pendente." e chama pra marcar. Medidas em `logic/blocos.ts`: 2 colunas com vão de 10 até 700 px, 3 colunas com o bloco grande valendo 2 por 2 dali pra cima; bloco a 16 px da borda e texto solto a 24. Substitui o "Dia na Central" (linha do tempo de 17/12/2026).
-- **Aba Acervo** (17/12/2026, direção 2; em blocos desde 24/12/2026, parte 139): título "Acervo" e "Tudo o que você guardou, num lugar só." Busca em todo o Acervo (documentos, prazos e guias, cada um no seu grupo; sem nada, "Nada no Acervo com essas palavras."), em `bloco-lilas-claro` sem contorno. Os rostos da família numa fileira que rola. Cinco blocos com o nome em cima, a contagem numa etiqueta clara embaixo e o desenho à direita: Documentos em `no`, na largura toda e com a pessoa guardando a papelada; Prazos da lei em amarelo, Guias abertos em rosa, Vence em breve em verde (validade nos próximos 30 dias, quando o Acervo avisa) e Pessoas e pets em lilás; zero vira "nenhum" ou a ação ("guardar o primeiro", "cadastrar"). "Seus guias": os guias com prazo marcado ou passo feito e algo por fazer, com "1 de 6 feitos". "Documentos por tipo": amostra na cor da família, os nomes e a contagem. As listas ficam num grupo `bloco-lilas-claro` raio 20 com fio branco entre as linhas; a seta "›" só quando o toque abre outra tela (parte 87) e nunca no que sai do app (parte 111).
+- **Aba Acervo** (17/12/2026, direção 2; em blocos desde 24/12/2026, parte 139): título "Acervo" e "Tudo o que você guardou, num lugar só." Busca em todo o Acervo (documentos, prazos e guias, cada um no seu grupo; sem nada, "Nada no Acervo com essas palavras."), em campo branco com contorno `fraco-mais` (25/12/2026, parte 141). Os rostos da família numa fileira que rola. Cinco blocos com o nome em cima, a contagem numa etiqueta clara embaixo e o desenho à direita: Documentos em `no`, na largura toda e com a pessoa guardando a papelada; Prazos da lei em amarelo, Guias abertos em rosa, Vence em breve em verde (validade nos próximos 30 dias, quando o Acervo avisa) e Pessoas e pets em lilás; zero vira "nenhum" ou a ação ("guardar o primeiro", "cadastrar"). "Seus guias": os guias com prazo marcado ou passo feito e algo por fazer, com "1 de 6 feitos". "Documentos por tipo": amostra na cor da família, os nomes e a contagem. As listas ficam num grupo `bloco-lilas-claro` raio 20 com fio branco entre as linhas; a seta "›" só quando o toque abre outra tela (parte 87) e nunca no que sai do app (parte 111).
 - **Rosto do perfil** (24/12/2026, `components/Avatar.tsx`, `DECISOES.md` parte 129): círculo com a foto ou, sem foto, a inicial em Rubik 600 `no-escuro` sobre `no-claro`. 104 px no perfil, 56 na lista, 32 em linha e 20 na Central. Em cartão já `no-claro` (o aberto no computador), a inicial fica sobre `papel`. Na linha "Pessoas e pets" da aba Acervo, até três, um por cima do outro em 10 px.
 - **Cartão de perfil na lista** (24/12/2026): fundo `card`, contorno `linha`, raio de cartão, o rosto de 56 à esquerda; nome em Inter 700 17, quem é e a idade em 14 `tinta-2`, o que tem guardado em 13 `fraco`. Gente e bicho no mesmo desenho; quem morreu fica no fim, com a data.
 - **Perfil** (24/12/2026): rosto, nome e quem é no centro; os blocos com contagem da aba Acervo (`components/BlocoDeNumero.tsx`), 2 por 2; depois, tudo na borda esquerda. **Documentos essenciais:** a frase "Faltam 3 de 5", a barra em pedaços iguais (6 px de altura, vão de 4, `no` no guardado e `fosco` no que falta) e a lista. O que falta tem o + num círculo tracejado `no` e "Não tem" à direita; o guardado, o visto `verde-texto` em círculo `verde-claro`; o que a pessoa não tem fica em `fraco`, com "Tem".

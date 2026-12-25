@@ -5,7 +5,7 @@ import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useFoto } from './useFoto';
 import { inicialDoNome } from '../logic/pessoas';
-import { corDaPessoa } from '../logic/cores';
+import { corDaPessoa, textoSobre } from '../logic/cores';
 import { cor, fonte } from '../theme/tokens';
 
 // O rosto do perfil (24/12/2026, telas 24 e 13 do painel de referências):
@@ -38,7 +38,7 @@ export function Avatar({
       {uri ? (
         <Image source={{ uri }} style={estilos.foto} resizeMode="cover" />
       ) : (
-        <Text style={[estilos.inicial, { fontSize: Math.round(tamanho * 0.42), lineHeight: Math.round(tamanho * 0.56) }]}>
+        <Text style={[estilos.inicial, { fontSize: Math.round(tamanho * 0.42), lineHeight: Math.round(tamanho * 0.56) }, !fundo && { color: textoSobre(corDaPessoa(pessoa.vez)) }]}>
           {inicialDoNome(pessoa.nome)}
         </Text>
       )}
