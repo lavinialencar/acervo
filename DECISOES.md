@@ -1634,6 +1634,7 @@ A parte 138 tirou do quadro da autora o macro, que são os blocos. Esta tira o m
 - A DM Sans não tem algarismo de largura fixa. Número em coluna ou que muda na tela fica em Inter.
 - A imagem de compartilhar da home ia sair com os papéis pretos: na parte 138 cada papel virou um par, o corpo branco e o traço, e o gerador ainda juntava os dois. Consertado em `site/scripts/gerar-marca.mjs`.
 - A imagem de compartilhar da página do app ainda mostrava o site de 01/12. Agora mostra a Central.
+- A publicação do app parou sozinha, porque a versão no ar ainda usava a fonte que saiu. O `publicar.mjs` agora leva junto todo arquivo que só a versão anterior usa, e quem está com ela aberta não perde nada.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

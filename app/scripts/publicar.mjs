@@ -62,8 +62,8 @@ const noAr = [...listaDe(swNoAr), ...leitoresDe(swNoAr)];
 const codigoNoAr = noAr.find((c) => /\/index-[^/]+\.js$/.test(c));
 if (!paginaNoAr.includes(codigoNoAr)) throw new Error('A página e o sw.js no ar são de versões diferentes: outra publicação está chegando. Espere uns minutos.');
 
-const comNome = (c) => /^\/(_expo|assets)\//.test(c);
-const antigos = await Promise.all(noAr.filter((c) => comNome(c) && !novos.includes(c)).map(async (c) => [c, await baixar(c)]));
+// Tudo o que a versão no ar usa e a nova não traz mais, com nome de versão ou fixo (a fonte que saiu em 25/12/2026).
+const antigos = await Promise.all(noAr.filter((c) => c !== '/' && !existsSync(join(dist, c))).map(async (c) => [c, await baixar(c)]));
 const chegando = novos.filter((c) => c !== '/' && !noAr.includes(c));
 
 const raiz = mkdtempSync(join(tmpdir(), 'acervo-publicar-'));
