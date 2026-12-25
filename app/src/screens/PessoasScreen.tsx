@@ -136,7 +136,7 @@ const estilos = StyleSheet.create({
     backgroundColor: cor.blocoLilasClaro,
   },
   cartaoApertado: { backgroundColor: cor.noClaro2 },
-  cartaoAberto: { backgroundColor: cor.blocoLilas },
+  cartaoAberto: { backgroundColor: cor.blocoCeu },
   texto: { flex: 1, gap: 2 },
   nome: { fontSize: 17, lineHeight: 22, fontFamily: fonte.negrito, color: cor.tinta },
   quem: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },

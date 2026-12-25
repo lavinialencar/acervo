@@ -125,7 +125,7 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="prazos"
       desenho="martelo"
-      fundo="blocoAmarelo"
+      fundo="blocoMedio"
       numero={resumo.prazosDaLei}
       conta={resumo.prazosDaLei === 0 ? 'nenhum' : `${resumo.prazosDaLei} correndo`}
       nome="Prazos da lei"
@@ -135,7 +135,7 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="guias"
       desenho="livro"
-      fundo="blocoRosa"
+      fundo="blocoClaro"
       numero={resumo.guiasAbertos}
       conta={contar(resumo.guiasAbertos, 'guia', 'guias')}
       nome="Guias abertos"
@@ -148,7 +148,7 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="vence"
       desenho="calendario"
-      fundo="blocoVerde"
+      fundo="blocoCeu"
       numero={resumo.venceEmBreve}
       conta={resumo.venceEmBreve === 0 ? 'nenhum' : `${resumo.venceEmBreve} em 30 dias`}
       nome="Vence em breve"
@@ -158,7 +158,7 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="pessoas"
       desenho="casa"
-      fundo="blocoLilas"
+      fundo="blocoNoite"
       numero={pessoas.length}
       conta={contar(pessoas.length, 'perfil', 'perfis', 'cadastrar')}
       nome="Pessoas e pets"
@@ -344,7 +344,7 @@ function BlocoDosDocumentos({ total, medidas, aoTocar }: { total: number; medida
       style={[estilos.documentos, largo && { width: medidas.largura, paddingHorizontal: 25, paddingVertical: 23 }, { minHeight: altura }]}
     >
       <View style={estilos.documentosCena} aria-hidden pointerEvents="none">
-        <Cena nome="guardar" largura={medidas.largura * (largo ? 0.62 : 0.5)} altura={altura * (largo ? 0.84 : 0.8)} corNo={cor.blocoAmarelo} />
+        <Cena nome="guardar" largura={medidas.largura * (largo ? 0.62 : 0.5)} altura={altura * (largo ? 0.84 : 0.8)} corNo={cor.amarelo} />
       </View>
       <Text style={[estilos.documentosNome, largo && estilos.documentosNomeLargo]}>Documentos</Text>
       <View style={estilos.cresce} />
@@ -478,7 +478,9 @@ const estilos = StyleSheet.create({
     paddingLeft: 46,
     paddingRight: 14,
     borderRadius: 16,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.papel,
+    borderWidth: 1,
+    borderColor: cor.fracoMais,
     fontSize: 16,
     fontFamily: fonte.regular,
     color: cor.tinta,

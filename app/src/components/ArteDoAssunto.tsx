@@ -10,19 +10,19 @@ import { cor } from '../theme/tokens';
 
 // Quem mora no topo do guia, dentro da cor do assunto: a mesma pessoa ou o mesmo
 // objeto do site (site/src/data/arteDosBlocos.ts). É enfeite: o título já diz tudo.
-type Arte = { cena: NomeCena; pintura?: string } | { desenho: NomeDesenho };
+type Arte = { cena: NomeCena; pintura?: string } | { desenho: NomeDesenho; pintura?: string };
 const ARTE: Record<string, Arte> = {
-  familia: { cena: 'bicho' },
-  'trabalho-e-renda': { cena: 'leitura', pintura: cor.blocoAmarelo },
-  casa: { cena: 'planta' },
-  'documentos-e-golpe': { cena: 'guardar' },
-  'carro-e-transito': { desenho: 'carro' },
+  familia: { cena: 'bicho', pintura: cor.amarelo },
+  'trabalho-e-renda': { cena: 'leitura', pintura: cor.amarelo },
+  casa: { cena: 'planta', pintura: cor.amarelo },
+  'documentos-e-golpe': { cena: 'guardar', pintura: cor.amarelo },
+  'carro-e-transito': { desenho: 'carro', pintura: cor.amarelo },
   consumo: { desenho: 'sacola' },
   'perda-e-luto': { desenho: 'flor' },
 };
 
 export function ArteDoAssunto({ guiaId, altura }: { guiaId: string; altura: number }) {
-  const arte = ARTE[CATEGORIA_DO_GUIA[guiaId]] ?? { desenho: 'documento' as const };
-  if ('desenho' in arte) return <Desenho nome={arte.desenho} tamanho={Math.round(altura * 0.86)} corpo />;
+  const arte = ARTE[CATEGORIA_DO_GUIA[guiaId]] ?? ({ desenho: 'documento' } as Arte);
+  if ('desenho' in arte) return <Desenho nome={arte.desenho} tamanho={Math.round(altura * 0.86)} corNo={arte.pintura} corpo />;
   return <Cena nome={arte.cena} largura={altura * 1.35} altura={altura} corNo={arte.pintura} />;
 }

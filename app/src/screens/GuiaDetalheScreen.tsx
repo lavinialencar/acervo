@@ -3,7 +3,7 @@ import { View, Text, ScrollView, StyleSheet, Linking, Pressable, useWindowDimens
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ArteDoAssunto } from '../components/ArteDoAssunto';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
-import { corDoGuia, corDoPasso, textoSobre } from '../logic/cores';
+import { corDoGuia, corDoPasso, ehEscura, textoSobre } from '../logic/cores';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
@@ -159,9 +159,9 @@ export function GuiaDetalheScreen({ route }: Props) {
               </Text>{' '}
               feitos
             </Text>
-            <View style={[styles.barra, fundo === 'no' && styles.barraNoAzul]}>
+            <View style={[styles.barra, ehEscura(fundo) && styles.barraNoAzul]}>
               <View
-                style={[styles.barraCheia, fundo === 'no' && { backgroundColor: cor.papel }, { width: `${conta.total ? (conta.feitos / conta.total) * 100 : 0}%` }]}
+                style={[styles.barraCheia, ehEscura(fundo) && { backgroundColor: cor.papel }, { width: `${conta.total ? (conta.feitos / conta.total) * 100 : 0}%` }]}
               />
             </View>
           </View>

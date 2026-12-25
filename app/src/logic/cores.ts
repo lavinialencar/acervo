@@ -16,16 +16,19 @@ import { ehDeSaude } from './saude';
 
 export type CorDeBloco =
   | 'no'
-  | 'blocoAmarelo'
-  | 'blocoRosa'
-  | 'blocoVerde'
-  | 'blocoLilas'
+  | 'blocoNoite'
+  | 'blocoMedio'
+  | 'blocoCeu'
+  | 'blocoClaro'
   | 'blocoLilasClaro'
   | 'blocoCinza';
 
-// O texto que se lê em cima da cor: branco só no azul, tinta em todas as outras.
+// Os dois fundos escuros: em cima deles o texto e o traço são brancos e a pintura é amarela.
+export const ehEscura = (cor: CorDeBloco): boolean => cor === 'no' || cor === 'blocoNoite';
+
+// O texto que se lê em cima da cor: branco nas escuras, tinta em todas as outras.
 export function textoSobre(cor: CorDeBloco): string {
-  return cor === 'no' ? corBase.papel : corBase.tinta;
+  return ehEscura(cor) ? corBase.papel : corBase.tinta;
 }
 
 // A mesma tabela do site (`tema` em design/tokens.json).
@@ -36,22 +39,32 @@ export function corDoGuia(guiaId: string | null | undefined): CorDeBloco {
 
 // Um evento só pode pôr oito prazos na Central, e oito blocos da mesma cor viram
 // uma parede. Então cada passo com prazo tem a cor dele: o primeiro do guia leva a
-// do assunto e os seguintes andam na roda. O azul fica fora, é do próximo prazo.
-const RODA: CorDeBloco[] = ['blocoAmarelo', 'blocoVerde', 'blocoRosa', 'blocoLilas'];
-// Luto não entra na roda colorida.
+// do assunto e os seguintes andam na roda. As escuras ficam fora: a mais forte da
+// tela é sempre a do próximo prazo (25/12/2026, parte 141).
+const RODA: CorDeBloco[] = ['blocoMedio', 'blocoLilasClaro', 'blocoCeu', 'blocoClaro'];
+// Luto não entra na roda.
 const RODA_DO_LUTO: CorDeBloco[] = ['blocoCinza', 'blocoLilasClaro'];
 
-// O documento tem a cor da família dele, a mesma no cartão da carteira, na lista por
-// tipo e no bloco da validade que vence.
-export const COR_DA_FAMILIA: Record<FamiliaDocumento, CorDeBloco> = {
-  identidade: 'blocoLilas',
-  transito: 'blocoVerde',
-  viagem: 'blocoRosa',
-  registro: 'blocoAmarelo',
+// O cartão do documento tem a cor da família dele, a mesma na carteira e na lista por
+// tipo. É o único lugar do app fora do azul: "o documentos fica como está" (parte 141).
+export type CorDeDocumento = 'docIdentidade' | 'docTransito' | 'docViagem' | 'docRegistro' | 'docOutros';
+export const COR_DA_FAMILIA: Record<FamiliaDocumento, CorDeDocumento> = {
+  identidade: 'docIdentidade',
+  transito: 'docTransito',
+  viagem: 'docViagem',
+  registro: 'docRegistro',
+  outros: 'docOutros',
+};
+// A validade que vence é um prazo como os outros, então na Central ela é azul.
+const COR_DA_VALIDADE: Record<FamiliaDocumento, CorDeBloco> = {
+  identidade: 'blocoCeu',
+  transito: 'blocoClaro',
+  viagem: 'blocoMedio',
+  registro: 'blocoCinza',
   outros: 'blocoLilasClaro',
 };
 
-export function corDoDocumento(tipo: string | null | undefined): CorDeBloco {
+export function corDoDocumento(tipo: string | null | undefined): CorDeDocumento {
   return COR_DA_FAMILIA[familiaDoDocumento(tipo)];
 }
 
@@ -61,8 +74,10 @@ export function corDoPrazo(
   p: Prazo,
   tipoDoDocumento: (documentoId: string) => string | null | undefined = () => null
 ): CorDeBloco {
-  if (ehValidadeDeDocumento(p)) return corDoDocumento(p.origem_no_id ? tipoDoDocumento(p.origem_no_id) : null);
-  if (ehDeSaude(p)) return 'blocoVerde';
+  if (ehValidadeDeDocumento(p)) {
+    return COR_DA_VALIDADE[familiaDoDocumento(p.origem_no_id ? tipoDoDocumento(p.origem_no_id) : null)];
+  }
+  if (ehDeSaude(p)) return 'blocoCeu';
   const guia = p.origem_guia_id ? getGuia(p.origem_guia_id) : undefined;
   if (!guia) return 'blocoLilasClaro';
   const passo = guia.passos.find((x) => idPendenciaDoPasso(guia.id, x.id, p.pessoa_id ?? null) === p.id);
@@ -77,13 +92,14 @@ export function corDoPasso(guiaId: string, passoId: string | undefined): CorDeBl
   const passo = Math.max(0, comPrazo.findIndex((x) => x.id === passoId));
   const doAssunto = corDoGuia(guiaId);
   if (doAssunto === 'blocoCinza') return RODA_DO_LUTO[passo % RODA_DO_LUTO.length];
-  // Azul e lilás claro não estão na roda: começam no lilás, a cor vizinha.
-  const comeco = RODA.includes(doAssunto) ? RODA.indexOf(doAssunto) : RODA.indexOf('blocoLilas');
+  // As escuras não estão na roda: começam no azul médio, a cor vizinha.
+  const comeco = Math.max(0, RODA.indexOf(doAssunto));
   return RODA[(comeco + passo) % RODA.length];
 }
 
 // O rosto sem foto: a inicial em cima da cor da vez em que o perfil foi criado. As
-// quatro primeiras pessoas da família têm quatro cores diferentes.
+// quatro primeiras pessoas da família têm quatro azuis, do claro ao quase preto.
+const RODA_DAS_PESSOAS: CorDeBloco[] = ['blocoMedio', 'no', 'blocoClaro', 'blocoNoite'];
 export function corDaPessoa(vez: number): CorDeBloco {
-  return RODA[vez % RODA.length];
+  return RODA_DAS_PESSOAS[vez % RODA_DAS_PESSOAS.length];
 }

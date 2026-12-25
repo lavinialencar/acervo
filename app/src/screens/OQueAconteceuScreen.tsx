@@ -9,7 +9,7 @@ import { Desenho } from '../components/Desenhos';
 import { NavegacaoAba } from '../navigation/types';
 import { Bloco, Grade } from '../components/Bloco';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
-import { corDoGuia, textoSobre } from '../logic/cores';
+import { corDoGuia, ehEscura, textoSobre } from '../logic/cores';
 import { getGuia } from '../data/guias';
 import { acaoDoEvento, EVENTOS_DA_GRADE, EventoDaGrade } from '../logic/eventosGrade';
 import { semViuva } from '../logic/texto';
@@ -46,7 +46,7 @@ export function OQueAconteceuScreen() {
         <Text style={[estilos.momentoNome, estreito && estilos.momentoNomeEstreito, sobre]}>{evento.nome}</Text>
         <Text style={[estilos.momentoFrase, sobre]}>{evento.frase}</Text>
         <View style={estilos.momentoDesenho} aria-hidden pointerEvents="none">
-          <Desenho nome={evento.desenho} tamanho={74} corNo={fundo === 'no' ? cor.blocoAmarelo : undefined} corpo />
+          <Desenho nome={evento.desenho} tamanho={74} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
         </View>
       </Bloco>
     );

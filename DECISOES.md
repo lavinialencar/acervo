@@ -1584,7 +1584,28 @@ Pedido da autora, olhando a home no ar com os blocos da parte 138: "Deixa ele na
 
 **A regra que fica:** cor de fundo é de bloco de assunto. Caixa em que se escreve é branca, com contorno. Caixa que chama pra outra página é `fosco`.
 
-**Em aberto:** a paleta dos blocos de assunto e das três promessas. O desenho e o arranjo ficam; as cores vão ser trocadas por uma paleta tirada de marcas que têm o azul como cor principal, medida e não chutada. Nada disso muda antes de ela escolher.
+**Em aberto (resolvido na parte 141):** a paleta dos blocos de assunto e das três promessas. O desenho e o arranjo ficam; as cores vão ser trocadas por uma paleta tirada de marcas que têm o azul como cor principal, medida e não chutada. Nada disso muda antes de ela escolher.
+
+## 25/12/2026, parte 141: azul e um amarelo
+
+A autora escolheu a paleta 2 entre três, montadas a partir de cores medidas no código de 32 sites de marca azul: "Azul e amarelo". E pediu: "mas o documentos fica como está ok?"
+
+| Assunto | Antes | Depois |
+|---|---|---|
+| Família | amarelo | `no` `#4051B5` |
+| Trabalho e renda | `no` | `bloco-noite` `#1B2148` |
+| Casa | rosa | `bloco-ceu` `#C0CEF9` |
+| Documentos e golpe | lilás | `bloco-medio` `#97ACF3` |
+| Carro e trânsito | verde | `bloco-claro` `#D6DFFB` |
+| Consumo, Morte e luto, Todos os prazos | sem mudança | sem mudança |
+
+**O amarelo saiu do fundo e foi pro desenho.** Ele é a parte pintada, e só ela. De onde veio: o Mercado Pago usa o azul com quase preto e amarelo; o Headspace, azul e amarelo. A dose pequena é escolha nossa, não delas.
+
+**O que mudou no site:** os blocos da home, o topo de cada guia, os ícones de Todos os guias, os três quadrados de "Por que confiar" (azuis escuros, traço branco e pintura amarela), a página do app, o celular de exemplo e a página que não existe.
+
+**O que mudou no app:** Central, aba Acervo, Guias, "O que aconteceu?", perfis e a estante da abertura. Os prazos menores andam em quatro azuis claros; escuro, só o próximo. As buscas de Acervo, Documentos e Guias ficaram brancas com contorno, a regra da parte 140.
+
+**O que não mudou:** o cartão de documento. Identidade, trânsito, viagem, registro civil e os outros seguem com as cores de antes, na carteira, na lista por tipo e na página do app. Elas ganharam nome próprio (`doc-*`) em `design/tokens.json`, pra ninguém trocar sem querer junto com os blocos. A validade que vence, na Central, ficou azul como os outros prazos.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

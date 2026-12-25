@@ -18,23 +18,29 @@
   --ambar:#E2A33B; /* nó de evento, regulamento (só forma) */
   --ambar-claro:#FBF1DE; /* fundo do selo de regulamento */
   --ambar-texto:#8A5A0B; /* texto do selo de regulamento */
-  --bloco-amarelo:#FFC93C; /* bloco de cor inteira; texto em tinta */
-  --bloco-rosa:#F5B3CB; /* bloco de cor inteira; texto em tinta */
-  --bloco-verde:#BFE3CF; /* bloco de cor inteira; texto em tinta */
-  --bloco-lilas:#C3CBF5; /* bloco de cor inteira; texto em tinta */
-  --bloco-lilas-claro:#E9ECFB; /* bloco de cor inteira e campo; texto em tinta */
+  --amarelo:#FFC93C; /* a parte pintada do desenho; nunca fundo de bloco */
+  --bloco-noite:#1B2148; /* bloco de cor inteira; texto em branco */
+  --bloco-medio:#97ACF3; /* bloco de cor inteira; texto em tinta */
+  --bloco-ceu:#C0CEF9; /* bloco de cor inteira; texto em tinta */
+  --bloco-claro:#D6DFFB; /* bloco de cor inteira; texto em tinta */
+  --bloco-lilas-claro:#E9ECFB; /* bloco de cor inteira; texto em tinta */
   --bloco-cinza:#E3E5EE; /* bloco de luto e de espera; texto em tinta */
+  --doc-identidade:#C3CBF5; /* só cartão de documento; texto em tinta */
+  --doc-transito:#BFE3CF; /* só cartão de documento; texto em tinta */
+  --doc-viagem:#F5B3CB; /* só cartão de documento; texto em tinta */
+  --doc-registro:#FFC93C; /* só cartão de documento; texto em tinta */
+  --doc-outros:#E9ECFB; /* só cartão de documento; texto em tinta */
   --raio-botao:12px; /* botão de 48 px */
   --raio-botao-pequeno:10px; /* botão pequeno dentro de cartão, 30 a 36 px */
   --raio-selo:6px; /* selo de prazo */
   --raio-card:16px; /* card do app */
   --raio-bloco:20px; /* bloco grande, cartão de guia na lista do site */
   --raio-bloco-cor:26px; /* bloco de cor inteira (temas da home, Central e Acervo) */
-  --tema-familia:var(--bloco-amarelo);
-  --tema-trabalho-e-renda:var(--no);
-  --tema-casa:var(--bloco-rosa);
-  --tema-documentos-e-golpe:var(--bloco-lilas);
-  --tema-carro-e-transito:var(--bloco-verde);
+  --tema-familia:var(--no);
+  --tema-trabalho-e-renda:var(--bloco-noite);
+  --tema-casa:var(--bloco-ceu);
+  --tema-documentos-e-golpe:var(--bloco-medio);
+  --tema-carro-e-transito:var(--bloco-claro);
   --tema-consumo:var(--bloco-lilas-claro);
   --tema-perda-e-luto:var(--bloco-cinza);
   --tema-prazos:var(--no-escuro);

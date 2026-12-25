@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   // Busca cheia em lilás claro e cartão em fosco, sem contorno, na borda dos
   // blocos (parte 139): a mesma lista do site, com a cor só no quadrado do ícone.
-  busca: { marginHorizontal: MARGEM_DO_BLOCO, marginBottom: 8, minHeight: 50, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, fontSize: 16, fontFamily: fonte.regular, color: cor.tinta, backgroundColor: cor.blocoLilasClaro },
+  busca: { marginHorizontal: MARGEM_DO_BLOCO, marginBottom: 8, minHeight: 50, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, fontSize: 16, fontFamily: fonte.regular, color: cor.tinta, backgroundColor: cor.papel, borderWidth: 1, borderColor: cor.fracoMais },
   cartao: { padding: 16, marginHorizontal: MARGEM_DO_BLOCO, marginVertical: 5, borderRadius: raio.blocoCor, backgroundColor: cor.fosco },
   cartaoApertado: { backgroundColor: cor.blocoLilasClaro },
   cartaoAberto: { backgroundColor: cor.noClaro2 },

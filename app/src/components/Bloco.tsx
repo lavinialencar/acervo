@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { type CorDeBloco, textoSobre } from '../logic/cores';
+import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
 import { cor, fonte, raio } from '../theme/tokens';
 import { marcaAberta } from '../navigation/PilhaDividida';
 
@@ -48,7 +48,7 @@ export function Bloco({
 // A etiqueta dentro do bloco ("14 no total"): véu branco sobre a cor.
 export function Etiqueta({ fundo, texto, style }: { fundo: CorDeBloco; texto: string; style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[estilos.etiqueta, fundo === 'no' && estilos.etiquetaNoAzul, style]}>
+    <View style={[estilos.etiqueta, ehEscura(fundo) && estilos.etiquetaNoAzul, style]}>
       <Text style={[estilos.etiquetaTexto, { color: textoSobre(fundo) }]}>{texto}</Text>
     </View>
   );
