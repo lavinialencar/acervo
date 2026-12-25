@@ -12,7 +12,7 @@ import { ehDeFalecido } from '../logic/pessoas';
 import { aoMudarDados } from '../db/mudancas';
 import { guias } from '../data/guias';
 import { IconeBarra, type NomeIconeBarra } from '../components/IconeBarra';
-import { Simbolo } from '../components/Simbolo';
+import { NomeDaMarca, Simbolo } from '../components/Simbolo';
 import { documentosPorFamilia, guiasAbertos, resumoDoAcervo, ROTULO_FAMILIA } from '../logic/acervo';
 import { COR_DA_FAMILIA } from '../logic/cores';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
@@ -113,7 +113,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
       <ScrollView contentContainerStyle={estilos.conteudo}>
         <View style={estilos.marca}>
           <Simbolo tamanho={28} branco />
-          <Text style={estilos.marcaTexto}>Acervo</Text>
+          <NomeDaMarca corpo={21} branco />
         </View>
 
         <View accessibilityRole="tablist">
@@ -148,7 +148,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
         </View>
 
         <Text style={estilos.secao} accessibilityRole="header">
-          Seu acervo
+          Seu Acervo
         </Text>
         <Bloco
           desenho="pessoas"
@@ -309,15 +309,14 @@ const estilos = StyleSheet.create({
   },
   conteudo: { paddingHorizontal: 12, paddingTop: 20, paddingBottom: 24 },
   marca: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingTop: 2, paddingBottom: 22 },
-  marcaTexto: { fontSize: 19, fontFamily: fonte.titulo, color: cor.papel },
   item: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     // 44 de toque: desde a parte 111 a barra também aparece em tablet (800 a 1177 px)
     height: 44,
-    paddingHorizontal: 10,
-    borderRadius: 14,
+    paddingHorizontal: 12,
+    borderRadius: 22,
     marginBottom: 2,
   },
   itemSobre: { backgroundColor: cor.noEscuro },

@@ -646,14 +646,14 @@ const leis = [
 </script>
 
 <style>
-h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:1.08}
 .td-lead{font-size:18px;color:var(--tinta-2);margin:14px 0 0}
 
 /* topo no roteiro do /app (parte 75): título, abertura e ação no centro; embaixo, o resultado de exemplo num celular
    e três leis em volta, cada uma ligada a ele por um fio reto com o nó no fim */
 .td-topo{padding-top:64px;padding-bottom:104px}
 .topo-txt{text-align:center}
-.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
+.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.02em!important;line-height:1.02}
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
 /* a volta de quem já guardou (21/12/2026): uma linha discreta, pra não competir com os dois botões */
@@ -680,7 +680,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .a3 .no-av{right:calc(100% - 5px)}
 .cel-tela{position:relative;background:var(--papel);border-radius:36px;padding:28px 20px 26px;box-shadow:0 0 0 9px var(--tinta)}
 .cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
-.cel-t{font-family:var(--ft);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
+.cel-t{font-family:var(--ft);font-weight:700;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
 .cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 18px}
 /* cada benefício na linha do tempo do app: o nó redondo com o desenho, o fio reto até o próximo, o nome e o selo */
 .linha-b{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:0 0 14px}
@@ -736,7 +736,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .um-a-um .pg{display:block;padding:0;border:0}
 .um-a-um .pg .marcador{display:none}
 .um-a-um .pg h3{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.02em!important;line-height:1.22}
-.campo{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);cursor:text;transition:border-color .15s,box-shadow .15s}
+.campo{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 24px;border:1px solid var(--contorno);border-radius:var(--raio-botao);background:var(--papel);cursor:text;transition:border-color .15s,box-shadow .15s}
 /* o halo do foco em no-claro-2: o no-claro quase sumia sobre a caixa fosca */
 .campo:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro-2)}
 .campo.com-erro{border-color:var(--ambar-texto)}
@@ -753,14 +753,14 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .contador .campo{margin-top:0;flex:0 1 200px}
 .contador .ct{display:none}
 .um-a-um .contador .ct{display:block}
-.ct{position:relative;flex:none;width:58px;height:58px;border:1.5px solid var(--linha);border-radius:14px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
+.ct{position:relative;flex:none;width:58px;height:58px;border:1px solid var(--contorno);border-radius:50%;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
 .ct:hover{border-color:var(--no);background:var(--no-claro)}
 .ct:focus-visible{outline:3px solid var(--no);outline-offset:3px}
 .ct::before,.ct.mais-um::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.4px;margin:-1.2px 0 0 -9px;background:var(--tinta);border-radius:2px}
 .ct.mais-um::after{transform:rotate(90deg)}
 /* as respostas de escolher: linhas largas, uma embaixo da outra, com a bolinha à esquerda (toque de 60 px) */
 .opcoes{display:flex;flex-direction:column;gap:10px;margin-top:22px;max-width:480px}
-.op{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 20px;border:1.5px solid var(--linha);border-radius:14px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
+.op{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 22px;border:1px solid var(--contorno);border-radius:30px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
 .op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .op-bola{flex:none;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--tinta-2);border-radius:50%;background:var(--papel);transition:border-color .15s}
 .op-bola::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--no);transform:scale(0);transition:transform .15s}
@@ -817,7 +817,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
    tamanho do nome do guia (antes, ao lado num cartão e embaixo no outro) */
 :global(.c-pe){margin-top:auto;padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 :global(.c-pe)::before{content:"";align-self:stretch;height:1px;background:var(--linha);margin-bottom:8px}
-:global(.c-pe .onde){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:9px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+:global(.c-pe .onde){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:9px 18px;border-radius:22px;text-decoration:none;transition:background .15s}
 .regra :global(.c-pe .onde){background:var(--no-claro-2)}
 :global(.c-pe .onde:hover){background:var(--no-claro-forte)}
 :global(.c-pe .fonte){margin:0;font-size:13.5px;line-height:1.5;color:var(--fraco)}
@@ -831,8 +831,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .td-faq{margin-top:120px}
 .faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
 .td-faq details{border-bottom:1px solid var(--linha)}
-/* a pergunta em Rubik 600, igual às dos guias (styles/guia.css, 21/12/2026) */
-.td-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+/* a pergunta em DM Sans 700, igual às dos guias (styles/guia.css, 21/12/2026) */
+.td-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .td-faq summary::-webkit-details-marker{display:none}
 .td-faq summary:hover{color:var(--no-escuro)}
 .mais{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s}
@@ -843,7 +843,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 
 /* sem a linha de cima desde 21/12/2026: não separava dado, o espaço já separa */
 .td-fecho{margin-top:120px;text-align:center}
-.td-fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
+.td-fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.02em!important;line-height:1.05}
 .td-fecho > p{margin:20px 0 0;font-size:19px;color:var(--tinta-2);text-wrap:balance}
 .fecho-cats{margin-top:40px;text-align:left}
 .fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:36px}

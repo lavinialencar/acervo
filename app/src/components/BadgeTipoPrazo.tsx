@@ -32,7 +32,7 @@ export function BadgeTipoPrazo({ tipo }: { tipo: TipoPrazo }) {
 const styles = StyleSheet.create({
   badge: {
     borderRadius: raio.selo,
-    paddingHorizontal: 8,
+    paddingHorizontal: 9,
     paddingVertical: 3,
     alignSelf: 'flex-start',
   },

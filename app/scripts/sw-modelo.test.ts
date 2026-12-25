@@ -6,7 +6,7 @@ import { join } from 'path';
 import { runInNewContext } from 'vm';
 
 const CODIGO = '/_expo/static/js/web/index-abc.js';
-const FONTE = '/fonts/rubik.woff2';
+const FONTE = '/fonts/titulo.woff2';
 const DESENHO = '/assets/@react-navigation/voltar@2x.png';
 const LEITOR = '/assets/leitura-1/tesseract.min.js';
 const PAGINA = `<script src="${CODIGO}"></script>`;

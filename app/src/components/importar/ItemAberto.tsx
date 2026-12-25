@@ -39,8 +39,8 @@ import {
   campoNoComputador,
   cor,
   fonte,
-  raio,
   tituloDeTela,
+  campoDeTexto,
 } from '../../theme/tokens';
 
 type Pergunta = 'tipo' | 'nome' | 'dono' | 'validade' | 'juntar';
@@ -313,17 +313,7 @@ const estilos = StyleSheet.create({
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 16 },
   ajuda: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco, marginTop: 8 },
-  input: {
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: raio.botao,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: cor.tinta,
-    backgroundColor: cor.papel,
-    fontFamily: fonte.regular,
-  },
+  input: campoDeTexto,
   rodape: { marginTop: 24 },
   textoBotao: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: 2, marginTop: 4 },
   textoBotaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.fraco },

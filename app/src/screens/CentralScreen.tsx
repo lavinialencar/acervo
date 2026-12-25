@@ -10,7 +10,7 @@ import { donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../lo
 import { Avatar } from '../components/Avatar';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { ROTULO_PRAZO } from '../components/BadgeTipoPrazo';
-import { Bloco, Etiqueta, Grade, tituloDoBloco } from '../components/Bloco';
+import { Adesivo, Bloco, Etiqueta, Grade, tituloDoBloco } from '../components/Bloco';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { Cena, Desenho } from '../components/Desenhos';
 import { Escolhas } from '../components/Escolhas';
@@ -22,7 +22,7 @@ import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../nav
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva, tituloQueCabe } from '../logic/texto';
-import { medidasDosBlocos, quantosAtalhos, type MedidasDosBlocos } from '../logic/blocos';
+import { desenhoAoLado, medidasDosBlocos, quantosAtalhos, type MedidasDosBlocos } from '../logic/blocos';
 import { dataDoPrazo, dataFalada, ordemDaCentral, tempoDoPrazo } from '../logic/central';
 import { corDoPrazo, textoSobre, type CorDeBloco } from '../logic/cores';
 import { ehValidadeDeDocumento, guiasAbertos, tituloNaLinha } from '../logic/acervo';
@@ -157,7 +157,7 @@ export function CentralScreen() {
       nome="Documentos"
       conta={tipoDoDocumento.size === 0 ? 'nenhum' : `${tipoDoDocumento.size} no total`}
       medidas={medidas}
-      desenho={(t) => <Cena nome="guardar" largura={t * 1.5} altura={t * 1.15} />}
+      desenho={(t, cabe) => <Cena nome="guardar" largura={Math.min(t * 1.5, cabe)} altura={t * 1.15} />}
       aoTocar={() => navigation.navigate('Acervo', { screen: 'Documentos', initial: false })}
     />,
     <Atalho
@@ -166,7 +166,7 @@ export function CentralScreen() {
       nome="Guias abertos"
       conta={guiasEmAndamento === 0 ? 'nenhum' : guiasEmAndamento === 1 ? '1 guia' : `${guiasEmAndamento} guias`}
       medidas={medidas}
-      desenho={(t) => <Desenho nome="livro" tamanho={t} corpo />}
+      desenho={(t, cabe) => <Desenho nome="livro" tamanho={Math.min(t, cabe)} corpo />}
       aoTocar={() => navigation.navigate(guiasEmAndamento > 0 ? 'Acervo' : 'Guias')}
     />,
     <Atalho
@@ -175,7 +175,7 @@ export function CentralScreen() {
       nome="Ficha"
       conta="de emergência"
       medidas={medidas}
-      desenho={(t) => <Desenho nome="coracao" tamanho={t} corpo />}
+      desenho={(t, cabe) => <Desenho nome="coracao" tamanho={Math.min(t, cabe)} corpo />}
       aoTocar={() => navigation.navigate('FichaEmergencia')}
     />,
   ];
@@ -224,6 +224,7 @@ export function CentralScreen() {
             opcoes={opcoes}
             valor={escolhido}
             aoEscolher={filtrar}
+            deLado={medidas.colunas === 2}
             style={{ paddingHorizontal: medidas.margem, paddingBottom: 14 }}
           />
         ) : null}
@@ -303,7 +304,7 @@ function BlocoGrande({ titulo, tempo, data, selo, dono, rotulo, aberto, aoTocar,
         <View style={estilos.cresce} />
         {dono ? <Dono pessoa={dono} noAzul /> : null}
         <Text style={[estilos.data, estilos.branco, largo && estilos.dataLarga]}>{data}</Text>
-        {selo ? <Text style={[estilos.selo, estilos.branco, largo && estilos.dataLarga]}>{selo}</Text> : null}
+        {selo ? <Adesivo texto={selo} /> : null}
       </View>
     </Bloco>
   );
@@ -356,7 +357,7 @@ function BlocoDoPrazo({ titulo, tempo, data, selo, dono, fundo, rotulo, aberto, 
       {dono ? <Dono pessoa={dono} /> : null}
       <Text style={[tituloDoBloco, estilos.tempo, largo && estilos.tempoLargo]}>{tempo}</Text>
       <Text style={estilos.data}>{data}</Text>
-      {selo ? <Text style={estilos.selo}>{selo}</Text> : null}
+      {selo ? <Etiqueta texto={selo} pequena /> : null}
     </Bloco>
   );
 }
@@ -383,7 +384,8 @@ function Atalho({
   fundo: CorDeBloco;
   nome: string;
   conta: string;
-  desenho: (tamanho: number) => React.ReactNode;
+  // `cabe` é a largura livre ao lado da etiqueta.
+  desenho: (tamanho: number, cabe: number) => React.ReactNode;
   medidas: MedidasDosBlocos;
   aoTocar: () => void;
 }) {
@@ -391,11 +393,11 @@ function Atalho({
   return (
     <Bloco fundo={fundo} rotulo={`${nome}, ${conta}`} aoTocar={aoTocar} style={[estilos.pequeno, largo && estilos.pequenoLargo, { minHeight: medidas.pequeno }]}>
       <View style={estilos.desenhoDoAtalho} aria-hidden pointerEvents="none">
-        {desenho(largo ? medidas.pequeno * 0.5 : medidas.coluna < 150 ? 46 : 64)}
+        {desenho(largo ? medidas.pequeno * 0.5 : medidas.coluna < 150 ? 46 : 64, largo ? Infinity : desenhoAoLado(medidas.coluna, conta, medidas.coluna))}
       </View>
       <Text style={[estilos.nomeDoPrazo, largo && estilos.nomeDoPrazoLargo, { color: textoSobre(fundo) }]}>{nome}</Text>
       <View style={estilos.cresce} />
-      <Etiqueta fundo={fundo} texto={conta} />
+      <Etiqueta texto={conta} pequena={medidas.coluna < 150} />
     </Bloco>
   );
 }
@@ -430,7 +432,6 @@ const estilos = StyleSheet.create({
   tempoLargo: { fontSize: 28, lineHeight: 34 },
   data: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta, fontVariant: ['tabular-nums'] },
   dataLarga: { fontSize: 15, lineHeight: 21 },
-  selo: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   maisNoPe: { flexGrow: 1, justifyContent: 'flex-end', alignItems: 'flex-start' },
   dono: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4, maxWidth: '100%' },
   donoNome: { flexShrink: 1, fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },

@@ -7,7 +7,7 @@
   /* prazo da lei: tinta com contorno, sem vermelho (V2). O vermelho #B3261E saiu. */
   --legal:var(--tinta); --legal-claro:var(--fosco);
   --ff:"Inter Variable","Inter","Inter reserva",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ft:"Rubik","Rubik reserva","Inter Variable","Inter",system-ui,sans-serif;
+  --ft:"DM Sans","DM Sans reserva","Inter Variable","Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
@@ -22,11 +22,11 @@ a:hover{color:var(--tinta)}
 /* elemento que só recebe foco por script ou pelo "Pular para o conteúdo" (o <main> e o título do resultado do Tenho direito?)
    não ganha contorno: clicar num texto e rolar com a seta acendia um traço azul de 3px no fim de toda página (21/12/2026) */
 [tabindex="-1"]:focus{outline:none}
-h1,h2,h3,h4{margin:0;letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
-/* título em Rubik 600 em todo o site (V2): vale por cima do peso que cada página escolheu */
-h1,h2,h3{font-family:var(--ft)!important;font-weight:600!important}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+/* título em DM Sans 700 em todo o site (parte 142): vale por cima do peso que cada página escolheu */
+h1,h2,h3{font-family:var(--ft)!important;font-weight:700!important}
 h1,h2{letter-spacing:-.02em!important}
-h3{letter-spacing:-.01em!important}
+h3{letter-spacing:-.015em!important}
 /* quebra normal, texto até a borda (escolha dela em 05/12/2026, prancha da revisão geral, item 13; DECISOES.md parte 66):
    o `pretty` parava linhas até 49 px antes da borda. A última palavra não fica sozinha porque o scripts/colar.mjs cola as
    duas últimas palavras no build. Título continua em `balance` (logo acima). */
@@ -48,13 +48,13 @@ html{scrollbar-color:#C9CBD2 transparent}
    em azul dentro de um círculo de contorno desenhado à mão, nunca bolinha cheia. O círculo é desenho e
    leva a tremida seco-fino (exceção dela de 01/12/2026, DECISOES.md parte 40); a linha que liga os
    passos continua reta. O papel por dentro esconde a linha que passa atrás. */
-.marcador{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--papel);color:var(--no);font-family:var(--ft);font-weight:600;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.marcador{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--papel);color:var(--no);font-family:var(--ft);font-weight:700;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
 .marcador::after{content:"";position:absolute;inset:-6.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 3.3c6.7-.4 11.8 4.8 11.6 11.5-.2 6.6-5.3 11.6-11.8 11.5C8.4 26.1 3.4 21 3.5 14.7 3.6 8.3 8.5 3.6 15 3.3zM13.6 3.6c1.9-.6 3.7-.4 5.3.3' fill='none' stroke='%234051B5' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:url(#seco-fino);pointer-events:none}
 /* botões sem contorno (DESIGN.md seção 7, 04/12/2026, C28 e C30). Secundário em quase tudo: fundo no-claro,
    texto no-escuro (9,0:1), hover no-claro-2. Em bloco fosco o no-claro quase some: ali o fundo é no-claro-2.
    Principal no cheio, texto branco (6,9:1), hover no-escuro: no máximo um à vista. Nunca preto. */
 .botao{display:inline-flex;align-items:center;gap:10px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;
-  padding:0 20px;min-height:48px;border-radius:var(--raio-botao);text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
+  padding:0 22px;min-height:48px;border-radius:var(--raio-botao);text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;
   transition:background .18s ease, color .18s ease}
 /* foco do botão: anel `no` de 2 px a 3 px de distância (DESIGN.md seção 7) */
 .botao:focus-visible{outline-width:2px;outline-offset:3px;border-radius:var(--raio-botao)}
@@ -65,8 +65,7 @@ html{scrollbar-color:#C9CBD2 transparent}
 /* grande: o par de ação no topo e no fecho de página (06/12/2026, "melhora urgente esse botoes aqui"). Acompanha a
    escala do título; o secundário tem o rótulo mais curto que o do principal. Nenhum botão leva seta (21/12/2026,
    DECISOES.md parte 102: "onde tiver botao com esta seta. pode tirar de TODOS"). */
-.botao.grande{min-height:56px;font-size:17px;padding:0 26px;border-radius:14px;gap:12px}
-.botao.grande:focus-visible{border-radius:14px}
+.botao.grande{min-height:56px;font-size:17px;padding:0 28px;gap:12px}
 /* sem a seta, o principal curto ("Abrir o app", "Ver os 63 guias") ficava mais estreito que o secundário do lado:
    o piso de 200 px segura a regra "o secundário nunca mais largo que o principal" (parte 102) */
 .botao.grande.principal{min-width:200px;justify-content:center}
@@ -81,7 +80,7 @@ html{scrollbar-color:#C9CBD2 transparent}
 
 /* selo de tipo de prazo: paleta semântica própria (DESIGN.md, seção 2) */
 .selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;
-  padding:2px 9px;border-radius:var(--raio-selo);white-space:nowrap;line-height:1.5;border:1px solid transparent}
+  padding:2px 10px;border-radius:var(--raio-selo);white-space:nowrap;line-height:1.5;border:1px solid transparent}
 .selo.legal{background:var(--fosco);color:var(--tinta);border-color:var(--tinta)}
 .selo.regulamento{background:var(--ambar-claro);color:var(--ambar-texto)}
 .selo.pratica{background:var(--verde-claro);color:var(--verde-texto)}
@@ -93,9 +92,9 @@ html{scrollbar-color:#C9CBD2 transparent}
 
 /* bloco de cor inteira (24/12/2026, escolha dela, DECISOES.md parte 138): a cor vem do tema (data/arteDosBlocos.ts, `temaDe`)
    ou de --fundo escrito no lugar. Em cima do azul o texto e o traço são brancos; nas outras cores, tinta. Medido: o menor
-   contraste é o do azul, 6,9:1. No papel a cor não imprime, então o texto volta pra tinta */
-.tema{--texto:var(--tinta);--texto-2:var(--tinta-2);--pilula:color-mix(in srgb,#fff 64%,var(--fundo));background:var(--fundo);color:var(--texto)}
-.tema-escuro{--texto:#fff;--texto-2:#fff;--pilula:color-mix(in srgb,#fff 14%,var(--fundo));--traco:#fff;--pintura:var(--amarelo)}
+   contraste é o do azul, 6,9:1. A etiqueta (--pilula) é branca com texto em tinta em qualquer bloco, claro ou escuro (parte 142). No papel a cor não imprime, então o texto volta pra tinta */
+.tema{--texto:var(--tinta);--texto-2:var(--tinta-2);--pilula:#fff;background:var(--fundo);color:var(--texto)}
+.tema-escuro{--texto:#fff;--texto-2:#fff;--traco:#fff;--pintura:var(--amarelo)}
 
 @media print{
   .nao-imprime{display:none!important}

@@ -5,14 +5,17 @@
 import type { NomeCena } from "./cenas";
 import type { NomeTraco } from "./tracos";
 import tokens from "../../../design/tokens.json";
-export type Arte = { cena: NomeCena; pintura: string } | { traco: NomeTraco; pintura: string };
+/** `adesivo`: o recado amarelo inclinado, colado no bloco (parte 142). Um por página, só pra assunto de época, e só aparece
+    enquanto o guia dele existir. Passou a época, tira a linha. */
+type Adesivo = { adesivo?: { texto: string; guia: string } };
+export type Arte = ({ cena: NomeCena; pintura: string } | { traco: NomeTraco; pintura: string }) & Adesivo;
 const AZUL = tokens.cor.no.valor, AMARELO = tokens.cor.amarelo.valor;
 export const ARTE_DO_TEMA: Record<string, Arte> = {
   familia: { cena: "bicho", pintura: AMARELO },
   "trabalho-e-renda": { cena: "leitura", pintura: AMARELO },
   casa: { cena: "planta", pintura: AMARELO },
   "documentos-e-golpe": { cena: "guardar", pintura: AMARELO },
-  "carro-e-transito": { traco: "carro", pintura: AMARELO },
+  "carro-e-transito": { traco: "carro", pintura: AMARELO, adesivo: { texto: "IPVA 2027", guia: "ipva-2027-calendario-por-estado" } },
   consumo: { traco: "sacola", pintura: AZUL },
   "perda-e-luto": { traco: "flor", pintura: AZUL },
   prazos: { traco: "calendario", pintura: AMARELO },

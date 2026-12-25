@@ -14,11 +14,14 @@ export function semViuva(texto: string): string {
 
 // O mesmo, pra coluna estreita dos blocos: a última dupla só fica colada se couber
 // ("demais dependentes" não cabe em 148), e a letra diminui até a palavra mais
-// comprida entrar inteira. 0,57 é a largura média da letra das duas fontes.
+// comprida entrar inteira. 0,6 é a largura de cada letra nas palavras compridas mais
+// largas do app ("Documentos", "acompanhante") em DM Sans 700.
+const LARGURA_DA_LETRA = 0.6;
 export function tituloQueCabe(texto: string, largura: number, letra: number, minima = 12): { texto: string; letra: number } {
   const palavras = texto.trim().split(/\s+/);
   const maior = Math.max(...palavras.flatMap((p) => p.split('-')).map((p) => p.length), 1);
-  const tamanho = Math.max(minima, Math.min(letra, Math.floor(largura / (maior * 0.57))));
+  const tamanho = Math.max(minima, Math.min(letra, Math.floor(largura / (maior * LARGURA_DA_LETRA))));
+  // Na dupla entra o espaço e a palavra curta, então a média é menor.
   const dupla = palavras.slice(-2).join(' ').length * tamanho * 0.57;
   return { texto: palavras.length > 2 && dupla <= largura ? semViuva(texto) : texto.trim(), letra: tamanho };
 }

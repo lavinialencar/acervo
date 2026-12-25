@@ -25,7 +25,7 @@ import { ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
 import { semViuva } from '../logic/texto';
 import { escolherLote } from '../logic/escolherArquivo';
 import { deixarLote } from '../logic/loteEscolhido';
-import { cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { campoDeBusca, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 // Documentos como carteira (DESIGN.md seções 2 e 7, camada de telas de
 // 30/11/2026 e cartão de 01/12/2026). Cada documento é um cartão de cor
@@ -247,21 +247,12 @@ const estilos = StyleSheet.create({
   titulo: tituloDeTela,
   tituloComMais: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   subtitulo: { fontSize: 14, color: cor.fraco, marginTop: 6, lineHeight: 20 },
-  // Campo de busca cheio em lilás claro, sem contorno, na borda dos cartões
-  // (parte 139), como na aba Acervo e no site.
+  // Campo de busca branco em pílula, na borda dos cartões, como na aba Acervo e no
+  // site (partes 141 e 142).
   busca: {
     marginTop: 16,
     marginHorizontal: MARGEM_DO_BLOCO - 24,
-    minHeight: 50,
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    fontSize: 15,
-    fontFamily: fonte.regular,
-    color: cor.tinta,
-    backgroundColor: cor.papel,
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
+    ...campoDeBusca,
   },
   filtro: { marginTop: 12 },
   // O grupo da lista já tem a borda de 24 dele.

@@ -6,7 +6,7 @@
 import ArteDoTema from "./ArteDoTema.astro";
 import Desenho from "./Desenho.astro";
 import { categorias } from "../data/categorias";
-import { ORDEM_DOS_BLOCOS, temaDe } from "../data/arteDosBlocos";
+import { ARTE_DO_TEMA, ORDEM_DOS_BLOCOS, temaDe } from "../data/arteDosBlocos";
 import { prazosNaTabela } from "../data/prazosNaTabela";
 import { guias } from "../guias";
 interface Props { compacto?: boolean }
@@ -17,6 +17,7 @@ const temas = categorias.filter((c) => porCat(c.slug)).sort((a, b) => lugar(a.sl
   const n = porCat(c.slug);
   return { slug: c.slug, href: `/categoria/${c.slug}`, nome: c.nome, n, unidade: n === 1 ? "guia" : "guias", desenho: c.desenho };
 });
+const adesivoDe = (s: string) => { const a = ARTE_DO_TEMA[s]?.adesivo; return a && guias.some((g) => g.slug === a.guia) ? a.texto : undefined; };
 const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os prazos", n: prazosNaTabela, unidade: "prazos", desenho: "calendario" }];
 ---
 {compacto ? (
@@ -31,9 +32,10 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
 ) : (
   <div class="blocos">
     {itens.map((t) => (
-      <a class={`bl bl-${t.slug} ${temaDe(t.slug).classe}`} href={t.href} style={temaDe(t.slug).estilo}>
+      <a class:list={["bl", `bl-${t.slug}`, temaDe(t.slug).classe, adesivoDe(t.slug) && "com-ad"]} href={t.href} style={temaDe(t.slug).estilo}>
         <span class="bl-n">{t.nome}</span>
         <span class="bl-q num">{t.n}<span class="bl-u"> {t.unidade}</span></span>
+        {adesivoDe(t.slug) && <span class="bl-ad">{adesivoDe(t.slug)}</span>}
         <ArteDoTema slug={t.slug} class="bl-a" />
       </a>
     ))}
@@ -65,10 +67,18 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
 .bl:focus-visible{outline-offset:3px;border-radius:var(--raio-bloco-cor)}
 .bl-familia{grid-column:span 2;grid-row:span 2}
 .bl-trabalho-e-renda{grid-column:span 2}
-.bl-n{position:relative;z-index:1;max-width:7.2em;font-family:var(--ft);font-weight:600;font-size:27px;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.bl-n{position:relative;z-index:1;max-width:7.2em;font-family:var(--ft);font-weight:700;font-size:27px;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
 .bl-familia .bl-n{font-size:52px}
 .bl-trabalho-e-renda .bl-n{font-size:36px}
-.bl-q{position:relative;z-index:1;margin-left:-4px;padding:7px 12px;border-radius:11px;background:var(--pilula);font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap}
+.bl-q{position:relative;z-index:1;margin-left:-4px;padding:7px 14px;border-radius:var(--raio-selo);background:var(--pilula);color:var(--tinta);font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap}
+/* com adesivo, o nome do tema quebra antes de chegar nele */
+.com-ad .bl-n{max-width:4.6em}
+/* o adesivo: colado torto em cima do bloco, no canto livre do lado do título */
+.bl-ad{position:absolute;z-index:2;right:18px;top:20px;padding:7px 14px;border-radius:var(--raio-selo);background:var(--amarelo);color:var(--tinta);font-size:14.5px;font-weight:650;line-height:1.3;white-space:nowrap;transform:rotate(5deg)}
+@media (max-width:1099px){.bl-ad{right:12px;top:14px;padding:6px 11px;font-size:13px}}
+/* celular: do lado do nome não cabe; ele desce pro vão entre o nome e o desenho, inclinado pro outro lado */
+/* no celular ele desce pro vão entre o nome, em duas linhas, e o carro */
+@media (max-width:640px){.bl-ad{right:9px;top:calc(18px + clamp(47px,13.4vw,72px));padding:4px 10px;font-size:12.5px;transform:rotate(-5deg)}}
 .bl :global(.bl-a){position:absolute}
 .bl :global(.objeto){right:16px;bottom:14px;width:104px}
 .bl-perda-e-luto :global(.objeto){width:124px;right:0}
@@ -76,7 +86,7 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
 .bl-trabalho-e-renda :global(.bl-a){right:8px;bottom:0;width:min(54%,272px)}
 .bl-casa :global(.bl-a){right:-40px;bottom:-26px;width:196px}
 .bl-documentos-e-golpe :global(.bl-a){right:-24px;bottom:-12px;width:176px}
-@media (max-width:1099px){.blocos{grid-auto-rows:204px}.bl{padding:18px 18px 16px}.bl-n{font-size:23px}.bl-trabalho-e-renda .bl-n{font-size:31px}.bl :global(.objeto){width:84px;right:10px;bottom:10px}.bl-perda-e-luto :global(.objeto){width:100px;right:0}.bl-casa :global(.bl-a){width:160px;right:-36px}.bl-documentos-e-golpe :global(.bl-a){width:140px}}
+@media (max-width:1099px){.blocos{grid-auto-rows:204px}.bl{padding:18px 18px 16px}.bl-q{padding:6px 11px;font-size:14px}.bl-n{font-size:23px}.bl-trabalho-e-renda .bl-n{font-size:31px}.bl :global(.objeto){width:84px;right:10px;bottom:10px}.bl-perda-e-luto :global(.objeto){width:100px;right:0}.bl-casa :global(.bl-a){width:160px;right:-36px}.bl-documentos-e-golpe :global(.bl-a){width:140px}}
 /* tablet e celular: 2 colunas, Família e Trabalho na largura toda */
 @media (max-width:860px){
   .blocos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px}
@@ -88,18 +98,19 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
   .bl-n{font-size:clamp(20px,5.7vw,30px)}
   .bl-familia .bl-n{font-size:clamp(34px,9.6vw,56px)}
   .bl-trabalho-e-renda .bl-n{font-size:clamp(27px,7.6vw,44px)}
-  .bl-familia :global(.bl-a){right:6px;width:min(64%,420px)}
-  .bl-trabalho-e-renda :global(.bl-a){right:-4px;width:min(57%,360px)}
+  .bl-familia :global(.bl-a){right:6px;width:min(64%,345px)}
+  .bl-trabalho-e-renda :global(.bl-a){right:-4px;width:min(57%,325px)}
   .bl-casa :global(.bl-a){right:-32px;bottom:-22px;width:clamp(98px,33vw,220px)}
-  .bl-documentos-e-golpe :global(.bl-a){right:-22px;bottom:-10px;width:clamp(88px,32vw,200px)}
+  .bl-documentos-e-golpe :global(.bl-a){right:-22px;bottom:-10px;width:clamp(88px,29vw,200px)}
   .bl :global(.objeto){width:clamp(52px,20vw,120px)}
   .bl-perda-e-luto :global(.objeto){width:clamp(78px,23vw,140px);right:-6px}
-  /* "394 prazos" encostava no calendário: no celular o título já diz prazos, então a etiqueta leva só o número */
-  .bl-prazos .bl-u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .bl-q{font-size:14px;padding:6px 10px}
+  .bl-q{font-size:14px;padding:6px 12px}
 }
+@media (max-width:640px){.com-ad :global(.objeto){width:clamp(48px,16.5vw,104px)}}
+/* "394 prazos" encostava no calendário: em bloco estreito o título já diz prazos, então a etiqueta leva só o número */
+@media (max-width:980px){.bl-prazos .bl-u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* celular estreito: o desenho cede antes de encostar na etiqueta */
-@media (max-width:375px){.bl-q{padding:5px 8px;font-size:13.5px}.bl-documentos-e-golpe :global(.bl-a){width:100px}}
+@media (max-width:375px){.bl-q{padding:5px 10px;font-size:13.5px}.bl-documentos-e-golpe :global(.bl-a){width:100px}}
 @media (max-width:350px){.bl :global(.objeto){width:48px;right:8px}.bl-perda-e-luto :global(.objeto){width:62px;right:-8px}.bl-casa :global(.bl-a){width:92px}.bl-documentos-e-golpe :global(.bl-a){width:84px}}
 
 /* menu do cabeçalho: a cor do tema no quadrado, sem contorno no cartão */
@@ -109,7 +120,7 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
 .c-q{width:60px;height:60px;border-radius:14px}
 .c-q :global(svg){width:80%}
 .c-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.c-n{font-family:var(--ft);font-weight:600;font-size:18px;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.c-n{font-family:var(--ft);font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 .c-num{font-size:14px;font-weight:600;color:var(--fraco)}
 @media (max-width:1040px){.grade-cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){

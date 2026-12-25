@@ -11,12 +11,12 @@ import { resolverPasso, dataBR } from "../data/tipos";
 import { guias, guiaPorSlug } from "../guias";
 
 
-// Topo (M6, DESIGN.md seção 9): os momentos mais procurados viram atalho embaixo do campo de busca.
+// Topo (M6, DESIGN.md seção 9): os momentos mais procurados viram atalho embaixo do campo de busca. São 3, numa linha só
+// (25/12/2026, pedido dela, DECISOES.md parte 142). A multa saiu porque já é o exemplo escrito dentro da busca.
 const atalhos = [
-  { slug: "bebe-nasceu-registro-e-documentos", rotulo: "Bebê nasceu" },
-  { slug: "o-que-fazer-quando-alguem-morre", rotulo: "Alguém morreu" },
-  { slug: "como-recorrer-de-multa", rotulo: "Recebi uma multa" },
-  { slug: "golpe-do-pix-o-que-fazer", rotulo: "Caí num golpe" },
+  { slug: "bebe-nasceu-registro-e-documentos", rotulo: "Bebê nasceu", desenho: "berco", fundo: "var(--bloco-ceu)" },
+  { slug: "o-que-fazer-quando-alguem-morre", rotulo: "Alguém morreu", desenho: "flor", fundo: "var(--bloco-cinza)" },
+  { slug: "golpe-do-pix-o-que-fazer", rotulo: "Caí num golpe", desenho: "celular", fundo: "var(--bloco-medio)" },
 ].filter((a) => guiaPorSlug(a.slug));
 const lupa = `<path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
 
@@ -59,15 +59,16 @@ const dados = [
 <Base titulo="Acervo: guias da vida adulta, com prazo e fonte oficial" descricao="O que fazer quando alguém morre, quando o bebê nasce, quando chega uma multa ou some um documento. Passo a passo, prazo e a lei de cada regra. Grátis." caminho="/" dados={dados}>
   <section class="miolo topo-h">
     <div class="topo-txt">
-      <h1>A papelada da vida adulta, em ordem.</h1>
+      <h1>A papelada da vida adulta, <span class="tom">em ordem.</span></h1>
       <p>Guias grátis pra quando a vida acontece: <b>o que fazer, até quando e o que levar</b>. Cada prazo traz a lei de onde saiu e a data em que a gente conferiu.</p>
       <form class="h-busca" action="/guias" method="get" role="search">
         <label class="vis" for="h-q">O que aconteceu?</label>
         <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lupa} />
         <input id="h-q" name="q" type="search" placeholder="Ex.: multa, pensão, RG" autocomplete="off" enterkeyhint="search" />
+        <button class="botao principal h-ir" type="submit">Buscar</button>
       </form>
       <ul class="h-atalhos" role="list" aria-label="Os mais procurados">
-        {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}>{a.rotulo}</a></li>)}
+        {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}><span class="h-ic" style={`background:${a.fundo}`} aria-hidden="true"><Desenho nome={a.desenho} /></span><span class="h-r">{a.rotulo}</span></a></li>)}
       </ul>
     </div>
     <div class="h-desenho" aria-hidden="true"><Cena nome="orbita" /></div>
@@ -330,27 +331,44 @@ const dados = [
 /* topo (24/12/2026, DECISOES.md parte 138): tudo no branco, sem quadro atrás do desenho (pedido dela: "tirar esse fundo
    azul e deixar branco"). Título grande e apertado, campo alto sem contorno, atalhos cheios, a pessoa em órbita à direita */
 .topo-h{padding-top:48px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:center}
-.topo-txt h1{font-size:clamp(46px,6.2vw,84px);letter-spacing:-.04em!important;line-height:.98}
+.topo-txt h1{font-size:clamp(46px,6.2vw,84px);letter-spacing:-.02em!important;line-height:.98}
+/* dois tons: o que a pessoa ganha vai no azul da marca (parte 142) */
+.tom{color:var(--no)}
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:22px 0 0;line-height:1.5}
 /* a busca vai até a borda da coluna, como o parágrafo de cima (21/12/2026; parava em 520 px) */
 /* campo branco com contorno fino, como todo campo do site (25/12/2026, pedido dela: "deixa ele na cor normal [...] não precisa
    ser um fundo azul"): cor de fundo é de bloco, nunca de caixa de texto */
-.h-busca{display:flex;align-items:center;gap:12px;margin-top:32px;padding:0 20.5px;border:1.5px solid var(--tinta);border-radius:20px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.h-busca{display:flex;align-items:center;gap:12px;margin-top:32px;padding:0 8px 0 24px;border:1px solid var(--contorno);border-radius:var(--raio-botao);background:var(--papel);transition:border-color .15s,box-shadow .15s}
 .h-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
 .h-busca svg{width:24px;height:24px;flex:none;color:var(--fraco)}
-.h-busca input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:18px;color:var(--tinta);padding:20px 0}
-.h-busca input::placeholder{color:var(--fraco)}
+.h-busca input{flex:1;width:0;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:18px;color:var(--tinta);padding:20px 0}
+.h-busca input::placeholder{color:var(--fraco);text-overflow:ellipsis}
 .h-busca input::-webkit-search-cancel-button{display:none}
-.h-atalhos{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.h-atalhos a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:13px;background:var(--fosco);color:var(--tinta);text-decoration:none;font-weight:600;font-size:14.5px;transition:color .15s,background .15s}
+.h-ir{flex:none;font-size:16px}
+/* 3 atalhos sempre numa linha só, da mesma largura da busca. Onde a coluna é estreita (celular e a faixa de 900 a 1180 px),
+   o desenho sobe pra cima do nome em vez de um atalho cair pra linha de baixo */
+.topo-txt{container-type:inline-size}
+.h-atalhos{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,auto);gap:8px}
+.h-atalhos li{display:flex}
+.h-atalhos a{flex:1;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 14px 0 6px;border-radius:var(--raio-botao);background:var(--fosco);color:var(--tinta);text-decoration:none;font-weight:600;font-size:15px;line-height:1.25;white-space:nowrap;transition:color .15s,background .15s}
 .h-atalhos a:hover{color:var(--no-escuro);background:var(--bloco-lilas-claro)}
+.h-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.h-ic :global(svg){width:28px;height:28px;overflow:visible}
+@container (max-width:529px){
+  .h-atalhos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .h-atalhos a{flex-direction:column;justify-content:flex-start;gap:7px;padding:12px 4px;border-radius:22px;font-size:14px;text-align:center}
+  .h-ic{width:44px;height:44px}
+  .h-ic :global(svg){width:34px;height:34px}
+}
+/* celular estreito: o nome vai em 2 linhas nos três, e a lupa sai, que o botão já diz Buscar */
+@container (max-width:345px){.h-atalhos a{white-space:normal}.h-r{max-width:4.6em}.h-busca svg{display:none}.h-busca .h-ir{padding:0 18px}}
 /* um pouco além da borda do conteúdo: encostado nela, os papéis da esquerda ficavam colados no texto (25/12/2026) */
 .h-desenho{display:grid;place-items:center;position:relative;left:clamp(0px,(100vw - 1000px) * .12,32px)}
 .h-desenho :global(svg){width:100%;max-width:560px;height:auto;overflow:visible}
 
 /* momentos: os blocos de cor moram em components/Momentos.astro */
 .momentos{padding-top:0}
-h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height:1.02}
+h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.02em!important;line-height:1.02}
 .m-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .m-cats{margin-top:28px}
 
@@ -367,8 +385,8 @@ h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height
 .p-ic{grid-column:1;grid-row:1;display:block;width:40px;height:40px}
 .p-ic :global(svg){display:block;width:46px;height:46px;margin:-3px}
 /* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga.
-   Sem negrito, Rubik 400 no mesmo tamanho (teste pedido por ela em 04/12/2026: "Tira o negrito deles") */
-.prova-n dd{grid-column:2;grid-row:1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(28px,calc((100cqi - 54px) * .3),60px);line-height:.9;letter-spacing:-.04em;color:var(--tinta);font-variant-numeric:tabular-nums}
+   Sem negrito, DM Sans 400 no mesmo tamanho (teste pedido por ela em 04/12/2026: "Tira o negrito deles") */
+.prova-n dd{grid-column:2;grid-row:1;margin:0;font-family:var(--ft);font-weight:400;font-size:clamp(28px,calc((100cqi - 54px) * .3),60px);line-height:.9;letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
 .prova-n dt{grid-column:2;grid-row:2;font-size:15px;font-weight:500;color:var(--tinta-2);line-height:1.4}
 @container (max-width:200px){.prova-n dt{grid-column:1/-1}}
 /* respiro antes e depois do exemplo do cartão do SUS: "dá uma outra quebra de linha ... mais respiro" (04/12/2026, parte 61) */
@@ -379,12 +397,12 @@ h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height
    separa a nota dos números do título */
 .trecho{margin:0 0 96px}
 .tr-cab{padding-top:32px}
-.tr-guia{font-family:var(--ft);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;text-wrap:balance}
+.tr-guia{font-family:var(--ft);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;text-wrap:balance}
 .tr-guia:hover{color:var(--no-escuro);text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
 .tr-conf{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;max-width:none;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 .tr-conf svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tr-conf b{color:var(--tinta)}
-.tr-sec{margin:36px 0 0;max-width:none;font-family:var(--ft);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--tinta)}
+.tr-sec{margin:36px 0 0;max-width:none;font-family:var(--ft);font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--tinta)}
 .tr-passos{margin-top:18px}
 .trecho figcaption{margin-top:18px;font-size:14px;color:var(--fraco);line-height:1.5}
 /* os marcadores do "Por que confiar": a parte que prova a confiança ganha contorno no azul e o marcador numerado
@@ -484,19 +502,6 @@ h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height
 
 /* chamada pro app: components/BlocoApp.astro (o mesmo bloco fecha o guia desde 05/12/2026) */
 
-/* entre 900 e 1180 px a coluna do título estreita: os 4 atalhos em 2 por 2, nenhum sozinho */
-@media (min-width:900px) and (max-width:1180px){
-  .h-atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  /* cada atalho na largura da coluna, pra as bordas direitas alinharem com a busca e o parágrafo (21/12/2026) */
-  .h-atalhos li{display:flex}
-  .h-atalhos a{flex:1}
-}
-/* a partir de 1181 px os 4 atalhos numa fileira que vai até a borda da busca e do parágrafo (21/12/2026) */
-@media (min-width:1181px){
-  .h-atalhos{display:grid;grid-template-columns:repeat(4,auto)}
-  .h-atalhos li{display:flex}
-  .h-atalhos a{flex:1}
-}
 /* até 1119 px a frase mais longa não cabe ao lado do botão: o botão desce pra baixo do texto, igual nas 3 */
 @media (max-width:1119px){
   .promessas{grid-template-columns:96px minmax(0,1fr);column-gap:28px}
@@ -514,7 +519,7 @@ h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height
 }
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:20px;padding-top:28px;padding-bottom:56px}
-  .h-busca{margin-top:24px;padding:0 16.5px;border-radius:18px}
+  .h-busca{margin-top:24px;padding:0 6px 0 20px}
   .h-busca input{padding:18px 0;font-size:17px}
   .h-desenho{left:0}
   .h-desenho :global(svg){width:min(100%,400px)}

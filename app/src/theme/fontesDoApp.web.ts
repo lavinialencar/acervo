@@ -11,5 +11,5 @@ export const FONTES_DO_APP = {
   Inter_600SemiBold: '/fonts/inter-latin-600-normal.woff2',
   Inter_700Bold: '/fonts/inter-latin-700-normal.woff2',
   Inter_800ExtraBold: '/fonts/inter-latin-800-normal.woff2',
-  Rubik_600SemiBold: '/fonts/rubik-latin-600-normal.woff2',
+  DMSans_700Bold: '/fonts/dm-sans-latin-700-normal.woff2',
 };

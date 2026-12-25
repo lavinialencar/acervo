@@ -12,8 +12,8 @@
 .p-corpo > p{font-size:17px;line-height:1.62;margin:0}
 /* a caixa do "Leve" com 24 px em volta: com 18, o fundo dela encostava no texto e no pé do passo (pedido dela, 22/12/2026) */
 .p-docs{margin-top:24px;background:var(--card);border-radius:14px;padding:14px 18px}
-/* título do "Leve" no padrão dos títulos do site, Rubik 600 (21/12/2026; era Inter 700 14 px) */
-.p-docs h4{font-family:var(--ft);font-weight:600;font-size:15px;letter-spacing:-.01em;margin-bottom:6px}
+/* título do "Leve" no padrão dos títulos do site, DM Sans 700 (21/12/2026; era Inter 700 14 px) */
+.p-docs h4{font-family:var(--ft);font-weight:700;font-size:15px;letter-spacing:-.01em;margin-bottom:6px}
 /* bolinha cheia azul, a mesma das listas do pé do guia (item 4 do checklist: uma bolinha só por página);
    sem isto, a lista dentro do passo herdava o círculo vazado de lista aninhada */
 .p-docs ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55;list-style-type:disc}
@@ -55,7 +55,7 @@
    de órfã virava um item e ia pra ponta (04/12/2026). Sem a seta ↗ desde 21/12/2026 (pílula com cara de botão, e botão
    não leva seta): o par final continua preso (.onde-fim, montado no Passo.astro), pra não sobrar palavra sozinha.
    11 px em cima e embaixo dão 44 px de altura numa linha, a medida do toque (eram 9, 40,5 px) */
-.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;color:var(--no-escuro);background:var(--no-claro);padding:11px 14px;border-radius:10px;text-decoration:none;transition:background .15s}
+.onde{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;color:var(--no-escuro);background:var(--no-claro);padding:11px 18px;border-radius:22px;text-decoration:none;transition:background .15s}
 a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 .onde-fim{white-space:nowrap}
 /* "Onde fazer" sem link é texto, não caixa: a pílula cinza parecia botão (escolha dela em 05/12/2026, prancha da revisão

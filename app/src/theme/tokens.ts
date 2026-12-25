@@ -41,16 +41,14 @@ export const corNoPrazo = {
 
 export const raio = {
   ...raioBase,
-  // V1
-  pequeno: raioBase.botao,
   mockup: 36,
 } as const;
 
-// Tipografia V2 (DESIGN.md seção 3): título em Rubik 600; corpo, número e
+// Tipografia V2 (DESIGN.md seção 3): título em DM Sans 700 (parte 142, era Rubik 600); corpo, número e
 // rótulo em Inter. Pesos carregados em App.tsx; cada peso é um arquivo de
 // fonte, por isso fontFamily substitui fontWeight em vez de somar a ele.
 export const fonte = {
-  titulo: 'Rubik_600SemiBold',
+  titulo: 'DMSans_700Bold',
   regular: 'Inter_400Regular',
   medio: 'Inter_500Medium',
   semiNegrito: 'Inter_600SemiBold',
@@ -58,9 +56,9 @@ export const fonte = {
   extraNegrito: 'Inter_800ExtraBold',
 } as const;
 
-// Título de tela no app (DESIGN.md seção 3): Rubik 600, 26 a 28.
+// Título de tela no app (DESIGN.md seção 3): DM Sans 700, 26 a 28.
 export const tituloDeTela = {
-  fontFamily: 'Rubik_600SemiBold',
+  fontFamily: 'DMSans_700Bold',
   fontSize: 27,
   letterSpacing: -0.4,
   lineHeight: 30,
@@ -78,7 +76,7 @@ export const botaoPadrao = {
   backgroundColor: cor.noClaro,
   alignItems: 'center' as const,
   justifyContent: 'center' as const,
-  paddingHorizontal: 18,
+  paddingHorizontal: 22,
 };
 export const botaoPadraoTexto = { color: cor.noEscuro, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
 export const botaoApertado = { backgroundColor: cor.noClaro2 };
@@ -87,7 +85,7 @@ export const botaoApertado = { backgroundColor: cor.noClaro2 };
 // desenho do padrão, menor. Era o miniBotao dos Ajustes, de 17/12/2026.
 export const botaoPequeno = {
   minHeight: 36,
-  paddingHorizontal: 12,
+  paddingHorizontal: 15,
   borderRadius: raio.botaoPequeno,
   // Branco desde a parte 139: ele mora dentro de cartão de cor.
   backgroundColor: cor.papel,
@@ -98,6 +96,24 @@ export const botaoPequenoTexto = { fontSize: 13, fontFamily: 'Inter_600SemiBold'
 // continua com 36, e um Pressable de 44 por fora dá a altura de toque do
 // celular (o hitSlop não vale no navegador). Ver components/BotaoPequeno.tsx.
 export const alvoDoBotaoPequeno = { minHeight: 44, justifyContent: 'center' as const };
+
+// Campo de texto (parte 142): pílula enquanto tem uma linha e, com várias, canto de
+// 26. Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava 1,27:1
+// (auditoria de 21/12/2026, item 11).
+export const campoDeTexto = {
+  borderWidth: 1,
+  borderColor: cor.fracoMais,
+  borderRadius: raio.campo,
+  paddingHorizontal: 18,
+  paddingVertical: 12,
+  fontSize: 15,
+  color: cor.tinta,
+  backgroundColor: cor.papel,
+  fontFamily: 'Inter_400Regular',
+};
+// Campo de busca: a mesma pílula com o contorno mais fino à vista, que a lupa e o
+// exemplo escrito já dizem o que ele é (o mesmo do site).
+export const campoDeBusca = { ...campoDeTexto, minHeight: 50, borderColor: cor.contorno, borderRadius: raio.botao, fontSize: 16 };
 
 // No computador (useComputador), o painel do item vai até 760 e campo e botão
 // iam de ponta a ponta (auditoria de 21/12/2026, item 14): campo até 480, botão
@@ -116,7 +132,7 @@ export const botaoNeutro = {
   backgroundColor: cor.fosco,
   alignItems: 'center' as const,
   justifyContent: 'center' as const,
-  paddingHorizontal: 18,
+  paddingHorizontal: 22,
 };
 export const botaoNeutroTexto = { color: cor.tinta, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
 export const botaoNeutroApertado = { backgroundColor: cor.linha };

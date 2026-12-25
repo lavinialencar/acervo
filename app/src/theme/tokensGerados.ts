@@ -9,6 +9,7 @@ export const corBase = {
   card: '#FAFAFB', // fundo de card
   fosco: '#F4F4F6', // fundo padrão do desenho, chamada pro app, selo de lei
   linha: '#E4E4E8', // borda de card, divisor
+  contorno: '#C9CAD1', // contorno de campo de texto e de busca, 1 px
   fraco: '#5B5F68', // legenda, data, fonte do prazo, aba inativa
   fracoMais: '#7A7D85', // só forma (ícone, separador): reprova como texto (4,1:1)
   no: '#4051B5', // marca: ponto do símbolo, botão principal do site, ícone ativo, o +
@@ -21,7 +22,7 @@ export const corBase = {
   ambar: '#E2A33B', // nó de evento, regulamento (só forma)
   ambarClaro: '#FBF1DE', // fundo do selo de regulamento
   ambarTexto: '#8A5A0B', // texto do selo de regulamento
-  amarelo: '#FFC93C', // a parte pintada do desenho; nunca fundo de bloco
+  amarelo: '#FFC93C', // a parte pintada do desenho e o adesivo inclinado (um por tela); nunca fundo de bloco
   blocoNoite: '#1B2148', // bloco de cor inteira; texto em branco
   blocoMedio: '#97ACF3', // bloco de cor inteira; texto em tinta
   blocoCeu: '#C0CEF9', // bloco de cor inteira; texto em tinta
@@ -36,9 +37,10 @@ export const corBase = {
 } as const;
 
 export const raioBase = {
-  botao: 12, // botão de 48 px
-  botaoPequeno: 10, // botão pequeno dentro de cartão, 30 a 36 px
-  selo: 6, // selo de prazo
+  botao: 999, // botão de uma linha: pílula
+  botaoPequeno: 999, // botão pequeno dentro de cartão, 30 a 36 px: pílula
+  selo: 999, // selo de prazo e etiqueta: pílula
+  campo: 26, // campo de texto e opção que pode ir pra 2 linhas: em 48 a 52 px já é pílula, mais alto não vira ovo
   card: 16, // card do app
   bloco: 20, // bloco grande, cartão de guia na lista do site
   blocoCor: 26, // bloco de cor inteira (temas da home, Central e Acervo)

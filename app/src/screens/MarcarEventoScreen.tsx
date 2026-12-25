@@ -262,10 +262,10 @@ const estilos = StyleSheet.create({
   // 1,27:1).
   chip: {
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     borderWidth: 1.5,
     borderColor: cor.fracoMais,
-    borderRadius: 10,
+    borderRadius: raio.botao,
     justifyContent: 'center',
   },
   chipAtivo: { borderColor: cor.no, backgroundColor: cor.noClaro },

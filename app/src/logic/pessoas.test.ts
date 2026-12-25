@@ -10,6 +10,7 @@ import {
   idadeEmTexto,
   linhaDaPessoa,
   nomeCurto,
+  nomesDoFiltro,
   donoSugerido,
   oQueTemNoPerfil,
   opcoesDoFiltro,
@@ -82,10 +83,17 @@ describe('de quem é', () => {
   const itens = [{ d: 'a' }, { d: null }, { d: 'sumiu' }, { d: 'r' }];
   const dono = (i: { d: string | null }) => i.d;
   it('filtro: cada um que tem algo e "Da família"; dono que não está aqui conta como da família', () => {
-    expect(opcoesDoFiltro(itens, dono, [eu, ana, rex]).map((o) => o.rotulo)).toEqual(['Todos', 'Ana Lima', 'Rex', 'Da família']);
+    expect(opcoesDoFiltro(itens, dono, [eu, ana, rex]).map((o) => o.rotulo)).toEqual(['Todos', 'Ana', 'Rex', 'Da família']);
+    expect(opcoesDoFiltro(itens, dono, [eu, ana, rex]).map((o) => o.falado)).toEqual([undefined, 'Ana Lima', 'Rex', undefined]);
     expect(filtrarPorDono(itens, 'casa', dono, [ana, rex])).toHaveLength(2);
     expect(filtrarPorDono(itens, 'a', dono, [ana, rex])).toEqual([{ d: 'a' }]);
     expect(filtrarPorDono(itens, 'todos', dono, [])).toHaveLength(4);
+  });
+  it('no filtro vai o primeiro nome, sem confundir ninguém', () => {
+    const nomes = (...lista: string[]) => [...nomesDoFiltro(lista.map((nome, i) => ({ id: String(i), nome }))).values()];
+    expect(nomes('Maria Aparecida da Conceição', 'Rex')).toEqual(['Maria', 'Rex']);
+    expect(nomes('Vó Lu', 'Tia Bete Souza', 'Dona Neide')).toEqual(['Vó Lu', 'Tia Bete', 'Dona Neide']);
+    expect(nomes('Ana Lima', 'ana Souza', 'Davi')).toEqual(['Ana Lima', 'ana Souza', 'Davi']);
   });
   it('sem dois donos na lista, não tem filtro', () => {
     expect(opcoesDoFiltro([{ d: 'a' }], dono, [ana, rex])).toEqual([]);

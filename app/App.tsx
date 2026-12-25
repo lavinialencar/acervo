@@ -14,7 +14,7 @@ import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { lerConfig, salvarConfig } from './src/db';
 import { cor, fonte } from './src/theme/tokens';
 
-// Base de toda fonte do app: Inter regular (DESIGN.md seção 3); título em Rubik 600.
+// Base de toda fonte do app: Inter regular (DESIGN.md seção 3); título em DM Sans 700.
 // Peso maior (semi-negrito, negrito, extra-negrito) sobrescreve por estilo.
 (Text as any).defaultProps = (Text as any).defaultProps || {};
 (Text as any).defaultProps.style = [{ fontFamily: fonte.regular }, (Text as any).defaultProps.style];
@@ -39,7 +39,7 @@ ouvirPedidoDeInstalar();
 type Abertura = 'carregando' | 'onboarding' | 'app';
 
 export default function App() {
-  // Inter no texto e Rubik 600 no título (DESIGN.md V2, seção 3); no navegador, em WOFF2 (src/theme/fontesDoApp.web.ts).
+  // Inter no texto e DM Sans 700 no título (DESIGN.md V2, seção 3); no navegador, em WOFF2 (src/theme/fontesDoApp.web.ts).
   // Fonte que falhou não segura a abertura: sem este erro, uma só que não chegasse deixava a tela em branco pra sempre.
   const [fontesProntas, fonteComErro] = useFonts(FONTES_DO_APP);
   const [abertura, setAbertura] = useState<Abertura>('carregando');

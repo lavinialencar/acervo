@@ -14,7 +14,16 @@ import { atualizarAvisos } from '../avisos';
 import { lerConfig, salvarConfig } from '../db';
 import { Desenho } from '../components/Desenhos';
 import { semViuva } from '../logic/texto';
-import { botaoNeutro, botaoNeutroTexto, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '../theme/tokens';
+import {
+  botaoNeutro,
+  botaoNeutroTexto,
+  botaoPadrao,
+  botaoPadraoTexto,
+  cor,
+  fonte,
+  raio,
+  campoDeTexto,
+} from '../theme/tokens';
 
 // Desde 14/12/2026, no padrão do reel de tela de entrada (helvio.dev, 13/12):
 // desenho de verdade em cima, nada de texto de bastidor, as ações embaixo ao
@@ -226,9 +235,7 @@ const styles = StyleSheet.create({
   linkPe: { alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   linkPeTexto: { color: cor.fraco, fontFamily: fonte.semiNegrito, fontSize: 14 },
   privacidade: { textDecorationLine: 'underline' },
-  // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
-  // 1,27:1 (auditoria de 21/12/2026, item 11).
-  input: { borderWidth: 1, borderColor: cor.fracoMais, borderRadius: raio.botao, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15, color: cor.tinta, backgroundColor: cor.papel },
+  input: campoDeTexto,
   botaoPrimario: botaoPadrao,
   botaoPrimarioTexto: botaoPadraoTexto,
   botaoSecundario: botaoNeutro,

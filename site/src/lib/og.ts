@@ -1,5 +1,5 @@
 // Imagem de compartilhamento (1200x630) de cada guia: é o que aparece quando alguém manda o
-// link no WhatsApp, no Facebook ou no X. Identidade V2: título em Rubik 600, rótulos em Inter,
+// link no WhatsApp, no Facebook ou no X. Identidade V2: título em DM Sans 700, rótulos em Inter,
 // símbolo "a." no bloco. O texto vira desenho vetorial com a fonte de verdade (opentype.js
 // lendo o .woff do @fontsource), então sai igual em qualquer máquina. O sharp faz o PNG.
 import opentype from "opentype.js";
@@ -11,7 +11,7 @@ import type { Novidade } from "../data/novidades";
 import { rotNovidade } from "./novidade";
 import { desenhoSvg } from "../data/desenhos";
 import { dataBR } from "../data/tipos";
-import { RUBIK, simboloConteudo, nomeEmCurva } from "./marca";
+import { TITULO, simboloConteudo, nomeEmCurva } from "./marca";
 
 const req = createRequire(import.meta.url);
 const carregar = (peso: number) => {
@@ -66,11 +66,11 @@ const marca = `<svg x="72" y="56" width="40" height="40" viewBox="0 0 400 400">$
 
 export async function gerarOg(g: GuiaSite): Promise<Buffer> {
   const W = 1200, H = 630, X = 72, MAXT = 700;
-  let tam = 66, linhas = quebrar(RUBIK, g.pergunta, tam, MAXT, -0.02);
-  while (linhas.length > 3 && tam > 48) { tam -= 4; linhas = quebrar(RUBIK, g.pergunta, tam, MAXT, -0.02); }
+  let tam = 66, linhas = quebrar(TITULO, g.pergunta, tam, MAXT, -0.02);
+  while (linhas.length > 3 && tam > 48) { tam -= 4; linhas = quebrar(TITULO, g.pergunta, tam, MAXT, -0.02); }
   const alt = tam * 1.06;
   const topoT = 190;
-  const titulo = linhas.map((l, i) => texto(RUBIK, l, X, topoT + i * alt, tam, TINTA, -0.02)).join("");
+  const titulo = linhas.map((l, i) => texto(TITULO, l, X, topoT + i * alt, tam, TINTA, -0.02)).join("");
 
   // mini linha do tempo, quando o guia tem uma
   let linha = "";
@@ -103,7 +103,7 @@ export async function gerarOg(g: GuiaSite): Promise<Buffer> {
 }
 
 // Imagem de compartilhamento de uma mudança do "O que mudou" (04/12/2026): o símbolo em cima, o tipo num selo,
-// o título em Rubik até 3 linhas na largura toda e, embaixo, a data. Sem desenho: o assunto é o título.
+// o título em DM Sans até 3 linhas na largura toda e, embaixo, a data. Sem desenho: o assunto é o título.
 // o rótulo vem do mesmo lugar da lista e do post (rotNovidade); aqui só as cores do selo
 const corTipo: Record<Novidade["tipo"], [string, string]> = {
   correcao: ["#F4F4F6", TINTA],
@@ -115,10 +115,10 @@ export async function gerarOgNovidade(n: Novidade): Promise<Buffer> {
   const rot = rotNovidade[n.tipo], [fundo, cor] = corTipo[n.tipo];
   const ws = largura(F700, rot, 24);
   const selo = `<rect x="${X}" y="150" width="${Math.round(ws + 32)}" height="44" rx="8" fill="${fundo}"/>` + texto(F700, rot, X + 16, 180, 24, cor);
-  let tam = 66, linhas = quebrar(RUBIK, n.titulo, tam, MAXT, -0.02);
-  while (linhas.length > 3 && tam > 40) { tam -= 4; linhas = quebrar(RUBIK, n.titulo, tam, MAXT, -0.02); }
+  let tam = 66, linhas = quebrar(TITULO, n.titulo, tam, MAXT, -0.02);
+  while (linhas.length > 3 && tam > 40) { tam -= 4; linhas = quebrar(TITULO, n.titulo, tam, MAXT, -0.02); }
   const alt = tam * 1.08, topoT = 194 + 36 + tam;
-  const titulo = linhas.map((l, i) => texto(RUBIK, l, X, topoT + i * alt, tam, TINTA, -0.02)).join("");
+  const titulo = linhas.map((l, i) => texto(TITULO, l, X, topoT + i * alt, tam, TINTA, -0.02)).join("");
   const pe = texto(F600, `O que mudou nos guias do Acervo, em ${dataBR(n.data)}.`, X, H - 48, 22, FRACO);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="#fff"/>

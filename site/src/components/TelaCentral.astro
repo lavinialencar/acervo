@@ -41,8 +41,8 @@ const outros = [
 <style>
 .cel-tela{position:relative;container-type:inline-size;background:var(--papel);border-radius:36px;padding:22px 12px 12px;box-shadow:0 0 0 9px var(--tinta)}
 .cel-cab{display:flex;align-items:center;justify-content:space-between;margin:0 6px 12px}
-.cel-t{margin:0;font-family:var(--ft);font-weight:700;font-size:28px;letter-spacing:-.025em;line-height:1.1}
-.cel-mais{width:40px;height:40px;border-radius:14px;background:var(--bloco-lilas-claro);color:var(--no-escuro);display:grid;place-items:center}
+.cel-t{margin:0;font-family:var(--ft);font-weight:700;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.cel-mais{width:40px;height:40px;border-radius:50%;background:var(--bloco-lilas-claro);color:var(--no-escuro);display:grid;place-items:center}
 .cel-mais svg{width:20px;height:20px}
 .cel-tela .dia{transform:scale(calc(.94 + .06 * var(--f,1)))}
 .cb-grande{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:196px;padding:15px 16px;border-radius:24px;background:var(--no);color:#fff;overflow:hidden}
@@ -51,19 +51,22 @@ const outros = [
 .cb-grande :global(.cb-cena){position:absolute;right:-2px;bottom:-2px;width:53%;height:auto}
 .cb-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .cb-p{display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:12px 13px;border-radius:22px;color:var(--tinta)}
-.cb-n{font-family:var(--ft);font-weight:600;font-size:14.5px;line-height:1.25}
+.cb-n{font-family:var(--ft);font-weight:700;font-size:14.5px;line-height:1.25}
 .cb-t{font-family:var(--ft);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-top:auto}
 .cb-d,.cb-s{font-size:11.5px;line-height:1.4}
 .cb-p .cb-d{font-size:11px;letter-spacing:-.01em}
-.cb-s{font-weight:600}
+/* a etiqueta branca nos blocos pequenos; no próximo prazo, o adesivo amarelo inclinado, igual ao app (parte 142) */
+.cb-s{font-weight:600;color:var(--tinta);border-radius:var(--raio-selo);white-space:nowrap}
+.cb-p .cb-s{margin-top:5px;margin-left:-2px;padding:2px 8px;background:#fff;font-size:11px}
+.cb-grande .cb-s{margin-top:9px;padding:4px 11px;background:var(--amarelo);font-size:12px;transform:rotate(-4deg)}
 .cb-medio{background:var(--bloco-medio)}
 .cb-claro{background:var(--bloco-claro)}
 .cb-ceu{background:var(--bloco-ceu)}
 .cb-nevoa{background:var(--bloco-lilas-claro)}
-.cel-barra{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px;border-radius:24px;background:var(--papel);box-shadow:0 5px 18px rgba(21,23,28,.14),0 1px 3px rgba(21,23,28,.08)}
+.cel-barra{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px;border-radius:999px;background:var(--papel);box-shadow:0 5px 18px rgba(21,23,28,.14),0 1px 3px rgba(21,23,28,.08)}
 .cb-i{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;height:40px;font-size:12.5px;font-weight:600;color:var(--tinta)}
 .cb-i svg{width:20px;height:20px;flex:none}
-.cb-i.aberta{flex:none;padding:0 13px;border-radius:17px;background:var(--no);color:#fff}
+.cb-i.aberta{flex:none;padding:0 14px;border-radius:999px;background:var(--no);color:#fff}
 /* celular de exemplo em tela de 320: a letra acompanha a coluna */
 @container (max-width:260px){
   .cb-p{padding:11px 9px}

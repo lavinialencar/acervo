@@ -7,11 +7,15 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 
 const req = createRequire(import.meta.url);
-export const carregarFonte = (pacote: string, arquivo: string) => {
-  const b = readFileSync(req.resolve(`${pacote}/files/${arquivo}`));
+const ler = (caminho: string) => {
+  const b = readFileSync(caminho);
   return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 };
+export const carregarFonte = (pacote: string, arquivo: string) => ler(req.resolve(`${pacote}/files/${arquivo}`));
+/** A letra da marca (o "a" do símbolo e o nome). Só desenho: nenhuma página baixa a Rubik. */
 export const RUBIK = carregarFonte("@fontsource/rubik", "rubik-latin-600-normal.woff");
+/** A letra dos títulos nas imagens de compartilhar: a mesma do site, DM Sans 700 (DECISOES.md parte 142). */
+export const TITULO = ler("src/fontes/dm-sans-latin-700.woff"); // o build e o gerar-marca.mjs rodam de dentro de site/
 
 export const TINTA = "#15171C";
 export const NO = "#4051B5";

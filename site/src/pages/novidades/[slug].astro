@@ -99,12 +99,12 @@ const colaFim = (t: string) => t.replace(/ (\S+) (\S+)$/, (todo, pen, ult) => ((
 .lado .selo-n{margin-top:3px} /* no meio da linha do dia (30 px), não do bloco dia + ano */
 .data-p{margin:0}
 .corpo{padding-top:16px;min-width:0}
-.selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 9px;border-radius:6px}
+.selo-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.5;padding:2px 10px;border-radius:var(--raio-selo)}
 .t-correcao{background:var(--fosco);color:var(--tinta)}
 .t-prazo{background:var(--ambar-claro);color:var(--ambar-texto)}
 .t-novo{background:var(--no-claro);color:var(--no-escuro)}
 /* título de topo a 60 px no computador, igual em toda página menos o início (item 11 da mesma prancha) */
-h1{font-size:clamp(32px,4.2vw,60px);line-height:1.08;letter-spacing:-.022em;margin-top:16px}
+h1{font-size:clamp(32px,4.2vw,60px);line-height:1.08;letter-spacing:-.02em;margin-top:16px}
 .texto{font-size:18.5px;line-height:1.62;color:var(--tinta-2);margin:24px 0 0}
 .acao-app{margin:28px 0 0}
 .guias-dela{margin-top:80px} /* 80 px entre seções (item 11 da mesma prancha) */

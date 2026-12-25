@@ -19,7 +19,7 @@ import {
 import { semViuva } from '../logic/texto';
 
 // Tela vazia (DESIGN.md seção 7, 30/11/2026): desenho grande (cerca de 190
-// px), título em Rubik 600 20, uma frase do que vai aparecer ali e um botão
+// px), título em DM Sans 700 20, uma frase do que vai aparecer ali e um botão
 // de contorno com a ação. É onde a pessoa chega, então leva o traço à mão
 // (seção 8: "cartão onde tem dado, traço onde a tela está vazia").
 // Desde 24/12/2026 (parte 136) a tela pode trazer uma cena com gente (`cena`) no

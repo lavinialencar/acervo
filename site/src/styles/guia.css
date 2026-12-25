@@ -1,5 +1,5 @@
 /* Página de guia. Tokens em global.css. Texto corrido até a borda do conteúdo (parte 52 da DECISOES.md),
-   título em Rubik 600 e o resto em Inter (V2), cor concentrada no nó e no selo. Linha sempre reta. */
+   título em DM Sans 700 e o resto em Inter (V2), cor concentrada no nó e no selo. Linha sempre reta. */
 
 /* topo do guia (24/12/2026, DECISOES.md parte 138): o topo mínimo que ela escolheu em 23/12 (trilha, título, resumo e a
    linha da fonte; parte 123) dentro do bloco na cor do assunto, com quem mora nele à direita, saindo pelo pé */
@@ -10,7 +10,7 @@
 /* alvo de toque de 46 px sem mexer no desenho nem no anel de foco (revisão de design, 21/12/2026) */
 .trilha a::after{content:"";position:absolute;inset:-12px -4px}
 .trilha a:hover{color:inherit;text-decoration:underline;text-underline-offset:.2em}
-.abre h1{grid-column:1;font-size:clamp(34px,4.9vw,58px);letter-spacing:-.035em!important;line-height:1.02}
+.abre h1{grid-column:1;font-size:clamp(34px,4.9vw,58px);letter-spacing:-.02em!important;line-height:1.02}
 .resumo{grid-column:1;font-size:clamp(17.5px,1.6vw,20px);line-height:1.5;color:var(--texto-2);margin:20px 0 0}
 .fonte-oficial{grid-column:1;display:flex;gap:10px;align-items:flex-start;margin:28px 0 0;font-size:15px;line-height:1.5;color:var(--texto-2)}
 .fonte-oficial svg{flex:none;width:22px;height:22px;margin-top:1px}
@@ -44,21 +44,21 @@
 .sumario{position:sticky;top:0;z-index:20;background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 /* barra presa = cabeçalho enxuto: símbolo, seção atual, Guias e Buscar numa linha; toque de 44 px */
 .sum-in{position:relative;display:flex;align-items:center;gap:6px;min-height:58px}
-.sum-casa{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-7px;border-radius:12px;transition:background .15s}
+.sum-casa{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-7px;border-radius:50%;transition:background .15s}
 .sum-casa:hover{background:var(--fosco)}
 .sum-casa svg{width:30px;height:30px}
 .sum-sec{flex:1;min-width:0;align-self:stretch;display:flex;border-left:1px solid var(--linha);padding-left:12px;margin-left:4px}
 .sum-bt{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:var(--tinta);cursor:pointer;text-align:left}
-.sum-acao{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;color:var(--fraco);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.sum-acao{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:var(--raio-botao);color:var(--fraco);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .sum-acao:hover{background:var(--fosco);color:var(--tinta)}
 .sum-acao svg{flex:none;width:18px;height:18px}
 .sum-guias svg{transition:transform .2s ease}
 .sum-guias[aria-expanded=true]{background:var(--no-claro);color:var(--no-escuro)}
 .sum-guias[aria-expanded=true] svg{transform:rotate(180deg)}
-.sum-busca{border:1.5px solid var(--linha);background:var(--papel);min-height:42px;padding:0 12.5px 0 10.5px;margin-left:4px}
+.sum-busca{border:1px solid var(--contorno);background:var(--papel);min-height:42px;padding:0 15px 0 12px;margin-left:4px}
 .sum-busca:hover{background:var(--papel);border-color:var(--no);color:var(--no-escuro)}
 .sum-busca svg{width:19px;height:19px}
-.sum-wa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;margin-left:8px;border-radius:12px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
+.sum-wa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;margin-left:8px;border-radius:var(--raio-botao);background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
 .sum-wa:hover{background:var(--no-claro-2)}
 .sum-wa svg{flex:none;width:19px;height:19px}
 .sum-casa:focus-visible,.sum-acao:focus-visible,.sum-wa:focus-visible{outline:2px solid var(--no);outline-offset:2px}
@@ -69,7 +69,7 @@
 .sumario.solta .sum-casa{display:none}
 .sumario.solta .sum-sec{border-left-color:transparent;padding-left:0!important;margin-left:0!important}
 .sum-rot{font-size:13.5px;font-weight:600;color:var(--fraco);white-space:nowrap}
-.sum-atual{font-family:var(--ft);font-weight:600;font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum-atual{font-family:var(--ft);font-weight:700;font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sum-n{display:none;font-size:15px;font-weight:500;color:var(--fraco);white-space:nowrap}
 /* parada, ou presa antes da primeira parte (guia com a chamada do "Tenho direito?"): o nome da barra é "Sumário" */
 .sumario:is(.solta,.sem-parte) .sum-rot{font-family:var(--ft);font-size:19px;letter-spacing:-.01em;color:var(--tinta)}
@@ -88,7 +88,7 @@
 .sum-lista[hidden]{display:none}
 .sum-lista a{display:block;padding:12px 0;color:var(--tinta-2);text-decoration:none}
 .sum-lista a:focus-visible{outline:2px solid var(--no);outline-offset:0;border-radius:4px}
-.sum-t{display:block;font-family:var(--ft);font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.01em;color:var(--no-escuro);text-wrap:balance}
+.sum-t{display:block;font-family:var(--ft);font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.01em;color:var(--no-escuro);text-wrap:balance}
 .sum-r{display:block;margin-top:3px;font-size:15.5px;line-height:1.4;text-wrap:balance}
 .sum-lista a:hover .sum-t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
 .sum-lista a.ativo .sum-t{color:var(--tinta)}
@@ -122,7 +122,7 @@
 .linha-cab h2{font-size:clamp(26px,3vw,36px)}
 .calc{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;background:var(--fosco);border-radius:20px}
 .calc label{font-weight:700;font-size:15px}
-.calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;width:100%;max-width:220px;font-variant-numeric:tabular-nums}
+.calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1px solid var(--contorno);border-radius:var(--raio-campo);padding:12px 20px;width:100%;max-width:220px;font-variant-numeric:tabular-nums}
 .calc input:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
 .calc p{flex:1 1 260px;margin:0;font-size:14.5px;color:var(--fraco)}
 /* nota do pé com a bolinha azul das listas do guia (escolha dela em 05/12/2026, prancha da revisão geral, item 4) */
@@ -136,7 +136,7 @@
 .marco + .marco a{border-top:1px solid var(--linha)}
 .marco a:focus-visible{outline:2px solid var(--no);outline-offset:8px;border-radius:4px}
 /* o tempo na cor do traço e do ponto: os três são a linha do tempo; o título, na tinta, é o que fazer */
-.tempo{font-family:var(--ft);font-weight:600;font-size:19px;line-height:1.35;letter-spacing:-.01em;color:var(--no-escuro);text-wrap:balance}
+.tempo{font-family:var(--ft);font-weight:700;font-size:19px;line-height:1.35;letter-spacing:-.01em;color:var(--no-escuro);text-wrap:balance}
 .tempo::first-letter{text-transform:uppercase}
 .m-corpo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .m-t{flex-basis:100%;font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
@@ -210,10 +210,10 @@
 /* perguntas: abre e fecha com o + que gira, nada do triângulo nativo */
 .faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
 .faq details{border-bottom:1px solid var(--linha)}
-/* a pergunta é título: Rubik 600, de 18 px no celular (título de grupo, DESIGN.md seção 7) a 21 no computador (título do
+/* a pergunta é título: DM Sans 700, de 18 px no celular (título de grupo, DESIGN.md seção 7) a 21 no computador (título do
    cartão de guia), com entrelinha de título (21/12/2026; era Inter 700 de 17 a 19,5 px, com a entrelinha 1,6 do texto).
    O mesmo nas perguntas do /app e do /tenho-direito, que têm cópia deste estilo */
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{color:var(--no-escuro)}
 .mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}

@@ -1,31 +1,34 @@
 /* As fontes do site, num lugar só. Nada muda de letra depois de aparecer (pedido dela, 24/12/2026: "parece que um leve os
-   títulos também"): o título nascia na letra do sistema, em 2 linhas, e virava Rubik, em 3, com a página toda descendo.
-   - Rubik 600, a letra dos títulos: vai dentro do HTML, só com as letras do português (12 KB, scripts/fonte-titulo.sh).
-     Título nenhum espera arquivo. O arquivo inteiro só é pedido se
+   títulos também"): o título nascia na letra do sistema, em 2 linhas, e virava outra, em 3, com a página toda descendo.
+   - DM Sans 700, a letra dos títulos desde 25/12/2026 (DECISOES.md parte 142; era a Rubik 600): vai dentro do HTML, só com
+     as letras do português (17 KB, scripts/fonte-titulo.sh). Ela aperta sozinha no tamanho grande e abre no pequeno (eixo
+     opsz, de 14 a 40). Título nenhum espera arquivo. O arquivo inteiro só é pedido se
      aparecer letra de fora da lista (as duas faixas de unicode-range não se cruzam, senão ele descia em toda visita).
    - Inter, o texto: `optional`. Ou chega a tempo da primeira pintura (o Base.astro pede ela no alto da página), ou aquela
      visita segue com a reserva, que ocupa o mesmo lugar. Nunca troca na cara da pessoa, e na página seguinte já está lá.
    - reserva: Arial com as medidas da nossa fonte (largura medida em 1.500 parágrafos dos guias; altura da própria fonte).
-   - a Rubik 400 é só dos números do "Por que confiar", na home, fora da primeira tela: fica em `swap`, sem preload. */
+   - a DM Sans 400 é só dos números do "Por que confiar", na home: 2 KB, com os algarismos e nada mais.
+   - a DM Sans não tem algarismo de largura fixa: número que se alinha em coluna fica em Inter. */
 @font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:optional;
   src:url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:optional;
   src:url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Rubik";font-style:normal;font-weight:600;font-display:swap;
-  src:url("@fontsource/rubik/files/rubik-latin-600-normal.woff2") format("woff2");
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;
+  src:url("../fontes/dm-sans-latin-700.woff2") format("woff2");
   unicode-range:U+007F-009F,U+00A1-00A6,U+00A8-00A9,U+00AB-00AF,U+00B1-00B6,U+00B8-00B9,U+00BB-00BF,U+00C4-00C6,U+00C8,U+00CB-00CC,U+00CE-00D2,U+00D6-00D9,U+00DB,U+00DD-00DF,U+00E4-00E6,U+00E8,U+00EB-00EC,U+00EE-00F0,U+00F2,U+00F6-00F9,U+00FB,U+00FD-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-2012,U+2014-2018,U+201A-201B,U+201E-2021,U+2023-2025,U+2027-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Rubik";font-style:normal;font-weight:600;font-display:block;
-  src:url("../fontes/rubik-titulo.woff2?inline") format("woff2");
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:block;
+  src:url("../fontes/dm-sans-titulo.woff2?inline") format("woff2");
   unicode-range:U+0020-007E,U+00A0,U+00A7,U+00AA,U+00B0,U+00B7,U+00BA,U+00C0-00C3,U+00C7,U+00C9,U+00CA,U+00CD,U+00D3-00D5,U+00DA,U+00DC,U+00E0-00E3,U+00E7,U+00E9,U+00EA,U+00ED,U+00F1,U+00F3-00F5,U+00FA,U+00FC,U+2013,U+2019,U+201C,U+201D,U+2022,U+2026}
-@font-face{font-family:"Rubik";font-style:normal;font-weight:400;font-display:swap;
-  src:url("@fontsource/rubik/files/rubik-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("../fontes/dm-sans-numeros.woff2?inline") format("woff2");
+  unicode-range:U+0020,U+002C-002E,U+0030-0039}
 /* as reservas: altura = medida da fonte dividida pelo size-adjust */
-@font-face{font-family:"Rubik reserva";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");
-  size-adjust:101.2%;ascent-override:92.4%;descent-override:24.7%;line-gap-override:0%}
-@font-face{font-family:"Rubik reserva";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans");
-  size-adjust:103.7%;ascent-override:90.2%;descent-override:24.1%;line-gap-override:0%}
+@font-face{font-family:"DM Sans reserva";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");
+  size-adjust:95%;ascent-override:104.4%;descent-override:32.6%;line-gap-override:0%}
+@font-face{font-family:"DM Sans reserva";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans");
+  size-adjust:101.9%;ascent-override:97.4%;descent-override:30.4%;line-gap-override:0%}
 @font-face{font-family:"Inter reserva";font-weight:100 599;src:local("Arial"),local("ArialMT"),local("Liberation Sans");
   size-adjust:106%;ascent-override:91.4%;descent-override:22.7%;line-gap-override:0%}
 @font-face{font-family:"Inter reserva";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");

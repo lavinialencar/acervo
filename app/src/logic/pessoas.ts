@@ -101,6 +101,19 @@ export function nomeCurto(nome: string): string {
   return nome.length <= 12 ? nome : nome.split(/\s+/)[0];
 }
 
+// Só o primeiro nome, pro filtro (parte 142). "Vó Lu" e "Tia Bete" vão inteiros, que o
+// primeiro nome ali não diz quem é; e com dois xarás vai o nome todo dos dois.
+const TRATAMENTO = /^(v[óôo]|vov[óôo]|m[ãa]e|pai|tia|tio|dona|seu|dra?\.?|irm[ãa]o?)$/i;
+export function nomesDoFiltro(pessoas: { id: string; nome: string }[]): Map<string, string> {
+  const curto = (nome: string) => {
+    const partes = nome.trim().split(/\s+/);
+    return partes.slice(0, TRATAMENTO.test(partes[0]) ? 2 : 1).join(' ');
+  };
+  const vezes = new Map<string, number>();
+  for (const p of pessoas) vezes.set(curto(p.nome).toLowerCase(), (vezes.get(curto(p.nome).toLowerCase()) ?? 0) + 1);
+  return new Map(pessoas.map((p) => [p.id, vezes.get(curto(p.nome).toLowerCase())! > 1 ? p.nome : curto(p.nome)]));
+}
+
 export function inicialDoNome(nome: string): string {
   return (Array.from(nome.trim())[0] ?? '').toUpperCase();
 }
@@ -144,15 +157,16 @@ export function tituloComDono(titulo: string, dono: Pick<PessoaNaTela, 'nome'> |
 // filtrar, e as opções nem aparecem.
 export type FiltroDeDono = 'todos' | 'casa' | (string & {});
 
-export function opcoesDoFiltro<T>(
+export type OpcaoDoFiltro<P> = { valor: FiltroDeDono; rotulo: string; falado?: string; pessoa?: P };
+export function opcoesDoFiltro<T, P extends PessoaNaTela>(
   itens: T[],
   idDoDono: (item: T) => string | null | undefined,
-  pessoas: PessoaNaTela[]
-): { valor: FiltroDeDono; rotulo: string }[] {
+  pessoas: P[]
+): OpcaoDoFiltro<P>[] {
   const ids = new Set(itens.map((i) => donoDe(pessoas, idDoDono(i))?.id ?? null));
-  const opcoes: { valor: FiltroDeDono; rotulo: string }[] = pessoas
-    .filter((p) => ids.has(p.id))
-    .map((p) => ({ valor: p.id, rotulo: p.nome }));
+  const donos = pessoas.filter((p) => ids.has(p.id));
+  const nomes = nomesDoFiltro(donos);
+  const opcoes: OpcaoDoFiltro<P>[] = donos.map((p) => ({ valor: p.id, rotulo: nomes.get(p.id)!, falado: p.nome, pessoa: p }));
   if (ids.has(null)) opcoes.push({ valor: 'casa', rotulo: DA_CASA });
   return opcoes.length < 2 ? [] : [{ valor: 'todos', rotulo: 'Todos' }, ...opcoes];
 }
