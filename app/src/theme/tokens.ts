@@ -22,13 +22,13 @@ export const cor = {
 } as const;
 
 // Selo de tipo de prazo (DESIGN.md, seção 2, regra 4): sem vermelho, prazo não
-// é alarme. Lei em tinta com contorno; regulamento em âmbar; recomendação em
-// verde; sem prazo em cinza.
+// é alarme. Lei na etiqueta branca dos blocos (parte 142; o selo só aparece dentro de
+// cartão com cor); regulamento em âmbar; recomendação em verde; sem prazo em cinza.
 export const corSeloPrazo = {
-  legal: { texto: cor.tinta, fundo: cor.fosco, borda: cor.tinta },
-  regulamento: { texto: cor.ambarTexto, fundo: cor.ambarClaro, borda: null },
-  pratica: { texto: cor.verdeTexto, fundo: cor.verdeClaro, borda: null },
-  sem_prazo: { texto: cor.fraco, fundo: cor.fosco, borda: null },
+  legal: { texto: cor.tinta, fundo: cor.papel },
+  regulamento: { texto: cor.ambarTexto, fundo: cor.ambarClaro },
+  pratica: { texto: cor.verdeTexto, fundo: cor.verdeClaro },
+  sem_prazo: { texto: cor.fraco, fundo: cor.papel },
 } as const;
 
 // Cor do nó de cada tipo de passo (linha do tempo do guia, card da Central).

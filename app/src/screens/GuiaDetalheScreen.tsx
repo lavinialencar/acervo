@@ -11,7 +11,7 @@ import { BadgeTipoPrazo } from '../components/BadgeTipoPrazo';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
-import { DA_CASA, donoDe, donosDoGuia } from '../logic/pessoas';
+import { DA_CASA, donoDe, donosDoGuia, nomesDoFiltro } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
 import {
   donosMarcados,
@@ -122,6 +122,8 @@ export function GuiaDetalheScreen({ route }: Props) {
     : podemSerDonos.length > 0
       ? [...podemSerDonos.map((p) => p.id), null]
       : [];
+  // O rosto e o primeiro nome, como no filtro da Central (parte 142).
+  const nomesDosDonos = nomesDoFiltro(pessoas.filter((p) => donosNaTela.includes(p.id)));
   const podeMarcarPraOutra = eventoMarcado && [null, ...podemSerDonos.map((p) => p.id)].some((d) => !marcados.includes(d));
 
   async function alternarFeito(passoId: string, feito: boolean) {
@@ -176,7 +178,10 @@ export function GuiaDetalheScreen({ route }: Props) {
           <Text style={styles.deQuemRotulo}>De quem é</Text>
           <Escolhas
             rotulo="De quem é"
-            opcoes={donosNaTela.map((d) => ({ valor: d ?? 'casa', rotulo: donoDe(pessoas, d)?.nome ?? DA_CASA }))}
+            opcoes={donosNaTela.map((d) => {
+              const dono = donoDe(pessoas, d);
+              return { valor: d ?? 'casa', rotulo: (dono && nomesDosDonos.get(dono.id)) ?? DA_CASA, falado: dono?.nome, pessoa: dono ?? undefined };
+            })}
             valor={donoId ?? 'casa'}
             aoEscolher={(v) => setEscolhido(v === 'casa' ? null : v)}
           />
