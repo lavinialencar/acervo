@@ -1,0 +1,72 @@
+# Junta os números do dia antes da rodada das 10h (Belém): visitas por origem (D1 acervo-visitas)
+# e Search Console (cliques, impressões, buscas). Sai como artefato "numeros-AAAA-MM-DD", guardado 7 dias.
+# Precisa de CLOUDFLARE_API_TOKEN com D1 Read e CLOUDFLARE_ACCOUNT_ID. O Search Console só entra
+# quando existir o segredo ACERVO_GSC_KEY (o JSON da chave); sem ele, o passo avisa e segue.
+name: numeros
+
+on:
+  schedule:
+    - cron: "30 12 * * *" # 9h30 em Belém
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numeros:
+    runs-on: ubuntu-latest
+    env:
+      TEM_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      TEM_GSC: ${{ secrets.ACERVO_GSC_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Pasta do dia
+        run: |
+          DIA=$(TZ=America/Belem date +%F)
+          echo "DIA=$DIA" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/numeros"
+
+      - name: Visitas por origem (D1)
+        if: env.TEM_TOKEN == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node scripts/visitas.mjs 7 > "$RUNNER_TEMP/numeros/visitas-7d.md"
+          node scripts/visitas.mjs 30 > "$RUNNER_TEMP/numeros/visitas-30d.md"
+
+      - name: Search Console
+        if: env.TEM_GSC == 'true'
+        working-directory: site
+        env:
+          CHAVE: ${{ secrets.ACERVO_GSC_KEY }}
+        run: |
+          umask 077
+          printf '%s' "$CHAVE" > "$RUNNER_TEMP/gsc.json"
+          set +e
+          ACERVO_GSC_KEY="$RUNNER_TEMP/gsc.json" node scripts/ler-search-console.mjs --dias 28 \
+            --saida "$RUNNER_TEMP/numeros/search-console-28d.json" > "$RUNNER_TEMP/numeros/search-console.txt" 2>&1
+          codigo=$?
+          rm -f "$RUNNER_TEMP/gsc.json"
+          cat "$RUNNER_TEMP/numeros/search-console.txt"
+          # 2 = sem chave, 3 = Google recusou a permissão: avisa e segue com o resto dos números.
+          if [ "$codigo" = 2 ] || [ "$codigo" = 3 ]; then echo "::warning::Search Console sem leitura (código $codigo)"; exit 0; fi
+          exit $codigo
+
+      - name: Avisos
+        run: |
+          [ "$TEM_TOKEN" = true ] || echo "Sem CLOUDFLARE_API_TOKEN: visitas não lidas." | tee "$RUNNER_TEMP/numeros/avisos.txt"
+          [ "$TEM_GSC" = true ] || echo "Sem ACERVO_GSC_KEY: Search Console não lido." | tee -a "$RUNNER_TEMP/numeros/avisos.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: numeros-${{ env.DIA }}
+          path: ${{ runner.temp }}/numeros
+          retention-days: 7
+          if-no-files-found: warn

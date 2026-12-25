@@ -1,0 +1,76 @@
+# Publica o site no Cloudflare Pages a cada merge na main que mexe no site ou nos guias.
+# Substitui o deploy manual do Mac (wrangler pages deploy, DECISOES linha 161).
+# Precisa dos segredos CLOUDFLARE_API_TOKEN (Cloudflare Pages Edit) e CLOUDFLARE_ACCOUNT_ID.
+# Sem o token, o job para no primeiro passo e nada é publicado.
+name: publicar
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "app/src/data/**"
+      - ".github/workflows/publicar.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      TEM_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Conferir o token
+        if: env.TEM_TOKEN != 'true'
+        run: |
+          echo "::notice::Sem CLOUDFLARE_API_TOKEN nos segredos do repositório. Nada publicado."
+          exit 0
+
+      - uses: actions/checkout@v4
+        if: env.TEM_TOKEN == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.TEM_TOKEN == 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            site/package-lock.json
+
+      # O site lê os guias de app/src, por isso o app instala primeiro (igual à checagem).
+      - name: Dependências do app
+        if: env.TEM_TOKEN == 'true'
+        working-directory: app
+        run: npm ci
+
+      - name: Testar e montar o site, com a trava
+        if: env.TEM_TOKEN == 'true'
+        working-directory: site
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      # Ramo de produção do projeto acervo no Pages. Se não for main, criar a variável PAGES_RAMO no repositório.
+      - name: Publicar no Cloudflare Pages
+        if: env.TEM_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: site
+          command: pages deploy dist --project-name=acervo --branch=${{ vars.PAGES_RAMO || 'main' }} --commit-dirty=true
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Avisar o Bing (IndexNow)
+        if: env.TEM_TOKEN == 'true'
+        working-directory: site
+        run: node scripts/avisar-indexnow.mjs

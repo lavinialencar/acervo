@@ -25,7 +25,8 @@ Toda correção de guia ganha uma entrada no topo de `src/data/novidades.ts` (ap
 
 ## Rodar e publicar
 - `npm install`, `npm run dev` (porta 4321) ou `npm run build`.
-- Publicar: `npx wrangler pages deploy dist --project-name acervo`.
+- Publicar: a Action `.github/workflows/publicar.yml` publica sozinha a cada merge na `main` que mexe no site ou nos guias, e avisa o Bing pelo IndexNow (`scripts/avisar-indexnow.mjs`). Precisa dos segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no repositório. À mão, de dentro de `site/`: `npx wrangler pages deploy dist --project-name acervo`.
+- Números do dia: a Action `.github/workflows/numeros.yml` roda às 9h30 de Belém e guarda visitas (D1) e Search Console (`scripts/ler-search-console.mjs`) no artefato `numeros-AAAA-MM-DD`.
 - `wrangler.toml` manda nas configurações do projeto `acervo` no Cloudflare desde 05/12/2026 (o painel só mostra). Hoje só liga o banco da contagem de visitas.
 
 ## Contagem de visitas por origem
@@ -42,4 +43,4 @@ Desde a parte 72, a leitura de robô de IA ou de busca (ChatGPT-User, Claude-Use
 
 A contagem nunca atrapalha a página: grava depois de responder e engole erro. Os limites são os do plano grátis da Cloudflare, divididos com os outros Workers da conta: 100 mil chamadas de função e 100 mil linhas gravadas por dia.
 
-- Bing: depois de publicar, mandar as URLs pro IndexNow com a chave de `public/<chave>.txt`.
+- Bing: a Action de publicar manda as URLs do sitemap pro IndexNow com a chave de `.indexnow-key` (a mesma de `public/<chave>.txt`).
