@@ -177,7 +177,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
 .nada{color:var(--fraco);font-size:17px}
 /* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 e 80 px entre
    assuntos (escolha dela em 05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md) */
-h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.025em;line-height:1.04}
+h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.02em;line-height:1.04}
 .topo-p p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);margin:18px 0 0}
 .bloco{margin-top:56px} /* o primeiro assunto: 24 px do topo e 56 aqui, 80 no total */
 .bloco + .bloco,.citar{margin-top:80px}
@@ -233,7 +233,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
   .bloco[data-fechado] h2{margin-bottom:0}
   :global(.no-escuro .abre-bloco){color:#fff}
   /* a contagem ao lado do nome, no desenho da dos atalhos do topo (FaixaFiltro): Inter 600, fraco, número tabular
-     (21/12/2026). O botão herda a Rubik do título, então a letra vai escrita aqui */
+     (21/12/2026). O botão herda a letra do título, então a letra vai escrita aqui */
   :global(.abre-bloco .ab-n){margin-left:10px;font-family:var(--ff);font-weight:600;font-size:17px;letter-spacing:0;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
   /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
   :global(.abre-bloco .mais){flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,#fff 64%,var(--fundo));position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}

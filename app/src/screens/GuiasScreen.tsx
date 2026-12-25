@@ -8,7 +8,7 @@ import { marcaAberta, usePainelDaLista } from '../navigation/PilhaDividida';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
-import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '../theme/tokens';
+import { botaoApertado, botaoPadrao, botaoPadraoTexto, campoDeBusca, cor, fonte, raio } from '../theme/tokens';
 import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
 import { buscarGuias, guiaMaisPerto, prepararBusca } from '../logic/buscaGuias';
 import { Desenho } from '../components/Desenhos';
@@ -141,9 +141,9 @@ export function GuiasScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  // Busca cheia em lilás claro e cartão em fosco, sem contorno, na borda dos
+  // Busca branca em pílula (parte 142) e cartão em fosco, sem contorno, na borda dos
   // blocos (parte 139): a mesma lista do site, com a cor só no quadrado do ícone.
-  busca: { marginHorizontal: MARGEM_DO_BLOCO, marginBottom: 8, minHeight: 50, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, fontSize: 16, fontFamily: fonte.regular, color: cor.tinta, backgroundColor: cor.papel, borderWidth: 1, borderColor: cor.fracoMais },
+  busca: { marginHorizontal: MARGEM_DO_BLOCO, marginBottom: 8, ...campoDeBusca },
   cartao: { padding: 16, marginHorizontal: MARGEM_DO_BLOCO, marginVertical: 5, borderRadius: raio.blocoCor, backgroundColor: cor.fosco },
   cartaoApertado: { backgroundColor: cor.blocoLilasClaro },
   cartaoAberto: { backgroundColor: cor.noClaro2 },

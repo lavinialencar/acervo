@@ -21,7 +21,7 @@ import { marcaAberta } from '../navigation/PilhaDividida';
 // diz ao leitor de tela que ela é um link.
 export type Indicador = 'tela' | 'fora' | 'nenhum';
 
-// Título do grupo em Rubik 600 18 px e caixa normal (nunca o rótulo miúdo em
+// Título do grupo em DM Sans 700 18 px e caixa normal (nunca o rótulo miúdo em
 // caixa alta). Com frase, ela diz em uma linha o que o grupo faz, como nos
 // avisos do Craft (R56).
 export function TituloDeGrupo({ titulo, frase }: { titulo: string; frase?: string }) {

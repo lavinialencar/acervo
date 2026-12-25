@@ -4,7 +4,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { IconeMais } from './Icones';
-import { cor, fonte } from '../theme/tokens';
+import { cor, fonte, raio } from '../theme/tokens';
 
 // O + da tela (parte 139): no canto direito do título, em lilás claro, no celular e
 // no computador. Até 24/12/2026 no celular ele era o círculo azul solto embaixo,
@@ -31,14 +31,14 @@ const estilos = StyleSheet.create({
   mais: {
     minWidth: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: raio.botao,
     flexDirection: 'row',
     gap: 9,
     backgroundColor: cor.blocoLilasClaro,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  comTexto: { paddingLeft: 16, paddingRight: 20 },
+  comTexto: { paddingLeft: 17, paddingRight: 22 },
   maisApertado: { backgroundColor: cor.noClaro2 },
   texto: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
 });

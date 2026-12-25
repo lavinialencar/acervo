@@ -19,5 +19,5 @@ test("o css gerado traz cada cor como variável", () => {
   const { css } = gerar();
   assert.match(css, /--fosco:#F4F4F6;/);
   assert.match(css, /--card:#FAFAFB;/);
-  assert.match(css, /--raio-botao:12px;/);
+  assert.match(css, /--raio-botao:999px;/);
 });

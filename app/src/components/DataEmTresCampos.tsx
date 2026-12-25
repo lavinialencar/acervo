@@ -4,10 +4,10 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { CampoDaData } from '../logic/dataTresCampos';
-import { cor, fonte } from '../theme/tokens';
+import { cor, fonte, raio } from '../theme/tokens';
 
 // Data em três campos (DESIGN.md seção 7, X2, 30/11/2026): dia, mês e ano
-// (64, 64 e 96 px), contorno tinta 1,5, teclado de número e, embaixo, o
+// (64, 64 e 96 px), pílula com contorno fino (parte 142), teclado de número e, embaixo, o
 // exemplo ou o erro. Um componente só desde 21/12/2026, pra Marcar evento e a
 // validade do documento no navegador terem o mesmo campo. O teclado nunca
 // pula de campo sozinho: quem passa pro próximo é a pessoa.
@@ -83,18 +83,19 @@ const estilos = StyleSheet.create({
   // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 43).
   entrada: {
     minHeight: 44,
-    borderWidth: 1.5,
-    borderColor: cor.tinta,
-    borderRadius: 10,
-    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: cor.fracoMais,
+    borderRadius: raio.botao,
+    paddingHorizontal: 10,
     paddingVertical: 10,
+    textAlign: 'center',
     fontSize: 18,
     fontFamily: fonte.medio,
     color: cor.tinta,
     fontVariant: ['tabular-nums'],
   },
-  // Um ponto a mais de contorno sai do respiro, pra o número não andar.
-  entradaErrada: { borderWidth: 2.5, paddingHorizontal: 11, paddingVertical: 9 },
+  // O ponto e meio a mais de contorno sai do respiro, pra o número não andar.
+  entradaErrada: { borderWidth: 2.5, borderColor: cor.tinta, paddingHorizontal: 8.5, paddingVertical: 8.5 },
   dica: { fontSize: 12.5, color: cor.fraco, fontFamily: fonte.regular },
   erro: { fontSize: 13, color: cor.tinta, fontFamily: fonte.semiNegrito },
 });

@@ -29,15 +29,15 @@ const preso = (t: string) => t.replace(/ (e|de|da|do|das|dos|a|o) /g, " $1\u00a0
 .faixa-filtro{margin:32px 0 0}
 .vis{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .campo{position:relative;margin:0 0 12px}
-.campo svg{position:absolute;left:20px;top:50%;width:24px;height:24px;margin-top:-12px;fill:none;stroke:var(--fraco);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#filtro{display:block;width:100%;min-height:64px;margin:0;padding:0 20px 0 56px;font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radius:20px;background:var(--papel);color:var(--tinta)}
+.campo svg{position:absolute;left:26px;top:50%;width:24px;height:24px;margin-top:-12px;fill:none;stroke:var(--fraco);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#filtro{display:block;width:100%;min-height:64px;margin:0;padding:0 26px 0 62px;font:inherit;font-size:18px;border:1px solid var(--contorno);border-radius:var(--raio-botao);background:var(--papel);color:var(--tinta)}
 #filtro::placeholder{color:var(--fraco)}
 #filtro:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
 /* os atalhos em grade de colunas iguais, todas as linhas da mesma altura. O nome pode ir pra 2 linhas quando não cabe
    (Documentos e golpe no celular estreito), nunca vaza do botão nem empurra um botão sozinho pra linha de baixo */
 .ir ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));grid-auto-rows:1fr;gap:6px}
 .ir li{display:flex}
-.ir a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:6px 12px;border-radius:13px;text-decoration:none;font-weight:600;font-size:14px;line-height:1.3;transition:border-color .15s,color .15s}
+.ir a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:6px 16px;border-radius:22px;text-decoration:none;font-weight:600;font-size:14px;line-height:1.3;transition:border-color .15s,color .15s}
 .ir a:hover{color:var(--texto);text-decoration:underline;text-underline-offset:.2em}
 /* entre o nome e o número não vai espaço solto: o build troca por &nbsp;, que vira um item a mais no flex e comia
    8 px de cada botão ("Trabalho e renda" quebrava em 390 px). O espaço fica escondido dentro do número, pro leitor de tela */

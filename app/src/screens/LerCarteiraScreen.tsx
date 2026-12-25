@@ -35,6 +35,7 @@ import {
   cor,
   fonte,
   raio,
+  campoDeTexto,
 } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LerCarteira'>;
@@ -317,15 +318,5 @@ const estilos = StyleSheet.create({
   campo: { gap: 8 },
   rotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   falta: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.ambarTexto },
-  input: {
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: raio.botao,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: cor.tinta,
-    backgroundColor: cor.papel,
-    fontFamily: fonte.regular,
-  },
+  input: campoDeTexto,
 });

@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
   botaoApertado,
   cartoes: { gap: 10, marginTop: 12, marginBottom: 20, marginHorizontal: MARGEM_DO_BLOCO - 24 },
   // Passo do guia (DESIGN.md seção 7): fundo fosco, sem contorno (parte 139); à
-  // esquerda o prazo em Rubik 600 26, na cor que ele tem na Central. O passo de
+  // esquerda o prazo em DM Sans 700 26, na cor que ele tem na Central. O passo de
   // agora fica em lilás claro, com o prazo no azul, como o bloco grande.
   cartao: {
     flexDirection: 'row',

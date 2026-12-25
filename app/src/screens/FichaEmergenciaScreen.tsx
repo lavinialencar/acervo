@@ -26,7 +26,7 @@ import {
   type Estado,
 } from '../logic/umaPorVez';
 import { CAMPOS_FICHA, fichaNaPrimeiraVez, PERGUNTA_TELA_DE_BLOQUEIO, perguntasDaFicha } from '../logic/formularios';
-import { campoNoComputador, cor, fonte, raio } from '../theme/tokens';
+import { campoNoComputador, cor, fonte, raio, campoDeTexto } from '../theme/tokens';
 import { mostrarNotificacaoFichaEmergencia, removerNotificacaoFichaEmergencia } from '../notificacoes/fichaEmergencia';
 import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaIOS';
 
@@ -344,16 +344,7 @@ const styles = StyleSheet.create({
   },
   // Contorno em fracoMais (4,1:1): borda de campo pede 3:1, e linha dava
   // 1,27:1 (auditoria de 21/12/2026, item 11).
-  input: {
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: raio.botao,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: cor.tinta,
-    backgroundColor: cor.papel,
-  },
+  input: campoDeTexto,
   inputMultilinha: { minHeight: 60, textAlignVertical: 'top' },
   previa: {
     backgroundColor: cor.fosco,

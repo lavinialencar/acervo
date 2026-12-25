@@ -55,8 +55,8 @@ import {
   campoNoComputador,
   cor,
   fonte,
-  raio,
   tituloDeTela,
+  campoDeTexto,
 } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PessoaDados'>;
@@ -417,17 +417,7 @@ const estilos = StyleSheet.create({
   complemento: { marginTop: 20, gap: 8 },
   rotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   ajuda: { fontSize: 13, color: cor.fraco, marginTop: 8, lineHeight: 18 },
-  input: {
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: raio.botao,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: cor.tinta,
-    backgroundColor: cor.papel,
-    fontFamily: fonte.regular,
-  },
+  input: campoDeTexto,
   previa: { marginBottom: 16 },
   foto: { width: 104, height: 104, borderRadius: 52, backgroundColor: cor.noClaro },
   botoesDaFoto: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

@@ -21,7 +21,7 @@ import { Avatar } from '../components/Avatar';
 import { TelaErro } from '../components/TelaErro';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { NavegacaoAba } from '../navigation/types';
-import { cor, fonte } from '../theme/tokens';
+import { campoDeBusca, cor, fonte } from '../theme/tokens';
 import { MARGEM_DO_BLOCO, medidasDosBlocos, type MedidasDosBlocos } from '../logic/blocos';
 import { semViuva } from '../logic/texto';
 import { buscarGuias, prepararBusca } from '../logic/buscaGuias';
@@ -163,6 +163,7 @@ export function AcervoScreen() {
       conta={contar(pessoas.length, 'perfil', 'perfis', 'cadastrar')}
       nome="Pessoas e pets"
       altura={altura}
+      pe={pessoas.length > 0 ? <RostosJuntos pessoas={pessoas} /> : undefined}
       aoTocar={() => navigation.navigate('Pessoas')}
     />,
     <Bloco
@@ -333,6 +334,28 @@ function Rostos({ pessoas, margem, aoAbrir }: { pessoas: PessoaGuardada[]; marge
   );
 }
 
+// Os rostos sobrepostos no bloco "Pessoas e pets" (parte 142), no lugar de "3 perfis".
+// Cabem quatro; com mais gente, o quarto lugar vira a conta de quem falta.
+const LUGARES = 4;
+function RostosJuntos({ pessoas }: { pessoas: PessoaGuardada[] }) {
+  const cabem = pessoas.length > LUGARES ? pessoas.slice(0, LUGARES - 1) : pessoas;
+  const faltam = pessoas.length - cabem.length;
+  return (
+    <View style={estilos.juntos}>
+      {cabem.map((p, i) => (
+        <View key={p.id} style={[estilos.junto, i > 0 && estilos.juntoPorCima]}>
+          <Avatar pessoa={p} tamanho={28} />
+        </View>
+      ))}
+      {faltam > 0 ? (
+        <View style={[estilos.junto, estilos.juntoPorCima, estilos.juntoConta]}>
+          <Text style={estilos.juntoContaTexto}>+{faltam}</Text>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 function BlocoDosDocumentos({ total, medidas, aoTocar }: { total: number; medidas: MedidasDosBlocos; aoTocar: () => void }) {
   const largo = medidas.colunas === 3;
   const altura = largo ? medidas.altura : 196;
@@ -348,7 +371,7 @@ function BlocoDosDocumentos({ total, medidas, aoTocar }: { total: number; medida
       </View>
       <Text style={[estilos.documentosNome, largo && estilos.documentosNomeLargo]}>Documentos</Text>
       <View style={estilos.cresce} />
-      <Etiqueta fundo="no" texto={total === 0 ? 'guardar o primeiro' : `${total} no total`} />
+      <Etiqueta texto={total === 0 ? 'guardar o primeiro' : `${total} no total`} />
     </Bloco>
   );
 }
@@ -473,19 +496,10 @@ const estilos = StyleSheet.create({
   conteudo: { paddingBottom: 40 },
   busca: { justifyContent: 'center', maxWidth: 520 },
   buscaCampo: {
-    minHeight: 50,
-    paddingVertical: 12,
-    paddingLeft: 46,
-    paddingRight: 14,
-    borderRadius: 16,
-    backgroundColor: cor.papel,
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    fontSize: 16,
-    fontFamily: fonte.regular,
-    color: cor.tinta,
+    ...campoDeBusca,
+    paddingLeft: 50,
   },
-  buscaLupa: { position: 'absolute', left: 14 },
+  buscaLupa: { position: 'absolute', left: 18 },
   rostos: { marginTop: 16, flexGrow: 0 },
   rosto: { width: 72, alignItems: 'center', gap: 5 },
   rostoApertado: { opacity: 0.8 },
@@ -497,6 +511,11 @@ const estilos = StyleSheet.create({
   cresce: { flexGrow: 1, minHeight: 10 },
   documentos: { paddingHorizontal: 18, paddingVertical: 16 },
   documentosCena: { position: 'absolute', right: -3, bottom: -3 },
+  juntos: { flexDirection: 'row', marginLeft: -2 },
+  junto: { width: 32, height: 32, borderRadius: 16, padding: 2, backgroundColor: cor.papel },
+  juntoPorCima: { marginLeft: -8 },
+  juntoConta: { alignItems: 'center', justifyContent: 'center' },
+  juntoContaTexto: { fontSize: 12.5, lineHeight: 16, fontFamily: fonte.semiNegrito, color: cor.tinta },
   documentosNome: { fontSize: 28, lineHeight: 33, fontFamily: fonte.titulo, color: cor.papel, letterSpacing: -0.5 },
   documentosNomeLargo: { fontSize: 46, lineHeight: 52, letterSpacing: -1 },
   ficha: { flex: 1, paddingHorizontal: 17, paddingVertical: 15 },

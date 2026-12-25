@@ -6,6 +6,7 @@
   --card:#FAFAFB; /* fundo de card */
   --fosco:#F4F4F6; /* fundo padrão do desenho, chamada pro app, selo de lei */
   --linha:#E4E4E8; /* borda de card, divisor */
+  --contorno:#C9CAD1; /* contorno de campo de texto e de busca, 1 px */
   --fraco:#5B5F68; /* legenda, data, fonte do prazo, aba inativa */
   --fraco-mais:#7A7D85; /* só forma (ícone, separador): reprova como texto (4,1:1) */
   --no:#4051B5; /* marca: ponto do símbolo, botão principal do site, ícone ativo, o + */
@@ -18,7 +19,7 @@
   --ambar:#E2A33B; /* nó de evento, regulamento (só forma) */
   --ambar-claro:#FBF1DE; /* fundo do selo de regulamento */
   --ambar-texto:#8A5A0B; /* texto do selo de regulamento */
-  --amarelo:#FFC93C; /* a parte pintada do desenho; nunca fundo de bloco */
+  --amarelo:#FFC93C; /* a parte pintada do desenho e o adesivo inclinado (um por tela); nunca fundo de bloco */
   --bloco-noite:#1B2148; /* bloco de cor inteira; texto em branco */
   --bloco-medio:#97ACF3; /* bloco de cor inteira; texto em tinta */
   --bloco-ceu:#C0CEF9; /* bloco de cor inteira; texto em tinta */
@@ -30,9 +31,10 @@
   --doc-viagem:#F5B3CB; /* só cartão de documento; texto em tinta */
   --doc-registro:#FFC93C; /* só cartão de documento; texto em tinta */
   --doc-outros:#E9ECFB; /* só cartão de documento; texto em tinta */
-  --raio-botao:12px; /* botão de 48 px */
-  --raio-botao-pequeno:10px; /* botão pequeno dentro de cartão, 30 a 36 px */
-  --raio-selo:6px; /* selo de prazo */
+  --raio-botao:999px; /* botão de uma linha: pílula */
+  --raio-botao-pequeno:999px; /* botão pequeno dentro de cartão, 30 a 36 px: pílula */
+  --raio-selo:999px; /* selo de prazo e etiqueta: pílula */
+  --raio-campo:26px; /* campo de texto e opção que pode ir pra 2 linhas: em 48 a 52 px já é pílula, mais alto não vira ovo */
   --raio-card:16px; /* card do app */
   --raio-bloco:20px; /* bloco grande, cartão de guia na lista do site */
   --raio-bloco-cor:26px; /* bloco de cor inteira (temas da home, Central e Acervo) */

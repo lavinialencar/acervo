@@ -65,7 +65,7 @@ import {
 } from '../logic/umaPorVez';
 import { useComputador } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
-import { campoNoComputador, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
+import { campoNoComputador, cor, fonte, tituloDeTela, campoDeTexto } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RegistroDeSaude'>;
 
@@ -462,16 +462,6 @@ const estilos = StyleSheet.create({
   complemento: { marginTop: 20, gap: 8 },
   rotulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   ajuda: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular, marginTop: 10, lineHeight: 18 },
-  input: {
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    borderRadius: raio.botao,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: cor.tinta,
-    backgroundColor: cor.papel,
-    fontFamily: fonte.regular,
-  },
+  input: campoDeTexto,
   inputDeLinhas: { minHeight: 88, textAlignVertical: 'top' },
 });

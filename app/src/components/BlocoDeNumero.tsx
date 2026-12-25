@@ -20,6 +20,7 @@ export function BlocoDeNumero({
   conta,
   nome,
   altura = 132,
+  pe,
   aoTocar,
 }: {
   desenho: NomeDesenho;
@@ -29,6 +30,8 @@ export function BlocoDeNumero({
   conta: string;
   nome: string;
   altura?: number;
+  // No lugar da etiqueta, quando o próprio desenho já conta (os rostos dos perfis).
+  pe?: React.ReactNode;
   aoTocar: () => void;
 }) {
   const largo = altura > 160;
@@ -50,7 +53,7 @@ export function BlocoDeNumero({
         {nome.split(' ').length > 2 ? semViuva(nome) : nome}
       </Text>
       <View style={estilos.cresce} />
-      <Etiqueta fundo={fundo} texto={conta} />
+      {pe ?? <Etiqueta texto={conta} />}
     </Bloco>
   );
 }

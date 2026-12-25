@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
+import { type CorDeBloco } from '../logic/cores';
 import { cor, fonte, raio } from '../theme/tokens';
 import { marcaAberta } from '../navigation/PilhaDividida';
 
@@ -45,11 +45,26 @@ export function Bloco({
   );
 }
 
-// A etiqueta dentro do bloco ("14 no total"): véu branco sobre a cor.
-export function Etiqueta({ fundo, texto, style }: { fundo: CorDeBloco; texto: string; style?: StyleProp<ViewStyle> }) {
+// A etiqueta dentro do bloco ("14 no total"): branca com texto em tinta em qualquer
+// cor (parte 142; antes era um véu branco). `pequena` é a do tipo do prazo, na Central.
+export function Etiqueta({ texto, pequena, style }: { texto: string; pequena?: boolean; style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[estilos.etiqueta, ehEscura(fundo) && estilos.etiquetaNoAzul, style]}>
-      <Text style={[estilos.etiquetaTexto, { color: textoSobre(fundo) }]}>{texto}</Text>
+    <View style={[estilos.etiqueta, pequena && estilos.etiquetaPequena, style]}>
+      <Text style={[estilos.etiquetaTexto, pequena && estilos.etiquetaPequenaTexto]} numberOfLines={1}>
+        {texto}
+      </Text>
+    </View>
+  );
+}
+
+// O adesivo: amarelo e inclinado, colado no bloco do próximo prazo (parte 142). Um por
+// tela, senão deixa de chamar.
+export function Adesivo({ texto, style }: { texto: string; style?: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[estilos.etiqueta, estilos.adesivo, style]}>
+      <Text style={estilos.adesivoTexto} numberOfLines={1}>
+        {texto}
+      </Text>
     </View>
   );
 }
@@ -78,9 +93,13 @@ export const tituloDoBloco: TextStyle = { fontFamily: fonte.titulo, letterSpacin
 const estilos = StyleSheet.create({
   bloco: { borderRadius: raio.blocoCor, borderWidth: 3, overflow: 'hidden' },
   apertado: { opacity: 0.88 },
-  etiqueta: { alignSelf: 'flex-start', borderRadius: 10, paddingHorizontal: 11, paddingVertical: 6, backgroundColor: 'rgba(255,255,255,0.6)' },
-  etiquetaNoAzul: { backgroundColor: 'rgba(255,255,255,0.18)' },
-  etiquetaTexto: { fontSize: 13, lineHeight: 17, fontFamily: fonte.semiNegrito, fontVariant: ['tabular-nums'] },
+  etiqueta: { alignSelf: 'flex-start', maxWidth: '100%', borderRadius: raio.selo, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: cor.papel },
+  etiquetaTexto: { fontSize: 13, lineHeight: 17, fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
+  // Puxada 2 pra fora, pra o texto dela não ficar mais recuado que o de cima.
+  etiquetaPequena: { paddingHorizontal: 9, paddingVertical: 3, marginLeft: -2, marginTop: 5 },
+  etiquetaPequenaTexto: { fontSize: 12.5, lineHeight: 16 },
+  adesivo: { backgroundColor: cor.amarelo, marginTop: 10, marginBottom: 2, transform: [{ rotate: '-4deg' }] },
+  adesivoTexto: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   fileira: { flexDirection: 'row' },
   vaga: { flex: 1 },
 });

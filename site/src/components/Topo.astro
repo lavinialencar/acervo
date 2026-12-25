@@ -55,7 +55,7 @@ const emGuias = atual.startsWith("/guias") || atual.startsWith("/categoria");
 /* alvo de toque de 44 px na marca e nos itens do menu (21/12/2026) */
 .casa{display:inline-flex;align-items:center;min-height:44px}
 nav{display:flex;align-items:center;gap:4px}
-nav > a,summary{display:inline-flex;align-items:center;min-height:44px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
+nav > a,summary{display:inline-flex;align-items:center;min-height:44px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:var(--raio-botao);white-space:nowrap;transition:background .15s,color .15s}
 nav > a:hover,summary:hover{background:var(--fosco);color:var(--tinta)}
 nav > a[aria-current],summary.atual{color:var(--no-escuro);background:var(--no-claro)}
 summary{list-style:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
@@ -71,7 +71,7 @@ summary svg{width:18px;height:18px;transition:transform .2s ease}
 :global(html.menu-da-barra) .painel-g{position:fixed;border-top:1px solid var(--linha)}
 .pg-in{padding-block:24px 28px}
 .pg-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-.pg-t{margin:0;font-family:var(--ft);font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--tinta)}
+.pg-t{margin:0;font-family:var(--ft);font-weight:700;font-size:22px;letter-spacing:-.015em;color:var(--tinta)}
 @media (max-width:860px){nav > a[href="/como-fazemos"]{display:none}}
 @media (max-width:560px){.in{gap:6px} nav{gap:0} nav > a,summary{padding:8px 8px;font-size:14.5px}.pg-cab{flex-direction:column;align-items:stretch}.pg-cab .botao{justify-content:space-between}}
 /* no celular, "Prazos" sai do cabeçalho: ele está no menu Guias, como "Todos os prazos" */

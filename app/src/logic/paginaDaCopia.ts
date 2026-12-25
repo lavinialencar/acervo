@@ -4,7 +4,7 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 import { guias } from '../data/guias';
 import type { PassoFeitoRow, PendenciaRow } from '../db';
-import { A_RUBIK } from '../theme/simbolo';
+import { A_RUBIK, LARGURA_DO_NOME, NOME_RUBIK } from '../theme/simbolo';
 import { corBase as c, raioBase as raio } from '../theme/tokensGerados';
 import { ehValidadeDeDocumento, tituloNaLinha } from './acervo';
 import { bytesParaBase64 } from './base64';
@@ -217,6 +217,9 @@ const REGRA =
 const simbolo = (tamanho: number) =>
   `<svg width="${tamanho}" height="${tamanho}" viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="40" width="320" height="320" rx="80" fill="none" stroke="${c.tinta}" stroke-width="34"/><path d="${A_RUBIK}" fill="${c.tinta}"/><circle cx="284" cy="250" r="26" fill="${c.no}"/></svg>`;
 
+// O nome é desenho da marca (Rubik 600 em curva), não texto na letra dos títulos.
+const NOME = `<svg class="nome" width="${LARGURA_DO_NOME * 0.2}" height="20" viewBox="0 0 ${LARGURA_DO_NOME} 100" role="img" aria-label="Acervo"><path d="${NOME_RUBIK}" fill="${c.tinta}"/></svg>`;
+
 const icone = () =>
   `data:image/svg+xml,${encodeURIComponent(simbolo(64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}`;
 
@@ -226,7 +229,7 @@ html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;background:${c.papel};color:${c.tinta};font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 main{max-width:768px;margin:0 auto;padding:24px 24px 64px}
 h1,h2,h3,h4,p,dl,dd,ul,ol{margin:0;padding:0}
-h1,h2,h3{font-family:Rubik,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance}
+h1,h2,h3{font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
 h1{font-size:30px}h2{font-size:26px}h3{font-size:18px;margin:32px 0 12px}
 h4{font-size:17px;line-height:1.35;font-weight:600}
 b{font-weight:600}
@@ -234,12 +237,12 @@ p{color:${c.tinta2};text-wrap:pretty}
 a{color:${c.noEscuro};text-underline-offset:3px}
 a:focus-visible{outline:3px solid ${c.noEscuro};outline-offset:2px;border-radius:4px}
 .marca{display:flex;align-items:center;gap:10px;margin-bottom:32px}
-.marca b{font:600 19px/1 Rubik,Inter,system-ui,sans-serif}
+.marca .nome{flex:none;overflow:visible}
 .marca span{margin-left:auto;font-size:14px;color:${c.fraco}}
 .pessoa{display:flex;align-items:center;gap:18px}
 .pessoa>div:last-child{min-width:0}
 .pessoa p{margin-top:4px}
-.rosto{flex:none;width:80px;height:80px;border-radius:50%;object-fit:cover;background:${c.noClaro};color:${c.noEscuro};display:flex;align-items:center;justify-content:center;font:600 32px/1 Rubik,Inter,system-ui,sans-serif}
+.rosto{flex:none;width:80px;height:80px;border-radius:50%;object-fit:cover;background:${c.noClaro};color:${c.noEscuro};display:flex;align-items:center;justify-content:center;font:700 32px/1 "DM Sans",Inter,system-ui,sans-serif}
 .perfil{margin-top:56px;padding-top:40px;border-top:1px solid ${c.linha}}
 .topo+.perfil{margin-top:40px}
 .topo p{margin-top:6px}
@@ -356,7 +359,7 @@ function montarPagina(copia: Copia, { soDe, fontes = '' }: { soDe?: string; font
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
     `<title>${seguro(so ? so.nome : daSaude ? 'Saúde da família' : 'Seu Acervo')}, cópia de ${dia}</title>` +
     `<link rel="icon" href="${icone()}"><style>${fontes}${ESTILO}</style><script>${CODIGO}</script></head><body><main>` +
-    `<header class="marca">${simbolo(30)}<b>Acervo</b><span>Cópia de ${dia}</span></header>` +
+    `<header class="marca">${simbolo(30)}${NOME}<span>Cópia de ${dia}</span></header>` +
     (temParaBaixar ? '<p class="aviso">Pra baixar os PDFs, abra este arquivo num&nbsp;navegador.</p>' : '') +
     corpo +
     sobreOArquivo(Boolean(daSaude)) +

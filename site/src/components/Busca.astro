@@ -128,7 +128,7 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
   }
 </script>
 <style>
-.busca-abre{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 9px 0 12px;border:1.5px solid var(--linha);border-radius:13px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;background:var(--papel);transition:border-color .15s,color .15s}
+.busca-abre{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 11px 0 14px;border:1px solid var(--contorno);border-radius:var(--raio-botao);color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;background:var(--papel);transition:border-color .15s,color .15s}
 .busca-abre:hover{border-color:var(--no);color:var(--no-escuro)}
 .busca-abre svg{width:19px;height:19px;flex:none}
 .busca-kbd{font:inherit;font-size:12px;font-weight:600;color:var(--fraco);background:var(--fosco);border-radius:6px;padding:2px 6px;line-height:1.4}
@@ -144,9 +144,9 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 .busca-cab input::placeholder{color:var(--fraco)}
 /* só o Esc fecha: o x nativo do campo, que limpa o texto, ficava ao lado dele */
 .busca-cab input::-webkit-search-cancel-button{display:none}
-.busca-fecha{border:1px solid var(--linha);background:var(--card);border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;color:var(--fraco);padding:4px 8px;cursor:pointer}
+.busca-fecha{border:1px solid var(--linha);background:var(--card);border-radius:var(--raio-botao);font:inherit;font-size:12.5px;font-weight:600;color:var(--fraco);padding:4px 11px;cursor:pointer}
 .so-toque{display:none}
-@media (pointer:coarse){.so-tecla{display:none}.so-toque{display:inline}.busca-fecha{min-height:44px;padding:0 12px;font-size:14px}}
+@media (pointer:coarse){.so-tecla{display:none}.so-toque{display:inline}.busca-fecha{min-height:44px;padding:0 16px;font-size:14px}}
 .busca-titulo{margin:14px 18px 4px;font-size:13.5px;font-weight:700;color:var(--fraco)}
 .busca-lista{list-style:none;margin:0;padding:6px 8px 10px}
 .busca-lista :global(li a){display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:12px;color:var(--tinta);text-decoration:none;font-weight:500;line-height:1.35}
@@ -167,7 +167,7 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 .bv-ds{display:grid;place-items:center;width:112px;height:112px;border-radius:20px;background:var(--fosco)}
 .bv-ds :global(svg){width:84%}
 .busca-vazio p{margin:0;color:var(--tinta-2);font-size:15px;line-height:1.5}
-.busca-vazio b{display:block;font-family:var(--ft);font-weight:600;font-size:19px;color:var(--tinta);margin-bottom:2px}
+.busca-vazio b{display:block;font-family:var(--ft);font-weight:700;font-size:19px;color:var(--tinta);margin-bottom:2px}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:760px){.busca-kbd{display:none}}
 @media (max-width:560px){.busca-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.busca-abre{padding:0 10px;min-width:44px;justify-content:center}.busca-painel{margin-top:12px}}

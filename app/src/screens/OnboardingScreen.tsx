@@ -3,7 +3,7 @@ import { View, Text, Pressable, StyleSheet, Linking, Platform, useWindowDimensio
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Cena } from '../components/Desenhos';
 import { Estante } from '../components/Estante';
-import { Simbolo } from '../components/Simbolo';
+import { NomeDaMarca, Simbolo } from '../components/Simbolo';
 import { BotaoVoltar } from '../components/BotaoVoltar';
 import { lerConfig } from '../db';
 import { SYNC_NO_AR } from '../sync/clienteSync';
@@ -17,7 +17,7 @@ import { botaoApertado, botaoPadrao, botaoPadraoTexto, cor, fonte, raio } from '
 // Central vazia, sem explicar nada"). 3 passos, sem conta, sem permissão
 // pedida aqui; só explica o que o app faz antes de mostrar a Central vazia.
 // Desde 01/12/2026, a primeira entrada da camada "Cartões com Traço"
-// (DESIGN.md seção 7, M5): desenho grande em cima, título em Rubik 600 30
+// (DESIGN.md seção 7, M5): desenho grande em cima, título em DM Sans 700 30
 // alinhado à esquerda, uma frase, os pontos de progresso, o botão de contorno
 // e "Pular". A primeira tela usava o texto da tela final aprovada; desde
 // 19/12/2026 (parte 97) a frase "Os prazos da vida adulta..." fica só na capa,
@@ -109,11 +109,11 @@ function Capa({ onComecar, onComoFunciona }: { onComecar: () => void; onComoFunc
       <View style={[estiloCapa.marca, largo && estiloCapa.marcaLarga]}>
         <View style={estiloCapa.logo}>
           <Simbolo tamanho={largo ? 28 : 34} />
-          <Text style={[estiloCapa.nome, largo && estiloCapa.nomeLargo]}>acervo</Text>
+          <NomeDaMarca corpo={largo ? 25 : 30} />
         </View>
         {/* Quebrada na vírgula: solta na largura, ela partia em "com a lei de /
             cada um." No computador é o título da coluna, no tamanho do primeiro
-            passo de "Como funciona" (Rubik 600 30). */}
+            passo de "Como funciona" (DM Sans 700 30). */}
         <Text style={[estiloCapa.frase, largo && estiloCapa.fraseLarga]}>
           {'Os prazos da vida adulta,\ncom a lei de cada um.'}
         </Text>
@@ -173,7 +173,6 @@ const estiloCapa = StyleSheet.create({
   cena: { flex: 1, margin: 24, alignItems: 'center', justifyContent: 'center' },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   marca: { alignItems: 'center', paddingTop: 20, paddingHorizontal: 24, gap: 6 },
-  nome: { fontSize: 30, lineHeight: 34, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.6 },
   frase: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', maxWidth: 250 },
   // Entre 800 e 1177 px a capa fica na coluna de 760 (ColunaDaFaixa) e o botão
   // esticava nela toda; com até 400 px de conteúdo ele fica do tamanho de um
@@ -184,7 +183,6 @@ const estiloCapa = StyleSheet.create({
   colunaTexto: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   colunaDentro: { width: '100%', maxWidth: 400 },
   marcaLarga: { alignItems: 'flex-start', paddingTop: 0, paddingHorizontal: 0, gap: 28 },
-  nomeLargo: { fontSize: 25, lineHeight: 28, letterSpacing: -0.5 },
   fraseLarga: { fontSize: 30, lineHeight: 36, fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5, textAlign: 'left', maxWidth: 400 },
   acoesLargas: { paddingHorizontal: 0, paddingTop: 32, maxWidth: 400, alignSelf: 'flex-start' },
   linkLargo: { alignItems: 'flex-start' },

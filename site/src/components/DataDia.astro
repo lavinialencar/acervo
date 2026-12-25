@@ -8,10 +8,10 @@ const [ano, mes, dia] = iso.split("-");
 ---
 <time class="data-dia num" datetime={iso}><span class="dd">{dia}/{mes}</span><span class="aa">{ano}</span></time>
 <style>
-/* o dia em Rubik grande, como o dia na Central do app (DESIGN.md, "Dia na Central"); o ponto azul fecha a data como
+/* o dia em DM Sans grande, como o dia na Central do app (DESIGN.md, "Dia na Central"); o ponto azul fecha a data como
    fecha o "a." do símbolo; o ano embaixo, menor, em tinta-2 */
 .data-dia{display:inline-flex;flex-direction:column;gap:7px;color:var(--tinta)}
-.dd{font-family:var(--ft);font-weight:600;font-size:30px;line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+.dd{font-family:var(--ft);font-weight:700;font-size:30px;line-height:.95;letter-spacing:-.02em;white-space:nowrap}
 .dd::after{content:"";display:inline-block;width:8px;height:8px;margin-left:3px;border-radius:50%;background:var(--no)}
 .aa{font-family:var(--ff);font-weight:600;font-size:15px;line-height:1;color:var(--tinta-2)}
 @media (max-width:640px){.dd{font-size:28px}}

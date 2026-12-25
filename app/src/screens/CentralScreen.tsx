@@ -10,7 +10,7 @@ import { donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../lo
 import { Avatar } from '../components/Avatar';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { ROTULO_PRAZO } from '../components/BadgeTipoPrazo';
-import { Bloco, Etiqueta, Grade, tituloDoBloco } from '../components/Bloco';
+import { Adesivo, Bloco, Etiqueta, Grade, tituloDoBloco } from '../components/Bloco';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { Cena, Desenho } from '../components/Desenhos';
 import { Escolhas } from '../components/Escolhas';
@@ -224,6 +224,7 @@ export function CentralScreen() {
             opcoes={opcoes}
             valor={escolhido}
             aoEscolher={filtrar}
+            deLado={medidas.colunas === 2}
             style={{ paddingHorizontal: medidas.margem, paddingBottom: 14 }}
           />
         ) : null}
@@ -303,7 +304,7 @@ function BlocoGrande({ titulo, tempo, data, selo, dono, rotulo, aberto, aoTocar,
         <View style={estilos.cresce} />
         {dono ? <Dono pessoa={dono} noAzul /> : null}
         <Text style={[estilos.data, estilos.branco, largo && estilos.dataLarga]}>{data}</Text>
-        {selo ? <Text style={[estilos.selo, estilos.branco, largo && estilos.dataLarga]}>{selo}</Text> : null}
+        {selo ? <Adesivo texto={selo} /> : null}
       </View>
     </Bloco>
   );
@@ -356,7 +357,7 @@ function BlocoDoPrazo({ titulo, tempo, data, selo, dono, fundo, rotulo, aberto, 
       {dono ? <Dono pessoa={dono} /> : null}
       <Text style={[tituloDoBloco, estilos.tempo, largo && estilos.tempoLargo]}>{tempo}</Text>
       <Text style={estilos.data}>{data}</Text>
-      {selo ? <Text style={estilos.selo}>{selo}</Text> : null}
+      {selo ? <Etiqueta texto={selo} pequena /> : null}
     </Bloco>
   );
 }
@@ -395,7 +396,7 @@ function Atalho({
       </View>
       <Text style={[estilos.nomeDoPrazo, largo && estilos.nomeDoPrazoLargo, { color: textoSobre(fundo) }]}>{nome}</Text>
       <View style={estilos.cresce} />
-      <Etiqueta fundo={fundo} texto={conta} />
+      <Etiqueta texto={conta} />
     </Bloco>
   );
 }
@@ -430,7 +431,6 @@ const estilos = StyleSheet.create({
   tempoLargo: { fontSize: 28, lineHeight: 34 },
   data: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta, fontVariant: ['tabular-nums'] },
   dataLarga: { fontSize: 15, lineHeight: 21 },
-  selo: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   maisNoPe: { flexGrow: 1, justifyContent: 'flex-end', alignItems: 'flex-start' },
   dono: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4, maxWidth: '100%' },
   donoNome: { flexShrink: 1, fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },

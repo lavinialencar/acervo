@@ -261,7 +261,7 @@ const avisos = [
    avisos do app em volta. Título e abertura na escala da home aprovada (parte 64) */
 .topo-app{padding-top:64px;padding-bottom:104px}
 .topo-txt{text-align:center}
-.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.025em!important;line-height:1.02}
+.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.02em!important;line-height:1.02}
 /* a abertura do topo é a exceção da regra do texto até a borda: centrada, ela quebra em linhas do mesmo tamanho */
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
@@ -285,7 +285,7 @@ const avisos = [
 .no-av{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--no)}
 .a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
 .a3 .no-av{right:calc(100% - 5px)}
-h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height:1.08}
+h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:1.08}
 .passos{margin-top:8px}
 /* trilha: cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3. A linha se desenha na
    entrada (--x no computador, --y em cada trecho no celular, de 0 a 1, pelo script); o padrão é 1, inteira */
@@ -320,13 +320,13 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .mini-docs b{font-size:15px}
 /* guia em cartões: progresso no topo, um cartão por passo; o de agora em lilás, com o prazo no azul cheio */
 .mini-guia{width:100%;max-width:360px;padding:18px 14px 14px;background:var(--papel);border-radius:22px;display:flex;flex-direction:column;gap:8px}
-.mg-t{font-family:var(--ft);font-weight:600;font-size:22px;margin:0;letter-spacing:-.015em}
+.mg-t{font-family:var(--ft);font-weight:700;font-size:22px;margin:0;letter-spacing:-.015em}
 .mg-prog{display:flex;justify-content:space-between;font-size:13px;color:var(--tinta-2)}
 .mg-barra{height:6px;border-radius:3px;background:var(--fosco);overflow:hidden;margin-bottom:4px}
 .mg-barra i{display:block;width:12.5%;height:100%;background:var(--no)}
 .passo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px;border-radius:16px;background:var(--fosco)}
 .pz{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--fosco);padding:6px 0}
-.pz b{font-family:var(--ft);font-weight:600;font-size:24px;line-height:1}
+.pz b{font-family:var(--ft);font-weight:700;font-size:24px;line-height:1}
 .pz span{font-size:11px;color:var(--fraco)}
 .pc{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
 .pc b{font-size:14.5px;line-height:1.3}
@@ -372,17 +372,17 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .ms-c{margin:4px 0 8px;font-weight:700;font-size:18px;letter-spacing:.02em}
 .ms-a{margin:0 0 16px;font-size:13.5px;color:var(--tinta-2);line-height:1.45}
 /* os botões de exemplo com o desenho do app (tokens.ts): o padrão em no-claro e o neutro em fosco, sem contorno */
-.ms-b{display:inline-flex;background:var(--no-claro);color:var(--no-escuro);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.ms-b{display:inline-flex;background:var(--no-claro);color:var(--no-escuro);border-radius:var(--raio-botao);padding:9px 18px;font-size:14px;font-weight:600}
 .mini{background:var(--papel);border-radius:22px;padding:14px;width:100%;max-width:340px}
-.mini-t{font-family:var(--ft);font-weight:600;font-size:18px;margin:0}
+.mini-t{font-family:var(--ft);font-weight:700;font-size:18px;margin:0}
 /* a tela do prazo no app: o bloco na cor dele, com o tempo em letra grande */
 .mini-bloco{background:var(--bloco-lilas-claro);border-radius:18px;padding:14px 16px}
-.mini-q{font-family:var(--ft);font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 2px}
+.mini-q{font-family:var(--ft);font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1.1;margin:8px 0 2px}
 .mini-f{font-size:13.5px;color:var(--tinta-2);margin:12px 4px 14px}
 .mini-d{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;margin:0}
-.mini-s{background:rgba(255,255,255,.6);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600}
+.mini-s{background:#fff;border-radius:var(--raio-selo);padding:4px 11px;font-size:12.5px;font-weight:600}
 .mini-b{display:flex;gap:8px;flex-wrap:wrap}
-.mini-b span{background:var(--no-claro);color:var(--no-escuro);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
+.mini-b span{background:var(--no-claro);color:var(--no-escuro);border-radius:var(--raio-botao);padding:8px 15px;font-size:13.5px;font-weight:600}
 .mini-b span + span{background:var(--fosco);color:var(--tinta)}
 /* privacidade em frase grande, como o meio da página do Gentler Streak (escolha 04 dela), sem gradiente e sem sombra:
    num bloco fosco desde a parte 141. O cadeado fica à esquerda do título (parte 70) */
@@ -390,7 +390,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .cofre-caixa{background:var(--fosco);border-radius:32px;padding:64px 56px 52px;text-align:center}
 .cofre-cab{display:flex;align-items:flex-start;justify-content:center;gap:16px}
 .cadeado{flex:none;margin-top:-4px}
-.cofre-cab h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
+.cofre-cab h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.02em!important;line-height:1.05}
 .cofre-sub{margin:20px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--tinta-2)}
 .cofre-lista{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
 .cofre-lista h3{font-size:19px;margin:0 0 6px}
@@ -400,8 +400,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .faq{margin-top:120px}
 .faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
 .faq details{border-bottom:1px solid var(--linha)}
-/* a pergunta em Rubik 600, igual às dos guias (styles/guia.css, 21/12/2026) */
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+/* a pergunta em DM Sans 700, igual às dos guias (styles/guia.css, 21/12/2026) */
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 4px;font-family:var(--ft);font-size:clamp(18px,1.7vw,21px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{color:var(--no-escuro)}
 .mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fosco);position:relative;transition:background .2s, transform .3s cubic-bezier(.22,1,.36,1)}
@@ -414,15 +414,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.022em!important;line-height
 .faq details p:has(+ .faq-tab){padding-bottom:16px}
 .faq-tab{width:calc(100% - 60px);max-width:600px;margin:0 56px 28px 4px;border-collapse:collapse;font-size:16px;line-height:1.35}
 .faq-tab th,.faq-tab td{padding:10px 16px 10px 0;text-align:left;vertical-align:bottom;border-bottom:1px solid var(--linha)}
-.faq-tab thead th{font-family:var(--ft);font-weight:600;color:var(--tinta);font-size:15px}
+.faq-tab thead th{font-family:var(--ft);font-weight:700;color:var(--tinta);font-size:15px}
 .faq-tab tbody th{font-weight:400;color:var(--tinta-2);white-space:nowrap}
-.faq-tab td{font-family:var(--ft);font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.faq-tab td{font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
 .faq-tab tbody tr:last-child th,.faq-tab tbody tr:last-child td{border-bottom:0}
 .faq-tab tr > :last-child{padding-right:0}
 @media (max-width:400px){.faq-tab{font-size:15px}.faq-tab thead th{font-size:14px}.faq-tab th,.faq-tab td{padding-right:10px}}
 /* sem a linha de cima desde 21/12/2026: não separava dado, o espaço já separa */
 .fecho{margin-top:120px;text-align:center}
-.fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em!important;line-height:1.05}
+.fecho h2{margin:0;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.02em!important;line-height:1.05}
 .fecho p{margin:20px 0 0;font-size:19px;color:var(--tinta-2)}
 .fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:32px}
 @media (max-width:999px){

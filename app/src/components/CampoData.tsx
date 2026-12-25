@@ -175,7 +175,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: cor.fracoMais,
     backgroundColor: cor.papel,
-    paddingHorizontal: 12,
+    paddingHorizontal: 18,
     justifyContent: 'center',
   },
   campoTexto: { fontSize: 15, color: cor.tinta, fontFamily: fonte.regular },

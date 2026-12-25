@@ -1,16 +1,17 @@
 ---
 // Símbolo do Acervo, identidade V2 (DESIGN.md, seção 4): "a." no bloco, ponto azul. O nome vai
-// em minúscula, Rubik 600. O desenho vem de src/lib/marca.ts, o mesmo dos ícones e da imagem de
-// compartilhar.
-import { simboloConteudo } from "../lib/marca";
+// em minúscula, em curva: a marca foi desenhada com a Rubik 600 e continua nela, mesmo com os títulos em DM Sans
+// (DECISOES.md parte 142). O desenho vem de src/lib/marca.ts, o mesmo dos ícones e da imagem de compartilhar.
+import { simboloConteudo, nomeEmCurva, larguraNome } from "../lib/marca";
+const TAM = 22, larg = Math.ceil(larguraNome(TAM));
 interface Props { tamanho?: number }
 const { tamanho = 30 } = Astro.props;
 ---
 <span class="marca">
   <svg width={tamanho} height={tamanho} viewBox="0 0 400 400" aria-hidden="true" set:html={simboloConteudo(tamanho)} />
-  <span class="nome">acervo</span>
+  <svg class="nome" width={larg} height={TAM} viewBox={`0 0 ${larg} ${TAM}`} role="img" aria-label="acervo"><path d={nomeEmCurva(0, 17, TAM)} fill="currentColor" /></svg>
 </span>
 <style>
 .marca{display:inline-flex;align-items:center;gap:10px}
-.nome{font-family:var(--ft);font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--tinta);line-height:1}
+.nome{flex:none;color:var(--tinta);overflow:visible}
 </style>
