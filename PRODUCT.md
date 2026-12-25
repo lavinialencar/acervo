@@ -35,7 +35,7 @@ O site é achado pela busca do Google, do Bing e das IAs; o fim de cada guia ofe
 
 ## Brand Commitments
 
-Nome Acervo. Identidade V2 em `DESIGN.md` (29/11/2026): símbolo "a." no bloco, Rubik no título e Inter no resto, azul `#4051B5` em pouca dose, linha sempre reta, desenho à mão com um nó colorido. Voz calma e precisa: palavra direta, sem pêsames, sem parabéns, sem alarme, jargão explicado.
+Nome Acervo. Identidade V2 em `DESIGN.md` (29/11/2026): símbolo "a." no bloco, DM Sans no título e Inter no resto (o nome e o símbolo seguem na Rubik, em curva), azul `#4051B5` em pouca dose, linha sempre reta, desenho à mão com um nó colorido. Voz calma e precisa: palavra direta, sem pêsames, sem parabéns, sem alarme, jargão explicado.
 
 ## Evidence on Hand
 

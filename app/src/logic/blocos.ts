@@ -44,6 +44,16 @@ export function medidasDosBlocos(tela: number): MedidasDosBlocos {
   return { colunas: 3, margem, margemDoTexto: margem, vao, largura: Math.round(2 * coluna + vao), altura: 2 * pequeno + vao, coluna: Math.floor(coluna), pequeno };
 }
 
+// O tamanho do desenho no canto do bloco de duas colunas: o cheio, ou o que sobra ao
+// lado da etiqueta, que é branca e cobriria a ponta dele. As larguras são as da Inter
+// 600 em 13; os 40 são o respiro da etiqueta e o do bloco.
+const larguraDoTexto = (texto: string) =>
+  [...texto].reduce((soma, letra) => soma + (letra === 'm' ? 12 : /[iltr ,]/.test(letra) ? 4.7 : 7.7), 0);
+export function desenhoAoLado(coluna: number, etiqueta: string | number, cheio: number): number {
+  const ocupa = typeof etiqueta === 'number' ? etiqueta + 14 : larguraDoTexto(etiqueta) + 40;
+  return Math.round(Math.max(36, Math.min(cheio, coluna - ocupa - 12)));
+}
+
 // Quantos blocos de atalho entram depois dos prazos pra última fileira não ficar
 // com buraco. `aoLado` é quantos cabem ao lado do bloco grande.
 export function quantosAtalhos(prazos: number, colunas: number, disponiveis: number): number {

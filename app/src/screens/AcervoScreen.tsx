@@ -120,6 +120,8 @@ export function AcervoScreen() {
   const abrirPrazo = (p: PendenciaRow) => navigation.navigate('PendenciaDetalhe', { id: p.id });
 
   const altura = largo ? medidas.pequeno : 132;
+  // Quantos rostos cabem no bloco "Pessoas e pets" sem tomar o lugar da casa.
+  const lugares = largo ? 5 : 3;
   // Os quatro que ficam sempre; a Ficha só entra pra fechar a fileira de três.
   const menores = [
     <BlocoDeNumero
@@ -163,7 +165,8 @@ export function AcervoScreen() {
       conta={contar(pessoas.length, 'perfil', 'perfis', 'cadastrar')}
       nome="Pessoas e pets"
       altura={altura}
-      pe={pessoas.length > 0 ? <RostosJuntos pessoas={pessoas} /> : undefined}
+      pe={pessoas.length > 0 ? <RostosJuntos pessoas={pessoas} lugares={lugares} /> : undefined}
+      larguraDoPe={pessoas.length > 0 ? 8 + 24 * Math.min(pessoas.length, lugares) : undefined}
       aoTocar={() => navigation.navigate('Pessoas')}
     />,
     <Bloco
@@ -335,10 +338,9 @@ function Rostos({ pessoas, margem, aoAbrir }: { pessoas: PessoaGuardada[]; marge
 }
 
 // Os rostos sobrepostos no bloco "Pessoas e pets" (parte 142), no lugar de "3 perfis".
-// Cabem quatro; com mais gente, o quarto lugar vira a conta de quem falta.
-const LUGARES = 4;
-function RostosJuntos({ pessoas }: { pessoas: PessoaGuardada[] }) {
-  const cabem = pessoas.length > LUGARES ? pessoas.slice(0, LUGARES - 1) : pessoas;
+// Com mais gente que lugar, o último vira a conta de quem falta.
+function RostosJuntos({ pessoas, lugares }: { pessoas: PessoaGuardada[]; lugares: number }) {
+  const cabem = pessoas.length > lugares ? pessoas.slice(0, lugares - 1) : pessoas;
   const faltam = pessoas.length - cabem.length;
   return (
     <View style={estilos.juntos}>

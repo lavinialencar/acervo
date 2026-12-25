@@ -30,7 +30,9 @@ describe('tituloQueCabe', () => {
 
   it('diminui a letra até a palavra mais comprida entrar inteira, com piso', () => {
     expect(tituloQueCabe('Responsabilidade do condutor', 113, 16).letra).toBe(12);
-    expect(tituloQueCabe('Pedir o arrependimento', 113, 16).letra).toBe(14);
+    expect(tituloQueCabe('Pedir o arrependimento', 113, 16).letra).toBe(13);
+    // Coluna de celular de 320: em 18 o "s" caía sozinho na linha de baixo.
+    expect(tituloQueCabe('Documentos', 107, 18).letra).toBe(17);
     expect(tituloQueCabe('Salário-maternidade', 148, 16).letra).toBe(16);
   });
 });

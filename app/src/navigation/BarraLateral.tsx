@@ -148,7 +148,7 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
         </View>
 
         <Text style={estilos.secao} accessibilityRole="header">
-          Seu acervo
+          Seu Acervo
         </Text>
         <Bloco
           desenho="pessoas"

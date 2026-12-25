@@ -1607,6 +1607,34 @@ A autora escolheu a paleta 2 entre três, montadas a partir de cores medidas no 
 
 **O que não mudou:** o cartão de documento. Identidade, trânsito, viagem, registro civil e os outros seguem com as cores de antes, na carteira, na lista por tipo e na página do app. Elas ganharam nome próprio (`doc-*`) em `design/tokens.json`, pra ninguém trocar sem querer junto com os blocos. A validade que vence, na Central, ficou azul como os outros prazos.
 
+## 25/12/2026, parte 142: oito detalhes do quadro de referências
+
+A parte 138 tirou do quadro da autora o macro, que são os blocos. Esta tira o micro. Oito detalhes foram desenhados numa prancha em cima do site e do app de verdade, e ela aprovou os oito: "1. sobe 2. sobe 3. sobe 4. sobe 5. sobe 6. sobe 7. sobe 8. sobe". No mesmo dia pediu os atalhos embaixo da busca em uma linha só, três em vez de quatro.
+
+| Nº | Detalhe | Site | App |
+|---|---|---|---|
+| 1 | Título em duas cores | "em ordem." em azul, na home e na imagem de compartilhar | não se aplica |
+| 2 | "Buscar" dentro do campo | home | não se aplica |
+| 3 | Atalhos com desenho | três, em uma linha, da largura de 320 em diante | não se aplica |
+| 4 | Pílula | botão, campo, filtro, resposta; o + em círculo | igual; campo de várias linhas com canto de 26 |
+| 5 | Etiqueta branca com texto em tinta | blocos da home e página do app | blocos da Central, da aba Acervo e do perfil |
+| 6 | Adesivo amarelo inclinado | "IPVA 2027" em Carro e trânsito; "prazo da lei" na tela da página do app | "prazo da lei" no próximo prazo |
+| 7 | Rosto da pessoa | não se aplica | filtro com rosto e primeiro nome; rostos sobrepostos em "Pessoas e pets" |
+| 8 | DM Sans 700 nos títulos | no lugar da Rubik 600 | igual, e na cópia exportada |
+
+**O que ficou como estava:** o nome "acervo" e o símbolo seguem na Rubik 600, desenhados em curva. São a marca. Nenhuma página baixa mais a Rubik.
+
+**O atalho que saiu** foi "Recebi uma multa". Ele já é o exemplo escrito dentro da busca, e é o rótulo mais comprido dos quatro.
+
+**O amarelo ganhou um segundo lugar.** Na parte 141 ele era só a parte pintada do desenho. Agora é também o adesivo, um por tela. Continua fora de fundo de bloco.
+
+**O que apareceu no caminho:**
+- A DM Sans é mais larga que a Rubik nas palavras compridas. A 320 px, "Documentos" deixava o "s" sozinho na linha de baixo; a letra do bloco agora diminui até a palavra caber.
+- A etiqueta branca cobria a ponta do desenho nos celulares estreitos. O desenho agora cede tamanho.
+- A DM Sans não tem algarismo de largura fixa. Número em coluna ou que muda na tela fica em Inter.
+- A imagem de compartilhar da home ia sair com os papéis pretos: na parte 138 cada papel virou um par, o corpo branco e o traço, e o gerador ainda juntava os dois. Consertado em `site/scripts/gerar-marca.mjs`.
+- A imagem de compartilhar da página do app ainda mostrava o site de 01/12. Agora mostra a Central.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

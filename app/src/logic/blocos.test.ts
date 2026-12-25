@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { medidasDosBlocos, quantosAtalhos } from './blocos';
+import { desenhoAoLado, medidasDosBlocos, quantosAtalhos } from './blocos';
 
 describe('medidasDosBlocos', () => {
   it('celular e lista estreita: duas colunas, o bloco grande na largura toda', () => {
@@ -36,5 +36,15 @@ describe('quantosAtalhos', () => {
       expect(n).toBeGreaterThan(0);
       expect((prazos + n - 2) % 3).toBe(0);
     }
+  });
+});
+
+describe('desenhoAoLado', () => {
+  it('fica cheio quando cabe e cede pra etiqueta branca quando não cabe', () => {
+    expect(desenhoAoLado(174, 'nenhum', 66)).toBe(66);
+    expect(desenhoAoLado(174, '6 correndo', 66)).toBe(54);
+    expect(desenhoAoLado(139, '3 em 30 dias', 66)).toBe(36);
+    // Três rostos sobrepostos têm 80 de largura.
+    expect(desenhoAoLado(174, 80, 66)).toBe(66);
   });
 });

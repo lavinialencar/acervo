@@ -2,13 +2,14 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
-import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { desenhoAoLado, MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
+import { useLarguraDaTela } from '../navigation/PilhaDividida';
 import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
-import { semViuva } from '../logic/texto';
+import { tituloQueCabe } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
 
 // Bloco com a contagem (aba Acervo e perfil), em cor inteira desde a parte 139: o
@@ -21,6 +22,7 @@ export function BlocoDeNumero({
   nome,
   altura = 132,
   pe,
+  larguraDoPe,
   aoTocar,
 }: {
   desenho: NomeDesenho;
@@ -32,11 +34,14 @@ export function BlocoDeNumero({
   altura?: number;
   // No lugar da etiqueta, quando o próprio desenho já conta (os rostos dos perfis).
   pe?: React.ReactNode;
+  larguraDoPe?: number;
   aoTocar: () => void;
 }) {
   const largo = altura > 160;
-  // Em 320 o desenho inteiro passava por baixo da etiqueta.
-  const parte = useWindowDimensions().width < 350 ? 0.38 : 0.5;
+  const { coluna } = medidasDosBlocos(useLarguraDaTela());
+  const tamanho = largo ? altura * 0.5 : desenhoAoLado(coluna, larguraDoPe ?? conta, altura * 0.5);
+  // Em 320 "Documentos" não cabia numa linha.
+  const titulo = tituloQueCabe(nome, coluna - 32, largo ? 22 : 18);
   return (
     <Bloco
       fundo={fundo}
@@ -45,15 +50,11 @@ export function BlocoDeNumero({
       style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
     >
       <View style={[estilos.desenho, largo && estilos.desenhoLargo]} aria-hidden pointerEvents="none">
-        <Desenho nome={desenho} tamanho={Math.round(altura * parte)} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
+        <Desenho nome={desenho} tamanho={Math.round(tamanho)} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
       </View>
-      {/* Com 2 palavras o semViuva colaria as duas numa só; só junta as
-          últimas quando há 3 ou mais. */}
-      <Text style={[estilos.nome, largo && estilos.nomeLargo, { color: textoSobre(fundo) }]}>
-        {nome.split(' ').length > 2 ? semViuva(nome) : nome}
-      </Text>
+      <Text style={[estilos.nome, { color: textoSobre(fundo), fontSize: titulo.letra }, largo && estilos.nomeLargo]}>{titulo.texto}</Text>
       <View style={estilos.cresce} />
-      {pe ?? <Etiqueta texto={conta} />}
+      {pe ?? <Etiqueta texto={conta} pequena={coluna < 150} />}
     </Bloco>
   );
 }
@@ -72,8 +73,8 @@ const estilos = StyleSheet.create({
   bloco: { flex: 1, paddingHorizontal: 13, paddingVertical: 12 },
   blocoLargo: { paddingHorizontal: 17, paddingVertical: 15 },
   cresce: { flexGrow: 1, minHeight: 10 },
-  nome: { fontSize: 18, lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.2 },
-  nomeLargo: { fontSize: 22, lineHeight: 27 },
+  nome: { lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.2 },
+  nomeLargo: { lineHeight: 27 },
   desenho: { position: 'absolute', right: 6, bottom: 6 },
   desenhoLargo: { right: 16, bottom: 14 },
 });

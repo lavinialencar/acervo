@@ -22,7 +22,7 @@ import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../nav
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva, tituloQueCabe } from '../logic/texto';
-import { medidasDosBlocos, quantosAtalhos, type MedidasDosBlocos } from '../logic/blocos';
+import { desenhoAoLado, medidasDosBlocos, quantosAtalhos, type MedidasDosBlocos } from '../logic/blocos';
 import { dataDoPrazo, dataFalada, ordemDaCentral, tempoDoPrazo } from '../logic/central';
 import { corDoPrazo, textoSobre, type CorDeBloco } from '../logic/cores';
 import { ehValidadeDeDocumento, guiasAbertos, tituloNaLinha } from '../logic/acervo';
@@ -157,7 +157,7 @@ export function CentralScreen() {
       nome="Documentos"
       conta={tipoDoDocumento.size === 0 ? 'nenhum' : `${tipoDoDocumento.size} no total`}
       medidas={medidas}
-      desenho={(t) => <Cena nome="guardar" largura={t * 1.5} altura={t * 1.15} />}
+      desenho={(t, cabe) => <Cena nome="guardar" largura={Math.min(t * 1.5, cabe)} altura={t * 1.15} />}
       aoTocar={() => navigation.navigate('Acervo', { screen: 'Documentos', initial: false })}
     />,
     <Atalho
@@ -166,7 +166,7 @@ export function CentralScreen() {
       nome="Guias abertos"
       conta={guiasEmAndamento === 0 ? 'nenhum' : guiasEmAndamento === 1 ? '1 guia' : `${guiasEmAndamento} guias`}
       medidas={medidas}
-      desenho={(t) => <Desenho nome="livro" tamanho={t} corpo />}
+      desenho={(t, cabe) => <Desenho nome="livro" tamanho={Math.min(t, cabe)} corpo />}
       aoTocar={() => navigation.navigate(guiasEmAndamento > 0 ? 'Acervo' : 'Guias')}
     />,
     <Atalho
@@ -175,7 +175,7 @@ export function CentralScreen() {
       nome="Ficha"
       conta="de emergência"
       medidas={medidas}
-      desenho={(t) => <Desenho nome="coracao" tamanho={t} corpo />}
+      desenho={(t, cabe) => <Desenho nome="coracao" tamanho={Math.min(t, cabe)} corpo />}
       aoTocar={() => navigation.navigate('FichaEmergencia')}
     />,
   ];
@@ -384,7 +384,8 @@ function Atalho({
   fundo: CorDeBloco;
   nome: string;
   conta: string;
-  desenho: (tamanho: number) => React.ReactNode;
+  // `cabe` é a largura livre ao lado da etiqueta.
+  desenho: (tamanho: number, cabe: number) => React.ReactNode;
   medidas: MedidasDosBlocos;
   aoTocar: () => void;
 }) {
@@ -392,11 +393,11 @@ function Atalho({
   return (
     <Bloco fundo={fundo} rotulo={`${nome}, ${conta}`} aoTocar={aoTocar} style={[estilos.pequeno, largo && estilos.pequenoLargo, { minHeight: medidas.pequeno }]}>
       <View style={estilos.desenhoDoAtalho} aria-hidden pointerEvents="none">
-        {desenho(largo ? medidas.pequeno * 0.5 : medidas.coluna < 150 ? 46 : 64)}
+        {desenho(largo ? medidas.pequeno * 0.5 : medidas.coluna < 150 ? 46 : 64, largo ? Infinity : desenhoAoLado(medidas.coluna, conta, medidas.coluna))}
       </View>
       <Text style={[estilos.nomeDoPrazo, largo && estilos.nomeDoPrazoLargo, { color: textoSobre(fundo) }]}>{nome}</Text>
       <View style={estilos.cresce} />
-      <Etiqueta texto={conta} />
+      <Etiqueta texto={conta} pequena={medidas.coluna < 150} />
     </Bloco>
   );
 }
