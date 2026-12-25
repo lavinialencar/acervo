@@ -13,7 +13,7 @@
 | Inter em tudo, título em Inter 800 | Título em Rubik 600; Inter no corpo, número e rótulo |
 | Botão flutuante (+) em tinta `#15171C` com sombra dura | + em azul `#3A4DE8` cheio, sem sombra, único botão cheio da tela |
 | Card de atalho "Guias por evento" em azul cheio com texto branco | Papel branco com contorno azul de 1,5 px |
-| Selo "prazo legal" em vermelho `#B3261E` | Selo "prazo da lei" em tinta com contorno |
+| Selo "prazo legal" em vermelho `#B3261E` | Selo "prazo da lei" em tinta com contorno; dentro de cartão com cor, etiqueta branca sem contorno (25/12/2026, parte 142) |
 | Ilustração à mão só no site (exceção da seção 8) | Traço à mão em todo o produto: ícones, desenho de guia, telas sem conteúdo |
 | Borda `linha` `#ECECEF` / `#EDEDEF` | `linha` `#E4E4E8` |
 
