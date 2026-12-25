@@ -1566,6 +1566,26 @@ Pedido dela, com o print do menu do computador: "este ícone da barra aqui preci
 
 **Peso:** o código do app foi de 640 para 688 KB já comprimido, quase tudo desenho em vetor.
 
+## 25/12/2026, parte 140: a caixa de texto volta a ser branca
+
+Pedido da autora, olhando a home no ar com os blocos da parte 138: "Deixa ele na cor normal, [...] não precisa ser um fundo azul nele nessa caixa de texto." E, sobre as cores dos blocos: "tem que harmonizar a cores principal do acervo, que é azul. [...] Que é azul, preto e branco."
+
+**O que mudou agora, no site:**
+
+| Onde | Antes | Depois |
+|---|---|---|
+| Campo de busca da home | `bloco-lilas-claro`, sem contorno | branco, contorno `tinta` 1,5 px; no foco, contorno `no` e halo `no-claro` |
+| Busca do cabeçalho e a do guia aberto | `bloco-lilas-claro` | branca, contorno `linha` |
+| Campo de Todos os guias e dos Prazos | `bloco-lilas-claro` | branco, contorno `linha` |
+| "Tenho direito?" (home e guias) | `bloco-verde` | `fosco`, a cor de antes da parte 138 |
+| Chamada do app (home, fim do guia e Prazos) | `bloco-lilas` | `fosco`, a cor de antes da parte 138 |
+| Caixa da data no guia, perguntas do "Tenho direito?" e faixas de aviso | `bloco-lilas-claro` | `fosco` |
+| Desenho do topo da home | encostado na coluna do texto | até 32 px mais à direita, de 1.000 px de tela pra cima |
+
+**A regra que fica:** cor de fundo é de bloco de assunto. Caixa em que se escreve é branca, com contorno. Caixa que chama pra outra página é `fosco`.
+
+**Em aberto:** a paleta dos blocos de assunto e das três promessas. O desenho e o arranjo ficam; as cores vão ser trocadas por uma paleta tirada de marcas que têm o azul como cor principal, medida e não chutada. Nada disso muda antes de ela escolher.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
