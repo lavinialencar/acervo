@@ -333,16 +333,19 @@ const dados = [
 .topo-txt h1{font-size:clamp(46px,6.2vw,84px);letter-spacing:-.04em!important;line-height:.98}
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:22px 0 0;line-height:1.5}
 /* a busca vai até a borda da coluna, como o parágrafo de cima (21/12/2026; parava em 520 px) */
-.h-busca{display:flex;align-items:center;gap:12px;margin-top:32px;padding:0 22px;border-radius:20px;background:var(--bloco-lilas-claro);transition:box-shadow .15s}
-.h-busca:focus-within{box-shadow:0 0 0 3px var(--no)}
-.h-busca svg{width:24px;height:24px;flex:none;color:var(--no-escuro)}
+/* campo branco com contorno fino, como todo campo do site (25/12/2026, pedido dela: "deixa ele na cor normal [...] não precisa
+   ser um fundo azul"): cor de fundo é de bloco, nunca de caixa de texto */
+.h-busca{display:flex;align-items:center;gap:12px;margin-top:32px;padding:0 20.5px;border:1.5px solid var(--tinta);border-radius:20px;background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.h-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.h-busca svg{width:24px;height:24px;flex:none;color:var(--fraco)}
 .h-busca input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:18px;color:var(--tinta);padding:20px 0}
 .h-busca input::placeholder{color:var(--fraco)}
 .h-busca input::-webkit-search-cancel-button{display:none}
 .h-atalhos{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .h-atalhos a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:13px;background:var(--fosco);color:var(--tinta);text-decoration:none;font-weight:600;font-size:14.5px;transition:color .15s,background .15s}
 .h-atalhos a:hover{color:var(--no-escuro);background:var(--bloco-lilas-claro)}
-.h-desenho{display:grid;place-items:center}
+/* um pouco além da borda do conteúdo: encostado nela, os papéis da esquerda ficavam colados no texto (25/12/2026) */
+.h-desenho{display:grid;place-items:center;position:relative;left:clamp(0px,(100vw - 1000px) * .12,32px)}
 .h-desenho :global(svg){width:100%;max-width:560px;height:auto;overflow:visible}
 
 /* momentos: os blocos de cor moram em components/Momentos.astro */
@@ -511,8 +514,9 @@ h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.035em!important;line-height
 }
 @media (max-width:899px){
   .topo-h{grid-template-columns:1fr;gap:20px;padding-top:28px;padding-bottom:56px}
-  .h-busca{margin-top:24px;padding:0 18px;border-radius:18px}
+  .h-busca{margin-top:24px;padding:0 16.5px;border-radius:18px}
   .h-busca input{padding:18px 0;font-size:17px}
+  .h-desenho{left:0}
   .h-desenho :global(svg){width:min(100%,400px)}
   .prova{margin-top:96px}
   .prova-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

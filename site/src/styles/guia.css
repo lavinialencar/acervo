@@ -55,8 +55,8 @@
 .sum-guias svg{transition:transform .2s ease}
 .sum-guias[aria-expanded=true]{background:var(--no-claro);color:var(--no-escuro)}
 .sum-guias[aria-expanded=true] svg{transform:rotate(180deg)}
-.sum-busca{background:var(--bloco-lilas-claro);color:var(--no-escuro);padding:0 14px 0 12px;margin-left:4px}
-.sum-busca:hover{background:var(--no-claro-2);color:var(--no-escuro)}
+.sum-busca{border:1.5px solid var(--linha);background:var(--papel);min-height:42px;padding:0 12.5px 0 10.5px;margin-left:4px}
+.sum-busca:hover{background:var(--papel);border-color:var(--no);color:var(--no-escuro)}
 .sum-busca svg{width:19px;height:19px}
 .sum-wa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;margin-left:8px;border-radius:12px;background:var(--no-claro);color:var(--no-escuro);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
 .sum-wa:hover{background:var(--no-claro-2)}
@@ -120,7 +120,7 @@
    Título na largura toda; a calculadora numa faixa embaixo dele, com pergunta, campo e nota na mesma linha */
 .linha-cab{margin-bottom:20px}
 .linha-cab h2{font-size:clamp(26px,3vw,36px)}
-.calc{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;background:var(--bloco-lilas-claro);border-radius:20px}
+.calc{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;background:var(--fosco);border-radius:20px}
 .calc label{font-weight:700;font-size:15px}
 .calc input{font:inherit;font-size:17px;font-weight:600;color:var(--tinta);background:var(--papel);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;width:100%;max-width:220px;font-variant-numeric:tabular-nums}
 .calc input:focus{outline:none;border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}

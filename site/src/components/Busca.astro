@@ -128,10 +128,10 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
   }
 </script>
 <style>
-.busca-abre{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 14px;border-radius:13px;color:var(--no-escuro);text-decoration:none;font-weight:600;font-size:15px;background:var(--bloco-lilas-claro);transition:background .15s}
-.busca-abre:hover{background:var(--no-claro-2);color:var(--no-escuro)}
+.busca-abre{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 9px 0 12px;border:1.5px solid var(--linha);border-radius:13px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:15px;background:var(--papel);transition:border-color .15s,color .15s}
+.busca-abre:hover{border-color:var(--no);color:var(--no-escuro)}
 .busca-abre svg{width:19px;height:19px;flex:none}
-.busca-kbd{font:inherit;font-size:12px;font-weight:600;color:var(--no-escuro);background:var(--papel);border-radius:6px;padding:2px 6px;line-height:1.4}
+.busca-kbd{font:inherit;font-size:12px;font-weight:600;color:var(--fraco);background:var(--fosco);border-radius:6px;padding:2px 6px;line-height:1.4}
 /* max-width:none: o teto do navegador pro dialog (100% - 2em - 6px) deixava o painel com 320 px a 360, e o exemplo
    do campo não cabia ao lado do Fechar (21/12/2026) */
 .busca-painel{width:min(640px,calc(100vw - 24px));max-width:none;max-height:min(560px,calc(100vh - 80px));margin:72px auto auto;padding:0;border:1px solid var(--linha);border-radius:18px;background:var(--papel);color:var(--tinta);overflow:auto}
