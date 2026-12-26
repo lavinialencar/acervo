@@ -3,6 +3,7 @@
 
 import type { Guia } from '../types/modelo';
 import type { NomeDesenho } from '../components/desenhosGerados';
+import { ICONES_TEMA, TEMA_DO_GUIA } from '../components/iconesTemaGerados';
 import type { PendenciaRow, PassoFeitoRow } from '../db';
 import { EVENTOS_DA_GRADE, nomeDoEvento } from './eventosGrade';
 import { donosMarcados, estadosDoGuia, passosDoDono, pendenciasDoDono, progresso } from './passoFeito';
@@ -15,44 +16,13 @@ import { situacaoValidade } from './validadeDocumento';
 // https://claude.ai/artifact/SQqsH55U4KXktdbyivwhQ8, escolhida por ela: "Direção
 // 2"). Só conta e texto; as telas desenham.
 
-// Desenho de cada guia, entre os do app (DESIGN.md seção 8). Os 6 da grade
-// do + usam o desenho de lá; os outros vão pelo assunto; o que sobra fica com
-// o documento.
-const DESENHO_DO_GUIA: Record<string, NomeDesenho> = {
-  'pre-natal': 'sapatinho',
-  'licenca-paternidade': 'sapatinho',
-  'salario-maternidade': 'sapatinho',
-  'guarda-compartilhada': 'sapatinho',
-  'pensao-alimenticia': 'sapatinho',
-  'pensao-por-morte': 'flor',
-  testamento: 'vela',
-  sinistro: 'carro',
-  'cnh-vencida': 'carro',
-  'transferencia-veiculo': 'carro',
-  aluguel: 'casa',
-  'financiamento-consorcio-imovel': 'casa',
-  usucapiao: 'casa',
-  'corte-energia': 'casa',
-  'cancelamento-servicos': 'sacola',
-  'compra-arrependimento-defeito': 'sacola',
-  'seguro-desemprego': 'maleta',
-  fgts: 'cofrinho',
-  'aviso-previo': 'maleta',
-  'carteira-trabalho-digital': 'maleta',
-  'decimo-terceiro': 'maleta',
-  'falta-justificada': 'maleta',
-  'abono-salarial': 'maleta',
-  'renda-autonomo': 'maleta',
-  'marca-e-sociedade': 'maleta',
-  aposentadoria: 'maleta',
-  'auxilio-incapacidade': 'maleta',
-  'prova-de-vida': 'maleta',
-};
+// Desenho de cada guia (DESIGN.md seção 8). Os 6 da grade do + usam o desenho de lá; os
+// outros, o do tema, o mesmo da lista do site; o que sobra fica com o documento.
 const DA_GRADE = new Map(EVENTOS_DA_GRADE.map((e) => [e.guiaId, e.desenho]));
 
 export function desenhoDoGuia(guiaId: string | null | undefined): NomeDesenho {
   if (!guiaId) return 'documento';
-  return DA_GRADE.get(guiaId) ?? DESENHO_DO_GUIA[guiaId] ?? 'documento';
+  return DA_GRADE.get(guiaId) ?? ICONES_TEMA[TEMA_DO_GUIA[guiaId]] ?? 'documento';
 }
 
 // Validade de documento vira pendência com id "doc:<id>:validade"

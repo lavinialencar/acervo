@@ -13,7 +13,8 @@ import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
 import { atualizarAvisos } from '../avisos';
 import { Avatar } from '../components/Avatar';
-import { BlocoDeNumero, contar, estilosDosBlocos } from '../components/BlocoDeNumero';
+import { Etiqueta, Grade } from '../components/Bloco';
+import { BlocoDeNumero, contar } from '../components/BlocoDeNumero';
 import { Desenho } from '../components/Desenhos';
 import { IconeCerto, IconeMais } from '../components/Icones';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
@@ -22,13 +23,14 @@ import { alerta } from '../logic/alerta';
 import { exportarDados } from '../logic/exportarDados';
 import { textoPerfilExportado } from '../logic/resumoCopia';
 import { desenhoDoGuia, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } from '../logic/acervo';
-import { EssencialNaTela, linhaDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
-import { fraseDaFicha, fraseDasVacinas, idDaProxima, type RegistroSaude } from '../logic/saude';
-import { semViuva } from '../logic/texto';
-import { dataBr, paraDataIso, validadeNoCartao } from '../logic/validadeDocumento';
-import { useRecarregarAoMudar } from '../navigation/PilhaDividida';
+import { EssencialNaTela, etiquetasDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
+import { fraseDaFicha, fraseDasVacinas, type RegistroSaude } from '../logic/saude';
+import { semViuva, tituloQueCabe } from '../logic/texto';
+import { MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
+import { dataBr, validadeNoCartao } from '../logic/validadeDocumento';
+import { useBarraLateral, useLarguraDaTela, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
-import { cor, fonte, tituloDeTela } from '../theme/tokens';
+import { cor, fonte } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Pessoa'>;
 type Dados = {
@@ -43,12 +45,13 @@ type Dados = {
 // O guia de quem fica, quando alguém da família morre.
 const GUIA_DE_QUEM_FICA = 'pensao-morte-inventario';
 const HISTORICO_A_VISTA = 5;
+const ALTURA_DO_BLOCO = 156;
 
-// O perfil (24/12/2026): o rosto grande e os contadores 2 por 2 (tela 13 do
-// painel), os documentos essenciais que faltam (tela 29), os guias em
+// O perfil (24/12/2026; em blocos de cor desde a parte 144): o nome e o rosto na
+// cor que vem do alto, a grade com o que a pessoa tem, os documentos essenciais que faltam (tela 29), os guias em
 // andamento e o que já passou. No perfil de quem morreu ficam a data, os
 // documentos e o histórico; nada ali vence nem cobra.
-export function PessoaScreen({ route }: Props) {
+export function PessoaScreen({ route, navigation: daPilha }: Props) {
   const navigation = useNavigation<NavegacaoAba>();
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [yDosGuias, setYDosGuias] = useState(0);
@@ -57,6 +60,9 @@ export function PessoaScreen({ route }: Props) {
   const [erro, setErro] = useState(false);
   const [historicoInteiro, setHistoricoInteiro] = useState(false);
   const [exportando, setExportando] = useState(false);
+  const largura = useLarguraDaTela();
+  const lateral = useBarraLateral();
+  const medidas = medidasDosBlocos(largura);
   // Apagar grava várias vezes, e cada gravação recarrega a tela: a volta
   // acontece uma vez só, pra lista de onde a pessoa veio.
   const saiu = useRef(false);
@@ -106,6 +112,10 @@ export function PessoaScreen({ route }: Props) {
   useEffect(() => {
     rolagem.current?.scrollTo({ y: 0, animated: false });
   }, [id, falecimento]);
+  // Quem morreu fica no cinza, que é a cor do luto no app inteiro.
+  useEffect(() => {
+    daPilha.setOptions({ headerStyle: { backgroundColor: falecimento ? cor.blocoCinza : cor.blocoCeu } });
+  }, [daPilha, falecimento]);
   useEffect(() => {
     saiu.current = false;
   }, [id]);
@@ -129,9 +139,6 @@ export function PessoaScreen({ route }: Props) {
   const doses = saude.filter((r) => r.tipo === 'vacina');
   const daFicha = saude.filter((r) => r.tipo !== 'vacina');
   const temCarteira = carteirasDe(documentos, id).some((d) => d.arquivos.length > 0);
-  const hoje = paraDataIso(new Date());
-  // As datas do papel que ainda vão avisar.
-  const proximas = doses.flatMap((d) => (d.proxima && d.proxima >= hoje && abertas.some((p) => p.id === idDaProxima(d.id)) ? [d.proxima] : []));
 
   // Não conta como cópia de segurança: a frase "A última foi hoje" dos Ajustes
   // fala da família inteira.
@@ -167,16 +174,28 @@ export function PessoaScreen({ route }: Props) {
     );
   }
 
+  const rosto = largura < 350 ? 92 : 124;
+  const nome = tituloQueCabe(pessoa.nome, largura - 48 - (lateral ? 2 * MARGEM_DO_BLOCO : 0) - rosto - 10 - 14, largura < 350 ? 32 : pessoa.nome.length > 22 ? 30 : 42, 18);
+
   const noHistorico = historicoInteiro ? historico : historico.slice(0, HISTORICO_A_VISTA);
 
   return (
     <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo}>
-      <View style={estilos.topo}>
-        <Avatar pessoa={pessoa} tamanho={104} />
-        <Text style={estilos.nome} accessibilityRole="header">
-          {semViuva(pessoa.nome)}
-        </Text>
-        <Text style={estilos.quem}>{linhaDaPessoa(pessoa)}</Text>
+      {/* O nome grande e o rosto, na cor que vem do alto da tela. */}
+      <View style={[estilos.topo, lateral && [estilos.topoSolto, { marginHorizontal: MARGEM_DO_BLOCO }], morreu && estilos.topoDeQuemMorreu]}>
+        <View style={estilos.quem}>
+          <Text style={[estilos.nome, { fontSize: nome.letra, lineHeight: Math.round(nome.letra * 1.12) }]} accessibilityRole="header">
+            {nome.texto}
+          </Text>
+          <View style={estilos.etiquetas}>
+            {etiquetasDaPessoa(pessoa).map((e) => (
+              <Etiqueta key={e} texto={e} />
+            ))}
+          </View>
+        </View>
+        <View style={estilos.moldura}>
+          <Avatar pessoa={pessoa} tamanho={rosto} />
+        </View>
       </View>
 
       {morreu ? (
@@ -201,54 +220,86 @@ export function PessoaScreen({ route }: Props) {
           </Grupo>
         </View>
       ) : (
-        <View style={estilosDosBlocos.blocos}>
-          <View style={estilosDosBlocos.fileira}>
-            <BlocoDeNumero
-              desenho="pasta"
-              fundo="blocoCeu"
-              numero={documentos.length}
-              conta={documentos.length === 0 ? 'nenhum' : `${documentos.length} no total`}
-              nome="Documentos"
-              aoTocar={verDocumentos}
-            />
-            <BlocoDeNumero
-              desenho="martelo"
-              fundo="blocoLilasClaro"
-              numero={abertas.length}
-              conta={abertas.length === 0 ? 'nenhum' : `${abertas.length} correndo`}
-              nome="Prazos"
-              aoTocar={() => navigation.navigate('Prazos', { donoId: id })}
-            />
-          </View>
-          {/* Os guias do app são todos de gente: no pet, a fileira de baixo sai. */}
-          {pet ? null : (
-            <View style={estilosDosBlocos.fileira}>
+        <View style={{ paddingHorizontal: MARGEM_DO_BLOCO, paddingTop: medidas.vao }}>
+          {/* Os guias do app são todos de gente: no pet saem os dois do meio. */}
+          <Grade colunas={pet ? 2 : medidas.colunas} vao={medidas.vao}>
+            {[
               <BlocoDeNumero
-                desenho="livro"
+                key="documentos"
+                desenho="arquivo"
+                fundo="blocoLilasClaro"
+                altura={ALTURA_DO_BLOCO}
+                numero={documentos.length}
+                conta={documentos.length === 0 ? 'nenhum' : `${documentos.length} no total`}
+                nome="Documentos"
+                aoTocar={verDocumentos}
+              />,
+              <BlocoDeNumero
+                key="prazos"
+                desenho="prazo"
+                fundo="no"
+                altura={ALTURA_DO_BLOCO}
+                numero={abertas.length}
+                conta={abertas.length === 0 ? 'nenhum' : `${abertas.length} correndo`}
+                nome="Prazos"
+                aoTocar={() => navigation.navigate('Prazos', { donoId: id })}
+              />,
+              ...(pet
+                ? []
+                : [
+                    <BlocoDeNumero
+                      key="guias"
+                      desenho="livro"
+                      fundo="blocoClaro"
+                      altura={ALTURA_DO_BLOCO}
+                      numero={guiasDela.length}
+                      conta={contar(guiasDela.length, 'guia', 'guias')}
+                      nome="Guias abertos"
+                      aoTocar={() =>
+                        guiasDela.length > 0
+                          ? rolagem.current?.scrollTo({ y: yDosGuias, animated: true })
+                          : navigation.navigate('Guias')
+                      }
+                    />,
+                    <BlocoDeNumero
+                      key="vence"
+                      desenho="calendario"
+                      fundo="blocoMedio"
+                      altura={ALTURA_DO_BLOCO}
+                      numero={vencem}
+                      conta={vencem === 0 ? 'nenhum' : `${vencem} em 30 dias`}
+                      nome="Vence em breve"
+                      aoTocar={() => navigation.navigate('Documentos', { donoId: id, vencendo: true })}
+                    />,
+                  ]),
+              // A saúde entra só pela contagem: o que foi anotado aparece ao abrir.
+              <BlocoDeNumero
+                key="vacinas"
+                desenho="carimbo"
                 fundo="blocoClaro"
-                numero={guiasDela.length}
-                conta={contar(guiasDela.length, 'guia', 'guias')}
-                nome="Guias abertos"
-                aoTocar={() =>
-                  guiasDela.length > 0
-                    ? rolagem.current?.scrollTo({ y: yDosGuias, animated: true })
-                    : navigation.navigate('Guias')
-                }
-              />
+                altura={ALTURA_DO_BLOCO}
+                numero={doses.length}
+                conta={doses.length === 0 && temCarteira ? 'carteira' : contar(doses.length, 'dose', 'doses', 'nenhuma')}
+                nome="Vacinas"
+                falado={doses.length === 0 && temCarteira ? 'carteira guardada' : undefined}
+                aoTocar={() => navigation.navigate('Vacinas', { id })}
+              />,
               <BlocoDeNumero
-                desenho="calendario"
-                fundo="blocoMedio"
-                numero={vencem}
-                conta={vencem === 0 ? 'nenhum' : `${vencem} em 30 dias`}
-                nome="Vence em breve"
-                aoTocar={() => navigation.navigate('Documentos', { donoId: id, vencendo: true })}
-              />
-            </View>
-          )}
+                key="saude"
+                desenho="estetoscopio"
+                fundo="blocoLilasClaro"
+                altura={ALTURA_DO_BLOCO}
+                numero={daFicha.length}
+                conta={contar(daFicha.length, 'anotado', 'anotados', 'nada ainda')}
+                nome="Ficha de saúde"
+                aoTocar={() => navigation.navigate('FichaDeSaude', { id })}
+              />,
+            ]}
+          </Grade>
         </View>
       )}
 
-      {morreu && saude.length === 0 && !temCarteira ? null : (
+      {!morreu || (saude.length === 0 && !temCarteira) ? null : (
         <>
           <TituloDeGrupo titulo="Saúde" />
           <Grupo>
@@ -256,7 +307,7 @@ export function PessoaScreen({ route }: Props) {
               primeira
               icone={<Desenho nome="documento" tamanho={30} />}
               titulo="Vacinas"
-              frase={fraseDasVacinas(doses, proximas, temCarteira)}
+              frase={fraseDasVacinas(doses, [], temCarteira)}
               aoTocar={() => navigation.navigate('Vacinas', { id })}
             />
             <Linha
@@ -442,9 +493,24 @@ function LinhaDoEssencial({
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingBottom: 48 },
-  topo: { alignItems: 'center', paddingHorizontal: 24, paddingTop: 8, paddingBottom: 8 },
-  nome: { ...tituloDeTela, textAlign: 'center', marginTop: 14 },
-  quem: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.tinta2, textAlign: 'center', marginTop: 4 },
+  topo: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 14,
+    paddingHorizontal: 24,
+    paddingTop: 6,
+    paddingBottom: 22,
+    backgroundColor: cor.blocoCeu,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
+  },
+  // Ao lado da barra lateral, um bloco como o do guia aberto.
+  topoSolto: { paddingTop: 26, paddingBottom: 26, borderRadius: 32 },
+  topoDeQuemMorreu: { backgroundColor: cor.blocoCinza },
+  quem: { flex: 1, gap: 12 },
+  nome: { fontFamily: fonte.titulo, letterSpacing: -0.8, color: cor.tinta },
+  etiquetas: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  moldura: { padding: 5, borderRadius: 999, backgroundColor: cor.papel },
   respiro: { marginTop: 24 },
   semAviso: {
     fontSize: 14,

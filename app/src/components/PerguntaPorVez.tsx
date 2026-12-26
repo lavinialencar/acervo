@@ -4,22 +4,44 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { semViuva } from '../logic/texto';
-import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto, campoNoComputador, cor, fonte } from '../theme/tokens';
+import { useComputador, useLarguraDaTela } from '../navigation/PilhaDividida';
+import { botaoNoComputador, botaoPrincipal, botaoPrincipalApertado, botaoPrincipalTexto, campoNoComputador, cor, fonte } from '../theme/tokens';
 
 // Formulário de uma pergunta por vez (logic/umaPorVez.ts, 21/12/2026), no
 // ritmo do Marcar evento: a pergunta em cima, a resposta, o aviso do que falta
-// e o botão. "Pergunta 2 de 5" diz onde a pessoa está.
+// e o botão. "Pergunta 2 de 5" diz onde a pessoa está, com o Pular na mesma
+// linha (parte 144): quem não quer responder não precisa passar pelo campo. A
+// linha tem sempre 44 de altura, pra nada pular de lugar quando o Pular some ao
+// começar a responder.
 
-export function CabecalhoDaPergunta({ pergunta, progresso }: { pergunta: string; progresso: { numero: number; total: number } | null }) {
+export function CabecalhoDaPergunta({
+  pergunta,
+  progresso,
+  aoPular,
+}: {
+  pergunta: string;
+  progresso: { numero: number; total: number } | null;
+  aoPular?: () => void;
+}) {
+  const largura = useLarguraDaTela();
+  const computador = useComputador();
+  const letra = largura < 350 ? 23 : pergunta.length > 46 ? 24 : 28;
   return (
     <View style={estilos.cabecalho}>
-      {/* Lido de novo quando a pergunta muda, pra quem usa leitor de tela. */}
       {progresso ? (
-        <Text style={estilos.progresso} accessibilityLiveRegion="polite">
-          {`Pergunta ${progresso.numero} de ${progresso.total}`}
-        </Text>
+        <View style={[estilos.linhaDeCima, computador && campoNoComputador]}>
+          {/* Lido de novo quando a pergunta muda, pra quem usa leitor de tela. */}
+          <Text style={estilos.progresso} accessibilityLiveRegion="polite">
+            {`Pergunta ${progresso.numero} de ${progresso.total}`}
+          </Text>
+          {aoPular ? (
+            <Pressable accessibilityRole="button" style={estilos.pular} onPress={aoPular}>
+              <Text style={estilos.pularTexto}>Pular</Text>
+            </Pressable>
+          ) : null}
+        </View>
       ) : null}
-      <Text style={estilos.pergunta} accessibilityRole="header">
+      <Text style={[estilos.pergunta, { fontSize: letra, lineHeight: Math.round(letra * 1.18) }]} accessibilityRole="header">
         {semViuva(pergunta)}
       </Text>
     </View>
@@ -27,16 +49,13 @@ export function CabecalhoDaPergunta({ pergunta, progresso }: { pergunta: string;
 }
 
 // O botão da pergunta (Continuar, ou Salvar na última e na pergunta sozinha) e,
-// embaixo, numa linha só, a volta (Pergunta anterior, ou Cancelar na pergunta
-// sozinha) à esquerda e o Pular à direita. A linha tem sempre 44 de altura,
-// pra nada pular de lugar quando o Pular some ao começar a responder.
+// embaixo, a volta: Pergunta anterior, ou Cancelar na pergunta sozinha.
 export function RodapeDaPergunta({
   rotulo,
   aoContinuar,
   ocupado,
   aviso,
   volta,
-  aoPular,
   computador,
 }: {
   rotulo: string;
@@ -45,7 +64,6 @@ export function RodapeDaPergunta({
   // O que falta, escrito em cima do botão, onde a pessoa está olhando.
   aviso?: string | null;
   volta?: { rotulo: string; aoTocar: () => void };
-  aoPular?: () => void;
   computador: boolean;
 }) {
   return (
@@ -62,51 +80,31 @@ export function RodapeDaPergunta({
           accessibilityRole="button"
           accessibilityState={{ disabled: Boolean(ocupado) }}
           disabled={ocupado}
-          style={({ pressed }) => [botaoPadrao, pressed && botaoApertado, ocupado && estilos.ocupado]}
+          style={({ pressed }) => [botaoPrincipal, pressed && botaoPrincipalApertado, ocupado && estilos.ocupado]}
           onPress={aoContinuar}
         >
-          <Text style={botaoPadraoTexto}>{ocupado ? 'Salvando...' : rotulo}</Text>
+          <Text style={botaoPrincipalTexto}>{ocupado ? 'Salvando...' : rotulo}</Text>
         </Pressable>
-        <View style={estilos.linhaDeBaixo}>
-          <View style={estilos.lado}>
-            {volta ? (
-              <Pressable accessibilityRole="button" style={estilos.textoBotao} onPress={volta.aoTocar}>
-                <Text style={estilos.textoBotaoTexto}>{volta.rotulo}</Text>
-              </Pressable>
-            ) : null}
-          </View>
-          <View style={[estilos.lado, estilos.ladoDireito]}>
-            {aoPular ? (
-              <Pressable accessibilityRole="button" style={estilos.textoBotao} onPress={aoPular}>
-                <Text style={estilos.textoBotaoTexto}>Pular</Text>
-              </Pressable>
-            ) : null}
-          </View>
-        </View>
+        {volta ? (
+          <Pressable accessibilityRole="button" style={estilos.volta} onPress={volta.aoTocar}>
+            <Text style={estilos.voltaTexto}>{volta.rotulo}</Text>
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  cabecalho: { marginTop: 20, marginBottom: 16, gap: 4 },
-  progresso: {
-    fontSize: 13,
-    lineHeight: 18,
-    fontFamily: fonte.semiNegrito,
-    color: cor.fraco,
-    fontVariant: ['tabular-nums'],
-  },
-  pergunta: {
-    fontSize: 21,
-    lineHeight: 27,
-    fontFamily: fonte.titulo,
-    color: cor.tinta,
-    letterSpacing: -0.2,
-  },
+  cabecalho: { marginBottom: 18 },
+  linhaDeCima: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
+  progresso: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.fraco, fontVariant: ['tabular-nums'] },
+  pular: { minHeight: 44, justifyContent: 'center', paddingLeft: 16 },
+  pularTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
+  pergunta: { fontFamily: fonte.titulo, color: cor.tinta, letterSpacing: -0.5, marginTop: 4 },
   // No computador, o botão do tamanho do rótulo, com pelo menos 280, à
   // esquerda (auditoria de 21/12/2026, item 14); a linha de baixo acompanha.
-  rodape: { marginTop: 28 },
+  rodape: { marginTop: 22 },
   // Em tinta, sem vermelho, como os erros do Marcar evento; 12 px acima do botão.
   aviso: {
     fontSize: 13,
@@ -116,13 +114,6 @@ const estilos = StyleSheet.create({
     marginBottom: 8,
   },
   ocupado: { opacity: 0.6 },
-  linhaDeBaixo: { flexDirection: 'row', minHeight: 44, marginTop: 4 },
-  lado: { flex: 1, alignItems: 'flex-start' },
-  ladoDireito: { alignItems: 'flex-end' },
-  textoBotao: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 2 },
-  textoBotaoTexto: {
-    fontSize: 14,
-    fontFamily: fonte.semiNegrito,
-    color: cor.fraco,
-  },
+  volta: { minHeight: 48, justifyContent: 'center', alignSelf: 'center', paddingHorizontal: 12, marginTop: 4 },
+  voltaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
 });

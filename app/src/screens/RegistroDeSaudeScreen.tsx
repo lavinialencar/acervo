@@ -11,6 +11,8 @@ import { Caixinha } from '../components/Caixinha';
 import { DataEmTresCampos } from '../components/DataEmTresCampos';
 import { Escolhas } from '../components/Escolhas';
 import { Grupo, Linha } from '../components/Lista';
+import { Desenho } from '../components/Desenhos';
+import { FormularioEmCartao } from '../components/FormularioEmCartao';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
 import { TelaErro } from '../components/TelaErro';
 import { buscarPessoa, PessoaGuardada } from '../db/pessoas';
@@ -65,7 +67,7 @@ import {
 } from '../logic/umaPorVez';
 import { useComputador } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
-import { campoNoComputador, cor, fonte, tituloDeTela, campoDeTexto } from '../theme/tokens';
+import { campoNoComputador, cor, fonte, campoDeTexto } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RegistroDeSaude'>;
 
@@ -375,7 +377,15 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
     const ajuda = ajudaDaPerguntaSaude(p, tipo);
     return (
       <>
-        <CabecalhoDaPergunta pergunta={textoDaPerguntaSaude(p, tipo, resp)} progresso={emQualPergunta(perguntas, estado.tela)} />
+        <CabecalhoDaPergunta
+          pergunta={textoDaPerguntaSaude(p, tipo, resp)}
+          progresso={emQualPergunta(perguntas, estado.tela)}
+          aoPular={
+            podePular(perguntas, estado.tela, saudeOpcional(p), saudeEmBranco(p, rascunho.estado))
+              ? () => irPara(pular(perguntas, estado))
+              : undefined
+          }
+        />
         {resposta(p)}
         {ajuda ? <Text style={estilos.ajuda}>{semViuva(ajuda)}</Text> : null}
         <RodapeDaPergunta
@@ -384,11 +394,6 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
           ocupado={fase !== 'respondendo'}
           aviso={estado.faltou ? oQueFalta(p, rascunho.estado) : null}
           volta={podeVoltar(estado.tela) ? { rotulo: uma ? 'Cancelar' : 'Pergunta anterior', aoTocar: aoVoltar } : undefined}
-          aoPular={
-            podePular(perguntas, estado.tela, saudeOpcional(p), saudeEmBranco(p, rascunho.estado))
-              ? () => irPara(pular(perguntas, estado))
-              : undefined
-          }
           computador={computador}
         />
       </>
@@ -398,61 +403,65 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
   const nomeDaTela = TITULO_DO_REGISTRO[tipo];
   return (
     <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
-      <Text style={estilos.titulo} accessibilityRole="header">
-        {criando ? nomeDaTela.novo : semViuva(guardado?.nome ?? nomeDaTela.um)}
-      </Text>
-      <Text style={estilos.subtitulo}>{semViuva(criando ? pessoa.nome : `${pessoa.nome}. Toque numa resposta pra mudar só ela.`)}</Text>
-      {pergunta ? (
-        perguntaAberta(pergunta)
-      ) : guardado ? (
-        <>
-          {salvo ? (
-            <Text style={estilos.salvo} accessibilityLiveRegion="polite">
-              Salvo.
-            </Text>
-          ) : null}
-          <View style={estilos.lista}>
-            <Grupo>
-              {perguntas.map((p, i) => (
+      <FormularioEmCartao
+        titulo={criando ? nomeDaTela.novo : (guardado?.nome ?? nomeDaTela.um)}
+        frase={pessoa.nome}
+        alto={criando && emQualPergunta(perguntas, estado.tela)?.numero === 1}
+        cena={pessoa.perfil === 'pet' ? 'bicho' : 'sentada'}
+        arte={criando ? undefined : (altura) => <Desenho nome={tipo === 'vacina' ? 'carimbo' : 'estetoscopio'} tamanho={altura - 16} corpo />}
+      >
+        {pergunta ? (
+          perguntaAberta(pergunta)
+        ) : guardado ? (
+          <>
+            <Text style={estilos.subtitulo}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
+            {salvo ? (
+              <Text style={estilos.salvo} accessibilityLiveRegion="polite">
+                Salvo.
+              </Text>
+            ) : null}
+            <View style={estilos.lista}>
+              <Grupo>
+                {perguntas.map((p, i) => (
+                  <Linha
+                    key={p}
+                    primeira={i === 0}
+                    titulo={rotuloDaPerguntaSaude(p, tipo)}
+                    frase={respostaDaSaude(p, guardado)}
+                    aoTocar={() => rascunho.mudar({ ...rascunhoDe(guardado), salvo: false, estado: abrir(p) })}
+                  />
+                ))}
+              </Grupo>
+            </View>
+            {tipo === 'vacina' ? (
+              <Text style={estilos.ajuda}>
+                {ORIGEM[guardado.origem]}.{guardado.linhaOriginal ? ` No papel: "${guardado.linhaOriginal}"` : ''}
+              </Text>
+            ) : null}
+            <View style={estilos.lista}>
+              <Grupo>
                 <Linha
-                  key={p}
-                  primeira={i === 0}
-                  titulo={rotuloDaPerguntaSaude(p, tipo)}
-                  frase={respostaDaSaude(p, guardado)}
-                  aoTocar={() => rascunho.mudar({ ...rascunhoDe(guardado), salvo: false, estado: abrir(p) })}
+                  primeira
+                  titulo={guardado.arquivadoEm ? 'Tirar do arquivo' : 'Arquivar'}
+                  frase={guardado.arquivadoEm ? 'Volta pra lista' : 'Sai da lista e do aviso, sem apagar'}
+                  aoTocar={arquivar}
+                  indicador="nenhum"
                 />
-              ))}
-            </Grupo>
-          </View>
-          {tipo === 'vacina' ? (
-            <Text style={estilos.ajuda}>
-              {ORIGEM[guardado.origem]}.{guardado.linhaOriginal ? ` No papel: "${guardado.linhaOriginal}"` : ''}
-            </Text>
-          ) : null}
-          <View style={estilos.lista}>
-            <Grupo>
-              <Linha
-                primeira
-                titulo={guardado.arquivadoEm ? 'Tirar do arquivo' : 'Arquivar'}
-                frase={guardado.arquivadoEm ? 'Volta pra lista' : 'Sai da lista e do aviso, sem apagar'}
-                aoTocar={arquivar}
-                indicador="nenhum"
-              />
-              <Linha perigo titulo="Apagar" frase="Não dá pra desfazer" aoTocar={apagarConfirmando} indicador="nenhum" />
-            </Grupo>
-          </View>
-        </>
-      ) : null}
-      <EspacoDaBarra />
+                <Linha perigo titulo="Apagar" frase="Não dá pra desfazer" aoTocar={apagarConfirmando} indicador="nenhum" />
+              </Grupo>
+            </View>
+          </>
+        ) : null}
+        <EspacoDaBarra />
+      </FormularioEmCartao>
     </ScrollView>
   );
 }
 
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 },
-  titulo: tituloDeTela,
-  subtitulo: { fontSize: 14, lineHeight: 20, color: cor.fraco, fontFamily: fonte.regular, marginTop: 6 },
+  conteudo: { flexGrow: 1 },
+  subtitulo: { fontSize: 15, lineHeight: 21, color: cor.tinta2, fontFamily: fonte.regular, marginTop: 6 },
   salvo: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 12 },
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 16 },

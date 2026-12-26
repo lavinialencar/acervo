@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
-import { desenhoAoLado, MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
+import { desenhoAoLado, medidasDosBlocos } from '../logic/blocos';
 import { useLarguraDaTela } from '../navigation/PilhaDividida';
 import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
 import { tituloQueCabe } from '../logic/texto';
@@ -20,6 +20,7 @@ export function BlocoDeNumero({
   numero,
   conta,
   nome,
+  falado,
   altura = 132,
   pe,
   larguraDoPe,
@@ -31,6 +32,8 @@ export function BlocoDeNumero({
   // O número por extenso: "3 correndo", "1 guia".
   conta: string;
   nome: string;
+  // O que o leitor de tela diz, quando o número sozinho enganaria.
+  falado?: string;
   altura?: number;
   // No lugar da etiqueta, quando o próprio desenho já conta (os rostos dos perfis).
   pe?: React.ReactNode;
@@ -45,7 +48,7 @@ export function BlocoDeNumero({
   return (
     <Bloco
       fundo={fundo}
-      rotulo={`${nome}: ${numero}`}
+      rotulo={`${nome}: ${falado ?? numero}`}
       aoTocar={aoTocar}
       style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
     >
@@ -63,11 +66,6 @@ export function BlocoDeNumero({
 export function contar(n: number, um: string, varios: string, zero = 'nenhum'): string {
   return n === 0 ? zero : `${n} ${n === 1 ? um : varios}`;
 }
-
-export const estilosDosBlocos = StyleSheet.create({
-  blocos: { paddingHorizontal: MARGEM_DO_BLOCO, paddingTop: 16, gap: 10 },
-  fileira: { flexDirection: 'row', gap: 10 },
-});
 
 const estilos = StyleSheet.create({
   bloco: { flex: 1, paddingHorizontal: 13, paddingVertical: 12 },

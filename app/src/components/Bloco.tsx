@@ -19,7 +19,8 @@ export function Bloco({
   style,
   children,
 }: {
-  fundo: CorDeBloco;
+  // O fosco é da caixa que chama pra outra coisa ("Adicionar"), não de assunto.
+  fundo: CorDeBloco | 'fosco';
   rotulo: string;
   aoTocar: () => void;
   // No computador, o item que está aberto à direita. Fora dele, indefinido.
@@ -78,9 +79,11 @@ export function Grade({ colunas, vao, children }: { colunas: number; vao: number
     <View style={{ gap: vao }}>
       {fileiras.map((fileira, f) => (
         <View key={f} style={[estilos.fileira, { gap: vao }]}>
-          {fileira}
-          {Array.from({ length: colunas - fileira.length }, (_, i) => (
-            <View key={`vaga${i}`} style={estilos.vaga} />
+          {/* Cada um na sua vaga: soltos na fileira, o bloco com mais respiro por dentro saía mais largo. */}
+          {Array.from({ length: colunas }, (_, i) => (
+            <View key={i} style={estilos.vaga}>
+              {fileira[i]}
+            </View>
           ))}
         </View>
       ))}

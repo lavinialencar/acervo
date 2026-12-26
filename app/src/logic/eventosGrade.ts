@@ -17,6 +17,8 @@ export interface EventoDaGrade {
   pergunta?: string;
   // "Dia 11 do bebê" no topo do guia (DESIGN.md seção 7, M2).
   rotuloDoDia?: string;
+  // "5 dias desde a mudança"; sem isto, "desde o evento".
+  desde?: string;
 }
 
 export const EVENTOS_DA_GRADE: EventoDaGrade[] = [
@@ -24,8 +26,8 @@ export const EVENTOS_DA_GRADE: EventoDaGrade[] = [
   { guiaId: 'pensao-morte-inventario', nome: 'Alguém morreu', frase: 'Óbito e pensão', desenho: 'flor', pergunta: 'Em que dia foi a morte?' },
   { guiaId: 'multa', nome: 'Recebi uma multa', frase: 'Defesa e recurso', desenho: 'carro' },
   { guiaId: 'perda-documentos-golpe', nome: 'Caí num golpe', frase: 'Banco e Pix', desenho: 'alerta' },
-  { guiaId: 'mudanca-endereco', nome: 'Mudei de casa', frase: 'Endereço nos órgãos', desenho: 'casa', pergunta: 'Quando foi a mudança?' },
-  { guiaId: 'rescisao', nome: 'Saí do emprego', frase: 'Rescisão e FGTS', desenho: 'maleta' },
+  { guiaId: 'mudanca-endereco', nome: 'Mudei de casa', frase: 'Endereço nos órgãos', desenho: 'casa', pergunta: 'Quando foi a mudança?', desde: 'a mudança' },
+  { guiaId: 'rescisao', nome: 'Saí do emprego', frase: 'Rescisão e FGTS', desenho: 'maleta', desde: 'a saída' },
 ];
 
 const DA_GRADE = new Map(EVENTOS_DA_GRADE.map((e) => [e.guiaId, e]));
@@ -36,9 +38,9 @@ export function perguntaDaData(guia: Guia): string {
 
 // "Dia 11 do bebê"; nos outros guias, "11 dias desde o evento".
 export function textoDoDia(guia: Guia, dias: number): string {
-  const rotulo = DA_GRADE.get(guia.id)?.rotuloDoDia;
-  if (rotulo) return `Dia ${dias} ${rotulo}`;
-  return dias === 1 ? '1 dia desde o evento' : `${dias} dias desde o evento`;
+  const { rotuloDoDia, desde = 'o evento' } = DA_GRADE.get(guia.id) ?? {};
+  if (rotuloDoDia) return `Dia ${dias} ${rotuloDoDia}`;
+  return dias === 1 ? `1 dia desde ${desde}` : `${dias} dias desde ${desde}`;
 }
 
 export function nomeDoEvento(guia: Guia): string {

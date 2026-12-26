@@ -584,7 +584,15 @@ export function DocumentoScreen({ route, navigation }: Props) {
     const salvaAgora = estado.tela.qual === 'uma' || ehUltima(perguntas, estado.tela);
     return (
       <>
-        <CabecalhoDaPergunta pergunta={TEXTO_DA_PERGUNTA_DOCUMENTO[p]} progresso={emQualPergunta(perguntas, estado.tela)} />
+        <CabecalhoDaPergunta
+          pergunta={TEXTO_DA_PERGUNTA_DOCUMENTO[p]}
+          progresso={emQualPergunta(perguntas, estado.tela)}
+          aoPular={
+            podePular(perguntas, estado.tela, documentoOpcional(p), emBranco(p))
+              ? () => irPara(pular(perguntas, estado))
+              : undefined
+          }
+        />
         {resposta(p)}
         <RodapeDaPergunta
           rotulo={salvaAgora ? 'Salvar' : 'Continuar'}
@@ -597,11 +605,6 @@ export function DocumentoScreen({ route, navigation }: Props) {
                   rotulo: estado.tela.qual === 'uma' ? 'Cancelar' : 'Pergunta anterior',
                   aoTocar: aoVoltar,
                 }
-              : undefined
-          }
-          aoPular={
-            podePular(perguntas, estado.tela, documentoOpcional(p), emBranco(p))
-              ? () => irPara(pular(perguntas, estado))
               : undefined
           }
           computador={computador}

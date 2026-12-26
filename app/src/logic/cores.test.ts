@@ -4,7 +4,8 @@
 import { CATEGORIA_DO_GUIA } from '../components/iconesTemaGerados';
 import { guias } from '../data/guias';
 import type { Guia } from '../types/modelo';
-import { corDaPessoa, corDoDocumento, corDoGuia, corDoPrazo, textoSobre } from './cores';
+import { corDaPessoa, corDoDocumento, corDoGuia, corDoPrazo, corDoTopo, coresDosPassos, corNaLista, ehEscura, textoSobre } from './cores';
+import { passosNaOrdem } from './guiaCartoes';
 import { prazosDoEvento } from './marcarEvento';
 
 jest.mock('../db', () => ({}));
@@ -73,4 +74,32 @@ it('o texto é branco só nas escuras', () => {
   expect(textoSobre('no')).toBe('#FFFFFF');
   expect(textoSobre('blocoNoite')).toBe('#FFFFFF');
   expect(textoSobre('blocoMedio')).toBe('#15171C');
+});
+
+describe('guias em blocos (parte 144)', () => {
+  it('na lista, dois guias seguidos nunca têm a mesma cor, e nenhum menor é escuro', () => {
+    const cores = guias.map((g) => corNaLista(g.id));
+    cores.forEach((c, i) => {
+      expect(ehEscura(c)).toBe(false);
+      if (i > 0 && c !== 'blocoCinza') expect(c).not.toBe(cores[i - 1]);
+    });
+  });
+
+  it('luto é cinza na lista e no topo; o topo dos outros nunca é escuro', () => {
+    for (const g of guias) {
+      const deLuto = corDoGuia(g.id) === 'blocoCinza';
+      expect(corNaLista(g.id) === 'blocoCinza').toBe(deLuto);
+      expect(corDoTopo(g.id) === 'blocoCinza').toBe(deLuto);
+      expect(ehEscura(corDoTopo(g.id))).toBe(false);
+    }
+  });
+
+  it('cada passo tem uma cor clara', () => {
+    for (const g of guias) {
+      const passos = passosNaOrdem(g);
+      const cores = coresDosPassos(g.id, passos);
+      expect(cores).toHaveLength(passos.length);
+      for (const c of cores) expect(ehEscura(c)).toBe(false);
+    }
+  });
 });

@@ -8,6 +8,8 @@ import {
   essenciaisDe,
   filtrarPorDono,
   idadeEmTexto,
+  etiquetaDoBloco,
+  etiquetasDaPessoa,
   linhaDaPessoa,
   nomeCurto,
   nomesDoFiltro,
@@ -40,6 +42,7 @@ describe('idade e linha embaixo do nome', () => {
 
   it('parentesco livre, com maiúscula; sem idade, só o parentesco; falecimento no lugar', () => {
     expect(linhaDaPessoa(ana, HOJE)).toBe('Filha, 4 anos');
+    expect(etiquetasDaPessoa(ana, HOJE)).toEqual(['Filha', '4 anos']);
     expect(linhaDaPessoa(rex, HOJE)).toBe('Cachorro');
     expect(linhaDaPessoa(eu, HOJE)).toBe('Você');
     expect(linhaDaPessoa({ ...rex, falecimento: '2026-12-01' }, HOJE)).toBe('Faleceu em 01/12/2026');
@@ -68,6 +71,10 @@ describe('o que tem no perfil', () => {
     expect(oQueTemNoPerfil(1, 2)).toBe('1 documento, 2 prazos');
     expect(oQueTemNoPerfil(3, 0)).toBe('3 documentos');
     expect(oQueTemNoPerfil(0, null)).toBe('Nada guardado ainda');
+    // No bloco cabe uma coisa só, e o prazo vem antes.
+    expect(etiquetaDoBloco(1, 2)).toBe('2 prazos');
+    expect(etiquetaDoBloco(3, null)).toBe('3 documentos');
+    expect(etiquetaDoBloco(0, 0)).toBe('nada ainda');
   });
 });
 

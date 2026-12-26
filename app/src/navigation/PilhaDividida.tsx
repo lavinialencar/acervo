@@ -243,6 +243,7 @@ function PilhaDivididaNavigator({
         headerTitleStyle={opcoes.headerTitleStyle}
         headerTintColor={opcoes.headerTintColor}
         headerShadowVisible={opcoes.headerShadowVisible}
+        headerStyle={opcoes.headerStyle}
       />
     );
   }
@@ -308,8 +309,10 @@ function PilhaDivididaNavigator({
 
 // A faixa de cima de cada painel, da altura do cabeçalho da pilha do celular
 // (64 no navegador), com a seta de voltar quando há pra onde voltar e o título
-// que a tela pôs no cabeçalho, quando pôs (Marcar evento põe o nome do evento).
+// que a tela pôs no cabeçalho, quando pôs.
 // A seta é a mesma das pilhas do celular (components/BotaoVoltar.tsx).
+// Sempre em papel: a cor até o alto (headerStyle) é só do celular, onde a tela vai
+// de borda a borda; aqui o topo de cor é um bloco solto, embaixo da faixa.
 function Topo({ aoVoltar, titulo }: { aoVoltar?: () => void; titulo?: string }) {
   return (
     <View style={estilos.topo}>

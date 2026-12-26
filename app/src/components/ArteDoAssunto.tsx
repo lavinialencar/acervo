@@ -21,8 +21,11 @@ const ARTE: Record<string, Arte> = {
   'perda-e-luto': { desenho: 'flor' },
 };
 
-export function ArteDoAssunto({ guiaId, altura }: { guiaId: string; altura: number }) {
+// `largura` é o máximo que ela pode ocupar; `noAzul`, em cima do bloco do próximo prazo, onde
+// a parte pintada em azul sumiria.
+export function ArteDoAssunto({ guiaId, altura, largura, noAzul }: { guiaId: string; altura: number; largura?: number; noAzul?: boolean }) {
   const arte = ARTE[CATEGORIA_DO_GUIA[guiaId]] ?? ({ desenho: 'documento' } as Arte);
-  if ('desenho' in arte) return <Desenho nome={arte.desenho} tamanho={Math.round(altura * 0.86)} corNo={arte.pintura} corpo />;
-  return <Cena nome={arte.cena} largura={altura * 1.35} altura={altura} corNo={arte.pintura} />;
+  const pintura = noAzul ? cor.amarelo : arte.pintura;
+  if ('desenho' in arte) return <Desenho nome={arte.desenho} tamanho={Math.round(Math.min(altura * 0.86, largura ?? Infinity))} corNo={pintura} corpo />;
+  return <Cena nome={arte.cena} largura={Math.min(altura * 1.35, largura ?? Infinity)} altura={altura} corNo={pintura} />;
 }

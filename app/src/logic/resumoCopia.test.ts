@@ -29,4 +29,11 @@ describe('resumo da cópia (auditoria de 30/11/2026, P30)', () => {
       'Entraram 3 prazos e 1 documento. O que já estava aqui e era mais novo ficou como estava.'
     );
   });
+
+  it('ao importar, diz só o que veio', () => {
+    expect(textoCopiaImportada({ prazos: 0, documentos: 1 })).toMatch(/^Entrou 1 documento\. /);
+    expect(textoCopiaImportada({ pessoas: 2, prazos: 0, documentos: 3 })).toMatch(/^Entraram 2 perfis e 3 documentos\. /);
+    expect(textoCopiaImportada({ pessoas: 1, prazos: 2, documentos: 3 })).toMatch(/^Entraram 1 perfil, 2 prazos e 3 documentos\. /);
+    expect(textoCopiaImportada({ prazos: 0, documentos: 0 })).toBe('Esta cópia não tinha perfil, prazo nem documento.');
+  });
 });

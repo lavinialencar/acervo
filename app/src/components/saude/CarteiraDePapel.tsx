@@ -6,6 +6,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { anotarBaixadoEm, guardarNaCarteira, lerArquivo, MIMES_ACEITOS, TAMANHO_MAXIMO_BYTES } from '../../db/documentos';
 import { alerta } from '../../logic/alerta';
 import { FACES, facesDaCarteira, nomesNaCarteira, type Face, type NaCarteira } from '../../logic/carteira';
+import { MARGEM_DO_BLOCO } from '../../logic/blocos';
 import { camposDaDataIncompleta } from '../../logic/dataIncompleta';
 import { lerTresCampos, type CampoDaData } from '../../logic/dataTresCampos';
 import { escolherArquivosDeDocumento, podeTirarFoto, separarAceitos } from '../../logic/escolherArquivo';
@@ -193,7 +194,7 @@ function LinhaDoPdf({ pdf, primeira, aberta, aoAbrir }: { pdf: NaCarteira; prime
 
 const estilos = StyleSheet.create({
   // Duas por linha, sempre do mesmo tamanho: a que sobra não estica.
-  fotos: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12, marginHorizontal: 24 },
+  fotos: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12, marginHorizontal: MARGEM_DO_BLOCO },
   quadro: { width: '48.5%', borderRadius: 14, borderWidth: 1, borderColor: cor.linha, backgroundColor: cor.card, overflow: 'hidden' },
   vazio: { borderStyle: 'dashed', borderColor: cor.no, backgroundColor: cor.papel, minHeight: 152, alignItems: 'center', justifyContent: 'center', gap: 6 },
   apertado: { backgroundColor: cor.fosco },

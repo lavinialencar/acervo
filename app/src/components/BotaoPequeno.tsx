@@ -16,6 +16,7 @@ export function BotaoPequeno({
   accessibilityLabel,
   style,
   estiloTexto,
+  pilula,
   desativado,
 }: {
   rotulo: string;
@@ -24,6 +25,8 @@ export function BotaoPequeno({
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   estiloTexto?: StyleProp<TextStyle>;
+  // A forma da pílula, quando ela é a ação principal do bloco.
+  pilula?: StyleProp<ViewStyle>;
 }) {
   return (
     <Pressable
@@ -35,7 +38,7 @@ export function BotaoPequeno({
       disabled={desativado}
     >
       {({ pressed }) => (
-        <View style={[estilos.pilula, pressed && botaoApertado]}>
+        <View style={[estilos.pilula, pilula, pressed && botaoApertado]}>
           <Text style={[estilos.texto, estiloTexto]}>{rotulo}</Text>
         </View>
       )}

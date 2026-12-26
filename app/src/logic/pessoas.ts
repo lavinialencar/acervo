@@ -81,10 +81,20 @@ export function idadeEmTexto(nascimento: string | null | undefined, hoje: Date =
   return dias === 1 ? '1 dia' : `${dias} dias`;
 }
 
-// Embaixo do nome: "Filha, 4 anos", "Cachorro", "Faleceu em 12/03/2026".
+// No topo do perfil, uma etiqueta pra cada: "Filha" e "4 anos", ou "Faleceu em 12/03/2026".
+export function etiquetasDaPessoa(p: PessoaNaTela, hoje: Date = new Date()): string[] {
+  if (p.falecimento) return [`Faleceu em ${dataBr(p.falecimento)}`];
+  return [parentescoNaTela(p), idadeEmTexto(p.nascimento, hoje)].filter((e): e is string => Boolean(e));
+}
+
+// Embaixo do nome, numa linha: "Filha, 4 anos", "Cachorro".
 export function linhaDaPessoa(p: PessoaNaTela, hoje: Date = new Date()): string {
-  if (p.falecimento) return `Faleceu em ${dataBr(p.falecimento)}`;
-  return [parentescoNaTela(p), idadeEmTexto(p.nascimento, hoje)].filter(Boolean).join(', ');
+  return etiquetasDaPessoa(p, hoje).join(', ');
+}
+
+// Na etiqueta do bloco da pessoa cabe uma coisa só: o que corre vem antes do que está guardado.
+export function etiquetaDoBloco(documentos: number, prazos: number | null): string {
+  return prazos || documentos ? oQueTemNoPerfil(prazos ? 0 : documentos, prazos) : 'nada ainda';
 }
 
 // No cartão da lista: "3 documentos, 2 prazos". Quem morreu não tem prazo.

@@ -1671,6 +1671,40 @@ Aprovados os oito detalhes da parte 142, ela pediu o mesmo pras outras páginas 
 - O papel não imprime cor de fundo. Nos blocos escuros a letra branca sumiria, então na impressão ela volta pra tinta.
 - O teste de tela media só o que estava à vista. Agora abre as gavetas e os assuntos antes de medir, e confere se algum texto sai do bloco dele.
 
+## 25/12/2026, parte 144: os blocos nas outras telas do app
+
+A segunda metade do "Sobe todas" da parte 143: as propostas 17 a 22, dentro do app.
+
+| Nº | Tela | O que mudou |
+|---|---|---|
+| 17 | Guias | o primeiro num bloco azul grande; os outros em blocos de cor com o desenho e quantos passos tem |
+| 18 | Guia aberto | o próximo prazo abre a lista num bloco azul, com quanto falta em letra grande; cada passo num bloco claro |
+| 19 | Prazo aberto | o tempo em letra gigante e "Marcar concluída" como botão principal |
+| 20 | Perfil | a cor atrás do rosto; vacinas e ficha de saúde entram na grade |
+| 21 | Pessoas e pets | um bloco pra cada um; o último cadastra mais um |
+| 22 | Formulários | a pergunta num cartão branco sobre o bloco de cor, com gente em cima |
+
+**O app volta a ter botão cheio, um por tela.** Desde a parte 89 todos eram secundários, no desenho do site. Agora a ação que a tela existe pra fazer vai em azul cheio, uma por tela, e as outras vão em texto.
+
+**Recomendação continua sem parecer obrigação.** No guia aberto o tempo ficou maior, então o tipo do prazo ("prazo da lei", "recomendação") está sempre escrito ao lado dele, no bloco fechado.
+
+**Saúde só pela contagem.** Na grade do perfil aparece "2 doses" e "nada ainda". O que foi anotado só aparece ao abrir.
+
+**Luto:** lista, topo e perfil no cinza, sem gente, sem o amarelo e com o próximo prazo no azul-noite.
+
+**Uma regra só pro desenho do passo.** A lista de palavras da parte 143 mudou pra `app/src/logic/desenhoDoPasso.ts`, e o site lê de lá. O mesmo passo tem o mesmo desenho nos dois.
+
+**O que mudou de lugar:**
+- O resumo do guia saiu do topo do guia aberto. A lei de cada passo aparece ao abrir o passo; a do próximo prazo está sempre à vista.
+- "Pular" subiu pra linha do "Pergunta 2 de 7". Antes ficava embaixo do botão, longe de quem já decidiu não responder.
+- O bloco do formulário encolhe da segunda pergunta em diante. Com ele alto em todas, o teclado do celular cobriria o botão Continuar.
+
+**O que apareceu no caminho:**
+- Ao importar uma cópia sem prazo, o app dizia "Entraram nenhum prazo e 1 documento". Agora diz só o que veio.
+- O cartão de quem é a tela de Vacinas era 8 px mais estreito que os blocos de baixo.
+- Palavra composta que não cabia na coluna ("salário-maternidade" a 320 px) partia no meio de uma sílaba. Agora parte no hífen.
+- Na grade, o bloco com mais respiro por dentro saía mais largo que o vizinho. Em Pessoas e pets, o "Adicionar" ficava uns 30 px mais estreito que o do lado. Agora toda coluna tem a mesma largura.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

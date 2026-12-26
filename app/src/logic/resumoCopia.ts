@@ -50,7 +50,16 @@ export function textoPerfilExportado(resumo: ResumoCopia): string {
 }
 
 export function textoCopiaImportada(resumo: ResumoCopia): string {
-  return `Entraram ${resumoCopia(resumo)}. O que já estava aqui e era mais novo ficou como estava.`;
+  // Só o que veio: "Entraram nenhum prazo e 1 documento" não é português.
+  const { pessoas = 0, prazos, documentos } = resumo;
+  const vieram = [
+    pessoas ? contagem(pessoas, 'perfil', 'perfis', '') : null,
+    prazos ? contagem(prazos, 'prazo', 'prazos', '') : null,
+    documentos ? contagem(documentos, 'documento', 'documentos', '') : null,
+  ].filter((p): p is string => p !== null);
+  if (vieram.length === 0) return 'Esta cópia não tinha perfil, prazo nem documento.';
+  const lista = vieram.length > 1 ? `${vieram.slice(0, -1).join(', ')} e ${vieram[vieram.length - 1]}` : vieram[0];
+  return `${pessoas + prazos + documentos === 1 ? 'Entrou' : 'Entraram'} ${lista}. O que já estava aqui e era mais novo ficou como estava.`;
 }
 
 export const registrosDeSaude = (n: number) => contagem(n, 'registro de saúde', 'registros de saúde', 'nenhum registro de saúde');
