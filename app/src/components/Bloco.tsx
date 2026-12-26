@@ -19,7 +19,8 @@ export function Bloco({
   style,
   children,
 }: {
-  fundo: CorDeBloco;
+  // O fosco é da caixa que chama pra outra coisa ("Adicionar"), não de assunto.
+  fundo: CorDeBloco | 'fosco';
   rotulo: string;
   aoTocar: () => void;
   // No computador, o item que está aberto à direita. Fora dele, indefinido.
