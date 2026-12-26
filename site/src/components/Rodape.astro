@@ -1,50 +1,71 @@
 ---
-import Marca from "./Marca.astro";
+// O rodapé: um bloco azul-noite com alguém deitado em cima, no fim de toda página (proposta 16, "Sobe todas", 25/12/2026,
+// DECISOES.md parte 143). Morte e luto não leva gente (`pessoa={false}`).
+import Cena from "./Cena.astro";
 import { categorias } from "../data/categorias";
+interface Props { pessoa?: boolean }
+const { pessoa = true } = Astro.props;
 const ano = new Date().getFullYear();
 ---
-<footer class="rodape nao-imprime">
-  <div class="miolo grade">
-    <div class="sobre">
-      <Marca />
-      <p>Guias gratuitos da vida adulta no Brasil. A gente organiza e aponta a fonte oficial de cada prazo. Não é conselho jurídico.</p>
+<footer class:list={["rodape nao-imprime", pessoa && "com-pessoa"]}>
+  <div class="miolo">
+    <div class="r-bloco">
+      {pessoa && <span class="r-pessoa" aria-hidden="true"><Cena nome="celular" cor="var(--amarelo)" /></span>}
+      <div class="grade">
+        <div class="sobre">
+          <p class="r-frase">A papelada da vida adulta, <em>em&nbsp;ordem.</em></p>
+          <p>Guias gratuitos da vida adulta no Brasil. A gente organiza e aponta a fonte oficial de cada prazo. Não é conselho jurídico.</p>
+        </div>
+        <div>
+          <h2>Guias por assunto</h2>
+          <ul>{categorias.map((c) => <li><a href={`/categoria/${c.slug}`}>{c.nome}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>Acervo</h2>
+          <ul>
+            <li><a href="/tenho-direito">Tenho direito?</a></li>
+            <li><a href="/novidades">O que mudou</a></li>
+            {/* o rodapé não repete o que o topo mostra (regra dela, 04/12/2026: "eh que ja tem no topo da pagina saca"): "O app"
+                está no topo em toda largura e sai daqui; "Como conferimos" só some daqui de 861 px pra cima, onde o topo mostra */}
+            <li class="so-estreito"><a href="/como-fazemos">Como conferimos</a></li>
+            <li><a href="/sobre">Sobre o Acervo</a></li>
+            <li><a href="/privacidade">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fim">Conteúdo dos guias sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar e adaptar, citando o Acervo e mantendo a mesma licença. Lei e norma oficial não têm dono. ©&nbsp;{ano}&nbsp;Acervo.</p>
     </div>
-    <div>
-      <h2>Guias por assunto</h2>
-      <ul>{categorias.map((c) => <li><a href={`/categoria/${c.slug}`}>{c.nome}</a></li>)}</ul>
-    </div>
-    <div>
-      <h2>Acervo</h2>
-      <ul>
-        <li><a href="/tenho-direito">Tenho direito? Benefícios em 6 perguntas</a></li>
-        <li><a href="/novidades">O que mudou</a></li>
-        {/* o rodapé não repete o que o topo mostra (regra dela, 04/12/2026: "eh que ja tem no topo da pagina saca"): "O app"
-            está no topo em toda largura e sai daqui; "Como conferimos" só some daqui de 861 px pra cima, onde o topo mostra */}
-        <li class="so-estreito"><a href="/como-fazemos">Como conferimos cada guia</a></li>
-        <li><a href="/sobre">Sobre o Acervo</a></li>
-        <li><a href="/privacidade">Privacidade</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="miolo fim">
-    <p>Conteúdo dos guias sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>: pode copiar e adaptar, citando o Acervo e mantendo a mesma licença. Lei e norma oficial não têm dono. ©&nbsp;{ano}&nbsp;Acervo.</p>
   </div>
 </footer>
 <style>
-.rodape{margin-top:120px;border-top:1px solid var(--linha);background:var(--card);padding:56px 0 28px;font-size:15px}
-.grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-.sobre p{color:var(--fraco);margin-top:14px}
-h2{font-size:14px;font-weight:700;letter-spacing:0;margin-bottom:12px}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-a{color:var(--fraco);text-decoration:none}
-a:hover{color:var(--no-escuro);text-decoration:underline}
+.rodape{margin-top:104px;padding-bottom:24px;font-size:16px}
+/* a pessoa mede uns 170 px de altura em cima do bloco: o espaço dela mais o respiro de sempre */
+.rodape.com-pessoa{margin-top:248px}
+.r-bloco{position:relative;padding:58px 48px 40px;border-radius:34px;background:var(--bloco-noite);color:#fff}
+.r-pessoa{position:absolute;right:52px;bottom:calc(100% - 13px);width:300px;line-height:0;pointer-events:none}
+.r-pessoa :global(svg){display:block;width:100%;height:auto}
+.grade{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.sobre p{margin:0;max-width:24em;line-height:1.55;color:#DDE3FB}
+.sobre .r-frase{margin-bottom:14px;max-width:none;font-family:var(--ft);font-weight:700;font-size:34px;line-height:1.12;letter-spacing:-.028em;color:#fff;text-wrap:balance}
+.r-frase em{font-style:normal;color:var(--bloco-medio)}
+h2{font-size:17px;font-weight:700;letter-spacing:-.01em!important;line-height:1.2;margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0}
+.rodape a{color:#DDE3FB;text-decoration:none}
+.rodape a:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+.rodape a:focus-visible{outline-color:#fff}
+ul a{display:inline-block;padding:4.5px 0;line-height:1.45}
 /* no toque, cada link do rodapé com 43 px de altura; só os da lista, não o da licença (21/12/2026) */
-@media (pointer:coarse){ul{gap:0} ul a{display:block;padding:12px 0}}
-/* a linha da licença na borda do conteúdo: no .fim ela pegava o respiro lateral do miolo e passava 24 px (21/12/2026) */
-.fim{margin-top:40px}
-.fim p{padding-top:20px;border-top:1px solid var(--linha)}
-.fim p{color:var(--fraco);font-size:13.5px;margin:0} /* texto em fraco: o fraco-mais (#7A7D85) reprova como texto (DESIGN.md seção 2) */
-.fim a{text-decoration:underline}
+@media (pointer:coarse){ul a{display:block;padding:10px 0}}
+.fim{margin:38px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;line-height:1.5;color:#C5CDF3}
+.rodape .fim a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media (min-width:861px){.so-estreito{display:none}}
-@media (max-width:720px){.grade{grid-template-columns:1fr 1fr}.sobre{grid-column:1/-1}}
+@media (max-width:860px){.r-bloco{padding:46px 34px 32px}.grade{grid-template-columns:1.2fr 1fr;gap:28px 18px}.sobre{grid-column:1/-1}.sobre p{max-width:34em}}
+@media (max-width:640px){
+  .rodape{margin-top:80px;padding-bottom:16px;font-size:15.5px}
+  .rodape.com-pessoa{margin-top:188px}
+  .r-bloco{padding:40px 24px 28px;border-radius:28px}
+  .r-pessoa{right:22px;bottom:calc(100% - 10px);width:216px}
+  .sobre .r-frase{font-size:28px}
+}
+@media (max-width:374px){.r-bloco{padding:34px 16px 24px}.rodape{font-size:14.5px}.grade{grid-template-columns:auto auto;gap:24px 8px}ul{font-size:13.8px;white-space:nowrap}h2{font-size:14.5px;white-space:nowrap}.sobre .r-frase{font-size:25px}}
 </style>

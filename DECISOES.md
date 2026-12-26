@@ -1638,6 +1638,37 @@ A parte 138 tirou do quadro da autora o macro, que são os blocos. Esta tira o m
 - Alguns lugares tinham escapado dos oito detalhes. No guia do app, o selo "prazo da lei" ainda tinha contorno preto dentro do cartão com cor, e "De quem é" ainda ia sem rosto e com o nome inteiro. No site, o mesmo selo na página do app e o canto do selo na home. Ficaram iguais ao resto.
 - O exemplo da busca do cabeçalho também era cortado a 320 px. Agora é "Ex.: multa, pensão", como na home.
 
+## 25/12/2026, parte 143: os blocos nas outras páginas do site
+
+Aprovados os oito detalhes da parte 142, ela pediu o mesmo pras outras páginas do site e depois pro app. Quatorze propostas foram desenhadas, oito do site (9 a 16) e seis do app (17 a 22), e ela respondeu "Sobe todas". Esta parte é a do site.
+
+| Nº | Página | O que mudou |
+|---|---|---|
+| 9 | Todos os guias | sete gavetas, cada uma na cor do assunto, com quantos guias tem; a primeira nasce aberta |
+| 10 | Página do assunto | um bloco de cor por guia, três por fileira, com o desenho do tema e quantos prazos tem |
+| 11 | Passos do guia | cada passo num bloco de cor; o que tem objeto certo leva o desenho dele no canto |
+| 12 | Prazos | o assunto num bloco de cor com a pessoa da home; o tempo na frente, em letra de título |
+| 13 | Página do app | três blocos em leque no topo (CNH, bebê, Documentos) |
+| 14 | Como conferimos e Sobre | a frase de abertura grande, com objetos num círculo no meio das palavras; nas cinco regras, um desenho no lugar do número |
+| 15 | O que mudou | o dia num bloco de cor com a data grande; cada mudança num cartão com o desenho do assunto |
+| 16 | Rodapé | bloco azul-noite com alguém deitado em cima |
+
+**O celular com os três avisos foi pro fim da página do app**, logo antes de "Sem conta e sem nuvem" ("rola deixar no final da pagina entao?"). Ele se monta quando a pessoa chega nele.
+
+**Onde não entra gente nem desenho:** nos quatro guias de Morte e luto os blocos ficam nos cinzas, os passos vão sem desenho e o rodapé vai sem a pessoa.
+
+**Como o passo ganha desenho.** O título do passo decide, por uma lista de palavras (`site/src/data/desenhoDoPasso.ts`). Sem palavra certa, o passo fica sem desenho. O mesmo desenho aparece no máximo três vezes por guia e nunca em dois passos seguidos. Dos 1.516 passos, 591 levam desenho. Guia novo entra nessa conta sozinho.
+
+**O que mudou de lugar:**
+- O resumo e a data de conferência de cada guia saíram da lista e ficam no guia. O filtro continua achando pelas palavras do resumo.
+- As telas de exemplo contam agora a partir de 31/12/2026. O exemplo antigo já tinha passado da data.
+- O número grande das cinco regras deu lugar ao desenho.
+
+**O que apareceu no caminho:**
+- No computador, a data de cada dia em O que mudou acompanha a rolagem. O dia 29/11 tem 36 mudanças.
+- O papel não imprime cor de fundo. Nos blocos escuros a letra branca sumiria, então na impressão ela volta pra tinta.
+- O teste de tela media só o que estava à vista. Agora abre as gavetas e os assuntos antes de medir, e confere se algum texto sai do bloco dele.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

@@ -2,7 +2,7 @@
 // Todos os prazos de todos os guias numa página só. Sai das linhas do tempo (marcos)
 // e dos passos com prazo; nada é escrito à mão aqui.
 import ChamadaApp from "../components/ChamadaApp.astro";
-import { traco24 } from "../data/icones";
+import ArteDoTema from "../components/ArteDoTema.astro";
 import Base from "../layouts/Base.astro";
 import FaixaFiltro from "../components/FaixaFiltro.astro";
 import { guias } from "../guias";
@@ -36,24 +36,26 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
 ---
 <Base titulo={comMarca("Prazos da vida adulta: a lista com a lei de cada um")} descricao="Todos os prazos dos guias do Acervo numa página: pensão, inventário, registro de bebê, multa, Pix, MEI e mais, com o tipo de prazo e a fonte oficial." caminho="/prazos" dados={dados}>
   <div class="miolo topo-p">
-    <h1>Prazos da vida adulta</h1>
-    <p>Os {linhas.length} prazos dos nossos guias, por assunto. Cada um diz se é lei, regra de órgão ou recomendação, e de onde saiu. Clique pra ver o passo a passo.</p>
-    {/* o aviso fica logo abaixo da abertura (antes era um parágrafo solto depois da última tabela, a 38 mil px do topo,
-        itens 4 e 12 do checklist, 04/12/2026). Desde 21/12 é uma linha com o ícone, sem caixa: a caixa fosca agora é a
-        da busca e dos assuntos, logo abaixo (arranjo 2, DECISOES parte 104), e duas caixas seguidas pesavam */}
-    <p class="aviso"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M12 3.7c4.7 0 8.4 3.6 8.3 8.4-.1 4.6-3.8 8.2-8.4 8.2-4.6 0-8.3-3.7-8.2-8.3.1-4.6 3.7-8.3 8.3-8.3z"/><path d="M12 10.9c.1 1.8-.1 3.7 0 5.5M12 7.7v.2"/>`)} /><span>Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o&nbsp;que acontece se passar.</span></p>
+    <h1>Prazos da vida adulta, <em>um por um</em></h1>
+    <p>Os {linhas.length} prazos dos nossos guias, por assunto. Cada um diz se é lei, regra de órgão ou recomendação, e de onde saiu.</p>
     <FaixaFiltro rotulo="Filtrar prazos" placeholder="Filtrar: pensão, 30 dias..." itens={porCat.map(({ c, itens }) => ({ slug: c.slug, nome: c.nome, n: itens.length }))} />
+    <p class="aviso">Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o&nbsp;que acontece se passar.</p>
   </div>
   {/* no celular o assunto já nasce fechado; o script lá embaixo troca o título por botão e tira a marca. Se ele não
-      chegar em 3 s, a marca sai sozinha e tudo fica aberto */}
+      chegar em 3 s, a marca sai sozinha e tudo fica aberto. O cabeçalho de cor tem o mesmo tamanho aberto e fechado */}
   <script is:inline>if(matchMedia("(max-width: 760px)").matches){document.documentElement.setAttribute("data-fecha","");setTimeout(function(){document.documentElement.removeAttribute("data-fecha")},3000)}</script>
   {porCat.map(({ c, itens }) => (
-    <section class={`miolo bloco ${temaDe(c.slug).classe.includes("escuro") ? "no-escuro" : ""}`} style={temaDe(c.slug).estilo} id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
-      <h2 id={`p-${c.slug}`}>{c.nome}</h2>
+    <section class="miolo bloco" id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
+      <div class={`b-cab ${temaDe(c.slug).classe}`} style={temaDe(c.slug).estilo}>
+        <h2 id={`p-${c.slug}`}>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
+        <span class="etq">{itens.length} {itens.length === 1 ? "prazo" : "prazos"}</span>
+        <ArteDoTema slug={c.slug} class="b-arte" />
+        <span class="cruz" aria-hidden="true"></span>
+      </div>
       {/* <table> de verdade (Google e IA leem tabela como tabela). Os role= repetem a semântica
           porque o display:grid das linhas apaga a tabela no leitor de tela de alguns navegadores. */}
       <table class="tabela" id={`t-${c.slug}`} role="table" aria-label={`Prazos de ${c.nome}`}>
-        <thead role="rowgroup"><tr class={`cab ${temaDe(c.slug).classe}`} role="row"><th scope="col" role="columnheader">Prazo</th><th scope="col" role="columnheader">O quê</th><th scope="col" role="columnheader">Tipo</th><th scope="col" role="columnheader">Fonte</th></tr></thead>
+        <thead class="vis" role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Prazo</th><th scope="col" role="columnheader">O quê</th><th scope="col" role="columnheader">Tipo</th><th scope="col" role="columnheader">Fonte</th></tr></thead>
         <tbody role="rowgroup">
           {itens.map(({ g, s, r }) => (
             <tr class="lin" role="row" data-busca={tira(`${r.prazo} ${r.titulo} ${g.pergunta} ${rotuloPrazo[r.tipoPrazo]} ${r.fonte.nome} ${c.nome}`)}>
@@ -112,34 +114,12 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
           bt.type = "button";
           bt.className = "abre-bloco";
           bt.setAttribute("aria-controls", g.querySelector("table")!.id);
-          // o nome do assunto e o + das perguntas dos guias, que gira e vira x quando abre (06/12/2026, DECISOES.md
-          // parte 78): fechado, o título sozinho não mostrava que abria
-          const nome = document.createElement("span");
-          nome.className = "ab-nome";
-          nome.append(...h.childNodes);
-          // ao lado do nome, quantos prazos o assunto tem, no desenho da contagem dos atalhos do topo (21/12/2026): o
-          // título fechado já diz o tamanho. Nome e número no mesmo texto corrido (.ab-txt), pra o número nunca descer
-          // sozinho. O espaço escondido e o "prazos" vão pro leitor de tela, que lê "Família 69 prazos"; na tela, o número
-          const conta = document.createElement("span");
-          conta.className = "ab-n num";
-          const sp = document.createElement("span");
-          sp.className = "vis";
-          sp.textContent = " ";
-          const rot = document.createElement("span");
-          rot.className = "vis";
-          rot.textContent = " prazos";
-          conta.append(sp, String(g.querySelectorAll("tr[data-busca]").length), rot);
-          const txt = document.createElement("span");
-          txt.className = "ab-txt";
-          txt.append(nome, conta);
-          const mais = document.createElement("span");
-          mais.className = "mais";
-          mais.setAttribute("aria-hidden", "true");
-          bt.append(txt, mais);
+          // o botão leva só o nome; a área de toque dele é o bloco de cor inteiro (.abre-bloco::after)
+          bt.append(...h.childNodes);
           h.append(bt);
           bt.addEventListener("click", () => { if ("fechado" in g.dataset) delete g.dataset.fechado; else g.dataset.fechado = ""; pintar(); });
         } else if (!estreito.matches && bt) {
-          h.append(...bt.querySelector(".ab-nome")!.childNodes);
+          h.append(...bt.childNodes);
           bt.remove();
           bt = null;
         }
@@ -170,35 +150,38 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
   <ChamadaApp titulo="Seus prazos, com a data certa">O app transforma cada guia em pendências com data e guarda seus documentos no celular, <b>sem conta e sem&nbsp;nuvem</b>.</ChamadaApp>
 </Base>
 <style>
-.topo-p{padding-top:56px;padding-bottom:24px}
-/* busca e atalhos dos assuntos: components/FaixaFiltro.astro, o mesmo de Todos os guias */
-.bloco{scroll-margin-top:16px}
+.topo-p{padding-top:56px}
+/* busca e atalhos dos assuntos: components/FaixaFiltro.astro, o mesmo campo de Todos os guias */
+.bloco{margin-top:56px;scroll-margin-top:16px}
 .bloco[hidden],.lin[hidden]{display:none}
-.nada{color:var(--fraco);font-size:17px}
-/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 e 80 px entre
-   assuntos (escolha dela em 05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md) */
-h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.02em;line-height:1.04}
-.topo-p p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);margin:18px 0 0}
-.bloco{margin-top:56px} /* o primeiro assunto: 24 px do topo e 56 aqui, 80 no total */
-.bloco + .bloco,.citar{margin-top:80px}
-h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
-.tabela{display:block;width:100%;border:1px solid var(--linha);border-radius:24px;overflow:hidden;border-spacing:0}
-.tabela thead,.tabela tbody{display:contents}
+.nada{color:var(--fraco);font-size:17px;margin-top:32px}
+h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1.04}
+.topo-p p{color:var(--tinta-2);font-size:clamp(17px,1.6vw,19px);line-height:1.55;margin:16px 0 0}
+.citar{margin-top:80px}
+.citar h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:16px}
+/* cada assunto abre com o bloco na cor dele, com a mesma pessoa ou objeto da home (proposta 12, parte 143) */
+.b-cab{position:relative;overflow:hidden;height:186px;padding:26px 30px;border-radius:28px}
+.b-cab h2{font-size:44px;line-height:1;letter-spacing:-.03em!important}
+.b-cab .etq{position:absolute;left:26px;bottom:24px}
+.b-cab :global(.b-arte){position:absolute;right:34px;bottom:0;width:196px}
+.b-cab :global(.b-arte.objeto){right:44px;bottom:26px;width:132px}
+.b-cab .cruz{display:none}
+/* o prazo na frente, em letra de título; o que é, o guia e a fonte do lado; o selo na ponta (proposta 12, parte 143) */
+.tabela{display:block;width:100%;border-spacing:0}
+.tabela tbody{display:contents}
 .tabela th,.tabela td{display:block;padding:0;text-align:left;font-weight:inherit}
-/* 1ª coluna de 160 px: em 130, "até 90 dias do reconhecimento", "até o fim do benefício original" e "graduação: desde 1º/07/2025" passavam até 22 px da caixa e encostavam na coluna do lado (impeccable detect, 04/12/2026) */
-.cab,.lin{display:grid;grid-template-columns:160px minmax(0,1.6fr) 150px minmax(0,1.2fr);gap:16px;padding:14px 20px;align-items:baseline}
-.cab{font-size:14px;font-weight:700}
-.lin{border-top:1px solid var(--linha)}
-.lin > th{font-size:16px;font-weight:700}
-/* título do prazo em bloco, pra entrelinha de título valer: 1,6 de texto corrido deixava as 2 linhas frouxas (21/12/2026) */
-.lin a{display:block;width:fit-content;line-height:1.35;color:var(--tinta);font-weight:600;text-decoration:none}
+.lin{display:grid;grid-template-columns:270px minmax(0,1fr) 130px;column-gap:24px;align-items:start;padding:20px 30px;border-bottom:1px solid var(--linha)}
+.lin > th{grid-row:1/span 2;font-family:var(--ft);font-size:27px;font-weight:700;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+.lin > td:nth-child(2){grid-column:2;padding-top:3px}
+.lin > td:nth-child(3){grid-column:3;grid-row:1/span 2;justify-self:end;padding-top:4px;line-height:1.3}
+.lin > .f{grid-column:2}
+.lin a{display:block;width:fit-content;line-height:1.35;font-size:17.5px;color:var(--tinta);font-weight:650;text-decoration:none}
 .lin a:hover{color:var(--no-escuro);text-decoration:underline}
-.lin em{display:block;font-style:normal;font-size:13.5px;color:var(--fraco);margin-top:2px}
-.f{font-size:13.5px;color:var(--fraco)}
-.f a{color:var(--fraco);font-weight:500;text-decoration:underline}
+.lin em{display:block;font-style:normal;font-size:14.5px;line-height:1.45;color:var(--fraco);margin-top:4px}
+.f{font-size:14.5px;line-height:1.45;color:var(--fraco)}
+.lin .f a{display:inline;font-size:inherit;color:var(--fraco);font-weight:500;text-decoration:underline}
 .f i{font-style:normal;color:var(--fraco);font-variant-numeric:tabular-nums} /* data em fraco: o fraco-mais reprova como texto (DESIGN.md seção 2) */
-.topo-p .aviso{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--tinta-2)}
-.aviso svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.topo-p .aviso{margin-top:16px;font-size:14.5px;line-height:1.5;color:var(--fraco)}
 .citar .botao{color:var(--no-escuro);margin:18px 0 6px}
 .citar p{color:var(--fraco);font-size:16px;margin:0}
 .citar a{color:var(--tinta);font-weight:600}
@@ -214,39 +197,39 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em;margin
 @media (max-width:640px){.citar .botao{display:flex;width:100%;justify-content:center}}
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--card);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
+@media (max-width:1000px){.lin{grid-template-columns:190px minmax(0,1fr) auto;padding:20px 20px}.lin > th{font-size:23px}}
 @media (max-width:760px){
-  /* assunto fechado no celular: só a faixa na cor dele (o script fecha; sem ele, tudo aberto). Fechados, ficam empilhados
-     com 10 px entre um e outro, como os blocos da home (24/12/2026, parte 138). Depois de assunto aberto, filtrando, sem
-     script e antes de "Como citar", continua 80 */
-  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco{margin-top:10px}
-  :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela{display:none}
-  /* antes de o script chegar, o assunto já nasce com a cara de fechado e na altura do botão: sem isto a tabela aparecia
-     inteira e sumia (24/12/2026, DECISOES.md parte 136). Quem marca e desmarca o <html> está logo acima dos assuntos */
-  :global(html[data-fecha]) .bloco[data-grupo] .tabela{display:none}
-  :global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:10px}
-  :global(html[data-fecha]) .bloco[data-grupo] > h2{display:flex;justify-content:space-between;align-items:center;min-height:68px;margin:0;padding:0 14px 0 20px;border-radius:22px;background:var(--fundo)}
-  :global(html[data-fecha]) .no-escuro > h2{color:#fff}
-  :global(html[data-fecha]) .bloco[data-grupo] > h2::after{content:"";width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,#fff 64%,var(--fundo))}
+  .topo-p{padding-top:26px}
+  .topo-p p{margin-top:12px}
+  .topo-p .aviso{margin-top:14px}
+  .bloco{margin-top:40px}
+  .topo-p + .bloco,.bloco:first-of-type{margin-top:22px}
+  .b-cab{height:132px;padding:18px 20px;border-radius:26px}
+  .b-cab h2{max-width:calc(100% - 172px);font-size:27px;line-height:1.04;letter-spacing:-.024em!important}
+  .b-cab .etq{left:17px;bottom:16px}
+  .b-cab :global(.b-arte){right:48px;width:128px}
+  .b-cab :global(.b-arte.objeto){right:60px;bottom:22px;width:86px}
+  .b-cab .cruz{display:block;position:absolute;right:20px;top:22px}
+  .b-cab .cruz::after{transform:rotate(0)}
+  /* assunto fechado no celular: só o bloco de cor (o script fecha; sem ele, tudo aberto). Fechados, ficam empilhados com
+     10 px entre um e outro, como os blocos da home (24/12/2026, parte 138). Antes de o script chegar, o assunto já nasce
+     fechado: sem isto a tabela aparecia inteira e sumia (parte 136) */
+  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco,:global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:10px}
+  :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela,:global(html[data-fecha]) .bloco[data-grupo] .tabela{display:none}
+  :global(html:not([data-filtrando])) .bloco[data-fechado] .cruz::after,:global(html[data-fecha]) .cruz::after{transform:rotate(90deg)}
+  :global(html[data-filtrando]) .cruz{display:none}
   /* o botão nasce no script, fora do escopo do componente */
-  :global(.abre-bloco){display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:68px;margin:0;padding:0 14px 0 20px;border:0;border-radius:22px;background:var(--fundo);font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
-  .bloco h2{margin-bottom:12px}
-  .bloco[data-fechado] h2{margin-bottom:0}
-  :global(.no-escuro .abre-bloco){color:#fff}
-  /* a contagem ao lado do nome, no desenho da dos atalhos do topo (FaixaFiltro): Inter 600, fraco, número tabular
-     (21/12/2026). O botão herda a letra do título, então a letra vai escrita aqui */
-  :global(.abre-bloco .ab-n){margin-left:10px;font-family:var(--ff);font-weight:600;font-size:17px;letter-spacing:0;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
-  /* o + das perguntas dos guias (guia.css, .mais), na mesma medida: fechado é +, aberto gira pra x */
-  :global(.abre-bloco .mais){flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,#fff 64%,var(--fundo));position:relative;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
-  :global(.abre-bloco .mais::before),:global(.abre-bloco .mais::after){content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:var(--tinta);border-radius:2px}
-  :global(.abre-bloco .mais::after){transform:rotate(90deg)}
-  :global(.abre-bloco[aria-expanded="true"] .mais){transform:rotate(45deg)}
-  :global(.abre-bloco:focus-visible){outline-offset:3px;border-radius:22px}
-  .cab{display:none}
-  .lin{grid-template-columns:1fr auto;gap:4px 12px;padding:16px}
-  .lin > th{grid-column:1}
-  .lin > td:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
-  .lin > td:nth-child(2),.lin > .f{grid-column:1/-1}
+  :global(.abre-bloco){margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+  :global(.abre-bloco)::after{content:"";position:absolute;inset:0;border-radius:26px;z-index:1}
+  :global(.abre-bloco:focus-visible){outline:none}
+  :global(.abre-bloco:focus-visible)::after{outline:3px solid currentColor;outline-offset:-8px}
+  .lin{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:18px 6px}
+  .lin > th{grid-column:1;grid-row:1;font-size:25px}
+  .lin > td:nth-child(3){grid-column:2;grid-row:1;align-self:center;padding-top:0}
+  .lin > td:nth-child(2),.lin > .f{grid-column:1/-1;padding-top:0}
 }
-/* menos movimento pedido: o + vira x sem girar, como nas perguntas dos guias */
-@media (max-width:760px) and (prefers-reduced-motion:reduce){:global(.abre-bloco .mais){transition:none}}
+@media (scripting:none){.b-cab .cruz{display:none}}
+@media (max-width:379px){.b-cab h2{font-size:24px}}
+@media (max-width:349px){.b-cab h2{font-size:22px;max-width:calc(100% - 132px)}.b-cab :global(.b-arte){right:36px;width:108px}.b-cab :global(.b-arte.objeto){right:44px;width:72px}}
+@media print{.b-cab{height:auto;padding:0;margin-bottom:8pt}.b-cab .etq,.b-cab .cruz{position:static;display:none}.b-cab :global(.b-arte){display:none}.lin{break-inside:avoid}}
 </style>

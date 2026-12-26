@@ -1,60 +1,78 @@
 ---
+// A lista de guias, em dois jeitos (parte 143, escolha dela em 25/12/2026):
+//   linhas: dentro da gaveta de Todos os guias, o ícone num círculo, o título e quantos prazos o guia tem;
+//   blocos: na página do assunto, um bloco de cor por guia, com a contagem na etiqueta e o desenho no canto.
+// O resumo e a data de cada guia saíram do cartão e moram no guia; o resumo continua no data-busca, então o filtro acha a
+// mesma coisa. O data-busca sai dos mesmos campos da busca do cabeçalho (lib/textoBusca.ts, 21/12/2026), pra o "Ver os N
+// guias" do painel bater com esta lista.
 import type { GuiaSite } from "../data/tipos";
-import { temaDe } from "../data/arteDosBlocos";
-import { categoriaPorSlug } from "../data/categorias";
-import { dataBR } from "../data/tipos";
 import { simbolosDe, usoDe } from "../data/icones";
+import { linhasDePrazo } from "../data/prazosNaTabela";
 import { camposDeBusca } from "../lib/textoBusca";
 import { tira } from "../lib/busca.js";
-interface Props { lista: GuiaSite[]; semCategoria?: boolean }
-const { lista, semCategoria = false } = Astro.props;
-// Lista longa mostra o item curto (item 13 do checklist, 04/12/2026): no cartão, só a primeira frase do resumo; o resumo
-// inteiro abre no guia e continua no data-busca, então o filtro acha a mesma coisa. O data-busca sai dos mesmos campos
-// da busca do cabeçalho (lib/textoBusca.ts, 21/12/2026), pra o "Ver os N guias" do painel bater com esta lista
-const prefixo = `i-${semCategoria ? lista[0]?.categoria : "lista"}`;
-const primeiraFrase = (t: string) => t.match(/^.*?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ"(]|$)/)?.[0] ?? t;
+interface Props { lista: GuiaSite[]; jeito: "linhas" | "blocos" }
+const { lista, jeito } = Astro.props;
+const prefixo = `i-${lista[0]?.categoria}`;
 const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`${c.t} ${c.c} ${c.r} ${c.k}`); };
+// a mesma conta da página de prazos: todo passo com prazo escrito
+const prazos = (g: GuiaSite) => { const n = linhasDePrazo.filter((l) => l.g.slug === g.slug).length; return n ? `${n} ${n === 1 ? "prazo" : "prazos"}` : "sem prazo"; };
+// os tons de azul se alternam sem repetir o vizinho em 2 nem em 3 colunas; morte e luto fica nos cinzas
+const TONS = ["ceu", "lilas-claro", "medio", "claro", "medio", "ceu", "lilas-claro", "claro", "ceu"].map((c) => `--bloco-${c}`);
+const LUTO = ["--bloco-cinza", "--fosco"];
+const tom = (g: GuiaSite, i: number) => { const l = g.categoria === "perda-e-luto" ? LUTO : TONS; return `background:var(${l[i % l.length]})`; };
 ---
 <svg class="lg-simbolos" width="0" height="0" aria-hidden="true" focusable="false" set:html={simbolosDe(lista.map((g) => g.tema), prefixo)} />
-<ul class="lg" role="list">
-  {lista.map((g) => (
+<ul class={`lg lg-${jeito}`} role="list">
+  {lista.map((g, i) => (
     <li data-busca={textoBusca(g)}>
-      <a href={`/guias/${g.slug}`}>
-        <span class="lg-cab">
-          <span class={`lg-i ${temaDe(g.categoria).classe}`} style={temaDe(g.categoria).estilo} set:html={usoDe(g.tema, prefixo)} />
-          <span class="lg-tt">
-            {!semCategoria && <span class="lg-c">{categoriaPorSlug(g.categoria).nome}</span>}
-            <span class="lg-t">{g.pergunta}</span>
-          </span>
-        </span>
-        <span class="lg-r">{primeiraFrase(g.resumo)}</span>
-        <span class="lg-d">Conferido em {dataBR(g.conferidoEm)}</span>
+      <a href={`/guias/${g.slug}`} style={jeito === "blocos" ? tom(g, i) : undefined}>
+        <span class="lg-i" aria-hidden="true" set:html={usoDe(g.tema, prefixo)} />
+        <span class="lg-t">{g.pergunta}</span>
+        <span class:list={["lg-n", "num", jeito === "blocos" && "etq"]}>{prazos(g)}</span>
       </a>
     </li>
   ))}
 </ul>
 <style>
 .lg-simbolos{position:absolute}
-.lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.lg a{display:flex;flex-direction:column;gap:6px;height:100%;padding:22px 24px;border-radius:24px;background:var(--fosco);text-decoration:none;color:var(--tinta);transition:background .2s}
-.lg a:hover{background:var(--bloco-lilas-claro)}
-/* ícone do tema à esquerda do título, 44 px (correção dela de 05/12/2026: "esse icons e pra ficar ao lado esquerdo do
-   titulo", DECISOES.md parte 70; desfaz o "em cima" da parte 69). Só o título divide a linha com o ícone: o resumo e a
-   data voltam pra largura toda do cartão, texto até a borda. Decorativo (aria-hidden): o título já diz o assunto. */
-.lg-cab{display:flex;align-items:flex-start;gap:14px}
-.lg-tt{display:flex;flex-direction:column;gap:6px;min-width:0}
-/* o ícone num quadrado na cor do assunto, a mesma do bloco da home (24/12/2026, parte 138) */
-.lg-i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:15px;line-height:0}
-.lg-i :global(svg){display:block;width:42px;height:42px}
-.lg-c{font-size:13.5px;font-weight:700;color:var(--no-escuro)}
-.lg-t{font-family:var(--ft);font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
-.lg-r{color:var(--fraco);font-size:15.5px;line-height:1.5}
-/* "Conferido em" em fraco, como toda data do site: o fraco-mais reprova como texto (item 11 da prancha da revisão
-   geral, 05/12/2026; morava no global.css enquanto este arquivo estava com a sessão dos ícones) */
-.lg-d{margin-top:auto;padding-top:8px;font-size:13px;color:var(--fraco);font-variant-numeric:tabular-nums}
-@media (max-width:760px){.lg{grid-template-columns:1fr}}
-/* celular estreito: o ícone ao lado tira 58 px do título, e a 360 px "licença-maternidade" (protegida da quebra no
-   hífen) passava 10 px da coluna. Respiro lateral do cartão de 26 pra 20 e ícone a 12 px do título (parte 70). */
-@media (max-width:400px){.lg a{padding:20px 18px}.lg-cab{gap:12px}.lg-i{width:48px;height:48px;border-radius:13px}.lg-i :global(svg){width:37px;height:37px}}
-@media (max-width:340px){.lg a{padding:18px 16px}.lg-i{width:42px;height:42px}.lg-i :global(svg){width:33px;height:33px}.lg-t{font-size:19px}}
+.lg{list-style:none;margin:0;padding:0;display:grid}
+.lg li{display:flex;min-width:0}
+.lg li[hidden]{display:none}
+.lg a{flex:1;min-width:0;color:var(--tinta);text-decoration:none}
+.lg-i{flex:none;line-height:0}
+.lg-t{font-family:var(--ft);font-weight:700;text-wrap:balance;min-width:0}
+.lg a:hover .lg-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+/* a linha é branca dentro da gaveta de qualquer cor: o traço e a parte pintada voltam pras cores do papel */
+.lg-linhas a{--traco:var(--tinta);--pintura:var(--no)}
+.lg-linhas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lg-linhas a{display:flex;align-items:center;gap:14px;min-height:78px;padding:13px 18px 13px 16px;border-radius:20px;background:var(--papel)}
+.lg-linhas .lg-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bloco-lilas-claro)}
+.lg-linhas .lg-i :global(svg){display:block;width:32px;height:32px}
+.lg-linhas .lg-t{font-size:17.5px;line-height:1.2;letter-spacing:-.012em}
+.lg-linhas .lg-n{margin-left:auto;font-size:14px;font-weight:500;color:var(--fraco);white-space:nowrap}
+/* blocos */
+.lg-blocos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lg-blocos a{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:222px;padding:22px 22px 20px;border-radius:26px;overflow:hidden}
+.lg-blocos .lg-t{font-size:21px;line-height:1.17;letter-spacing:-.018em}
+.lg-blocos .lg-n{margin-left:-4px}
+.lg-blocos .lg-i{position:absolute;right:16px;bottom:14px}
+.lg-blocos .lg-i :global(svg){display:block;width:78px;height:78px}
+@media (max-width:900px){.lg-blocos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.lg-linhas{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media (max-width:640px){
+  .lg-linhas a{gap:12px;min-height:66px;padding:10px 14px 10px 10px}
+  .lg-linhas .lg-t{font-size:16.5px}
+  .lg-linhas .lg-n{display:none}
+  .lg-blocos{gap:10px}
+  .lg-blocos a{min-height:196px;padding:15px 15px 13px;border-radius:22px}
+  .lg-blocos .lg-t{font-size:17.5px}
+  /* na coluna estreita, "e licença-maternidade" não cabe inteiro: pode partir no hífen */
+  .lg-blocos .lg-t :global(sem-quebra){white-space:normal}
+  .lg-blocos .lg-n{margin-left:-3px}
+  .lg-blocos .lg-i{right:12px;bottom:9px}
+  .lg-blocos .lg-i :global(svg){width:46px;height:46px}
+}
+@media (max-width:389px){.lg-blocos a{padding:14px 12px 12px}.lg-blocos .lg-t{font-size:16px;letter-spacing:-.022em}}
+/* a 320 px duas colunas deixam 115 px por título, e "previdenciário" não cabe: um guia por linha */
+@media (max-width:349px){.lg-blocos{grid-template-columns:minmax(0,1fr)}.lg-blocos a{min-height:150px}.lg-blocos .lg-t{font-size:18px}.lg-t :global(sem-quebra){white-space:normal}}
 </style>

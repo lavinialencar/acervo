@@ -12,11 +12,16 @@
 // https://claude.ai/artifact/KrdZenYqyQZB6HBCZWghjz ("1, 2, 4, 8": Flighty, Gentler Streak no topo e no bloco de
 // privacidade, Grail). Topo com o app avisando em volta do celular, funções em cartões
 // enxutos, "tudo fica no seu celular" em frase grande e perguntas frequentes no fim.
+// Desde 25/12/2026 (parte 143) o topo tem três blocos do app em leque, sem celular desenhado (proposta 13), e o celular com
+// os três avisos foi pro fim da página, logo antes do último convite (pedido dela: "rola deixar no final da pagina entao?").
+// O dia de exemplo da página inteira é 31/12/2026, o mesmo da TelaCentral.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import TelaCentral from "../components/TelaCentral.astro";
 import { APP_WEB_URL, APP_EM_BREVE } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
+import Cena from "../components/Cena.astro";
+import ObjetoNoBloco from "../components/ObjetoNoBloco.astro";
 import { cadeadoSvg } from "../data/icones";
 
 const REPO = "https://github.com/lavinialencar/acervo";
@@ -49,47 +54,51 @@ const dados = [
 ];
 // Documentos de exemplo, na ordem do app: o que vence primeiro em cima (DESIGN.md, cartão de documento).
 const carteira = [
-  { fam: "viagem", tipo: "Viagem", nome: "Passaporte", val: "Venceu em 20/11" },
+  { fam: "viagem", tipo: "Viagem", nome: "Passaporte", val: "Venceu em 20/12" },
   { fam: "transito", tipo: "Trânsito", nome: "CNH", val: "Vence em 15 dias" },
   { fam: "ident", tipo: "Identidade", nome: "Carteira de identidade", val: "Até 02/03/2031" },
   { fam: "certidao", tipo: "Registro civil", nome: "Certidão de nascimento", val: "Sem validade" },
 ];
 // Os avisos em volta do celular, com o texto que o app escreve (app/src/avisos/calcularAvisos.ts: o título da pendência,
 // "Vence em N dias, dd/mm/aaaa. Toque pra ver o que fazer."; validade de documento vira "Vence: <nome>",
-// app/src/db/documentos.ts). As datas fecham com a Central de 30/11 e com a carteira: o registro, 7 dias antes
-// de 04/12; o passaporte, no dia em que venceu; a CNH, 30 dias antes de 15/12 (em 30/11, faltam 15).
+// app/src/db/documentos.ts). As datas fecham com a Central de 31/12 e com a carteira: o registro, 7 dias antes
+// de 04/01; o passaporte, no dia em que venceu; a CNH, 30 dias antes de 15/01 (em 31/12, faltam 15).
 const avisos = [
-  { c: "a1", h: "27 nov, 9:00", t: "Registrar o bebê no cartório", b: "Vence em 7 dias, 04/12/2026. Toque pra ver o que fazer." },
-  { c: "a2", h: "15 nov, 9:00", t: "Vence: CNH", b: "Vence em 30 dias, 15/12/2026. Toque pra ver o que fazer." },
-  { c: "a3", h: "20 nov, 9:00", t: "Vence: Passaporte", b: "Vence hoje, 20/11/2026. Toque pra ver o que fazer." },
+  { c: "a1", h: "28 dez, 9:00", t: "Registrar o bebê no cartório", b: "Vence em 7 dias, 04/01/2027. Toque pra ver o que fazer." },
+  { c: "a2", h: "16 dez, 9:00", t: "Vence: CNH", b: "Vence em 30 dias, 15/01/2027. Toque pra ver o que fazer." },
+  { c: "a3", h: "20 dez, 9:00", t: "Vence: Passaporte", b: "Vence hoje, 20/12/2026. Toque pra ver o que fazer." },
 ];
 ---
 <Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis, sem conta e de código aberto." caminho="/app" dados={dados} imagem="/og-app.png">
   <section class="miolo topo-app">
     <div class="topo-txt">
-      <h1>Sua papelada, em dia.</h1>
+      <h1>Sua papelada, <em>em dia</em></h1>
       <p>Você marca o que aconteceu (filho, multa, mudança, uma perda na família) e o Acervo mostra os passos, os documentos e os prazos, cada um com a lei por trás e a data em que foi conferido. Depois <b>avisa antes de vencer</b>.</p>
       <div class="topo-acao">
         <BotaoApp principal grande />
         <a class="botao grande" href="/guias">Ver os guias</a>
       </div>
     </div>
-
-
-    <figure class="palco" aria-label="Ilustração da Central do app e de três avisos do app, com datas de exemplo">
-      {avisos.map((a) => (
-        <div class={`aviso ${a.c}`}>
-          <p class="av-cab"><img src="/simbolo.svg" alt="" width="18" height="18" /><span>Acervo</span><span class="av-h">{a.h}</span></p>
-          <p class="av-t">{a.t}</p>
-          <p class="av-c">{a.b}</p>
-          <i class="fio" aria-hidden="true"></i><i class="no-av" aria-hidden="true"></i>
-        </div>
-      ))}
-      <div class="cel">
-        <TelaCentral />
+    <div class="leque" role="img" aria-label="Três blocos do app, com dados de exemplo: registrar o bebê no cartório, faltam 4 dias; CNH, faltam 15 dias; e 6 documentos guardados">
+      <div class="lq lq-a" aria-hidden="true">
+        <span class="lq-n">Registrar o bebê no&nbsp;cartório</span>
+        <b class="lq-t num">4 dias</b>
+        <span class="lq-d num">até 04/01/2027</span>
+        <span class="adesivo">prazo da lei</span>
+        <Cena nome="bicho" cor="var(--amarelo)" class="lq-cena" />
       </div>
-      <figcaption>As telas desta página são ilustrações, com dados de exemplo.</figcaption>
-    </figure>
+      <div class="lq lq-b" aria-hidden="true">
+        <span class="lq-n">CNH</span>
+        <b class="lq-t num">15 dias</b>
+        <span class="lq-d num">vence em 15/01/2027</span>
+        <ObjetoNoBloco nome="identidade" class="lq-d2" />
+      </div>
+      <div class="lq lq-c" aria-hidden="true">
+        <span class="lq-n">Documentos</span>
+        <span class="etq">6 guardados</span>
+        <ObjetoNoBloco nome="arquivo" class="lq-d2" />
+      </div>
+    </div>
   </section>
 
   <section class="miolo passos" aria-labelledby="passos-t">
@@ -112,7 +121,7 @@ const avisos = [
             <div class="mini-bloco">
               <p class="mini-t">Registrar o bebê no cartório</p>
               <p class="mini-q num">4 dias</p>
-              <p class="mini-d num">até 04/12/2026 <span class="mini-s">prazo da lei</span></p>
+              <p class="mini-d num">até 04/01/2027 <span class="mini-s">prazo da lei</span></p>
             </div>
             <p class="mini-f">Lei 6.015/1973, art. 50</p>
             <div class="mini-b"><span>Marcar concluída</span><span>Adiar 7 dias</span></div>
@@ -129,7 +138,7 @@ const avisos = [
             <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
             <div class="mg-barra"><i></i></div>
             <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b class="cola">Licença-paternidade</b><span>Feito</span><span class="pf cola">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
-            <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b class="cola">Registrar no cartório</b><span class="num">Até 04/12, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 6.015/1973, arts. 30 e 50</span></span></div>
+            <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b class="cola">Registrar no cartório</b><span class="num">Até 04/01, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 6.015/1973, arts. 30 e 50</span></span></div>
           </div>
         </div>
       </article>
@@ -169,8 +178,8 @@ const avisos = [
         <p>Cada prazo vai pro calendário que você já usa. A cópia é um arquivo com as fotos e os PDFs dentro, que <b>abre em qualquer navegador, mesmo sem o Acervo</b>, e volta pra ele em outro aparelho sem apagar nada. As doses e a ficha de saúde vão num arquivo separado.</p>
         <div class="rec-ilu" aria-hidden="true">
           <ul class="mini-docs mini-cal" role="list">
-            <li><span class="dia num">04<small>dez</small></span><b class="cola">Registrar o bebê no cartório</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
-            <li><span class="dia num">19<small>dez</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">04<small>jan</small></span><b class="cola">Registrar o bebê no cartório</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">19<small>jan</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
           </ul>
         </div>
       </article>
@@ -243,6 +252,24 @@ const avisos = [
     </div>
   </section>
 
+  {/* o celular com os três avisos: estava no topo até 25/12/2026 (parte 143) */}
+  <section class="miolo no-fim">
+    <figure class="palco" aria-label="Ilustração da Central do app e de três avisos do app, com datas de exemplo">
+      {avisos.map((a) => (
+        <div class={`aviso ${a.c}`}>
+          <p class="av-cab"><img src="/simbolo.svg" alt="" width="18" height="18" /><span>Acervo</span><span class="av-h">{a.h}</span></p>
+          <p class="av-t">{a.t}</p>
+          <p class="av-c">{a.b}</p>
+          <i class="fio" aria-hidden="true"></i><i class="no-av" aria-hidden="true"></i>
+        </div>
+      ))}
+      <div class="cel">
+        <TelaCentral />
+      </div>
+      <figcaption>As telas desta página são ilustrações, com dados de exemplo.</figcaption>
+    </figure>
+  </section>
+
   <!-- Fecho (06/12/2026): a moldura azul com a frase comprida e o botão claro ("isso tá horroroso") virou o fim no tom
        do topo: frase grande no meio, uma linha de apoio e o par de botões, sem caixa em volta. -->
   <section class="miolo fecho" aria-labelledby="fecho-t">
@@ -265,6 +292,28 @@ const avisos = [
 /* a abertura do topo é a exceção da regra do texto até a borda: centrada, ela quebra em linhas do mesmo tamanho */
 .topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
 .topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
+/* o leque: três blocos do app, o do meio por cima e os dos lados tortos pra fora. --q vai de 0 (os de trás escondidos e
+   retos) a 1 (abertos) na entrada; sem o script vale 1. Até 767 px não tem leque: um grande em cima e dois embaixo */
+.leque{position:relative;height:470px;margin:40px auto 0;max-width:1072px}
+.lq{position:absolute;display:flex;flex-direction:column;align-items:flex-start;padding:26px 28px;border-radius:34px;overflow:hidden;box-shadow:0 18px 44px rgba(27,33,72,.13)}
+.lq-n{font-family:var(--ft);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.018em}
+.lq-t{font-family:var(--ft);font-weight:700;font-size:46px;line-height:1.05;letter-spacing:-.035em;margin-top:8px}
+.lq-d{font-size:16.5px;font-weight:500;line-height:1.4;margin-top:6px}
+.lq-a{z-index:2;left:50%;top:0;width:400px;height:430px;margin-left:-200px;background:var(--no);color:#fff}
+.lq-a .lq-n{max-width:9em}
+.lq-a .lq-t{font-size:62px}
+.lq-a .adesivo{margin-top:16px}
+.lq :global(.lq-cena){position:absolute;right:8px;bottom:0;width:228px;height:auto}
+.lq-b,.lq-c{top:62px;width:312px;height:336px}
+.lq-b{right:calc(50% + 138px);background:var(--bloco-claro);transform:translateX(calc((1 - var(--q,1)) * 210px)) rotate(calc(var(--q,1) * -7deg))}
+.lq-c{left:calc(50% + 138px);align-items:flex-end;background:var(--bloco-medio);transform:translateX(calc((1 - var(--q,1)) * -210px)) rotate(calc(var(--q,1) * 7deg))}
+.lq-c .etq{margin-top:12px}
+.lq-b :global(.lq-d2),.lq-c :global(.lq-d2){position:absolute;bottom:24px;width:122px;height:122px}
+.lq-b :global(.lq-d2){left:26px}
+.lq-c :global(.lq-d2){right:24px;width:132px;height:132px}
+.no-fim{margin-top:120px}
+.no-fim .palco{margin-top:0}
+.no-fim + .fecho{margin-top:88px}
 /* palco: o celular no meio e os avisos do lado, cada um ligado ao celular por um fio reto com o nó no fim. Os fios e
    os nós são enfeite (aria-hidden); a posição mora toda aqui, o script só anima --g e o pouso */
 .palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:56px auto auto 1fr auto;column-gap:var(--vao)}
@@ -428,6 +477,19 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .fecho p{margin:20px 0 0;font-size:19px;color:var(--tinta-2)}
 .fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:32px}
 @media (max-width:999px){
+  .leque{height:400px}
+  .lq{padding:22px 24px;border-radius:30px}
+  .lq-a{width:330px;height:366px;margin-left:-165px}
+  .lq-a .lq-t{font-size:52px}
+  .lq :global(.lq-cena){width:190px}
+  .lq-b,.lq-c{top:54px;width:236px;height:280px}
+  .lq-b{right:calc(50% + 108px)}
+  .lq-c{left:calc(50% + 108px)}
+  .lq-t{font-size:36px}
+  .lq-n{font-size:20px}
+  .lq-d{font-size:14.5px}
+  .lq-b .lq-d{font-size:13px}
+  .lq-b :global(.lq-d2),.lq-c :global(.lq-d2){width:96px;height:96px;bottom:20px}
   /* celular e tablet: sem fio, os dois primeiros avisos em cima do celular, o terceiro sai */
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
   .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:360px;margin:0}
@@ -435,9 +497,29 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .cel{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:340px;margin-top:26px}
   .palco figcaption{grid-row:auto;margin-top:22px}
 }
+@media (max-width:767px){
+  .leque{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:auto;margin-top:28px}
+  .lq{position:relative;inset:auto;width:auto;height:182px;padding:18px;border-radius:26px;box-shadow:none;transform:translateY(calc((1 - var(--q,1)) * 26px))}
+  .lq-a{grid-column:1/-1;height:270px;margin:0;padding:20px;transform:none}
+  .lq-n,.lq-c .lq-n{font-size:17px}
+  .lq-a .lq-n{font-size:19px}
+  .lq-a .lq-t{font-size:46px}
+  .lq-t{font-size:31px;margin-top:4px}
+  .lq-d{font-size:15.5px}
+  .lq-b .lq-d{display:none}
+  .lq-a .adesivo{margin-top:12px}
+  .lq :global(.lq-cena){width:196px}
+  .lq-c{align-items:flex-start}
+  .lq-c .etq{margin:8px 0 0 -3px}
+  .lq-b :global(.lq-d2),.lq-c :global(.lq-d2){width:74px;height:74px;bottom:14px}
+  .lq-b :global(.lq-d2){left:18px}
+  .lq-c :global(.lq-d2){right:14px}
+}
+@media (max-width:374px){.lq-a .lq-t{font-size:40px}.lq :global(.lq-cena){width:158px}}
 @media (max-width:899px){
   .topo-app{padding-top:36px;padding-bottom:72px}
-  .recursos,.cofre,.faq{margin-top:96px}
+  .recursos,.cofre,.faq,.no-fim{margin-top:96px}
+  .no-fim + .fecho{margin-top:64px}
   .fecho{margin-top:96px}
   .trilho-passos{grid-template-columns:1fr;gap:0}
   .trilho-passos::before{content:none}
@@ -466,6 +548,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 /* impressão: tudo no lugar, mesmo se a página for impressa antes de a animação tocar */
 @media print{
   .trilho-passos::before,.trilho-passos li::after,.fio{transform:none!important}
+  .leque{break-inside:avoid}
   .trilho-passos .marcador,.no-av{opacity:1!important;visibility:visible!important;transform:none!important}
   .faq details{display:block}
   .faq details > p{display:block}
@@ -476,44 +559,68 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   import { gsap } from "gsap";
   import { podeAnimar, solta } from "../scripts/entrada";
   // A assinatura da marca (DESIGN.md seção 9, parte 64): a linha reta se desenha e o ponto azul pousa, com as curvas da
-  // home (power2.inOut no traço, back.out(2.6) no pouso). Só o topo e o "Como funciona" animam. Texto nenhum some: só
+  // home (power2.inOut no traço, back.out(2.6) no pouso). Só o leque do topo, o "Como funciona" e o celular do fim animam. Texto nenhum some: só
   // as linhas, os fios e os pontos, que são enfeite (aria-hidden). A posição mora toda no CSS; o script só esconde e
-  // anima transform, opacidade e as variáveis --f, --g, --x e --y, que valem 1 sem ele. (--f é o tamanho do bloco da tela, de 94% a 100%.)
+  // anima transform, opacidade e as variáveis --q, --f, --g, --x e --y, que valem 1 sem ele. (--f é o tamanho do bloco da tela, de 94% a 100%.)
   // O estado de antes (linha sem desenhar, ponto escondido) já vem do styles/entrada.css, desde a primeira pintura.
   const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
 
-  // Topo, ao abrir a página: os blocos da Central crescem até o tamanho deles, um depois do outro, o + pousa e,
-  // de 1000 px pra cima, um fio sai do celular até cada aviso e o nó pousa no fim dele.
-  const cel = document.querySelector<HTMLElement>(".cel-tela");
-  if (cel && podeAnimar()) {
-    const palco = cel.closest(".palco");
-    const blocos = [...cel.querySelectorAll<HTMLElement>(".dia")];
-    const mais = cel.querySelector<HTMLElement>(".cel-mais");
-    const fios = [...document.querySelectorAll<HTMLElement>(".palco .fio")].filter((f) => f.offsetWidth > 0);
-    const nos = [...document.querySelectorAll<HTMLElement>(".palco .no-av")].filter((n) => n.offsetWidth > 0);
+  // Topo, ao abrir a página: os blocos de trás saem de trás do bloco do meio e o leque abre, uma vez.
+  const leque = document.querySelector<HTMLElement>(".leque");
+  if (leque && podeAnimar()) {
+    leque.style.setProperty("--q", "0");
+    const fim = () => { leque.style.removeProperty("--q"); window.removeEventListener("beforeprint", pronto); };
+    const tl = gsap.to(leque, { "--q": 1, duration: 0.9, delay: 0.25, ease: "back.out(1.5)", onComplete: fim });
+    const pronto = () => { tl.kill(); fim(); };
+    window.addEventListener("beforeprint", pronto);
+  }
+  solta(leque);
+
+  // No fim da página: quando o celular entra na tela, os blocos da Central crescem até o tamanho deles, um depois do outro,
+  // o + pousa e, de 1000 px pra cima, um fio sai do celular até cada aviso e o nó pousa no fim dele. Página aberta já
+  // abaixo dele, impressa ou com a tela mudando no meio: tudo aparece pronto.
+  const palco = document.querySelector<HTMLElement>(".palco");
+  if (palco && podeAnimar() && palco.getBoundingClientRect().bottom >= 0) {
+    const blocos = [...palco.querySelectorAll<HTMLElement>(".dia")];
+    const mais = palco.querySelector<HTMLElement>(".cel-mais");
+    const fios = [...palco.querySelectorAll<HTMLElement>(".fio")];
+    const nos = [...palco.querySelectorAll<HTMLElement>(".no-av")];
     const pontos = [mais, ...nos].filter((p): p is HTMLElement => !!p);
+    const largura = window.matchMedia("(min-width: 1000px)");
+    let tl: gsap.core.Timeline | null = null;
     const fim = () => {
+      olho.disconnect();
       blocos.forEach((l) => l.style.removeProperty("--f"));
       fios.forEach((f) => f.style.removeProperty("--g"));
       gsap.set(pontos, { clearProps: "transform,opacity,visibility" });
       window.removeEventListener("beforeprint", pronto);
+      window.removeEventListener("scroll", confere);
+      largura.removeEventListener("change", pronto);
     };
+    const pronto = () => { tl?.kill(); fim(); };
+    // recarregar no fim da página pode pular o celular sem o observador avisar
+    const confere = () => { if (!tl && palco.getBoundingClientRect().bottom < 0) pronto(); };
     // os valores de partida entram na hora, antes do solta(): o fromTo da linha do tempo só escreve no quadro seguinte
-    gsap.set(blocos, { "--f": 0 });
+    blocos.forEach((l) => l.style.setProperty("--f", "0"));
+    fios.forEach((f) => f.style.setProperty("--g", "0"));
     gsap.set(pontos, { y: -10, scale: 0.6, autoAlpha: 0 });
-    if (fios.length) gsap.set(fios, { "--g": 0 });
-    const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
-    tl.to(blocos, { "--f": 1, duration: 0.55, stagger: 0.1, ease: "back.out(1.8)" });
-    if (mais) tl.to(mais, { ...pousa }, "-=0.35");
-    if (fios.length) {
-      tl.addLabel("fios", "-=0.2");
-      tl.to(fios, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
-      nos.forEach((n, i) => tl.to(n, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
-    }
-    const pronto = () => { tl.progress(1).kill(); fim(); };
+    const olho = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || tl) return;
+      tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: fim });
+      tl.to(blocos, { "--f": 1, duration: 0.55, stagger: 0.1, ease: "back.out(1.8)" });
+      if (mais) tl.to(mais, { ...pousa }, "-=0.35");
+      if (largura.matches) {
+        tl.addLabel("fios", "-=0.2");
+        tl.to(fios, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
+        nos.forEach((n, i) => tl!.to(n, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
+      }
+    }, { threshold: 0.3 });
+    olho.observe(palco);
+    window.addEventListener("scroll", confere, { passive: true });
     window.addEventListener("beforeprint", pronto);
-    solta(palco);
+    largura.addEventListener("change", pronto);
   }
+  solta(palco);
 
   // Como funciona, o bloco-chave: a linha reta liga os 3 passos e cada marcador pousa quando a linha chega nele. Toca
   // uma vez, quando a lista chega a 60% da altura da tela (um IntersectionObserver só, sem ScrollTrigger), com a máquina

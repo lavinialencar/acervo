@@ -50,6 +50,9 @@ const doTema = (t: Tema) => {
 export const iconeSvg = (t: Tema, tam = 44) =>
   `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}" aria-hidden="true" focusable="false">${tracoSvg(doTema(t))}</svg>`;
 
+/** O corpo do objeto em branco, por baixo do traço: quem tem `papel` em data/tracos.ts. */
+export const corpoBranco = (nome: NomeTraco) => (TRACOS[nome].papel ? `<path fill="#fff" fill-rule="evenodd" d="${TRACOS[nome].papel}"/>` : "");
+
 // Lista longa: cada desenho entra uma vez só na página (<symbol>) e os cartões apontam pra ele.
 export const simbolosDe = (lista: Tema[], prefixo: string) =>
   [...new Set(lista)].map((t) => `<symbol id="${prefixo}-${t}" viewBox="0 0 24 24">${tracoSvg(doTema(t), `var(--traco,${TINTA})`, `var(--pintura,${AZUL})`)}</symbol>`).join("");

@@ -13,7 +13,7 @@ const lista = guias.filter((g) => g.categoria === c.slug);
 const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "ItemList", name: `Guias de ${c.nome}`, inLanguage: "pt-BR",
   itemListElement: lista.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }] : [];
 ---
-<Base titulo={comMarca(`${c.nome}: guias com prazo e fonte oficial`)} descricao={`${c.frase} Guias grátis do Acervo, com passo a passo, prazo e a lei de cada regra.`} caminho={`/categoria/${c.slug}`} semIndex={lista.length === 0} dados={dados}>
+<Base pessoa={c.slug !== "perda-e-luto"} titulo={comMarca(`${c.nome}: guias com prazo e fonte oficial`)} descricao={`${c.frase} Guias grátis do Acervo, com passo a passo, prazo e a lei de cada regra.`} caminho={`/categoria/${c.slug}`} semIndex={lista.length === 0} dados={dados}>
   <div class="miolo cab">
     <div class={`cab-bloco ${tema.classe}`} style={tema.estilo}>
       <nav class="trilha" aria-label="Você está em"><a href="/guias">Guias</a></nav>
@@ -24,7 +24,7 @@ const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "Item
     </div>
   </div>
   <div class="miolo">
-    {lista.length ? <ListaGuias lista={lista} semCategoria /> : <p class="vazio">Os guias deste assunto entram aqui depois de conferidos na fonte. Enquanto isso, veja <a href="/guias">todos os guias</a>.</p>}
+    {lista.length ? <ListaGuias lista={lista} jeito="blocos" /> : <p class="vazio">Os guias deste assunto entram aqui depois de conferidos na fonte. Enquanto isso, veja <a href="/guias">todos os guias</a>.</p>}
   </div>
 </Base>
 <style>

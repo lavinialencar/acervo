@@ -9,6 +9,7 @@
 [data-anima] .trecho:not([data-solto]) :is(.an-m,.tr-notas .marcador){visibility:hidden}
 [data-anima] .appb-cel:not([data-solto]){transform:translateY(32px)}
 [data-anima] :is(.appb-cel,.palco):not([data-solto]) :is(.dia,.linha-b){--f:0}
+[data-anima] .leque:not([data-solto]){--q:0}
 [data-anima] .palco:not([data-solto]) .fio{--g:0}
 [data-anima] .palco:not([data-solto]) :is(.cel-mais,.no-av){visibility:hidden}
 [data-anima] .trilho-passos:not([data-solto]){--x:0}

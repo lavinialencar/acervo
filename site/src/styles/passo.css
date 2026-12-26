@@ -106,6 +106,44 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
   .passo{padding-left:16px;padding-right:16px}
   .p-cab h3{font-size:19px}
 }
+/* na página do guia, cada passo é um bloco de cor (proposta 11, "Sobe todas", 25/12/2026, parte 143): os três azuis claros
+   se alternam, o prazo e o selo descem pra baixo do título em etiqueta branca, o "Leve" é um bilhete branco meio torto e
+   o desenho fica no canto. O trecho da home (.tr-passos) continua no cartão de linha, com as notas presas nele. O texto
+   miúdo vai em tinta-2: o fraco dá 4,1:1 em cima do bloco-ceu */
+.em-blocos .passo{position:relative;padding:32px 34px 28px 28px;border:0;border-radius:28px;background:var(--bloco-ceu);--linha:rgba(21,23,28,.16);--fraco:var(--tinta-2)}
+.em-blocos .passo:nth-child(3n+2){background:var(--bloco-lilas-claro)}
+.em-blocos .passo:nth-child(3n){background:var(--bloco-claro)}
+.em-blocos.luto .passo{background:var(--bloco-cinza)}
+.em-blocos.luto .passo:nth-child(even){background:var(--fosco)}
+.em-blocos .p-des{position:absolute;right:32px;top:28px;width:124px;height:124px;overflow:visible;pointer-events:none}
+.em-blocos .p-cab{display:block;margin-bottom:16px}
+.em-blocos .p-cab h3{font-size:27px;line-height:1.12;letter-spacing:-.022em}
+.em-blocos .com-desenho :is(.p-cab,.p-corpo > p){padding-right:160px}
+.em-blocos .p-prazo{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.em-blocos .p-prazo strong,.em-blocos .p-prazo .selo{padding:6px 13px;border:0;border-radius:var(--raio-selo);background:#fff;color:var(--tinta);font-size:14px;font-weight:650;line-height:1.35}
+.em-blocos .p-docs{width:fit-content;max-width:100%;margin:22px 0 10px;padding:16px 26px 17px 20px;border-radius:20px;background:#fff;transform:rotate(-1.4deg);box-shadow:0 10px 24px rgba(27,33,72,.12)}
+.em-blocos .onde:not(.sem){background:#fff}
+.em-blocos a.onde:hover{background:#fff;text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:640px){
+  .em-blocos .passo{padding:22px 20px 20px;border-radius:24px}
+  .em-blocos .p-cab{display:contents}
+  .em-blocos .p-cab h3{font-size:22px;padding-right:0}
+  .em-blocos .com-desenho :is(.p-cab,.p-corpo > p){padding-right:0}
+  .em-blocos .com-desenho .p-cab h3{padding-right:66px}
+  .em-blocos .p-des{right:16px;top:18px;width:58px;height:58px}
+  .em-blocos .bola{align-self:start}
+  .em-blocos .p-cab h3{align-self:start;padding-top:4px}
+  .em-blocos .p-prazo{margin-top:12px}
+  .em-blocos .p-docs{grid-column:1/-1;margin-top:18px}
+}
+@media (max-width:374px){
+  .em-blocos .passo{padding-left:16px;padding-right:16px}
+  .em-blocos .p-cab h3{font-size:19px}
+  .em-blocos .com-desenho .p-cab h3{padding-right:46px}
+  .em-blocos .p-des{right:12px;top:18px;width:44px;height:44px}
+}
 @media print{
   .passo{break-inside:avoid}
+  .em-blocos .p-docs{transform:none;box-shadow:none;padding-left:0}
+  .em-blocos .com-desenho :is(.p-cab,.p-corpo > p){padding-right:0}
 }
