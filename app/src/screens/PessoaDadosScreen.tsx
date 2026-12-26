@@ -12,6 +12,7 @@ import { Avatar } from '../components/Avatar';
 import { CampoData } from '../components/CampoData';
 import { Escolhas } from '../components/Escolhas';
 import { Grupo, Linha } from '../components/Lista';
+import { FormularioEmCartao } from '../components/FormularioEmCartao';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
 import { TelaErro } from '../components/TelaErro';
 import { alerta } from '../logic/alerta';
@@ -334,7 +335,13 @@ export function PessoaDadosScreen({ route, navigation }: Props) {
     const uma = estado.tela.qual === 'uma';
     return (
       <>
-        <CabecalhoDaPergunta pergunta={textoDaPerguntaPessoa(p, resp.perfil)} progresso={emQualPergunta(perguntas, estado.tela)} />
+        <CabecalhoDaPergunta
+          pergunta={textoDaPerguntaPessoa(p, resp.perfil)}
+          progresso={emQualPergunta(perguntas, estado.tela)}
+          aoPular={
+            podePular(perguntas, estado.tela, pessoaOpcional(p), emBranco(p)) ? () => irPara(pular(perguntas, estado)) : undefined
+          }
+        />
         {resposta(p)}
         <RodapeDaPergunta
           rotulo={uma || ehUltima(perguntas, estado.tela) ? 'Salvar' : 'Continuar'}
@@ -342,48 +349,62 @@ export function PessoaDadosScreen({ route, navigation }: Props) {
           ocupado={salvando}
           aviso={aviso}
           volta={podeVoltar(estado.tela) ? { rotulo: uma ? 'Cancelar' : 'Pergunta anterior', aoTocar: aoVoltar } : undefined}
-          aoPular={
-            podePular(perguntas, estado.tela, pessoaOpcional(p), emBranco(p)) ? () => irPara(pular(perguntas, estado)) : undefined
-          }
           computador={computador}
         />
       </>
     );
   }
 
+  const primeira = criando && emQualPergunta(perguntas, estado.tela)?.numero === 1;
   return (
     <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
-      <Text style={estilos.titulo}>{criando ? 'Novo perfil' : 'Dados do perfil'}</Text>
-      {pergunta ? (
-        perguntaAberta(pergunta)
-      ) : guardada ? (
-        <>
-          <Text style={estilos.subtitulo}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
-          {salvo ? (
-            <Text style={estilos.salvo} accessibilityLiveRegion="polite">
-              Salvo.
-            </Text>
-          ) : null}
-          <View style={estilos.lista}>
-            <Grupo>
-              {perguntas.map((p, i) => (
-                <Linha
-                  key={p}
-                  primeira={i === 0}
-                  titulo={ROTULO_PESSOA[p]}
-                  frase={respostaNaLista(p)}
-                  aoTocar={() => {
-                    setSalvo(false);
-                    irPara(abrir(p));
-                  }}
-                />
-              ))}
-            </Grupo>
-          </View>
-        </>
-      ) : null}
-      <EspacoDaBarra />
+      <FormularioEmCartao
+        titulo={criando ? 'Novo perfil' : 'Dados do perfil'}
+        frase={primeira ? 'Pode ser gente ou bicho. Fica neste aparelho.' : undefined}
+        alto={primeira}
+        cena={resp.perfil === 'pet' ? 'bicho' : 'sentada'}
+        arte={guardada ? (altura) => <Rosto pessoa={guardada} tamanho={altura - 18} /> : undefined}
+      >
+        {pergunta ? (
+          perguntaAberta(pergunta)
+        ) : guardada ? (
+          <>
+            <Text style={estilos.subtitulo}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
+            {salvo ? (
+              <Text style={estilos.salvo} accessibilityLiveRegion="polite">
+                Salvo.
+              </Text>
+            ) : null}
+            <View style={estilos.lista}>
+              <Grupo>
+                {perguntas.map((p, i) => (
+                  <Linha
+                    key={p}
+                    primeira={i === 0}
+                    titulo={ROTULO_PESSOA[p]}
+                    frase={respostaNaLista(p)}
+                    aoTocar={() => {
+                      setSalvo(false);
+                      irPara(abrir(p));
+                    }}
+                  />
+                ))}
+              </Grupo>
+            </View>
+          </>
+        ) : null}
+        <EspacoDaBarra />
+      </FormularioEmCartao>
     </ScrollView>
+  );
+}
+
+// O rosto com a borda branca, como no topo do perfil.
+function Rosto({ pessoa, tamanho }: { pessoa: PessoaGuardada; tamanho: number }) {
+  return (
+    <View style={estilos.moldura}>
+      <Avatar pessoa={pessoa} tamanho={tamanho} />
+    </View>
   );
 }
 
@@ -408,9 +429,9 @@ function FotoEscolhida({ foto }: { foto: ArquivoEscolhido }) {
 
 const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 },
-  titulo: tituloDeTela,
-  subtitulo: { fontSize: 14, lineHeight: 20, color: cor.fraco, fontFamily: fonte.regular, marginTop: 6 },
+  conteudo: { flexGrow: 1 },
+  moldura: { padding: 4, borderRadius: 999, backgroundColor: cor.papel },
+  subtitulo: { fontSize: 15, lineHeight: 21, color: cor.tinta2, fontFamily: fonte.regular, marginTop: 6 },
   salvo: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, marginTop: 12 },
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 16 },

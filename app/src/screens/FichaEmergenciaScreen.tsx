@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Platform } from 'react-native';
-import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
+import { Desenho } from '../components/Desenhos';
+import { FormularioEmCartao } from '../components/FormularioEmCartao';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { alerta } from '../logic/alerta';
 import { semViuva } from '../logic/texto';
@@ -253,6 +254,9 @@ export function FichaEmergenciaScreen() {
         <CabecalhoDaPergunta
           pergunta={campo ? campo.pergunta : `${ROTULO_TELA_DE_BLOQUEIO}?`}
           progresso={emQualPergunta(ORDEM, estado.tela)}
+          aoPular={
+            podePular(ORDEM, estado.tela, true, campo ? !texto(campo.chave) : false) ? () => setEstado(pular(ORDEM, estado)) : undefined
+          }
         />
         {campo ? (
           <TextInput
@@ -280,39 +284,49 @@ export function FichaEmergenciaScreen() {
                 }
               : undefined
           }
-          aoPular={
-            podePular(ORDEM, estado.tela, true, campo ? !texto(campo.chave) : false) ? () => setEstado(pular(ORDEM, estado)) : undefined
-          }
           computador={computador}
         />
       </>
     );
   }
 
+  // Gente só enquanto a ficha é preenchida pela primeira vez; depois, o desenho.
+  const progresso = emQualPergunta(ORDEM, estado.tela);
+  const respondendo = progresso !== null;
+  const primeira = progresso?.numero === 1;
   return (
     <ScrollView ref={rolagem} style={styles.container} contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
-      <CabecalhoDeAba titulo="Ficha de emergência" margem={0} />
       {/* No navegador não há tela de bloqueio nem o interruptor (item 15), então
           a frase não fala dele. */}
-      <Text style={styles.aviso}>
-        {NO_NAVEGADOR
-          ? semViuva('Opcional: preencha só o que quiser. O dado nunca sai deste aparelho, nem pro sync pago.')
-          : semViuva(
-              'Opcional: só liga se você quiser. O dado fica legível fora do app pra quem socorrer você, e nunca sai deste aparelho, nem pro sync pago.',
+      <FormularioEmCartao
+        semCabecalho
+        titulo="Ficha de emergência"
+        frase={primeira ? 'Preencha só o que quiser. Fica neste aparelho.' : undefined}
+        alto={primeira}
+        arte={respondendo ? undefined : (altura) => <Desenho nome="estetoscopio" tamanho={altura - 16} corpo />}
+      >
+        {pergunta ? perguntaAberta(pergunta) : respostas()}
+        {primeira || !pergunta ? (
+          <Text style={styles.aviso}>
+            {semViuva(
+              NO_NAVEGADOR
+                ? 'O que você escrever nunca sai deste aparelho, nem pro sync pago.'
+                : 'Se você ligar, a ficha aparece fora do app pra quem socorrer você. Ela nunca sai deste aparelho, nem pro sync pago.',
             )}
-      </Text>
-      {pergunta ? perguntaAberta(pergunta) : respostas()}
-      <EspacoDaBarra />
+          </Text>
+        ) : null}
+        <EspacoDaBarra />
+      </FormularioEmCartao>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  conteudo: { paddingHorizontal: 24, paddingBottom: 24 },
+  conteudo: { flexGrow: 1 },
   // Abertura em tinta2, como nas outras telas: o âmbar é do "regulamento" e
   // a ficha é só opcional (auditoria de 21/12/2026, item 22).
-  aviso: { fontSize: 14, color: cor.tinta2, marginTop: -6, lineHeight: 20 },
+  aviso: { fontSize: 14, color: cor.tinta2, fontFamily: fonte.regular, marginTop: 20, lineHeight: 20 },
   salvo: {
     fontSize: 13,
     lineHeight: 18,
@@ -321,11 +335,11 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   dica: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: cor.fraco,
+    fontSize: 15,
+    lineHeight: 21,
+    color: cor.tinta2,
     fontFamily: fonte.regular,
-    marginTop: 16,
+    marginTop: 6,
   },
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 12 },

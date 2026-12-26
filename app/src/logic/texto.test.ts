@@ -35,4 +35,10 @@ describe('tituloQueCabe', () => {
     expect(tituloQueCabe('Documentos', 107, 18).letra).toBe(17);
     expect(tituloQueCabe('Salário-maternidade', 148, 16).letra).toBe(16);
   });
+
+  it('palavra composta que não cabe numa linha volta a partir no hífen', () => {
+    const titulo = hifenQueNaoQuebra('Licença e salário-maternidade');
+    expect(tituloQueCabe(titulo, 260, 18).texto).toContain('salário\u2011maternidade');
+    expect(tituloQueCabe(titulo, 106, 16).texto).toContain('salário-maternidade');
+  });
 });

@@ -88,6 +88,8 @@ const opcoesDaPilha = ({ navigation }: { navigation: { goBack: () => void } }): 
     canGoBack ? <BotaoVoltar aoVoltar={() => navigation.goBack()} style={estilosAba.voltar} /> : null,
 });
 const semCabecalho = { headerShown: false };
+// A tela que abre num bloco de cor leva a cor até o alto, com a volta dentro (parte 144).
+const cabecalhoEm = (backgroundColor: string) => ({ headerStyle: { backgroundColor } });
 
 // Cada aba com a própria pilha (01/12/2026): a barra de abas fica visível no
 // guia, na pendência e em Documentos, e a pessoa sabe em que aba está
@@ -124,12 +126,12 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaAcervo.Screen name="MarcarEvento" component={MarcarEventoScreen} />
       <PilhaAcervo.Screen name="Pessoas" component={PessoasScreen} />
-      <PilhaAcervo.Screen name="Pessoa" component={PessoaScreen} />
-      <PilhaAcervo.Screen name="PessoaDados" component={PessoaDadosScreen} />
+      <PilhaAcervo.Screen name="Pessoa" component={PessoaScreen} options={cabecalhoEm(cor.blocoCeu)} />
+      <PilhaAcervo.Screen name="PessoaDados" component={PessoaDadosScreen} options={cabecalhoEm(cor.blocoMedio)} />
       <PilhaAcervo.Screen name="Falecimento" component={FalecimentoScreen} />
       <PilhaAcervo.Screen name="Vacinas" component={VacinasScreen} />
       <PilhaAcervo.Screen name="FichaDeSaude" component={FichaDeSaudeScreen} />
-      <PilhaAcervo.Screen name="RegistroDeSaude" component={RegistroDeSaudeScreen} />
+      <PilhaAcervo.Screen name="RegistroDeSaude" component={RegistroDeSaudeScreen} options={cabecalhoEm(cor.blocoMedio)} />
       <PilhaAcervo.Screen name="LerCarteira" component={LerCarteiraScreen} />
       <PilhaAcervo.Screen name="ResumoDeSaude" component={ResumoDeSaudeScreen} />
     </Navegador>
