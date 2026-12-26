@@ -19,8 +19,11 @@ export function semViuva(texto: string): string {
 const LARGURA_DA_LETRA = 0.6;
 export function tituloQueCabe(texto: string, largura: number, letra: number, minima = 12): { texto: string; letra: number } {
   const palavras = texto.trim().split(/\s+/);
-  const maior = Math.max(...palavras.flatMap((p) => p.split('-')).map((p) => p.length), 1);
+  const maior = Math.max(...palavras.flatMap((p) => p.split(/[-\u2011]/)).map((p) => p.length), 1);
   const tamanho = Math.max(minima, Math.min(letra, Math.floor(largura / (maior * LARGURA_DA_LETRA))));
+  // Palavra composta que não cabe numa linha volta a partir no hífen: "salário-" e
+  // "maternidade", em vez de "salário-matern" e "idade".
+  if (palavras.some((p) => p.includes('\u2011') && p.length * tamanho * 0.57 > largura)) texto = texto.replace(/\u2011/g, '-');
   // Na dupla entra o espaço e a palavra curta, então a média é menor.
   const dupla = palavras.slice(-2).join(' ').length * tamanho * 0.57;
   return { texto: palavras.length > 2 && dupla <= largura ? semViuva(texto) : texto.trim(), letra: tamanho };

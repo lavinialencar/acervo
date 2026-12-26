@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import { CATEGORIA_DO_GUIA } from '../components/iconesTemaGerados';
-import { getGuia } from '../data/guias';
+import { getGuia, guias } from '../data/guias';
 import type { PendenciaRow } from '../db';
 import { corBase, corTema } from '../theme/tokensGerados';
 import type { PassoGuia } from '../types/modelo';
@@ -44,6 +44,40 @@ export function corDoGuia(guiaId: string | null | undefined): CorDeBloco {
 const RODA: CorDeBloco[] = ['blocoMedio', 'blocoLilasClaro', 'blocoCeu', 'blocoClaro'];
 // Luto não entra na roda.
 const RODA_DO_LUTO: CorDeBloco[] = ['blocoCinza', 'blocoLilasClaro'];
+
+// Na lista de guias a cor é do guia, e não da ordem em que ele aparece: a busca muda a
+// ordem e ninguém troca de cor. A roda segue a lista inteira, então dois vizinhos nunca
+// são iguais. Luto fica no cinza (parte 144).
+const RODA_DA_LISTA: CorDeBloco[] = ['blocoMedio', 'blocoClaro', 'blocoCeu', 'blocoLilasClaro'];
+export function corNaLista(guiaId: string): CorDeBloco {
+  if (corDoGuia(guiaId) === 'blocoCinza') return 'blocoCinza';
+  return RODA_DA_LISTA[Math.max(0, guias.findIndex((g) => g.id === guiaId)) % RODA_DA_LISTA.length];
+}
+
+// O topo do guia aberto: a cor do assunto. As escuras viram o azul médio, porque a cor
+// mais forte da tela é a do próximo prazo, que vem logo embaixo (parte 144).
+export function corDoTopo(guiaId: string): CorDeBloco {
+  const doAssunto = corDoGuia(guiaId);
+  return ehEscura(doAssunto) ? 'blocoMedio' : doAssunto;
+}
+
+// Os passos do guia aberto, na ordem do tempo. O com prazo leva a cor que ele tem na
+// Central; o sem prazo entra entre eles numa das claras, sem repetir a do bloco de cima.
+const CLARAS: CorDeBloco[] = ['blocoClaro', 'blocoLilasClaro', 'blocoCeu'];
+const CLARAS_DO_LUTO: CorDeBloco[] = ['blocoLilasClaro', 'blocoCinza'];
+export function coresDosPassos(guiaId: string, passos: PassoGuia[]): CorDeBloco[] {
+  const claras = corDoGuia(guiaId) === 'blocoCinza' ? CLARAS_DO_LUTO : CLARAS;
+  let anterior: CorDeBloco | null = null;
+  let vez = 0;
+  return passos.map((passo) => {
+    if (temPrazo(passo)) anterior = corDoPasso(guiaId, passo.id);
+    else {
+      if (claras[vez % claras.length] === anterior) vez++;
+      anterior = claras[vez++ % claras.length];
+    }
+    return anterior;
+  });
+}
 
 // O cartão do documento tem a cor da família dele, a mesma na carteira e na lista por
 // tipo. É o único lugar do app fora do azul: "o documentos fica como está" (parte 141).

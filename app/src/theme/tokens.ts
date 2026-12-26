@@ -81,6 +81,13 @@ export const botaoPadrao = {
 export const botaoPadraoTexto = { color: cor.noEscuro, fontFamily: 'Inter_600SemiBold', fontSize: 15 };
 export const botaoApertado = { backgroundColor: cor.noClaro2 };
 
+// Botão principal (parte 144): azul cheio, um por tela no máximo. Fecha o que a pessoa
+// veio fazer: marcar concluída, continuar o formulário, marcar o que aconteceu. Era só
+// do Começar da abertura (parte 94).
+export const botaoPrincipal = { ...botaoPadrao, minHeight: 52, backgroundColor: cor.no };
+export const botaoPrincipalTexto = { color: cor.papel, fontFamily: 'Inter_600SemiBold', fontSize: 16 };
+export const botaoPrincipalApertado = { backgroundColor: cor.noEscuro };
+
 // Botão pequeno, dentro de cartão (DESIGN.md seção 7: altura 30 a 36): o mesmo
 // desenho do padrão, menor. Era o miniBotao dos Ajustes, de 17/12/2026.
 export const botaoPequeno = {

@@ -146,6 +146,8 @@ const NO_APP = {
     // temas dos guias que ainda não estão acima
     'mamadeira', 'urso', 'aliancas', 'moedas', 'martelo', 'vela', 'chave', 'recibo', 'cofrinho', 'bengala', 'calculadora', 'identidade', 'estetoscopio', 'volante', 'triangulo', 'sacola',
     'livro', 'coracao',
+    // o que o passo do guia pede (app/src/logic/desenhoDoPasso.ts) e os blocos do perfil (parte 144)
+    'arquivo', 'prazo', 'carimbo', 'urna', 'passaporte', 'diploma', 'lampada', 'casas', 'cadeado', 'acordo',
   ],
   cenas: ['papelada', 'celular', 'leitura', 'guardar', 'bicho', 'planta', 'sentada'],
 };
