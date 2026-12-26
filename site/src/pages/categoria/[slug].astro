@@ -24,7 +24,7 @@ const dados = lista.length ? [{ "@context": "https://schema.org", "@type": "Item
     </div>
   </div>
   <div class="miolo">
-    {lista.length ? <ListaGuias lista={lista} semCategoria /> : <p class="vazio">Os guias deste assunto entram aqui depois de conferidos na fonte. Enquanto isso, veja <a href="/guias">todos os guias</a>.</p>}
+    {lista.length ? <ListaGuias lista={lista} jeito="blocos" /> : <p class="vazio">Os guias deste assunto entram aqui depois de conferidos na fonte. Enquanto isso, veja <a href="/guias">todos os guias</a>.</p>}
   </div>
 </Base>
 <style>

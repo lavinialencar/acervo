@@ -1,75 +1,144 @@
 ---
+// Todos os guias em gavetas (proposta 9, "Sobe todas", 25/12/2026, parte 143): cada momento da vida é uma gaveta na cor
+// dele, uma por cima da outra; a primeira nasce aberta. É <details>: abre sem script, e os 69 guias estão no HTML. O
+// cabeçalho da gaveta faz o papel dos atalhos coloridos que ficavam embaixo do campo.
 import Base from "../../layouts/Base.astro";
 import ListaGuias from "../../components/ListaGuias.astro";
 import { guias } from "../../guias";
 import { temaDe } from "../../data/arteDosBlocos";
 import { categorias } from "../../data/categorias";
+import { desenhos } from "../../data/desenhos";
+import { corpoBranco, tracoSvg } from "../../data/icones";
+import { dataBR } from "../../data/tipos";
 import { comMarca } from "../../data/titulo";
-import Desenho from "../../components/Desenho.astro";
 import FaixaFiltro from "../../components/FaixaFiltro.astro";
-const grupos = categorias.map((c) => ({ ...c, lista: guias.filter((g) => g.categoria === c.slug) })).filter((c) => c.lista.length);
+const grupos = categorias.map((c) => ({ ...c, tema: temaDe(c.slug), traco: desenhos[c.desenho][0], lista: guias.filter((g) => g.categoria === c.slug) })).filter((c) => c.lista.length);
+const conferido = guias.map((g) => g.conferidoEm).reduce((a, b) => (b > a ? b : a), "");
 const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guias da vida adulta", inLanguage: "pt-BR",
   hasPart: guias.map((g) => ({ "@type": "Article", headline: g.pergunta, url: new URL(`/guias/${g.slug}`, Astro.site).toString() })) }];
 ---
 <Base titulo={comMarca("Todos os guias da vida adulta")} descricao="Guias com passo a passo, prazo e fonte oficial: morte na família, filho, multa, golpe do Pix, MEI, aposentadoria, mudança e mais." caminho="/guias" dados={dados}>
   <div class="miolo topo-g">
-    <h1>Todos os guias</h1>
-    <p class="sub">Os {guias.length} guias, separados pelo momento da vida. Cada um com o passo a passo, o prazo e a lei de cada regra.</p>
-    <FaixaFiltro rotulo="Filtrar guias" placeholder="Filtrar: pensão, multa..." itens={grupos.map((c) => ({ slug: c.slug, nome: c.nome, n: c.lista.length }))} />
+    <h1>Todos os guias, <em>por momento da vida</em></h1>
+    <p class="sub">São {guias.length}. Cada um com o passo a passo, o prazo e a lei de cada regra.</p>
+    <FaixaFiltro rotulo="Filtrar guias" placeholder="Filtrar: pensão, multa..." />
   </div>
-  <div class="miolo grupos">
-    {grupos.map((c) => (
-      <section class="grupo" id={c.slug} aria-labelledby={`${c.slug}-t`} data-grupo>
-        <div class="g-cab">
-          <span class={`quadro g-q ${temaDe(c.slug).classe}`} style={temaDe(c.slug).estilo} aria-hidden="true"><Desenho nome={c.desenho} /></span>
-          {/* as 2 últimas palavras do nome descem juntas: a 360 px "Carro e trânsito" deixava "trânsito" sozinha (04/12/2026) */}
-          <h2 id={`${c.slug}-t`}>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
-          <span class="g-num num">{c.lista.length} {c.lista.length === 1 ? "guia" : "guias"}</span>
-        </div>
-        <ListaGuias lista={c.lista} semCategoria />
-      </section>
-    ))}
+  <div class="miolo">
+    <div class="gavetas">
+      {grupos.map((c, i) => (
+        <details class={`gaveta ${c.tema.classe}`} style={c.tema.estilo} id={c.slug} data-grupo open={i === 0}>
+          <summary>
+            <svg class="gv-d" viewBox="0 0 24 24" aria-hidden="true" set:html={`${c.tema.classe.includes("escuro") ? "" : corpoBranco(c.traco)}${tracoSvg(c.traco, "var(--traco,#15171C)", "var(--pintura,#4051B5)")}`} />
+            <h2>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
+            <span class="etq">{c.lista.length} {c.lista.length === 1 ? "guia" : "guias"}</span>
+            <span class="cruz" aria-hidden="true"></span>
+          </summary>
+          <div class="gv-in"><ListaGuias lista={c.lista} jeito="linhas" /></div>
+        </details>
+      ))}
+    </div>
     <p class="nada" hidden>Ainda não temos esse guia. Os próximos estão sendo conferidos na fonte.</p>
+    <p class="conf">Última conferência nas fontes em <time class="num" datetime={conferido}>{dataBR(conferido)}</time>. A data de cada guia está no topo dele.</p>
   </div>
   <script>
+    import { gsap } from "gsap";
     const campo = document.getElementById("filtro") as HTMLInputElement;
     const itens = [...document.querySelectorAll<HTMLElement>(".lg li")];
+    const gavetas = [...document.querySelectorAll<HTMLDetailsElement>("[data-grupo]")];
     const nada = document.querySelector<HTMLElement>(".nada")!;
-    const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const anda = new Map<HTMLDetailsElement, gsap.core.Tween>();
+    const para = (g: HTMLDetailsElement) => { anda.get(g)?.kill(); anda.delete(g); gsap.set(g.querySelector(".gv-in"), { clearProps: "height,overflow" }); g.classList.toggle("fecha", false); };
+
+    // com filtro, toda gaveta que tem guia pra mostrar fica aberta; sem filtro, volta tudo como a pessoa tinha deixado
+    let antes: boolean[] | null = null;
     const filtrar = () => {
       const termos = norm(campo.value).split(/\s+/).filter(Boolean);
       let n = 0;
       itens.forEach((li) => { const ok = termos.every((t) => li.dataset.busca!.includes(t)); li.hidden = !ok; if (ok) n++; });
       nada.hidden = n > 0;
-      // grupo sem nenhum guia que bate com o filtro some inteiro, com o título
-      document.querySelectorAll<HTMLElement>("[data-grupo]").forEach((g) => { g.hidden = !g.querySelector(".lg li:not([hidden])"); });
+      if (termos.length && !antes) antes = gavetas.map((g) => g.open);
+      gavetas.forEach((g, i) => {
+        para(g);
+        g.hidden = !g.querySelector(".lg li:not([hidden])");
+        if (termos.length) g.open = !g.hidden; else if (antes) g.open = antes[i];
+      });
+      if (!termos.length) antes = null;
     };
     const q = new URLSearchParams(location.search).get("q");
     if (q) campo.value = q;
     campo.addEventListener("input", filtrar);
-    filtrar();
+    if (campo.value) filtrar();
+
+    // a gaveta desliza: abre e fecha na altura do que tem dentro. Clicar no meio do caminho volta de onde parou.
+    gavetas.forEach((g) => {
+      const dentro = g.querySelector<HTMLElement>(".gv-in")!;
+      g.querySelector("summary")!.addEventListener("click", (e) => {
+        if (calmo.matches) return;
+        e.preventDefault();
+        const abrir = !g.open || g.classList.contains("fecha");
+        const de = g.open ? dentro.offsetHeight : 0;
+        anda.get(g)?.kill();
+        g.open = true;
+        g.classList.toggle("fecha", !abrir);
+        gsap.set(dentro, { overflow: "hidden", height: "auto" });
+        const cheia = dentro.offsetHeight;
+        anda.set(g, gsap.fromTo(dentro, { height: de }, { height: abrir ? cheia : 0, duration: Math.min(0.5, 0.28 + cheia / 6000), ease: "power3.inOut",
+          onComplete: () => { if (!abrir) g.open = false; para(g); } }));
+      });
+    });
+
+    // /guias#casa abre a gaveta da casa
+    const doEndereco = () => {
+      const g = gavetas.find((x) => x.id === decodeURIComponent(location.hash.slice(1)));
+      if (!g) return;
+      para(g);
+      g.open = true;
+      g.scrollIntoView();
+    };
+    window.addEventListener("hashchange", doEndereco);
+    if (location.hash) doEndereco();
   </script>
 </Base>
 <style>
-.topo-g{padding-top:56px;padding-bottom:28px}
-/* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 (escolha dela em
-   05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
-h1{font-size:clamp(40px,6vw,60px);font-weight:600;letter-spacing:-.02em;line-height:1.04}
-.sub{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:16px 0 0}
-/* busca e atalhos dos momentos: components/FaixaFiltro.astro, o mesmo dos Prazos */
-/* o primeiro momento ganha o mesmo respiro dos chips que os Prazos têm (antes ficava a 30 px dos chips); entre um
-   momento e outro, 80 px, a medida do DESIGN.md (item 11 da prancha da revisão geral, 05/12/2026; eram 64) */
-.grupos{display:flex;flex-direction:column;gap:80px;padding-top:28px;padding-bottom:32px}
-.grupo{scroll-margin-top:16px}
-.grupo[hidden]{display:none}
-/* a contagem fica colada no nome do momento, não na ponta oposta a uns 800 px dele (item 2 do checklist, 04/12/2026);
-   sem a linha embaixo, que separava seção de seção onde o espaço já separa (21/12/2026) */
-.g-cab{display:grid;grid-template-columns:60px auto minmax(max-content,1fr);gap:14px;align-items:center;margin-bottom:18px}
-.g-q{width:60px;height:60px;border-radius:16px}
-/* o desenho da categoria a 48 px, na versão pequena (traço grosso, sem grão): a 47 px com o traço do desenho grande
-   ele ficava com 1 px e quase sumia (item 39 da prancha dos ícones, 05/12/2026, DECISOES.md parte 69) */
-.g-q :global(svg){width:48px;height:48px}
-.g-cab h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1}
-.g-num{font-size:15px;font-weight:600;color:var(--fraco);white-space:nowrap;padding-top:.2em}
+.topo-g{padding-top:56px}
+h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1.04}
+.sub{color:var(--tinta-2);font-size:clamp(17px,1.6vw,19px);line-height:1.55;margin:16px 0 0}
+.gavetas{margin-top:34px}
+/* cada gaveta entra 28 px por cima da de cima; a primeira e a última são as que estão à vista (o filtro esconde o resto) */
+.gaveta{position:relative;margin-top:-28px;padding:0 30px;border-radius:28px 28px 0 0;scroll-margin-top:16px}
+.gaveta[hidden]{display:none}
+.gaveta:nth-child(1 of :not([hidden])){margin-top:0}
+.gaveta:nth-last-child(1 of :not([hidden])){border-radius:28px}
+summary{display:flex;align-items:center;gap:18px;min-height:122px;padding:14px 0 42px;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.gaveta:nth-last-child(1 of :not([hidden])) summary{min-height:94px;padding-bottom:14px}
+summary:focus-visible{outline-color:currentColor;outline-offset:-10px;border-radius:24px}
+.gaveta h2{font-size:31px;line-height:1.05;letter-spacing:-.022em!important}
+summary:hover h2{text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:.14em}
+summary .etq{margin-left:auto}
+.gv-d{flex:none;width:54px;height:54px;overflow:visible}
+.gv-in{margin-top:-14px}
+.gv-in::after{content:"";display:block;height:58px}
+.gaveta:nth-last-child(1 of :not([hidden])) .gv-in{margin-top:0}
+.gaveta:nth-last-child(1 of :not([hidden])) .gv-in::after{height:30px}
+.gaveta.fecha .cruz::after{transform:rotate(90deg)!important}
 .nada{color:var(--fraco);font-size:17px;margin-top:24px}
+.conf{margin:22px 0 0;font-size:15px;color:var(--fraco)}
+@media (max-width:640px){
+  .topo-g{padding-top:26px}
+  .sub{margin-top:12px}
+  .gavetas{margin-top:22px}
+  .gaveta{padding:0 16px}
+  summary{gap:10px;min-height:94px;padding:10px 0 38px}
+  .gaveta:nth-last-child(1 of :not([hidden])) summary{min-height:68px;padding-bottom:10px}
+  .gaveta h2{font-size:19px;line-height:1.15;letter-spacing:-.018em!important}
+  .gv-d{width:34px;height:34px}
+  .gv-in{margin-top:-12px}
+  .gv-in::after{height:46px}
+  .gaveta:nth-last-child(1 of :not([hidden])) .gv-in::after{height:18px}
+}
+@media (max-width:349px){summary{gap:8px}.gaveta h2{font-size:17px}.gv-d{width:30px;height:30px}}
+@media print{.gaveta,.gaveta:nth-child(n){margin:0 0 12pt;padding:0;border-radius:0}.gaveta h2{font-size:16pt}.gv-in::after{content:none}}
 </style>
