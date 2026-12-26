@@ -1655,6 +1655,8 @@ Aprovados os oito detalhes da parte 142, ela pediu o mesmo pras outras páginas 
 
 **O celular com os três avisos foi pro fim da página do app**, logo antes de "Sem conta e sem nuvem" ("rola deixar no final da pagina entao?"). Ele se monta quando a pessoa chega nele.
 
+**O botão do fim do guia virou bloco** ("esse botao ali de como conferimos ta solto demais", no mesmo dia). "O que ainda não conferimos" e "Como a gente confere cada guia" são agora dois blocos lado a lado, da mesma altura. No celular e no tablet em pé, um embaixo do outro.
+
 **Onde não entra gente nem desenho:** nos quatro guias de Morte e luto os blocos ficam nos cinzas, os passos vão sem desenho e o rodapé vai sem a pessoa.
 
 **Como o passo ganha desenho.** O título do passo decide, por uma lista de palavras (`site/src/data/desenhoDoPasso.ts`). Sem palavra certa, o passo fica sem desenho. O mesmo desenho aparece no máximo três vezes por guia e nunca em dois passos seguidos. Dos 1.516 passos, 591 levam desenho. Guia novo entra nessa conta sozinho.

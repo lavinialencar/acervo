@@ -237,12 +237,30 @@
    deixavam 136 px (22/12/2026) */
 .pe-guia{margin-top:80px;display:grid;gap:28px}
 .nv h2,.rel h2{font-size:18px;letter-spacing:-.01em;margin-bottom:10px}
-/* botão nunca sozinho numa linha com o lado direito vazio (pedido dela, 22/12/2026): no computador ele fica à direita,
-   na altura do título do bloco (centro com centro); a lista ocupa a coluna da esquerda. No celular, embaixo da lista */
-.nv{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:start}
-.nv h2{grid-column:1;grid-row:1}
-.nv ul{grid-column:1;grid-row:2}
-.nv-bt{grid-column:2;grid-row:1/span 2;align-self:start;margin-top:-12px}
+/* dois blocos da mesma altura: a lista e, do lado, o caminho pra Como conferimos, que é o bloco inteiro. O botão
+   sozinho no canto da direita ficava solto, sem nada embaixo nem em volta (pedido dela, 25/12/2026) */
+.nv{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:14px}
+.nv-l{background:var(--fosco);border-radius:var(--raio-bloco-cor);padding:28px 32px 30px}
+.nv-ir{position:relative;overflow:hidden;min-height:196px;border-radius:var(--raio-bloco-cor);padding:26px 28px;background:var(--bloco-lilas-claro);color:var(--no-escuro);text-decoration:none;transition:background .2s}
+.nv-ir:hover{background:var(--bloco-claro)}
+.nv-ir span{display:block;max-width:9.5em;font:700 22px/1.16 var(--ft);letter-spacing:-.02em}
+/* a lupa cresce com o bloco: ao lado de uma lista comprida, a de 84 sumia no canto */
+.nv-ir{container-type:size}
+.nv-ir svg{position:absolute;right:22px;bottom:18px;width:84px;width:clamp(84px,34cqh,168px);height:auto;aspect-ratio:1}
+/* mais de 12 itens (o IPVA tem 19, um por estado): lista em duas colunas e o caminho embaixo, na largura toda */
+@media (min-width:900px){.nv-muita ul{columns:2;column-gap:44px}.nv-muita li{break-inside:avoid}}
+@media (max-width:899px){
+  .nv{grid-template-columns:minmax(0,1fr);gap:10px}
+  .nv-ir{container-type:normal;min-height:104px;padding-block:22px;padding-right:110px;display:grid;align-items:center}
+  .nv-ir span{max-width:none;text-wrap:balance}
+  .nv-ir svg{bottom:auto;top:calc(50% - 34px);width:68px}
+}
+@media (min-width:900px){
+  .nv-muita{grid-template-columns:minmax(0,1fr);gap:10px}
+  .nv-muita .nv-ir{container-type:normal;min-height:112px;padding-block:22px;display:grid;align-items:center}
+  .nv-muita .nv-ir span{max-width:none}
+  .nv-muita .nv-ir svg{bottom:auto;top:calc(50% - 38px);width:76px}
+}
 /* fim do guia na largura toda da página (pedido dela, 01/12/2026: "por que isso não vai até o final da página?") */
 .nv ul{margin:0;padding-left:20px;color:var(--fraco);font-size:15.5px}
 .nv li::marker{color:var(--no)}
@@ -314,12 +332,15 @@
   .abre h1{font-size:clamp(34px,10vw,44px)}
   .corpo > section,.corpo > aside{margin-top:80px}
   .faq details p{padding-right:4px}
-  .nv{display:block}
+  .nv-l{padding:22px 20px 24px}
+  .nv-ir{padding-left:20px}
+  .nv-ir span{font-size:20px}
   .docs-cab .botao{width:100%;justify-content:center} /* no celular, como os outros botões de bloco (22/12/2026) */
-  .nv-bt{width:100%;justify-content:center;margin-top:16px} /* sem a seta, o texto no meio, como os botões do topo (22/12/2026) */
   .rel ul{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
+  .nv{display:block}
+  .nv-l{background:none;padding:0}
   .sumario,.calc{display:none!important}
   .corpo > section,.corpo > aside{margin-top:28px;break-inside:avoid-page}
   .faq details{display:block}

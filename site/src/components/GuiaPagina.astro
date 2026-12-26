@@ -5,6 +5,7 @@
 import { iconeSvg, traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import ArteDoTema from "./ArteDoTema.astro";
+import ObjetoNoBloco from "./ObjetoNoBloco.astro";
 import BlocoApp from "./BlocoApp.astro";
 import ChamadaDireito from "./ChamadaDireito.astro";
 import Passo from "./Passo.astro";
@@ -276,11 +277,13 @@ const dados = [
 
       <footer class="pe-guia">
         {g.naoVerificado && g.naoVerificado.length > 0 && (
-          <div class="nv">
-            <h2>O que ainda não conferimos</h2>
-            <ul>{g.naoVerificado.map((x) => <li>{x}</li>)}</ul>
-            {/* botão pequeno, igual ao da home, não link solto (item 15 do checklist); sem seta desde 21/12/2026, parte 102 */}
-            <a class="botao nv-bt" href="/como-fazemos">Como a gente confere cada guia</a>
+          <div class:list={["nv", g.naoVerificado.length > 12 && "nv-muita"]}>
+            <div class="nv-l">
+              <h2>O que ainda não conferimos</h2>
+              <ul>{g.naoVerificado.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            {/* o botão virou o bloco do lado, da altura da lista: sozinho no canto ele ficava solto (pedido dela, 25/12/2026) */}
+            <a class="nv-ir nao-imprime" href="/como-fazemos"><span>Como a gente confere cada guia</span><ObjetoNoBloco nome="lupa" /></a>
           </div>
         )}
         <p class="lic">Guia gratuito do Acervo, publicado em {dataBR(g.publicadoEm)}. Pode copiar, imprimir e adaptar, citando o Acervo e mantendo a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-BR" rel="license">CC BY-SA 4.0</a>. A&nbsp;versão atualizada mora em <span class="lic-url">{url.replace("https://", "").replace(/\/$/, "").split("/").map((parte, i, partes) => <>{parte}{i < partes.length - 1 && <>/<wbr /></>}</>)}.</span></p>
