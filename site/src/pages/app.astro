@@ -21,12 +21,11 @@ import TelaCentral from "../components/TelaCentral.astro";
 import { APP_WEB_URL, APP_EM_BREVE } from "../data/config";
 import { guias as guiasApp } from "../../../app/src/data/guias";
 import Cena from "../components/Cena.astro";
-import { cadeadoSvg, corpoBranco, tracoSvg } from "../data/icones";
-import type { NomeTraco } from "../data/tracos";
+import ObjetoNoBloco from "../components/ObjetoNoBloco.astro";
+import { cadeadoSvg } from "../data/icones";
 
 const REPO = "https://github.com/lavinialencar/acervo";
 const nApp = guiasApp.length;
-const desenho = (n: NomeTraco) => corpoBranco(n) + tracoSvg(n, "#15171C", "#4051B5");
 // Os passos do app com o link da fonte (04/12/2026): o app só mostra "Abrir a fonte oficial" quando o passo tem
 // endereço, e nem todos têm, então a página diz quantos, contados no build.
 const passosApp = guiasApp.flatMap((g) => g.passos);
@@ -92,12 +91,12 @@ const avisos = [
         <span class="lq-n">CNH</span>
         <b class="lq-t num">15 dias</b>
         <span class="lq-d num">vence em 15/01/2027</span>
-        <svg viewBox="0 0 24 24" set:html={desenho("identidade")} />
+        <ObjetoNoBloco nome="identidade" class="lq-d2" />
       </div>
       <div class="lq lq-c" aria-hidden="true">
         <span class="lq-n">Documentos</span>
         <span class="etq">6 guardados</span>
-        <svg viewBox="0 0 24 24" set:html={desenho("arquivo")} />
+        <ObjetoNoBloco nome="arquivo" class="lq-d2" />
       </div>
     </div>
   </section>
@@ -309,10 +308,9 @@ const avisos = [
 .lq-b{right:calc(50% + 138px);background:var(--bloco-claro);transform:translateX(calc((1 - var(--q,1)) * 210px)) rotate(calc(var(--q,1) * -7deg))}
 .lq-c{left:calc(50% + 138px);align-items:flex-end;background:var(--bloco-medio);transform:translateX(calc((1 - var(--q,1)) * -210px)) rotate(calc(var(--q,1) * 7deg))}
 .lq-c .etq{margin-top:12px}
-.lq svg{overflow:visible}
-.lq-b > svg,.lq-c > svg{position:absolute;bottom:24px;width:122px;height:122px}
-.lq-b > svg{left:26px}
-.lq-c > svg{right:24px;width:132px;height:132px}
+.lq-b :global(.lq-d2),.lq-c :global(.lq-d2){position:absolute;bottom:24px;width:122px;height:122px}
+.lq-b :global(.lq-d2){left:26px}
+.lq-c :global(.lq-d2){right:24px;width:132px;height:132px}
 .no-fim{margin-top:120px}
 .no-fim .palco{margin-top:0}
 .no-fim + .fecho{margin-top:88px}
@@ -491,7 +489,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .lq-n{font-size:20px}
   .lq-d{font-size:14.5px}
   .lq-b .lq-d{font-size:13px}
-  .lq-b > svg,.lq-c > svg{width:96px;height:96px;bottom:20px}
+  .lq-b :global(.lq-d2),.lq-c :global(.lq-d2){width:96px;height:96px;bottom:20px}
   /* celular e tablet: sem fio, os dois primeiros avisos em cima do celular, o terceiro sai */
   .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
   .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:360px;margin:0}
@@ -513,9 +511,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .lq :global(.lq-cena){width:196px}
   .lq-c{align-items:flex-start}
   .lq-c .etq{margin:8px 0 0 -3px}
-  .lq-b > svg,.lq-c > svg{width:74px;height:74px;bottom:14px}
-  .lq-b > svg{left:18px}
-  .lq-c > svg{right:14px}
+  .lq-b :global(.lq-d2),.lq-c :global(.lq-d2){width:74px;height:74px;bottom:14px}
+  .lq-b :global(.lq-d2){left:18px}
+  .lq-c :global(.lq-d2){right:14px}
 }
 @media (max-width:374px){.lq-a .lq-t{font-size:40px}.lq :global(.lq-cena){width:158px}}
 @media (max-width:899px){

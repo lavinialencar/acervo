@@ -43,6 +43,9 @@ const REGRAS: [RegExp, NomeTraco][] = [
 
 const MAXIMO = 3;
 
+/** O desenho de um título solto, pela mesma regra (a lista de O que mudou usa). */
+export const desenhoPeloTitulo = (t: string): NomeTraco | undefined => (NUNCA.test(t) ? undefined : REGRAS.find(([r]) => r.test(t))?.[1]);
+
 export const desenhosDosPassos = (categoria: string, titulos: string[]): (NomeTraco | null)[] => {
   if (categoria === "perda-e-luto") return titulos.map(() => null);
   const vezes = new Map<NomeTraco, number>();

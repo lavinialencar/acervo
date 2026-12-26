@@ -1,0 +1,9 @@
+---
+// Um objeto dos desenhos em cima de um bloco de cor: o corpo em branco por baixo, o traço em tinta e a parte pintada em azul
+// (parte 143). Decorativo: o texto ao lado já diz do que se trata.
+import { corpoBranco, tracoSvg } from "../data/icones";
+import type { NomeTraco } from "../data/tracos";
+interface Props { nome: NomeTraco; class?: string }
+const { nome, class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="overflow:visible" set:html={corpoBranco(nome) + tracoSvg(nome, "#15171C", "#4051B5")} />

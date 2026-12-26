@@ -138,7 +138,7 @@ const dados = [
   },
 ];
 ---
-<Base titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
+<Base pessoa={g.categoria !== "perda-e-luto"} titulo={comMarca(g.tituloSeo)} descricao={g.descricao} caminho={caminho} tipo="article" dados={dados} imagem={`/og/${g.slug}.png`} markdown={`/guias/${g.slug}.md`}>
   <article class="guia" data-guia={g.slug}>
     <header class="miolo abre">
       <div class={`abre-cor ${tema.classe}`} style={tema.estilo}>
