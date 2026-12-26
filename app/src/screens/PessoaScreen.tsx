@@ -281,6 +281,7 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
                 numero={doses.length}
                 conta={doses.length === 0 && temCarteira ? 'carteira' : contar(doses.length, 'dose', 'doses', 'nenhuma')}
                 nome="Vacinas"
+                falado={doses.length === 0 && temCarteira ? 'carteira guardada' : undefined}
                 aoTocar={() => navigation.navigate('Vacinas', { id })}
               />,
               <BlocoDeNumero

@@ -20,6 +20,7 @@ export function BlocoDeNumero({
   numero,
   conta,
   nome,
+  falado,
   altura = 132,
   pe,
   larguraDoPe,
@@ -31,6 +32,8 @@ export function BlocoDeNumero({
   // O número por extenso: "3 correndo", "1 guia".
   conta: string;
   nome: string;
+  // O que o leitor de tela diz, quando o número sozinho enganaria.
+  falado?: string;
   altura?: number;
   // No lugar da etiqueta, quando o próprio desenho já conta (os rostos dos perfis).
   pe?: React.ReactNode;
@@ -45,7 +48,7 @@ export function BlocoDeNumero({
   return (
     <Bloco
       fundo={fundo}
-      rotulo={`${nome}: ${numero}`}
+      rotulo={`${nome}: ${falado ?? numero}`}
       aoTocar={aoTocar}
       style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
     >
