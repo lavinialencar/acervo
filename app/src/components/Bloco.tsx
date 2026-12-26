@@ -79,9 +79,11 @@ export function Grade({ colunas, vao, children }: { colunas: number; vao: number
     <View style={{ gap: vao }}>
       {fileiras.map((fileira, f) => (
         <View key={f} style={[estilos.fileira, { gap: vao }]}>
-          {fileira}
-          {Array.from({ length: colunas - fileira.length }, (_, i) => (
-            <View key={`vaga${i}`} style={estilos.vaga} />
+          {/* Cada um na sua vaga: soltos na fileira, o bloco com mais respiro por dentro saía mais largo. */}
+          {Array.from({ length: colunas }, (_, i) => (
+            <View key={i} style={estilos.vaga}>
+              {fileira[i]}
+            </View>
           ))}
         </View>
       ))}

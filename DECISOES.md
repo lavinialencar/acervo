@@ -1703,6 +1703,7 @@ A segunda metade do "Sobe todas" da parte 143: as propostas 17 a 22, dentro do a
 - Ao importar uma cópia sem prazo, o app dizia "Entraram nenhum prazo e 1 documento". Agora diz só o que veio.
 - O cartão de quem é a tela de Vacinas era 8 px mais estreito que os blocos de baixo.
 - Palavra composta que não cabia na coluna ("salário-maternidade" a 320 px) partia no meio de uma sílaba. Agora parte no hífen.
+- Na grade, o bloco com mais respiro por dentro saía mais largo que o vizinho. Em Pessoas e pets, o "Adicionar" ficava uns 30 px mais estreito que o do lado. Agora toda coluna tem a mesma largura.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
