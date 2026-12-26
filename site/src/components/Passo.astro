@@ -3,12 +3,15 @@
 // marcador numerado, título, prazo com o selo, texto, o que levar, onde fazer e a fonte lida com a data.
 // `an` (só no trecho da home, pedido dela em 04/12/2026: "nao era pra ser tipo uma marcador do porque confiar?"):
 // contorna o selo, a fonte e a data e prende neles o marcador numerado das notas. Sem `an`, o HTML é o da página do guia.
+// `desenho` (só na página do guia, parte 143): o desenho no canto do bloco de cor, tirado do título por
+// data/desenhoDoPasso.ts; sem desenho certo, o passo fica sem nenhum. O traço mora num <symbol> da página (GuiaPagina).
 import { rotuloPrazo, dataBR, type PassoResolvido } from "../data/tipos";
 import { realce } from "../lib/realce";
+import type { NomeTraco } from "../data/tracos";
 import "../styles/passo.css";
 
-interface Props { p: PassoResolvido; n: number; an?: { selo: number; fonte: number; data: number } }
-const { p, n, an } = Astro.props;
+interface Props { p: PassoResolvido; n: number; desenho?: NomeTraco | null; an?: { selo: number; fonte: number; data: number } }
+const { p, n, an, desenho } = Astro.props;
 // "Onde fazer" com link: a seta vem colada na última palavra, no fluxo do texto, e desce junto com ela quando o
 // rótulo quebra (04/12/2026, revisão das páginas: a seta ia pro canto oposto ou encolhia até virar um ponto)
 // O par final desce junto quando cabe (08/12/2026, DECISOES parte 82): com só a última palavra presa à seta, endereço
@@ -21,7 +24,8 @@ const corte = penult >= 0 && ondeNome.length - penult - 1 <= 32 ? penult : ult;
 const ondeIni = corte >= 0 ? ondeNome.slice(0, corte + 1) : "";
 const ondeFim = (corte >= 0 ? ondeNome.slice(corte + 1) : ondeNome).replace(/ /g, "\u00a0");
 ---
-<li class="passo">
+<li class:list={["passo", desenho && "com-desenho"]}>
+  {desenho && <svg class="p-des nao-imprime" viewBox="0 0 24 24" aria-hidden="true"><use href={`#pd-${desenho}`} /></svg>}
   <span class="bola marcador" aria-hidden="true">{n}</span>
   <div class="p-corpo">
     <div class="p-cab">

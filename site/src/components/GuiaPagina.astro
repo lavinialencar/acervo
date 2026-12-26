@@ -8,6 +8,8 @@ import ArteDoTema from "./ArteDoTema.astro";
 import BlocoApp from "./BlocoApp.astro";
 import ChamadaDireito from "./ChamadaDireito.astro";
 import Passo from "./Passo.astro";
+import { desenhosDosPassos } from "../data/desenhoDoPasso";
+import { corpoBranco, tracoSvg } from "../data/icones";
 import { temaDe } from "../data/arteDosBlocos";
 import { categoriaPorSlug } from "../data/categorias";
 import { resolverPasso, rotuloPrazo, dataBR, type GuiaSite } from "../data/tipos";
@@ -28,6 +30,9 @@ const calcula = !!g.linha?.marcos.some((m) => m.dias || m.meses);
 const caminho = `/guias/${g.slug}`;
 const url = new URL(caminho, Astro.site).toString();
 const secoes = g.secoes.map((s) => ({ ...s, resolvidos: s.passos.map((p) => resolverPasso(g, p)) }));
+// o desenho de cada passo, na ordem da página; cada traço entra uma vez só, num <symbol> (parte 143)
+const desenhoDe = desenhosDosPassos(g.categoria, secoes.flatMap((s) => s.resolvidos.map((p) => p.titulo)));
+const simbolosDosPassos = [...new Set(desenhoDe)].filter((d) => d !== null).map((d) => `<symbol id="pd-${d}" viewBox="0 0 24 24">${corpoBranco(d)}${tracoSvg(d, "#15171C", "#4051B5")}</symbol>`).join("");
 let n = 0;
 // Sumário na barra (escolha dela em 23/12/2026, estrutura 4 da prancha do sumário; DECISOES.md parte 127): cada parte do
 // guia com nome e resumo, na ordem da página. Sem resumo o build quebra, pra guia novo não sair com a linha vazia.
@@ -219,12 +224,13 @@ const dados = [
         </section>
       )}
 
+      {simbolosDosPassos && <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" set:html={simbolosDosPassos} />}
       {secoes.map((s) => (
         <section id={s.id} class="secao" aria-labelledby={`${s.id}-t`}>
           <h2 id={`${s.id}-t`}>{s.titulo}</h2>
           {s.intro && <p class="intro">{s.intro}</p>}
-          <ol class="passos" role="list">
-            {s.resolvidos.map((p) => { n += 1; return <Passo p={p} n={n} />; })}
+          <ol class={`passos em-blocos${g.categoria === "perda-e-luto" ? " luto" : ""}`} role="list">
+            {s.resolvidos.map((p) => { n += 1; return <Passo p={p} n={n} desenho={desenhoDe[n - 1]} />; })}
           </ol>
         </section>
       ))}
