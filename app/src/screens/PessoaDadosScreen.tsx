@@ -56,7 +56,6 @@ import {
   campoNoComputador,
   cor,
   fonte,
-  tituloDeTela,
   campoDeTexto,
 } from '../theme/tokens';
 

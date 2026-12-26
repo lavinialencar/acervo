@@ -6,12 +6,9 @@ import type { PendenciaRow } from '../db';
 import { diasAte } from './prazo';
 import { EstadoDoPasso, idPendenciaDoPasso, temPrazo } from './passoFeito';
 
-// O guia em cartões (DESIGN.md seção 7, M2, tela final aprovada em
-// 01/12/2026): um cartão por passo, com o prazo em número grande à esquerda,
-// "1 de 8 feitos" e o dia do evento no topo, e o passo de agora em contorno
-// azul. Só conta e texto; a tela desenha.
-
-const dd = (n: number) => String(n).padStart(2, '0');
+// As contas do guia aberto (DESIGN.md seção 7, "Guia aberto", parte 144): a
+// ordem dos passos, o prazo de cada um, o dia do evento e o passo de agora.
+// Só conta; a tela desenha.
 
 function diasDoPrazo(passo: PassoGuia): number {
   if (passo.prazoDiasAPartirDoEvento != null) return passo.prazoDiasAPartirDoEvento;
@@ -62,29 +59,6 @@ export function dataDoEvento(guia: Guia, pendencias: Pick<PendenciaRow, 'id' | '
 // "Dia 11 do bebê": quantos dias desde o evento.
 export function diasDesde(evento: Date, hoje: Date = new Date()): number {
   return -diasAte(new Date(evento.getFullYear(), evento.getMonth(), evento.getDate(), 12).toISOString(), hoje);
-}
-
-// A frase de cada cartão, embaixo do nome do passo.
-export function fraseDoPasso(
-  passo: PassoGuia,
-  estado: EstadoDoPasso,
-  pendencia: Pick<PendenciaRow, 'data_vencimento'> | undefined,
-  hoje: Date = new Date()
-): string | null {
-  if (estado === 'feito') return 'Feito';
-  if (pendencia) {
-    const v = new Date(pendencia.data_vencimento);
-    const dias = diasAte(pendencia.data_vencimento, hoje);
-    const curta = `${dd(v.getDate())}/${dd(v.getMonth() + 1)}`;
-    const longa = `${curta}/${v.getFullYear()}`;
-    if (dias < -1) return `Passou há ${-dias} dias, em ${longa}.`;
-    if (dias === -1) return `Passou ontem, em ${longa}.`;
-    if (dias === 0) return 'Vence hoje.';
-    if (dias === 1) return 'Vence amanhã.';
-    return `Até ${v.getFullYear() === hoje.getFullYear() ? curta : longa}. Faltam ${dias} dias.`;
-  }
-  const bloco = blocoDoPrazo(passo);
-  return bloco ? `Até ${bloco.numero} ${bloco.unidade} depois do evento.` : null;
 }
 
 // O passo de agora: o primeiro, na ordem do tempo, que está aberto e ainda

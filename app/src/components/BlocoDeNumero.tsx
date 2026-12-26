@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
-import { desenhoAoLado, MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
+import { desenhoAoLado, medidasDosBlocos } from '../logic/blocos';
 import { useLarguraDaTela } from '../navigation/PilhaDividida';
 import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
 import { tituloQueCabe } from '../logic/texto';
@@ -63,11 +63,6 @@ export function BlocoDeNumero({
 export function contar(n: number, um: string, varios: string, zero = 'nenhum'): string {
   return n === 0 ? zero : `${n} ${n === 1 ? um : varios}`;
 }
-
-export const estilosDosBlocos = StyleSheet.create({
-  blocos: { paddingHorizontal: MARGEM_DO_BLOCO, paddingTop: 16, gap: 10 },
-  fileira: { flexDirection: 'row', gap: 10 },
-});
 
 const estilos = StyleSheet.create({
   bloco: { flex: 1, paddingHorizontal: 13, paddingVertical: 12 },

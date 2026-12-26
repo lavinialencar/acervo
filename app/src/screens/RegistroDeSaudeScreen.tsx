@@ -67,7 +67,7 @@ import {
 } from '../logic/umaPorVez';
 import { useComputador } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
-import { campoNoComputador, cor, fonte, tituloDeTela, campoDeTexto } from '../theme/tokens';
+import { campoNoComputador, cor, fonte, campoDeTexto } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RegistroDeSaude'>;
 
