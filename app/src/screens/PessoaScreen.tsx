@@ -26,7 +26,7 @@ import { desenhoDoGuia, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } f
 import { EssencialNaTela, etiquetasDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
 import { fraseDaFicha, fraseDasVacinas, type RegistroSaude } from '../logic/saude';
 import { semViuva, tituloQueCabe } from '../logic/texto';
-import { medidasDosBlocos } from '../logic/blocos';
+import { MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
 import { dataBr, validadeNoCartao } from '../logic/validadeDocumento';
 import { useBarraLateral, useLarguraDaTela, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
@@ -175,14 +175,14 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
   }
 
   const rosto = largura < 350 ? 92 : 124;
-  const nome = tituloQueCabe(pessoa.nome, largura - 48 - (lateral ? 2 * medidas.margem : 0) - rosto - 10 - 14, largura < 350 ? 32 : pessoa.nome.length > 22 ? 30 : 42, 18);
+  const nome = tituloQueCabe(pessoa.nome, largura - 48 - (lateral ? 2 * MARGEM_DO_BLOCO : 0) - rosto - 10 - 14, largura < 350 ? 32 : pessoa.nome.length > 22 ? 30 : 42, 18);
 
   const noHistorico = historicoInteiro ? historico : historico.slice(0, HISTORICO_A_VISTA);
 
   return (
     <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo}>
       {/* O nome grande e o rosto, na cor que vem do alto da tela. */}
-      <View style={[estilos.topo, lateral && [estilos.topoSolto, { marginHorizontal: medidas.margem }], morreu && estilos.topoDeQuemMorreu]}>
+      <View style={[estilos.topo, lateral && [estilos.topoSolto, { marginHorizontal: MARGEM_DO_BLOCO }], morreu && estilos.topoDeQuemMorreu]}>
         <View style={estilos.quem}>
           <Text style={[estilos.nome, { fontSize: nome.letra, lineHeight: Math.round(nome.letra * 1.12) }]} accessibilityRole="header">
             {nome.texto}
@@ -220,7 +220,7 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
           </Grupo>
         </View>
       ) : (
-        <View style={{ paddingHorizontal: medidas.margem, paddingTop: medidas.vao }}>
+        <View style={{ paddingHorizontal: MARGEM_DO_BLOCO, paddingTop: medidas.vao }}>
           {/* Os guias do app são todos de gente: no pet saem os dois do meio. */}
           <Grade colunas={pet ? 2 : medidas.colunas} vao={medidas.vao}>
             {[
