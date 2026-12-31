@@ -1705,6 +1705,15 @@ A segunda metade do "Sobe todas" da parte 143: as propostas 17 a 22, dentro do a
 - Palavra composta que não cabia na coluna ("salário-maternidade" a 320 px) partia no meio de uma sílaba. Agora parte no hífen.
 - Na grade, o bloco com mais respiro por dentro saía mais largo que o vizinho. Em Pessoas e pets, o "Adicionar" ficava uns 30 px mais estreito que o do lado. Agora toda coluna tem a mesma largura.
 
+## 31/12/2026, parte 145: robô disfarçado de navegador sai da contagem de visitas
+
+Pedido dela: "Conserta e publica". Em 24/12 o contador marcou 940 chegadas diretas em 132 páginas, com cara de varredura do site inteiro. A regra da parte 71 só barrava robô pelo nome; quem copia o nome de um Chrome passava.
+
+- **Regra nova:** quem se diz Chrome 76 ou mais (Edge e Samsung juntos), Firefox 90 ou mais ou Safari 16.4 ou mais, e não manda o cabeçalho `Sec-Fetch-Mode`, não conta. Versões lidas nos dados de compatibilidade da MDN em 31/12/2026.
+- **Na dúvida, é gente:** navegador mais antigo e app do iPhone que não diz a versão do Safari continuam contando.
+- **Limite:** robô que copia também o cabeçalho, ou que abre um navegador de verdade, ainda passa. Não limpa o que já foi contado: comparar visitas só de 01/01/2027 em diante.
+- **Privacidade igual:** nada novo é guardado, o cabeçalho é lido na hora e descartado.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
