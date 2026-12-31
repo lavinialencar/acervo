@@ -224,6 +224,21 @@ export function tipoNoQuadro(tipo: string): string {
     .replace(/ (de|do|da) (?=\S+$)/, ' $1\u00a0');
 }
 
+// A linha de cima do cartão (parte 155): de quem é. O tipo só entra quando o nome escrito não
+// diz qual documento é: "Bia" em cima de "Certidão de nascimento", mas "Bia, certidão de
+// nascimento" em cima de "Papel do cartório".
+export function apoioDoCartao(nome: string, tipo: string | null | undefined, dono: string): string {
+  if (!tipo || tipo === 'Outro') return dono;
+  const curto = tipo.replace(/\s*\([^()]*\)$/, '');
+  const palavras = (t: string) => semAcento(t).split(/[^a-z0-9]+/).filter((p) => p && !['de', 'do', 'da'].includes(p));
+  const doNome = palavras(nome);
+  // "RG ou CIN": qualquer um dos dois já diz.
+  const jaDiz = curto.split(' ou ').some((t) => palavras(t).every((p) => doNome.includes(p)));
+  if (jaDiz) return dono;
+  // Sigla fica como é; o resto entra no meio da frase em minúscula.
+  return `${dono}, ${/^\p{Lu}{2}/u.test(curto) ? curto : curto[0].toLowerCase() + curto.slice(1)}`;
+}
+
 // Busca do Acervo nos prazos abertos: pelo começo de cada palavra do título e
 // da fonte, sem acento, como a busca de documentos.
 export function buscarPrazos<T extends Pick<PendenciaRow, 'id' | 'titulo' | 'descricao'>>(pendencias: T[], texto: string): T[] {
