@@ -1829,7 +1829,8 @@ A autora aprovou o site e fez um pedido: "eu só acho que tem muito elemento azu
 | O app | 24,5% | 9,1% | 36,1% | 14,7% |
 
 5. **Morte e luto** usa o mesmo `fosco` nos passos e nos cartões. O topo cinza, sem gente, não mudou.
-6. **Conferido:** 45 testes de unidade; os blocos medidos em 320, 360, 375, 390, 430, 768, 1024, 1280 e 1440 px (nada rola pro lado, contraste, palavra sozinha, texto em cima de desenho); cliques e toques de verdade em 390 e 1280.
+6. **Todos os guias, Prazos e Sobre** ficam sem nenhum bloco azul grande: ali quem chama é o título de duas cores e os desenhos.
+7. **Conferido:** 45 testes de unidade; os blocos medidos em 320, 360, 375, 390, 430, 768, 1024, 1280 e 1440 px (nada rola pro lado, contraste, palavra sozinha, texto em cima de desenho); cliques e toques de verdade em 390 e 1280.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
