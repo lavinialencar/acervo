@@ -35,6 +35,7 @@ import { BarraLateral } from './BarraLateral';
 import { SoNaFrente } from './SoNaFrente';
 import { GuardaRolagem } from './GuardaRolagem';
 import { LARGURA_MAXIMA_CONTEUDO } from '../logic/computador';
+import { COR_DO_FORMULARIO } from '../logic/cores';
 import { cor, fonte } from '../theme/tokens';
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -126,12 +127,12 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaAcervo.Screen name="MarcarEvento" component={MarcarEventoScreen} />
       <PilhaAcervo.Screen name="Pessoas" component={PessoasScreen} />
-      <PilhaAcervo.Screen name="Pessoa" component={PessoaScreen} options={cabecalhoEm(cor.blocoCeu)} />
-      <PilhaAcervo.Screen name="PessoaDados" component={PessoaDadosScreen} options={cabecalhoEm(cor.blocoMedio)} />
+      <PilhaAcervo.Screen name="Pessoa" component={PessoaScreen} />
+      <PilhaAcervo.Screen name="PessoaDados" component={PessoaDadosScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaAcervo.Screen name="Falecimento" component={FalecimentoScreen} />
       <PilhaAcervo.Screen name="Vacinas" component={VacinasScreen} />
       <PilhaAcervo.Screen name="FichaDeSaude" component={FichaDeSaudeScreen} />
-      <PilhaAcervo.Screen name="RegistroDeSaude" component={RegistroDeSaudeScreen} options={cabecalhoEm(cor.blocoMedio)} />
+      <PilhaAcervo.Screen name="RegistroDeSaude" component={RegistroDeSaudeScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaAcervo.Screen name="LerCarteira" component={LerCarteiraScreen} />
       <PilhaAcervo.Screen name="ResumoDeSaude" component={ResumoDeSaudeScreen} />
     </Navegador>

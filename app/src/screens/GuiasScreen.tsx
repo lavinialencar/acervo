@@ -6,7 +6,7 @@ import { ArteDoAssunto } from '../components/ArteDoAssunto';
 import { Bloco, Etiqueta, tituloDoBloco } from '../components/Bloco';
 import { desenhoDoGuia } from '../logic/acervo';
 import { desenhoAoLado, MARGEM_DO_BLOCO, medidasDosBlocos, type MedidasDosBlocos } from '../logic/blocos';
-import { corDoGuia, corNaLista, ehEscura, textoSobre, type CorDeBloco } from '../logic/cores';
+import { corDoGuia, ehEscura, textoSobre, type FundoDeBloco } from '../logic/cores';
 import type { Guia } from '../types/modelo';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useLarguraDaTela, usePainelDaLista } from '../navigation/PilhaDividida';
@@ -168,10 +168,11 @@ type PropsDoBloco = { guia: Guia; medidas: MedidasDosBlocos; aberto?: boolean; a
 const passosEscritos = (g: Guia) => `${g.passos.length} ${g.passos.length === 1 ? 'passo' : 'passos'}`;
 
 // O primeiro da lista, que na busca é o que mais bate: azul, com quem mora no assunto.
-// Luto fica no cinza, com a flor, sem gente.
+// Luto fica no cinza, com a flor, sem gente. No computador, com um guia aberto ao lado, o
+// azul é o do prazo dele, e aqui o primeiro fica neutro.
 function GuiaGrande({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
   const largo = medidas.colunas === 3;
-  const fundo: CorDeBloco = corDoGuia(guia.id) === 'blocoCinza' ? 'blocoCinza' : 'no';
+  const fundo: FundoDeBloco = corDoGuia(guia.id) === 'blocoCinza' ? 'blocoCinza' : aberto === undefined ? 'no' : 'fosco';
   const altura = largo ? medidas.altura : Math.round(medidas.altura * 0.82);
   const { texto, letra } = tituloQueCabe(hifenQueNaoQuebra(guia.titulo), (medidas.largura - 40) * 0.54, largo ? 36 : guia.titulo.length > 34 ? 20 : 25);
   return (
@@ -198,7 +199,7 @@ function BlocoDoGuia({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
   const { texto, letra } = tituloQueCabe(hifenQueNaoQuebra(guia.titulo), medidas.coluna - (largo ? 40 : 32), guia.titulo.length > 40 ? 16 : 18);
   return (
     <Bloco
-      fundo={corNaLista(guia.id)}
+      fundo={corDoGuia(guia.id) === 'blocoCinza' ? 'blocoCinza' : 'fosco'}
       rotulo={`${guia.titulo}, ${passos}`}
       aberto={aberto}
       aoTocar={aoTocar}
@@ -219,7 +220,7 @@ function BlocoDoGuia({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  // Busca branca em pílula (parte 142) e a lista em blocos de cor (parte 144).
+  // Busca branca em pílula (parte 142) e a lista em blocos, só o primeiro de cor (parte 153).
   busca: { marginBottom: 8, ...campoDeBusca },
   fileira: { flexDirection: 'row' },
   vaga: { flex: 1 },
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
   vazioTopo: { alignItems: 'flex-start', gap: 4 },
   vazioTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta },
   vazioTexto: { fontSize: 13, color: cor.fraco, fontFamily: fonte.regular },
-  sugestao: { borderRadius: raio.blocoCor, backgroundColor: cor.blocoLilasClaro, padding: 16, gap: 2, marginHorizontal: MARGEM_DO_BLOCO - 24 },
+  sugestao: { borderRadius: raio.blocoCor, backgroundColor: cor.fosco, padding: 16, gap: 2, marginHorizontal: MARGEM_DO_BLOCO - 24 },
   sugestaoTitulo: { fontSize: 15, fontFamily: fonte.negrito, color: cor.noEscuro, lineHeight: 20 },
   sugestaoResumo: { fontSize: 12.5, color: cor.fraco, lineHeight: 18 },
   pedir: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 4 },

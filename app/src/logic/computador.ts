@@ -61,9 +61,8 @@ export function ehLista(nome: string): boolean {
   return LISTAS.has(nome);
 }
 
-// As listas em blocos (24/12/2026, parte 139): sem nada aberto ocupam o espaço
-// todo ao lado da barra, como na imagem que ela escolheu, e ninguém abre o primeiro
-// item sozinho. Tocar num bloco divide a tela; o voltar do item devolve ela inteira.
+// As telas que ocupam o espaço todo ao lado da barra enquanto nada está aberto
+// (24/12/2026, parte 139): ninguém abre o primeiro item sozinho. Tocar num item divide a tela; o voltar do item devolve ela inteira.
 const LISTAS_INTEIRAS: ReadonlySet<string> = new Set(['CentralInicio', 'AcervoInicio', 'Prazos']);
 
 export function ehListaInteira(nome: string): boolean {

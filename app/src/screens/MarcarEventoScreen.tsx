@@ -270,7 +270,7 @@ const estilos = StyleSheet.create({
   previa: {
     borderRadius: raio.bloco,
     padding: 14,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.fosco,
     gap: 8,
     marginTop: 16,
   },

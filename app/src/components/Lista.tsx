@@ -9,8 +9,8 @@ import { cor, fonte } from '../theme/tokens';
 import { marcaAberta } from '../navigation/PilhaDividida';
 
 // Lista agrupada do app (DESIGN.md seção 7): a da aba Acervo (17/12/2026,
-// direção 2) e a dos Ajustes (17/12/2026, R54 e R56). Um grupo em lilás claro,
-// canto de 20, sem contorno (parte 139), fio entre as linhas, o desenho de 30 px à esquerda
+// direção 2) e a dos Ajustes (17/12/2026, R54 e R56). Um grupo em cinza claro
+// (parte 153), canto de 20, sem contorno, fio entre as linhas, o desenho de 30 px à esquerda
 // do nome e o valor de agora à direita.
 //
 // O que vem na ponta direita (17/12/2026, parte 87, revisão do impeccable):
@@ -145,7 +145,7 @@ const estilos = StyleSheet.create({
   grupo: {
     marginHorizontal: MARGEM_DO_BLOCO,
     borderRadius: 20,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.fosco,
     overflow: 'hidden',
   },
   linha: {
@@ -160,7 +160,7 @@ const estilos = StyleSheet.create({
   // O fio branco abre a caixa como um rasgo de papel, em vez de riscar por cima.
   linhaComFio: { borderTopWidth: 1.5, borderTopColor: cor.papel },
   linhaApertada: { backgroundColor: cor.noClaro2 },
-  linhaAberta: { backgroundColor: cor.papel },
+  linhaAberta: { backgroundColor: cor.blocoClaro },
   linhaTexto: { flex: 1, gap: 1 },
   linhaTitulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta },
   linhaTituloPerigo: { color: cor.ambarTexto },

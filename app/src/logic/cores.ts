@@ -2,13 +2,13 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import { CATEGORIA_DO_GUIA } from '../components/iconesTemaGerados';
-import { getGuia, guias } from '../data/guias';
+import { getGuia } from '../data/guias';
 import type { PendenciaRow } from '../db';
 import { corBase, corTema } from '../theme/tokensGerados';
-import type { PassoGuia } from '../types/modelo';
 import { ehValidadeDeDocumento } from './acervo';
 import { familiaDoDocumento, type FamiliaDocumento } from './familiaDocumento';
-import { idPendenciaDoPasso, temPrazo } from './passoFeito';
+import { passosNaOrdem } from './guiaCartoes';
+import { idPendenciaDoPasso } from './passoFeito';
 import { ehDeSaude } from './saude';
 
 // A cor de cada bloco (24/12/2026, parte 139). A cor sai do que a coisa é, nunca
@@ -23,11 +23,15 @@ export type CorDeBloco =
   | 'blocoLilasClaro'
   | 'blocoCinza';
 
+// Desde 31/12/2026 (parte 153) o bloco comum é cinza claro, e a cor de bloco fica no que
+// importa primeiro na tela e no quadro pequeno do desenho.
+export type FundoDeBloco = CorDeBloco | 'fosco';
+
 // Os dois fundos escuros: em cima deles o texto e o traço são brancos e a pintura é amarela.
-export const ehEscura = (cor: CorDeBloco): boolean => cor === 'no' || cor === 'blocoNoite';
+export const ehEscura = (cor: FundoDeBloco): boolean => cor === 'no' || cor === 'blocoNoite';
 
 // O texto que se lê em cima da cor: branco nas escuras, tinta em todas as outras.
-export function textoSobre(cor: CorDeBloco): string {
+export function textoSobre(cor: FundoDeBloco): string {
   return ehEscura(cor) ? corBase.papel : corBase.tinta;
 }
 
@@ -37,46 +41,16 @@ export function corDoGuia(guiaId: string | null | undefined): CorDeBloco {
   return cor && cor !== 'noEscuro' ? cor : 'blocoLilasClaro';
 }
 
-// Um evento só pode pôr oito prazos na Central, e oito blocos da mesma cor viram
-// uma parede. Então cada passo com prazo tem a cor dele: o primeiro do guia leva a
-// do assunto e os seguintes andam na roda. As escuras ficam fora: a mais forte da
-// tela é sempre a do próximo prazo (25/12/2026, parte 141).
-const RODA: CorDeBloco[] = ['blocoMedio', 'blocoLilasClaro', 'blocoCeu', 'blocoClaro'];
-// Luto não entra na roda.
-const RODA_DO_LUTO: CorDeBloco[] = ['blocoCinza', 'blocoLilasClaro'];
+// O fundo do quadro com o desenho, na lista da Central e nos passos do guia (parte 153):
+// dois tons claros que se alternam na ordem do tempo do guia. O passo tem o mesmo tom nos
+// dois lugares, e concluir um prazo não troca a cor dos outros. Luto é sempre cinza.
+const QUADROS: CorDeBloco[] = ['blocoLilasClaro', 'blocoClaro'];
 
-// Na lista de guias a cor é do guia, e não da ordem em que ele aparece: a busca muda a
-// ordem e ninguém troca de cor. A roda segue a lista inteira, então dois vizinhos nunca
-// são iguais. Luto fica no cinza (parte 144).
-const RODA_DA_LISTA: CorDeBloco[] = ['blocoMedio', 'blocoClaro', 'blocoCeu', 'blocoLilasClaro'];
-export function corNaLista(guiaId: string): CorDeBloco {
-  if (corDoGuia(guiaId) === 'blocoCinza') return 'blocoCinza';
-  return RODA_DA_LISTA[Math.max(0, guias.findIndex((g) => g.id === guiaId)) % RODA_DA_LISTA.length];
-}
-
-// O topo do guia aberto: a cor do assunto. As escuras viram o azul médio, porque a cor
-// mais forte da tela é a do próximo prazo, que vem logo embaixo (parte 144).
+// O alto dos formulários é um azul claro só, pra o que chama na tela ser a pergunta e o
+// botão dela (parte 153). Marcar um falecimento é no cinza.
+export const COR_DO_FORMULARIO = 'blocoClaro';
 export function corDoTopo(guiaId: string): CorDeBloco {
-  const doAssunto = corDoGuia(guiaId);
-  return ehEscura(doAssunto) ? 'blocoMedio' : doAssunto;
-}
-
-// Os passos do guia aberto, na ordem do tempo. O com prazo leva a cor que ele tem na
-// Central; o sem prazo entra entre eles numa das claras, sem repetir a do bloco de cima.
-const CLARAS: CorDeBloco[] = ['blocoClaro', 'blocoLilasClaro', 'blocoCeu'];
-const CLARAS_DO_LUTO: CorDeBloco[] = ['blocoLilasClaro', 'blocoCinza'];
-export function coresDosPassos(guiaId: string, passos: PassoGuia[]): CorDeBloco[] {
-  const claras = corDoGuia(guiaId) === 'blocoCinza' ? CLARAS_DO_LUTO : CLARAS;
-  let anterior: CorDeBloco | null = null;
-  let vez = 0;
-  return passos.map((passo) => {
-    if (temPrazo(passo)) anterior = corDoPasso(guiaId, passo.id);
-    else {
-      if (claras[vez % claras.length] === anterior) vez++;
-      anterior = claras[vez++ % claras.length];
-    }
-    return anterior;
-  });
+  return corDoGuia(guiaId) === 'blocoCinza' ? 'blocoCinza' : COR_DO_FORMULARIO;
 }
 
 // O cartão do documento tem a cor da família dele, a mesma na carteira e na lista por
@@ -91,10 +65,10 @@ export const COR_DA_FAMILIA: Record<FamiliaDocumento, CorDeDocumento> = {
 };
 // A validade que vence é um prazo como os outros, então na Central ela é azul.
 const COR_DA_VALIDADE: Record<FamiliaDocumento, CorDeBloco> = {
-  identidade: 'blocoCeu',
+  identidade: 'blocoLilasClaro',
   transito: 'blocoClaro',
-  viagem: 'blocoMedio',
-  registro: 'blocoCinza',
+  viagem: 'blocoClaro',
+  registro: 'blocoLilasClaro',
   outros: 'blocoLilasClaro',
 };
 
@@ -111,24 +85,19 @@ export function corDoPrazo(
   if (ehValidadeDeDocumento(p)) {
     return COR_DA_VALIDADE[familiaDoDocumento(p.origem_no_id ? tipoDoDocumento(p.origem_no_id) : null)];
   }
-  if (ehDeSaude(p)) return 'blocoCeu';
+  if (ehDeSaude(p)) return 'blocoClaro';
   const guia = p.origem_guia_id ? getGuia(p.origem_guia_id) : undefined;
   if (!guia) return 'blocoLilasClaro';
   const passo = guia.passos.find((x) => idPendenciaDoPasso(guia.id, x.id, p.pessoa_id ?? null) === p.id);
   return corDoPasso(guia.id, passo?.id);
 }
 
-// A cor do prazo de um passo, a mesma no guia e na Central. A roda anda na ordem
-// das datas, que é a ordem em que os blocos aparecem.
+// O tom do passo, o mesmo no guia e na Central.
 export function corDoPasso(guiaId: string, passoId: string | undefined): CorDeBloco {
-  const dias = (x: PassoGuia) => x.prazoDiasAPartirDoEvento ?? (x.prazoMesesAPartirDoEvento ?? 0) * 30.4;
-  const comPrazo = (getGuia(guiaId)?.passos ?? []).filter(temPrazo).sort((a, b) => dias(a) - dias(b));
-  const passo = Math.max(0, comPrazo.findIndex((x) => x.id === passoId));
-  const doAssunto = corDoGuia(guiaId);
-  if (doAssunto === 'blocoCinza') return RODA_DO_LUTO[passo % RODA_DO_LUTO.length];
-  // As escuras não estão na roda: começam no azul médio, a cor vizinha.
-  const comeco = Math.max(0, RODA.indexOf(doAssunto));
-  return RODA[(comeco + passo) % RODA.length];
+  if (corDoGuia(guiaId) === 'blocoCinza') return 'blocoCinza';
+  const guia = getGuia(guiaId);
+  const vez = guia ? passosNaOrdem(guia).findIndex((x) => x.id === passoId) : 0;
+  return QUADROS[Math.max(0, vez) % QUADROS.length];
 }
 
 // O rosto sem foto: a inicial em cima da cor da vez em que o perfil foi criado. As

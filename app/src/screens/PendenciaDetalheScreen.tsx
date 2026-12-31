@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
   data: { marginTop: 6, fontSize: 17, lineHeight: 23, fontFamily: fonte.regular, color: cor.papel, fontVariant: ['tabular-nums'] },
   selo: { marginTop: 14 },
   objeto: { paddingBottom: 26 },
-  origem: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 10, backgroundColor: cor.blocoLilasClaro, borderRadius: 24, paddingVertical: 15, paddingHorizontal: 20 },
+  origem: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 10, backgroundColor: cor.fosco, borderRadius: 24, paddingVertical: 15, paddingHorizontal: 20 },
   origemApertada: { backgroundColor: cor.noClaro2 },
   origemTextos: { flex: 1, gap: 2 },
   origemTitulo: { fontSize: 16, lineHeight: 21, fontFamily: fonte.semiNegrito, color: cor.noEscuro },

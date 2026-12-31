@@ -127,7 +127,6 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="prazos"
       desenho="martelo"
-      fundo="blocoMedio"
       numero={resumo.prazosDaLei}
       conta={resumo.prazosDaLei === 0 ? 'nenhum' : `${resumo.prazosDaLei} correndo`}
       nome="Prazos da lei"
@@ -137,7 +136,6 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="guias"
       desenho="livro"
-      fundo="blocoClaro"
       numero={resumo.guiasAbertos}
       conta={contar(resumo.guiasAbertos, 'guia', 'guias')}
       nome="Guias abertos"
@@ -150,7 +148,6 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="vence"
       desenho="calendario"
-      fundo="blocoCeu"
       numero={resumo.venceEmBreve}
       conta={resumo.venceEmBreve === 0 ? 'nenhum' : `${resumo.venceEmBreve} em 30 dias`}
       nome="Vence em breve"
@@ -160,7 +157,6 @@ export function AcervoScreen() {
     <BlocoDeNumero
       key="pessoas"
       desenho="casa"
-      fundo="blocoNoite"
       numero={pessoas.length}
       conta={contar(pessoas.length, 'perfil', 'perfis', 'cadastrar')}
       nome="Pessoas e pets"
@@ -171,13 +167,13 @@ export function AcervoScreen() {
     />,
     <Bloco
       key="ficha"
-      fundo="blocoCinza"
+      fundo="fosco"
       rotulo="Ficha de emergência"
       aoTocar={() => navigation.navigate('FichaEmergencia')}
       style={[estilos.ficha, { minHeight: altura }]}
     >
       <View style={estilos.fichaDesenho} aria-hidden pointerEvents="none">
-        <Desenho nome="coracao" tamanho={Math.round(altura * 0.5)} corpo />
+        <Desenho nome="coracao" tamanho={Math.round(altura * (medidas.coluna < 260 ? 0.42 : 0.5))} corpo />
       </View>
       <Text style={estilos.fichaNome}>{semViuva('Ficha de emergência')}</Text>
     </Bloco>,

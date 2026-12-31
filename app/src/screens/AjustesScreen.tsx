@@ -334,7 +334,7 @@ export function AjustesScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingBottom: 24 },
-  // Bloco de cor (parte 139), pra se separar das listas em lilás claro.
+  // O único com cor da tela: a cópia de segurança é o que não pode ficar pra depois.
   cartaoCopia: {
     flexDirection: 'row',
     alignItems: 'flex-start',

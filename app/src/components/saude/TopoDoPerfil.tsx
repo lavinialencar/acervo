@@ -25,7 +25,7 @@ export function TopoDoPerfil({ titulo, pessoa }: { titulo: string; pessoa: Pesso
         {titulo}
       </Text>
       <View style={estilos.cartao}>
-        <Avatar pessoa={pessoa} tamanho={56} fundo={cor.papel} />
+        <Avatar pessoa={pessoa} tamanho={56} />
         <View style={estilos.textos}>
           <Text style={estilos.nome}>{semViuva(pessoa.nome)}</Text>
           {linha ? <Text style={estilos.linha}>{semViuva(linha[0].toUpperCase() + linha.slice(1))}</Text> : null}
@@ -39,7 +39,7 @@ const estilos = StyleSheet.create({
   topo: { paddingHorizontal: MARGEM_DO_BLOCO, paddingTop: 16 },
   titulo: { ...tituloDeTela, paddingHorizontal: 24 - MARGEM_DO_BLOCO },
   // Na mesma margem dos cartões de baixo (até 25/12/2026 era 8 px mais estreito).
-  cartao: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 16, padding: 16, borderRadius: raio.blocoCor, backgroundColor: cor.blocoLilasClaro },
+  cartao: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 16, padding: 16, borderRadius: raio.blocoCor, backgroundColor: cor.fosco },
   textos: { flex: 1, gap: 2 },
   nome: { fontSize: 18, lineHeight: 23, fontFamily: fonte.titulo, color: cor.tinta },
   linha: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2 },

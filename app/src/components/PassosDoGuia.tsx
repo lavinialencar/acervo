@@ -5,25 +5,26 @@ import React from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { PendenciaRow } from '../db';
 import { dataDoPrazo, tempoDoPrazo } from '../logic/central';
-import { type CorDeBloco } from '../logic/cores';
+import type { FundoDeBloco } from '../logic/cores';
 import { blocoDoPrazo } from '../logic/guiaCartoes';
 import type { EstadoDoPasso } from '../logic/passoFeito';
 import { diasAte } from '../logic/prazo';
 import { textoComTabela } from '../logic/tabelaDoPasso';
-import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from '../logic/texto';
+import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
 import { dataBr } from '../logic/validadeDocumento';
 import { cor, fonte, raio } from '../theme/tokens';
 import type { PassoGuia } from '../types/modelo';
 import { ROTULO_PRAZO } from './BadgeTipoPrazo';
-import { Adesivo, Etiqueta, tituloDoBloco } from './Bloco';
+import { Etiqueta, tituloDoBloco } from './Bloco';
 import { BotaoPequeno } from './BotaoPequeno';
-import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
+import { IconeCerto } from './Icones';
+import { larguraDoTexto, Quadro, RECUO_DA_LINHA, TextosDaLinha } from './LinhaComQuadro';
 
-// Os passos do guia aberto (parte 144, proposta 18). O próximo prazo vem num bloco azul
-// grande, com quanto falta em letra de título, como o da Central; os outros, em blocos
-// claros, com o tempo na etiqueta e o desenho do que o passo pede. Cada um abre e fecha
-// o texto da lei. O feito fica em cinza, sem cor.
+// Os passos do guia aberto, em lista desde a parte 153 (31/12/2026, escolha dela: "é bem
+// melhor no formato de lista"). O próximo prazo vem num bloco azul, com quanto falta em
+// letra de título, como o da Central; os outros, em linhas, com o desenho do que o passo
+// pede num quadro claro e o círculo de marcar na ponta. Tocar na linha abre o texto da lei.
 
 type Props = {
   passo: PassoGuia;
@@ -33,23 +34,18 @@ type Props = {
   aoMarcar: () => void;
 };
 
-// Em guia de luto o azul é o escuro e o aviso é uma etiqueta, sem o amarelo do adesivo.
+// Em guia de luto o azul é o escuro.
 export function ProximoPrazo({ passo, pendencia, aberto, aoAbrir, aoMarcar, largo, luto }: Props & { pendencia: PendenciaRow; largo: boolean; luto: boolean }) {
-  const passou = diasAte(pendencia.data_vencimento) < 0;
   const tempo = tempoDoPrazo(pendencia.data_vencimento);
-  const letra = largo ? 60 : tempo.length > 8 ? 34 : 46;
+  const letra = largo ? 60 : tempo.length > 8 ? 36 : 46;
   return (
     <View style={[estilos.grande, largo && estilos.grandeLargo, luto && estilos.grandeDeLuto]}>
       <View style={estilos.grandeTopo}>
         <Text style={[tituloDoBloco, estilos.branco, { fontSize: letra, lineHeight: Math.round(letra * 1.08), letterSpacing: -letra * 0.025 }]}>{tempo}</Text>
-        {passou ? null : luto ? <Etiqueta texto="próximo prazo" style={estilos.adesivo} /> : <Adesivo texto="próximo prazo" style={estilos.adesivo} />}
+        <Etiqueta texto={ROTULO_PRAZO[passo.tipoPrazo]} style={estilos.selo} />
       </View>
       <Text style={[estilos.data, estilos.branco]}>{dataDoPrazo(pendencia.data_vencimento, 'prazo')}</Text>
       <Text style={[tituloDoBloco, estilos.grandeTitulo]}>{semViuva(hifenQueNaoQuebra(passo.titulo))}</Text>
-      <View style={estilos.tipo}>
-        <Etiqueta texto={ROTULO_PRAZO[passo.tipoPrazo]} />
-        <Text style={[estilos.tipoTexto, estilos.noAzul]}>{semViuva(passo.fonte)}</Text>
-      </View>
       {aberto ? <Detalhe passo={passo} noAzul /> : null}
       <View style={estilos.acoes}>
         <AcaoEmTexto rotulo={aberto ? 'Fechar' : 'Ver o passo'} expandido={aberto} noAzul aoTocar={aoAbrir} />
@@ -59,7 +55,7 @@ export function ProximoPrazo({ passo, pendencia, aberto, aoAbrir, aoMarcar, larg
   );
 }
 
-export function BlocoDoPasso({
+export function LinhaDoPasso({
   passo,
   pendencia,
   aberto,
@@ -68,51 +64,85 @@ export function BlocoDoPasso({
   estado,
   fundo,
   desenho,
+  tamanho,
   largura,
-}: Props & { estado: EstadoDoPasso; fundo: CorDeBloco; desenho: NomeDesenho | null; largura: number }) {
+}: Props & {
+  estado: EstadoDoPasso;
+  fundo: FundoDeBloco;
+  // Sem desenho nenhum no guia (luto), a lista vai só com o texto.
+  desenho: NomeDesenho | null;
+  tamanho: number;
+  largura: number;
+}) {
   const feito = estado === 'feito';
-  const doTitulo = tituloQueCabe(hifenQueNaoQuebra(passo.titulo), largura - 36 - (desenho && !feito ? 72 : 0), 19);
   const prazo = blocoDoPrazo(passo);
   // "sem prazo" só no passo que não tem prazo; o de prazo da lei que não conta em dias do
   // evento diz "sem data" (auditoria de 21/12/2026, item 7).
-  const etiqueta = feito
+  const nota = feito
     ? 'feito'
     : pendencia
-      ? tempoDoPrazo(pendencia.data_vencimento)
+      ? quando(pendencia.data_vencimento)
       : prazo
         ? `${prazo.numero} ${prazo.unidade}`
         : passo.tipoPrazo === 'sem_prazo'
           ? 'sem prazo'
           : 'sem data';
-  // Recomendação nunca passa por obrigação: o tipo do prazo fica escrito ao lado do tempo.
+  // Recomendação nunca passa por obrigação: o tipo do prazo fica escrito na linha.
   const tipo = passo.tipoPrazo === 'sem_prazo' ? null : ROTULO_PRAZO[passo.tipoPrazo];
-  const data = pendencia && !feito ? dataDoPrazo(pendencia.data_vencimento, 'prazo') : null;
-  const nota = [data, tipo].filter(Boolean).join(', ');
+  const podeMarcar = estado !== 'sem-evento';
   return (
-    <View style={[estilos.bloco, { backgroundColor: feito ? cor.fosco : cor[fundo] }]}>
+    <View style={[estilos.passo, aberto && estilos.passoAberto]}>
       <View style={estilos.linha}>
-        <View style={estilos.textos}>
-          <Text style={[tituloDoBloco, estilos.titulo, { fontSize: doTitulo.letra }, feito && estilos.tituloFeito]}>{doTitulo.texto}</Text>
-          <View style={estilos.tipo}>
-            <Etiqueta texto={etiqueta} />
-            {nota ? <Text style={estilos.tipoTexto}>{nota}</Text> : null}
-          </View>
-        </View>
-        {desenho && !feito ? (
-          <View aria-hidden pointerEvents="none">
-            <Desenho nome={desenho} tamanho={60} corpo />
-          </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={[passo.titulo, nota, tipo].filter(Boolean).join(', ')}
+          // No navegador o accessibilityState não vira aria-expanded.
+          aria-expanded={aberto}
+          style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
+            estilos.toque,
+            !desenho && estilos.toqueSemQuadro,
+            (pressed || hovered) && estilos.toqueApertado,
+          ]}
+          onPress={aoAbrir}
+        >
+          {desenho ? <Quadro desenho={desenho} fundo={feito ? 'fosco' : fundo} tamanho={tamanho} /> : null}
+          <TextosDaLinha
+            titulo={passo.titulo}
+            nota={nota}
+            tipo={tipo}
+            largura={larguraDoTexto(largura, desenho ? tamanho : -14, podeMarcar ? 46 : 0)}
+            quieto={feito}
+          />
+        </Pressable>
+        {podeMarcar ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${feito ? 'Desmarcar' : 'Marcar feito'}: ${passo.titulo}`}
+            style={estilos.marcar}
+            onPress={aoMarcar}
+          >
+            {({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => (
+              <View style={[estilos.circulo, feito ? estilos.circuloFeito : (pressed || hovered) && estilos.circuloSobre]}>
+                {feito ? <IconeCerto corTraco={cor.papel} tamanho={18} /> : null}
+              </View>
+            )}
+          </Pressable>
         ) : null}
       </View>
-      {aberto ? <Detalhe passo={passo} /> : null}
-      <View style={estilos.acoes}>
-        <AcaoEmTexto rotulo={aberto ? 'Fechar' : 'Ver o passo'} expandido={aberto} aoTocar={aoAbrir} />
-        {estado === 'sem-evento' ? null : (
-          <AcaoEmTexto rotulo={feito ? 'Desmarcar' : 'Marcar feito'} falado={`${feito ? 'Desmarcar' : 'Marcar feito'}: ${passo.titulo}`} aoTocar={aoMarcar} />
-        )}
-      </View>
+      {aberto ? (
+        <View style={estilos.dentro}>
+          <Detalhe passo={passo} />
+          <AcaoEmTexto rotulo="Fechar" falado={`Fechar: ${passo.titulo}`} aoTocar={aoAbrir} />
+        </View>
+      ) : null}
     </View>
   );
+}
+
+// "22 dias, até 22/01/2027" no que vem; "passou em 16/12/2026, há 15 dias" no que passou.
+function quando(iso: string): string {
+  const partes = [tempoDoPrazo(iso), dataDoPrazo(iso, 'prazo')];
+  return (diasAte(iso) < 0 ? partes.reverse() : partes).join(', ');
 }
 
 function AcaoEmTexto({ rotulo, falado, expandido, noAzul, aoTocar }: { rotulo: string; falado?: string; expandido?: boolean; noAzul?: boolean; aoTocar: () => void }) {
@@ -120,7 +150,7 @@ function AcaoEmTexto({ rotulo, falado, expandido, noAzul, aoTocar }: { rotulo: s
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={falado}
-      accessibilityState={expandido === undefined ? undefined : { expanded: expandido }}
+      {...(expandido === undefined ? null : { 'aria-expanded': expandido })}
       style={({ pressed }) => [estilos.acao, pressed && estilos.acaoApertada]}
       onPress={aoTocar}
     >
@@ -134,12 +164,11 @@ function Detalhe({ passo, noAzul }: { passo: PassoGuia; noAzul?: boolean }) {
   return (
     <View style={estilos.detalhe}>
       {/* passo com tabela (21/12/2026): o app mostra o texto com as fileiras embaixo, uma por linha */}
-      <Text style={[estilos.descricao, noAzul && estilos.branco]}>{semViuva(textoComTabela(passo.descricao, passo.tabela))}</Text>
+      <Text style={[estilos.descricao, noAzul && estilos.branco]}>{semViuva(textoComTabela(passo.descricao, passo.tabela)).replace(/R\$ (?=\d)/g, 'R$\u00a0')}</Text>
       {passo.documentos && passo.documentos.length > 0 ? (
         <Text style={[estilos.miudo, sobre]}>{semViuva(`Documentos: ${passo.documentos.join(', ')}`)}</Text>
       ) : null}
-      {/* No próximo prazo a lei já está à vista, em cima. */}
-      {noAzul ? null : <Text style={estilos.miudo}>{semViuva(passo.fonte)}</Text>}
+      <Text style={[estilos.miudo, sobre]}>{semViuva(passo.fonte)}</Text>
       <Text style={[estilos.miudo, sobre]}>Conferido em {dataBr(passo.consultadoEm)}</Text>
       {passo.url ? (
         // 44 de altura de toque (auditoria de 30/11/2026: eram 22, e o hitSlop não
@@ -164,21 +193,27 @@ const estilos = StyleSheet.create({
   grande: { borderRadius: raio.blocoCor, backgroundColor: cor.no, paddingHorizontal: 20, paddingTop: 18, paddingBottom: 12 },
   grandeLargo: { paddingHorizontal: 26, paddingTop: 24, paddingBottom: 16 },
   grandeDeLuto: { backgroundColor: cor.blocoNoite },
-  // Sem espaço ao lado do tempo ("há 11 meses" a 320), o adesivo desce.
+  // Sem espaço ao lado do tempo ("há 11 meses" a 320), a etiqueta desce.
   grandeTopo: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', columnGap: 10 },
-  adesivo: { marginTop: 6 },
+  selo: { marginTop: 8 },
   data: { fontSize: 15.5, lineHeight: 21, fontFamily: fonte.regular, fontVariant: ['tabular-nums'], marginTop: 4 },
   grandeTitulo: { fontSize: 21, lineHeight: 26, color: cor.papel, marginTop: 10 },
-  tipo: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 9, rowGap: 6, marginTop: 10 },
-  tipoTexto: { flexShrink: 1, fontSize: 13.5, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2, fontVariant: ['tabular-nums'] },
   pilula: { minHeight: 42, paddingHorizontal: 20, borderRadius: raio.botao },
   pilulaTexto: { fontSize: 15 },
 
-  bloco: { borderRadius: raio.blocoCor, paddingHorizontal: 18, paddingTop: 16, paddingBottom: 6 },
-  linha: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  textos: { flex: 1 },
-  titulo: { fontSize: 19, lineHeight: 23.5, color: cor.tinta },
-  tituloFeito: { color: cor.tinta2 },
+  // O passo aberto vira uma caixa clara, pra o texto da lei não se soltar do nome dele.
+  passo: { borderRadius: 24 },
+  passoAberto: { backgroundColor: cor.fosco, marginVertical: 4 },
+  linha: { flexDirection: 'row', alignItems: 'center', paddingRight: RECUO_DA_LINHA - 8 },
+  toque: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, paddingLeft: RECUO_DA_LINHA, paddingVertical: 9, borderRadius: 24 },
+  toqueApertado: { backgroundColor: cor.fosco },
+  // Sem quadro (guia de luto), o respiro é o do texto.
+  toqueSemQuadro: { paddingVertical: 12 },
+  dentro: { paddingHorizontal: RECUO_DA_LINHA + 4, paddingBottom: 6 },
+  marcar: { width: 46, height: 46, marginLeft: 6, alignItems: 'center', justifyContent: 'center' },
+  circulo: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: cor.fracoMais, alignItems: 'center', justifyContent: 'center', backgroundColor: cor.papel },
+  circuloSobre: { borderColor: cor.no, backgroundColor: cor.noClaro },
+  circuloFeito: { borderColor: cor.no, backgroundColor: cor.no },
 
   detalhe: { marginTop: 12, gap: 6 },
   descricao: { fontSize: 14.5, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta },

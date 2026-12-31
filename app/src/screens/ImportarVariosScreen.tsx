@@ -382,7 +382,7 @@ const estilos = StyleSheet.create({
   cabecalho: { paddingHorizontal: 24, paddingTop: 16 },
   titulo: { ...tituloDeTela, fontVariant: ['tabular-nums'] },
   frase: { fontSize: 15, lineHeight: 22, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 8, fontVariant: ['tabular-nums'] },
-  nota: { marginTop: 16, paddingVertical: 12, paddingHorizontal: 14, borderRadius: raio.bloco, backgroundColor: cor.blocoLilasClaro, gap: 2 },
+  nota: { marginTop: 16, paddingVertical: 12, paddingHorizontal: 14, borderRadius: raio.bloco, backgroundColor: cor.fosco, gap: 2 },
   notaComBotao: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10 },
   notaCresce: { flex: 1 },
   notaTitulo: { fontSize: 14, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },

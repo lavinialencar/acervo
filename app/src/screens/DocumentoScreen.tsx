@@ -676,7 +676,7 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.fosco,
     borderRadius: raio.card,
     paddingLeft: 14,
     paddingVertical: 4,

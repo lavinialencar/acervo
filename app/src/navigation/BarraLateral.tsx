@@ -26,8 +26,8 @@ import { useComputador } from './PilhaDividida';
 // abas de baixo, as cinco abas com o nome e, embaixo, o acervo da pessoa (os
 // blocos e as famílias de documentos da aba Acervo), como as coleções na barra
 // do Things, do Sunsama, do Day One, do Bear e do TickTick, as cinco escolhas
-// dela. Desde a parte 139 o fundo é o azul da marca, com tudo em branco, e a
-// linha marcada é branca com o texto em azul: a mesma cápsula da barra do celular.
+// dela. Desde a parte 153 o fundo é branco, com um fio separando da tela, e a linha
+// marcada é azul clara: a mesma cápsula da barra do celular. Era azul inteira.
 // Desde 21/12/2026 (parte 111) ela aparece desde 800 px; abaixo de 1178, onde
 // os dois painéis não cabem, fica presa na largura mínima (232), sem a
 // divisória de arrastar e sem mexer na largura que a pessoa escolheu.
@@ -112,8 +112,8 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
     <View style={[estilos.barra, { width: largura }]} accessibilityRole="navigation">
       <ScrollView contentContainerStyle={estilos.conteudo}>
         <View style={estilos.marca}>
-          <Simbolo tamanho={28} branco />
-          <NomeDaMarca corpo={21} branco />
+          <Simbolo tamanho={28} />
+          <NomeDaMarca corpo={21} />
         </View>
 
         <View accessibilityRole="tablist">
@@ -221,9 +221,9 @@ export function BarraLateral({ state, navigation }: BottomTabBarProps) {
   );
 }
 
-// Branco em linha, azul e cheio no item aberto.
+// Em linha, e cheio no item aberto.
 function Icone({ nome, marcado }: { nome: NomeIconeBarra; marcado: boolean }) {
-  return <IconeBarra nome={nome} corTraco={marcado ? cor.no : cor.papel} cheio={marcado} tamanho={22} />;
+  return <IconeBarra nome={nome} corTraco={marcado ? cor.noEscuro : cor.tinta} cheio={marcado} tamanho={22} />;
 }
 
 function Bloco({
@@ -304,7 +304,9 @@ function Amostra({ familia }: { familia: FamiliaDocumento }) {
 const estilos = StyleSheet.create({
   // zIndex pra área de pegar da Divisoria passar por cima da lista ao lado.
   barra: {
-    backgroundColor: cor.no,
+    backgroundColor: cor.papel,
+    borderRightWidth: 1,
+    borderRightColor: cor.linha,
     zIndex: 1,
   },
   conteudo: { paddingHorizontal: 12, paddingTop: 20, paddingBottom: 24 },
@@ -319,14 +321,14 @@ const estilos = StyleSheet.create({
     borderRadius: 22,
     marginBottom: 2,
   },
-  itemSobre: { backgroundColor: cor.noEscuro },
-  itemMarcado: { backgroundColor: cor.papel },
+  itemSobre: { backgroundColor: cor.fosco },
+  itemMarcado: { backgroundColor: cor.blocoClaro },
   icone: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center' },
-  nome: { flex: 1, fontSize: 15, fontFamily: fonte.medio, color: cor.papel },
-  nomeMarcado: { fontFamily: fonte.semiNegrito, color: cor.no },
-  numero: { fontSize: 13, fontFamily: fonte.medio, color: cor.blocoLilasClaro, fontVariant: ['tabular-nums'] },
-  numeroMarcado: { color: cor.no },
-  secao: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.blocoLilasClaro, paddingHorizontal: 10, paddingTop: 20, paddingBottom: 8 },
+  nome: { flex: 1, fontSize: 15, fontFamily: fonte.medio, color: cor.tinta },
+  nomeMarcado: { fontFamily: fonte.semiNegrito, color: cor.noEscuro },
+  numero: { fontSize: 13, fontFamily: fonte.medio, color: cor.fraco, fontVariant: ['tabular-nums'] },
+  numeroMarcado: { color: cor.noEscuro },
+  secao: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.fraco, paddingHorizontal: 10, paddingTop: 20, paddingBottom: 8 },
   amostra: { width: 20, height: 20, borderRadius: 6 },
   amostraNo: { position: 'absolute', right: 3, bottom: 3, width: 5, height: 5, borderRadius: 2.5, backgroundColor: cor.no },
 });
