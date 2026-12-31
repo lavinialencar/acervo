@@ -11,6 +11,7 @@ import type { EstadoDoPasso } from '../logic/passoFeito';
 import { diasAte } from '../logic/prazo';
 import { textoComTabela } from '../logic/tabelaDoPasso';
 import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from '../logic/texto';
+import { dataBr } from '../logic/validadeDocumento';
 import { cor, fonte, raio } from '../theme/tokens';
 import type { PassoGuia } from '../types/modelo';
 import { ROTULO_PRAZO } from './BadgeTipoPrazo';
@@ -139,7 +140,7 @@ function Detalhe({ passo, noAzul }: { passo: PassoGuia; noAzul?: boolean }) {
       ) : null}
       {/* No próximo prazo a lei já está à vista, em cima. */}
       {noAzul ? null : <Text style={estilos.miudo}>{semViuva(passo.fonte)}</Text>}
-      <Text style={[estilos.miudo, sobre]}>Conferido em {new Date(passo.consultadoEm).toLocaleDateString('pt-BR')}</Text>
+      <Text style={[estilos.miudo, sobre]}>Conferido em {dataBr(passo.consultadoEm)}</Text>
       {passo.url ? (
         // 44 de altura de toque (auditoria de 30/11/2026: eram 22, e o hitSlop não
         // vale no navegador). O nome falado diz o destino.
