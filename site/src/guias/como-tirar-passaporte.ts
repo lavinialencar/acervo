@@ -147,7 +147,7 @@ export const guia: GuiaSite = {
     { p: "Passaporte vencido dá pra renovar?", r: "Não. A Polícia Federal diz que não existe renovação nem revalidação no Brasil: é preciso pedir um passaporte novo." },
   ],
   ajuda: "Procure o posto da Polícia Federal onde você foi atendido pra dúvida sobre o seu pedido, e o Suporte do serviço no gov.br se o pagamento ou o agendamento travarem. A PF informa que não tem telefone pra passaporte. Se um processo na Justiça impede o passaporte, ou se os pais não concordam com o passaporte da criança, procure a Defensoria Pública ou um advogado. Se pagou a taxa num site falso, procure a Polícia Civil. Este guia organiza as regras e aponta a fonte. Ele não substitui o atendimento da PF.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o protocolo, o comprovante da taxa e a autorização dos pais, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o protocolo, o comprovante da taxa e a autorização dos pais. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O texto da Portaria 927/2015 do Ministério da Justiça, que fixa as taxas. Os valores do guia são os da página oficial da Polícia Federal em 29/11/2026.",
     "De que dia contam os 90 dias pra buscar o passaporte: nenhuma das fontes lidas diz.",

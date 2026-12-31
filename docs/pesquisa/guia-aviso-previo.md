@@ -97,3 +97,8 @@ Fontes abertas:
 - Aviso prévio do trabalhador rural, do professor e de categorias com regra própria; convenção coletiva que dá aviso maior.
 - Incidência de INSS e imposto de renda sobre o aviso indenizado.
 - Aviso prévio no contrato de experiência sem a cláusula do art. 481: as normas lidas só tratam do caso com a cláusula.
+
+## Conferência de 31/12/2026, só do contrato de primeiro emprego
+
+- `[li na fonte]` Lei 15.601, de 28/12/2026 (Diário Oficial de 29/12/2026, em vigor na publicação, art. 6º; https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm), que põe os arts. 441-A a 441-M na CLT.
+- Art. 441-H, parágrafo único: sem a indenização do art. 479; valem os princípios da rescisão do contrato por prazo indeterminado (art. 481). A cláusula vale pra "qualquer das partes", então o passo de quem sai antes do fim (art. 480) também ganhou a exceção. Arts. 441-H, 479, 480 e 481 lidos no texto atualizado da Câmara dos Deputados.

@@ -180,7 +180,7 @@ export const guia: GuiaSite = {
     { p: "Salário-maternidade demora quanto tempo para sair?", r: "Quando o INSS paga direto, a lei dá até 30 dias contados do pedido. Se passar, o benefício é concedido de forma provisória e automática, e o INSS confere os requisitos depois." },
   ],
   ajuda: "Pra dúvida sobre o pedido, ligue 135, do INSS, de segunda a sábado, das 7h às 22h. Se a empresa não pagar o salário-maternidade da empregada, procure o sindicato da categoria, a Defensoria Pública, se não tiver como pagar advogado, ou um advogado trabalhista. Se o INSS negar o benefício, a Defensoria Pública ou um advogado podem orientar. Este guia organiza as regras e aponta a norma. Ele não substitui o atendimento do INSS.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a certidão de nascimento, o atestado e os documentos que o INSS pede, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a certidão de nascimento, o atestado e os documentos que o INSS pede. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Como o INSS confere hoje a condição de segurada especial sem a carência: a lei ainda fala em 12 meses de atividade rural (art. 39, parágrafo único) e não lemos regra do INSS sobre isso.",
     "Se o INSS revê sozinho o pedido negado por falta de carência antes de 9 de julho de 2025, ou se é preciso pedir de novo.",

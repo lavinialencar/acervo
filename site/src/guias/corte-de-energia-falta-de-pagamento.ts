@@ -173,7 +173,7 @@ export const guia: GuiaSite = {
     { p: "Tarifa social de energia: quem tem direito?", r: "Família do [Cadastro Único](/guias/cadastro-unico-como-fazer) com renda de até meio salário mínimo por pessoa, ou casa com alguém que recebe o [BPC](/guias/bpc-loas-quem-tem-direito). Também família do Cadastro Único com renda de até 3 salários mínimos com alguém que precisa de aparelho elétrico de uso contínuo pra tratamento. A inclusão é automática pelo Cadastro Único." },
   ],
   ajuda: "Se a distribuidora não resolver, o passo seguinte é a Ouvidoria dela e, depois, a agência estadual conveniada ou a ANEEL. Se o corte põe em risco a saúde de alguém da casa, ou a cobrança não é explicada, dá pra procurar o Procon ou a Defensoria Pública. Este guia organiza as regras e aponta a norma. Ele não substitui o atendimento da distribuidora.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os comprovantes de pagamento, os avisos e os protocolos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os comprovantes de pagamento, os avisos e os protocolos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Mudanças na resolução da ANEEL depois de abril de 2025: o site da ANEEL bloqueou a leitura e não conseguimos conferir.",
     "Pagamento por Pix antes do corte: a cópia do texto compilado diz que torna o corte indevido (REN ANEEL 1.057/2023), mas não lemos essa resolução no Diário Oficial.",

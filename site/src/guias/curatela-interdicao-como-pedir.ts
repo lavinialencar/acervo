@@ -172,7 +172,7 @@ export const guia: GuiaSite = {
     { p: "Curatela ou tomada de decisão apoiada: qual a diferença?", r: "Na curatela, o juiz nomeia um curador a pedido de familiares ou do Ministério Público. Na decisão apoiada, a própria pessoa com deficiência pede e escolhe pelo menos 2 apoiadores, e a decisão continua sendo dela." },
   ],
   ajuda: "Pra fazer o pedido, procure a Defensoria Pública do seu estado, se não tem como pagar advogado, ou um advogado. A Defensoria orienta e defende de graça quem precisa. O Ministério Público acompanha todo processo de interdição. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o laudo, a sentença, o termo de compromisso e os outros documentos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o laudo, a sentença, o termo de compromisso e os outros documentos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Curatela em cartório: não achamos norma que permita.",
     "Prazo de validade da curatela provisória: as normas lidas não fixam.",

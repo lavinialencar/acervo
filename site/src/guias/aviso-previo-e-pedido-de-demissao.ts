@@ -23,7 +23,7 @@ export const guia: GuiaSite = {
   descricao: "São 30 dias, mais 3 por ano de empresa, até 90. Se você pede demissão e não cumpre, a empresa pode descontar. A redução de horário e o acordo.",
   resumo: "Quem quer encerrar o contrato sem justo motivo avisa a outra parte. Pela lei, o aviso é de 30 dias pra quem tem até 1 ano de empresa, mais 3 dias por ano de serviço, até 90 no total. Se é você quem pede demissão e não avisa, a empresa pode descontar. A gente mostra a regra e não calcula os seus dias.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "calendario",
   tema: "emprego",
   linha: {
@@ -166,7 +166,7 @@ export const guia: GuiaSite = {
     { p: "Pedido de demissão no período de experiência: como fica?", r: "A CLT diz que, no contrato com prazo, quem sai antes do fim sem justa causa pode ter de indenizar os prejuízos da empresa, até o limite do que o empregado teria em condições idênticas. Se o contrato tem cláusula de saída antecipada, valem as regras do aviso prévio." },
   ],
   ajuda: "Pergunte no RH da empresa ou no sindicato da sua categoria, que conhece a convenção coletiva. Se a empresa descontou o aviso sem base ou não pagou a rescisão no prazo, procure o sindicato, a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o aviso, o termo de rescisão e outros documentos do trabalho, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o aviso, o termo de rescisão e outros documentos do trabalho. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se o acréscimo de 3 dias por ano vale quando é o empregado quem pede demissão: a Nota Técnica 184/2012 do Ministério do Trabalho não abriu, e não lemos decisão oficial do TST sobre isso.",
     "Como os 8 dias da CLT pra quem recebe por semana convivem com o mínimo de 30 dias da Constituição.",

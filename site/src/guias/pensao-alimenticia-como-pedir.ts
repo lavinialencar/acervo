@@ -136,7 +136,7 @@ export const guia: GuiaSite = {
     { p: "Quem recebe pensão alimentícia paga imposto de renda?", r: "No caso do filho, a Receita Federal orienta declarar a pensão como rendimento isento e não tributável. O valor é do filho: se ele está como dependente na declaração da mãe, a pensão entra na ficha de rendimentos isentos e não tributáveis recebidos pelo dependente." },
   ],
   ajuda: "Quem não pode pagar advogado procura a Defensoria Pública do estado. Em São Paulo, o Tribunal de Justiça orienta que pedido contra avós, pedido de maior de idade que não seja cônjuge e alimentos gravídicos sejam feitos por advogado, e quem não pode pagar procura a Defensoria ou, onde não houver defensor, a OAB. Revisão, cancelamento e cobrança também passam pelo juiz. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a certidão de nascimento, a decisão do juiz e os outros documentos da família, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a certidão de nascimento, a decisão do juiz e os outros documentos da família. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Percentual do salário: não está nas leis que lemos, e a gente não calcula valor de pensão.",
     "Idade-limite pra filho estudante, como 24 anos: é tema de jurisprudência que não lemos.",

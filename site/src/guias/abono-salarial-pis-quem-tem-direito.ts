@@ -154,5 +154,5 @@ export const guia: GuiaSite = {
     "Páginas da Caixa sobre o abono: não abriram na leitura automatizada.",
     "O valor do abono de cada pessoa: o guia não calcula.",
   ],
-  relacionados: ["carteira-de-trabalho-digital-primeiro-emprego", "decimo-terceiro-salario-quando-cai", "seguro-desemprego-quem-tem-direito", "fgts-quando-posso-sacar", "rescisao-o-que-receber-e-prazo", "o-que-fazer-quando-alguem-morre"],
+  relacionados: ["carteira-de-trabalho-digital-primeiro-emprego", "salario-minimo-2027-valor", "decimo-terceiro-salario-quando-cai", "seguro-desemprego-quem-tem-direito", "fgts-quando-posso-sacar", "rescisao-o-que-receber-e-prazo", "o-que-fazer-quando-alguem-morre"],
 };

@@ -99,7 +99,7 @@ export const guia: GuiaSite = {
     { p: "Como declarar imposto de renda atrasado?", r: "Baixe no site da Receita o programa do ano atrasado, preencha com as regras daquele ano e envie pela internet ou pelo Meu Imposto de Renda. Quem era obrigado paga multa por atraso: na declaração de 2026, a mínima era de R$ 165,74." },
   ],
   ajuda: "Procure a Receita Federal, pelo e-CAC ou numa unidade de atendimento, se a declaração ficou retida em malha ou se você recebeu notificação de multa. Se a sua renda vem de várias fontes, do exterior ou de empresa, um contador pode olhar o seu caso. Se uma cobrança está sendo discutida, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar da sua situação.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os comprovantes de rendimento, os recibos e a cópia da declaração, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os comprovantes de rendimento, os recibos e a cópia da declaração. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Os critérios, os valores e o prazo da declaração de 2027, sobre o ano de 2026: não achamos a instrução normativa de 2027 até 21/12/2026.",
     "Se o limite de R$ 35.584,00 de rendimentos tributáveis pra ser obrigado muda em 2027. A Lei 15.270/2025 não trata disso nos artigos que lemos.",

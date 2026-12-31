@@ -129,7 +129,7 @@ export const guia: GuiaSite = {
     { p: "Como emitir certidão de quitação eleitoral pelo gov?", r: "A certidão é da Justiça Eleitoral: a Polícia Federal orienta tirar no site do TSE. Não encontramos esse serviço no portal gov.br." },
   ],
   ajuda: "Procure o cartório eleitoral da sua zona ou o Tribunal Regional Eleitoral do seu estado se o Autoatendimento não resolver, se a justificativa foi negada ou se você não sabe por que o título foi cancelado. Se o cancelamento ou a suspensão vêm de uma decisão da Justiça e você não tem como pagar advogado, procure a Defensoria Pública. Este guia organiza as regras e aponta a lei. Ele não substitui a Justiça Eleitoral.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o comprovante de votação, a justificativa e a certidão de quitação, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o comprovante de votação, a justificativa e a certidão de quitação. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "As páginas do TSE e dos TREs sobre Autoatendimento Eleitoral, justificativa e certidão de quitação, que recusaram a leitura automatizada (erro 403). Canais e datas de 2026 vêm da Agência Senado e da Agência Brasil.",
     "As Resoluções TSE 23.659/2021 (cadastro eleitoral) e 23.759/2026 (justificativas de 2026): não abrimos o texto.",

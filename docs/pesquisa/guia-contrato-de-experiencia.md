@@ -57,3 +57,10 @@ Como li:
 - Como o atestado e o afastamento pelo INSS afetam a contagem dos 90 dias (muito buscado): não achei norma que trate disso e não li decisão de tribunal.
 - Se o fim normal do contrato de experiência dá direito ao seguro-desemprego quando a pessoa já tem o tempo mínimo somando empregos anteriores: a lei fala em "dispensado sem justa causa" e não li a regra do Ministério do Trabalho sobre isso.
 - Se o contrato de experiência precisa ser escrito ou anotado na carteira de trabalho digital pra valer: não li norma específica.
+
+## Conferência de 31/12/2026, só do contrato de primeiro emprego
+
+- `[li na fonte]` Lei 15.601, de 28/12/2026 (Diário Oficial de 29/12/2026, em vigor na publicação, art. 6º; https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm), que põe os arts. 441-A a 441-M na CLT.
+- Art. 441-D, § 1º: "poderá ser renovado até 3 (três) vezes", no limite de 24 meses. A regra do art. 451 (prorrogou mais de uma vez, perde o prazo) passou a ser dita só do contrato de experiência.
+- Art. 441-H, parágrafo único: não se aplica a indenização do art. 479, e vale a cláusula do art. 481 (princípios da rescisão do contrato por prazo indeterminado).
+- O intro dizia "um dos três casos" de contrato com data (CLT, art. 443, § 2º). Agora são mais, e a frase ficou "um dos casos".

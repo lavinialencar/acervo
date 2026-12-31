@@ -534,5 +534,5 @@ export const guia: GuiaSite = {
     "Se o BPC e outros benefícios pagos pelo INSS seguem exatamente esta tabela: a notícia do INSS fala em aposentados, pensionistas e beneficiários de auxílios.",
     "O que mudou entre a primeira tabela e a versão \"Corrigido\" do PDF: só lemos a versão que está no ar (a imagem da notícia traz as mesmas datas).",
   ],
-  relacionados: ["como-dar-entrada-na-aposentadoria", "prova-de-vida-inss", "decimo-terceiro-salario-quando-cai", "revisao-da-aposentadoria-prazo", "pensao-por-morte-quem-tem-direito", "feriados-nacionais-2027"],
+  relacionados: ["salario-minimo-2027-valor", "como-dar-entrada-na-aposentadoria", "prova-de-vida-inss", "decimo-terceiro-salario-quando-cai", "revisao-da-aposentadoria-prazo", "pensao-por-morte-quem-tem-direito", "feriados-nacionais-2027"],
 };

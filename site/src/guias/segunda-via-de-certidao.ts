@@ -114,7 +114,7 @@ export const guia: GuiaSite = {
     { p: "Como tirar a segunda via da certidão de divórcio?", r: "O divórcio é averbado no registro do casamento, e é a certidão de casamento que passa a mostrá-lo: a segunda via é pedida no registro civil, como as outras. No divórcio feito em cartório, o tabelionato onde está a escritura também dá certidão ou traslado dela, com a mesma força de prova." },
   ],
   ajuda: "Pra valor, prazo e dúvida sobre o registro, procure o próprio Cartório de Registro Civil. Se o registro tiver erro, se o cartório negar a gratuidade ou se a certidão de outra pessoa depender de juiz, procure a Defensoria Pública ou um advogado. Este guia organiza os passos e aponta a norma. Ele não substitui o atendimento do cartório.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o arquivo da certidão e os outros documentos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o arquivo da certidão e os outros documentos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O que o portal registrocivil.org.br cobra e como funciona por dentro: a página só abre com JavaScript e reCAPTCHA, e não foi lida.",
     "Valor da certidão e das taxas da central em cada estado.",

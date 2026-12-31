@@ -135,7 +135,7 @@ export const guia: GuiaSite = {
     { p: "Estrangeiro pode ter cartão do SUS?", r: "A Lei de Migração garante ao migrante acesso à saúde pública sem discriminação. Quem não tem CPF é identificado pelo número do cartão do SUS, o CNS." },
   ],
   ajuda: "Pra cartão novo, correção de dado e cartão impresso, procure a unidade de saúde ou a Secretaria Municipal de Saúde. Pra problema no app, o formulário Fale com o Meu SUS Digital, em Perfil. Pra dado do CPF, a Receita Federal. Se o atendimento for negado por falta do cartão, você pode procurar a Ouvidoria-Geral do SUS ou, se não tem como pagar advogado, a Defensoria Pública. Este guia organiza as regras e aponta a fonte. Ele não substitui o atendimento da unidade de saúde.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a foto do cartão do SUS e dos outros documentos da família, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a foto do cartão do SUS e dos outros documentos da família. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Lista nacional fechada de documentos pro cartão novo: não achamos. O Ministério fala em documentos pessoais e comprovante de endereço.",
     "Se dá pra imprimir o cartão sozinho a partir do app: as páginas lidas não dizem.",

@@ -95,3 +95,11 @@ Sobre a página do MTE (fonte 11): é a página oficial do Ministério do Trabal
 - Empregado doméstico (LC 150/2015) e trabalhador rural (Lei 5.889/1973) têm regras próprias em alguns pontos de rescisão; não pesquisados aqui.
 - Estabilidades que impedem a dispensa sem justa causa (gestante, membro da CIPA, acidente de trabalho e outras): fora do guia.
 - Texto das Súmulas 171 e 261 do TST: a página de súmulas deu 404; li só a ficha do Tema 236.
+
+## Conferência de 31/12/2026, só do contrato de primeiro emprego
+
+- `[li na fonte]` Lei 15.601, de 28/12/2026 (Diário Oficial de 29/12/2026, em vigor na publicação, art. 6º; https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm), que põe os arts. 441-A a 441-M na CLT.
+- Art. 441-H, parágrafo único: sem a metade do art. 479; valem os princípios da rescisão do contrato por prazo indeterminado (art. 481), que só entram "antes de expirado o termo ajustado".
+- Art. 441-H, caput: "Na hipótese de extinção do contrato de primeiro emprego, serão devidas a indenização sobre o saldo do FGTS e demais verbas trabalhistas, calculadas na forma da legislação aplicável". Não achamos quem explique se a multa vale quando o contrato chega ao fim na data. A Agência Câmara (17/12/2026) cita só a demissão sem justa causa.
+- CLT, art. 146: férias já adquiridas são pagas em qualquer tipo de saída.
+- Relidos no mesmo dia: CLT, arts. 147 e 479, Lei 8.036, art. 20, IX, Decreto 99.684, art. 14, e as perguntas frequentes do Ministério do Trabalho.

@@ -123,7 +123,7 @@ export const guia: GuiaSite = {
     { p: "Como comprovar união estável pra receber pensão por morte?", r: "Pro INSS, a lei pede início de prova material da união, da época dos fatos e produzida no máximo 24 meses antes do óbito. Só testemunha não basta, salvo motivo de força maior ou caso fortuito, na forma do regulamento." },
   ],
   ajuda: "Procure um advogado, ou a Defensoria Pública se não tiver como pagar, quando houver bens a dividir, filho menor, desacordo entre os dois ou dúvida sobre a data de início da união. No fim da união em cartório, advogado ou defensor é obrigatório. O tabelionato e o registro civil respondem sobre documentos e valores. Este guia organiza os passos e aponta a norma. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O Acervo ainda não tem este guia. No app, você guarda no celular, sem conta, a escritura ou o termo, a certidão do registro e os documentos de cada um, e ele avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a escritura ou o termo, a certidão do registro e os documentos de cada um. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se precisa morar junto e se a Justiça exige algum tempo mínimo: o Código não fixa, e não lemos decisões sobre isso.",
     "Se o termo declaratório no registro civil pode ser feito a distância.",

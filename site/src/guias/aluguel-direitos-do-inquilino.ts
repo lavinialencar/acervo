@@ -141,7 +141,7 @@ export const guia: GuiaSite = {
     { p: "Eu não tenho contrato de aluguel. Quais são meus direitos?", r: "A Lei do Inquilinato vale também pro aluguel combinado de boca: ela fala em locação ajustada verbalmente ou por escrito. No combinado verbal com prazo de menos de 30 meses, quando o prazo acaba a locação continua por prazo indeterminado, e o dono só retoma o imóvel nos casos que a lei lista. O dono tem que dar recibo com cada valor pago, sem recibo genérico." },
   ],
   ajuda: "Se chegar uma citação de despejo, procure logo a Defensoria Pública, se não puder pagar advogado, ou um advogado: os prazos contam a partir dela. Em briga sobre multa, caução ou despesas sem acordo entre as partes, quem resolve é a Justiça, e a Defensoria ou um advogado orientam. Este guia organiza as regras da Lei do Inquilinato e aponta o artigo. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o contrato, a descrição do estado do imóvel, os recibos e os avisos por escrito, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o contrato, a descrição do estado do imóvel, os recibos e os avisos por escrito. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Prazo pra devolver a caução em dinheiro no fim do contrato: não achamos na lei.",
     "Se é obrigatório fazer vistoria escrita na entrada e na saída: não achamos na lei.",

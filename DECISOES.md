@@ -1767,6 +1767,26 @@ Nove itens do agente do site venciam até 01/01/2027. Esta rodada pôs os guias 
 16. **Exceção que a lei deixa pra outra norma não é exceção pronta.** O guia do Cadastro Único dizia que a renda eventual ou sazonal fica fora da conta. O decreto e a portaria dizem "na forma" de uma instrução normativa, que não achamos. O guia passa a dizer a condição.
 17. **Regra que vem de tribunal leva o selo "regra do órgão".** Nunca "prazo da lei", que é só da lei, nem "recomendação", que faz a obrigação parecer opcional. É o caso do dia 20 do 13º em fim de semana e, antes dele, dos 5 dias úteis da Súmula 548 do STJ.
 
+## 31/12/2026, parte 150: o guia do salário mínimo de 2027 e a escala 5x2 com o dia exato
+
+O decreto do salário mínimo saiu em 23/12/2026, e o tema é o mais buscado da virada: 208 sugestões no autocompletar do Google em 31/12. É pauta de começo de ano, fora da cota de guia novo da semana.
+
+1. **Guia novo, `salario-minimo-2027-valor`:** valor do mês, do dia e da hora, quando cai na conta, quem não pode ganhar menos, o que sobe junto, os descontos e como o reajuste é definido. São 70 guias no site.
+2. **O guia não calcula o líquido.** Diz a alíquota do INSS, que não há imposto de renda nessa faixa e que o vale-transporte tem teto de 6%, cada um com a lei.
+3. **Piso estadual sem valor.** São Paulo, Santa Catarina e Rio Grande do Sul têm piso próprio em lei, e o de 2026 segue valendo até sair lei nova. O do Paraná foi fixado até 31/12/2026. Nenhum de 2027 foi achado, e número que muda por estado fica fora do guia.
+4. **Prazo pra cobrar diferença de salário:** vale a CLT, art. 11 (últimos 5 anos, até 2 anos depois do fim do contrato). O art. 119 ainda fala em 2 anos e é anterior à Constituição.
+5. **Escala 5x2:** o guia dizia "dezembro de 2026" e "dezembro de 2027", porque a emenda conta em meses. O dia está na Portaria MTE 2.041/2026, art. 16: 16/12/2026 e 16/12/2027. O STF manteve o começo por maioria, e sai do guia a frase que citava a liminar. A decisão foi lida na certidão do julgamento, porque a notícia não traz tudo: é a certidão que baixa de 1 ano pra 180 dias o prazo dos contratos com o poder público.
+6. **Entraram as dúvidas que o Ministério do Trabalho respondeu:** 8h24 por dia na fase de 42 horas, valor da hora extra, banco de horas, folga no domingo, 12x36, quem folga só depois do ciclo de trabalho e o que fazer se a empresa não cumprir.
+7. **Férias:** com 2 folgas por semana, a regra que proíbe começar as férias nos 2 dias antes do repouso passa a valer pra cada folga (Portaria 2.041, art. 4º, § 5º). Estava como "não verificado" nos dois guias.
+8. **O título e a descrição da escala não mudam:** o guia está no teste de busca que fecha em 08/01/2027.
+9. **32 guias diziam que o app não tinha o tema, e tem.** A frase agora diz que o guia também fica no app, pra consulta sem internet. Conferido contra a lista de guias do app, um por um.
+10. **Lei nova que parece contrariar a Constituição entra como pergunta aberta.** A Lei 15.601/2026 escreveu até 44 horas por semana no contrato de primeiro emprego, e o limite geral é de 42 desde 16/12/2026. O guia diz as duas coisas, cita a notícia da Agência Câmara de que o contrato terá de se adaptar e conta que não achou explicação do Ministério do Trabalho.
+11. **Contrato de primeiro emprego (Lei 15.601/2026).** O passo com quem pode ter, a condição de estudo e a duração fica no guia da carteira de trabalho, até existir guia próprio. Os de contrato de experiência, rescisão e aviso prévio davam como geral uma regra que não vale pra ele (perder a data na segunda prorrogação, indenização da metade), e ganharam a exceção.
+12. **Prova de vida:** o guia dizia "novembro de 2026" sobre o bloqueio do benefício. Procurado de novo em 31/12/2026, sem portaria nova: a frase ficou com a data nova.
+13. **O selo "regra do órgão" cobre mais do que norma.** Ele também marca regra de tribunal (a Súmula 548 do STJ) e página oficial de órgão (INPI, Receita). A legenda e a página de como conferimos passam a dizer isso.
+14. **Selo trocado no guia da gestante:** o prazo pra pedir os 60 dias do Empresa Cidadã está na lei (Lei 11.770/2008, art. 1º, § 1º, I) e aparecia como regra do órgão, no site e no app. Os outros selos com lei na fonte foram relidos: nenhum errado.
+15. **Guia que muda ganha a data nova da conferência,** como a página de como conferimos promete. Cada passo continua com a data em que a fonte dele foi lida.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

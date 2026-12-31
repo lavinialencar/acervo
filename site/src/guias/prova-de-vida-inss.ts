@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "Desde 2023, o próprio INSS faz a prova de vida cruzando dados. Só quem recebe aviso faz, no banco ou no Meu INSS. Como saber se é com você e os golpes.",
   resumo: "A prova de vida é anual, mas desde 2023 o próprio INSS faz a checagem, cruzando dados do governo, como o voto nas eleições. Quem não aparece em nenhuma base recebe aviso e faz a prova de vida no banco ou pelo Meu INSS.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "celular",
   tema: "inss",
   secoes: [
@@ -81,7 +81,7 @@ export const guia: GuiaSite = {
       curto: "Se não fizer",
       resumo: "A lei permite bloquear o pagamento",
       titulo: "O que acontece se a prova de vida não for feita",
-      intro: "A gente não conseguiu ler no Diário Oficial a portaria que vale hoje. Abaixo, a lei e o que o governo publicou.",
+      intro: "Até 31/12/2026, não achamos a portaria que diz se o bloqueio está valendo. Abaixo, a lei e o que o governo publicou.",
       passos: [
         { de: "A lei permite bloquear o pagamento" },
         { de: "Em 2025, o bloqueio foi suspenso por 6 meses", prazo: "6 meses" },
@@ -130,7 +130,7 @@ export const guia: GuiaSite = {
     { titulo: "A lei e o INSS falam de datas diferentes", texto: "A lei fala no mês do aniversário. O INSS diz que, desde 2024, conta da última prova de vida processada. Pra quem mora fora, a página do INSS ainda fala no mês do aniversário." },
     { titulo: "Mensagem que pede dado é golpe", texto: "O INSS diz que a mensagem oficial não pede CPF nem endereço e não manda link, e que ele não liga nem vai à casa de ninguém pedir dados ou pagamento pra prova de vida." },
     { titulo: "Votar não é a única forma", texto: "Quem não votou continua no cruzamento de dados. O INSS só manda aviso quando não acha nenhum registro." },
-    { titulo: "O bloqueio hoje não foi confirmado", texto: "A gente não conseguiu ler a portaria que vale em novembro de 2026. A situação do seu benefício aparece no Meu INSS e no 135." },
+    { titulo: "Não achamos se o bloqueio está valendo", texto: "Até 31/12/2026, não achamos portaria que diga se o bloqueio por falta de prova de vida está suspenso. A situação do seu benefício aparece no Meu INSS e no 135." },
   ],
   faq: [
     { p: "Prova de vida INSS: como fazer?", r: "Na maioria dos casos, o INSS faz sozinho, cruzando dados. Se você receber aviso, dá pra fazer no banco onde recebe, com documento oficial com foto, ou no site ou no aplicativo Meu INSS, por biometria facial." },
@@ -142,9 +142,9 @@ export const guia: GuiaSite = {
     { p: "Votar vale como prova de vida do INSS?", r: "Vale. O TSE manda ao INSS quem votou, e em 2026 o voto no primeiro ou no segundo turno pôde atualizar a prova de vida sozinho." },
   ],
   ajuda: "Ligue no 135 ou procure o banco ou uma agência do INSS se a prova de vida não aparecer no Meu INSS ou se o pagamento parar. Quem mora fora pode procurar o consulado pro atestado de vida. Se o benefício foi suspenso ou cessado e não voltou, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os documentos do benefício e o atestado de vida, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os documentos do benefício e o atestado de vida. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
-    "Se em novembro de 2026 o bloqueio por falta de prova de vida está suspenso: a última suspensão que lemos é a de janeiro de 2025.",
+    "Se o bloqueio por falta de prova de vida está suspenso: a última suspensão que lemos é a de janeiro de 2025, e até 31/12/2026 não achamos outra.",
     "O texto das portarias do INSS e do Ministério da Previdência sobre a prova de vida: o Diário Oficial bloqueou a leitura.",
     "Quantos dias há depois do aviso e quando o benefício é suspenso ou cessado: as regras que achamos são de 2023 e não confirmamos que valem hoje.",
     "Como pedir hoje o atendimento em casa que a lei prevê pra quem tem 80 anos ou mais ou dificuldade de locomoção.",

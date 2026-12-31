@@ -153,7 +153,7 @@ export const guia: GuiaSite = {
     { p: "Atrasei a parcela do financiamento: o que acontece?", r: "Depois da carência, o cartório de imóveis intima você a pagar em 15 dias. Pagando, o contrato continua. Sem pagamento, a propriedade passa pro banco e o imóvel vai a leilão. No imóvel residencial, há mais 30 dias em que ainda dá pra pagar." },
   ],
   ajuda: "Procure o banco ou a administradora pra pedir a lista de documentos, o saldo devedor e o valor pra quitar. Procure o Procon se o banco ou a administradora não responder, e a Defensoria Pública ou um advogado se você recebeu intimação do cartório, se o imóvel foi a leilão ou se a devolução do consórcio está sendo negada. Este guia organiza os prazos e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o contrato, a matrícula, os comprovantes das parcelas e o contrato do consórcio, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o contrato, a matrícula, os comprovantes das parcelas e o contrato do consórcio. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "A lista de documentos da Caixa pra financiamento e pro Minha Casa, Minha Vida: o site da Caixa não abriu pra leitura em 29/11/2026.",
     "Alíquota, base de cálculo e momento de pagar o ITBI: são de cada município.",

@@ -9,6 +9,30 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-31", tipo: "novo",
+    slug: "guia-novo-salario-minimo-2027",
+    titulo: "Guia novo: salário mínimo de 2027",
+    resumo: "R$ 1.743,00 por mês a partir de 1º de janeiro de 2027, com o valor do dia e da hora, a data em que cai na conta e o que sobe junto.",
+    texto: "O Decreto 13.219, de 23/12/2026, fixou o salário mínimo de 2027 em R$ 1.743,00 por mês, a partir de 1º de janeiro. São R$ 58,10 por dia e R$ 8,30 por hora, e a hora passa a R$ 8,72 em 16/12/2027, quando o limite da semana cai pra 40 horas. O guia mostra quando o valor novo cai na conta, quem não pode receber menos, os descontos do contracheque e o que acompanha o mínimo, como o BPC, o abono salarial e o seguro-desemprego. Ele não calcula o salário líquido. Até 31/12/2026, não achamos os pisos estaduais de 2027.",
+    guias: ["salario-minimo-2027-valor"],
+  },
+  {
+    data: "2026-12-31", tipo: "prazo",
+    slug: "escala-5x2-dias-exatos-e-8h24-por-dia",
+    titulo: "Escala 5x2: os dias exatos e as 8h24 por dia",
+    resumo: "As 2 folgas por semana e o limite de 42 horas valem desde 16/12/2026, e as 40 horas começam em 16/12/2027.",
+    texto: "A emenda que acabou com a escala 6x1 não escreve o dia de cada etapa, e o guia dizia só o mês. Agora ele traz os dias da Portaria MTE 2.041/2026 e a decisão do STF que manteve o começo em 16/12/2026. Entraram também as 8h24 por dia na fase de 42 horas, o valor da hora extra, o banco de horas, a folga no domingo, a escala 12x36, quem pode adiar folgas pro fim do ciclo de trabalho e o que fazer se a empresa não cumprir. No guia de férias, entrou o efeito das 2 folgas: as férias não começam nos 2 dias antes de cada uma.",
+    guias: ["fim-da-escala-6x1-o-que-muda", "ferias-clt-regras-e-prazos"],
+  },
+  {
+    data: "2026-12-31", tipo: "prazo",
+    slug: "contrato-de-primeiro-emprego-lei-15-601",
+    titulo: "Contrato de primeiro emprego: o que a lei nova muda",
+    resumo: "Vale desde 29/12/2026 pra quem tem de 18 a 29 anos, nunca teve vínculo formal e cumpre uma condição de estudo, com até 3 renovações e FGTS de 2% a 6%.",
+    texto: "A Lei 15.601, de 28/12/2026, criou um contrato com data marcada só pra primeiro emprego. Ela vale desde a publicação, em 29/12/2026. É pra quem tem de 18 a 29 anos, nunca teve vínculo formal de emprego e cumpre uma condição de estudo; contrato de experiência, trabalho intermitente e avulso não contam como vínculo. Dura de 6 a 24 meses, com até 3 renovações dentro desse limite. O guia da carteira de trabalho diz qual é essa condição. Os do contrato de experiência, da rescisão e do aviso prévio mostram a diferença na saída: se ele acaba antes da data, valem as regras do contrato sem data marcada, e não a indenização da metade. O FGTS é de 2% a 6%, conforme a empresa. A lei escreveu jornada de até 44 horas por semana, mas o limite geral é de 42 desde 16/12/2026. A Agência Câmara disse, em 17/12/2026, que esse contrato terá de se adaptar à mudança da escala. Do Ministério do Trabalho, não achamos explicação até 31/12/2026.",
+    guias: ["carteira-de-trabalho-digital-primeiro-emprego", "contrato-de-experiencia-prazo-e-direitos", "rescisao-o-que-receber-e-prazo", "aviso-previo-e-pedido-de-demissao", "decimo-terceiro-salario-quando-cai", "fim-da-escala-6x1-o-que-muda"],
+  },
+  {
     data: "2026-12-31", tipo: "prazo",
     slug: "o-que-muda-em-2027-e-ja-esta-nos-guias",
     titulo: "O que muda em 2027 e já está nos guias",
