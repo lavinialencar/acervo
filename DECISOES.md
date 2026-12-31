@@ -1856,7 +1856,8 @@ Depois do site (parte 152), a autora pediu a mesma volta no app: "é criar o des
 6. **Luto na Central:** quando só há prazo de luto, o bloco grande mostrava gente com bicho e adesivo amarelo, contra a regra da casa. Agora é `bloco-noite` com a flor.
 7. **Saiu:** os atalhos do fim da Central (Documentos e Guias estão na barra de baixo; seguem na Central sem prazos) e "Vence em breve" no perfil de gente, porque a validade já entra em Prazos. Na aba Acervo ele continua.
 8. **Conserto no caminho:** o passo do guia não dizia pro leitor de tela, no navegador, se estava aberto ou fechado (o `accessibilityState` não vira `aria-expanded` no React Native Web 0.21).
-9. **O site não mudou.** O desenho de cada passo segue na regra que os dois dividem; na lista do app, o que o site deixa sem desenho pra não repetir ganha o dele (`logic/desenhoDoPrazo.ts`).
+9. **No site mudou só a imagem do app:** a Central de exemplo (`TelaCentral.astro`, na home, no fim do guia e na /app), o guia de exemplo da /app, as imagens do README e as de compartilhar agora mostram o app como ele é. Os guias do site seguem iguais. O desenho de cada passo sai da regra que os dois dividem; na lista do app, o que o site deixa sem desenho pra não repetir ganha o dele (`logic/desenhoDoPrazo.ts`).
+10. **Quebra de linha:** a data, o "há 3 dias" e o que está entre parênteses descem inteiros (`logic/texto.ts`).
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from './texto';
+import { hifenQueNaoQuebra, notaQueCabe, parentesesJuntos, semViuva, tituloQueCabe } from './texto';
 
 describe('semViuva', () => {
   it('junta as duas últimas palavras com espaço que não quebra', () => {
@@ -40,5 +40,21 @@ describe('tituloQueCabe', () => {
     const titulo = hifenQueNaoQuebra('Licença e salário-maternidade');
     expect(tituloQueCabe(titulo, 260, 18).texto).toContain('salário\u2011maternidade');
     expect(tituloQueCabe(titulo, 106, 16).texto).toContain('salário-maternidade');
+  });
+});
+
+describe('notaQueCabe', () => {
+  it('parte na vírgula, nunca no meio da data', () => {
+    expect(notaQueCabe('Ana Lima, vence em 21/01/2027')).toBe('Ana Lima, vence\u00a0em\u00a021/01/2027');
+    expect(notaQueCabe('passou em 28/12/2026, há 3 dias')).toBe('passou\u00a0em\u00a028/12/2026, há\u00a03\u00a0dias');
+  });
+  it('sem data, só não deixa palavra sozinha', () => {
+    expect(notaQueCabe('O que fazer em cada evento da vida')).toBe('O que fazer em cada evento da\u00a0vida');
+  });
+});
+
+describe('parentesesJuntos', () => {
+  it('o que está entre parênteses desce inteiro', () => {
+    expect(parentesesJuntos('Registro de nascimento (DNV e certidão)')).toBe('Registro de nascimento (DNV\u00a0e\u00a0certidão)');
   });
 });

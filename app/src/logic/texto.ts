@@ -33,6 +33,19 @@ export function tituloQueCabe(texto: string, largura: number, letra: number, min
   return { texto: palavras.length > 2 && dupla <= largura ? semViuva(texto) : texto.trim(), letra: tamanho };
 }
 
+// A nota da linha ("Ana Lima, vence em 21/01/2027") parte na vírgula, nunca no meio da
+// data nem entre "há" e "3 dias".
+export function notaQueCabe(nota: string): string {
+  const partes = nota.trim().split(', ');
+  const juntas = partes.map((p) => (/\d/.test(p) && p.length <= 22 ? p.replace(/ /g, '\u00a0') : p));
+  return juntas.some((p, i) => p !== partes[i]) ? juntas.join(', ') : semViuva(nota);
+}
+
+// "(DNV e certidão)" desce inteiro, onde a largura da linha sobra.
+export function parentesesJuntos(texto: string): string {
+  return texto.replace(/\([^()]{1,24}\)/g, (p) => p.replace(/ /g, '\u00a0'));
+}
+
 // Hífen entre letras vira o hífen que não quebra (U+2011), na hora de mostrar:
 // "salário-maternidade" partia no hífen e deixava "maternidade" sozinha na
 // linha (auditoria de 21/12/2026, item 9). É o mesmo hífen da licença GPL 3.0

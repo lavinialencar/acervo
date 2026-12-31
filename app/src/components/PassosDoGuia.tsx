@@ -10,7 +10,7 @@ import { blocoDoPrazo } from '../logic/guiaCartoes';
 import type { EstadoDoPasso } from '../logic/passoFeito';
 import { diasAte } from '../logic/prazo';
 import { textoComTabela } from '../logic/tabelaDoPasso';
-import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
+import { hifenQueNaoQuebra, parentesesJuntos, semViuva } from '../logic/texto';
 import { dataBr } from '../logic/validadeDocumento';
 import { cor, fonte, raio } from '../theme/tokens';
 import type { PassoGuia } from '../types/modelo';
@@ -34,6 +34,12 @@ type Props = {
   aoMarcar: () => void;
 };
 
+// O que está entre parênteses desce inteiro; sem ele, a última palavra não fica sozinha.
+function tituloDoProximo(titulo: string): string {
+  const junto = parentesesJuntos(hifenQueNaoQuebra(titulo));
+  return junto.endsWith(')') ? junto : semViuva(junto);
+}
+
 // Em guia de luto o azul é o escuro.
 export function ProximoPrazo({ passo, pendencia, aberto, aoAbrir, aoMarcar, largo, luto }: Props & { pendencia: PendenciaRow; largo: boolean; luto: boolean }) {
   const tempo = tempoDoPrazo(pendencia.data_vencimento);
@@ -45,7 +51,7 @@ export function ProximoPrazo({ passo, pendencia, aberto, aoAbrir, aoMarcar, larg
         <Etiqueta texto={ROTULO_PRAZO[passo.tipoPrazo]} style={estilos.selo} />
       </View>
       <Text style={[estilos.data, estilos.branco]}>{dataDoPrazo(pendencia.data_vencimento, 'prazo')}</Text>
-      <Text style={[tituloDoBloco, estilos.grandeTitulo]}>{semViuva(hifenQueNaoQuebra(passo.titulo))}</Text>
+      <Text style={[tituloDoBloco, estilos.grandeTitulo]}>{tituloDoProximo(passo.titulo)}</Text>
       {aberto ? <Detalhe passo={passo} noAzul /> : null}
       <View style={estilos.acoes}>
         <AcaoEmTexto rotulo={aberto ? 'Fechar' : 'Ver o passo'} expandido={aberto} noAzul aoTocar={aoAbrir} />

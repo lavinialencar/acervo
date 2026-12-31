@@ -5,7 +5,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { marcaAberta } from '../navigation/PilhaDividida';
 import type { FundoDeBloco } from '../logic/cores';
-import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from '../logic/texto';
+import { hifenQueNaoQuebra, notaQueCabe, tituloQueCabe } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
@@ -51,7 +51,7 @@ export function TextosDaLinha({
   return (
     <View style={estilos.textos}>
       <Text style={[estilos.titulo, { fontSize: nome.letra }, quieto && estilos.quieto]}>{nome.texto}</Text>
-      {nota ? <Text style={estilos.nota}>{semViuva(nota)}</Text> : null}
+      {nota ? <Text style={estilos.nota}>{notaQueCabe(nota)}</Text> : null}
       {tipo ? <Text style={estilos.tipo}>{tipo}</Text> : null}
     </View>
   );

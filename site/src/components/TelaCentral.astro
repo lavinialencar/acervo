@@ -1,11 +1,12 @@
 ---
 // A tela Central do app, desenhada em HTML com dados de exemplo. Nasceu no topo da página do app e virou componente em
 // 23/12/2026, quando passou a aparecer também na chamada do fim do guia e do início (BlocoApp.astro, DECISOES parte 126).
-// Em blocos desde 24/12/2026 (parte 139), como o app: o próximo prazo grande, em azul, e um bloco de cor pra cada um dos
-// outros. O dia de exemplo é 31/12/2026, o mesmo da página do app. Quem usa dá a largura e, se quiser, corta a altura. Cada bloco com a classe `dia`
+// Em lista desde 31/12/2026 (parte 153), como o app: o próximo prazo no bloco azul e uma linha com quadro pra cada um dos
+// outros, em "Vem aí" e "A data já passou". O desenho de cada linha é o que o app escolhe. O dia de exemplo é 31/12/2026, o mesmo da página do app. Quem usa dá a largura e, se quiser, corta a altura. Cada item com a classe `dia`
 // cresce de 94% pra 100% quando --f vai de 0 a 1; o script de cada página anima, e sem ele --f vale 1.
 // Os ícones da barra são os do app (Phosphor Icons, licença MIT em LICENSES/phosphor-MIT.txt).
 import Cena from "./Cena.astro";
+import ObjetoNoBloco from "./ObjetoNoBloco.astro";
 const barra = [
   "M224 120v96a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8v-52a4 4 0 0 0-4-4h-40a4 4 0 0 0-4 4v52a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-96a16 16 0 0 1 4.69-11.31l80-80a16 16 0 0 1 22.62 0l80 80A16 16 0 0 1 224 120",
   "M144 192a8 8 0 0 1-8 8h-16a8 8 0 0 1 0-16h16a8 8 0 0 1 8 8M120 72h16a8 8 0 0 0 0-16h-16a8 8 0 0 0 0 16m16 48h-16a8 8 0 0 0 0 16h16a8 8 0 0 0 0-16m80-80v176a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V40a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16M56 152h144v-48H56Zm0-112v48h144V40Zm144 176v-48H56v48z",
@@ -13,12 +14,13 @@ const barra = [
   "M72 144H32a8 8 0 0 1 0-16h35.72l13.62-20.44a8 8 0 0 1 13.32 0l25.34 38l9.34-14A8 8 0 0 1 136 128h24a8 8 0 0 1 0 16h-19.72l-13.62 20.44a8 8 0 0 1-13.32 0L88 126.42l-9.34 14A8 8 0 0 1 72 144M178 40c-20.65 0-38.73 8.88-50 23.89C116.73 48.88 98.65 40 78 40a62.07 62.07 0 0 0-62 62v2.25a8 8 0 1 0 16-.5V102a46.06 46.06 0 0 1 46-46c19.45 0 35.78 10.36 42.6 27a8 8 0 0 0 14.8 0c6.82-16.67 23.15-27 42.6-27a46.06 46.06 0 0 1 46 46c0 53.61-77.76 102.15-96 112.8c-10.83-6.31-42.63-26-66.68-52.21a8 8 0 1 0-11.8 10.82c31.17 34 72.93 56.68 74.69 57.63a8 8 0 0 0 7.58 0C136.21 228.66 240 172 240 102a62.07 62.07 0 0 0-62-62",
   "M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m109.94-52.79a8 8 0 0 0-3.89-5.4l-29.83-17l-.12-33.62a8 8 0 0 0-2.83-6.08a111.9 111.9 0 0 0-36.72-20.67a8 8 0 0 0-6.46.59L128 41.85L97.88 25a8 8 0 0 0-6.47-.6a112.1 112.1 0 0 0-36.68 20.75a8 8 0 0 0-2.83 6.07l-.15 33.65l-29.83 17a8 8 0 0 0-3.89 5.4a106.5 106.5 0 0 0 0 41.56a8 8 0 0 0 3.89 5.4l29.83 17l.12 33.62a8 8 0 0 0 2.83 6.08a111.9 111.9 0 0 0 36.72 20.67a8 8 0 0 0 6.46-.59L128 214.15L158.12 231a7.9 7.9 0 0 0 3.9 1a8.1 8.1 0 0 0 2.57-.42a112.1 112.1 0 0 0 36.68-20.73a8 8 0 0 0 2.83-6.07l.15-33.65l29.83-17a8 8 0 0 0 3.89-5.4a106.5 106.5 0 0 0-.03-41.52m-15 34.91l-28.57 16.25a8 8 0 0 0-3 3c-.58 1-1.19 2.06-1.81 3.06a7.94 7.94 0 0 0-1.22 4.21l-.15 32.25a95.9 95.9 0 0 1-25.37 14.3L134 199.13a8 8 0 0 0-3.91-1h-3.83a8.1 8.1 0 0 0-4.1 1l-28.84 16.1A96 96 0 0 1 67.88 201l-.11-32.2a8 8 0 0 0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.1 8.1 0 0 0-3-3.06l-28.6-16.29a90.5 90.5 0 0 1 0-28.26l28.52-16.28a8 8 0 0 0 3-3c.58-1 1.19-2.06 1.81-3.06a7.94 7.94 0 0 0 1.22-4.21l.15-32.25a95.9 95.9 0 0 1 25.37-14.3L122 56.87a8 8 0 0 0 4.1 1h3.64a8.1 8.1 0 0 0 4.1-1l28.84-16.1A96 96 0 0 1 188.12 55l.11 32.2a8 8 0 0 0 1.22 4.22c.62 1 1.23 2 1.8 3.06a8.1 8.1 0 0 0 3 3.06l28.6 16.29a90.5 90.5 0 0 1 .05 28.29Z",
 ];
-const outros = [
-  { n: "Teste do pezinho", t: "há 6 dias", d: "passou em 25/12", s: "recomendação", c: "medio" },
-  { n: "CNH", t: "15 dias", d: "vence em 15/01/2027", c: "claro" },
-  { n: "Incluir no plano de saúde", t: "19 dias", d: "até 19/01/2027", s: "prazo da lei", c: "ceu" },
-  { n: "RG do Rafael", t: "4 meses", d: "vence em 12/05/2027", c: "nevoa" },
-];
+const vem = [
+  { n: "CNH", q: "15", u: "dias", d: "vence em 15/01/2027", o: "carro" },
+  { n: "Incluir no plano de\u00a0saúde", q: "19", u: "dias", d: "até 19/01/2027", s: "prazo da lei", o: "estetoscopio" },
+  { n: "RG do Rafael", q: "4", u: "meses", d: "vence em 12/05/2027", o: "documento" },
+] as const;
+const passou = [{ n: "Teste do pezinho", q: "6", u: "dias", d: "passou em 25/12", s: "recomendação", o: "estetoscopio" }] as const;
+const grupos = [{ t: "Vem aí", l: vem }, { t: "A data já passou", l: passou }];
 ---
 <div class="cel-tela">
   <div class="cel-cab"><p class="cel-t">Central</p><span class="cel-mais" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
@@ -29,11 +31,18 @@ const outros = [
     <span class="cb-s">prazo da lei</span>
     <Cena nome="bicho" cor="var(--amarelo)" class="cb-cena" />
   </div>
-  <div class="cb-grade">
-    {outros.map((o) => (
-      <div class={`dia cb-p cb-${o.c}`}><span class="cb-n">{o.n}</span><b class="cb-t num">{o.t}</b><span class="cb-d num">{o.d}</span>{o.s && <span class="cb-s">{o.s}</span>}</div>
-    ))}
-  </div>
+  {grupos.map((g) => (
+    <div class="cb-grupo">
+      <p class="cb-g">{g.t}</p>
+      {g.l.map((o) => (
+        <div class="dia cb-l">
+          <span class="cb-q"><ObjetoNoBloco nome={o.o} /></span>
+          <span class="cb-x"><span class="cb-n">{o.n}</span><span class="cb-d num">{o.d}</span>{"s" in o && <span class="cb-k">{o.s}</span>}</span>
+          <span class="cb-f num"><b>{o.q}</b>{o.u}</span>
+        </div>
+      ))}
+    </div>
+  ))}
   <div class="cel-barra">
     {barra.map((d, i) => <span class:list={["cb-i", i === 0 && "aberta"]}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d={d} /></svg>{i === 0 && "Central"}</span>)}
   </div>
@@ -49,34 +58,37 @@ const outros = [
 .cb-grande .cb-n{width:58%;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.3}
 .cb-grande .cb-t{font-size:40px;letter-spacing:-.03em;line-height:1.08;margin:3px 0 auto}
 .cb-grande :global(.cb-cena){position:absolute;right:-2px;bottom:-2px;width:53%;height:auto}
-.cb-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.cb-p{display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:12px 13px;border-radius:22px;color:var(--tinta)}
+.cb-g{margin:14px 6px 4px;font-family:var(--ft);font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.25}
+.cb-l{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;padding:6px 6px}
+.cb-q{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--bloco-lilas-claro)}
+.cb-l:nth-child(odd) .cb-q{background:var(--bloco-claro)}
+.cb-q :global(svg){width:31px;height:31px}
+.cb-x{display:flex;flex-direction:column;min-width:0}
+.cb-l .cb-n{font-size:14px}
+.cb-l .cb-d{color:var(--fraco)}
+.cb-k{font-size:11px;font-weight:600;line-height:1.35;color:var(--tinta-2)}
+.cb-f{display:flex;flex-direction:column;align-items:flex-end;font-size:11.5px;line-height:1.25;color:var(--fraco)}
+.cb-f b{font-family:var(--ft);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.05;color:var(--tinta)}
 .cb-n{font-family:var(--ft);font-weight:700;font-size:14.5px;line-height:1.25}
-.cb-t{font-family:var(--ft);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-top:auto}
+.cb-t{font-family:var(--ft);font-weight:700;letter-spacing:-.02em}
 .cb-d,.cb-s{font-size:11.5px;line-height:1.4}
-.cb-p .cb-d{font-size:11px;letter-spacing:-.01em}
-/* a etiqueta branca nos blocos pequenos; no próximo prazo, o adesivo amarelo inclinado, igual ao app (parte 142) */
+/* no próximo prazo, o adesivo amarelo inclinado, igual ao app (parte 142); nas linhas o tipo vai em texto */
 .cb-s{font-weight:600;color:var(--tinta);border-radius:var(--raio-selo);white-space:nowrap}
-.cb-p .cb-s{margin-top:5px;margin-left:-2px;padding:2px 8px;background:#fff;font-size:11px}
 .cb-grande .cb-s{margin-top:9px;padding:4px 11px;background:var(--amarelo);font-size:12px;transform:rotate(-4deg)}
-.cb-medio{background:var(--bloco-medio)}
-.cb-claro{background:var(--bloco-claro)}
-.cb-ceu{background:var(--bloco-ceu)}
-.cb-nevoa{background:var(--bloco-lilas-claro)}
 .cel-barra{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px;border-radius:999px;background:var(--papel);box-shadow:0 5px 18px rgba(21,23,28,.14),0 1px 3px rgba(21,23,28,.08)}
 .cb-i{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;height:40px;font-size:12.5px;font-weight:600;color:var(--tinta)}
 .cb-i svg{width:20px;height:20px;flex:none}
-.cb-i.aberta{flex:none;padding:0 14px;border-radius:999px;background:var(--no);color:#fff}
+.cb-i.aberta{flex:none;padding:0 14px;border-radius:999px;background:var(--bloco-claro);color:var(--no-escuro)}
 /* celular de exemplo em tela de 320: a letra acompanha a coluna */
 @container (max-width:260px){
-  .cb-p{padding:11px 9px}
-  .cb-p :is(.cb-d,.cb-s){font-size:10.5px}
+  .cb-l{grid-template-columns:40px minmax(0,1fr) auto;gap:9px;padding:5px 2px}
+  .cb-q{width:40px;height:40px;border-radius:12px}
+  .cb-q :global(svg){width:26px;height:26px}
   .cb-grande .cb-n{width:66%;font-size:12.5px}
-  .cb-p .cb-n{font-size:13px}
-  .cb-p .cb-t{font-size:17px}
+  .cb-l .cb-n{font-size:13px}
+  .cb-l .cb-d{font-size:10.5px}
   .cb-grande .cb-t{font-size:34px}
   .cb-grande :global(.cb-cena){width:45%} /* a 320 o focinho cobria o ano da data */
-  .cb-p .cb-s{padding:2px 6px;font-size:10px;margin-left:-3px}
 }
 @media print{
   .cel-tela .dia{transform:none!important}
