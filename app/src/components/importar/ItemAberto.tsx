@@ -8,6 +8,7 @@ import { CampoData } from '../CampoData';
 import { Escolhas } from '../Escolhas';
 import { Grupo, Linha } from '../Lista';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../PerguntaPorVez';
+import { QuadrosDeTipo } from '../QuadrosDeTipo';
 import { Miniatura } from './Miniatura';
 import { TIPOS_DOCUMENTO } from '../../db/documentos';
 import type { PessoaGuardada } from '../../db/pessoas';
@@ -152,7 +153,7 @@ export function ItemAberto({
 
   function campo(p: Pergunta) {
     if (p === 'tipo') {
-      return <Escolhas rotulo="Qual documento é" opcoes={TIPOS_DOCUMENTO.map((t) => ({ valor: t as string, rotulo: t }))} valor={rascunho.tipo} aoEscolher={(tipo) => mudar({ tipo })} />;
+      return <QuadrosDeTipo tipos={TIPOS_DOCUMENTO} valor={rascunho.tipo} aoEscolher={(tipo) => mudar({ tipo })} />;
     }
     if (p === 'dono') {
       return (

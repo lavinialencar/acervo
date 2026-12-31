@@ -205,6 +205,16 @@ export function desenhoDoTipo(tipo: string | null | undefined): NomeDesenho {
   return (tipo && DESENHO_DO_TIPO[tipo]) || 'documento';
 }
 
+// O tipo no quadro de escolher (parte 155): sem a sigla entre parênteses, sem o que o desenho
+// já diz, e com "de nascimento" descendo inteiro. O nome guardado e o lido em voz alta são os
+// de sempre: ele é a chave da família, do desenho e dos documentos essenciais.
+export function tipoNoQuadro(tipo: string): string {
+  return tipo
+    .replace(/\s*\([^()]*\)$/, '')
+    .replace('Carteirinha do plano de saúde', 'Carteirinha do plano')
+    .replace(/ (de|do|da) (?=\S+$)/, ' $1\u00a0');
+}
+
 // Busca do Acervo nos prazos abertos: pelo começo de cada palavra do título e
 // da fonte, sem acento, como a busca de documentos.
 export function buscarPrazos<T extends Pick<PendenciaRow, 'id' | 'titulo' | 'descricao'>>(pendencias: T[], texto: string): T[] {

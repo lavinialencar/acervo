@@ -21,6 +21,7 @@ import { CapaDoDocumento } from '../components/CapaDoDocumento';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { DA_CASA, donoDe } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
+import { QuadrosDeTipo } from '../components/QuadrosDeTipo';
 import { CampoData } from '../components/CampoData';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
 import { Grupo, Linha } from '../components/Lista';
@@ -438,29 +439,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   function resposta(p: PerguntaDocumento) {
     if (p === 'tipo') {
-      return (
-        <View style={estilos.tipos} accessibilityRole="radiogroup">
-          {TIPOS_DOCUMENTO.map((t) => {
-            const ativo = t === resp.tipo;
-            return (
-              <Pressable
-                key={t}
-                accessibilityRole="radio"
-                accessibilityLabel={t}
-                accessibilityState={{ checked: ativo }}
-                // No navegador o accessibilityState não vira aria-checked; quem
-                // volta à pergunta pelo leitor de tela precisa ouvir qual está
-                // escolhido.
-                aria-checked={ativo}
-                style={[estilos.tipo, ativo && estilos.tipoAtivo]}
-                onPress={() => escolherTipo(t)}
-              >
-                <Text style={[estilos.tipoTexto, ativo && estilos.tipoTextoAtivo]}>{t}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      );
+      return <QuadrosDeTipo tipos={TIPOS_DOCUMENTO} valor={resp.tipo} aoEscolher={escolherTipo} />;
     }
     if (p === 'dono') {
       return (
@@ -651,28 +630,6 @@ const estilos = StyleSheet.create({
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 16 },
   ajuda: { fontSize: 13, color: cor.fraco, marginTop: 8, lineHeight: 18 },
-  tipos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  // 44 de toque no celular (auditoria de 21/12/2026, item 12; eram 37). A
-  // altura é fixa e o texto fica no meio, então o contorno de 1,5 do escolhido
-  // não mexe no tamanho do chip. Chip e campo com contorno fracoMais (4,1:1):
-  // borda de controle pede 3:1, e linha dava 1,27:1 (item 11).
-  tipo: {
-    minHeight: 44,
-    justifyContent: 'center',
-    borderRadius: raio.botao,
-    borderWidth: 1,
-    borderColor: cor.fracoMais,
-    backgroundColor: cor.papel,
-    paddingHorizontal: 15,
-  },
-  tipoAtivo: {
-    borderColor: cor.no,
-    borderWidth: 1.5,
-    backgroundColor: cor.noClaro,
-    paddingHorizontal: 14.5,
-  },
-  tipoTexto: { fontSize: 14, fontFamily: fonte.medio, color: cor.tinta },
-  tipoTextoAtivo: { color: cor.noEscuro, fontFamily: fonte.semiNegrito },
   input: campoDeTexto,
   inputMultilinha: { minHeight: 72, textAlignVertical: 'top' },
   // Lado a lado no celular; em tela muito estreita, um embaixo do outro.

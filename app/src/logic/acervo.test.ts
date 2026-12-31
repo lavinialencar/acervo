@@ -20,6 +20,7 @@ import {
   resumoDaPasta,
   resumoDoAcervo,
   textoFeitos,
+  tipoNoQuadro,
   tituloNaLinha,
 } from './acervo';
 
@@ -193,5 +194,12 @@ describe('a pasta de documentos', () => {
 
   it('todo tipo de documento tem um desenho que existe', () => {
     for (const tipo of [...TIPOS_DOCUMENTO, null, 'Outro']) expect(DESENHOS[desenhoDoTipo(tipo)]).toBeDefined();
+  });
+  it('no quadro o tipo vai curto, e nenhum fica igual a outro', () => {
+    expect(tipoNoQuadro('Documento do carro (CRLV)')).toBe('Documento do\u00a0carro');
+    expect(tipoNoQuadro('Carteirinha do plano de saúde')).toBe('Carteirinha do\u00a0plano');
+    expect(tipoNoQuadro('Certidão de nascimento')).toBe('Certidão de\u00a0nascimento');
+    expect(tipoNoQuadro('RG ou CIN')).toBe('RG ou CIN');
+    expect(new Set(TIPOS_DOCUMENTO.map(tipoNoQuadro)).size).toBe(TIPOS_DOCUMENTO.length);
   });
 });
