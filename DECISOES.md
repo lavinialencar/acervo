@@ -1787,6 +1787,14 @@ O decreto do salário mínimo saiu em 23/12/2026, e o tema é o mais buscado da 
 14. **Selo trocado no guia da gestante:** o prazo pra pedir os 60 dias do Empresa Cidadã está na lei (Lei 11.770/2008, art. 1º, § 1º, I) e aparecia como regra do órgão, no site e no app. Os outros selos com lei na fonte foram relidos: nenhum errado.
 15. **Guia que muda ganha a data nova da conferência,** como a página de como conferimos promete. Cada passo continua com a data em que a fonte dele foi lida.
 
+## 31/12/2026, parte 151: a data da conferência aparecia um dia antes no app
+
+O passo do guia dizia "Conferido em 30/12/2026" pra fonte lida em 31/12. Valia pra todos os passos dos 49 guias do app, desde que a data entrou na tela. O site sempre mostrou o dia certo.
+
+1. **Causa:** a data do guia não tem hora. Lida com `new Date()`, vira meia-noite no horário UTC, que no Brasil ainda é o dia anterior.
+2. **Conserto:** a tela usa `dataBr`, a função que o app já usava na validade dos documentos.
+3. **Trava:** um teste confere o dia de todos os passos e recusa tela que passe `consultadoEm` por `new Date()`. Os prazos da pessoa não tinham o erro: são guardados com a hora.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
