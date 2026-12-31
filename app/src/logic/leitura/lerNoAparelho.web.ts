@@ -32,13 +32,18 @@ function comLimite<T>(promessa: Promise<T>, ms: number): Promise<T> {
   ]).finally(() => clearTimeout(relogio));
 }
 
+// Módulo que não carregou fica marcado como falho até a página recarregar: no Chromium 153, "Tentar de novo" nem pedia o
+// arquivo outra vez, e PDF não era mais lido. Depois de uma falha, o endereço muda. O sw.js guarda só pelo caminho.
+let falhas = 0;
+
 function carregarScript(nome: string, tipo = ''): Promise<void> {
   return new Promise((pronto, falhar) => {
     const s = janela.document.createElement('script');
     if (tipo) s.type = tipo;
-    s.src = `${PASTA}/${nome}`;
+    s.src = `${PASTA}/${nome}${falhas ? `?de-novo=${falhas}` : ''}`;
     s.onload = () => pronto();
     s.onerror = () => {
+      falhas += 1;
       s.remove();
       falhar(new Error(`${nome} não carregou`));
     };
