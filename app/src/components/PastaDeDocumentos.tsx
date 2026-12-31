@@ -5,6 +5,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { contornoDaPasta } from '../logic/contornoDaPasta';
 import type { CorDeDocumento } from '../logic/cores';
 import { notaQueCabe } from '../logic/texto';
 import { marcaAberta } from '../navigation/PilhaDividida';
@@ -19,9 +20,7 @@ const CORPO = 128;
 // À vista de cada pasta: a mesma faixa de 92 dos cartões.
 const SOBE = CORPO + ABA - 92;
 
-const forma = (l: number, h: number) =>
-  `M0 ${CANTO}A${CANTO} ${CANTO} 0 0 1 ${CANTO} 0H118C130 0 134 4 140 ${ABA / 2}S150 ${ABA} 162 ${ABA}H${l - CANTO}` +
-  `A${CANTO} ${CANTO} 0 0 1 ${l} ${ABA + CANTO}V${h - CANTO}A${CANTO} ${CANTO} 0 0 1 ${l - CANTO} ${h}H${CANTO}A${CANTO} ${CANTO} 0 0 1 0 ${h - CANTO}Z`;
+const FORMA = { canto: CANTO, aba: ABA, ate: 118, descida: 44 };
 
 export function PastaDeDocumentos({
   nome,
@@ -56,7 +55,7 @@ export function PastaDeDocumentos({
     >
       <Svg width={l} height={h} viewBox={`0 0 ${l} ${h}`} style={estilos.forma}>
         {/* Metade do traço cai fora do desenho: 4 mostra os 2 do cartão aberto. */}
-        <Path d={forma(l, h)} fill={cor[fundo]} stroke={aberta ? cor.no : 'none'} strokeWidth={4} />
+        <Path d={contornoDaPasta(l, h, FORMA)} fill={cor[fundo]} stroke={aberta ? cor.no : 'none'} strokeWidth={4} />
       </Svg>
       <View style={estilos.dentro}>
         <View style={estilos.textos}>

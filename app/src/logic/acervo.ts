@@ -205,6 +205,15 @@ export function desenhoDoTipo(tipo: string | null | undefined): NomeDesenho {
   return (tipo && DESENHO_DO_TIPO[tipo]) || 'documento';
 }
 
+// O desenho da pastinha de cada família, na aba Acervo (parte 155).
+export const DESENHO_DA_FAMILIA: Record<FamiliaDocumento, NomeDesenho> = {
+  identidade: 'identidade',
+  transito: 'volante',
+  viagem: 'passaporte',
+  registro: 'carimbo',
+  outros: 'pasta',
+};
+
 // O tipo no quadro de escolher (parte 155): sem a sigla entre parênteses, sem o que o desenho
 // já diz, e com "de nascimento" descendo inteiro. O nome guardado e o lido em voz alta são os
 // de sempre: ele é a chave da família, do desenho e dos documentos essenciais.
