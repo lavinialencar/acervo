@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, Switch, ScrollView, StyleSheet, Pressable, Platform } from 'react-native';
 import { Desenho } from '../components/Desenhos';
+import { Carteirinha } from '../components/Carteirinha';
 import { FormularioEmCartao } from '../components/FormularioEmCartao';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { alerta } from '../logic/alerta';
@@ -38,7 +39,8 @@ import { atualizarWidgetFichaEmergencia } from '../notificacoes/fichaEmergenciaI
 // Desde 21/12/2026 (revisão de design, item 1, regra 6 da dona), uma pergunta
 // por vez: na primeira vez (ficha nunca salva), os 7 campos em ordem, cada um
 // com Pular, e no app de loja a tela de bloqueio por último. Salva uma vez, a
-// ficha abre na lista das respostas, e tocar numa abre só aquela, com Salvar.
+// ficha abre em carteirinha (31/12/2026, parte 155) e, dela, na lista das respostas;
+// tocar numa abre só aquela, com Salvar.
 
 const NO_NAVEGADOR = Platform.OS === 'web';
 const ORDEM = perguntasDaFicha(!NO_NAVEGADOR);
@@ -58,6 +60,8 @@ export function FichaEmergenciaScreen() {
   const [erro, setErro] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
+  // Salva, a ficha abre em carteirinha; "Mudar as respostas" abre a lista com todas.
+  const [naLista, setNaLista] = useState(false);
 
   function carregar() {
     setErro(false);
@@ -79,7 +83,7 @@ export function FichaEmergenciaScreen() {
   const chaveDaTela = JSON.stringify(estado.tela);
   useEffect(() => {
     rolagem.current?.scrollTo({ y: 0, animated: false });
-  }, [chaveDaTela]);
+  }, [chaveDaTela, naLista]);
 
   // Um jeito só de gravar, no fim da primeira vez e no Salvar de uma resposta:
   // a notificação do Android e o widget do iPhone andam junto com o banco.
@@ -139,8 +143,9 @@ export function FichaEmergenciaScreen() {
       await gravar(ficha);
       setEstado(passo.estado);
       // No lugar da janela "Salvo" de antes, que no navegador abria a cada
-      // resposta salva: a frase fica escrita em cima da lista.
+      // resposta salva: a frase fica escrita em cima da carteirinha.
       setSalvo(true);
+      setNaLista(false);
     } catch (e) {
       alerta('Não deu pra salvar', e instanceof Error ? e.message : undefined);
     } finally {
@@ -168,11 +173,6 @@ export function FichaEmergenciaScreen() {
     return (
       <>
         <Text style={styles.dica}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
-        {salvo ? (
-          <Text style={styles.salvo} accessibilityLiveRegion="polite">
-            Salvo.
-          </Text>
-        ) : null}
         <View style={styles.lista}>
           <Grupo>
             {CAMPOS_FICHA.map((campo, i) => (
@@ -193,6 +193,32 @@ export function FichaEmergenciaScreen() {
             )}
           </Grupo>
         </View>
+        <Pressable accessibilityRole="button" style={styles.volta} onPress={() => setNaLista(false)}>
+          <Text style={styles.voltaTexto}>Voltar pra ficha</Text>
+        </Pressable>
+      </>
+    );
+  }
+
+  function carteirinha() {
+    return (
+      <>
+        {salvo ? (
+          <Text style={styles.salvo} accessibilityLiveRegion="polite">
+            Salvo.
+          </Text>
+        ) : null}
+        <Carteirinha
+          dados={guardada.dados}
+          telaDeBloqueio={
+            NO_NAVEGADOR ? undefined : { aparece: guardada.ativa, aoTocar: () => abrirResposta(PERGUNTA_TELA_DE_BLOQUEIO) }
+          }
+          aoResponder={abrirResposta}
+          aoMudar={() => {
+            setSalvo(false);
+            setNaLista(true);
+          }}
+        />
       </>
     );
   }
@@ -305,7 +331,7 @@ export function FichaEmergenciaScreen() {
         alto={primeira}
         arte={respondendo ? undefined : (altura) => <Desenho nome="estetoscopio" tamanho={altura - 16} corpo />}
       >
-        {pergunta ? perguntaAberta(pergunta) : respostas()}
+        {pergunta ? perguntaAberta(pergunta) : naLista ? respostas() : carteirinha()}
         {primeira || !pergunta ? (
           <Text style={styles.aviso}>
             {semViuva(
@@ -333,7 +359,10 @@ const styles = StyleSheet.create({
     fontFamily: fonte.semiNegrito,
     color: cor.tinta,
     marginTop: 12,
+    marginBottom: 4,
   },
+  volta: { minHeight: 48, justifyContent: 'center', alignSelf: 'center', paddingHorizontal: 12, marginTop: 8 },
+  voltaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
   dica: {
     fontSize: 15,
     lineHeight: 21,
