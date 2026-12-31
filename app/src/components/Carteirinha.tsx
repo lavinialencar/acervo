@@ -2,9 +2,10 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { MARGEM_DO_BLOCO, MARGEM_DO_TEXTO } from '../logic/blocos';
 import { dadosDaCarteirinha } from '../logic/carteirinha';
+import { podeTirarFoto } from '../logic/escolherArquivo';
 import { semViuva, tituloQueCabe } from '../logic/texto';
 import { useLarguraDaTela } from '../navigation/PilhaDividida';
 import { botaoNeutroApertado, cor, fonte, raio } from '../theme/tokens';
@@ -37,6 +38,8 @@ export function Carteirinha({
   const { texto: tipoEscrito, letra } = curto
     ? { texto: tipo, letra: Math.min(84, Math.floor(doTipo / (Math.max(2, tipo.length) * 0.66))) }
     : tituloQueCabe(tipo, doTipo, 30, 17);
+  // No computador não tem o que ligar: o mesmo teste que decide se há câmera à mão.
+  const liga = Platform.OS !== 'web' || podeTirarFoto();
   const rosto = nome ? { nome, fotoId: null, vez: 0 } : null;
   return (
     <View style={estilos.tudo}>
@@ -74,7 +77,7 @@ export function Carteirinha({
             {contato.nome ? <Text style={estilos.contatoNome}>{semViuva(contato.nome)}</Text> : null}
             {contato.telefone ? <Text style={[estilos.telefone, !contato.nome && estilos.contatoNome]}>{contato.telefone}</Text> : null}
           </View>
-          {contato.discar ? (
+          {contato.discar && liga ? (
             <Pressable
               accessibilityRole="link"
               accessibilityLabel={`Ligar para ${contato.nome || contato.telefone}`}
