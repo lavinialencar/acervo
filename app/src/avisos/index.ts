@@ -9,7 +9,7 @@ import { listarPendencias, PendenciaRow } from '../db';
 import { listarPessoas } from '../db/pessoas';
 import { donoDe, tituloComDono } from '../logic/pessoas';
 import { reagendarAvisos } from './agendarAvisos';
-import { gerarIcs } from './calendario';
+import { contarNoCalendario, gerarIcs } from './calendario';
 import { salvarArquivo } from '../logic/salvarArquivo';
 
 export { pedirPermissaoAvisos, cancelarTodosOsAvisos, avisosDisponiveis } from './agendarAvisos';
@@ -35,9 +35,8 @@ export async function atualizarAvisos(): Promise<void> {
 // loja. Devolve quantos prazos foram no arquivo (0: nada pra pôr).
 export async function exportarCalendario(agora: Date = new Date()): Promise<number> {
   const pendencias = await pendenciasComNome();
-  const ics = gerarIcs(pendencias, agora);
-  const quantos = (ics.match(/BEGIN:VEVENT/g) ?? []).length;
+  const quantos = contarNoCalendario(pendencias, agora);
   if (quantos === 0) return 0;
-  await salvarArquivo('acervo-prazos.ics', ics, 'text/calendar', 'Pôr os prazos no calendário');
+  await salvarArquivo('acervo-prazos.ics', gerarIcs(pendencias, agora), 'text/calendar', 'Pôr os prazos no calendário');
   return quantos;
 }

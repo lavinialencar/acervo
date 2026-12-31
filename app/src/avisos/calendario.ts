@@ -12,6 +12,11 @@
 // validade de documento com 30, 7 e o dia. O UID é estável por pendência, pra
 // quem importar de novo atualizar em vez de duplicar (onde o calendário
 // respeitar o UID).
+//
+// O primeiro aviso ainda por vir vai como compromisso próprio, às 9h do dia
+// dele (31/12/2026, DECISOES parte 147): há relato de que o Google Agenda joga
+// fora o alarme de arquivo importado, e aí o prazo entrava na agenda sem
+// lembrete nenhum. Compromisso aparece em qualquer calendário.
 import {
   ANTECEDENCIA_DOCUMENTO,
   ANTECEDENCIA_PRAZO,
@@ -81,6 +86,13 @@ function uid(id: string): string {
   return `${id.replace(/[^A-Za-z0-9._:-]/g, '-')}@acervo`;
 }
 
+// "Vence em 30 dias: Passaporte", "Faltam 7 dias: Registro de nascimento".
+export function tituloDoLembrete(titulo: string, dias: number): string {
+  const conta = dias === 1 ? '1 dia' : `${dias} dias`;
+  if (titulo.startsWith('Vence: ')) return `Vence em ${conta}: ${titulo.slice(7).trim()}`;
+  return `${dias === 1 ? 'Falta' : 'Faltam'} ${conta}: ${titulo}`;
+}
+
 function inicioDoDia(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
@@ -113,7 +125,39 @@ export function gerarIcs(pendencias: PendenciaParaCalendario[], agora: Date): st
     const dia = inicioDoDia(new Date(p.data_vencimento));
     const fim = new Date(dia);
     fim.setDate(fim.getDate() + 1);
-    const descricao = [p.descricao, 'Do Acervo. Os detalhes e a fonte estão no app.'].filter(Boolean).join('\n');
+    const rodape = 'Do Acervo. Os detalhes e a fonte estão no app.';
+    const descricao = [p.descricao, rodape].filter(Boolean).join('\n');
+    // Aviso que já passou não entra (mesma regra dos avisos do app).
+    const antecedencias = (ehValidadeDeDocumento(p) ? ANTECEDENCIA_DOCUMENTO : ANTECEDENCIA_PRAZO)
+      .map((dias) => {
+        const quando = new Date(dia);
+        quando.setDate(quando.getDate() - dias);
+        quando.setHours(HORA_DO_AVISO, 0, 0, 0);
+        return { dias, quando };
+      })
+      .filter(({ quando }) => quando.getTime() > agora.getTime());
+    const lembrete = antecedencias.find(({ dias }) => dias > 0);
+    if (lembrete) {
+      const { dias, quando } = lembrete;
+      const titulo = tituloDoLembrete(p.titulo, dias);
+      const dataPorExtenso = dia.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+      linhas.push(
+        'BEGIN:VEVENT',
+        `UID:${uid(`${p.id}-lembrete`)}`,
+        `DTSTAMP:${carimboUtc(agora)}`,
+        `DTSTART:${carimboUtc(quando)}`,
+        `DTEND:${carimboUtc(new Date(quando.getTime() + 15 * 60000))}`,
+        `SUMMARY:${escaparTexto(titulo)}`,
+        `DESCRIPTION:${escaparTexto([`Data: ${dataPorExtenso}.`, descricao].join('\n'))}`,
+        'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escaparTexto(titulo)}`,
+        'TRIGGER;RELATED=START:PT0S',
+        'END:VALARM',
+        'END:VEVENT'
+      );
+    }
     linhas.push(
       'BEGIN:VEVENT',
       `UID:${uid(p.id)}`,
@@ -124,13 +168,8 @@ export function gerarIcs(pendencias: PendenciaParaCalendario[], agora: Date): st
       `DESCRIPTION:${escaparTexto(descricao)}`,
       'TRANSP:TRANSPARENT'
     );
-    const antecedencias = ehValidadeDeDocumento(p) ? ANTECEDENCIA_DOCUMENTO : ANTECEDENCIA_PRAZO;
-    for (const dias of antecedencias) {
-      // Alarme que já passou não entra (mesma regra dos avisos do app).
-      const quando = new Date(dia);
-      quando.setDate(quando.getDate() - dias);
-      quando.setHours(HORA_DO_AVISO, 0, 0, 0);
-      if (quando.getTime() <= agora.getTime()) continue;
+    for (const { dias } of antecedencias) {
+      if (dias === lembrete?.dias) continue; // esse já é o compromisso das 9h
       linhas.push(
         'BEGIN:VALARM',
         'ACTION:DISPLAY',

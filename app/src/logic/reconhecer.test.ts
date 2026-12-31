@@ -78,6 +78,36 @@ describe('reconhecer', () => {
     expect(ler(contrato)).toMatchObject({ tipo: 'Contrato', nome: 'Contrato de aluguel', validade: '2028-08-31' });
   });
 
+  // Achado em 31/12/2026 com um PDF de contrato no app no ar: "31 de março" no fim da linha e "de 2027" no começo da outra.
+  // O app só lia data inteira numa linha, então sobrava o começo do contrato, e ele sugeria o começo como fim.
+  describe('contrato com a data partida entre duas linhas', () => {
+    const contrato = (...prazo: string[]) =>
+      ler(folha('CONTRATO DE LOCAÇÃO', 'LOCATÁRIA: Ana', ...prazo, 'data em que o imóvel será devolvido.', 'Recife, 1º de outubro de 2024.')).validade;
+    const inicio = 'com início em 1º de outubro de 2024 e término em';
+    it.each([
+      ['depois do dia', [`${inicio} 31`, 'de março de 2027,']],
+      ['depois do primeiro "de"', [`${inicio} 31 de`, 'março de 2027,']],
+      ['depois do mês', [`${inicio} 31 de março`, 'de 2027,']],
+      ['depois do segundo "de"', [`${inicio} 31 de março de`, '2027,']],
+      ['antes do dia', [inicio, '31 de março de 2027,']],
+      ['no começo do contrato, e não no fim', ['com início em 1º de outubro', 'de 2024 e término em 31 de março de 2027,']],
+    ])('quebra %s', (_, prazo) => expect(contrato(...prazo)).toBe('2027-03-31'));
+    it('não junta o fim de uma linha com um ano solto da outra', () => {
+      expect(contrato(`${inicio} 31 de março`, '2027 foi o ano combinado,')).toBeNull();
+    });
+    it('sem achar o fim, não sugere o começo nem o dia da assinatura', () => {
+      expect(contrato(`${inicio} 31 de marco d`, 'e 2O27,')).toBeNull();
+      expect(contrato('por 12 meses, com vigência a partir de 01/11/2024,')).toBeNull();
+    });
+    it('começo e fim na mesma linha ou em linhas seguidas: vale o fim', () => {
+      expect(contrato('Início 01/10/2024 Término 31/03/2027')).toBe('2027-03-31');
+      expect(contrato('Início da vigência 01/10/2024', 'Fim da vigência 31/03/2027')).toBe('2027-03-31');
+      expect(contrato('Término: 31/03/2027')).toBe('2027-03-31');
+      expect(contrato('Início: 01/10/2024 Término: 31/03/2027')).toBe('2027-03-31');
+      expect(contrato('Vigência', 'Início: 01/11/2024')).toBeNull();
+    });
+  });
+
   it('a carteirinha do plano também traz o Cartão Nacional de Saúde, e continua sendo do plano', () => {
     const plano = folha('BENEFICIÁRIO', 'PEDRO EXEMPLO', [[0, 'ACOMODAÇÃO'], [200, 'VALIDADE']], [[0, 'ENFERMARIA'], [200, '31/12/2028']], 'CARTÃO NACIONAL DE SAÚDE');
     expect(ler(plano)).toMatchObject({ tipo: 'Carteirinha do plano de saúde', donoId: 'pedro', validade: '2028-12-31', olhar: ['tipo'] });

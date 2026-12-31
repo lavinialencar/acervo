@@ -1714,6 +1714,26 @@ Pedido dela: "Conserta e publica". Em 24/12 o contador marcou 940 chegadas diret
 - **Limite:** robô que copia também o cabeçalho, ou que abre um navegador de verdade, ainda passa. Não limpa o que já foi contado: comparar visitas só de 01/01/2027 em diante.
 - **Privacidade igual:** nada novo é guardado, o cabeçalho é lido na hora e descartado.
 
+## 31/12/2026, parte 146: contrato com a data partida entre duas linhas, e PDF depois de ficar sem internet
+
+Achado ao conferir, no app no ar, o que a página /app promete. O contrato dizia "início em 1º de outubro de 2024 e término em 31 de março", e o "de 2027" caía na linha de baixo. O app só lia data inteira numa linha: sobrava o começo do contrato, e ele sugeria 01/10/2024 como o dia em que o contrato vence.
+
+1. **Data partida:** a leitura junta o fim de uma linha com o começo da seguinte quando a data está por extenso, com os dois "de" ("31 de março de 2027"). Número de uma linha com ano solto de outra continua separado.
+2. **Começo nunca vira fim:** a data que vem depois de "início", "a partir de" ou "desde" não é sugerida como validade, nem a do dia da assinatura. Se só der pra ler essas, o campo fica vazio e a pessoa preenche. Vale pra contrato e apólice de seguro.
+3. **Continua igual:** toda data achada é sugestão, e só vira aviso depois que a pessoa marca.
+4. **PDF depois de ficar sem internet:** sem rede na primeira importação, o leitor de PDF não carrega. No Chromium 153, "Tentar de novo" nem pedia o arquivo outra vez, e só a foto era lida. Agora pede com outro endereço, e os três são lidos.
+5. **Limite:** o acerto em contrato de verdade continua sem medida (parte 132). Os testes usam contratos inventados: o mesmo texto em 5 larguras de PDF e 2 fotos, com a data quebrando em lugares diferentes.
+
+## 31/12/2026, parte 147: o lembrete do calendário vira compromisso das 9h
+
+"Pôr no calendário" gerava um evento de dia inteiro no dia do prazo, com os avisos como alarme dentro dele. Há relatos de que o Google Agenda joga fora o alarme de arquivo importado (comunidade do Google Agenda, Stack Overflow e a lista da API; não achei página oficial que diga sim ou não). Nesse caso o prazo entrava na agenda sem lembrete nenhum.
+
+1. **O primeiro aviso ainda por vir vira um compromisso próprio**, de 15 minutos, às 9h do dia dele: "Vence em 30 dias: Contrato de aluguel", "Faltam 7 dias: Registrar o bebê no cartório". Aparece em qualquer calendário, com ou sem alarme. A descrição diz a data do prazo.
+2. **Os outros avisos** seguem como alarme do evento de dia inteiro. O total de avisos não muda, e nenhum vem dobrado.
+3. **Custo:** cada prazo ocupa duas linhas no calendário, a do lembrete e a do dia.
+4. **Importar de novo** atualiza os dois, porque o identificador de cada um é fixo (onde o calendário respeitar).
+5. **Não testado dentro do Google Agenda:** pede entrar numa conta e importar o arquivo nela.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

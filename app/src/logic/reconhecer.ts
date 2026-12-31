@@ -209,6 +209,27 @@ export function datasDaLinha(linha: Palavra[]): DataLida[] {
   return datas;
 }
 
+// Em texto corrido a data quebra no fim da linha: "31 de março" em cima e "de 2027" embaixo. Só vale a data por extenso,
+// com os dois "de", que começa no fim de uma linha e termina no começo da outra: juntar número solto seria adivinhar.
+function dataPartida(linha: Palavra[], seguinte: Palavra[] = []): DataLida[] {
+  for (let n = 1; n <= Math.min(4, linha.length); n++) {
+    const cinco = [...linha.slice(-n), ...seguinte.slice(0, 5 - n)];
+    if (cinco.length < 5 || limpa(cinco[1].t) !== 'de' || limpa(cinco[3].t) !== 'de') continue;
+    const [data] = datasDaLinha(cinco);
+    if (data) return [{ ...data, x1: linha.at(-1)!.x1 }];
+  }
+  return [];
+}
+
+// "com início em 1º de outubro" e "a partir de": essa data é o começo, nunca até quando vale. Decide a palavra mais perto
+// da data, porque em "Início 01/10/2024 Término 31/03/2027" as duas estão na mesma linha.
+const COMECO = /^(inicio|partir|desde)$/;
+const OUTRA_COISA = /^(termino|fim|final|ate)$|\d/;
+function ehComeco(data: DataLida, linha: Palavra[], anterior: Palavra[] = []): boolean {
+  const antes = [...anterior, ...linha.filter((p) => p.x1 <= data.x0)].slice(-4).map((p) => limpa(p.t)).reverse();
+  return COMECO.test(antes.find((t) => COMECO.test(t) || OUTRA_COISA.test(t)) ?? '');
+}
+
 // Onde a frase está na folha: a caixa das palavras dela.
 function caixasDe(linhas: Palavra[][], frase: string): (Omit<Palavra, 't'> & { linha: number })[] {
   const caixas: (Omit<Palavra, 't'> & { linha: number })[] = [];
@@ -262,7 +283,7 @@ const COM_PERIODO: Record<string, string[]> = {
 };
 
 function acharValidade(tipo: string, linhas: Palavra[][], largura: number): string | null {
-  const porLinha = linhas.map(datasDaLinha);
+  const porLinha = linhas.map((l, i) => [...datasDaLinha(l), ...dataPartida(l, linhas[i + 1])]);
   const todas = porLinha.flat();
   const ultima = todas.map((d) => d.iso).sort().at(-1);
   if (!ultima) return null;
@@ -273,10 +294,12 @@ function acharValidade(tipo: string, linhas: Palavra[][], largura: number): stri
       if (v) achadas.add(v.iso);
     }
   }
+  const comeco = porLinha.flatMap((datas, i) => datas.filter((d) => ehComeco(d, linhas[i], linhas[i - 1]))).map((d) => d.iso).sort().at(-1) ?? '';
   for (const rotulo of COM_PERIODO[tipo] ?? []) {
     for (const caixa of caixasDe(linhas, rotulo)) {
-      // O começo e o fim vêm perto do rótulo, um depois do outro: vale o fim.
-      const perto = porLinha.slice(caixa.linha, caixa.linha + 3).flat().map((d) => d.iso).sort();
+      // O começo e o fim vêm perto do rótulo, um depois do outro: vale o fim. Se só deu pra ler o começo, ou o dia da
+      // assinatura, não sugere nada: campo vazio a pessoa preenche, data errada ela pode deixar passar.
+      const perto = porLinha.slice(caixa.linha, caixa.linha + 3).flat().map((d) => d.iso).filter((iso) => iso > comeco).sort();
       if (perto.length) achadas.add(perto.at(-1)!);
     }
   }
