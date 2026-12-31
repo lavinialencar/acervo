@@ -9,6 +9,38 @@ export interface Novidade { data: string; slug: string; titulo: string; tituloSe
 
 export const novidades: Novidade[] = [
   {
+    data: "2026-12-31", tipo: "prazo",
+    slug: "o-que-muda-em-2027-e-ja-esta-nos-guias",
+    titulo: "O que muda em 2027 e já está nos guias",
+    resumo: "Salário mínimo de R$ 1.743, datas do Bolsa Família, feriados federais e o pedido do salário-paternidade no INSS, cada um com o ato oficial.",
+    texto: "Os decretos e as portarias do fim de dezembro já estão nos guias. O salário mínimo é de R$ 1.743,00 a partir de 1º de janeiro (Decreto 13.219/2026), e a página Tenho direito? já usa esse valor. O Bolsa Família passa a cair em 4 dias úteis por mês, pelo final do NIS, e o guia traz as datas do ano. Uma lei de 28/12/2026 tira da conta da renda de quem já recebe o Bolsa Família o salário do contrato de safra; pela regra geral, ela começa a valer 45 dias depois da publicação, que foi em 29/12/2026. O governo federal publicou os feriados e os pontos facultativos de 2027 dos órgãos federais. A licença-paternidade de quem tem carteira assinada sobe pra 10 dias em 1º de janeiro, e quem recebe o salário-paternidade direto do INSS, como o MEI, o autônomo e o empregado doméstico, pede pelo Meu INSS ou pelo 135. A CBS, o tributo federal novo sobre o consumo, tem alíquota padrão de 10,4% em 2027, com cobrança a partir de 1º de março. O guia da aposentadoria mostra os pontos e as idades de 2027 das regras de transição. Até 31/12/2026, não achamos o índice de reajuste dos benefícios do INSS acima do salário mínimo nem o valor oficial de 2027 da guia mensal do MEI (DAS); o guia do MEI traz o que o Sebrae publicou.",
+    guias: ["calendario-inss-2027-pagamento", "bolsa-familia-quem-tem-direito", "feriados-nacionais-2027", "licenca-paternidade-quantos-dias", "mei-e-simples-nacional-2027-o-que-muda", "reforma-tributaria-2027-o-que-muda", "como-dar-entrada-na-aposentadoria"],
+  },
+  {
+    data: "2026-12-31", tipo: "correcao",
+    slug: "mei-e-simples-cbs-e-ibs-so-em-marco-de-2027",
+    titulo: "MEI e Simples: CBS e IBS no DAS só em março de 2027",
+    resumo: "As guias (DAS) de janeiro e de fevereiro do MEI e do Simples não cobram CBS nem IBS, por causa de um acordo homologado por um ministro do STF.",
+    texto: "A CBS (federal) e o IBS (de estados e municípios) são dois dos tributos novos sobre o consumo. O Comitê Gestor do Simples Nacional suspendeu os dois no Simples, que inclui o MEI, de 1º de janeiro a 28 de fevereiro de 2027. A resolução saiu no Diário Oficial de 29/12/2026 e cumpre o acordo homologado no STF em 21/12/2026, que ainda vai a julgamento no plenário, com todos os ministros. O guia do MEI trazia a data da lei, 1º de janeiro, e foi corrigido. Os 2 empregados, o limite de R$ 110 mil, o perdão das dívidas de INSS do MEI vencidas até 13/10/2026 e o fim do regime de caixa no Simples não mudam de data. O limite novo depende, pela lei, de a perda de arrecadação constar no Orçamento: o de 2027 passou no Congresso em 17/12/2026, e não achamos a lei publicada até 31/12/2026. A devolução da CBS pra família de baixa renda do Cadastro Único também passa a valer pras compras feitas a partir de março, segundo a Receita e o Comitê Gestor do IBS.",
+    guias: ["mei-e-simples-nacional-2027-o-que-muda", "reforma-tributaria-2027-o-que-muda"],
+  },
+  {
+    data: "2026-12-31", tipo: "correcao",
+    slug: "ipva-2027-mais-8-estados",
+    titulo: "IPVA 2027: mais 8 estados com data no guia",
+    resumo: "Rio de Janeiro, Pernambuco, Amazonas, Mato Grosso, Maranhão, Alagoas, Rio Grande do Norte e Rondônia entraram, com desconto, datas e link oficial.",
+    texto: "O guia do IPVA passou a ter as regras de 2027 de 23 estados e do Distrito Federal. Entraram Alagoas, Amazonas, Maranhão, Mato Grosso, Pernambuco, Rio de Janeiro, Rio Grande do Norte e Rondônia, cada um com o desconto da cota única, as datas e o link oficial. Do Pará, achamos só a primeira data de carro e moto. De Roraima e do Tocantins, nada até 31/12/2026. Duas correções: no Rio Grande do Norte, o guia citava uma portaria que tinha sido cancelada em 24/11/2026, e agora cita a que vale, de 22/12/2026; no Rio Grande do Sul, o desconto de 1% do Bom Cidadão começa em 50 notas fiscais, e não em 51. O desconto de 15% de Mato Grosso do Sul acabou em 28/12/2026.",
+    guias: ["ipva-2027-calendario-por-estado"],
+  },
+  {
+    data: "2026-12-31", tipo: "correcao",
+    slug: "correcoes-do-fim-do-ano-aposentadoria-13-e-mais",
+    titulo: "Correções do fim do ano: aposentadoria, 13º e mais",
+    resumo: "Na aposentadoria, as transições por pontos e por idade mínima pedem também tempo de contribuição, e o 13º em parcela única vai até 30 de novembro.",
+    texto: "Na conferência de 31/12/2026, a gente reabriu fontes oficiais e corrigiu estes quatro guias. O da aposentadoria dizia só os pontos e a idade nas transições por pontos e por idade mínima: as duas pedem também 30 anos de contribuição da mulher e 35 do homem, ou 25 e 30 do professor que comprova só tempo de magistério na educação infantil, no fundamental e no médio. E o passo da aposentadoria por idade ainda dava 20 anos de contribuição pra todo homem: quem já contribuía até 13/11/2019 precisa de 15. O do 13º dizia que a gente não tinha achado página oficial sobre o pagamento de uma vez só. Achamos: segundo o Ministério do Trabalho, ele vai até 30 de novembro, e o dia 20 de dezembro que cai em sábado, domingo ou feriado é antecipado pro dia útil anterior. O do abono salarial pedia 30 dias de carteira, e nem todo mundo que recebe pelo Pasep tem carteira assinada: valem pelo menos 30 dias de trabalho no ano-base pra empregador que contribui pro PIS/Pasep. No Cadastro Único, a renda eventual ou sazonal só sai da conta na forma que uma norma do ministério definir, e não achamos essa norma.",
+    guias: ["como-dar-entrada-na-aposentadoria", "decimo-terceiro-salario-quando-cai", "abono-salarial-pis-quem-tem-direito", "cadastro-unico-como-fazer"],
+  },
+  {
     data: "2026-12-22", tipo: "novo",
     slug: "guia-novo-reforma-tributaria-2027",
     titulo: "Guia novo: reforma tributária em 2027",
@@ -20,8 +52,8 @@ export const novidades: Novidade[] = [
     data: "2026-12-22", tipo: "novo",
     slug: "guia-novo-ipva-2027-por-estado",
     titulo: "Guia novo: IPVA 2027 nos 27 estados",
-    resumo: "Datas dos 16 estados que já publicaram, com desconto à vista e parcelas onde há, a fonte oficial e o desconto de Mato Grosso do Sul, que vai até 28/12/2026.",
-    texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado vai só até 28/12/2026. Até 21/12/2026, 16 estados tinham publicado as regras de 2027. Em 2, o ato saiu, mas não achamos as datas. Em 7, não achamos o calendário nem o desconto de 2027, e em 2 a página oficial do calendário não abriu pra nós. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam (fora micro-ônibus, ônibus, reboque e semirreboque), licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
+    resumo: "Um passo por estado, com o desconto à vista e as parcelas onde há, as datas e o link da página oficial.",
+    texto: "Cada estado decide desconto, parcelas e datas do próprio IPVA. Em Mato Grosso do Sul, o desconto de 15% do veículo usado foi só até 28/12/2026. Até 21/12/2026, 15 estados e o Distrito Federal tinham publicado as regras de 2027. Em 2, o ato saiu, mas não achamos as datas. Em 7, não achamos o calendário nem o desconto de 2027, e em 2 a página oficial do calendário não abriu pra nós. Em 31/12/2026, já eram 24 estados e o Distrito Federal. O guia novo traz um passo por estado, com o link oficial, e as regras que valem no país todo: veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam (fora micro-ônibus, ônibus, reboque e semirreboque), licenciamento só com o IPVA pago e o que acontece quando o carro é vendido.",
     guias: ["ipva-2027-calendario-por-estado"],
   },
   {
@@ -29,8 +61,8 @@ export const novidades: Novidade[] = [
     slug: "guia-novo-mei-e-simples-nacional-2027",
     titulo: "Guia novo: o que muda pro MEI e pro Simples Nacional em 2027",
     tituloSeo: "Guia novo: MEI e Simples Nacional em 2027",
-    resumo: "O limite do MEI sobe pra R$ 110 mil, ele pode ter até 2 empregados e o DAS ganha uma parte de CBS e IBS.",
-    texto: "A Lei Complementar 238/2026 sobe o limite do MEI de R$ 81 mil pra R$ 110 mil em 2027 e pra R$ 140 mil em 2028, e deixa o MEI ter até 2 empregados a partir de 1º de janeiro. A mesma lei perdoa as dívidas de INSS do MEI até 13/10/2026; a Receita diz que o perdão é automático, com o DAS de janeiro a junho de 2027 em dia. Pela lei da reforma tributária, o DAS do MEI, a guia mensal, ganha valores fixos de CBS e IBS. As empresas do Simples passam a pagar esses tributos no DAS ou fora dele, no regime regular, por escolha feita em março ou setembro. O guia novo traz as datas do ano. O valor do DAS de 2027 depende do salário mínimo de 2027, que não achamos publicado até 21/12/2026.",
+    resumo: "O limite do MEI sobe pra R$ 110 mil, ele pode ter até 2 empregados e o DAS ganha uma parte de CBS e IBS a partir de março.",
+    texto: "A Lei Complementar 238/2026 sobe o limite do MEI de R$ 81 mil pra R$ 110 mil em 2027 e pra R$ 140 mil em 2028, com a condição de a perda de arrecadação constar no Orçamento de 2027 a 2029, e deixa o MEI ter até 2 empregados a partir de 1º de janeiro. A mesma lei perdoa as dívidas de INSS do MEI até 13/10/2026; a Receita diz que o perdão é automático, com o DAS de janeiro a junho de 2027 em dia. Pela lei da reforma tributária, o DAS do MEI, a guia mensal, ganha valores fixos de CBS e IBS. Com o acordo homologado no STF, a cobrança começa em 1º de março de 2027. As empresas do Simples passam a pagar esses tributos no DAS ou fora dele, no regime regular, por escolha feita em março ou setembro. O guia novo traz as datas do ano. A parte do INSS no DAS segue o salário mínimo de 2027, que o decreto de 23/12/2026 fixou em R$ 1.743,00.",
     guias: ["mei-e-simples-nacional-2027-o-que-muda"],
   },
   {
@@ -38,7 +70,7 @@ export const novidades: Novidade[] = [
     slug: "guia-novo-feriados-nacionais-2027",
     titulo: "Guia novo: feriados nacionais de 2027",
     resumo: "As 9 datas fixas da lei, com o dia da semana, e a regra da Paixão, do Carnaval e de Corpus Christi.",
-    texto: "As leis federais marcam 9 feriados nacionais de data fixa. Em 2027, 6 caem de segunda a sexta e 3 no sábado: 1º de maio, 20 de novembro e 25 de dezembro. O guia novo traz a data e o dia da semana de cada um e a regra da Sexta-feira da Paixão (26 de março). Carnaval (8 e 9 de fevereiro) e Corpus Christi (27 de maio) aparecem pelo calendário do CNJ, que vale pras unidades dele. O guia também mostra quem pode criar feriado no estado e na cidade e o que a Lei 605/1949 diz de quem trabalha no feriado. A lista de pontos facultativos do governo federal de 2027 não achamos publicada até 21/12/2026.",
+    texto: "As leis federais marcam 9 feriados nacionais de data fixa. Em 2027, 6 caem de segunda a sexta e 3 no sábado: 1º de maio, 20 de novembro e 25 de dezembro. O guia novo traz a data e o dia da semana de cada um e a regra da Sexta-feira da Paixão (26 de março). Carnaval (8 e 9 de fevereiro) e Corpus Christi (27 de maio) aparecem pelo calendário do CNJ, que vale pras unidades dele. O guia também mostra quem pode criar feriado no estado e na cidade e o que a Lei 605/1949 diz de quem trabalha no feriado. A lista de pontos facultativos do governo federal de 2027 saiu em 29/12/2026 e está no guia.",
     guias: ["feriados-nacionais-2027"],
   },
   {
@@ -46,7 +78,7 @@ export const novidades: Novidade[] = [
     slug: "guia-novo-calendario-do-inss-2027",
     titulo: "Guia novo: calendário de pagamento do INSS 2027",
     resumo: "O benefício de janeiro começa a cair em 25/01 pra quem recebe até um salário mínimo e em 01/02 pra quem recebe mais, conforme o final.",
-    texto: "O INSS publicou em 08/12/2026 as datas de pagamento de 2027. Até um salário mínimo, cada final do número do benefício tem uma data, e o benefício de janeiro cai de 25/01 a 05/02/2027. Acima do salário mínimo, dois finais recebem no mesmo dia, e o benefício de janeiro cai de 01/02 a 05/02/2027. O guia novo traz a tabela de cada final, do benefício de dezembro de 2026 ao de dezembro de 2027, e o que a lei diz do reajuste. O índice de 2027 não achamos publicado até 21/12/2026.",
+    texto: "O INSS publicou em 08/12/2026 as datas de pagamento de 2027. Até um salário mínimo, cada final do número do benefício tem uma data, e o benefício de janeiro cai de 25/01 a 05/02/2027. Acima do salário mínimo, dois finais recebem no mesmo dia, e o benefício de janeiro cai de 01/02 a 05/02/2027. O guia novo traz a tabela de cada final, do benefício de dezembro de 2026 ao de dezembro de 2027, e o que a lei diz do reajuste. O índice de 2027 não achamos publicado até 31/12/2026.",
     guias: ["calendario-inss-2027-pagamento"],
   },
   {
@@ -245,8 +277,8 @@ export const novidades: Novidade[] = [
     slug: "13-salario-2-parcela-20-de-dezembro",
     titulo: "13º salário: a 2ª parcela vence em 20 de dezembro, que em 2026 é domingo",
     tituloSeo: "13º salário: a 2ª parcela vence em 20 de dezembro",
-    resumo: "Em 2026 o dia 20 é domingo, e não achamos norma sobre o que muda quando o dia cai em fim de semana.",
-    texto: "A lei diz só \"até o dia 20 de dezembro\", e não achamos norma sobre o que muda quando o dia cai em fim de semana. Desde 2026, a redução do imposto de renda de quem ganha até R$ 5 mil também vale no 13º (Lei 15.270/2025).",
+    resumo: "Em 2026 o dia 20 é domingo, e nesse caso a empresa deve pagar no dia útil anterior, segundo o TST e o Ministério do Trabalho.",
+    texto: "A lei diz só \"até o dia 20 de dezembro\". Na notícia do 13º atualizada em 15/12/2026, o Ministério do Trabalho diz que, se o dia cai em sábado, domingo ou feriado, o pagamento é antecipado pro dia útil anterior, segundo as decisões do TST e a orientação do próprio ministério. Este aviso, de 29/11, dizia que não tínhamos achado a regra, e foi corrigido em 31/12/2026. Desde 2026, a redução do imposto de renda de quem ganha até R$ 5 mil também vale no 13º (Lei 15.270/2025).",
     guias: ["decimo-terceiro-salario-quando-cai"],
   },
   {

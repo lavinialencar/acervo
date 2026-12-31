@@ -162,3 +162,28 @@ Sete erros, reabertos por mim: o resumo dizia que ônibus, micro-ônibus, reboqu
 5. **Regra dos 20 anos:** a Constituição (art. 155, § 6º, III, e) vale pro veículo terrestre de passageiros, caminhonete e misto, fora micro-ônibus, ônibus, reboque e semirreboque; o cuidado e a novidade passaram a dizer isso inteiro.
 6. **RN:** a Nota Potiguar é "campanha" na Portaria-SEI 136/2026, não programa; o desconto aparece "na guia de recolhimento".
 7. **Auditor:** 7,0, 7,8, 8,2, 8,3 e 8,2 de média; clareza ficou em 7,5 (UPF, que a apresentação do RS não explica, e os artigos de Goiás, que a IN só cita pelo número).
+
+## Conferência de 31/12/2026
+
+Contagem: de 16 pra 24 unidades com as regras de 2027 lidas em fonte oficial (23 estados e o Distrito Federal). Pará em parte, Roraima e Tocantins não achados.
+
+| Estado | Ato ou página lida | O que diz |
+|---|---|---|
+| Alagoas | IN SEF 95/2026, DOE de 22/12/2026, p. 24 e 25 (https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52106) | 5% até 29/01; 5% até 26/02 ou parcelado pra quem se cadastrou no Nota Fiscal Cidadã; até 10 parcelas, mínimo de R$ 100, de 26/02 a 30/11 |
+| Amazonas | Resolução 0038/2026-GSEFAZ, DOE-Sefaz 00465, de 29/12/2026 (https://online.sefaz.am.gov.br/doe/toPdf.asp?idPublicacao=3274), tabela vista na imagem; notícia de 30/12/2026 (https://www.sefaz.am.gov.br/noticias/33693) | 10%, 5% ou sem desconto conforme a data, até 3 cotas, por final de placa; Bom Condutor de 10% a 20%, com pedido a partir de 08/01; moto até 165 cc e imposto até R$ 420 isentos |
+| Maranhão | Portaria 463/2026-GABIN, DOE de 10/12/2026, p. 15 e 16 (https://diariooficial.ma.gov.br/download.php?arq=EX20261210) | 10% na cota única até 26/02; 3 cotas, de março a maio; até R$ 100 não parcela |
+| Mato Grosso | Portaria 251/2026-SEFAZ, DOE 29.386, de 29/12/2026, p. 8 e 9 (https://www.iomat.mt.gov.br/portal/edicoes/download/19512), Anexo I visto na imagem; notícia da Sefaz-MT | 5% e 3% por final de placa; até 8 cotas; Nota MT até 10%, com limite de R$ 700 |
+| Pernambuco | página da Sefaz, exercício de 2027 (Decreto 55.937/2023) (https://www.sefaz.pe.gov.br/Servicos/IPVA/Paginas/Calend%c3%a1rio-IPVA-2016.aspx) | 7% na cota única, de 05 a 25/02; até 10 cotas, mínimo de R$ 50 |
+| Rio Grande do Norte | Portaria-SEI 1399, de 22/12/2026, DOE de 23/12/2026, p. 39 e 68 (https://webdisk.diariooficial.rn.gov.br/Jornal/12026-12-23.pdf) | 5% até 10/03, 12/04, 10/05 ou 10/06; até 7 parcelas |
+| Rondônia | página da Sefin (https://ipva.sefin.ro.gov.br/) | 10%, 5% e sem desconto por final de placa, de 29/01 a 29/10; o ato e as parcelas não achamos |
+| Pará | notícia da Agência Pará sobre a IN 028/2026 (https://agenciapara.com.br/noticia/81289/sefa-publica-tabela-e-calendario-do-ipva-2027-com-percentuais-de-desconto) | finais 01 a 31 em 05/01 e guia a partir de 02/01; a tabela inteira não abriu (site da Sefa fora do ar pra nós) |
+| Mato Grosso do Sul | página da Sefaz-MS (https://www.sefaz.ms.gov.br/ipva/) | o prazo dos 15% acabou em 28/12/2026; restam 5 parcelas, de 29/01 a 31/05, sem desconto |
+| Rio Grande do Sul | https://atendimento.receita.rs.gov.br/ipva-economize-no-ipva e https://atendimento.receita.rs.gov.br/ipva-seu-calendario | cota única com 3%, 2% e 1% até 29/01, 26/02 e 31/03; vence em 30/04; 6 parcelas; Bom Cidadão de 1% é de 50 a 99 notas (o guia dizia 51) |
+| Roraima e Tocantins | https://www.detran.rr.gov.br/, https://www.sefaz.rr.gov.br/, https://www.to.gov.br/sefaz/noticias e https://ipva.sefaz.to.gov.br/calendario.php | não achamos o calendário de 2027; a página de calendário do Tocantins abre vazia, e o Diário Oficial do estado respondeu 403 |
+| Rio de Janeiro | notícia da Fazenda de 15/12/2026 (https://portal.fazenda.rj.gov.br/noticias/governo-do-estado-publica-calendario-de-pagamento-do-ipva-2027/), que cita a Resolução Sefaz 930 e o Decreto 50.577 | 3% à vista ou 3 parcelas iguais; cota única e 1ª parcela de 19/01 (final 0) a 03/02 (final 9); 3ª parcela de 22/03 a 07/04; DARJ só em ipva2027.fazenda.rj.gov.br, a partir dos primeiros dias de janeiro |
+
+**Segundo leitor, volta 1 (31/12):** umas 150 afirmações, 143 conferem. O que mudou: Rio de Janeiro entrou (uma leitura anterior tinha sido recusada pelo site; a notícia abre normalmente); o Bom Motorista do RS pede CNH válida e cadastrada no estado; o Bom Cidadão de 2027 conta notas de 01/11/2025 a 31/10/2026, com cadastro até 31/10/2026; o Pará isenta veículo rodoviário com mais de 15 anos de fabricação, segundo a Agência Pará; o desconto de Mato Grosso é do veículo usado (o novo conta da nota fiscal, art. 4º da portaria).
+
+**Correção:** o guia citava, no Rio Grande do Norte, a Portaria-SEI 136/2026. Ela tinha sido tornada sem efeito pela Portaria-SEI 1152, no DOE de 24/11/2026, p. 27 (https://webdisk.diariooficial.rn.gov.br/Jornal/12026-11-24.pdf). Vale a 1399/2026.
+
+**Pará, relido:** pelo Decreto 5.854/2026, o desconto vale pra quem paga até a data-limite, então 05/01/2027 é o último dia das placas de 01 a 31, e não o primeiro. A Agência Pará diz que o pagamento abre em 02/01/2027, que aeronave e embarcação vencem em 30/06/2027 e que dá pra pagar inteiro, sem desconto, no licenciamento. O Pará também publicou as regras: são 24 estados e o Distrito Federal com ato de 2027, 23 deles com o calendário lido por nós.

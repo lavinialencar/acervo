@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   descricao: "Bloqueie o que der, faça o B.O. pela internet e peça cada 2ª via no órgão certo: RG, CNH e CPF. A ordem certa e o preço da 2ª via do RG em SP.",
   resumo: "Perder a carteira não tem prazo de lei pra correr atrás. O que existe é uma ordem que ajuda: bloquear o que dá, registrar o B.O. e pedir cada segunda via no órgão certo.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-12-11",
+  conferidoEm: "2026-12-31",
   desenho: "documento",
   tema: "documentos",
   secoes: [
@@ -59,7 +59,7 @@ export const guia: GuiaSite = {
           titulo: "2ª via da identidade em São Paulo",
           prazo: "até 26 dias úteis",
           onde: { nome: "Poupatempo", url: "https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288" },
-          texto: "Em São Paulo, a 2ª via já sai como Carteira de Identidade Nacional (CIN). Em 2026, a taxa é de R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios. O valor é de 1,5 UFESP e muda em 1º/01/2027. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar, erro na emissão ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
+          texto: "Quem já tem documento emitido no estado de São Paulo pede a 2ª via no Poupatempo, e ela já sai como Carteira de Identidade Nacional (CIN). A taxa é de uma UFESP e meia, a unidade fiscal do estado. Em 2026, isso deu R$ 57,63. Em 2027, cada UFESP vale R$ 40,07; o valor pronto da taxa não achamos até 31/12/2026. A entrega pelos Correios é à parte: R$ 9,09 na página do Poupatempo em 31/12/2026. A carteira fica pronta em até 26 dias úteis. Só fica isento quem se encaixa por idade, desemprego, falta de condição de pagar, erro na emissão ou catástrofe natural. Ter B.O. de furto ou roubo não dá isenção no Poupatempo.",
         },
         {
           de: "Isenção de taxa por desastre natural (RG e CNH)",
@@ -108,7 +108,7 @@ export const guia: GuiaSite = {
   faq: [
     { p: "Perdi meus documentos: o que fazer primeiro?", r: "Bloqueie o que dá pra bloquear, como cartão e celular. Depois registre o B.O. e peça a 2ª via de cada documento no órgão que emite. Essa ordem é orientação, não lei." },
     { p: "Como fazer boletim de ocorrência pela internet?", r: "Pela Delegacia Eletrônica do seu estado. O B.O. online tem a mesma validade do presencial. Não existe lei federal com prazo pra registrar." },
-    { p: "Quanto custa a segunda via do RG?", r: "Em São Paulo, em 2026, R$ 66,72, ou R$ 57,63 sem a entrega pelos Correios, pronta em até 26 dias úteis. O valor é de 1,5 UFESP e muda em 1º/01/2027. Em outros estados o valor é outro: confira no órgão de identificação do seu estado." },
+    { p: "Quanto custa a segunda via do RG?", r: "Em São Paulo, pra quem já tem documento emitido no estado, uma UFESP e meia, a unidade fiscal estadual. Em 2026, isso deu R$ 57,63. Em 2027, cada UFESP vale R$ 40,07; o valor pronto da taxa não achamos até 31/12/2026. A entrega pelos Correios é à parte, e a carteira fica pronta em até 26 dias úteis. Em outros estados o valor é outro: confira no órgão de identificação do seu estado." },
     { p: "Com B.O. a 2ª via do RG sai de graça?", r: "Em São Paulo, não. As isenções do Poupatempo são por idade, desemprego, falta de condição de pagar, erro na emissão ou catástrofe natural." },
     { p: "Perdi meus documentos com foto: como faço pra votar?", r: "A lei pede, na hora de votar, documento de identificação com foto. O STF entende, desde o julgamento da ADI 4.467 em 2020, que a falta do título, sozinha, não impede o voto. A lista de documentos aceitos e a regra do e-Título a gente não conseguiu ler no TSE: confira no site do TSE ou no cartório eleitoral." },
     { p: "Perdi meu RG: posso viajar de avião ou de ônibus?", r: "Em voo dentro do Brasil, a norma da ANAC manda aceitar o Boletim de Ocorrência de furto, roubo ou extravio do documento, sem fixar prazo. No ônibus interestadual, a ANTT aceita o B.O. ou outro documento da polícia se o fato tiver acontecido há menos de 30 dias da viagem. Essa regra da ANTT não vale pra criança e adolescente, que precisam de autorização judicial." },

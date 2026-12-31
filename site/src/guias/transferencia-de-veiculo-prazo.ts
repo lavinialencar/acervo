@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "Quem compra tem 30 dias pra transferir, e quem vende, 60 pra comunicar a venda, senão responde pelas multas. O passo a passo da regra nova do Contran.",
   resumo: "Quem compra tem 30 dias pra pedir o documento novo no nome dele. Se não fizer, quem vendeu tem 60 dias pra comunicar a venda ao Detran, senão responde junto pelas multas. Desde agosto de 2026, o passo a passo da transferência está numa resolução nova do Contran.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "carro",
   tema: "dirigir",
   linha: {

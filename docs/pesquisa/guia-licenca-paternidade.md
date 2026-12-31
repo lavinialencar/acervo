@@ -112,3 +112,25 @@ Texto do app hoje (`app/src/data/guias/filho.ts`, passo "Licenca paternidade", c
 
 - CLT, art. 473, § 1º (redação da Lei 15.156/2025): os 5 dias do inciso III contam da data de nascimento do filho. A FAQ que dizia que a lei não fixa o dia de início foi corrigida.
 - Lei 15.371/2026 (vigência em 1º/01/2027, art. 14) troca o inciso III do art. 473 por "pelo período de usufruto da licença-paternidade". As FAQs que diziam "Hoje" passaram a dizer "Até 31/12/2026".
+
+## Conferência de 31/12/2026
+
+- **Saiu o regulamento:** Decreto 13.213, de 23/12/2026, edição extra do Diário Oficial do mesmo dia, em vigor em 01/01/2027 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13213.htm). Muda o Regulamento da Previdência (arts. 30, II, 103-A a 103-R e 255) e o Decreto 10.854 (arts. 137, II, e 182-I a 182-L). Os "depende de regulamento" do guia caíram.
+- **Como pedir:** notícia do INSS de 23/12/2026 (https://www.gov.br/inss/pt-br/noticias/salario-paternidade-pode-ser-pedido-a-partir-de-1o-de-janeiro-de-2027): Meu INSS ou 135, a partir de 01/01/2027; sem carência, com qualidade de segurado.
+- Relidos no mesmo dia e batem com o guia: Lei 15.371/2026 inteira, ADCT (art. 10, § 1º), Lei 14.457/2022, Lei 15.156/2025, Lei 11.770/2008, Lei 8.112/1990 (art. 208) e Decreto 8.737/2016.
+- **Não achado:** regra pra licença que começa em 2026 e atravessa a virada. O guia data pela vigência e diz isso no `naoVerificado`.
+- Servidor federal: a busca não achou orientação do governo federal que leve os 10 dias pra Lei 8.112.
+- **Quem paga, com as exceções:** a notícia do INSS diz que o empregado recebe da empresa. O regulamento abre quatro casos em que a Previdência paga direto: jornada parcial abaixo do limite mínimo mensal de contribuição (art. 103-F), intermitente (103-H), empregado do MEI e doméstico (103-I). Também paga direto o avulso (103-J) e os demais segurados (103-K). O guia dizia só "a empresa paga".
+- **Quanto a Previdência paga** (vira tabela no passo): doméstico, o último salário de contribuição; avulso e empregado do MEI, a remuneração; intermitente, a média dos 12 meses anteriores; autônomo, MEI, facultativo e desempregado ainda segurado, 1/12 da soma dos 12 últimos salários de contribuição, em até 15 meses; segurado especial, 1 salário mínimo (arts. 103-H a 103-L). A contribuição do trabalhador sai do benefício (art. 198).
+- **Sem afastamento, sem benefício:** pedido negado se o afastamento não começou; suspenso no período em que a pessoa trabalhou (art. 103-B).
+- **Morte da mãe:** virou passo próprio. Lei 8.213, art. 71-B, §§ 1º e 2º (redação da Lei 15.371/2026): o benefício é pago direto pela Previdência, da data do óbito até o fim do benefício original, a quem assume as responsabilidades parentais e é segurado; o pedido vai até o último dia desse prazo. O art. 392-B da CLT foi lido na redação da Lei 15.371/2026. O texto compilado da CLT no Planalto ainda trazia a redação de 2013 em 31/12/2026.
+- **Pai sozinho no registro:** o art. 103-Q do regulamento fala em "uma ou mais pessoas na filiação paterna". Uma delas recebe o salário-maternidade, direto da Previdência, mesmo quando é a única.
+- **Empregado doméstico:** a licença vem da Constituição, art. 7º, XIX e § 1º (redação da EC 141/2026).
+- **Contribuição descontada do benefício:** o regulamento manda descontar em quatro casos (arts. 103-F, 103-H e 103-I). Pros outros, os arts. 103-J e 103-K remetem aos arts. 198, 199 e 199-A, sem dizer se ela sai do benefício.
+- **Mais 1/3 pra criança com deficiência:** a lei fala no período da licença, e o decreto não trata do acréscimo. Uma página do INSS (https://www.gov.br/inss/pt-br/assuntos/inss-tem-novos-beneficios-para-garantir-mais-protecao-social) diz, no trecho do salário-paternidade, que o afastamento aumenta um terço.
+- **Descrição da página:** a condição da meta fiscal é só dos 20 dias (art. 11, § 1º). A frase antiga deixava entender que valia pros 15 também.
+- **Empresa Cidadã:** o Decreto 10.854, art. 140, proíbe outra atividade remunerada na prorrogação, salvo contrato de trabalho simultâneo firmado antes.
+- **Morte da mãe ou do pai:** a CLT, art. 392-B, na redação nova, vale pros dois. O passo do app dizia só a mãe.
+- **Base da contribuição:** o Regulamento da Previdência Social, art. 214, § 2º (Decreto 13.213/2026), põe o salário-paternidade na base da contribuição da pessoa.
+- **SouGov:** o tutorial é do servidor público federal, e o passo passou a dizer isso.
+- **Morte da mãe ou do pai:** pro salário-paternidade, o art. 103-D, parágrafo único, do regulamento (Decreto 13.213/2026) pede a decisão judicial que passou a responsabilidade parental, conforme o caso.

@@ -72,12 +72,12 @@ export const guiaMarcaSociedade: Guia = {
     },
     {
       id: 'teto-do-mei-vai-subir-em-2027-e-2028',
-      titulo: 'Teto do MEI vai subir em 2027 e 2028',
+      titulo: 'Teto do MEI: R$ 110 mil em 2027 e R$ 140 mil em 2028',
       tipoPrazo: 'legal',
-      descricao: 'O teto de R$ 81.000,00 por ano vale até 31/12/2026. Já é lei: sobe pra R$ 110.000,00 em 2027 e R$ 140.000,00 em 2028.',
-      fonte: 'LC 123/2006, art. 18-A; LC 238/2026',
+      descricao: 'Em 2027, o teto do MEI é de R$ 110.000,00 por ano, e em 2028 sobe pra R$ 140.000,00. Até 31/12/2026, vale o de R$ 81.000,00. A lei condiciona o aumento a ele ser considerado nos orçamentos de 2027 a 2029.',
+      fonte: 'LC 238/2026, arts. 1º a 3º; LC 123/2006, art. 18-A',
       url: 'https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-12-31',
     },
   ],
   documentosProcurados: [

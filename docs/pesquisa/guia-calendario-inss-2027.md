@@ -40,3 +40,9 @@ Como li:
 ## Segundo leitor, 21/12/2026
 
 As 195 datas das 15 tabelas bateram com o PDF, por script, e a imagem da notícia traz as mesmas. Das outras 44 afirmações: 40 confere, 2 diverge, 2 não achei. Corrigido: "sem conta nossa" (o ano é deduzido da coluna); o cuidado do Extrato (a Central 135 também informa); "erro mais comum" saiu; fontes trocadas no passo da coluna (notícia) e no passo do índice (notícia); passo novo pra dezembro de 2027 em janeiro de 2028 (tabela); art. 33 (piso) somado. A Agência Brasil de 18/12/2026 diz que o decreto do mínimo deve sair na semana de 21/12: reconferir.
+
+## Conferência de 31/12/2026
+
+- **Salário mínimo de 2027:** R$ 1.743,00 (Decreto 13.219/2026).
+- **Índice dos benefícios acima do mínimo:** não achado. A portaria de 2026 (MPS/MF 13) foi assinada em 09/01/2026 (https://www.gov.br/previdencia/pt-br/noticias/2026/janeiro/beneficios-com-valor-acima-do-salario-minimo-sao-reajustados-em-3-9).
+- **13º do INSS de 2027:** nova busca em gov.br e na Agência Brasil, sem ato.

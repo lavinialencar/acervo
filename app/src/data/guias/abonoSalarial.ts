@@ -12,7 +12,7 @@ export const guiaAbonoSalarial: Guia = {
   id: "abono-salarial",
   evento: "abono-salarial",
   titulo: "Abono salarial (PIS/Pasep): quem tem direito em 2026 e 2027",
-  resumo: "O abono salarial é pago uma vez por ano, até 1 salário mínimo, a quem trabalhou com carteira pelo menos 30 dias no ano-base e está no PIS/Pasep há 5 anos. Desde a Emenda 135, o limite de renda deixou de ser 2 salários mínimos: ele é corrigido pela inflação e nunca fica abaixo de 1,5 salário mínimo. O trabalho de um ano é pago dois anos depois.",
+  resumo: "O abono salarial é pago uma vez por ano, até 1 salário mínimo, a quem está cadastrado no PIS/Pasep há pelo menos 5 anos e trabalhou pelo menos 30 dias no ano-base pra empregador que contribui pro PIS/Pasep. Desde a Emenda 135, o limite de renda deixou de ser 2 salários mínimos: ele é corrigido pela inflação e nunca fica abaixo de 1,5 salário mínimo. O trabalho de um ano é pago dois anos depois.",
   perguntaData: "Quando acabou o calendário de pagamento?",
   passos: [
     {
@@ -145,10 +145,10 @@ export const guiaAbonoSalarial: Guia = {
       id: "o-saque-vai-ate-o-ultimo-dia-util-bancario-do-ano",
       titulo: "O saque vai até o último dia útil bancário do ano",
       tipoPrazo: "regulamento",
-      descricao: "O calendário fecha no último dia útil bancário do ano. No calendário de 2026, o Ministério do Trabalho diz que os valores ficam disponíveis até 30/12/2026.",
-      fonte: "Resolução Codefat/MTE 1.032/2025, art. 15, parágrafo único, e página do Ministério do Trabalho, no anexo do Manual do Empregador do MTE",
-      url: "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial/manual-de-orientacao-para-o-empregador-atualizado-22-05.pdf",
-      consultadoEm: "2026-12-11",
+      descricao: "O calendário fecha no último dia útil bancário do ano. No calendário de 2026, o Ministério do Trabalho marcou o fim em 30/12/2026.",
+      fonte: "Ministério do Trabalho, página do Abono Salarial; Resolução Codefat/MTE 1.032/2025, art. 15, parágrafo único",
+      url: "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial",
+      consultadoEm: "2026-12-31",
     },
     {
       id: "em-2027-vale-a-mesma-regra",
@@ -243,5 +243,5 @@ export const guiaAbonoSalarial: Guia = {
     },
   ],
   documentosProcurados: ["Acesso à conta gov.br e ao app Carteira de Trabalho Digital","CPF regular na Receita Federal: CPF com problema suspende o pagamento","Os vínculos do ano-base na Carteira de Trabalho Digital","Na Caixa: o Cartão Social e a senha, pra sacar em lotérica ou caixa eletrônico","No Banco do Brasil: conta em outro banco pra TED, ou uma chave Pix","Se não apareceu: o pedido de recurso, em até 120 dias depois do fim do calendário"],
-  naoVerificado: ["Passo a passo pra pedir um abono de ano anterior que não foi sacado.","Páginas da Caixa sobre o abono: não abriram na leitura automatizada.","Valor do salário mínimo de 2027 e o valor do abono de cada pessoa: o guia não calcula."],
+  naoVerificado: ["Passo a passo pra pedir um abono de ano anterior que não foi sacado.","Páginas da Caixa sobre o abono: não abriram na leitura automatizada.","O valor do abono de cada pessoa: o guia não calcula."],
 };

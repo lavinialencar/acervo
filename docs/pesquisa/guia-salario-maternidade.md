@@ -123,3 +123,7 @@ Resumo da conferência: a lei impressa ainda traz a carência de 10 contribuiç�
 - Reembolso a micro e pequenas empresas (Lei 15.371/2026, novo § 1º-A do art. 72, a partir de 2027): depende de regulamento, não li.
 - Regras de servidor público (regime próprio): fora deste guia.
 - CLT, art. 392 e art. 395 (licença e aborto na lei trabalhista): não reli nesta rodada.
+
+## Reconferido em 31/12/2026 (só o passo do 13º)
+
+- `[li na fonte]` Decreto 3.048/1999, art. 120, § 2º: no salário-maternidade, o abono de cada ano é pago junto com a última parcela do benefício daquele ano. É a mesma regra do art. 537 da Portaria 991. O passo dizia só "com a última parcela", e quem recebe o benefício em dois anos tem duas parcelas do 13º. A fonte passou a ser o decreto, que abre no Planalto.
