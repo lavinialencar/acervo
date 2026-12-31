@@ -5,7 +5,8 @@ import Cena from "./Cena.astro";
 import { categorias } from "../data/categorias";
 interface Props { pessoa?: boolean }
 const { pessoa = true } = Astro.props;
-const ano = new Date().getFullYear();
+// 2027 no mínimo, pra virada sair antes de 01/01; depois disso acompanha o ano da montagem.
+const ano = Math.max(2027, new Date().getFullYear());
 ---
 <footer class:list={["rodape nao-imprime", pessoa && "com-pessoa"]}>
   <div class="miolo">
