@@ -241,8 +241,8 @@
    sozinho no canto da direita ficava solto, sem nada embaixo nem em volta (pedido dela, 25/12/2026) */
 .nv{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:14px}
 .nv-l{background:var(--fosco);border-radius:var(--raio-bloco-cor);padding:28px 32px 30px}
-.nv-ir{position:relative;overflow:hidden;min-height:196px;border-radius:var(--raio-bloco-cor);padding:26px 28px;background:var(--bloco-lilas-claro);color:var(--no-escuro);text-decoration:none;transition:background .2s}
-.nv-ir:hover{background:var(--bloco-claro)}
+.nv-ir{position:relative;overflow:hidden;min-height:196px;border-radius:var(--raio-bloco-cor);padding:26px 28px;background:var(--fosco);color:var(--no-escuro);text-decoration:none;transition:background .2s}
+.nv-ir:hover{background:var(--no-claro)}
 .nv-ir span{display:block;max-width:9.5em;font:700 22px/1.16 var(--ft);letter-spacing:-.02em}
 /* a lupa cresce com o bloco: ao lado de uma lista comprida, a de 84 sumia no canto */
 .nv-ir{container-type:size}

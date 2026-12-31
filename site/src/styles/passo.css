@@ -106,15 +106,10 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
   .passo{padding-left:16px;padding-right:16px}
   .p-cab h3{font-size:19px}
 }
-/* na página do guia, cada passo é um bloco de cor (proposta 11, "Sobe todas", 25/12/2026, parte 143): os três azuis claros
-   se alternam, o prazo e o selo descem pra baixo do título em etiqueta branca, o "Leve" é um bilhete branco meio torto e
-   o desenho fica no canto. O trecho da home (.tr-passos) continua no cartão de linha, com as notas presas nele. O texto
-   miúdo vai em tinta-2: o fraco dá 4,1:1 em cima do bloco-ceu */
-.em-blocos .passo{position:relative;padding:32px 34px 28px 28px;border:0;border-radius:28px;background:var(--bloco-ceu);--linha:rgba(21,23,28,.16);--fraco:var(--tinta-2)}
-.em-blocos .passo:nth-child(3n+2){background:var(--bloco-lilas-claro)}
-.em-blocos .passo:nth-child(3n){background:var(--bloco-claro)}
-.em-blocos.luto .passo{background:var(--bloco-cinza)}
-.em-blocos.luto .passo:nth-child(even){background:var(--fosco)}
+/* na página do guia, cada passo é um bloco (proposta 11, "Sobe todas", 25/12/2026, parte 143). Os três azuis claros que se
+   alternavam saíram em 31/12/2026: com todo passo colorido, nenhum chamava (parte 152). O fundo é um só, fosco; o prazo e o selo descem pra baixo do título em etiqueta branca, o "Leve" é um bilhete branco meio torto e
+   o desenho fica no canto. O trecho da home (.tr-passos) continua no cartão de linha, com as notas presas nele */
+.em-blocos .passo{position:relative;padding:32px 34px 28px 28px;border:0;border-radius:28px;background:var(--fosco);--linha:rgba(21,23,28,.14)}
 .em-blocos .p-des{position:absolute;right:32px;top:28px;width:124px;height:124px;overflow:visible;pointer-events:none}
 .em-blocos .p-cab{display:block;margin-bottom:16px}
 .em-blocos .p-cab h3{font-size:27px;line-height:1.12;letter-spacing:-.022em}

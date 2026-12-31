@@ -1,6 +1,7 @@
 ---
-// O rodapé: um bloco azul-noite com alguém deitado em cima, no fim de toda página (proposta 16, "Sobe todas", 25/12/2026,
-// DECISOES.md parte 143). Morte e luto não leva gente (`pessoa={false}`).
+// O rodapé: um bloco com alguém deitado em cima, no fim de toda página (proposta 16, "Sobe todas", 25/12/2026, DECISOES.md
+// parte 143). Era azul-noite; desde 31/12/2026 é fosco, porque o rodapé não é prioridade (parte 152). Morte e luto não leva
+// gente (`pessoa={false}`).
 import Cena from "./Cena.astro";
 import { categorias } from "../data/categorias";
 interface Props { pessoa?: boolean }
@@ -42,22 +43,21 @@ const ano = Math.max(2027, new Date().getFullYear());
 .rodape{margin-top:104px;padding-bottom:24px;font-size:16px}
 /* a pessoa mede uns 170 px de altura em cima do bloco: o espaço dela mais o respiro de sempre */
 .rodape.com-pessoa{margin-top:248px}
-.r-bloco{position:relative;padding:58px 48px 40px;border-radius:34px;background:var(--bloco-noite);color:#fff}
+.r-bloco{position:relative;padding:58px 48px 40px;border-radius:34px;background:var(--fosco);color:var(--tinta)}
 .r-pessoa{position:absolute;right:52px;bottom:calc(100% - 13px);width:300px;line-height:0;pointer-events:none}
 .r-pessoa :global(svg){display:block;width:100%;height:auto}
 .grade{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
-.sobre p{margin:0;max-width:24em;line-height:1.55;color:#DDE3FB}
-.sobre .r-frase{margin-bottom:14px;max-width:none;font-family:var(--ft);font-weight:700;font-size:34px;line-height:1.12;letter-spacing:-.028em;color:#fff;text-wrap:balance}
-.r-frase em{font-style:normal;color:var(--bloco-medio)}
+.sobre p{margin:0;max-width:24em;line-height:1.55;color:var(--tinta-2)}
+.sobre .r-frase{margin-bottom:14px;max-width:none;font-family:var(--ft);font-weight:700;font-size:34px;line-height:1.12;letter-spacing:-.028em;color:var(--tinta);text-wrap:balance}
+.r-frase em{font-style:normal;color:var(--no)}
 h2{font-size:17px;font-weight:700;letter-spacing:-.01em!important;line-height:1.2;margin-bottom:12px}
 ul{list-style:none;margin:0;padding:0}
-.rodape a{color:#DDE3FB;text-decoration:none}
-.rodape a:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
-.rodape a:focus-visible{outline-color:#fff}
+.rodape a{color:var(--tinta-2);text-decoration:none}
+.rodape a:hover{color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em}
 ul a{display:inline-block;padding:4.5px 0;line-height:1.45}
 /* no toque, cada link do rodapé com 43 px de altura; só os da lista, não o da licença (21/12/2026) */
 @media (pointer:coarse){ul a{display:block;padding:10px 0}}
-.fim{margin:38px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;line-height:1.5;color:#C5CDF3}
+.fim{margin:38px 0 0;padding-top:22px;border-top:1px solid var(--linha);font-size:14px;line-height:1.5;color:var(--fraco)}
 .rodape .fim a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 @media (min-width:861px){.so-estreito{display:none}}
 @media (max-width:860px){.r-bloco{padding:46px 34px 32px}.grade{grid-template-columns:1.2fr 1fr;gap:28px 18px}.sobre{grid-column:1/-1}.sobre p{max-width:34em}}

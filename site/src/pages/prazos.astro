@@ -7,7 +7,6 @@ import Base from "../layouts/Base.astro";
 import FaixaFiltro from "../components/FaixaFiltro.astro";
 import { guias } from "../guias";
 import { categoriaPorSlug, categorias } from "../data/categorias";
-import { temaDe } from "../data/arteDosBlocos";
 import { linhasDePrazo as linhas } from "../data/prazosNaTabela";
 import { rotuloPrazo, dataBR } from "../data/tipos";
 import { ZENODO } from "../data/config";
@@ -46,7 +45,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
   <script is:inline>if(matchMedia("(max-width: 760px)").matches){document.documentElement.setAttribute("data-fecha","");setTimeout(function(){document.documentElement.removeAttribute("data-fecha")},3000)}</script>
   {porCat.map(({ c, itens }) => (
     <section class="miolo bloco" id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
-      <div class={`b-cab ${temaDe(c.slug).classe}`} style={temaDe(c.slug).estilo}>
+      <div class="b-cab tema" style="--fundo:var(--fosco)">
         <h2 id={`p-${c.slug}`}>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
         <span class="etq">{itens.length} {itens.length === 1 ? "prazo" : "prazos"}</span>
         <ArteDoTema slug={c.slug} class="b-arte" />

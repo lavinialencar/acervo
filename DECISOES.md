@@ -1784,7 +1784,7 @@ O decreto do salário mínimo saiu em 23/12/2026, e o tema é o mais buscado da 
 11. **Contrato de primeiro emprego (Lei 15.601/2026).** O passo com quem pode ter, a condição de estudo e a duração fica no guia da carteira de trabalho, até existir guia próprio. Os de contrato de experiência, rescisão e aviso prévio davam como geral uma regra que não vale pra ele (perder a data na segunda prorrogação, indenização da metade), e ganharam a exceção.
 12. **Prova de vida:** o guia dizia "novembro de 2026" sobre o bloqueio do benefício. Procurado de novo em 31/12/2026, sem portaria nova: a frase ficou com a data nova.
 13. **O selo "regra do órgão" cobre mais do que norma.** Ele também marca regra de tribunal (a Súmula 548 do STJ) e página oficial de órgão (INPI, Receita). A legenda e a página de como conferimos passam a dizer isso.
-14. **Selo trocado no guia da gestante:** o prazo pra pedir os 60 dias do Empresa Cidadã está na lei (Lei 11.770/2008, art. 1º, § 1º, I) e aparecia como regra do órgão, no site e no app. Os outros selos com lei na fonte foram relidos: nenhum errado.
+14. **Selo trocado no guia da gestante:** o prazo pra pedir os 60 dias do Empresa Cidadã está na lei (Lei 11.770/2008, art. 1º, § 1º, I) e aparecia como regra do órgão, no site e no app. Os outros selos com lei na fonte foram relidos: só mais um estava errado, no mesmo guia, e mudou junto.
 15. **Guia que muda ganha a data nova da conferência,** como a página de como conferimos promete. Cada passo continua com a data em que a fonte dele foi lida.
 
 ## 31/12/2026, parte 151: a data da conferência aparecia um dia antes no app
@@ -1794,6 +1794,42 @@ O passo do guia dizia "Conferido em 30/12/2026" pra fonte lida em 31/12. Valia p
 1. **Causa:** a data do guia não tem hora. Lida com `new Date()`, vira meia-noite no horário UTC, que no Brasil ainda é o dia anterior.
 2. **Conserto:** a tela usa `dataBr`, a função que o app já usava na validade dos documentos.
 3. **Trava:** um teste confere o dia de todos os passos e recusa tela que passe `consultadoEm` por `new Date()`. Os prazos da pessoa não tinham o erro: são guardados com a hora.
+
+## 31/12/2026, parte 152: menos azul no site
+
+A autora aprovou o site e fez um pedido: "eu só acho que tem muito elemento azul, de fundo azul [...] parece que tudo é chamativo, nem tudo ele deveria ser tão chamativo, porque não é o mais prioritário". A leva de 25/12 (parte 143) pôs cor em quase todo bloco, e a página perdeu o que chama primeiro.
+
+1. **A regra nova:** azul de fundo é da prioridade da tela, e o resto vai em `fosco`. O desenho a pincel, o adesivo, o símbolo e o botão continuam com a cor deles. Nenhuma cor mudou em `design/tokens.json`, então o app segue igual.
+2. **Fica em azul:** "Escolha o momento" na home, o topo do guia e da página do assunto, os cartões e o bloco do papel no topo da /app, o próximo prazo na tela do app, o dia mais recente em O que mudou e o botão principal.
+3. **Virou `fosco`:**
+
+| Onde | Era |
+|---|---|
+| Passos do guia | três azuis alternados |
+| Cartões da página do assunto | quatro azuis alternados |
+| Todos os guias | uma faixa de cor por assunto; agora a cor fica só no quadro do desenho |
+| Prazos | cabeçalho e atalhos na cor do assunto |
+| O que mudou | a coluna da data em azul de ponta a ponta; agora o bloco tem o tamanho da data e acompanha a leitura |
+| Home, "Por que confiar" e as três promessas | cartões lilás e quadros em azul cheio |
+| /app, "Tudo o que o app faz" | seis cartões em azul |
+| "Como a gente confere", no fim do guia | bloco lilás |
+| Rodapé | bloco azul-noite |
+
+4. **Medido na página pronta, ponto a ponto, quanto dela é azul:**
+
+| Página | Computador, antes | Agora | Celular, antes | Agora |
+|---|---|---|---|---|
+| Home | 20% | 10,6% | 28,9% | 16,6% |
+| Todos os guias | 38,8% | 1,8% | 45,1% | 3,4% |
+| Assunto (Casa) | 51,9% | 13,5% | 70,6% | 16,5% |
+| Guia do bebê | 29,7% | 4,7% | 38,2% | 6,9% |
+| Guia do salário mínimo | 43,6% | 4% | 55,1% | 5,4% |
+| Prazos | 4,1% | 1,8% | 43,2% | 5,6% |
+| O que mudou | 20% | 1,9% | 12,2% | 4,1% |
+| O app | 24,5% | 9,1% | 36,1% | 14,7% |
+
+5. **Morte e luto** usa o mesmo `fosco` nos passos e nos cartões. O topo cinza, sem gente, não mudou.
+6. **Conferido:** 45 testes de unidade; os blocos medidos em 320, 360, 375, 390, 430, 768, 1024, 1280 e 1440 px (nada rola pro lado, contraste, palavra sozinha, texto em cima de desenho); cliques e toques de verdade em 390 e 1280.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
