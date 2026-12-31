@@ -1,7 +1,8 @@
 ---
 // A lista de guias, em dois jeitos (parte 143, escolha dela em 25/12/2026):
 //   linhas: dentro da gaveta de Todos os guias, o ícone num círculo, o título e quantos prazos o guia tem;
-//   blocos: na página do assunto, um bloco de cor por guia, com a contagem na etiqueta e o desenho no canto.
+//   blocos: na página do assunto, um bloco por guia, com a contagem na etiqueta e o desenho no canto. O bloco é fosco desde
+//   31/12/2026 (parte 152): a cor fica no cabeçalho do assunto.
 // O resumo e a data de cada guia saíram do cartão e moram no guia; o resumo continua no data-busca, então o filtro acha a
 // mesma coisa. O data-busca sai dos mesmos campos da busca do cabeçalho (lib/textoBusca.ts, 21/12/2026), pra o "Ver os N
 // guias" do painel bater com esta lista.
@@ -16,16 +17,12 @@ const prefixo = `i-${lista[0]?.categoria}`;
 const textoBusca = (g: GuiaSite) => { const c = camposDeBusca(g); return tira(`${c.t} ${c.c} ${c.r} ${c.k}`); };
 // a mesma conta da página de prazos: todo passo com prazo escrito
 const prazos = (g: GuiaSite) => { const n = linhasDePrazo.filter((l) => l.g.slug === g.slug).length; return n ? `${n} ${n === 1 ? "prazo" : "prazos"}` : "sem prazo"; };
-// os tons de azul se alternam sem repetir o vizinho em 2 nem em 3 colunas; morte e luto fica nos cinzas
-const TONS = ["ceu", "lilas-claro", "medio", "claro", "medio", "ceu", "lilas-claro", "claro", "ceu"].map((c) => `--bloco-${c}`);
-const LUTO = ["--bloco-cinza", "--fosco"];
-const tom = (g: GuiaSite, i: number) => { const l = g.categoria === "perda-e-luto" ? LUTO : TONS; return `background:var(${l[i % l.length]})`; };
 ---
 <svg class="lg-simbolos" width="0" height="0" aria-hidden="true" focusable="false" set:html={simbolosDe(lista.map((g) => g.tema), prefixo)} />
 <ul class={`lg lg-${jeito}`} role="list">
-  {lista.map((g, i) => (
+  {lista.map((g) => (
     <li data-busca={textoBusca(g)}>
-      <a href={`/guias/${g.slug}`} style={jeito === "blocos" ? tom(g, i) : undefined}>
+      <a href={`/guias/${g.slug}`}>
         <span class="lg-i" aria-hidden="true" set:html={usoDe(g.tema, prefixo)} />
         <span class="lg-t">{g.pergunta}</span>
         <span class:list={["lg-n", "num", jeito === "blocos" && "etq"]}>{prazos(g)}</span>
@@ -46,13 +43,13 @@ const tom = (g: GuiaSite, i: number) => { const l = g.categoria === "perda-e-lut
 .lg-linhas a{--traco:var(--tinta);--pintura:var(--no)}
 .lg-linhas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .lg-linhas a{display:flex;align-items:center;gap:14px;min-height:78px;padding:13px 18px 13px 16px;border-radius:20px;background:var(--papel)}
-.lg-linhas .lg-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bloco-lilas-claro)}
+.lg-linhas .lg-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fosco)}
 .lg-linhas .lg-i :global(svg){display:block;width:32px;height:32px}
 .lg-linhas .lg-t{font-size:17.5px;line-height:1.2;letter-spacing:-.012em}
 .lg-linhas .lg-n{margin-left:auto;font-size:14px;font-weight:500;color:var(--fraco);white-space:nowrap}
 /* blocos */
 .lg-blocos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.lg-blocos a{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:222px;padding:22px 22px 20px;border-radius:26px;overflow:hidden}
+.lg-blocos a{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:222px;padding:22px 22px 20px;border-radius:26px;background:var(--fosco);overflow:hidden}
 .lg-blocos .lg-t{font-size:21px;line-height:1.17;letter-spacing:-.018em}
 .lg-blocos .lg-n{margin-left:-4px}
 .lg-blocos .lg-i{position:absolute;right:16px;bottom:14px}

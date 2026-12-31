@@ -26,9 +26,9 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
   <div class="miolo">
     <div class="gavetas">
       {grupos.map((c, i) => (
-        <details class={`gaveta ${c.tema.classe}`} style={c.tema.estilo} id={c.slug} data-grupo open={i === 0}>
+        <details class="gaveta" id={c.slug} data-grupo open={i === 0}>
           <summary>
-            <svg class="gv-d" viewBox="0 0 24 24" aria-hidden="true" set:html={`${c.tema.classe.includes("escuro") ? "" : corpoBranco(c.traco)}${tracoSvg(c.traco, "var(--traco,#15171C)", "var(--pintura,#4051B5)")}`} />
+            <span class={`gv-d ${c.tema.classe}`} style={c.tema.estilo} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={`${c.tema.classe.includes("escuro") ? "" : corpoBranco(c.traco)}${tracoSvg(c.traco, "var(--traco,#15171C)", "var(--pintura,#4051B5)")}`} /></span>
             <h2>{c.nome.replace(/ (\S+)$/, "\u00a0$1")}</h2>
             <span class="etq">{c.lista.length} {c.lista.length === 1 ? "guia" : "guias"}</span>
             <span class="cruz" aria-hidden="true"></span>
@@ -106,23 +106,21 @@ const dados = [{ "@context": "https://schema.org", "@type": "CollectionPage", na
 h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1.04}
 .sub{color:var(--tinta-2);font-size:clamp(17px,1.6vw,19px);line-height:1.55;margin:16px 0 0}
 .gavetas{margin-top:34px}
-/* cada gaveta entra 28 px por cima da de cima; a primeira e a última são as que estão à vista (o filtro esconde o resto) */
-.gaveta{position:relative;margin-top:-28px;padding:0 30px;border-radius:28px 28px 0 0;scroll-margin-top:16px}
+/* cada gaveta é um bloco fosco; a cor do assunto fica no quadro do desenho. Até 31/12/2026 a cor era da gaveta inteira, e
+   as sete faixas chamavam ao mesmo tempo (parte 152) */
+.gaveta{padding:0 28px 0 18px;border-radius:28px;background:var(--fosco);scroll-margin-top:16px}
 .gaveta[hidden]{display:none}
-.gaveta:nth-child(1 of :not([hidden])){margin-top:0}
-.gaveta:nth-last-child(1 of :not([hidden])){border-radius:28px}
-summary{display:flex;align-items:center;gap:18px;min-height:122px;padding:14px 0 42px;list-style:none;cursor:pointer}
+.gaveta:not(:nth-child(1 of :not([hidden]))){margin-top:10px}
+summary{display:flex;align-items:center;gap:20px;min-height:104px;padding:14px 0;list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-.gaveta:nth-last-child(1 of :not([hidden])) summary{min-height:94px;padding-bottom:14px}
 summary:focus-visible{outline-color:currentColor;outline-offset:-10px;border-radius:24px}
 .gaveta h2{font-size:31px;line-height:1.05;letter-spacing:-.022em!important}
 summary:hover h2{text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:.14em}
 summary .etq{margin-left:auto}
-.gv-d{flex:none;width:54px;height:54px;overflow:visible}
-.gv-in{margin-top:-14px}
-.gv-in::after{content:"";display:block;height:58px}
-.gaveta:nth-last-child(1 of :not([hidden])) .gv-in{margin-top:0}
-.gaveta:nth-last-child(1 of :not([hidden])) .gv-in::after{height:30px}
+.gv-d{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:20px}
+.gv-d svg{width:50px;height:50px;overflow:visible}
+.gv-in{padding-left:10px}
+.gv-in::after{content:"";display:block;height:28px}
 .gaveta.fecha .cruz::after{transform:rotate(90deg)!important}
 .nada{color:var(--fraco);font-size:17px;margin-top:24px}
 .conf{margin:22px 0 0;font-size:15px;color:var(--fraco)}
@@ -130,15 +128,15 @@ summary .etq{margin-left:auto}
   .topo-g{padding-top:26px}
   .sub{margin-top:12px}
   .gavetas{margin-top:22px}
-  .gaveta{padding:0 16px}
-  summary{gap:10px;min-height:94px;padding:10px 0 38px}
-  .gaveta:nth-last-child(1 of :not([hidden])) summary{min-height:68px;padding-bottom:10px}
+  .gaveta{padding:0 16px 0 10px;border-radius:24px}
+  .gaveta:not(:nth-child(1 of :not([hidden]))){margin-top:8px}
+  summary{gap:12px;min-height:72px;padding:10px 0}
   .gaveta h2{font-size:19px;line-height:1.15;letter-spacing:-.018em!important}
-  .gv-d{width:34px;height:34px}
-  .gv-in{margin-top:-12px}
-  .gv-in::after{height:46px}
-  .gaveta:nth-last-child(1 of :not([hidden])) .gv-in::after{height:18px}
+  .gv-d{width:52px;height:52px;border-radius:15px}
+  .gv-d svg{width:34px;height:34px}
+  .gv-in{padding-left:6px}
+  .gv-in::after{height:16px}
 }
-@media (max-width:349px){summary{gap:8px}.gaveta h2{font-size:17px}.gv-d{width:30px;height:30px}}
+@media (max-width:349px){summary{gap:8px}.gaveta h2{font-size:17px}.gv-d{width:42px;height:42px}.gv-d svg{width:28px;height:28px}}
 @media print{.gaveta .cruz,.gv-d{display:none}.gaveta,.gaveta:nth-child(n){margin:0 0 12pt;padding:0;border-radius:0}.gaveta h2{font-size:16pt}.gv-in::after{content:none}}
 </style>

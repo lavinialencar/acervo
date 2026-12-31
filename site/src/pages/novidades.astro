@@ -25,9 +25,6 @@ const DO_TIPO: Record<Novidade["tipo"], NomeTraco> = { novo: "documento", prazo:
 // o desenho sai do título; sem palavra certa, é o do assunto do guia
 const desenhoDe = (n: Novidade): NomeTraco => { const g = guias.find((x) => x.slug === n.guias?.[0]); return desenhoPeloTitulo(n.titulo) ?? (g ? icones[g.tema].traco : DO_TIPO[n.tipo]); };
 const simbolos = [...new Set(novidades.map(desenhoDe))].map((d) => `<symbol id="nv-${d}" viewBox="0 0 24 24">${corpoBranco(d)}${tracoSvg(d, "#15171C", "#4051B5")}</symbol>`).join("");
-// o dia mais recente em azul; os outros nos azuis claros, sem repetir o vizinho
-const CORES = ["ceu", "medio", "claro", "lilas-claro"];
-const RODA = ["ceu", "claro", "lilas-claro"];
 ---
 <Base titulo={comMarca("O que mudou nos guias")} descricao="Toda correção e todo guia novo do Acervo, com data. As fontes oficiais são conferidas toda semana." caminho="/novidades">
   <div class="miolo pagina-nov">
@@ -37,7 +34,7 @@ const RODA = ["ceu", "claro", "lilas-claro"];
     <ol class="dias" role="list">
       {dias.map((d, i) => (
         <li class="dia">
-          <div class="dt" style={i ? `background:var(--bloco-${CORES[(i - 1) % CORES.length]})` : "background:var(--no);color:#fff"}>
+          <div class:list={["dt", !i && "dt-novo"]}>
             <div class="dt-in">
               <h2><time datetime={d.data}>{dataBR(d.data).slice(0, 5)}<i class="vis">/</i><span>{dataBR(d.data).slice(6)}</span></time></h2>
               {i === 0 && <span class="adesivo">novo</span>}
@@ -45,7 +42,7 @@ const RODA = ["ceu", "claro", "lilas-claro"];
             </div>
           </div>
           <ol class="itens" role="list">
-            {d.itens.map((n, k) => (
+            {d.itens.map((n) => (
               <li>
                 <a class="item" href={`/novidades/${n.slug}`}>
                   <span class="i-txt">
@@ -53,7 +50,7 @@ const RODA = ["ceu", "claro", "lilas-claro"];
                     <h3>{titulo(n)}</h3>
                     <span class="i-res cola">{junta(n.resumo)}</span>
                   </span>
-                  <span class="i-d" style={`background:var(--bloco-${RODA[(i + k) % 3]})`} aria-hidden="true"><svg viewBox="0 0 24 24"><use href={`#nv-${desenhoDe(n)}`} /></svg></span>
+                  <span class="i-d" aria-hidden="true"><svg viewBox="0 0 24 24"><use href={`#nv-${desenhoDe(n)}`} /></svg></span>
                 </a>
               </li>
             ))}
@@ -70,12 +67,15 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 .dias,.itens{list-style:none;margin:0;padding:0}
 .dias{display:grid;gap:14px}
 .dia{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
-.dt{min-height:190px;padding:22px 24px;border-radius:28px}
-.dt-in{position:sticky;top:22px;display:flex;flex-direction:column;align-items:flex-start;height:100%;max-height:calc(100vh - 44px)}
+/* o dia é um bloco do tamanho dele, que acompanha a leitura. Só o mais recente vai em azul; até 31/12/2026 a cor descia a
+   coluna inteira e os outros dias também tinham cor (parte 152) */
+.dt{position:sticky;top:22px;align-self:start;display:grid;min-height:190px;padding:22px 24px;border-radius:28px;background:var(--fosco)}
+.dt-novo{background:var(--no);color:#fff}
+.dt-in{display:flex;flex-direction:column;align-items:flex-start}
 .dt h2{font-size:47px;line-height:1;letter-spacing:-.035em!important;font-variant-numeric:tabular-nums}
 .dt h2 span{display:block;margin-top:5px;font-family:var(--ff);font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3}
 .dt h2 time{white-space:nowrap}
-.dt .adesivo{margin-top:14px}
+.dt .adesivo{margin:14px 0 22px}
 .dt .etq{margin:auto 0 0 -4px}
 .itens{display:grid;gap:10px;align-content:start}
 .itens li{display:flex}
@@ -87,7 +87,7 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 .item h3{font-size:21px;line-height:1.2;letter-spacing:-.018em}
 .item:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
 .i-res{display:block;margin-top:5px;font-size:16px;line-height:1.5;color:var(--fraco)}
-.i-d{display:grid;place-items:center;width:68px;height:68px;border-radius:50%}
+.i-d{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--papel)}
 .i-d svg{width:46px;height:46px;overflow:visible}
 @media (max-width:899px){.dia{grid-template-columns:180px minmax(0,1fr)}.dt h2{font-size:40px}.dt{padding:20px}}
 @media (max-width:640px){
@@ -95,11 +95,11 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
   .lead{margin:12px 0 24px}
   .dias{gap:22px}
   .dia{grid-template-columns:minmax(0,1fr);gap:10px}
-  .dt{min-height:0;padding:14px 16px 14px 20px;border-radius:22px}
-  .dt-in{position:static;flex-direction:row;align-items:center;gap:12px;height:auto;max-height:none}
+  .dt{position:static;min-height:0;padding:14px 16px 14px 20px;border-radius:22px}
+  .dt-in{flex-direction:row;align-items:center;gap:12px}
   .dt h2{font-size:34px}
   .dt h2 span{display:inline;margin:0 0 0 7px;font-size:14px}
-  .dt .adesivo{margin-top:0;padding:6px 12px;font-size:13.5px}
+  .dt .adesivo{margin:0;padding:6px 12px;font-size:13.5px}
   .dt .etq{margin:0 0 0 auto}
   .item{gap:12px;min-height:0;padding:16px 18px;border-radius:22px}
   .item h3{font-size:19px}
@@ -109,5 +109,5 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 }
 /* a 320 px a data, o adesivo e a contagem não cabem na mesma linha: o ano desce pra baixo do dia */
 @media (max-width:374px){.item{overflow-wrap:anywhere;gap:8px;padding:15px 14px}.item :global(sem-quebra){white-space:normal}.i-d{width:46px;height:46px}.i-d svg{width:32px;height:32px}.dt h2 span{display:block;margin:2px 0 0}.dt{padding:12px 14px 12px 16px}.dt h2{font-size:30px}.dt-in{gap:8px}}
-@media print{.dt-in{position:static;height:auto}.dt,.item{padding:0 0 8pt;min-height:0;background:none!important;color:var(--tinta)!important}.dt .etq{margin:6pt 0 0;padding:0}.item{break-inside:avoid}.i-d,.dt .adesivo{display:none}}
+@media print{.dt{position:static}.dt,.item{padding:0 0 8pt;min-height:0;background:none!important;color:var(--tinta)!important}.dt .etq{margin:6pt 0 0;padding:0}.item{break-inside:avoid}.i-d,.dt .adesivo{display:none}}
 </style>

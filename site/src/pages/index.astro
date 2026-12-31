@@ -119,7 +119,7 @@ const dados = [
 
     <ul class="promessas" role="list">
       <li>
-        <span class="quadro p-quadro tema tema-escuro" style="--fundo:var(--no)" aria-hidden="true"><Desenho nome="conferido" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="conferido" /></span>
         <div class="p-txt">
           <h3>A lei, não o achismo</h3>
           <p><span class="fr"><strong class="num p-n">{milhar(nFontes)}</strong> páginas oficiais abertas toda semana.</span> <span class="fr">Se alguma mudou, o guia é revisto e ganha data nova.</span></p>
@@ -127,7 +127,7 @@ const dados = [
         <a class="botao p-prova" href="/novidades">Veja o que mudou</a>
       </li>
       <li>
-        <span class="quadro p-quadro tema tema-escuro" style="--fundo:var(--bloco-noite)" aria-hidden="true"><Desenho nome="acordo" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="acordo" /></span>
         <div class="p-txt">
           <h3>Parceria sempre escrita</h3>
           <p><span class="fr">Se um guia indicar um serviço, ele aparece no fim,</span> <span class="fr">marcado como parceria.</span> <b class="fr">O passo a passo nunca depende dele.</b></p>
@@ -135,7 +135,7 @@ const dados = [
         <a class="botao p-prova" href="/sobre#parceria">Sobre o Acervo</a>
       </li>
       <li>
-        <span class="quadro p-quadro tema tema-escuro" style="--fundo:var(--no-escuro)" aria-hidden="true"><Desenho nome="arquivo" /></span>
+        <span class="quadro p-quadro" aria-hidden="true"><Desenho nome="arquivo" /></span>
         <div class="p-txt">
           <h3>Organiza, não aconselha</h3>
           <p><span class="fr">A gente mostra o caminho e aponta o órgão oficial.</span> <b class="fr">Seu caso continua sendo seu.</b></p>
@@ -381,7 +381,7 @@ h2{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.02em!important;line-height:
    lado esquerdo do texto?"; era o ícone sozinho em cima). O número é o título do cartão, então vale a regra do ícone ao lado
    do título. Cartão estreito (menos de 200 px por dentro, de 900 a 1050 px de tela, e no celular) põe a legenda na largura
    toda, pra ela não quebrar em 3 linhas; align-content:start segura número e legenda na mesma altura nos cartões da fileira */
-.prova-n div{container-type:inline-size;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center;align-content:start;background:var(--bloco-lilas-claro);border-radius:24px;padding:24px 22px 26px}
+.prova-n div{container-type:inline-size;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center;align-content:start;background:var(--fosco);border-radius:24px;padding:24px 22px 26px}
 .p-ic{grid-column:1;grid-row:1;display:block;width:40px;height:40px}
 .p-ic :global(svg){display:block;width:46px;height:46px;margin:-3px}
 /* o número cresce com a largura do cartão, não da tela: "1.355" ocupa 2,7 vezes a fonte e cabe com folga.
