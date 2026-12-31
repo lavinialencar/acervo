@@ -126,6 +126,10 @@ describe('telasQueFicam', () => {
     expect(telasQueFicam(['AcervoInicio'], 0, 'Documentos', 0)).toBe(1);
   });
 
+  it('a pasta aberta fica em cima da tela das pastas, e o documento do lado sai (parte 154)', () => {
+    expect(telasQueFicam(['AcervoInicio', 'Documentos', 'Documento'], 2, 'Documentos', 1)).toBe(2);
+  });
+
   it('a barra lateral troca a lista do meio a partir do começo da aba', () => {
     expect(telasQueFicam(['AcervoInicio', 'Documentos', 'Documento'], 2, 'Documentos', null)).toBe(1);
     expect(telasQueFicam(['AcervoInicio', 'Documentos', 'Documento'], 2, 'AcervoInicio', null)).toBe(1);
