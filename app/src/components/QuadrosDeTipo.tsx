@@ -13,11 +13,23 @@ import { Desenho } from './Desenhos';
 // "Qual documento é?" em quadros, cada tipo com o desenho dele (31/12/2026, parte 155,
 // escolha dela). Continua sendo uma escolha só entre todas: o quadro é um rádio, com o nome
 // inteiro do tipo pro leitor de tela.
-export function QuadrosDeTipo({ tipos, valor, aoEscolher }: { tipos: readonly string[]; valor: string; aoEscolher: (tipo: string) => void }) {
+export function QuadrosDeTipo({
+  tipos,
+  valor,
+  aoEscolher,
+  aoVerTodos,
+}: {
+  tipos: readonly string[];
+  valor: string;
+  aoEscolher: (tipo: string) => void;
+  // Só alguns tipos à vista, os da pasta vazia de onde a pessoa veio: este abre os outros.
+  aoVerTodos?: () => void;
+}) {
   const tela = useLarguraDaTela();
   const estreita = tela < 350;
   return (
-    <View style={estilos.grade} accessibilityRole="radiogroup" accessibilityLabel="Qual documento é">
+    <View style={estilos.grade}>
+      <View accessibilityRole="radiogroup" accessibilityLabel="Qual documento é">
       <Grade colunas={tela < 560 ? 2 : 3} vao={7}>
         {tipos.map((t) => {
           const ativo = t === valor;
@@ -39,6 +51,12 @@ export function QuadrosDeTipo({ tipos, valor, aoEscolher }: { tipos: readonly st
           );
         })}
       </Grade>
+      </View>
+      {aoVerTodos ? (
+        <Pressable accessibilityRole="button" style={({ pressed }) => [estilos.quadro, estilos.todos, pressed && estilos.apertado]} onPress={aoVerTodos}>
+          <Text style={[estilos.nome, estilos.nomeEscolhido, estilos.todosTexto]}>Ver todos os tipos</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -53,4 +71,6 @@ const estilos = StyleSheet.create({
   nome: { flex: 1, minWidth: 0, fontSize: 14, lineHeight: 17, fontFamily: fonte.semiNegrito, color: cor.tinta },
   nomeEstreito: { fontSize: 13, lineHeight: 16 },
   nomeEscolhido: { color: cor.noEscuro },
+  todos: { flexGrow: 0, flexBasis: 'auto', marginTop: 7, backgroundColor: cor.papel, borderWidth: 1, borderColor: cor.contorno },
+  todosTexto: { textAlign: 'center' },
 });

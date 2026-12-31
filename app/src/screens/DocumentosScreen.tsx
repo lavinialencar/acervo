@@ -9,11 +9,12 @@ import { RouteProp, useFocusEffect, useIsFocused, useNavigation, useRoute } from
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
-import { DA_CASA, donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
+import { DA_CASA, donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, pastasVazias, type FiltroDeDono, type PastaVazia } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
 import { TelaErro } from '../components/TelaErro';
 import { Desenho } from '../components/Desenhos';
 import { PastaDeDocumentos } from '../components/PastaDeDocumentos';
+import { PastasVazias } from '../components/PastasVazias';
 import { TelaVazia } from '../components/TelaVazia';
 import { Grupo, Linha } from '../components/Lista';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
@@ -114,6 +115,12 @@ export function DocumentosScreen() {
         ? `Documentos de ${nomeDoDono}`
         : 'Seus documentos';
   const novo = () => navigation.navigate('Documento', donoFiltro ? { donoId: donoFiltro } : {});
+  // O perfil sem documento nenhum mostra as pastas dele, vazias. Quem morreu não recebe convite
+  // pra guardar nada.
+  const doPerfil = donoFiltro && !familiaFiltro && !soVencendo ? donoDe(pessoas, donoFiltro) : null;
+  const vazias = doPerfil && !doPerfil.falecimento && daLista.length === 0 ? pastasVazias(doPerfil) : [];
+  const abrirVazia = ({ tipos }: PastaVazia) =>
+    navigation.navigate('Documento', { donoId: donoFiltro, ...(tipos.length === 1 ? { tipo: tipos[0] } : { tipos }) });
   // A janela de arquivos abre no próprio toque; a tela de importar vem com a
   // lista pronta.
   async function importar() {
@@ -188,6 +195,8 @@ export function DocumentosScreen() {
         ListEmptyComponent={
           !carregado ? undefined : daLista.length > 0 ? (
             <Text style={estilos.semAchado}>Nenhum documento com esse nome.</Text>
+          ) : vazias.length > 0 ? (
+            <PastasVazias pastas={vazias} aoTocar={abrirVazia} />
           ) : filtrado ? (
             <Text style={estilos.semAchado}>Nenhum documento nesta lista agora.</Text>
           ) : (

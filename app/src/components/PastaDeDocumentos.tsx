@@ -20,7 +20,7 @@ const CORPO = 128;
 // À vista de cada pasta: a mesma faixa de 92 dos cartões.
 const SOBE = CORPO + ABA - 92;
 
-const FORMA = { canto: CANTO, aba: ABA, ate: 118, descida: 44 };
+export const FORMA_DA_PASTA = { canto: CANTO, aba: ABA, ate: 118, descida: 44 };
 
 export function PastaDeDocumentos({
   nome,
@@ -55,7 +55,7 @@ export function PastaDeDocumentos({
     >
       <Svg width={l} height={h} viewBox={`0 0 ${l} ${h}`} style={estilos.forma}>
         {/* Metade do traço cai fora do desenho: 4 mostra os 2 do cartão aberto. */}
-        <Path d={contornoDaPasta(l, h, FORMA)} fill={cor[fundo]} stroke={aberta ? cor.no : 'none'} strokeWidth={4} />
+        <Path d={contornoDaPasta(l, h, FORMA_DA_PASTA)} fill={cor[fundo]} stroke={aberta ? cor.no : 'none'} strokeWidth={4} />
       </Svg>
       <View style={estilos.dentro}>
         <View style={estilos.textos}>

@@ -32,7 +32,8 @@ export type RootStackParamList = {
   Prazos: { filtro?: 'legal'; donoId?: string };
   // Documento novo pode já vir com o tipo e o dono (documentos essenciais do
   // perfil): as perguntas começam na primeira que falta.
-  Documento: { id?: string; donoId?: string; tipo?: string };
+  // Com `tipos`, a pergunta do tipo mostra só os da pasta vazia que foi tocada (parte 155).
+  Documento: { id?: string; donoId?: string; tipo?: string; tipos?: string[] };
   // Importar vários de uma vez (DECISOES parte 132). Os arquivos escolhidos vêm
   // por logic/loteEscolhido.ts; com donoId, o lote inteiro é daquela pessoa.
   ImportarVarios: { donoId?: string } | undefined;

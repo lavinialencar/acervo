@@ -236,6 +236,38 @@ export function essenciaisDe(p: PessoaNaTela, hoje: Date = new Date()): Essencia
   ];
 }
 
+// Perfil sem documento nenhum (31/12/2026, parte 155, escolha dela): no lugar do aviso, as
+// pastas que ele pode ter, vazias. Saem dos essenciais, então o que a pessoa marcou "Não tem"
+// não vira pasta, e criança e bicho têm as deles.
+export interface PastaVazia {
+  nome: string;
+  frase: string;
+  // Os tipos que a pasta oferece; com um só, ele já vai respondido.
+  tipos: string[];
+}
+
+export function pastasVazias(p: PessoaNaTela, hoje: Date = new Date()): PastaVazia[] {
+  const essenciais = essenciaisDe(p, hoje);
+  const crianca = essenciais.some((e) => e.id === 'escola');
+  const tem = new Map(essenciais.filter((e) => !p.naoTem?.includes(e.id)).map((e) => [e.id, e]));
+  const saude = [tem.get('saude'), tem.get('vacina')].flatMap((e) => e?.tipos ?? []);
+  const daSaude = tem.has('saude') ? (tem.has('vacina') ? 'Plano, cartão do SUS, vacinas' : 'Plano ou cartão do SUS') : 'Carteira de vacinação';
+  const pastas: (PastaVazia | null)[] = [
+    tem.has('rg-animal') ? { nome: 'Identidade', frase: 'RG Animal', tipos: ['RG Animal'] } : null,
+    tem.has('identidade')
+      ? {
+          nome: 'Identidade',
+          frase: crianca ? 'RG e CPF' : 'RG, CPF, título de eleitor',
+          tipos: ['RG ou CIN', 'CPF', ...(crianca ? [] : ['Título de eleitor'])],
+        }
+      : null,
+    tem.has('certidao') ? { nome: 'Registro civil', frase: tem.get('certidao')!.nome, tipos: tem.get('certidao')!.tipos } : null,
+    saude.length > 0 ? { nome: 'Saúde', frase: daSaude, tipos: saude } : null,
+    tem.has('escola') ? { nome: 'Escola', frase: 'Matrícula, boletim, declaração', tipos: ['Documento da escola'] } : null,
+  ];
+  return pastas.filter((x): x is PastaVazia => x !== null);
+}
+
 export interface EssencialNaTela<D> extends Essencial {
   estado: 'falta' | 'guardado' | 'nao-tem';
   documento?: D;

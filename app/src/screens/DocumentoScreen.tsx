@@ -111,7 +111,8 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const criando = !idInicial;
   // Vindo do perfil (documento essencial que falta), o tipo e o dono já estão
   // respondidos.
-  const { donoId: donoInicial, tipo: tipoInicial } = route.params ?? {};
+  const { donoId: donoInicial, tipo: tipoInicial, tipos: daPasta } = route.params ?? {};
+  const [todosOsTipos, setTodosOsTipos] = useState(false);
   const emBrancoAqui = useMemo<Respostas>(
     () => ({ ...EM_BRANCO, dono: donoInicial ?? null, tipo: tipoInicial ?? '', nome: tipoInicial ?? '' }),
     [donoInicial, tipoInicial]
@@ -183,8 +184,9 @@ export function DocumentoScreen({ route, navigation }: Props) {
       setArquivos([]);
       setArquivosGuardados([]);
       setRemovidos([]);
+      setTodosOsTipos(false);
     }
-  }, [idInicial, emBrancoAqui]);
+  }, [idInicial, emBrancoAqui, daPasta]);
 
   const perguntas = perguntasDoDocumento({ tipo: resp.tipo, temPessoas: pessoas.length > 0, criando });
   // Tipo e dono vindos do perfil: abre na primeira pergunta sem resposta. Pra
@@ -439,7 +441,14 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   function resposta(p: PerguntaDocumento) {
     if (p === 'tipo') {
-      return <QuadrosDeTipo tipos={TIPOS_DOCUMENTO} valor={resp.tipo} aoEscolher={escolherTipo} />;
+      return (
+        <QuadrosDeTipo
+          tipos={daPasta && !todosOsTipos ? daPasta : TIPOS_DOCUMENTO}
+          valor={resp.tipo}
+          aoEscolher={escolherTipo}
+          aoVerTodos={daPasta && !todosOsTipos ? () => setTodosOsTipos(true) : undefined}
+        />
+      );
     }
     if (p === 'dono') {
       return (

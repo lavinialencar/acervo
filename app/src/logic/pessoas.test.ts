@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
+jest.mock('expo-sqlite', () => require('../db/testFakeExpoSqlite'));
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'x' }));
+
+import { TIPOS_DOCUMENTO } from '../db/documentos';
 import {
   buscarPessoas,
   comDonoNaFrente,
@@ -21,6 +25,7 @@ import {
   PessoaNaTela,
   essencialNoQuadro,
   situacaoDoGuardado,
+  pastasVazias,
   situacaoDosEssenciais,
   textoDosEssenciais,
   tituloComDono,
@@ -150,6 +155,21 @@ describe('documentos essenciais', () => {
     expect(textoDosEssenciais(1, 3)).toBe('Faltam 2 de 3.');
     expect(textoDosEssenciais(2, 3)).toBe('Falta 1 de 3.');
     expect(textoDosEssenciais(3, 3)).toBe('Os 3 estão guardados.');
+  });
+});
+
+describe('pastas vazias do perfil sem documento', () => {
+  const de = (p: PessoaNaTela) => pastasVazias(p, HOJE).map((x) => [x.nome, x.tipos.length]);
+  it('adulto, criança e bicho têm as deles, só com tipo que existe', () => {
+    expect(de(eu)).toEqual([['Identidade', 3], ['Registro civil', 2], ['Saúde', 3]]);
+    expect(de(ana)).toEqual([['Identidade', 2], ['Registro civil', 1], ['Saúde', 3], ['Escola', 1]]);
+    expect(de(rex)).toEqual([['Identidade', 1], ['Saúde', 1]]);
+    expect(de({ ...rex, especie: 'Coelho' })).toEqual([['Saúde', 1]]);
+    for (const p of [eu, ana, rex]) for (const x of pastasVazias(p, HOJE)) for (const t of x.tipos) expect(TIPOS_DOCUMENTO).toContain(t);
+  });
+  it('o que a pessoa não tem não vira pasta', () => {
+    expect(de({ ...eu, naoTem: ['certidao', 'vacina'] })).toEqual([['Identidade', 3], ['Saúde', 2]]);
+    expect(de({ ...rex, naoTem: ['rg-animal', 'vacina'] })).toEqual([]);
   });
 });
 
