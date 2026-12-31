@@ -136,7 +136,7 @@ export const guia: GuiaSite = {
     { p: "Jovem aprendiz tem direito ao seguro-desemprego?", r: "Segundo o manual de aprendizagem do Ministério do Trabalho, não. O fim do contrato de aprendiz segue a regra dos contratos com data marcada, que não dão direito ao seguro-desemprego." },
   ],
   ajuda: "Procure o telefone 158, o SINE ou a Superintendência Regional do Trabalho se o pedido travar por dado errado ou se a empresa não entregou o requerimento. Procure a Defensoria Pública se não tem como pagar advogado, e um advogado se a dispensa está sendo discutida na Justiça ou se o recurso foi negado. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o requerimento, o termo de rescisão e os outros documentos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o requerimento, o termo de rescisão e os outros documentos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se o prazo de 120 dias tem exceção quando a dispensa é discutida na Justiça.",
     "O texto das resoluções do Codefat de 2025 e 2026 que alteraram a Resolução 957/2022. Lemos a 957 no Portal do FAT, e um site de legislação indica que essas mudanças foram em outros artigos, não nos usados aqui.",

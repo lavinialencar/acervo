@@ -181,7 +181,7 @@ export const guia: GuiaSite = {
     { p: "Quem recebe pensão por morte pode casar novamente?", r: "A lista de causas de fim da pensão, na lei e na norma do INSS, não inclui novo casamento. O que a lei proíbe é receber duas pensões de cônjuge do INSS ao mesmo tempo." },
   ],
   ajuda: "Pra dúvida sobre o pedido, ligue 135, do INSS, de segunda a sábado, das 7h às 22h. Se o INSS negar a pensão, ou se a união estável ou a dependência precisar ser reconhecida na Justiça, procure a Defensoria Pública, se não tiver como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui o atendimento do INSS.",
-  appTexto: "Este guia é só do site. No app Acervo, o guia de quando morre um familiar cria, a partir da data do óbito, as pendências dos 90 e dos 180 dias pra pedir a pensão, e guarda no celular, sem conta, a certidão de óbito e os outros documentos.",
+  appTexto: "No Acervo, este guia fica pra consulta. O guia de quando morre um familiar cria, a partir da data do óbito, as pendências dos 90 e dos 180 dias pra pedir a pensão. A certidão de óbito e os outros documentos ficam guardados no celular, sem conta.",
   naoVerificado: [
     "Como o INSS aplica a lei de 2025 ao menor sob guarda judicial, diante da Emenda Constitucional 103: não achamos norma do INSS sobre isso.",
     "O texto da Portaria ME 424/2020 no Diário Oficial: lemos a tabela na norma e na página do INSS, que citam a portaria. Também não achamos portaria mais nova com outras idades, o que não prova que não exista.",

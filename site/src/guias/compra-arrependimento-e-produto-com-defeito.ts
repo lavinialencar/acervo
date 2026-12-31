@@ -136,7 +136,7 @@ export const guia: GuiaSite = {
     { p: "Produto com defeito depois de 90 dias: ainda dá pra reclamar?", r: "Se o defeito estava oculto, o prazo começa quando ele aparece. A garantia do fabricante complementa a da lei. A gente não verificou como os dois prazos se somam." },
   ],
   ajuda: "Pela Senacon, os canais de defesa do consumidor entram quando a loja não resolve: o consumidor.gov.br, o Procon da sua cidade ou do estado e o Juizado Especial Cível. Se o valor é alto ou o caso é complicado, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a nota fiscal, o termo de garantia e os protocolos de reclamação, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a nota fiscal, o termo de garantia e os protocolos de reclamação. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "De quando contam os 30 dias do conserto: o CDC não diz.",
     "Como a garantia do fabricante se soma ao prazo da lei.",

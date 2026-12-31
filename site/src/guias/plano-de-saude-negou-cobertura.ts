@@ -160,7 +160,7 @@ export const guia: GuiaSite = {
     { p: "Como acompanhar a reclamação na ANS?", r: "Na Área do Solicitante, no site da ANS, ou pelo Disque ANS durante a NIP. Depois que ela termina, só pelo Disque ANS ou nos núcleos da ANS." },
   ],
   ajuda: "Procure a ANS, pela NIP, quando o plano negar sem motivo por escrito, não responder no prazo ou não garantir o atendimento. O Procon da sua cidade também recebe reclamação de consumidor contra o plano. Procure a Defensoria Pública se não tem como pagar advogado, e um advogado se a negativa continua depois da reclamação na ANS. Este guia organiza as regras e aponta a norma. Ele não substitui quem vai cuidar do seu caso nem a sua equipe de saúde.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o pedido médico, a negativa por escrito, os protocolos e os recibos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o pedido médico, a negativa por escrito, os protocolos e os recibos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O texto consolidado da RN 566/2022 no sistema de legislação da ANS, que só abre com JavaScript. Os números de prazo vêm da página e da cartilha da ANS, porque a cópia da norma no Saúde Legis parece incompleta no art. 3º.",
     "As regras da junta médica (RN 424/2017), que mudam o prazo de informação quando o plano abre uma junta.",

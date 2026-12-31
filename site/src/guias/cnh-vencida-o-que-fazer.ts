@@ -133,7 +133,7 @@ export const guia: GuiaSite = {
     { p: "CNH vencida precisa fazer reciclagem?", r: "A resolução do Contran lista quando o curso de reciclagem é obrigatório: suspensão do direito de dirigir, sinistro grave pra o qual o condutor contribuiu, condenação por delito de trânsito, risco à segurança do trânsito e o curso preventivo do Código. A CNH vencida não está nessa lista. Pra renovar, a mesma resolução pede só os exames: o médico, o toxicológico pra categoria C, D ou E e a avaliação psicológica pra quem dirige por trabalho." },
   ],
   ajuda: "Procure o Detran do seu estado pra saber o canal, as taxas e onde fazer os exames. Procure um advogado, ou a Defensoria Pública se não tem como pagar, se recebeu multa por CNH vencida e quer se defender, ou se a renovação foi negada por motivo de saúde. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a CNH e os outros documentos, e avisa o que vence, como a validade da própria CNH.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a CNH e os outros documentos. O app avisa o que vence, como a validade da própria CNH.",
   naoVerificado: [
     "Como a renovação automática com exame médico funciona na prática: onde fazer o exame e como o resultado entra no sistema.",
     "O canal de renovação, as taxas e o preço do exame em cada Detran.",

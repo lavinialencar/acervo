@@ -141,7 +141,7 @@ export const guia: GuiaSite = {
     { p: "Quem tem fibromialgia pode sacar o FGTS?", r: "A fibromialgia não está na lista de doenças graves que liberam o saque na página oficial do FGTS, consultada em 29/11/2026. A lista completa e os documentos estão na página \"Saque por Doenças Graves\" do Portal do FGTS." },
   ],
   ajuda: "Procure a Caixa, numa agência ou pelo 0800 726 0207, se o saque não aparecer liberado no app ou se houver dado seu errado no cadastro. Se a empresa não depositou o FGTS ou não comunicou a sua saída, procure o sindicato, a Defensoria Pública ou um advogado trabalhista. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a carteira de trabalho, o termo de rescisão e os laudos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a carteira de trabalho, o termo de rescisão e os laudos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O texto da resolução de 2025 do Conselho Curador sobre o empréstimo do saque-aniversário. Lemos só o resumo no Portal do FGTS.",
     "O texto da medida provisória de dezembro de 2025 e se ela virou lei.",

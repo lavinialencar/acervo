@@ -142,7 +142,7 @@ export const guia: GuiaSite = {
     { p: "Contrato de experiência pode durar quanto tempo?", r: "No máximo 90 dias, pela CLT. Prorrogado mais de uma vez, ele passa a valer como contrato sem data pra acabar. Os prazos e o que muda na saída estão no [guia do contrato de experiência](/guias/contrato-de-experiencia-prazo-e-direitos)." },
   ],
   ajuda: "Procure o sindicato da sua categoria se tiver dúvida sobre os valores do termo de rescisão. Procure a Defensoria Pública ou um advogado trabalhista se a empresa não pagou no prazo, se você discorda do tipo de saída, como uma justa causa, ou se pensa em pedir a rescisão indireta: esses casos vão pra Justiça do Trabalho. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o termo de rescisão, os comprovantes e os outros documentos da saída, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o termo de rescisão, os comprovantes e os outros documentos da saída. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se o aviso prévio proporcional, de até 90 dias, também vale quando é o trabalhador quem pede demissão.",
     "O prazo atual pra empresa depositar o FGTS da rescisão e a multa no FGTS Digital.",

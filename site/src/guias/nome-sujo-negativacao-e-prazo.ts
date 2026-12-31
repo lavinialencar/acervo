@@ -143,7 +143,7 @@ export const guia: GuiaSite = {
     { p: "Sou obrigado a pagar uma dívida de mais de 10 anos?", r: "O Código Civil diz que a prescrição acaba com o direito de exigir a dívida e que o prazo geral é de 10 anos, quando a lei não fixa um prazo menor. Esse prazo pode recomeçar do zero uma vez, por exemplo quando o devedor reconhece a dívida, mesmo fora da Justiça. Quem paga uma dívida já prescrita não pode pedir o dinheiro de volta." },
   ],
   ajuda: "Procure o Procon quando o nome continuar no cadastro depois de 5 dias úteis do pagamento, quando a anotação estiver errada ou quando a cobrança tiver ameaça ou constrangimento. Com muitas dívidas ao mesmo tempo, a Defensoria Pública ou um órgão de defesa do consumidor podem explicar como pedir a repactuação. Pra levar o caso à Justiça, procure a Defensoria, se não puder pagar advogado, ou um advogado. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o comprovante de pagamento, a carta de aviso e o contrato da dívida, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o comprovante de pagamento, a carta de aviso e o contrato da dívida. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "De que data se contam os 5 anos do cadastro negativo: a lei e a Súmula 323 não dizem.",
     "Quantos dias antes da anotação o aviso precisa chegar: o CDC e as súmulas lidas não fixam número de dias.",

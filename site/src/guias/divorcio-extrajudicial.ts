@@ -124,7 +124,7 @@ export const guia: GuiaSite = {
     { p: "Divórcio extrajudicial com filhos maiores pode?", r: "Pode. O CPC permite a escritura quando não há gravidez nem filho incapaz, e a condição extra do CNJ vale pra filho menor ou incapaz. Com filho maior e capaz, o casal declara no cartório o nome e a data de nascimento dele." },
   ],
   ajuda: "Advogado ou defensor público é obrigatório no divórcio em cartório, e é quem cuida do caso. Se não tiver como pagar, procure a Defensoria Pública: o próprio tabelião deve indicar a Defensoria ou, onde não houver, a OAB. Sem acordo entre os dois, com gravidez ou com filho menor sem guarda e pensão decididas, o caminho é a Justiça, e aí também é com advogado ou defensor. Este guia organiza os passos e aponta a norma. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a escritura, a certidão de casamento e os outros documentos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a escritura, a certidão de casamento e os outros documentos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Valor do cartório e da averbação em cada estado, e honorários de advogado.",
     "Se um advogado só pode atender o casal: o CPC atual não diz.",

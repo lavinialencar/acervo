@@ -145,7 +145,7 @@ export const guia: GuiaSite = {
     { p: "É obrigatório ter aliança pra casar no civil?", r: "O Código Civil não fala em aliança. Pra celebrar o casamento, ele pede a presença dos noivos, em pessoa ou por procurador especial, das testemunhas e do oficial do registro, e a afirmação de que casam por livre e espontânea vontade." },
   ],
   ajuda: "Procure o cartório de registro civil pra dúvidas sobre documentos, datas e valores. Pra escolher o regime de bens, fazer pacto antenupcial, ou se houver impedimento, causa suspensiva ou oposição ao casamento, procure um advogado, ou a Defensoria Pública se não tiver como pagar. Se o cartório recusar a habilitação de um casal do mesmo sexo, a norma do CNJ manda comunicar o juiz corregedor. Este guia organiza os passos e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O Acervo ainda não tem este guia. No app, você guarda no celular, sem conta, as certidões, o pacto antenupcial e a certidão de casamento, e ele avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, as certidões, o pacto antenupcial e a certidão de casamento. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "RG, CPF e comprovante de residência: pedidos de costume dos cartórios, fora da lista do Código Civil.",
     "O valor da habilitação e das certidões em cada estado.",

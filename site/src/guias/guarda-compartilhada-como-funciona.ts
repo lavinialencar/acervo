@@ -134,7 +134,7 @@ export const guia: GuiaSite = {
     { p: "Guarda compartilhada precisa de autorização para viajar?", r: "Pro exterior com um só dos pais, o ECA dispensa o juiz se o outro autorizar por escrito, com firma reconhecida. No Brasil, o menor de 16 anos que viaja pra fora da comarca sozinho ou com outro adulto pode ir com autorização de qualquer dos pais, em escritura ou documento com firma reconhecida, pela resolução do CNJ." },
   ],
   ajuda: "Pra pedir ou mudar a guarda na Justiça, as partes vão com advogado ou defensor público. Se não tem como pagar advogado, procure a Defensoria Pública do seu estado. Em situação de violência contra a mulher, o Ligue 180 orienta de graça, 24 horas, e em emergência o número é o 190. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a decisão da guarda, as certidões e as autorizações de viagem, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a decisão da guarda, as certidões e as autorizações de viagem. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Dias com cada um, fins de semana, férias e feriados: a lei não fixa, e não lemos decisão de tribunal.",
     "Viagem dentro do Brasil com só um dos pais: o ECA e a resolução do CNJ não tratam desse caso com todas as letras.",

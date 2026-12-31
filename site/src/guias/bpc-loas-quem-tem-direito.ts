@@ -159,7 +159,7 @@ export const guia: GuiaSite = {
     { p: "Fibromialgia dá direito ao BPC/LOAS?", r: "Desde janeiro de 2026, a lei permite equiparar a pessoa com fibromialgia à pessoa com deficiência, mas só depois de uma avaliação biopsicossocial por equipe multiprofissional e interdisciplinar. Mesmo com a equiparação, o BPC continua dependendo da renda da família e da avaliação médica e social do INSS." },
   ],
   ajuda: "Procure o CRAS pra fazer ou atualizar o Cadastro Único, e o 135 ou uma agência do INSS se o pedido travar. Procure a Defensoria Pública se não tem como pagar advogado, e um advogado ou defensor se o pedido foi negado por causa da renda ou da avaliação. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os documentos da família e os laudos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os documentos da família e os laudos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se a ampliação do limite de renda até meio salário mínimo, prevista no art. 20-B da Lei 8.742/1993, já está regulamentada e em uso.",
     "Uma lista oficial dos documentos médicos pra avaliação da deficiência.",

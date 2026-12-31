@@ -131,7 +131,7 @@ export const guia: GuiaSite = {
     { p: "O que acontece se o testamento passar da metade?", r: "A lei manda reduzir o que passou do limite: as disposições que excedem a parte disponível são diminuídas até caber nela. A redução começa pelas quotas dos herdeiros nomeados no testamento e, se não bastar, chega aos legados, na proporção do valor deles." },
   ],
   ajuda: "O testamento público é pedido direto ao tabelião de notas, e um advogado pode acompanhar. Pro inventário em cartório com testamento, a norma do CNJ exige advogado pra todos. Se não tiver como pagar, procure a Defensoria Pública. Briga entre herdeiros ou dúvida sobre a validade do testamento também é caso pra advogado ou defensor. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a certidão do testamento e os outros documentos da família, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a certidão do testamento e os outros documentos da família. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Valor do testamento no cartório em cada estado, e o valor da informação da CENSEC, que depende da lei estadual.",
     "A lista de documentos do Colégio Notarial: é um arquivo pra baixar e não abrimos.",

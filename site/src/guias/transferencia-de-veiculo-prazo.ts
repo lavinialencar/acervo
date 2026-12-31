@@ -126,7 +126,7 @@ export const guia: GuiaSite = {
     { p: "Dá pra transferir veículo pelo celular?", r: "A lei permite desde 2025. Hoje a página do gov.br descreve a venda pelo app Carteira Digital de Trânsito, nos estados que aderiram, e o comprador ainda vai ao Detran pra vistoria e transferência." },
   ],
   ajuda: "Pra taxa, documentos e agendamento, procure o Detran do estado onde o veículo está registrado. A multa por atraso tem recurso, com os prazos que vêm na notificação. Se o comprador sumiu e as multas chegam no seu nome, ou se houve fraude na venda, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a norma. Ele não substitui o Detran.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o CRLV, a ATPV e o comprovante da comunicação de venda, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o CRLV, a ATPV e o comprovante da comunicação de venda. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "De que data contam os 30 dias de quem compra e os 60 dias de quem vende: o CTB e a resolução do Contran não dizem.",
     "Efeito da ADI 2998 sobre a exigência de quitar débitos (CTB, arts. 124, VIII, e 128): o Planalto marca o artigo, mas não lemos a decisão.",

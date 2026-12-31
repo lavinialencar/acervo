@@ -140,7 +140,7 @@ export const guia: GuiaSite = {
     { p: "Auxílio-doença conta como tempo de contribuição?", r: "Conta o tempo intercalado em que a pessoa recebeu o auxílio, como manda a Lei 8.213. O regulamento do INSS exclui esse tempo da carência, mas o STF entende que ele vale também pra carência, desde que intercalado com atividade laborativa (Tema 1125, de 2021)." },
   ],
   ajuda: "Procure o telefone 135 ou uma agência do INSS se o pedido travar por dado errado ou por falta de documento. Procure a Defensoria Pública se não tem como pagar advogado, e um advogado se o recurso foi negado, se a empresa não pagou os 15 primeiros dias ou se a doença tem ligação com o trabalho. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os atestados, os laudos e a comunicação do INSS, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os atestados, os laudos e a comunicação do INSS. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O texto das portarias do Atestmed de 2026 (Portarias Conjuntas MPS/INSS 13, 14, 43 e 54). Usamos a lei e a página do INSS; a ampliação pra 90 dias e o pedido de reanálise depois de uma negativa só conferimos por notícia e por terceiros.",
     "Se o limite de 90 dias do Atestmed é somado entre pedidos diferentes e até quando a ampliação vale.",

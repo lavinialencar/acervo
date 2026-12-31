@@ -154,7 +154,7 @@ export const guia: GuiaSite = {
     { p: "Nova carteira de identidade no Pará: onde agendar?", r: "No agendamento on-line da Polícia Civil do Pará, que atende em postos de identificação de Belém, Ananindeua, Marituba, Castanhal, Marabá, Santarém, Parauapebas e Altamira." },
   ],
   ajuda: "Pra agendamento, taxa e prazo de entrega, procure o órgão de identificação do seu estado. Pra problema com a conta gov.br ou com a versão digital, o atendimento do gov.br. Se o órgão exigir um documento que a lei não pede, ou negar a gratuidade da primeira via, você pode reclamar na ouvidoria do órgão do seu estado ou procurar a Defensoria Pública, se não tem como pagar advogado. Este guia organiza as regras e aponta a fonte. Ele não substitui o atendimento do órgão.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a foto da sua carteira de identidade e dos outros documentos, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a foto da sua carteira de identidade e dos outros documentos. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Taxa da segunda via e do cartão de policarbonato em cada estado: cada estado tem a sua tabela.",
     "Prazo de entrega da carteira em cada estado. A página do Pará não informa.",

@@ -142,7 +142,7 @@ export const guia: GuiaSite = {
     { p: "Votar vale como prova de vida do INSS?", r: "Vale. O TSE manda ao INSS quem votou, e em 2026 o voto no primeiro ou no segundo turno pôde atualizar a prova de vida sozinho." },
   ],
   ajuda: "Ligue no 135 ou procure o banco ou uma agência do INSS se a prova de vida não aparecer no Meu INSS ou se o pagamento parar. Quem mora fora pode procurar o consulado pro atestado de vida. Se o benefício foi suspenso ou cessado e não voltou, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os documentos do benefício e o atestado de vida, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os documentos do benefício e o atestado de vida. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se o bloqueio por falta de prova de vida está suspenso: a última suspensão que lemos é a de janeiro de 2025, e até 31/12/2026 não achamos outra.",
     "O texto das portarias do INSS e do Ministério da Previdência sobre a prova de vida: o Diário Oficial bloqueou a leitura.",

@@ -148,7 +148,7 @@ export const guia: GuiaSite = {
     { p: "Primeiro emprego tem direito a seguro-desemprego?", r: "Só se cumprir o tempo: no primeiro pedido, salário em pelo menos 12 dos 18 meses antes da dispensa sem justa causa. As outras regras estão no guia do [seguro-desemprego](/guias/seguro-desemprego-quem-tem-direito)." },
   ],
   ajuda: "Procure a Central 158 ou o formulário do Ministério do Trabalho se não conseguir usar a carteira, e o atendimento do gov.br se o problema for na conta. Se a empresa não registra o contrato, a CLT permite reclamar pessoalmente ou pelo sindicato. Procure a Defensoria Pública se não tem como pagar advogado, e um advogado ou o sindicato se o vínculo está sendo discutido. Este guia organiza as regras e aponta a fonte. Ele não substitui quem vai cuidar do seu caso.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o contrato, o ASO e os outros documentos do emprego, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o contrato, o ASO e os outros documentos do emprego. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "A Portaria MTP 671/2021, norma da carteira digital e do eSocial citada pelo gov.br.",
     "O Manual de Orientação do eSocial, com os prazos exatos de envio da admissão.",

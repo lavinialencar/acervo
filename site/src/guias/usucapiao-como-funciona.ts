@@ -152,7 +152,7 @@ export const guia: GuiaSite = {
     { p: "Usucapião de bem público pode?", r: "Não. A Constituição e o Código Civil dizem que imóvel público não é adquirido por usucapião." },
   ],
   ajuda: "Pra pedir no cartório, é preciso advogado ou defensor público. Quem não pode pagar advogado pode procurar a Defensoria Pública. Dúvidas sobre documentos e custos, o cartório de registro de imóveis da região do imóvel informa. Este guia organiza as regras e aponta a norma; quem decide se a usucapião vale no seu caso é o cartório ou o juiz.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os papéis que contam a história da posse, como contratos, recibos e comprovantes de IPTU, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, os papéis que contam a história da posse, como contratos, recibos e comprovantes de IPTU. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Se quem paga aluguel, quem mora de favor ou o herdeiro que ficou na casa tem posse como sua: é questão de cada caso, decidida pelo cartório ou pelo juiz. Não lemos decisão de tribunal pra este guia.",
     "Usucapião entre herdeiros e de imóvel de herança: lemos só o art. 9º, § 3º, do Estatuto da Cidade e o art. 409 do Código de Normas do CNJ.",
