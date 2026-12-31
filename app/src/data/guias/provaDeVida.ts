@@ -172,10 +172,10 @@ export const guiaProvaDeVida: Guia = {
       id: "em-2025-o-bloqueio-foi-suspenso-por-6-meses",
       titulo: "Em 2025, o bloqueio foi suspenso por 6 meses",
       tipoPrazo: "regulamento",
-      descricao: "Uma portaria do Ministério da Previdência de janeiro de 2025 suspendeu o bloqueio por falta de prova de vida por 6 meses, a partir de 1º/01/2025, com possibilidade de prorrogar por mais 6. A gente não achou o que vale em novembro de 2026.",
+      descricao: "Uma portaria do Ministério da Previdência de janeiro de 2025 suspendeu o bloqueio por falta de prova de vida por 6 meses, a partir de 1º/01/2025, com possibilidade de prorrogar por mais 6. Até 31/12/2026, não achamos portaria que diga o que vale depois desse prazo.",
       fonte: "Secom, INSS suspende bloqueio do benefício por falta de prova de vida por seis meses (17/01/2025)",
       url: "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/inss-suspende-bloqueio-do-beneficio-por-falta-de-prova-de-vida-por-seis-meses",
-      consultadoEm: "2026-11-29",
+      consultadoEm: "2026-12-31",
     },
     {
       id: "atestado-de-vida-no-consulado",
@@ -260,5 +260,5 @@ export const guiaProvaDeVida: Guia = {
     },
   ],
   documentosProcurados: ["Documento oficial com foto, pra fazer no banco","Celular com o aplicativo Meu INSS, pra fazer por biometria facial","Acesso ao Meu INSS, pra ver a data da última prova de vida","Se for por procurador: procuração cadastrada no INSS","No exterior: atestado de vida do consulado ou formulário do INSS apostilado, com até 90 dias"],
-  naoVerificado: ["Se em novembro de 2026 o bloqueio por falta de prova de vida está suspenso: a última suspensão que lemos é a de janeiro de 2025.","O texto das portarias do INSS e do Ministério da Previdência sobre a prova de vida: o Diário Oficial bloqueou a leitura.","Quantos dias há depois do aviso e quando o benefício é suspenso ou cessado: as regras que achamos são de 2023 e não confirmamos que valem hoje.","Como pedir hoje o atendimento em casa que a lei prevê pra quem tem 80 anos ou mais ou dificuldade de locomoção.","Se a biometria facial do Meu INSS pede CNH ou biometria do TSE, como pede a prova de vida no aplicativo gov.br.","Como cadastrar procurador pra prova de vida."],
+  naoVerificado: ["Se o bloqueio por falta de prova de vida está suspenso: a última suspensão que lemos é a de janeiro de 2025, e até 31/12/2026 não achamos outra.","O texto das portarias do INSS e do Ministério da Previdência sobre a prova de vida: o Diário Oficial bloqueou a leitura.","Quantos dias há depois do aviso e quando o benefício é suspenso ou cessado: as regras que achamos são de 2023 e não confirmamos que valem hoje.","Como pedir hoje o atendimento em casa que a lei prevê pra quem tem 80 anos ou mais ou dificuldade de locomoção.","Se a biometria facial do Meu INSS pede CNH ou biometria do TSE, como pede a prova de vida no aplicativo gov.br.","Como cadastrar procurador pra prova de vida."],
 };

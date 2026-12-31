@@ -82,10 +82,10 @@ export const guiaRescisao: Guia = {
       id: "fim-do-contrato-de-experiencia-ou-com-data-marcada",
       titulo: "Fim do contrato de experiência ou com data marcada",
       tipoPrazo: "sem_prazo",
-      descricao: "Quando o contrato com data para acabar chega ao fim, entram saldo de salário, férias proporcionais e 13º proporcional, e o FGTS pode ser sacado. Não há aviso prévio nem multa de 40%. Se a empresa encerra antes da data, sem justa causa, paga como indenização metade da remuneração que você receberia até o fim do contrato, e também a multa do FGTS.",
-      fonte: "CLT, arts. 147 e 479; Lei 8.036/1990, art. 20, IX; Decreto 99.684/1990, art. 14; Ministério do Trabalho, perguntas frequentes",
+      descricao: "Quando o contrato com data para acabar chega ao fim, entram saldo de salário, férias proporcionais (e as vencidas, se houver) e 13º proporcional, e o FGTS pode ser sacado. Não há aviso prévio nem multa de 40%. Se a empresa encerra antes da data, sem justa causa, paga como indenização metade da remuneração que você receberia até o fim do contrato, e também a multa do FGTS. O contrato de primeiro emprego, criado pela Lei 15.601/2026, não tem essa metade: se ele acaba antes da data, valem as regras do contrato sem data marcada. Se chega ao fim na data, a lei não deixa claro se há multa do FGTS.",
+      fonte: "CLT, arts. 146, 147, 441-H, 479 e 481; Lei 8.036/1990, art. 20, IX; Decreto 99.684/1990, art. 14; Ministério do Trabalho, perguntas frequentes",
       url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
-      consultadoEm: "2026-11-29",
+      consultadoEm: "2026-12-31",
     },
     {
       id: "a-empresa-tem-10-dias-pra-pagar-e-entregar-os-documentos",
@@ -225,5 +225,5 @@ export const guiaRescisao: Guia = {
     },
   ],
   documentosProcurados: ["Termo de rescisão, com cada parcela e o valor de cada uma","Comprovante do pagamento da rescisão","Carteira de Trabalho com a data de saída anotada","Documentos que provam a comunicação da dispensa aos órgãos","Requerimento do seguro-desemprego, na dispensa sem justa causa","Extrato do FGTS com o depósito do mês da saída e a multa, quando houver","Pedido de demissão, acordo ou carta de dispensa por escrito, com a data","Documento com foto e CPF"],
-  naoVerificado: ["Se o aviso prévio proporcional, de até 90 dias, também vale quando é o trabalhador quem pede demissão.","O prazo atual pra empresa depositar o FGTS da rescisão e a multa no FGTS Digital.","A página do Ministério do Trabalho fala em multa de um salário mínimo pelo atraso, e a CLT fala no valor do salário do empregado. O guia segue a CLT.","Regras da convenção coletiva da sua categoria, que podem dar aviso maior ou pedir homologação.","Culpa recíproca reconhecida pela Justiça: lemos só que a indenização cai pela metade e a multa do FGTS fica em 20%.","Regras próprias do empregado doméstico e do trabalhador rural, e as estabilidades que impedem a dispensa, como a da gestante."],
+  naoVerificado: ["Se o aviso prévio proporcional, de até 90 dias, também vale quando é o trabalhador quem pede demissão.","O prazo atual pra empresa depositar o FGTS da rescisão e a multa no FGTS Digital.","A página do Ministério do Trabalho fala em multa de um salário mínimo pelo atraso, e a CLT fala no valor do salário do empregado. O guia segue a CLT.","Regras da convenção coletiva da sua categoria, que podem dar aviso maior ou pedir homologação.","Culpa recíproca reconhecida pela Justiça: lemos só que a indenização cai pela metade e a multa do FGTS fica em 20%.","Regras próprias do empregado doméstico e do trabalhador rural, e as estabilidades que impedem a dispensa, como a da gestante.","Se há multa do FGTS quando o contrato de primeiro emprego chega ao fim na data: a CLT, art. 441-H, fala em indenização sobre o saldo do FGTS na extinção do contrato, e a notícia da Câmara cita só a demissão sem justa causa. Não achamos explicação oficial até 31/12/2026."],
 };

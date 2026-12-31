@@ -23,7 +23,7 @@ export const guia: GuiaSite = {
   descricao: "São 30 dias, mais 3 por ano de empresa, até 90. Se você pede demissão e não cumpre, a empresa pode descontar. A redução de horário e o acordo.",
   resumo: "Quem quer encerrar o contrato sem justo motivo avisa a outra parte. Pela lei, o aviso é de 30 dias pra quem tem até 1 ano de empresa, mais 3 dias por ano de serviço, até 90 no total. Se é você quem pede demissão e não avisa, a empresa pode descontar. A gente mostra a regra e não calcula os seus dias.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "calendario",
   tema: "emprego",
   linha: {

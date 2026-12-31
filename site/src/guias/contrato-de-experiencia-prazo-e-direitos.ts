@@ -30,7 +30,7 @@ export const guia: GuiaSite = {
   descricao: "Dura no máximo 90 dias e pode ser prorrogado uma vez. Quem sai antes, o que recebe no fim, FGTS, seguro-desemprego e gravidez, com a lei de cada regra.",
   resumo: "O contrato de experiência é um contrato com data pra acabar. Pela CLT, dura no máximo 90 dias e só pode ser prorrogado uma vez, dentro desses 90. Aqui está o que acontece quando ele termina, quando um dos lados sai antes e o que a lei e o TST dizem sobre gravidez e acidente.",
   publicadoEm: "2026-12-14",
-  conferidoEm: D,
+  conferidoEm: "2026-12-31",
   desenho: "calendario",
   tema: "emprego",
   linha: {
@@ -51,7 +51,7 @@ export const guia: GuiaSite = {
       nome: "Quantos dias dura",
       resumo: "Até 90, uma prorrogação",
       titulo: "Quantos dias dura e quantas vezes prorroga",
-      intro: "O contrato de experiência é um dos três casos em que a CLT aceita contrato de trabalho com data pra acabar.",
+      intro: "O contrato de experiência é um dos casos em que a CLT aceita contrato de trabalho com data pra acabar.",
       passos: [
         {
           titulo: "No máximo 90 dias",
@@ -62,7 +62,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Uma prorrogação só, dentro dos 90 dias",
-          texto: "Todo contrato com data marcada que é prorrogado mais de uma vez, por escrito ou na prática, passa a valer como contrato sem data pra acabar. Como o limite de 90 dias continua, a soma do primeiro período com a prorrogação também fica em 90.",
+          texto: "O contrato de experiência prorrogado mais de uma vez, por escrito ou na prática, passa a valer como contrato sem data pra acabar. Como o limite de 90 dias continua, a soma do primeiro período com a prorrogação também fica em 90.",
           tipoPrazo: "legal",
           fonte: CLT("arts. 445 e 451"),
         },
@@ -72,6 +72,13 @@ export const guia: GuiaSite = {
           prazo: "90 dias",
           tipoPrazo: "legal",
           fonte: LC150("art. 5º"),
+        },
+        {
+          titulo: "O contrato de primeiro emprego tem outra regra",
+          texto: "Ele é outro tipo de contrato com data, criado pela Lei 15.601, de 28/12/2026. Dura de 6 a 24 meses e pode ser renovado até 3 vezes dentro desse limite. Se acaba antes da data, valem as regras do contrato sem data marcada, e não a indenização da metade.",
+          prazo: "de 6 a 24 meses",
+          tipoPrazo: "legal",
+          fonte: { nome: "Lei 15.601/2026, art. 2º (CLT, arts. 441-D e 441-H), e CLT, art. 481", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm", consultadoEm: "2026-12-31", status: "lido" },
         },
       ],
     },
@@ -216,7 +223,7 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "Quantos dias dura o contrato de experiência?", r: "No máximo 90 dias, pela CLT. A lei não diz como dividir: pode ser 30, 45, 60 ou 90 dias, com uma prorrogação, desde que a soma não passe de 90." },
-    { p: "Contrato de experiência pode ser prorrogado duas vezes?", r: "Não sem perder a data. A CLT diz que o contrato com prazo prorrogado mais de uma vez passa a valer como contrato sem data pra acabar." },
+    { p: "Contrato de experiência pode ser prorrogado duas vezes?", r: "Não sem perder a data. Pela CLT, o contrato de experiência prorrogado mais de uma vez passa a valer como contrato sem data pra acabar." },
     { p: "Contrato de experiência tem aviso prévio?", r: "Quando ele termina na data marcada, não. Se um dos lados encerra antes e o contrato tem cláusula de saída antecipada, valem as regras do aviso prévio. Veja o [guia do aviso prévio](/guias/aviso-previo-e-pedido-de-demissao)." },
     { p: "O contrato de experiência acabou e continuei trabalhando. E agora?", r: "Na lei do trabalho doméstico está escrito que, se o serviço continua e o contrato não foi prorrogado, ele vira contrato sem prazo. Na CLT não achamos a mesma frase; ela limita a experiência a 90 dias e tira o prazo do contrato prorrogado mais de uma vez." },
     { p: "O que recebo no fim do contrato de experiência?", r: "Saldo de salário, férias proporcionais e 13º proporcional, e o FGTS fica liberado pra saque. Não há aviso prévio nem multa de 40% quando o contrato acaba na data. A empresa tem 10 dias pra pagar. Detalhes no [guia da rescisão](/guias/rescisao-o-que-receber-e-prazo)." },

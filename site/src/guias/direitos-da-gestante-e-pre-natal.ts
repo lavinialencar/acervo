@@ -19,7 +19,7 @@ export const guia: GuiaSite = {
   descricao: "Estabilidade até 5 meses após o parto, licença de 120 dias e folga pras consultas. Ponha a data do parto, ou a provável, e veja o dia de cada direito.",
   resumo: "Na gravidez, alguns direitos têm número e prazo na lei: estabilidade no emprego, licença-maternidade, folga pra consulta e limite de carência no plano. Aqui estão eles, com a fonte de cada um. O cuidado com a saúde fica com a sua equipe.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-12-11",
+  conferidoEm: "2026-12-31",
   desenho: "berco",
   tema: "bebe",
   linha: {
@@ -29,7 +29,7 @@ export const guia: GuiaSite = {
     nota: "O pedido de prorrogação e a estabilidade contam do parto. Os 120 dias da licença contam do dia em que ela começou, por isso o fim dela aparece sem data calculada. Nada sai do seu aparelho.",
     marcos: [
       { quando: "28 dias antes", titulo: "Começar a licença-maternidade, a partir daqui e até o parto", tipoPrazo: "legal", ancora: "licenca" },
-      { quando: "1 mês", meses: 1, titulo: "Pedir os 60 dias a mais, se a empresa aderiu ao Empresa Cidadã", tipoPrazo: "regulamento", ancora: "licenca" },
+      { quando: "1 mês", meses: 1, titulo: "Pedir os 60 dias a mais, se a empresa aderiu ao Empresa Cidadã", tipoPrazo: "legal", ancora: "licenca" },
       { quando: "120 dias da licença", titulo: "Fim da licença-maternidade", tipoPrazo: "legal", ancora: "licenca" },
       { quando: "5 meses", meses: 5, titulo: "Fim da estabilidade no emprego", tipoPrazo: "legal", ancora: "trabalho" },
     ],
@@ -118,8 +118,8 @@ export const guia: GuiaSite = {
         {
           titulo: "Nos 60 dias a mais, sem outro trabalho pago",
           texto: "Durante a prorrogação, a mãe não pode ter atividade remunerada. Se tiver, perde o direito aos 60 dias a mais.",
-          tipoPrazo: "regulamento",
-          fonte: { nome: "Lei 11.770/2008, art. 4º", url: L11770, consultadoEm: "2026-11-18", status: "lido" },
+          tipoPrazo: "sem_prazo",
+          fonte: { nome: "Lei 11.770/2008, art. 4º", url: L11770, consultadoEm: "2026-12-31", status: "lido" },
         },
       ],
     },

@@ -401,12 +401,12 @@ export const guia: GuiaSite = {
     { titulo: "A gente não calcula valor", texto: "O guia mostra a regra do pagamento, do terço e do abono, mas não faz conta. O valor aparece no recibo de férias." },
     { titulo: "Vender 10 dias ou um terço", texto: "A página do Ministério do Trabalho fala em vender 10 dias. A CLT fala em um terço do período a que você tem direito, que pode ser menor que 30 dias se houve faltas. O guia segue a CLT." },
     { titulo: "Súmula não é lei", texto: "As regras do TST neste guia (Súmulas 81, 261 e 328, e a Súmula 450, cancelada) são entendimento do tribunal. Elas não estão escritas na CLT." },
-    { titulo: "Repouso de 2 dias e o início das férias", texto: "A Emenda Constitucional 141/2026, publicada em 16/10/2026, passa a prever [2 dias de repouso semanal remunerado](/guias/fim-da-escala-6x1-o-que-muda), valendo 2 meses depois da publicação. A regra da CLT que proíbe começar as férias nos 2 dias antes do repouso não foi reescrita, e não lemos norma que diga como as duas se combinam." },
+    { titulo: "Com 2 folgas por semana, sobram menos dias pra começar", texto: "Desde 16/12/2026, são [2 folgas por semana](/guias/fim-da-escala-6x1-o-que-muda), e as férias não começam nos 2 dias antes de cada uma. Exemplo do Ministério do Trabalho: quem folga quarta e domingo não começa na segunda, na terça, na sexta nem no sábado." },
   ],
   faq: [
     { p: "Férias CLT: são quantos dias?", r: "Até 30 dias corridos, depois de cada 12 meses de contrato. Com mais de 5 faltas no período, cai pra 24, 18 ou 12 dias, pela tabela do art. 130 da CLT. As ausências que a lei justifica, como as do art. 473, não contam como falta." },
     { p: "Férias CLT pode ser dividida?", r: "Pode, em até 3 períodos, se você concordar. Um deles tem de ter pelo menos 14 dias corridos, e cada um dos outros, pelo menos 5." },
-    { p: "Férias CLT pode começar na sexta?", r: "Depende do seu dia de repouso. A CLT proíbe começar as férias nos 2 dias que vêm antes de um feriado ou do dia de repouso semanal remunerado." },
+    { p: "Férias CLT pode começar na sexta?", r: "Pra quem folga no sábado ou no domingo, não. A CLT proíbe começar as férias nos 2 dias que vêm antes de um feriado ou de um dia de repouso semanal remunerado." },
     { p: "Prazo para pagamento de férias CLT?", r: "Até 2 dias antes do início das férias, com um terço a mais. A súmula do TST que mandava pagar em dobro pelo atraso foi derrubada pelo STF e cancelada." },
     { p: "Pode vender férias CLT?", r: "Pode vender um terço do período a que você tem direito, se pedir até 15 dias antes do fim do período aquisitivo. A escolha é sua. Pro doméstico, o pedido é até 30 dias antes." },
     { p: "Férias CLT: quem escolhe o período?", r: "A empresa, pela CLT. Há exceções: pessoas da mesma família na mesma empresa podem tirar juntas, se não prejudicar o serviço; o estudante menor de 18 anos pode fazer coincidir com as férias da escola; e, a partir de 2027, quem tira licença-paternidade pode emendar as férias nela, avisando 30 dias antes da data esperada do parto ou do termo de guarda." },
@@ -415,7 +415,6 @@ export const guia: GuiaSite = {
   ajuda: "Pergunte no RH da empresa ou no sindicato da sua categoria, que conhece a convenção coletiva. Se as férias venceram sem ser dadas, se o pagamento não veio ou se você discorda das faltas contadas, procure o sindicato, a Defensoria Pública, se não tem como pagar advogado, ou um advogado trabalhista. Este guia organiza as regras e aponta a lei. Ele não substitui quem vai cuidar do seu caso.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o aviso e o recibo de férias e outros documentos do trabalho, e avisa o que vence, como a validade de um documento.",
   naoVerificado: [
-    "Como a proibição de começar as férias nos 2 dias antes do repouso fica com os 2 dias de repouso semanal da Emenda Constitucional 141/2026.",
     "Férias do aprendiz além da regra do estudante menor de 18 anos.",
     "Férias do professor, do trabalhador rural e do intermitente: não lemos as normas próprias.",
     "Antecipação de férias em estado de calamidade.",

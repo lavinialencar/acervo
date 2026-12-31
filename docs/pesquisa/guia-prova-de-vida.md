@@ -106,3 +106,9 @@ Lidas e deixadas de fora por serem antigas e contrariarem as páginas de 2024 a 
 - Como pedir hoje o atendimento em casa que a lei prevê pra quem tem 80 anos ou mais ou dificuldade de locomoção: as páginas do INSS que descrevem o serviço são de 2019 e 2020.
 - Se a biometria facial do Meu INSS exige CNH ou biometria do TSE: a página do Governo Digital diz isso do aplicativo gov.br; não achei o mesmo na página do INSS.
 - Como cadastrar procurador pra prova de vida hoje: só li a lei.
+
+## Conferência de 31/12/2026
+
+- Bloqueio por falta de prova de vida: relidas a nota da Secom (17/01/2025), que resume a Portaria MPS 83/2025, e as 3 páginas do INSS sobre a prova de vida. Nenhuma diz o que vale depois dos 6 meses de 2025, nem que a suspensão foi prorrogada, nem que o bloqueio voltou.
+- Busca no Diário Oficial e nos sites do governo: nenhuma portaria posterior achada. Blogs e portais divergem entre si (um diz que a suspensão foi até julho de 2026, outro que acabou no fim de 2025), sem número de portaria. Nada disso entrou no guia.
+- O guia passou a dizer "até 31/12/2026, não achamos", no lugar de "novembro de 2026".

@@ -22,7 +22,7 @@ export const guia: GuiaSite = {
   descricao: "Já existe pra quem tem CPF: basta entrar com a conta gov.br. No 1º emprego, a empresa tem 5 dias úteis pra registrar, e o contrato aparece em 48 horas.",
   resumo: "A carteira de trabalho agora é digital e já existe pra quem tem CPF: é só entrar com a conta gov.br. No primeiro emprego, basta informar o CPF, e a empresa tem prazo pra registrar o contrato.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "pasta",
   tema: "emprego",
   linha: {
@@ -92,6 +92,7 @@ export const guia: GuiaSite = {
         { de: "Você vê o registro em até 48 horas", prazo: "48 horas" },
         { de: "Exame admissional antes de começar, pago pela empresa", prazo: "antes de começar" },
         { de: "Empresa que se recusa a registrar" },
+        { de: "Contrato de primeiro emprego: um tipo novo", prazo: "de 6 a 24 meses" },
       ],
     },
     {

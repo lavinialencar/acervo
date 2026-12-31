@@ -168,5 +168,5 @@ export const guia: GuiaSite = {
     "As regras do auxílio-inclusão, citado aqui só pelo nome.",
     "O prazo de resposta do pedido: a página do serviço estima até 45 dias, mas não lemos norma que fixe esse prazo.",
   ],
-  relacionados: ["bolsa-familia-quem-tem-direito", "cadastro-unico-como-fazer", "auxilio-por-incapacidade-pericia-inss", "como-dar-entrada-na-aposentadoria", "curatela-interdicao-como-pedir"],
+  relacionados: ["bolsa-familia-quem-tem-direito", "salario-minimo-2027-valor", "cadastro-unico-como-fazer", "auxilio-por-incapacidade-pericia-inss", "como-dar-entrada-na-aposentadoria", "curatela-interdicao-como-pedir"],
 };

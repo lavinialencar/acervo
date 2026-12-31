@@ -445,5 +445,5 @@ export const guia: GuiaSite = {
     "A Portaria Conjunta RFB/PGFN 740/2026 e as Resoluções CGSN 194, 196 e 198/2026: não lidas no texto; o guia usa o que a Receita e o Portal do Simples Nacional dizem delas.",
     "A Resolução CGSN 140/2018 compilada, que marca o dia 20 do DAS: não abriu em 21/12/2026; o guia usa o Manual do PGMEI.",
   ],
-  relacionados: ["declaracao-anual-do-mei-dasn-simei", "virei-autonomo-mei-e-carne-leao", "imposto-de-renda-quem-precisa-declarar", "feriados-nacionais-2027", "calendario-inss-2027-pagamento", "reforma-tributaria-2027-o-que-muda"],
+  relacionados: ["declaracao-anual-do-mei-dasn-simei", "salario-minimo-2027-valor", "virei-autonomo-mei-e-carne-leao", "imposto-de-renda-quem-precisa-declarar", "feriados-nacionais-2027", "calendario-inss-2027-pagamento", "reforma-tributaria-2027-o-que-muda"],
 };

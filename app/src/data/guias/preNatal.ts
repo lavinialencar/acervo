@@ -39,12 +39,12 @@ export const guiaPreNatal: Guia = {
     {
       id: 'prorrogacao-pra-180-dias',
       titulo: 'Prorrogação pra 180 dias',
-      tipoPrazo: 'regulamento',
+      tipoPrazo: 'legal',
       descricao:
         '60 dias a mais, só se a empresa aderir ao Programa Empresa Cidadã. O pedido tem que ser feito até o fim do primeiro mês depois do parto. Não é automático em toda empresa.',
       fonte: 'Lei 11.770/2008, art. 1º, §1º, I',
       url: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11770.htm',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-12-31',
     },
     {
       id: 'dispensa-pra-consulta-e-exame',

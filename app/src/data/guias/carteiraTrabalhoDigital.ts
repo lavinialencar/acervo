@@ -180,6 +180,23 @@ export const guiaCarteiraTrabalhoDigital: Guia = {
       consultadoEm: "2026-11-29",
     },
     {
+      id: "contrato-de-primeiro-emprego-um-tipo-novo",
+      titulo: "Contrato de primeiro emprego: um tipo novo",
+      tipoPrazo: "legal",
+      descricao: "Desde 29/12/2026, a lei permite esse contrato pra quem tem de 18 a 29 anos e nunca teve vínculo formal de emprego. Contrato de experiência, trabalho intermitente e avulso não contam como vínculo. Ele dura de 6 a 24 meses, com até 3 renovações dentro desse limite, e o FGTS é de 2% a 6%, conforme a empresa. Não vale pro empregado doméstico nem pro rural. A pessoa também precisa estar numa destas situações:",
+      tabela: {
+        colunas: ["Situação", "O que a lei pede"],
+        linhas: [
+          ["Estudando", "Matrícula em curso superior, de educação profissional e tecnológica ou de educação de jovens e adultos"],
+          ["Já formado", "Ensino superior ou educação profissional e tecnológica concluída"],
+          ["Fora da escola", "Sem ensino superior nem educação profissional e tecnológica concluída, a pessoa tem 2 meses, depois de contratada, pra apresentar a matrícula e voltar a estudar"],
+        ],
+      },
+      fonte: "Lei 15.601/2026, art. 2º (CLT, arts. 441-A, 441-D, 441-F e 441-L), e CLT, art. 7º",
+      url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm",
+      consultadoEm: "2026-12-31",
+    },
+    {
       id: "de-14-a-24-anos-inscrito-num-curso",
       titulo: "De 14 a 24 anos, inscrito num curso",
       tipoPrazo: "legal",
