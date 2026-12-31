@@ -5,8 +5,10 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Documento } from '../db/documentos';
 import { desenhoDoTipo } from '../logic/acervo';
+import { MARGEM_DO_BLOCO } from '../logic/blocos';
 import { corDoDocumento } from '../logic/cores';
 import { essencialNoQuadro, situacaoDoGuardado, type EssencialNaTela } from '../logic/pessoas';
+import { useLarguraDaTela } from '../navigation/PilhaDividida';
 import { cor, fonte } from '../theme/tokens';
 import { Grade } from './Bloco';
 import { Desenho } from './Desenhos';
@@ -30,6 +32,9 @@ export function AlbumDosEssenciais({
   aoAbrir: (documentoId: string) => void;
   aoMudarNaoTem: (item: EssencialNaTela<Documento>, naoTem: boolean) => void;
 }) {
+  // Em 320 px o desenho encolhe pra "guardado" caber inteiro do lado dele.
+  const doQuadro = (useLarguraDaTela() - 2 * MARGEM_DO_BLOCO - vao * (colunas - 1)) / colunas;
+  const desenho = doQuadro < 154 ? 40 : 54;
   return (
     <Grade colunas={colunas} vao={vao}>
       {itens.map((item) => {
@@ -47,9 +52,9 @@ export function AlbumDosEssenciais({
             >
               {nome}
               <View style={estilos.cresce} />
-              <Text style={estilos.situacao}>{situacao}</Text>
+              <Text style={[estilos.situacao, { paddingRight: desenho + 2 }]}>{situacao}</Text>
               <View style={estilos.desenho} aria-hidden pointerEvents="none">
-                <Desenho nome={desenhoDoTipo(tipoDocumento)} tamanho={54} corpo />
+                <Desenho nome={desenhoDoTipo(tipoDocumento)} tamanho={desenho} corpo />
               </View>
             </Pressable>
           );
@@ -97,7 +102,7 @@ const estilos = StyleSheet.create({
   cresce: { flexGrow: 1, minHeight: 6 },
   nome: { fontSize: 15, lineHeight: 19, fontFamily: fonte.semiNegrito, color: cor.tinta },
   nomeQuieto: { color: cor.fraco },
-  situacao: { fontSize: 13.5, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, paddingRight: 58, fontVariant: ['tabular-nums'] },
+  situacao: { fontSize: 13.5, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta, fontVariant: ['tabular-nums'] },
   desenho: { position: 'absolute', right: 13, bottom: 11 },
   guardar: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 22 },
   guardarApertado: { backgroundColor: cor.fosco },

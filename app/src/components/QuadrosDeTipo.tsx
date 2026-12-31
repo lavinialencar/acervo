@@ -26,10 +26,10 @@ export function QuadrosDeTipo({
   aoVerTodos?: () => void;
 }) {
   const tela = useLarguraDaTela();
-  const estreita = tela < 350;
+  // "de nascimento" cabe inteiro na linha até em 320 px.
+  const estreita = tela < 370;
   return (
-    <View style={estilos.grade}>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Qual documento é">
+    <View style={estilos.grade} accessibilityRole="radiogroup" accessibilityLabel="Qual documento é">
       <Grade colunas={tela < 560 ? 2 : 3} vao={7}>
         {tipos.map((t) => {
           const ativo = t === valor;
@@ -45,18 +45,17 @@ export function QuadrosDeTipo({
               style={({ pressed }) => [estilos.quadro, estreita && estilos.quadroEstreito, ativo && estilos.escolhido, pressed && estilos.apertado]}
               onPress={() => aoEscolher(t)}
             >
-              <Desenho nome={desenhoDoTipo(t)} tamanho={estreita ? 26 : 31} corpo />
+              <Desenho nome={desenhoDoTipo(t)} tamanho={estreita ? 24 : 31} corpo />
               <Text style={[estilos.nome, estreita && estilos.nomeEstreito, ativo && estilos.nomeEscolhido]}>{tipoNoQuadro(t)}</Text>
             </Pressable>
           );
         })}
+        {aoVerTodos ? (
+          <Pressable accessibilityRole="button" style={({ pressed }) => [estilos.quadro, estilos.todos, pressed && estilos.apertado]} onPress={aoVerTodos}>
+            <Text style={[estilos.nome, estreita && estilos.nomeEstreito, estilos.nomeEscolhido, estilos.todosTexto]}>Ver todos os{'\u00a0'}tipos</Text>
+          </Pressable>
+        ) : null}
       </Grade>
-      </View>
-      {aoVerTodos ? (
-        <Pressable accessibilityRole="button" style={({ pressed }) => [estilos.quadro, estilos.todos, pressed && estilos.apertado]} onPress={aoVerTodos}>
-          <Text style={[estilos.nome, estilos.nomeEscolhido, estilos.todosTexto]}>Ver todos os tipos</Text>
-        </Pressable>
-      ) : null}
     </View>
   );
 }
@@ -65,12 +64,12 @@ const estilos = StyleSheet.create({
   // Encosta na margem dos blocos, um degrau pra fora do texto.
   grade: { marginHorizontal: MARGEM_DO_BLOCO - MARGEM_DO_TEXTO },
   quadro: { flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 11, borderRadius: 17, backgroundColor: cor.fosco, paddingLeft: 13, paddingRight: 8, paddingVertical: 8 },
-  quadroEstreito: { gap: 8, paddingLeft: 10, paddingRight: 5 },
+  quadroEstreito: { gap: 7, paddingLeft: 9, paddingRight: 3 },
   escolhido: { backgroundColor: cor.blocoClaro },
   apertado: { opacity: 0.85 },
   nome: { flex: 1, minWidth: 0, fontSize: 14, lineHeight: 17, fontFamily: fonte.semiNegrito, color: cor.tinta },
   nomeEstreito: { fontSize: 13, lineHeight: 16 },
   nomeEscolhido: { color: cor.noEscuro },
-  todos: { flexGrow: 0, flexBasis: 'auto', marginTop: 7, backgroundColor: cor.papel, borderWidth: 1, borderColor: cor.contorno },
+  todos: { paddingLeft: 8, backgroundColor: cor.papel, borderWidth: 1, borderColor: cor.contorno },
   todosTexto: { textAlign: 'center' },
 });

@@ -1871,6 +1871,20 @@ A autora viu seis detalhes em imagem, antes e depois, tirados da mesma referênc
 
 O que ela recusou não volta sem pedido: 5, 7 e 9 da folha de 31/12.
 
+## 31/12/2026, parte 155: quadros, álbum, pastinhas, assuntos e carteirinha
+
+Segunda leva de antes e depois, com a mesma referência. Ela respondeu por número: 10, 11, 12, 15, 16 e 17 entram; 13 entra com um desenho só ("deixa apenas 1, o carro exemplo"); 14, o perfil com capa, não.
+
+1. **Guardar documento em quadros (10).** "Qual documento é?" mostra os 18 tipos com o desenho de cada um, em duas colunas (três com largura). No quadro o nome vai curto ("Documento do carro"); o leitor de tela ouve o nome inteiro. Vale também na conferência do importar vários.
+2. **Os essenciais em álbum (11).** O guardado ganha a cor da família e o desenho; o que falta fica em contorno tracejado, com o + e "Não tem"; o que a pessoa não tem fica cinza, com "Tem". A ordem agora é fixa: antes, o que faltava subia, e num álbum cada um precisa ter o seu lugar.
+3. **Pastinhas na aba Acervo (12)**, no lugar da lista "Documentos por tipo". É o mesmo contorno das pastas da tela Documentos (`logic/contornoDaPasta.ts`).
+4. **Um desenho por pilha (13).** Só o cartão de baixo, o único à vista por inteiro, leva o desenho do tipo. Em cima do nome, só de quem é: o tipo entra quando o nome escrito não diz qual documento é ("Bia, certidão de nascimento" em cima de "Papel do cartório").
+5. **Guias por assunto (15).** Oito quadros embaixo da busca: Todos, Família, Casa, Trabalho, Trânsito, Consumo, Documentos e Luto. Cada guia do app está em um assunto só, e um teste cobra isso de guia novo. A busca continua em todos. Luto fica em cinza, sem azul.
+6. **A ficha de emergência em carteirinha (16).** Tipo sanguíneo em letra de 84, alergias por inteiro, o contato com "Ligar" e, embaixo, o que ainda falta, cada linha abrindo a pergunta dela. "Mudar as respostas" abre a lista de antes. Texto comprido desce de linha e nunca sai cortado: é uma tela pra outra pessoa ler com pressa. O rosto leva só a inicial, sem buscar o perfil. A ficha continua sem sair do aparelho.
+7. **Pastas vazias (17).** O perfil sem documento mostra as pastas dele, tracejadas, no lugar de "Nenhum documento nesta lista agora". Saem dos essenciais: criança tem Escola, cão e gato têm RG Animal, e o que a pessoa marcou "Não tem" não vira pasta. A pasta abre o documento novo só com os tipos dela, e "Ver todos os tipos" traz os outros. Quem morreu não recebe pasta vazia.
+
+O que ela recusou não volta sem pedido: 14 da segunda folha de 31/12.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
