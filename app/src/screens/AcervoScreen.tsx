@@ -18,6 +18,7 @@ import { BlocoDeNumero, contar } from '../components/BlocoDeNumero';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
 import { Avatar } from '../components/Avatar';
+import { PastaPequena } from '../components/PastaPequena';
 import { TelaErro } from '../components/TelaErro';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { NavegacaoAba } from '../navigation/types';
@@ -30,11 +31,11 @@ import { buscarDocumentos, FamiliaDocumento, familiaDoDocumento } from '../logic
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import {
   buscarPrazos,
+  DESENHO_DA_FAMILIA,
   desenhoDaPendencia,
   desenhoDoGuia,
   documentosPorFamilia,
   guiasAbertos,
-  nomesDaFamilia,
   resumoDoAcervo,
   ROTULO_FAMILIA,
   textoFeitos,
@@ -44,8 +45,9 @@ import {
 // Aba Acervo: tudo o que a pessoa guardou num lugar só. Desde 24/12/2026 (parte
 // 139) em blocos de cor, como a Central: a busca, os rostos da família, Documentos
 // no bloco azul grande e quatro blocos menores, os mesmos nomes da barra lateral.
-// Embaixo, os guias em andamento e os documentos por família, em lista.
+// Embaixo, os guias em andamento, em lista, e os documentos por família, em pastinhas.
 const MAX_GUIAS_NA_BUSCA = 5;
+const VAO_DAS_PASTINHAS = 10;
 
 export function AcervoScreen() {
   const navigation = useNavigation<NavegacaoAba<'Acervo'>>();
@@ -111,8 +113,12 @@ export function AcervoScreen() {
   // No computador, o guia tocado em "Seus guias" abre à direita e fica marcado.
   const painel = usePainelDaLista();
   const guiaAberto = painel?.aberto?.nome === 'GuiaDetalhe' ? painel.aberto.params : undefined;
-  const medidas = medidasDosBlocos(useLarguraDaTela());
+  const tela = useLarguraDaTela();
+  const medidas = medidasDosBlocos(tela);
   const largo = medidas.colunas === 3;
+  // Com espaço, as pastinhas ocupam a metade da direita, ao lado de "Seus guias".
+  const daMetade = largo ? (tela - 2 * (medidas.margem - MARGEM_DO_BLOCO)) / 2 : tela;
+  const daPastinha = (daMetade - 2 * MARGEM_DO_BLOCO - VAO_DAS_PASTINHAS) / 2;
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
 
@@ -273,20 +279,24 @@ export function AcervoScreen() {
 
           <View style={largo && estilos.aoLado}>
           <TituloDeGrupo titulo="Documentos por tipo" />
-          <Grupo>
-            {familias.length > 0 ? (
-              familias.map((f, i) => (
-                <Linha
-                  key={f.familia}
-                  primeira={i === 0}
-                  icone={<Amostra familia={f.familia} />}
-                  titulo={ROTULO_FAMILIA[f.familia]}
-                  frase={nomesDaFamilia(f.documentos.map((d) => d.nome))}
-                  valor={String(f.documentos.length)}
-                  aoTocar={() => navigation.navigate('Documentos', { familia: f.familia })}
-                />
-              ))
-            ) : (
+          {familias.length > 0 ? (
+            <View style={estilos.pastinhas}>
+              <Grade colunas={2} vao={VAO_DAS_PASTINHAS}>
+                {familias.map((f) => (
+                  <PastaPequena
+                    key={f.familia}
+                    nome={ROTULO_FAMILIA[f.familia]}
+                    quantos={f.documentos.length}
+                    desenho={DESENHO_DA_FAMILIA[f.familia]}
+                    fundo={COR_DA_FAMILIA[f.familia]}
+                    largura={daPastinha}
+                    aoTocar={() => navigation.navigate('Documentos', { familia: f.familia })}
+                  />
+                ))}
+              </Grade>
+            </View>
+          ) : (
+            <Grupo>
               <Linha
                 primeira
                 icone={<Desenho nome="documento" tamanho={30} />}
@@ -294,8 +304,8 @@ export function AcervoScreen() {
                 frase="Foto ou PDF, com a validade anotada. Fica só neste aparelho."
                 aoTocar={() => navigation.navigate('Documento', {})}
               />
-            )}
-          </Grupo>
+            </Grupo>
+          )}
           </View>
           </View>
         </>
@@ -505,6 +515,7 @@ const estilos = StyleSheet.create({
   blocos: { paddingTop: 16 },
   fileira: { flexDirection: 'row' },
   aoLado: { flex: 1 },
+  pastinhas: { marginHorizontal: MARGEM_DO_BLOCO },
   listasLadoALado: { flexDirection: 'row' },
   cresce: { flexGrow: 1, minHeight: 10 },
   documentos: { paddingHorizontal: 18, paddingVertical: 16 },

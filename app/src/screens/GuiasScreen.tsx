@@ -17,6 +17,8 @@ import { botaoApertado, botaoPadrao, botaoPadraoTexto, campoDeBusca, cor, fonte,
 import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from '../logic/texto';
 import { buscarGuias, guiaMaisPerto, prepararBusca } from '../logic/buscaGuias';
 import { Desenho } from '../components/Desenhos';
+import { QuadrosDeAssunto } from '../components/QuadrosDeAssunto';
+import { guiasDoAssunto, type Assunto } from '../logic/assuntos';
 
 // Decisão de 05/10/2026: motor de guias com os 3 que já têm pesquisa com
 // fonte na v0.1: filho, sinistro e multa. "Guia sem fonte é pior que guia nenhum."
@@ -25,10 +27,17 @@ export function GuiasScreen() {
   const navigation = useNavigation<NavegacaoAba<'Guias'>>();
   const [busca, setBusca] = useState('');
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
+  const [assunto, setAssunto] = useState<Assunto>('todos');
   const medidas = medidasDosBlocos(useLarguraDaTela());
 
   const indexados = useMemo(() => prepararBusca(guias), []);
-  const filtrados = useMemo(() => buscarGuias(indexados, busca), [indexados, busca]);
+  // Buscando, o assunto sai da conta: a busca é em todos os guias, e o pedido de guia novo só
+  // aparece quando ele não existe em assunto nenhum.
+  const buscando = busca.trim().length > 0;
+  const filtrados = useMemo(
+    () => (buscando ? buscarGuias(indexados, busca) : guiasDoAssunto(guias, assunto)),
+    [indexados, busca, buscando, assunto]
+  );
   const maisPerto = useMemo(
     () => (filtrados.length === 0 ? guiaMaisPerto(indexados, busca) : null),
     [filtrados, indexados, busca]
@@ -43,6 +52,15 @@ export function GuiasScreen() {
   useEffect(() => {
     if (focada && painel && !painel.aberto && primeiroId) navigation.navigate('GuiaDetalhe', { guiaId: primeiroId });
   }, [focada, painel, primeiroId, navigation]);
+
+  // Trocar de assunto com um guia aberto à direita que sai da lista: abre o primeiro dos que
+  // ficaram, como no filtro dos documentos.
+  function escolherAssunto(novo: Assunto) {
+    setAssunto(novo);
+    if (!abertoId) return;
+    const ficam = guiasDoAssunto(guias, novo);
+    if (!ficam.some((g) => g.id === abertoId)) navigation.navigate('GuiaDetalhe', { guiaId: ficam[0].id });
+  }
 
   // O pedido leva o que a pessoa buscou, nas palavras dela.
   async function guardarPedido() {
@@ -113,6 +131,7 @@ export function GuiasScreen() {
           data={fileirasDeGuias(filtrados, medidas.colunas)}
           keyExtractor={(f) => f.map((g) => g.id).join(' ')}
           contentContainerStyle={{ paddingHorizontal: medidas.margem, paddingTop: 8, gap: medidas.vao }}
+          ListHeaderComponent={buscando ? undefined : <QuadrosDeAssunto valor={assunto} aoEscolher={escolherAssunto} medidas={medidas} />}
           ListFooterComponent={<EspacoDaBarra />}
           keyboardShouldPersistTaps="handled"
           initialNumToRender={6}

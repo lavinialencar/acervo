@@ -9,6 +9,7 @@ import { TIPOS_DOCUMENTO } from '../db/documentos';
 import { DESENHOS } from '../components/desenhosGerados';
 import type { Guia, PassoGuia } from '../types/modelo';
 import {
+  apoioDoCartao,
   buscarPrazos,
   desenhoDaPendencia,
   desenhoDoGuia,
@@ -20,6 +21,7 @@ import {
   resumoDaPasta,
   resumoDoAcervo,
   textoFeitos,
+  tipoNoQuadro,
   tituloNaLinha,
 } from './acervo';
 
@@ -193,5 +195,21 @@ describe('a pasta de documentos', () => {
 
   it('todo tipo de documento tem um desenho que existe', () => {
     for (const tipo of [...TIPOS_DOCUMENTO, null, 'Outro']) expect(DESENHOS[desenhoDoTipo(tipo)]).toBeDefined();
+  });
+  it('no cartão, o dono; o tipo só quando o nome não diz qual documento é', () => {
+    expect(apoioDoCartao('CNH', 'CNH', 'Ana Lima')).toBe('Ana Lima');
+    expect(apoioDoCartao('RG da Ana', 'RG ou CIN', 'Ana Lima')).toBe('Ana Lima');
+    expect(apoioDoCartao('Documento do carro (CRLV)', 'Documento do carro (CRLV)', 'Ana Lima')).toBe('Ana Lima');
+    expect(apoioDoCartao('Certidão da Bia', 'Certidão de nascimento', 'Bia')).toBe('Bia, certidão de nascimento');
+    expect(apoioDoCartao('Carteira azul', 'CNH', 'Ana Lima')).toBe('Ana Lima, CNH');
+    expect(apoioDoCartao('Garantia da geladeira', 'Outro', 'Da família')).toBe('Da família');
+    expect(apoioDoCartao('Papel antigo', null, 'Da família')).toBe('Da família');
+  });
+  it('no quadro o tipo vai curto, e nenhum fica igual a outro', () => {
+    expect(tipoNoQuadro('Documento do carro (CRLV)')).toBe('Documento do\u00a0carro');
+    expect(tipoNoQuadro('Carteirinha do plano de saúde')).toBe('Carteirinha do\u00a0plano');
+    expect(tipoNoQuadro('Certidão de nascimento')).toBe('Certidão de\u00a0nascimento');
+    expect(tipoNoQuadro('RG ou CIN')).toBe('RG ou CIN');
+    expect(new Set(TIPOS_DOCUMENTO.map(tipoNoQuadro)).size).toBe(TIPOS_DOCUMENTO.length);
   });
 });

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
+jest.mock('expo-sqlite', () => require('../db/testFakeExpoSqlite'));
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'x' }));
+
+import { TIPOS_DOCUMENTO } from '../db/documentos';
 import {
   buscarPessoas,
   comDonoNaFrente,
@@ -19,6 +23,9 @@ import {
   perfisQuePodem,
   perguntasDaPessoa,
   PessoaNaTela,
+  essencialNoQuadro,
+  situacaoDoGuardado,
+  pastasVazias,
   situacaoDosEssenciais,
   textoDosEssenciais,
   tituloComDono,
@@ -132,7 +139,7 @@ describe('documentos essenciais', () => {
     expect(ids({ ...rex, especie: 'Coelho' })).toEqual(['vacina']);
   });
 
-  it('o que falta primeiro; "Não tem" sai da conta; casamento vale pra adulto', () => {
+  it('no lugar de sempre; "Não tem" sai da conta; casamento vale pra adulto', () => {
     const r = situacaoDosEssenciais(
       { ...eu, naoTem: ['saude'] },
       [{ tipoDocumento: 'Certidão de casamento' }, { tipoDocumento: 'CNH' }],
@@ -140,14 +147,44 @@ describe('documentos essenciais', () => {
     );
     expect(r.itens.map((i) => [i.id, i.estado])).toEqual([
       ['identidade', 'falta'],
-      ['vacina', 'falta'],
       ['certidao', 'guardado'],
       ['saude', 'nao-tem'],
+      ['vacina', 'falta'],
     ]);
     expect([r.guardados, r.total]).toEqual([1, 3]);
     expect(textoDosEssenciais(1, 3)).toBe('Faltam 2 de 3.');
     expect(textoDosEssenciais(2, 3)).toBe('Falta 1 de 3.');
     expect(textoDosEssenciais(3, 3)).toBe('Os 3 estão guardados.');
+  });
+});
+
+describe('pastas vazias do perfil sem documento', () => {
+  const de = (p: PessoaNaTela) => pastasVazias(p, HOJE).map((x) => [x.nome, x.tipos.length]);
+  it('adulto, criança e bicho têm as deles, só com tipo que existe', () => {
+    expect(de(eu)).toEqual([['Identidade', 3], ['Registro civil', 2], ['Saúde', 3]]);
+    expect(de(ana)).toEqual([['Identidade', 2], ['Registro civil', 1], ['Saúde', 3], ['Escola', 1]]);
+    expect(de(rex)).toEqual([['Identidade', 1], ['Saúde', 1]]);
+    expect(de({ ...rex, especie: 'Coelho' })).toEqual([['Saúde', 1]]);
+    for (const p of [eu, ana, rex]) for (const x of pastasVazias(p, HOJE)) for (const t of x.tipos) expect(TIPOS_DOCUMENTO).toContain(t);
+  });
+  it('o que a pessoa não tem não vira pasta', () => {
+    expect(de({ ...eu, naoTem: ['certidao', 'vacina'] })).toEqual([['Identidade', 3], ['Saúde', 2]]);
+    expect(de({ ...rex, naoTem: ['rg-animal', 'vacina'] })).toEqual([]);
+  });
+});
+
+describe('o quadro do essencial', () => {
+  it('o fim do nome desce inteiro', () => {
+    expect(essencialNoQuadro('Certidão de nascimento ou casamento')).toBe('Certidão de nascimento ou\u00a0casamento');
+    expect(essencialNoQuadro('Carteira de vacinação')).toBe('Carteira de\u00a0vacinação');
+    expect(essencialNoQuadro('RG ou CIN')).toBe('RG ou\u00a0CIN');
+    expect(essencialNoQuadro('RG Animal')).toBe('RG Animal');
+  });
+  it('a validade só aparece quando vence logo ou já venceu', () => {
+    expect(situacaoDoGuardado(null, HOJE)).toBe('guardado');
+    expect(situacaoDoGuardado('2031-03-14', HOJE)).toBe('guardado');
+    expect(situacaoDoGuardado('2027-01-14', HOJE)).toBe('vence em 21 dias');
+    expect(situacaoDoGuardado('2026-12-01', HOJE)).toBe('venceu em 01/12/2026');
   });
 });
 

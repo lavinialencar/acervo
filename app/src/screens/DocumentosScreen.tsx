@@ -9,11 +9,12 @@ import { RouteProp, useFocusEffect, useIsFocused, useNavigation, useRoute } from
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
-import { donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
+import { DA_CASA, donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, pastasVazias, type FiltroDeDono, type PastaVazia } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
 import { TelaErro } from '../components/TelaErro';
-import { DesenhoDocumento } from '../components/Desenhos';
+import { Desenho } from '../components/Desenhos';
 import { PastaDeDocumentos } from '../components/PastaDeDocumentos';
+import { PastasVazias } from '../components/PastasVazias';
 import { TelaVazia } from '../components/TelaVazia';
 import { Grupo, Linha } from '../components/Lista';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
@@ -22,7 +23,7 @@ import { RootStackParamList } from '../navigation/types';
 import { validadeNoCartao } from '../logic/validadeDocumento';
 import { COR_DA_FAMILIA, corDoDocumento } from '../logic/cores';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
-import { documentosPorFamilia, resumoDaPasta, ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
+import { apoioDoCartao, desenhoDoTipo, documentosPorFamilia, resumoDaPasta, ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
 import { semViuva } from '../logic/texto';
 import { escolherLote } from '../logic/escolherArquivo';
 import { deixarLote } from '../logic/loteEscolhido';
@@ -32,7 +33,7 @@ import { campoDeBusca, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 // 30/11/2026 e cartão de 01/12/2026). Cada documento é um cartão de cor
 // sólida clara pela família (identidade, trânsito, viagem, registro civil;
 // os outros em papel com contorno), empilhado com 92 px à vista de cada um,
-// em ordem do que vence primeiro. Na faixa à vista: o tipo, o nome e a
+// em ordem do que vence primeiro. Na faixa à vista: de quem é, o nome e a
 // validade em palavra. Texto em tinta e apoio em tinta2, nunca em fraco.
 const ALTURA_CARTAO = 196;
 const FAIXA_A_VISTA = 92;
@@ -114,6 +115,12 @@ export function DocumentosScreen() {
         ? `Documentos de ${nomeDoDono}`
         : 'Seus documentos';
   const novo = () => navigation.navigate('Documento', donoFiltro ? { donoId: donoFiltro } : {});
+  // O perfil sem documento nenhum mostra as pastas dele, vazias. Quem morreu não recebe convite
+  // pra guardar nada.
+  const doPerfil = donoFiltro && !familiaFiltro && !soVencendo ? donoDe(pessoas, donoFiltro) : null;
+  const vazias = doPerfil && !doPerfil.falecimento && daLista.length === 0 ? pastasVazias(doPerfil) : [];
+  const abrirVazia = ({ tipos }: PastaVazia) =>
+    navigation.navigate('Documento', { donoId: donoFiltro, ...(tipos.length === 1 ? { tipo: tipos[0] } : { tipos }) });
   // A janela de arquivos abre no próprio toque; a tela de importar vem com a
   // lista pronta.
   async function importar() {
@@ -188,6 +195,8 @@ export function DocumentosScreen() {
         ListEmptyComponent={
           !carregado ? undefined : daLista.length > 0 ? (
             <Text style={estilos.semAchado}>Nenhum documento com esse nome.</Text>
+          ) : vazias.length > 0 ? (
+            <PastasVazias pastas={vazias} aoTocar={abrirVazia} />
           ) : filtrado ? (
             <Text style={estilos.semAchado}>Nenhum documento nesta lista agora.</Text>
           ) : (
@@ -239,8 +248,8 @@ export function DocumentosScreen() {
             >
               <View style={estilos.faixa}>
                 <View style={estilos.faixaTexto}>
-                  <Text style={estilos.tipo} numberOfLines={1}>
-                    {tipoEDono}
+                  <Text style={estilos.apoio} numberOfLines={1}>
+                    {apoioDoCartao(item.nome, item.tipoDocumento, dono ?? DA_CASA)}
                   </Text>
                   <Text style={estilos.nome} numberOfLines={2}>
                     {semViuva(item.nome)}
@@ -252,7 +261,13 @@ export function DocumentosScreen() {
                 <Text style={estilos.anexos}>
                   {qtd === 0 ? 'sem arquivo' : qtd === 1 ? '1 arquivo' : `${qtd} arquivos`}
                 </Text>
-                <DesenhoDocumento corTraco={cor.tinta} corNo={cor.no} tamanho={76} />
+                {/* Um desenho só por pilha (parte 155, escolha dela): o do cartão de baixo, que é
+                    o único à vista por inteiro. */}
+                {index === achados.length - 1 ? (
+                  <View aria-hidden pointerEvents="none">
+                    <Desenho nome={desenhoDoTipo(item.tipoDocumento)} tamanho={84} corpo />
+                  </View>
+                ) : null}
               </View>
             </Pressable>
           );
@@ -298,7 +313,7 @@ const estilos = StyleSheet.create({
   cartaoAberto: { borderWidth: 2, borderColor: cor.no },
   faixa: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, minHeight: FAIXA_A_VISTA - 28 },
   faixaTexto: { flex: 1 },
-  tipo: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta2 },
+  apoio: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.tinta2 },
   nome: { fontSize: 17, fontFamily: fonte.negrito, color: cor.tinta, marginTop: 4, lineHeight: 22 },
   validade: {
     fontSize: 13,

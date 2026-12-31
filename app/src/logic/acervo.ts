@@ -205,6 +205,40 @@ export function desenhoDoTipo(tipo: string | null | undefined): NomeDesenho {
   return (tipo && DESENHO_DO_TIPO[tipo]) || 'documento';
 }
 
+// O desenho da pastinha de cada família, na aba Acervo (parte 155).
+export const DESENHO_DA_FAMILIA: Record<FamiliaDocumento, NomeDesenho> = {
+  identidade: 'identidade',
+  transito: 'volante',
+  viagem: 'passaporte',
+  registro: 'carimbo',
+  outros: 'pasta',
+};
+
+// O tipo no quadro de escolher (parte 155): sem a sigla entre parênteses, sem o que o desenho
+// já diz, e com "de nascimento" descendo inteiro. O nome guardado e o lido em voz alta são os
+// de sempre: ele é a chave da família, do desenho e dos documentos essenciais.
+export function tipoNoQuadro(tipo: string): string {
+  return tipo
+    .replace(/\s*\([^()]*\)$/, '')
+    .replace('Carteirinha do plano de saúde', 'Carteirinha do plano')
+    .replace(/ (de|do|da) (?=\S+$)/, ' $1\u00a0');
+}
+
+// A linha de cima do cartão (parte 155): de quem é. O tipo só entra quando o nome escrito não
+// diz qual documento é: "Bia" em cima de "Certidão de nascimento", mas "Bia, certidão de
+// nascimento" em cima de "Papel do cartório".
+export function apoioDoCartao(nome: string, tipo: string | null | undefined, dono: string): string {
+  if (!tipo || tipo === 'Outro') return dono;
+  const curto = tipo.replace(/\s*\([^()]*\)$/, '');
+  const palavras = (t: string) => semAcento(t).split(/[^a-z0-9]+/).filter((p) => p && !['de', 'do', 'da'].includes(p));
+  const doNome = palavras(nome);
+  // "RG ou CIN": qualquer um dos dois já diz.
+  const jaDiz = curto.split(' ou ').some((t) => palavras(t).every((p) => doNome.includes(p)));
+  if (jaDiz) return dono;
+  // Sigla fica como é; o resto entra no meio da frase em minúscula.
+  return `${dono}, ${/^\p{Lu}{2}/u.test(curto) ? curto : curto[0].toLowerCase() + curto.slice(1)}`;
+}
+
 // Busca do Acervo nos prazos abertos: pelo começo de cada palavra do título e
 // da fonte, sem acento, como a busca de documentos.
 export function buscarPrazos<T extends Pick<PendenciaRow, 'id' | 'titulo' | 'descricao'>>(pendencias: T[], texto: string): T[] {

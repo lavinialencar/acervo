@@ -3,7 +3,7 @@
 
 import type { Perfil } from '../types/modelo';
 import { semAcento } from './buscaGuias';
-import { dataBr } from './validadeDocumento';
+import { dataBr, situacaoValidade } from './validadeDocumento';
 
 // Pessoas e pets da família (24/12/2026, DECISOES.md partes 113, 114 e 129): gente
 // e bicho na mesma lista (telas 24 e 6 do painel de referências), o perfil com
@@ -236,12 +236,45 @@ export function essenciaisDe(p: PessoaNaTela, hoje: Date = new Date()): Essencia
   ];
 }
 
+// Perfil sem documento nenhum (31/12/2026, parte 155, escolha dela): no lugar do aviso, as
+// pastas que ele pode ter, vazias. Saem dos essenciais, então o que a pessoa marcou "Não tem"
+// não vira pasta, e criança e bicho têm as deles.
+export interface PastaVazia {
+  nome: string;
+  frase: string;
+  // Os tipos que a pasta oferece; com um só, ele já vai respondido.
+  tipos: string[];
+}
+
+export function pastasVazias(p: PessoaNaTela, hoje: Date = new Date()): PastaVazia[] {
+  const essenciais = essenciaisDe(p, hoje);
+  const crianca = essenciais.some((e) => e.id === 'escola');
+  const tem = new Map(essenciais.filter((e) => !p.naoTem?.includes(e.id)).map((e) => [e.id, e]));
+  const saude = [tem.get('saude'), tem.get('vacina')].flatMap((e) => e?.tipos ?? []);
+  const daSaude = tem.has('saude') ? (tem.has('vacina') ? 'Plano, cartão do SUS, vacinas' : 'Plano ou cartão do SUS') : 'Carteira de vacinação';
+  const pastas: (PastaVazia | null)[] = [
+    tem.has('rg-animal') ? { nome: 'Identidade', frase: 'RG Animal', tipos: ['RG Animal'] } : null,
+    tem.has('identidade')
+      ? {
+          nome: 'Identidade',
+          frase: crianca ? 'RG e CPF' : 'RG, CPF, título de eleitor',
+          tipos: ['RG ou CIN', 'CPF', ...(crianca ? [] : ['Título de eleitor'])],
+        }
+      : null,
+    tem.has('certidao') ? { nome: 'Registro civil', frase: tem.get('certidao')!.nome, tipos: tem.get('certidao')!.tipos } : null,
+    saude.length > 0 ? { nome: 'Saúde', frase: daSaude, tipos: saude } : null,
+    tem.has('escola') ? { nome: 'Escola', frase: 'Matrícula, boletim, declaração', tipos: ['Documento da escola'] } : null,
+  ];
+  return pastas.filter((x): x is PastaVazia => x !== null);
+}
+
 export interface EssencialNaTela<D> extends Essencial {
   estado: 'falta' | 'guardado' | 'nao-tem';
   documento?: D;
 }
 
-// O que falta vem primeiro, depois o guardado e, no fim, o que a pessoa não tem.
+// Na ordem de sempre, como num álbum (parte 155): o quadro não muda de lugar ao guardar nem ao
+// marcar "Não tem". Até 31/12/2026 era uma lista, com o que faltava em cima.
 export function situacaoDosEssenciais<D extends { tipoDocumento?: string | null }>(
   p: PessoaNaTela,
   documentosDela: D[],
@@ -252,13 +285,23 @@ export function situacaoDosEssenciais<D extends { tipoDocumento?: string | null 
     if (documento) return { ...e, estado: 'guardado', documento };
     return { ...e, estado: p.naoTem?.includes(e.id) ? 'nao-tem' : 'falta' };
   });
-  const ordem = { falta: 0, guardado: 1, 'nao-tem': 2 };
   const guardados = itens.filter((i) => i.estado === 'guardado').length;
   return {
-    itens: [...itens].sort((a, b) => ordem[a.estado] - ordem[b.estado]),
+    itens,
     guardados,
     total: itens.filter((i) => i.estado !== 'nao-tem').length,
   };
+}
+
+// O nome no quadro estreito: "ou casamento", "ou SUS" e "de vacinação" descem inteiros.
+export function essencialNoQuadro(nome: string): string {
+  return nome.replace(/ (ou|de|da) (\S+)$/, ' $1\u00a0$2');
+}
+
+// Embaixo do guardado: a validade só entra quando pede alguma coisa.
+export function situacaoDoGuardado(validade: string | null | undefined, hoje: Date = new Date()): string {
+  const s = situacaoValidade(validade, hoje);
+  return s && s.tom !== 'neutro' ? s.texto : 'guardado';
 }
 
 export function textoDosEssenciais(guardados: number, total: number): string {
