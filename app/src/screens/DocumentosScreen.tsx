@@ -13,15 +13,16 @@ import { donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono
 import { Escolhas } from '../components/Escolhas';
 import { TelaErro } from '../components/TelaErro';
 import { DesenhoDocumento } from '../components/Desenhos';
+import { PastaDeDocumentos } from '../components/PastaDeDocumentos';
 import { TelaVazia } from '../components/TelaVazia';
 import { Grupo, Linha } from '../components/Lista';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
-import { marcaAberta, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
+import { marcaAberta, useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
 import { validadeNoCartao } from '../logic/validadeDocumento';
-import { corDoDocumento } from '../logic/cores';
+import { COR_DA_FAMILIA, corDoDocumento } from '../logic/cores';
 import { buscarDocumentos, familiaDoDocumento } from '../logic/familiaDocumento';
-import { ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
+import { documentosPorFamilia, resumoDaPasta, ROTULO_FAMILIA, vencePerto } from '../logic/acervo';
 import { semViuva } from '../logic/texto';
 import { escolherLote } from '../logic/escolherArquivo';
 import { deixarLote } from '../logic/loteEscolhido';
@@ -39,6 +40,10 @@ const FAIXA_A_VISTA = 92;
 // Desde 17/12/2026 a tela abre pela aba Acervo: inteira (bloco Documentos),
 // só uma família (linha de "Documentos por tipo") ou só o que vence nos
 // próximos 30 dias (bloco "Vence em breve").
+//
+// Desde 31/12/2026 (parte 154) a tela inteira abre em pastas, uma por família, escolha dela.
+// A pasta leva pra lista de cartões daquela família. Buscando, no perfil de alguém ou com
+// uma família só, os cartões vêm direto: a pasta seria um toque a mais à toa.
 
 export function DocumentosScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -48,7 +53,7 @@ export function DocumentosScreen() {
   const donoFiltro = filtro?.donoId;
   const filtrado = Boolean(familiaFiltro || soVencendo || donoFiltro);
   const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
-  const [deQuem, setDeQuem] = useState<FiltroDeDono>('todos');
+  const [deQuem, setDeQuem] = useState<FiltroDeDono>(filtro?.deQuem ?? 'todos');
   const [documentos, setDocumentos] = useState<Documento[]>([]);
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
@@ -97,6 +102,9 @@ export function DocumentosScreen() {
       ),
     [daLista, escolhido, pessoas, busca]
   );
+  const pastas = useMemo(() => documentosPorFamilia(achados), [achados]);
+  const emPastas = !filtrado && !busca.trim() && pastas.length > 1;
+  const largura = useLarguraDaTela();
   const nomeDoDono = donoDe(pessoas, donoFiltro)?.nome;
   const titulo = familiaFiltro
     ? ROTULO_FAMILIA[familiaFiltro]
@@ -141,9 +149,9 @@ export function DocumentosScreen() {
 
   return (
     <View style={estilos.container}>
-      <FlatList
-        data={achados}
-        keyExtractor={(d) => d.id}
+      <FlatList<Documento | (typeof pastas)[number]>
+        data={emPastas ? pastas : achados}
+        keyExtractor={(d) => ('familia' in d ? `pasta:${d.familia}` : d.id)}
         contentContainerStyle={estilos.lista}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
@@ -194,6 +202,21 @@ export function DocumentosScreen() {
           )
         }
         renderItem={({ item, index }) => {
+          if ('familia' in item) {
+            return (
+              <PastaDeDocumentos
+                nome={ROTULO_FAMILIA[item.familia]}
+                resumo={resumoDaPasta(item.documentos, new Date(), ehDeFalecido(pessoas))}
+                quantos={item.documentos.length}
+                fundo={COR_DA_FAMILIA[item.familia]}
+                largura={largura}
+                primeira={index === 0}
+                aberta={painel ? item.documentos.some((d) => d.id === abertoId) : undefined}
+                // push, e não navigate: é a mesma tela com outro filtro, e o voltar traz as pastas.
+                aoTocar={() => navigation.push('Documentos', { familia: item.familia, deQuem: escolhido })}
+              />
+            );
+          }
           const validade = validadeNoCartao(item.validade);
           const qtd = item.arquivos.length;
           const tipo = item.tipoDocumento && item.tipoDocumento !== 'Outro' ? item.tipoDocumento : 'Documento';

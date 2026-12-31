@@ -10,7 +10,7 @@ import { donosMarcados, estadosDoGuia, passosDoDono, pendenciasDoDono, progresso
 import { FamiliaDocumento, familiaDoDocumento } from './familiaDocumento';
 import { semAcento } from './buscaGuias';
 import { ehDeSaude } from './saude';
-import { situacaoValidade } from './validadeDocumento';
+import { situacaoValidade, validadeNaFrase } from './validadeDocumento';
 
 // A aba Acervo e a linha do tempo da Central (17/12/2026, direção 2 do painel
 // https://claude.ai/artifact/SQqsH55U4KXktdbyivwhQ8, escolhida por ela: "Direção
@@ -155,6 +155,54 @@ export function documentosPorFamilia<T extends { nome: string; tipoDocumento?: s
 export function nomesDaFamilia(nomes: string[]): string {
   if (nomes.length <= 2) return nomes.join(' e ');
   return `${nomes[0]}, ${nomes[1]} e mais ${nomes.length - 2}`;
+}
+
+// A linha de apoio da pasta de documentos (31/12/2026, parte 154). O que venceu ou vence
+// em 30 dias vem na frente, com a data, pra a pasta fechada não esconder prazo: "CNH vence
+// em 21 dias, Documento do carro". Com um documento só, ele e a validade. Recebe a lista já
+// na ordem do que vence primeiro. A sigla entre parênteses do nome ("(CRLV)") não entra: ela
+// caía sozinha na segunda linha.
+export function resumoDaPasta(
+  guardados: { nome: string; validade?: string | null; donoId?: string | null }[],
+  hoje: Date = new Date(),
+  // Validade de quem morreu não é aviso (logic/pessoas.ts, ehDeFalecido).
+  semAviso: (d: { donoId?: string | null }) => boolean = () => false
+): string {
+  const documentos = guardados.map((d) => ({ ...d, nome: d.nome.replace(/\s*\([^()]*\)$/, '') || d.nome }));
+  const dito = (d: (typeof documentos)[number]) => (semAviso(d) ? null : situacaoValidade(d.validade, hoje));
+  if (documentos.length === 1) {
+    const [d] = documentos;
+    return dito(d) ? `${d.nome}, ${validadeNaFrase(d.validade, hoje)}` : d.nome;
+  }
+  const pressa = documentos.find((d) => ['atencao', 'vencido'].includes(dito(d)?.tom ?? ''));
+  if (!pressa) return nomesDaFamilia(documentos.map((d) => d.nome));
+  const outros = documentos.filter((d) => d !== pressa);
+  const primeiro = `${pressa.nome} ${validadeNaFrase(pressa.validade, hoje)}`;
+  return outros.length === 1 ? `${primeiro}, ${outros[0].nome}` : `${primeiro} e mais ${outros.length}`;
+}
+
+// O desenho de cada tipo de documento, na capa dele (parte 154). Tipo que não está aqui,
+// inclusive "Outro", fica com o documento.
+const DESENHO_DO_TIPO: Record<string, NomeDesenho> = {
+  'RG ou CIN': 'identidade',
+  CPF: 'identidade',
+  CNH: 'volante',
+  Passaporte: 'passaporte',
+  'Título de eleitor': 'urna',
+  'Certidão de nascimento': 'carimbo',
+  'Certidão de casamento': 'aliancas',
+  'Carteira de trabalho': 'maleta',
+  'Documento do carro (CRLV)': 'carro',
+  'Comprovante de residência': 'casa',
+  Contrato: 'acordo',
+  'Carteirinha do plano de saúde': 'estetoscopio',
+  'Cartão do SUS': 'estetoscopio',
+  'Carteira de vacinação': 'estetoscopio',
+  'Documento da escola': 'diploma',
+};
+
+export function desenhoDoTipo(tipo: string | null | undefined): NomeDesenho {
+  return (tipo && DESENHO_DO_TIPO[tipo]) || 'documento';
 }
 
 // Busca do Acervo nos prazos abertos: pelo começo de cada palavra do título e

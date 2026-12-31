@@ -17,6 +17,7 @@ import {
   TIPOS_DOCUMENTO,
 } from '../db/documentos';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
+import { CapaDoDocumento } from '../components/CapaDoDocumento';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { DA_CASA, donoDe } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
@@ -102,7 +103,7 @@ const AVISO_VALIDADE = 'Confira a validade: preencha dia, mês e ano com uma dat
 // são opcionais. Escolher o tipo ou terminar a data não avança sozinho.
 // Nada é gravado até o Salvar da última pergunta: sair pela seta do alto não
 // deixa documento pela metade nem arquivo solto.
-// Documento já guardado abre na lista das respostas; tocar numa abre só
+// Documento já guardado abre com a capa (parte 154) e a lista das respostas; tocar numa abre só
 // aquela pergunta, e o Salvar dela grava só aquela resposta.
 export function DocumentoScreen({ route, navigation }: Props) {
   const idInicial = route.params?.id;
@@ -403,7 +404,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
   function respostas() {
     return (
       <>
-        <Text style={estilos.subtitulo}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
+        <Text style={[estilos.subtitulo, estilos.depoisDaCapa]}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
         {salvo ? (
           <Text style={estilos.salvo} accessibilityLiveRegion="polite">
             Salvo.
@@ -617,7 +618,11 @@ export function DocumentoScreen({ route, navigation }: Props) {
     <ScrollView ref={rolagem} style={estilos.container} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
       {/* Sem ponto, como os outros títulos de tela (auditoria de 21/12/2026,
           item 21). */}
-      <Text style={estilos.titulo}>{criando ? 'Novo documento' : 'Editar documento'}</Text>
+      {pergunta ? (
+        <Text style={estilos.titulo}>{criando ? 'Novo documento' : 'Editar documento'}</Text>
+      ) : (
+        <CapaDoDocumento tipo={guardadas.tipo} nome={guardadas.nome} dono={donoDe(pessoas, guardadas.dono)} validade={guardadas.validade} />
+      )}
       {pergunta ? perguntaAberta(pergunta) : respostas()}
       <EspacoDaBarra />
     </ScrollView>
@@ -635,6 +640,7 @@ const estilos = StyleSheet.create({
     fontFamily: fonte.regular,
     marginTop: 6,
   },
+  depoisDaCapa: { marginTop: 16 },
   salvo: {
     fontSize: 13,
     lineHeight: 18,

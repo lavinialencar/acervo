@@ -5,6 +5,7 @@ import type { CompositeNavigationProp, NavigatorScreenParams } from '@react-navi
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
+import type { FiltroDeDono } from '../logic/pessoas';
 import type { TipoSaude } from '../logic/saude';
 
 // Desde 01/12/2026 cada aba tem a própria pilha de telas, pra barra de abas
@@ -23,8 +24,9 @@ export type RootStackParamList = {
   Sincronizacao: undefined;
   // Documentos abre inteiro, ou só uma família ou só o que vence em breve
   // (blocos e linhas da aba Acervo, 17/12/2026).
-  // Com donoId, só os de uma pessoa ou pet (blocos do perfil).
-  Documentos: { familia?: FamiliaDocumento; vencendo?: boolean; donoId?: string } | undefined;
+  // Com donoId, só os de uma pessoa ou pet (blocos do perfil). `deQuem` é o filtro que
+  // já vem escolhido: a pasta aberta com "Ana" marcada mostra os da Ana (parte 154).
+  Documentos: { familia?: FamiliaDocumento; vencendo?: boolean; donoId?: string; deQuem?: FiltroDeDono } | undefined;
   // A linha do tempo da Central só com os prazos da lei (bloco da aba Acervo)
   // ou só com os de uma pessoa ou pet (bloco do perfil).
   Prazos: { filtro?: 'legal'; donoId?: string };

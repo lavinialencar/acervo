@@ -1859,6 +1859,18 @@ Depois do site (parte 152), a autora pediu a mesma volta no app: "é criar o des
 9. **No site mudou só a imagem do app:** a Central de exemplo (`TelaCentral.astro`, na home, no fim do guia e na /app), o guia de exemplo da /app, as imagens do README e as de compartilhar agora mostram o app como ele é. Os guias do site seguem iguais. O desenho de cada passo sai da regra que os dois dividem; na lista do app, o que o site deixa sem desenho pra não repetir ganha o dele (`logic/desenhoDoPrazo.ts`).
 10. **Quebra de linha:** a data, o "há 3 dias" e o que está entre parênteses descem inteiros (`logic/texto.ts`).
 
+## 31/12/2026, parte 154: documentos em pastas, o ano em faixas e o documento com capa
+
+A autora viu seis detalhes em imagem, antes e depois, tirados da mesma referência da parte 153, e respondeu por número: 4, 6 e 8 entram; 5, 7 e 9 não. E pediu: "deixa o prazo de lei reto em vez de inclinado".
+
+1. **Documentos em pastas (4).** A tela abre numa pilha de pastas, uma por família, na cor que os cartões daquela família já tinham. Cada uma diz o nome, o que tem dentro e o que vence primeiro, e quantos são. Tocar abre os cartões daquela família, que não mudaram; voltar traz as pastas. **O cartão continua vindo direto** quando a pasta seria um toque à toa: buscando, com uma família só, no perfil de alguém e em "Vence em breve". No computador o primeiro documento continua abrindo ao lado, com a pasta dele marcada.
+2. **O ano em faixas (6).** No fim da Central, "4 feitos em 2026" e uma faixa por assunto, do maior pro menor, com a largura na proporção. Conta prazo concluído e passo de guia marcado, pelo dia em que foram feitos no relógio do aparelho. Desmarcar tira da conta. Segue o filtro de pessoa. Sem nada feito, não aparece. **Em janeiro, enquanto o ano novo não tem nenhum, fica o que acabou**: senão a conta sumiria na virada. Luto entra como os outros, em cinza e com a flor. Não é botão, não tem meta nem sequência.
+3. **O documento com capa (8).** Abrir um documento mostra a cor da família, o desenho do tipo (volante na CNH, passaporte no passaporte) e um cartão branco com nome, dono e validade, no lugar do título "Editar documento". Tocar numa resposta tira a capa e volta o título, pra pergunta ficar perto do teclado.
+4. **O adesivo do tipo de prazo ficou reto**, na Central, no prazo aberto e nas telas do app que o site mostra. Os adesivos que não são prazo ("IPVA 2027" na home, "novo" em Novidades) seguem inclinados.
+5. **Quebra de linha:** a sigla entre parênteses no fim do nome não entra no resumo da pasta, e a data da linha não parte mais no meio do ano em 320 px (`logic/texto.ts`).
+
+O que ela recusou não volta sem pedido: 5, 7 e 9 da folha de 31/12.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

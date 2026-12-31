@@ -51,7 +51,7 @@ export function TextosDaLinha({
   return (
     <View style={estilos.textos}>
       <Text style={[estilos.titulo, { fontSize: nome.letra }, quieto && estilos.quieto]}>{nome.texto}</Text>
-      {nota ? <Text style={estilos.nota}>{notaQueCabe(nota)}</Text> : null}
+      {nota ? <Text style={estilos.nota}>{notaQueCabe(nota, largura)}</Text> : null}
       {tipo ? <Text style={estilos.tipo}>{tipo}</Text> : null}
     </View>
   );

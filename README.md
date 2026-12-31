@@ -9,7 +9,7 @@
 
 <p>
   <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app: o registro de nascimento, que vence em 7 dias, num bloco azul, e embaixo, em lista, a CNH, o plano de saúde e o passaporte, cada um com quanto falta">
-  <img src="docs/vitrine/app-documentos.png" width="250" alt="Tela Documentos do app: uma certidão sem validade, uma CNH que vence em 21 dias e um passaporte válido até 2031">
+  <img src="docs/vitrine/app-documentos.png" width="250" alt="Tela Documentos do app em pastas: Trânsito com dois documentos e a CNH vencendo em 21 dias, Viagem com um passaporte até 2031 e Registro civil com uma certidão">
   <img src="docs/vitrine/app-guia.png" width="250" alt="Guia Bebê nasceu no app: o dia do bebê, um de oito passos feito, o próximo prazo em azul e os outros passos em lista, com o tipo de cada um">
 </p>
 

@@ -33,11 +33,17 @@ export function tituloQueCabe(texto: string, largura: number, letra: number, min
   return { texto: palavras.length > 2 && dupla <= largura ? semViuva(texto) : texto.trim(), letra: tamanho };
 }
 
+// Largura média de cada letra da nota, em Inter 14 com número tabular.
+const LARGURA_NA_NOTA = 7.9;
+
 // A nota da linha ("Ana Lima, vence em 21/01/2027") parte na vírgula, nunca no meio da
 // data nem entre "há" e "3 dias".
-export function notaQueCabe(nota: string): string {
+export function notaQueCabe(nota: string, largura = Infinity): string {
   const partes = nota.trim().split(', ');
-  const juntas = partes.map((p) => (/\d/.test(p) && p.length <= 22 ? p.replace(/ /g, '\u00a0') : p));
+  // Onde "vence em 14/03/2031" inteiro não cabe, só "em 14/03/2031" fica junto: colado, ele
+  // partia no meio do ano (320 px).
+  const cabe = (p: string) => p.length * LARGURA_NA_NOTA <= largura;
+  const juntas = partes.map((p) => (/\d/.test(p) && p.length <= 22 ? p.replace(cabe(p) ? / /g : / (?=\S*$)/, '\u00a0') : p));
   return juntas.some((p, i) => p !== partes[i]) ? juntas.join(', ') : semViuva(nota);
 }
 

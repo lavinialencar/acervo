@@ -57,8 +57,8 @@ export function Etiqueta({ texto, pequena, style }: { texto: string; pequena?: b
   );
 }
 
-// O adesivo: amarelo e inclinado, colado no bloco do próximo prazo (parte 142). Um por
-// tela, senão deixa de chamar.
+// O adesivo: amarelo, no bloco do próximo prazo (parte 142). Reto desde a parte 154,
+// escolha dela. Um por tela, senão deixa de chamar.
 export function Adesivo({ texto, style }: { texto: string; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[estilos.etiqueta, estilos.adesivo, style]}>
@@ -100,7 +100,7 @@ const estilos = StyleSheet.create({
   // Puxada 2 pra fora, pra o texto dela não ficar mais recuado que o de cima.
   etiquetaPequena: { paddingHorizontal: 9, paddingVertical: 3, marginLeft: -2, marginTop: 5 },
   etiquetaPequenaTexto: { fontSize: 12.5, lineHeight: 16 },
-  adesivo: { backgroundColor: cor.amarelo, marginTop: 10, marginBottom: 2, transform: [{ rotate: '-4deg' }] },
+  adesivo: { backgroundColor: cor.amarelo, marginTop: 10, marginBottom: 2 },
   adesivoTexto: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
   fileira: { flexDirection: 'row' },
   vaga: { flex: 1 },

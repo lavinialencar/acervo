@@ -46,6 +46,8 @@ describe('tituloQueCabe', () => {
 describe('notaQueCabe', () => {
   it('parte na vírgula, nunca no meio da data', () => {
     expect(notaQueCabe('Ana Lima, vence em 21/01/2027')).toBe('Ana Lima, vence\u00a0em\u00a021/01/2027');
+    // em 320 px o pedaço inteiro não cabe, e só a data desce
+    expect(notaQueCabe('Ana Lima, vence em 21/01/2027', 126)).toBe('Ana Lima, vence em\u00a021/01/2027');
     expect(notaQueCabe('passou em 28/12/2026, há 3 dias')).toBe('passou\u00a0em\u00a028/12/2026, há\u00a03\u00a0dias');
   });
   it('sem data, só não deixa palavra sozinha', () => {
