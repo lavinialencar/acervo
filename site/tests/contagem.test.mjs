@@ -71,8 +71,26 @@ test("só página aberta por gente: imagem, erro, pré-carregamento, fetch e POS
   // 304 vem sem tipo: conta se o endereço é de página
   assert.notEqual(visita(pedido(u), new Response(null, { status: 304 })), null);
   assert.equal(visita(pedido("https://acervodocs.com/og.png"), new Response(null, { status: 304 })), null);
-  // navegador antigo, sem Sec-Fetch-Mode, ainda conta
-  assert.notEqual(visita(new Request(u, { headers: { "user-agent": IPHONE } }), html()), null);
+});
+
+test("navegador atual sem Sec-Fetch-Mode é robô disfarçado; navegador antigo e app do iPhone contam", () => {
+  const u = "https://acervodocs.com/guias";
+  const conta = (ua, extra = {}) => visita(new Request(u, { headers: { "user-agent": ua, ...extra } }), html()) !== null;
+  const EDGE = `${CHROME} Edg/131.0.0.0`;
+  const FIREFOX = (v) => `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${v}.0) Gecko/20100101 Firefox/${v}.0`;
+  const SAFARI = (v) => IPHONE.replace("Version/18.1", `Version/${v}`);
+  for (const ua of [CHROME, EDGE, FIREFOX(133), IPHONE, SAFARI("16.4"), SAFARI("16.10")]) {
+    assert.equal(conta(ua), false, ua);
+    assert.equal(conta(ua, { "sec-fetch-mode": "navigate" }), true, ua);
+  }
+  for (const ua of [
+    SAFARI("16.3"),
+    SAFARI("15.6.1"),
+    FIREFOX(89),
+    CHROME.replace("Chrome/131", "Chrome/75"),
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/19H370 Instagram 357.0.0.25.101",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.0.0 Mobile/15E148 Safari/604.1",
+  ]) assert.equal(conta(ua), true, ua);
 });
 
 test("nada de texto livre no banco", () => {

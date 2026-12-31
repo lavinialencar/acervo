@@ -46,6 +46,22 @@ export function ehRobo(ua) {
   return ROBO.test(ua);
 }
 
+// Robô disfarçado: diz ser um navegador atual, mas não manda Sec-Fetch-Mode. Todo navegador manda esse cabeçalho em
+// página https a partir do Chrome 76 (Edge, Samsung e WebView do Android juntos), do Firefox 90 e do Safari 16.4
+// (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode). Navegador mais antigo e app do
+// iPhone que não diz a versão do Safari continuam contando: na dúvida, é gente. Robô que copia também o cabeçalho passa.
+export function navegadorFingido(ua, modo) {
+  if (modo) return false;
+  const v = (re) => Number(re.exec(ua)?.[1] || 0);
+  return v(/\bChrome\/(\d+)/) >= 76 || v(/\bFirefox\/(\d+)/) >= 90 || safari(ua) >= 1604;
+}
+
+// Safari 16.4 vira 1604, pra 16.10 não ficar menor que 16.4.
+function safari(ua) {
+  const m = /\bVersion\/(\d+)(?:\.(\d+))?.*\bSafari\//.exec(ua);
+  return m ? Number(m[1]) * 100 + Number(m[2] || 0) : 0;
+}
+
 // Dia no horário de Brasília (UTC-3 o ano todo desde 2019, sem horário de verão).
 export function diaDeBrasilia(agora = Date.now()) {
   return new Date(agora - 3 * 3600 * 1000).toISOString().slice(0, 10);
@@ -106,7 +122,8 @@ export function visita(request, resposta, agora = Date.now()) {
   if (modo && modo !== "navigate") return null;
   // O agente do ChatGPT abre a página num Chrome de verdade e se identifica só por este cabeçalho: é leitura, não gente.
   if (h.get("signature-agent")) return null;
-  if (ehRobo(h.get("user-agent") || "")) return null;
+  const ua = h.get("user-agent") || "";
+  if (ehRobo(ua) || navegadorFingido(ua, modo)) return null;
   const pagina = paginaDe(url);
   if (!pagina) return null;
   return { dia: diaDeBrasilia(agora), pagina, origem: origemDe(h.get("referer"), url.hostname), utm: utmDe(url) };
