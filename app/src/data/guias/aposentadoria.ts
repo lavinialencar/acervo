@@ -28,10 +28,10 @@ export const guiaAposentadoria: Guia = {
       id: 'regra-permanente-aposentadoria-por-idade',
       titulo: 'Regra permanente, aposentadoria por idade',
       tipoPrazo: 'legal',
-      descricao: 'Mulher com 62 anos e 15 anos de contribuição; homem com 65 anos e 20 anos de contribuição. A carência (180 contribuições mensais) é piso igual pros dois sexos, e pra mulher coincide com o tempo mínimo.',
-      fonte: 'EC 103/2019, art. 19; Lei 8.213/1991, art. 25, II',
+      descricao: 'Mulher com 62 anos e 15 anos de contribuição. Homem com 65 anos e 15 anos de contribuição, se já contribuía pro INSS até 13/11/2019, ou 20 anos, se começou depois dessa data. A carência (180 contribuições mensais) é igual pros dois.',
+      fonte: 'EC 103/2019, arts. 18 e 19; Lei 8.213/1991, art. 25, II',
       url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm',
-      consultadoEm: '2026-11-18',
+      consultadoEm: '2026-12-31',
     },
     {
       id: 'regras-de-transicao-quem-ja-contribuia-antes-de-2019',

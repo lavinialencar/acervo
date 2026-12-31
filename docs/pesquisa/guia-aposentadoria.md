@@ -156,3 +156,4 @@ Classificação: **legal** quanto ao prazo geral de 30+30 dias da Lei 9.784/1999
 
 - EC 103/2019, arts. 15 e 16, relidos. Os números de 2027 passaram a vir na frente: 94 e 104 pontos, ou 60 e 65 anos. Entraram no passo os 30 e 35 anos de contribuição, que a regra exige e o texto não dizia, e a ressalva do professor (art. 15, § 3º, e art. 16, § 2º).
 - O app passou a citar as regras com pedágio de 50% e de 100% (EC 103/2019, arts. 17 e 20), e o título do passo diz "antes da reforma de 2019".
+- EC 103/2019, art. 18, relido: quem se filiou ao INSS até 13/11/2019, "até a data de entrada em vigor", se aposenta por idade com 15 anos de contribuição, "para ambos os sexos". Em 11/12 só o cuidado e uma pergunta tinham sido corrigidos: o passo da aposentadoria por idade, a outra pergunta e o app ainda davam 20 anos pra todo homem. Corrigidos nos três.
