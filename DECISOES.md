@@ -1747,7 +1747,7 @@ Escolha dela: a versão 8 da quarta rodada, em imagem. Antes, três recusas (os 
 
 ## 31/12/2026, parte 149: a virada do ano nos guias
 
-Nove itens do agente do site venciam até 01/01/2027. Esta rodada pôs os guias em dia lendo cada fonte em 31/12/2026: 18 guias do site, 12 do app e as regras do "Tenho direito?".
+Nove itens do agente do site venciam até 01/01/2027. Esta rodada pôs os guias em dia lendo cada fonte em 31/12/2026: 19 guias do site, 12 do app e as regras do "Tenho direito?".
 
 1. **O que saiu e entrou:** salário mínimo de R$ 1.743,00 (Decreto 13.219), salário-paternidade regulamentado (Decreto 13.213), feriados e pontos facultativos (Portaria MGI 10.334), Bolsa Família pago em 4 dias úteis (Portaria MDS 1.243, com o dia de cada NIS na imagem do ministério), UFESP de R$ 40,07 (Comunicado DICAR 89), CBS de 10,5%, ou 10,4% com o desconto da transição (Resolução do Senado 61 e Ato Conjunto RFB/CGIBS 29).
 2. **IPVA: 23 estados e o DF com calendário lido.** Entraram Alagoas, Amazonas, Maranhão, Mato Grosso, Pernambuco, Rio de Janeiro, Rio Grande do Norte e Rondônia, e o começo do Pará, que por enquanto só tem data lida pras placas de final 01 a 31. Roraima e Tocantins: não achamos. O Rio de Janeiro quase ficou de fora: a página recusou a primeira leitura e abriu normalmente pro segundo leitor, no mesmo dia. Página que não abre se tenta de novo antes de publicar.
