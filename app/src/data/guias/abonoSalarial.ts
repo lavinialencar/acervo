@@ -12,7 +12,7 @@ export const guiaAbonoSalarial: Guia = {
   id: "abono-salarial",
   evento: "abono-salarial",
   titulo: "Abono salarial (PIS/Pasep): quem tem direito em 2026 e 2027",
-  resumo: "O abono salarial é pago uma vez por ano, até 1 salário mínimo, a quem trabalhou com carteira pelo menos 30 dias no ano-base e está no PIS/Pasep há 5 anos. Desde a Emenda 135, o limite de renda deixou de ser 2 salários mínimos: ele é corrigido pela inflação e nunca fica abaixo de 1,5 salário mínimo. O trabalho de um ano é pago dois anos depois.",
+  resumo: "O abono salarial é pago uma vez por ano, até 1 salário mínimo, a quem está cadastrado no PIS/Pasep há pelo menos 5 anos e trabalhou pelo menos 30 dias no ano-base pra empregador que contribui pro PIS/Pasep. Desde a Emenda 135, o limite de renda deixou de ser 2 salários mínimos: ele é corrigido pela inflação e nunca fica abaixo de 1,5 salário mínimo. O trabalho de um ano é pago dois anos depois.",
   perguntaData: "Quando acabou o calendário de pagamento?",
   passos: [
     {

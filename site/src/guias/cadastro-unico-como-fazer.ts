@@ -35,7 +35,7 @@ export const guia: GuiaSite = {
   descricao: "Família com renda de até meio salário mínimo por pessoa se inscreve de graça na prefeitura ou no CRAS. O que levar e a atualização a cada 24 meses.",
   resumo: "O Cadastro Único é o registro das famílias de baixa renda do governo federal, feito de graça pela prefeitura. Ele é a porta de entrada do Bolsa Família, do BPC, da Tarifa Social de energia e de outros programas. Pode se inscrever a família com renda de até meio salário mínimo por pessoa. Desde dezembro de 2025, o CPF de todos da família é obrigatório. A gente não calcula a renda de ninguém.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "cartao",
   tema: "beneficio",
   linha: {
