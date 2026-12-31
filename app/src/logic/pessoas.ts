@@ -3,7 +3,7 @@
 
 import type { Perfil } from '../types/modelo';
 import { semAcento } from './buscaGuias';
-import { dataBr } from './validadeDocumento';
+import { dataBr, situacaoValidade } from './validadeDocumento';
 
 // Pessoas e pets da família (24/12/2026, DECISOES.md partes 113, 114 e 129): gente
 // e bicho na mesma lista (telas 24 e 6 do painel de referências), o perfil com
@@ -241,7 +241,8 @@ export interface EssencialNaTela<D> extends Essencial {
   documento?: D;
 }
 
-// O que falta vem primeiro, depois o guardado e, no fim, o que a pessoa não tem.
+// Na ordem de sempre, como num álbum (parte 155): o quadro não muda de lugar ao guardar nem ao
+// marcar "Não tem". Até 31/12/2026 era uma lista, com o que faltava em cima.
 export function situacaoDosEssenciais<D extends { tipoDocumento?: string | null }>(
   p: PessoaNaTela,
   documentosDela: D[],
@@ -252,13 +253,23 @@ export function situacaoDosEssenciais<D extends { tipoDocumento?: string | null 
     if (documento) return { ...e, estado: 'guardado', documento };
     return { ...e, estado: p.naoTem?.includes(e.id) ? 'nao-tem' : 'falta' };
   });
-  const ordem = { falta: 0, guardado: 1, 'nao-tem': 2 };
   const guardados = itens.filter((i) => i.estado === 'guardado').length;
   return {
-    itens: [...itens].sort((a, b) => ordem[a.estado] - ordem[b.estado]),
+    itens,
     guardados,
     total: itens.filter((i) => i.estado !== 'nao-tem').length,
   };
+}
+
+// O nome no quadro estreito: "ou casamento", "ou SUS" e "de vacinação" descem inteiros.
+export function essencialNoQuadro(nome: string): string {
+  return nome.replace(/ (ou|de|da) (\S+)$/, ' $1\u00a0$2');
+}
+
+// Embaixo do guardado: a validade só entra quando pede alguma coisa.
+export function situacaoDoGuardado(validade: string | null | undefined, hoje: Date = new Date()): string {
+  const s = situacaoValidade(validade, hoje);
+  return s && s.tom !== 'neutro' ? s.texto : 'guardado';
 }
 
 export function textoDosEssenciais(guardados: number, total: number): string {

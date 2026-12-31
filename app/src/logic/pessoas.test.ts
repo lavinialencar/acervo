@@ -19,6 +19,8 @@ import {
   perfisQuePodem,
   perguntasDaPessoa,
   PessoaNaTela,
+  essencialNoQuadro,
+  situacaoDoGuardado,
   situacaoDosEssenciais,
   textoDosEssenciais,
   tituloComDono,
@@ -132,7 +134,7 @@ describe('documentos essenciais', () => {
     expect(ids({ ...rex, especie: 'Coelho' })).toEqual(['vacina']);
   });
 
-  it('o que falta primeiro; "Não tem" sai da conta; casamento vale pra adulto', () => {
+  it('no lugar de sempre; "Não tem" sai da conta; casamento vale pra adulto', () => {
     const r = situacaoDosEssenciais(
       { ...eu, naoTem: ['saude'] },
       [{ tipoDocumento: 'Certidão de casamento' }, { tipoDocumento: 'CNH' }],
@@ -140,14 +142,29 @@ describe('documentos essenciais', () => {
     );
     expect(r.itens.map((i) => [i.id, i.estado])).toEqual([
       ['identidade', 'falta'],
-      ['vacina', 'falta'],
       ['certidao', 'guardado'],
       ['saude', 'nao-tem'],
+      ['vacina', 'falta'],
     ]);
     expect([r.guardados, r.total]).toEqual([1, 3]);
     expect(textoDosEssenciais(1, 3)).toBe('Faltam 2 de 3.');
     expect(textoDosEssenciais(2, 3)).toBe('Falta 1 de 3.');
     expect(textoDosEssenciais(3, 3)).toBe('Os 3 estão guardados.');
+  });
+});
+
+describe('o quadro do essencial', () => {
+  it('o fim do nome desce inteiro', () => {
+    expect(essencialNoQuadro('Certidão de nascimento ou casamento')).toBe('Certidão de nascimento ou\u00a0casamento');
+    expect(essencialNoQuadro('Carteira de vacinação')).toBe('Carteira de\u00a0vacinação');
+    expect(essencialNoQuadro('RG ou CIN')).toBe('RG ou\u00a0CIN');
+    expect(essencialNoQuadro('RG Animal')).toBe('RG Animal');
+  });
+  it('a validade só aparece quando vence logo ou já venceu', () => {
+    expect(situacaoDoGuardado(null, HOJE)).toBe('guardado');
+    expect(situacaoDoGuardado('2031-03-14', HOJE)).toBe('guardado');
+    expect(situacaoDoGuardado('2027-01-14', HOJE)).toBe('vence em 21 dias');
+    expect(situacaoDoGuardado('2026-12-01', HOJE)).toBe('venceu em 01/12/2026');
   });
 });
 
