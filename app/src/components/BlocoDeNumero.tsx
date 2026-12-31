@@ -6,17 +6,17 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
-import { desenhoAoLado, medidasDosBlocos } from '../logic/blocos';
+import { desenhoAoLado, MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
 import { useLarguraDaTela } from '../navigation/PilhaDividida';
-import { type CorDeBloco, ehEscura, textoSobre } from '../logic/cores';
+import { type FundoDeBloco, ehEscura, textoSobre } from '../logic/cores';
 import { tituloQueCabe } from '../logic/texto';
 import { cor, fonte } from '../theme/tokens';
 
-// Bloco com a contagem (aba Acervo e perfil), em cor inteira desde a parte 139: o
-// nome em cima, a conta escrita na etiqueta embaixo e o desenho no canto direito.
+// Bloco com a contagem (aba Acervo e perfil): o nome em cima, a conta escrita na
+// etiqueta embaixo e o desenho no canto direito. Cinza claro desde a parte 153.
 export function BlocoDeNumero({
   desenho,
-  fundo,
+  fundo = 'fosco',
   numero,
   conta,
   nome,
@@ -24,10 +24,12 @@ export function BlocoDeNumero({
   altura = 132,
   pe,
   larguraDoPe,
+  colunas,
+  inteiro,
   aoTocar,
 }: {
   desenho: NomeDesenho;
-  fundo: CorDeBloco;
+  fundo?: FundoDeBloco;
   numero: number;
   // O número por extenso: "3 correndo", "1 guia".
   conta: string;
@@ -38,13 +40,23 @@ export function BlocoDeNumero({
   // No lugar da etiqueta, quando o próprio desenho já conta (os rostos dos perfis).
   pe?: React.ReactNode;
   larguraDoPe?: number;
+  // Quantos cabem na fileira, quando não é a grade de sempre (o perfil no computador).
+  colunas?: number;
+  // Sozinho na fileira.
+  inteiro?: boolean;
   aoTocar: () => void;
 }) {
   const largo = altura > 160;
-  const { coluna } = medidasDosBlocos(useLarguraDaTela());
+  const tela = useLarguraDaTela();
+  const medidas = medidasDosBlocos(tela);
+  const coluna = inteiro
+    ? tela - 2 * MARGEM_DO_BLOCO
+    : colunas === 4
+      ? Math.floor((tela - 2 * MARGEM_DO_BLOCO - 3 * medidas.vao) / 4)
+      : medidas.coluna;
   const tamanho = largo ? altura * 0.5 : desenhoAoLado(coluna, larguraDoPe ?? conta, altura * 0.5);
   // Em 320 "Documentos" não cabia numa linha.
-  const titulo = tituloQueCabe(nome, coluna - 32, largo ? 22 : 18);
+  const titulo = tituloQueCabe(nome, coluna - 32, inteiro ? 28 : largo ? 22 : 18);
   return (
     <Bloco
       fundo={fundo}
@@ -55,7 +67,7 @@ export function BlocoDeNumero({
       <View style={[estilos.desenho, largo && estilos.desenhoLargo]} aria-hidden pointerEvents="none">
         <Desenho nome={desenho} tamanho={Math.round(tamanho)} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
       </View>
-      <Text style={[estilos.nome, { color: textoSobre(fundo), fontSize: titulo.letra }, largo && estilos.nomeLargo]}>{titulo.texto}</Text>
+      <Text style={[estilos.nome, { color: textoSobre(fundo), fontSize: titulo.letra }, largo && estilos.nomeLargo, inteiro && estilos.nomeInteiro]}>{titulo.texto}</Text>
       <View style={estilos.cresce} />
       {pe ?? <Etiqueta texto={conta} pequena={coluna < 150} />}
     </Bloco>
@@ -73,6 +85,7 @@ const estilos = StyleSheet.create({
   cresce: { flexGrow: 1, minHeight: 10 },
   nome: { lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.2 },
   nomeLargo: { lineHeight: 27 },
+  nomeInteiro: { lineHeight: 33, letterSpacing: -0.5 },
   desenho: { position: 'absolute', right: 6, bottom: 6 },
   desenhoLargo: { right: 16, bottom: 14 },
 });

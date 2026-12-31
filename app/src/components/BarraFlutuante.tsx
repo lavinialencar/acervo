@@ -11,7 +11,7 @@ import { useBarraLateral } from '../navigation/PilhaDividida';
 import { cor, fonte, raio } from '../theme/tokens';
 
 // A barra de baixo (24/12/2026, parte 139): branca, solta da borda, por cima da
-// tela. A aba aberta é uma cápsula azul com o ícone cheio e o nome; as outras têm
+// tela. A aba aberta é uma cápsula azul clara (parte 153) com o ícone cheio e o nome; as outras têm
 // só o ícone clássico, e o nome vai pro leitor de tela. É o único lugar do app com
 // sombra, porque é o único que fica por cima do conteúdo.
 const ALTURA = 66;
@@ -48,7 +48,7 @@ export function BarraFlutuante({
               }}
               onLongPress={() => navigation.emit({ type: 'tabLongPress', target: rota.key })}
             >
-              <IconeBarra nome={icones[rota.name]} corTraco={aberta ? cor.papel : cor.tinta} cheio={aberta} />
+              <IconeBarra nome={icones[rota.name]} corTraco={aberta ? cor.noEscuro : cor.tinta} cheio={aberta} />
               {aberta ? (
                 <Text style={estilos.nome} numberOfLines={1}>
                   {nomes[rota.name]}
@@ -103,8 +103,8 @@ const estilos = StyleSheet.create({
     boxShadow: '0 6px 24px rgba(21, 23, 28, 0.16), 0 1px 3px rgba(21, 23, 28, 0.08)',
   },
   aba: { flexGrow: 1, minWidth: 44, height: 50, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderRadius: raio.botao },
-  abaAberta: { flexGrow: 0, paddingHorizontal: 16, backgroundColor: cor.no },
+  abaAberta: { flexGrow: 0, paddingHorizontal: 16, backgroundColor: cor.blocoClaro },
   abaAbertaEstreita: { paddingHorizontal: 12 },
-  abaApertada: { backgroundColor: cor.blocoLilasClaro },
-  nome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.papel },
+  abaApertada: { backgroundColor: cor.fosco },
+  nome: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
 });

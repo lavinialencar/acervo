@@ -134,7 +134,7 @@ const avisos = [
     <div class="grade-rec">
       <article class="rec">
         <h3>Central, o próximo prazo na frente</h3>
-        <p>O que vence primeiro aparece grande, com quanto tempo falta. Cada um dos outros tem o seu bloco, com a data, de quem é e se é prazo da lei, regra do órgão ou só recomendação.</p>
+        <p>O que vence primeiro aparece grande, com quanto tempo falta. Os outros vêm em lista, cada um com a data, de quem é e se é prazo da lei, regra do órgão ou só recomendação.</p>
         <div class="rec-ilu" aria-hidden="true">
           <div class="mini">
             <div class="mini-bloco">
@@ -150,14 +150,20 @@ const avisos = [
 
       <article class="rec">
         <h3>{nApp} guias, com a fonte em cada passo</h3>
-        <p>Um cartão por passo, com o prazo, os documentos, a lei de onde a regra saiu e a data em que a gente conferiu. <b>Funciona sem internet.</b></p>
+        <p>Os passos vêm em lista, na ordem do prazo. Tocar num passo abre o que levar, a lei de onde a regra saiu e a data em que a gente conferiu. <b>Funciona sem internet.</b></p>
         <div class="rec-ilu" aria-hidden="true">
           <div class="mini-guia">
             <p class="mg-t">Bebê nasceu</p>
+            <div class="mg-barra">{Array.from({ length: 8 }, (_, i) => <i class:list={[i === 0 && "on"]}></i>)}</div>
             <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
-            <div class="mg-barra"><i></i></div>
-            <div class="passo feito"><span class="pz"><b class="num">5</b><span>dias</span></span><span class="pc"><b class="cola">Licença-paternidade</b><span>Feito</span><span class="pf cola">CLT art. 473, III; ADCT art. 10 §1º</span></span></div>
-            <div class="passo agora"><span class="pz"><b class="num">15</b><span>dias</span></span><span class="pc"><b class="cola">Registrar no cartório</b><span class="num">Até 04/01, faltam&nbsp;4&nbsp;dias</span><span class="selo legal">prazo da lei</span><span class="pf cola">Lei 6.015/1973, arts. 30 e 50</span></span></div>
+            <div class="mg-prox">
+              <b class="mg-q num">4 dias</b><span class="mg-s">prazo da lei</span>
+              <span class="mg-d num">até 04/01/2027</span>
+              <b class="mg-n">Registro de nascimento</b>
+              <span class="mg-lei">Lei 6.015/1973, arts. 30 e 50</span>
+            </div>
+            <div class="mg-l"><span class="mg-o"><ObjetoNoBloco nome="sapatinho" /></span><span class="mg-x"><b>Licença-paternidade</b><span>feito</span></span><i class="mg-c feito"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></i></div>
+            <div class="mg-l"><span class="mg-o"><ObjetoNoBloco nome="estetoscopio" /></span><span class="mg-x"><b>Incluir no plano de&nbsp;saúde</b><span class="num">até 19/01/2027, prazo&nbsp;da&nbsp;lei</span></span><i class="mg-c"></i></div>
           </div>
         </div>
       </article>
@@ -393,31 +399,28 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .mini-docs li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 0}
 .mini-docs li + li{border-top:1px solid var(--linha)}
 .mini-docs b{font-size:15px}
-/* guia em cartões: progresso no topo, um cartão por passo; o de agora em lilás, com o prazo no azul cheio */
-.mini-guia{width:100%;max-width:360px;padding:18px 14px 14px;background:var(--papel);border-radius:22px;display:flex;flex-direction:column;gap:8px}
-.mg-t{font-family:var(--ft);font-weight:700;font-size:22px;margin:0;letter-spacing:-.015em}
-.mg-prog{display:flex;justify-content:space-between;font-size:13px;color:var(--tinta-2)}
-.mg-barra{height:6px;border-radius:3px;background:var(--fosco);overflow:hidden;margin-bottom:4px}
-.mg-barra i{display:block;width:12.5%;height:100%;background:var(--no)}
-.passo{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px;border-radius:16px;background:var(--fosco)}
-.pz{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--fosco);padding:6px 0}
-.pz b{font-family:var(--ft);font-weight:700;font-size:24px;line-height:1}
-.pz span{font-size:11px;color:var(--fraco)}
-.pc{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
-.pc b{font-size:14.5px;line-height:1.3}
-.pc > span:not(.selo){font-size:12.5px;color:var(--tinta-2)}
-.passo .selo{font-size:11px}
-/* dentro do cartão com cor, o selo da lei é a etiqueta branca do app (parte 142) */
-.passo .selo.legal{background:var(--papel);border-color:transparent}
-/* a fonte embaixo do selo, como no cartão do passo no app (GuiaDetalheScreen, fonteTexto) */
-.pc > .pf{font-size:11.5px;color:var(--fraco);line-height:1.35;margin-top:1px}
-/* passo feito: apagado pela cor, não pela transparência, pra o texto pequeno passar no contraste */
-.passo.feito .pc b{color:var(--fraco)}
-.passo.feito .pc > span:not(.pf){color:var(--verde-texto);font-weight:600}
-.passo.feito .pz{background:var(--papel)}
-.passo.feito .pz b{color:var(--fraco)}
-.passo.agora{background:var(--bloco-lilas-claro)}
-.passo.agora .pz,.passo.agora .pz span{background:var(--no);color:#fff}
+/* guia em lista (parte 153): progresso em pedaços, o próximo prazo no azul e uma linha com quadro por passo */
+.mini-guia{width:100%;max-width:360px;padding:18px 16px 12px;background:var(--papel);border-radius:22px;display:flex;flex-direction:column}
+.mg-t{font-family:var(--ft);font-weight:700;font-size:22px;margin:0 0 10px;letter-spacing:-.015em}
+.mg-barra{display:flex;gap:4px}
+.mg-barra i{flex:1;height:6px;border-radius:3px;background:var(--linha)}
+.mg-barra .on{background:var(--no)}
+.mg-prog{display:flex;justify-content:space-between;margin:6px 0 12px;font-size:13px;color:var(--tinta-2)}
+.mg-prox{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 15px 14px;border-radius:18px;background:var(--no);color:#fff}
+.mg-prox > :not(.mg-q,.mg-s){grid-column:1/-1}
+.mg-q{font-family:var(--ft);font-size:32px;letter-spacing:-.03em;line-height:1.1}
+.mg-s{padding:3px 10px;border-radius:var(--raio-selo);background:#fff;color:var(--tinta);font-size:11.5px;font-weight:600}
+.mg-d,.mg-lei{font-size:12.5px;line-height:1.4}
+.mg-n{margin-top:8px;font-family:var(--ft);font-size:15.5px;line-height:1.3}
+.mg-l{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:11px;align-items:center;padding-top:12px}
+.mg-o{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--bloco-lilas-claro)}
+.mg-l + .mg-l .mg-o{background:var(--bloco-claro)}
+.mg-o :global(svg){width:29px;height:29px}
+.mg-x{display:flex;flex-direction:column;min-width:0;font-size:12.5px;color:var(--fraco)}
+.mg-x b{font-size:14.5px;line-height:1.3;color:var(--tinta)}
+.mg-c{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--fraco-mais)}
+.mg-c.feito{border:0;background:var(--no);color:#fff}
+.mg-c svg{width:17px;height:17px}
 /* documentos como carteira (M3): cor sólida clara pela família, o nó na cor forte, empilhados */
 .carteira{width:100%;max-width:340px;display:flex;flex-direction:column}
 .doc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:4px;align-items:baseline;align-content:start;height:118px;padding:14px 16px;border-radius:20px;color:var(--tinta)}

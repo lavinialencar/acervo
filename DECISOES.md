@@ -1832,6 +1832,33 @@ A autora aprovou o site e fez um pedido: "eu só acho que tem muito elemento azu
 6. **Todos os guias, Prazos e Sobre** ficam sem nenhum bloco azul grande: ali quem chama é o título de duas cores e os desenhos.
 7. **Conferido:** 45 testes de unidade; os blocos medidos em 320, 360, 375, 390, 430, 768, 1024, 1280 e 1440 px (nada rola pro lado, contraste, palavra sozinha, texto em cima de desenho); cliques e toques de verdade em 390 e 1280.
 
+## 31/12/2026, parte 153: o app em lista e em blocos, com um azul por tela
+
+Depois do site (parte 152), a autora pediu a mesma volta no app: "é criar o design do app bebendo daquele Pinterest [...] a mesma coisa que a gente fez com o site". Viu três direções em imagem (blocos neutros, lista com quadro, tudo branco com número azul) e misturou duas: "gostei da Central em formato de lista [...] no restante, como o acervo, que a pessoa clica, quando ela abre também o perfil da pessoa, fica melhor os blocos do que a lista [...] mudei de casa, que acho que basicamente é o guia, é bem melhor no formato de lista". E deixou a regra pra achar: "tem que ver onde funciona melhor".
+
+1. **A regra que saiu disso:** o que se compara é **lista** (prazo e passo têm nome comprido, data e quanto falta, e o olho desce por uma coluna só); o que se abre é **bloco** (um lugar ou uma pessoa, com nome curto e uma contagem).
+
+| Tela | Formato | O azul da tela |
+|---|---|---|
+| Central, Prazos da lei, prazos de uma pessoa | lista | o próximo prazo |
+| Guia aberto | lista, com o círculo de marcar na ponta | o próximo prazo |
+| Aba Acervo | blocos neutros | Documentos |
+| Perfil | blocos neutros | o próximo prazo da pessoa; sem prazo, Documentos |
+| Pessoas e pets, O que aconteceu? | blocos neutros | nenhum |
+| Guias | blocos neutros | o primeiro, que na busca é o que mais bate |
+| Prazo aberto | como estava | o bloco do prazo |
+| Formulários | como estavam, com o alto em `bloco-claro` | o botão |
+
+2. **Um azul por tela.** Medido ponto a ponto na tela do celular (390 px), com os mesmos dados: Central de 57% pra 26%, Acervo de 45% pra 22%, guia aberto de 62% pra 27%, perfil de 68% pra 20%, O que aconteceu? de 54% pra 12%; no computador (1280 px), a Central foi de 67% pra 20%.
+3. **Escolhido e aberto** passaram de azul cheio pra `bloco-claro` com texto `no-escuro`: chip do filtro, aba da barra de baixo, linha da barra lateral, linha da lista. A barra lateral ficou branca.
+4. **O que passou tem grupo próprio** na Central, do mais recente pro mais antigo. Antes vinha misturado, na ordem da data, e o que passou faz meses ficava na frente do que vence semana que vem.
+5. **A etiqueta do tipo de prazo está em toda linha e no nome falado**, porque recomendação nunca passa por obrigação.
+6. **Luto na Central:** quando só há prazo de luto, o bloco grande mostrava gente com bicho e adesivo amarelo, contra a regra da casa. Agora é `bloco-noite` com a flor.
+7. **Saiu:** os atalhos do fim da Central (Documentos e Guias estão na barra de baixo; seguem na Central sem prazos) e "Vence em breve" no perfil de gente, porque a validade já entra em Prazos. Na aba Acervo ele continua.
+8. **Conserto no caminho:** o passo do guia não dizia pro leitor de tela, no navegador, se estava aberto ou fechado (o `accessibilityState` não vira `aria-expanded` no React Native Web 0.21).
+9. **No site mudou só a imagem do app:** a Central de exemplo (`TelaCentral.astro`, na home, no fim do guia e na /app), o guia de exemplo da /app, as imagens do README e as de compartilhar agora mostram o app como ele é. Os guias do site seguem iguais. O desenho de cada passo sai da regra que os dois dividem; na lista do app, o que o site deixa sem desenho pra não repetir ganha o dele (`logic/desenhoDoPrazo.ts`).
+10. **Quebra de linha:** a data, o "há 3 dias" e o que está entre parênteses descem inteiros (`logic/texto.ts`).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

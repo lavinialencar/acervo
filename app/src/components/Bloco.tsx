@@ -3,13 +3,13 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { type CorDeBloco } from '../logic/cores';
+import type { FundoDeBloco } from '../logic/cores';
 import { cor, fonte, raio } from '../theme/tokens';
 import { marcaAberta } from '../navigation/PilhaDividida';
 
-// Bloco de cor (DESIGN.md seção 7, parte 139): a peça da Central, do Acervo e dos
-// Guias. Cor inteira, canto de 26, sem contorno e sem sombra. O bloco todo é o
-// botão. A borda de 3 px existe sempre, na cor do fundo, e escurece no item aberto
+// O bloco (DESIGN.md seção 7, partes 139 e 153): a peça do Acervo, do perfil e dos
+// Guias. Cinza claro, com um só de cor por tela; canto de 26, sem contorno e sem sombra.
+// O bloco todo é o botão. A borda de 3 px existe sempre, na cor do fundo, e escurece no item aberto
 // ao lado (computador): assim ninguém muda de tamanho ao abrir.
 export function Bloco({
   fundo,
@@ -19,8 +19,7 @@ export function Bloco({
   style,
   children,
 }: {
-  // O fosco é da caixa que chama pra outra coisa ("Adicionar"), não de assunto.
-  fundo: CorDeBloco | 'fosco';
+  fundo: FundoDeBloco;
   rotulo: string;
   aoTocar: () => void;
   // No computador, o item que está aberto à direita. Fora dele, indefinido.

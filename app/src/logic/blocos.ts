@@ -44,6 +44,16 @@ export function medidasDosBlocos(tela: number): MedidasDosBlocos {
   return { colunas: 3, margem, margemDoTexto: margem, vao, largura: Math.round(2 * coluna + vao), altura: 2 * pequeno + vao, coluna: Math.floor(coluna), pequeno };
 }
 
+// A Central com espaço pra duas metades (31/12/2026, parte 153): à esquerda o bloco do
+// próximo prazo, em pé, e à direita a lista. Abaixo de 700 fica um embaixo do outro.
+export function metadesDaCentral(tela: number): { margem: number; vao: number; largura: number; altura: number; lista: number } | null {
+  const { colunas, margem } = medidasDosBlocos(tela);
+  if (colunas === 2) return null;
+  const vao = tela < 1000 ? 26 : 38;
+  const largura = Math.round((tela - 2 * margem - vao) * (tela < 1000 ? 0.5 : 0.52));
+  return { margem, vao, largura, altura: Math.round(Math.min(520, Math.max(420, largura * 1.1))), lista: tela - 2 * margem - vao - largura };
+}
+
 // O tamanho do desenho no canto do bloco de duas colunas: o cheio, ou o que sobra ao
 // lado da etiqueta, que é branca e cobriria a ponta dele. As larguras são as da Inter
 // 600 em 13; os 40 são o respiro da etiqueta e o do bloco.
@@ -52,15 +62,4 @@ const larguraDoTexto = (texto: string) =>
 export function desenhoAoLado(coluna: number, etiqueta: string | number, cheio: number): number {
   const ocupa = typeof etiqueta === 'number' ? etiqueta + 14 : larguraDoTexto(etiqueta) + 40;
   return Math.round(Math.max(36, Math.min(cheio, coluna - ocupa - 12)));
-}
-
-// Quantos blocos de atalho entram depois dos prazos pra última fileira não ficar
-// com buraco. `aoLado` é quantos cabem ao lado do bloco grande.
-export function quantosAtalhos(prazos: number, colunas: number, disponiveis: number): number {
-  const aoLado = colunas === 3 ? 2 : 0;
-  for (let n = 1; n <= disponiveis; n++) {
-    const total = prazos + n;
-    if (total >= aoLado && (total - aoLado) % colunas === 0) return n;
-  }
-  return disponiveis;
 }

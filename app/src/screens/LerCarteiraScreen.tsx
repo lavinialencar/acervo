@@ -308,7 +308,7 @@ const estilos = StyleSheet.create({
   falhas: { marginTop: 16 },
   botao: { marginTop: 20 },
   segundo: { marginTop: 10 },
-  cartao: { marginTop: 14, paddingHorizontal: 14, paddingTop: 6, paddingBottom: 8, borderRadius: raio.bloco, backgroundColor: cor.blocoLilasClaro },
+  cartao: { marginTop: 14, paddingHorizontal: 14, paddingTop: 6, paddingBottom: 8, borderRadius: raio.bloco, backgroundColor: cor.fosco },
   dentro: { paddingLeft: 32, gap: 4 },
   frase: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.tinta2, fontVariant: ['tabular-nums'] },
   jaTem: { fontSize: 13, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },

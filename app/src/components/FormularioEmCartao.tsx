@@ -5,7 +5,7 @@ import React from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
-import type { CorDeBloco } from '../logic/cores';
+import { COR_DO_FORMULARIO, type CorDeBloco } from '../logic/cores';
 import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from '../logic/texto';
 import { useBarraLateral, useLarguraDaTela } from '../navigation/PilhaDividida';
 import { cor, fonte } from '../theme/tokens';
@@ -24,7 +24,7 @@ const SOBE = 28; // quanto o cartão entra no bloco
 export function FormularioEmCartao({
   titulo,
   frase,
-  fundo = 'blocoMedio',
+  fundo = COR_DO_FORMULARIO,
   cena = 'sentada',
   arte,
   naBorda = !arte,

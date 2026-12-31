@@ -8,9 +8,9 @@
 **Site:** [acervodocs.com](https://acervodocs.com), grátis, sem cadastro e sem rastreador.
 
 <p>
-  <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app em blocos de cor: o registro de nascimento, que vence em 7 dias, em destaque, e embaixo a CNH, o passaporte e o plano de saúde, cada um com a data">
+  <img src="docs/vitrine/app-central.png" width="250" alt="Tela Central do app: o registro de nascimento, que vence em 7 dias, num bloco azul, e embaixo, em lista, a CNH, o plano de saúde e o passaporte, cada um com quanto falta">
   <img src="docs/vitrine/app-documentos.png" width="250" alt="Tela Documentos do app: uma certidão sem validade, uma CNH que vence em 21 dias e um passaporte válido até 2031">
-  <img src="docs/vitrine/app-guia.png" width="250" alt="Guia Bebê nasceu no app: o dia do bebê, quantos passos já foram feitos e os primeiros prazos, com o tipo de cada um">
+  <img src="docs/vitrine/app-guia.png" width="250" alt="Guia Bebê nasceu no app: o dia do bebê, um de oito passos feito, o próximo prazo em azul e os outros passos em lista, com o tipo de cada um">
 </p>
 
 <img src="docs/vitrine/site-guia.png" width="760" alt="Guia do site sobre o que fazer quando alguém da família morre, com a data da conferência e o número de fontes oficiais lidas">

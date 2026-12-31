@@ -17,8 +17,8 @@ type Opcao<T extends string> = {
 
 // Uma escolha entre poucas, em chips (o desenho do tipo do documento): de quem
 // é, quem é a pessoa, e o filtro por perfil da Central e da carteira. 44 de
-// toque. Desde a parte 139 sem contorno: lilás claro, e o escolhido em azul cheio;
-// desde a 142, em pílula. `deLado`: numa linha só, que passa de lado quando não cabe.
+// toque, em pílula e sem contorno: cinza claro, e o escolhido em azul claro com o
+// texto em azul (parte 153; antes era azul cheio, e brigava com o bloco do prazo). `deLado`: numa linha só, que passa de lado quando não cabe.
 export function Escolhas<T extends string>({
   opcoes,
   valor,
@@ -47,7 +47,7 @@ export function Escolhas<T extends string>({
         style={[estilos.chip, o.pessoa && estilos.chipComRosto, ativo && estilos.chipAtivo]}
         onPress={() => aoEscolher(o.valor)}
       >
-        {o.pessoa ? <Avatar pessoa={o.pessoa} tamanho={30} fundo={ativo ? cor.papel : undefined} /> : null}
+        {o.pessoa ? <Avatar pessoa={o.pessoa} tamanho={30} /> : null}
         <Text style={[estilos.texto, ativo && estilos.textoAtivo]} numberOfLines={1}>
           {o.rotulo}
         </Text>
@@ -81,12 +81,12 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     borderRadius: raio.botao,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.fosco,
     paddingHorizontal: 16,
   },
   // O rosto de 30 fica a 7 da borda em cima, embaixo e do lado.
   chipComRosto: { paddingLeft: 7, paddingRight: 15 },
-  chipAtivo: { backgroundColor: cor.no },
+  chipAtivo: { backgroundColor: cor.blocoClaro },
   texto: { flexShrink: 1, fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.tinta },
-  textoAtivo: { color: cor.papel },
+  textoAtivo: { color: cor.noEscuro },
 });

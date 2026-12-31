@@ -9,7 +9,7 @@ import { Desenho } from '../components/Desenhos';
 import { NavegacaoAba } from '../navigation/types';
 import { Bloco, Grade } from '../components/Bloco';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
-import { corDoGuia, ehEscura, textoSobre } from '../logic/cores';
+import { corDoGuia } from '../logic/cores';
 import { getGuia } from '../data/guias';
 import { acaoDoEvento, EVENTOS_DA_GRADE, EventoDaGrade } from '../logic/eventosGrade';
 import { semViuva } from '../logic/texto';
@@ -17,10 +17,9 @@ import { useComputador } from '../navigation/PilhaDividida';
 import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto, cor, fonte, raio, tituloDeTela } from '../theme/tokens';
 
 // O + abre a grade do que aconteceu (DESIGN.md seção 7, X1). Desde 24/12/2026
-// (parte 139) os seis momentos são blocos na cor do assunto, com o objeto dentro,
-// como o "Escolha o momento" do site ("tá maravilhoso isso"): o nome em cima, a
-// frase embaixo dele e o desenho no canto. O bloco inteiro é o botão. Embaixo,
-// guardar um documento e o caminho pros outros guias.
+// (parte 139) os seis momentos são blocos com o objeto dentro, neutros desde a parte
+// 153: o nome em cima, a frase embaixo dele e o desenho no canto. O bloco inteiro é o
+// botão. Embaixo, guardar um documento e o caminho pros outros guias.
 export function OQueAconteceuScreen() {
   const navigation = useNavigation<NavegacaoAba>();
   const computador = useComputador();
@@ -29,12 +28,11 @@ export function OQueAconteceuScreen() {
   function cartao(evento: EventoDaGrade) {
     const guia = getGuia(evento.guiaId)!;
     const acao = acaoDoEvento(guia);
-    const fundo = corDoGuia(evento.guiaId);
-    const sobre = { color: textoSobre(fundo) };
     return (
       <Bloco
         key={evento.guiaId}
-        fundo={fundo}
+        // Nenhum destes vem antes dos outros, então nenhum leva cor (parte 153).
+        fundo={corDoGuia(evento.guiaId) === 'blocoCinza' ? 'blocoCinza' : 'fosco'}
         rotulo={`${evento.nome}, ${evento.frase}. ${acao}`}
         aoTocar={() =>
           acao === 'Marcar'
@@ -43,10 +41,10 @@ export function OQueAconteceuScreen() {
         }
         style={estilos.momento}
       >
-        <Text style={[estilos.momentoNome, estreito && estilos.momentoNomeEstreito, sobre]}>{evento.nome}</Text>
-        <Text style={[estilos.momentoFrase, sobre]}>{evento.frase}</Text>
+        <Text style={[estilos.momentoNome, estreito && estilos.momentoNomeEstreito]}>{evento.nome}</Text>
+        <Text style={estilos.momentoFrase}>{evento.frase}</Text>
         <View style={estilos.momentoDesenho} aria-hidden pointerEvents="none">
-          <Desenho nome={evento.desenho} tamanho={74} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
+          <Desenho nome={evento.desenho} tamanho={74} corpo />
         </View>
       </Bloco>
     );
@@ -93,16 +91,16 @@ const estilos = StyleSheet.create({
   titulo: { ...tituloDeTela, paddingHorizontal: 24 - MARGEM_DO_BLOCO },
   subtitulo: { fontSize: 14, lineHeight: 20, color: cor.fraco, fontFamily: fonte.regular, marginTop: 6, marginBottom: 16, paddingHorizontal: 24 - MARGEM_DO_BLOCO },
   momento: { flex: 1, minHeight: 150, paddingHorizontal: 13, paddingTop: 12, paddingBottom: 10 },
-  momentoNome: { fontSize: 18, lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.2 },
+  momentoNome: { fontSize: 18, lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.2, color: cor.tinta },
   momentoNomeEstreito: { fontSize: 16, lineHeight: 20 },
-  momentoFrase: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, marginTop: 2 },
+  momentoFrase: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 2 },
   momentoDesenho: { flexGrow: 1, alignItems: 'flex-end', justifyContent: 'flex-end', marginTop: 4 },
   linhaDoc: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     borderRadius: raio.blocoCor,
-    backgroundColor: cor.blocoLilasClaro,
+    backgroundColor: cor.fosco,
     paddingVertical: 12,
     paddingHorizontal: 16,
     marginTop: 10,

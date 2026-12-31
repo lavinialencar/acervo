@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { desenhoAoLado, medidasDosBlocos, quantosAtalhos } from './blocos';
+import { desenhoAoLado, medidasDosBlocos, metadesDaCentral } from './blocos';
 
 describe('medidasDosBlocos', () => {
   it('celular e lista estreita: duas colunas, o bloco grande na largura toda', () => {
@@ -24,17 +24,17 @@ describe('medidasDosBlocos', () => {
   });
 });
 
-describe('quantosAtalhos', () => {
-  it('celular: o último prazo nunca fica sozinho na fileira, e sempre tem um atalho', () => {
-    // um depois do bloco grande é ímpar: um atalho fecha; par: dois.
-    expect([0, 1, 2, 3, 4, 7].map((n) => quantosAtalhos(n, 2, 4))).toEqual([2, 1, 2, 1, 2, 1]);
+describe('metadesDaCentral', () => {
+  it('no celular e na lista estreita do computador, um embaixo do outro', () => {
+    for (const tela of [320, 390, 420, 640, 699]) expect(metadesDaCentral(tela)).toBeNull();
   });
 
-  it('três colunas: completa os dois ao lado do grande e as fileiras de três', () => {
-    for (let prazos = 0; prazos <= 15; prazos++) {
-      const n = quantosAtalhos(prazos, 3, 3);
-      expect(n).toBeGreaterThan(0);
-      expect((prazos + n - 2) % 3).toBe(0);
+  it('com espaço, o bloco e a lista fecham a largura, e a lista nunca fica apertada', () => {
+    for (const tela of [700, 768, 1024, 1190, 1700]) {
+      const m = metadesDaCentral(tela)!;
+      expect(m.largura + m.vao + m.lista).toBe(tela - 2 * m.margem);
+      expect(m.lista).toBeGreaterThanOrEqual(300);
+      expect(m.altura).toBeLessThanOrEqual(520);
     }
   });
 });

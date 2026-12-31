@@ -24,9 +24,26 @@ export function tituloQueCabe(texto: string, largura: number, letra: number, min
   // Palavra composta que não cabe numa linha volta a partir no hífen: "salário-" e
   // "maternidade", em vez de "salário-matern" e "idade".
   if (palavras.some((p) => p.includes('\u2011') && p.length * tamanho * 0.57 > largura)) texto = texto.replace(/\u2011/g, '-');
+  // O que está entre parênteses fica junto quando cabe: "(DNV e certidão)" desce inteiro.
+  const junto = texto.trim().replace(/\([^()]+\)/g, (p) => (p.length * tamanho * 0.57 <= largura ? p.replace(/ /g, '\u00a0') : p));
+  if (junto !== texto.trim() && junto.endsWith(')')) return { texto: junto, letra: tamanho };
+  texto = junto;
   // Na dupla entra o espaço e a palavra curta, então a média é menor.
   const dupla = palavras.slice(-2).join(' ').length * tamanho * 0.57;
   return { texto: palavras.length > 2 && dupla <= largura ? semViuva(texto) : texto.trim(), letra: tamanho };
+}
+
+// A nota da linha ("Ana Lima, vence em 21/01/2027") parte na vírgula, nunca no meio da
+// data nem entre "há" e "3 dias".
+export function notaQueCabe(nota: string): string {
+  const partes = nota.trim().split(', ');
+  const juntas = partes.map((p) => (/\d/.test(p) && p.length <= 22 ? p.replace(/ /g, '\u00a0') : p));
+  return juntas.some((p, i) => p !== partes[i]) ? juntas.join(', ') : semViuva(nota);
+}
+
+// "(DNV e certidão)" desce inteiro, onde a largura da linha sobra.
+export function parentesesJuntos(texto: string): string {
+  return texto.replace(/\([^()]{1,24}\)/g, (p) => p.replace(/ /g, '\u00a0'));
 }
 
 // Hífen entre letras vira o hífen que não quebra (U+2011), na hora de mostrar:

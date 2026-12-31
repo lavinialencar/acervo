@@ -14,7 +14,6 @@ import { Bloco, Etiqueta, Grade, tituloDoBloco } from '../components/Bloco';
 import { IconeMais } from '../components/Icones';
 import { TelaErro } from '../components/TelaErro';
 import { TelaVazia } from '../components/TelaVazia';
-import { corDaPessoa, textoSobre } from '../logic/cores';
 import { etiquetaDoBloco, linhaDaPessoa, oQueTemNoPerfil } from '../logic/pessoas';
 import { semViuva, tituloQueCabe } from '../logic/texto';
 import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
@@ -116,8 +115,8 @@ export function PessoasScreen() {
   );
 }
 
-// Um bloco pra cada um, na cor dele: o rosto em branco (ou a foto), o nome, quem é e o
-// que já tem. Quem morreu fica no cinza.
+// Um bloco pra cada um: o rosto na cor dele (ou a foto), o nome, quem é e o que já tem. O
+// fundo é o mesmo pra todos desde a parte 153. Quem morreu fica no cinza.
 function BlocoDaPessoa({
   pessoa,
   coluna,
@@ -133,21 +132,19 @@ function BlocoDaPessoa({
   aberto?: boolean;
   aoTocar: () => void;
 }) {
-  const fundo = pessoa.falecimento ? 'blocoCinza' : corDaPessoa(pessoa.vez);
-  const sobre = { color: textoSobre(fundo) };
   const { texto, letra } = tituloQueCabe(pessoa.nome, coluna - 32, 23, 14);
   return (
     <Bloco
-      fundo={fundo}
+      fundo={pessoa.falecimento ? 'blocoCinza' : 'fosco'}
       rotulo={`${pessoa.nome}, ${linhaDaPessoa(pessoa)}, ${oQueTemNoPerfil(documentos, prazos)}`}
       aberto={aberto}
       aoTocar={aoTocar}
       style={estilos.pessoa}
     >
-      <Avatar pessoa={pessoa} tamanho={coluna < 150 ? 68 : 82} fundo={cor.papel} />
+      <Avatar pessoa={pessoa} tamanho={coluna < 150 ? 68 : 82} />
+      <Text style={[tituloDoBloco, estilos.nome, { fontSize: letra, lineHeight: Math.round(letra * 1.16) }]}>{texto}</Text>
+      <Text style={estilos.quem}>{semViuva(linhaDaPessoa(pessoa))}</Text>
       <View style={estilos.cresce} />
-      <Text style={[tituloDoBloco, sobre, { fontSize: letra, lineHeight: Math.round(letra * 1.16) }]}>{texto}</Text>
-      <Text style={[estilos.quem, sobre]}>{semViuva(linhaDaPessoa(pessoa))}</Text>
       <Etiqueta texto={etiquetaDoBloco(documentos, prazos)} style={estilos.etiqueta} />
     </Bloco>
   );
@@ -162,8 +159,9 @@ const estilos = StyleSheet.create({
   destaque: { color: cor.no },
   subtitulo: { fontSize: 15, lineHeight: 21, color: cor.tinta2, marginTop: 6, fontFamily: fonte.regular },
   pessoa: { flex: 1, minHeight: ALTURA_DA_PESSOA, padding: 16 },
-  cresce: { flexGrow: 1, minHeight: 14 },
-  quem: { fontSize: 14.5, lineHeight: 20, fontFamily: fonte.regular, marginTop: 2 },
+  cresce: { flexGrow: 1, minHeight: 2 },
+  nome: { color: cor.tinta, marginTop: 18 },
+  quem: { fontSize: 14.5, lineHeight: 20, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 2 },
   etiqueta: { marginTop: 10 },
   novo: { flex: 1, minHeight: ALTURA_DA_PESSOA, alignItems: 'center', justifyContent: 'center', gap: 12 },
   mais: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: cor.papel },

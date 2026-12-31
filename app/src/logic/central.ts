@@ -3,25 +3,32 @@
 
 import { diasAte } from './prazo';
 
-// A conta da Central em blocos (24/12/2026, parte 139, a interface que ela
-// escolheu): um prazo ganha o bloco grande e os outros vêm em blocos menores,
-// cada um dizendo quanto tempo falta. Só conta e texto; a tela desenha.
-// Substitui a linha do tempo de 17/12/2026 e os grupos "Passou do prazo", "Esta
-// semana" e "Mais pra frente": o bloco já diz "amanhã", "19 dias" ou "há 6 dias".
+// A conta da Central: um prazo ganha o bloco grande e os outros vêm em lista, em
+// duas partes, "Vem aí" e "A data já passou" (31/12/2026, parte 153; de 24 a 31/12
+// eram blocos menores). Só conta e texto; a tela desenha.
 
 export interface OrdemDaCentral<T> {
   destaque: T | null;
-  outros: T[];
+  // Do mais perto pro mais longe.
+  vemAi: T[];
+  // Do que passou por último pro mais antigo.
+  jaPassou: T[];
 }
 
 // Quem ganha o bloco grande é o próximo prazo, de hoje em diante: é o que ainda dá
-// tempo de fazer. Se todos já passaram, é o que passou por último. O que passou
-// vem logo depois do grande, antes dos que ainda vão chegar.
-export function ordemDaCentral<T extends { data_vencimento: string }>(emOrdem: T[], hoje: Date = new Date()): OrdemDaCentral<T> {
-  if (emOrdem.length === 0) return { destaque: null, outros: [] };
-  const proximo = emOrdem.findIndex((p) => diasAte(p.data_vencimento, hoje) >= 0);
-  const i = proximo === -1 ? emOrdem.length - 1 : proximo;
-  return { destaque: emOrdem[i], outros: emOrdem.filter((_, j) => j !== i) };
+// tempo de fazer. Se todos já passaram, é o que passou por último. Sem o bloco
+// (`comBloco` falso, a lista ao lado de um prazo aberto), todos vão pra lista.
+export function ordemDaCentral<T extends { data_vencimento: string }>(emOrdem: T[], hoje: Date = new Date(), comBloco = true): OrdemDaCentral<T> {
+  const passou = (p: T) => diasAte(p.data_vencimento, hoje) < 0;
+  const destaque = comBloco ? (emOrdem.find((p) => !passou(p)) ?? emOrdem[emOrdem.length - 1] ?? null) : null;
+  const outros = emOrdem.filter((p) => p !== destaque);
+  return { destaque, vemAi: outros.filter((p) => !passou(p)), jaPassou: outros.filter(passou).reverse() };
+}
+
+// Quantos do que já passou ficam à vista antes do "Ver os 5". Esconder um só não
+// compensa o toque pra ver.
+export function quantosAVista(total: number, cabem: number): number {
+  return total > cabem + 1 ? cabem : total;
 }
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
@@ -45,6 +52,13 @@ export function tempoDoPrazo(iso: string, hoje: Date = new Date()): string {
   const meses = dias > 0 ? mesesEntre(hoje, alvo) : mesesEntre(alvo, hoje);
   const tempo = n <= 90 ? `${n} dias` : meses < 24 ? plural(meses, 'mês', 'meses') : plural(Math.floor(meses / 12), 'ano', 'anos');
   return dias < 0 ? `há ${tempo}` : tempo;
+}
+
+// O tempo na ponta da linha: o número em cima e a unidade embaixo. Sem o "há", que o
+// título "A data já passou" e o "passou em" da linha já dizem.
+export function partesDoTempo(tempo: string): { numero: string; unidade: string | null } {
+  const partes = tempo.match(/^(?:há )?(\d+) (\D+)$/);
+  return partes ? { numero: partes[1], unidade: partes[2] } : { numero: tempo, unidade: null };
 }
 
 // A linha de baixo: "até 04/01/2027". No documento é a validade que vence; na dose
