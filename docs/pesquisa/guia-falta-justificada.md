@@ -112,3 +112,12 @@ Fontes abertas:
 ## Conferência de 11/12/2026
 
 - Lei 15.371/2026: a partir de 1º/01/2027 o nascimento sai dos "dias consecutivos" do art. 473 e vira o período da licença-paternidade. Atalho do topo, FAQ da lista, cuidado e FAQ dos dias consecutivos passaram a dizer "até 31/12/2026". A descrição da página ainda diz "5 por nascimento": não foi trocada agora porque está no teste de título e descrição (leitura em 08/01/2027); trocar em 31/12/2026.
+
+## Conferência de 31/12/2026
+
+- A partir de 01/01/2027, o nascimento e a adoção seguem o período da licença-paternidade (Lei 15.371/2026, art. 473, III, da CLT). O passo de 2027 veio pra frente do de 2026, e a descrição da página trocou "5 por nascimento" por "10 por nascimento em 2027": a frase ficava errada à meia-noite, e a correção vence o teste de título e descrição.
+- A seção "2027" saiu: o passo do nascimento foi pra "Família" e o das férias pra "Desconto".
+- **CLT, art. 131, relido:** os dias da lista do art. 473, que inclui o nascimento de filho (inciso I), e o afastamento por maternidade ou aborto (inciso II) já não contam como falta pras férias. A Lei 15.371/2026 só passa a citar a licença-paternidade no inciso II, a partir de 01/01/2027. O guia dava a entender que a proteção começava em 2027.
+- A redação nova do art. 131, II, fala em licença por paternidade, maternidade ou perda gestacional "custeadas pela Previdência Social". O passo repete a condição.
+- A pergunta do nascimento de filho separa a licença-paternidade (10 dias em 2027) da licença-maternidade (120 dias).
+- **Vírus Zika:** nem a CLT, art. 473, § 2º, nem a Lei 15.371/2026 dizem se os 20 dias somam com o aumento de 1/3. Foi pra lista do que não conseguimos conferir.

@@ -210,3 +210,8 @@ Antes de qualquer regra ainda marcada `[terceiro]` ou `[não verifiquei]` virar 
 ## Conferência de 11/12/2026
 
 - Taxa da 2ª via do RG em SP: 1,5 UFESP (Lei SP 15.266/2013, anexo). A UFESP de 2026 é R$ 38,42 (Comunicado DICAR 88/2025), então R$ 57,63 só vale até 31/12/2026. O texto passou a dizer "em 2026" e que muda em 1º/01/2027. Trocar o valor quando a UFESP de 2027 sair.
+
+## Conferência de 31/12/2026
+
+- **UFESP de 2027:** R$ 40,07 (Comunicado DICAR 89, de 17/12/2026, DOE de 18/12/2026: https://legislacao.fazenda.sp.gov.br/Paginas/Comunicado-DICAR-89-de-2026.aspx). A taxa da 2ª via do RG é de 1,5 UFESP; o guia não faz a conta, porque o arredondamento não está escrito.
+- O Poupatempo ainda mostrava R$ 57,63 e R$ 9,09 dos Correios em 31/12/2026. Reconferir em janeiro.

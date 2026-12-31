@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "O pedido é feito no Meu INSS, no site ou no app, e o primeiro pagamento tem prazo de 45 dias. O que cada aposentadoria exige pela lei e como simular.",
   resumo: "O pedido de aposentadoria é feito pelo Meu INSS, no site ou no aplicativo. Aqui está o caminho, o que cada tipo de aposentadoria exige pela lei e o que acontece depois do pedido. Quem diz se você já cumpre as regras é o simulador oficial.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-12-11",
+  conferidoEm: "2026-12-31",
   desenho: "calendario",
   tema: "inss",
   secoes: [
@@ -60,7 +60,7 @@ export const guia: GuiaSite = {
       passos: [
         { de: "Modalidades hoje no INSS", titulo: "Os tipos de aposentadoria do INSS", texto: "O INSS lista, entre outras: aposentadoria especial, por idade (rural e urbana), por idade da pessoa com deficiência, por incapacidade permanente e a aposentadoria programada." },
         { de: "Regra permanente, aposentadoria por idade", titulo: "Aposentadoria por idade", texto: "Mulher: 62 anos de idade e 15 anos de contribuição. Homem: 65 anos e 20 anos de contribuição. Pros dois existe ainda a carência, de 180 contribuições mensais. Pra mulher os dois números coincidem." },
-        { de: "Regras de transição, quem já contribuía antes de 2019", titulo: "Regras de transição: pontos e idade mínima", texto: "Pra quem já contribuía antes da reforma de 2019. Por pontos, a soma de idade e tempo de contribuição em 2026 é 93 pra mulher e 103 pra homem. Por idade mínima, em 2026 é 59 anos e 6 meses pra mulher e 64 anos e 6 meses pra homem. Esses números sobem todo 1º de janeiro: em 2027, são 94 e 104 pontos, e 60 e 65 anos. O limite é de 100 e 105 pontos, e de 62 e 65 anos." },
+        { de: "Regras de transição, quem já contribuía antes da reforma de 2019", titulo: "Regras de transição: pontos e idade mínima", texto: "Pra quem já contribuía antes da reforma de 2019 e tem 30 anos de contribuição (mulher) ou 35 (homem). Por pontos, a soma de idade e tempo de contribuição em 2027 é de 94 pra mulher e 104 pra homem. Por idade mínima, em 2027 são 60 anos pra mulher e 65 pra homem. Em 2026: 93 e 103 pontos, ou 59 anos e 6 meses e 64 anos e 6 meses. Os pontos sobem todo 1º de janeiro, até 100 e 105. A idade da mulher sobe 6 meses por ano, até 62; a do homem chega ao limite, 65, em 2027. Pro professor que comprova só tempo de magistério na educação infantil, no fundamental e no médio, são 25 anos de contribuição (mulher) ou 30 (homem), com pontos e idade também menores." },
         {
           titulo: "Regras de transição: pedágio de 50% e de 100%",
           texto: "O pedágio de 50% vale só pra quem, em 13/11/2019, já tinha mais de 28 anos (mulher) ou 33 anos (homem) de contribuição: completa 30 ou 35 anos e mais metade do tempo que faltava naquela data, sem idade mínima. O de 100% pede 57 anos (mulher) ou 60 anos (homem), 30 ou 35 anos de contribuição e um período adicional de pedágio, contado sobre o tempo que faltava em 13/11/2019.",
@@ -119,7 +119,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "Simulação não garante o direito", texto: "A própria página do INSS avisa: o resultado é só informativo. Quem decide é a análise do pedido." },
-    { titulo: "Os números da transição mudam todo ano", texto: "Pontos e idade mínima sobem todo 1º de janeiro, até o limite. Conteúdo de outro ano pode estar com número velho." },
+    { titulo: "Os números da transição mudam todo ano", texto: "Os pontos e a idade mínima da mulher ainda sobem todo 1º de janeiro, até o limite. Conteúdo de outro ano pode estar com número velho." },
     { titulo: "Carência não é a mesma coisa que tempo de contribuição", texto: "A carência é de 180 contribuições pros dois. Na aposentadoria por idade, quem já contribuía antes de 13/11/2019 precisa de 15 anos de contribuição, homem ou mulher. O homem que começou a contribuir depois dessa data precisa de 20 anos." },
     { titulo: "45 dias é o prazo de pagar, não de responder", texto: "O prazo de 45 dias da lei do INSS é pro primeiro pagamento e conta da data em que você entregou os documentos necessários, não da aprovação. Não é o prazo pra decidir se aprova." },
   ],

@@ -18,12 +18,12 @@ export const guiaFilho: Guia = {
       titulo: 'Licença-paternidade',
       tipoPrazo: 'legal',
       descricao:
-        'Hoje (até 31/12/2026): 5 dias consecutivos (CLT art. 473, III; ADCT art. 10, parágrafo 1º). A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028, 20 em 2029. Os 20 dependem de meta fiscal; se ela não for cumprida, só valem a partir do segundo ano seguinte ao do cumprimento (art. 11). Empresa Cidadã soma 15 dias, se a empresa aderiu e o empregado pedir em até 2 dias úteis depois do parto, comprovando participação em orientação sobre paternidade responsável (Lei 11.770/2008, art. 1º).',
-      fonte: 'CLT art. 473, III; ADCT art. 10 §1º; Lei 15.371/2026, art. 11; Lei 11.770/2008, art. 1º',
+        'Pra quem tem carteira, a partir de 01/01/2027 (Lei 15.371/2026): 10 dias em 2027, 15 em 2028, 20 em 2029. Os 20 dependem de meta fiscal; se ela não for cumprida, só valem a partir do segundo ano seguinte ao do cumprimento (art. 11). Até 31/12/2026: 5 dias consecutivos (CLT art. 473, III; ADCT art. 10, parágrafo 1º). Empresa Cidadã soma 15 dias, se a empresa aderiu e o empregado pedir em até 2 dias úteis depois do parto, comprovando participação em orientação sobre paternidade responsável (Lei 11.770/2008, art. 1º). A partir de 2027, doméstico, autônomo e MEI recebem o salário-paternidade direto do INSS, com pedido no Meu INSS ou no 135 (Lei 8.213/1991, art. 73-E).',
+      fonte: 'Lei 15.371/2026, arts. 8º e 11; CLT art. 473, III; ADCT art. 10 §1º; Lei 11.770/2008, art. 1º; INSS, notícia de 23/12/2026',
       url: 'https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm',
       dataNorma: '2026-03-31',
-      consultadoEm: '2026-11-29',
-      validaAte: '2026-12-31',
+      consultadoEm: '2026-12-31',
+      validaAte: '2027-12-31',
     },
     {
       id: 'registro-de-nascimento-dnv-e-certidao',

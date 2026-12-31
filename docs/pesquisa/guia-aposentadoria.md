@@ -151,3 +151,8 @@ Classificação: **legal** quanto ao prazo geral de 30+30 dias da Lei 9.784/1999
 - EC 103/2019, art. 18: quem já era filiado antes da emenda se aposenta por idade com 15 anos de contribuição, homem ou mulher. Os 20 anos do homem são do art. 19, pra quem se filiou depois de 13/11/2019. Cuidado e FAQ corrigidos.
 - Lei 8.213, art. 41-A, § 5º (redação da Lei 11.665/2008, texto riscado tirado antes de ler): o primeiro pagamento sai em até 45 dias da apresentação da documentação, não da aprovação. Cuidado corrigido.
 - EC 103, arts. 15, § 1º, e 16, § 1º: em 2027 são 94 e 104 pontos e 60 e 65 anos. Os valores de 2027 entraram ao lado dos de 2026.
+
+## Conferência de 31/12/2026
+
+- EC 103/2019, arts. 15 e 16, relidos. Os números de 2027 passaram a vir na frente: 94 e 104 pontos, ou 60 e 65 anos. Entraram no passo os 30 e 35 anos de contribuição, que a regra exige e o texto não dizia, e a ressalva do professor (art. 15, § 3º, e art. 16, § 2º).
+- O app passou a citar as regras com pedágio de 50% e de 100% (EC 103/2019, arts. 17 e 20), e o título do passo diz "antes da reforma de 2019".

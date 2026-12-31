@@ -102,3 +102,11 @@ Bloqueou: a página do Bolsa Família na Caixa (`https://www.caixa.gov.br/progra
 ## Conferência de 11/12/2026
 
 - Portaria MDS 1.232, de 30/11/2026, lida pelo Informe Bolsa Família nº 135 (07/12/2026): em dezembro de 2026 todas as famílias receberam no dia 10, qualquer que seja o final do NIS, com 180 dias pra saque. O calendário de 10, 11 e 14 da Portaria 1.221 deixou de valer pra dezembro. Passo, pressa e FAQ trocados.
+
+## Conferência de 31/12/2026
+
+- **Calendário de 2027:** Portaria MDS 1.243, de 22/12/2026, Diário Oficial de 23/12/2026, edição 241-C extra (https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766), que muda os arts. 4º e 5º da Portaria MDS 954/2023: 4 dias úteis por mês; NIS 1 e 2, 3 a 5, 6 a 8, 9 e 0. Em janeiro e fevereiro de 2027: 1, 2, 3 e de 4 a 0.
+- **Datas:** imagem oficial "Calendário de Pagamentos 2027", na notícia do MDS (https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/bolsa-familia-tera-calendario-de-pagamentos-concentrado-em-quatro-dias-uteis), lida linha por linha. As datas batem com as da Agência Brasil. Todas caem de segunda a sexta (conferido por script).
+- Saiu do `naoVerificado` o item do calendário de 2027.
+- **Contrato de safra fora da renda:** Lei 15.600, de 28/12/2026 (Diário Oficial de 29/12/2026, https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15600.htm), acrescenta o inciso IV ao art. 4º, § 1º, da Lei 14.601/2023 e o § 2º ao art. 14 da Lei 5.889/1973. Não alcança o trabalho temporário da Lei 6.019/1974. A lei não traz data de início: vale a regra geral de 45 dias da publicação (Decreto-Lei 4.657/1942, art. 1º, https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm).
+- **Contrato de safra, pra quem vale:** os arts. 1º e 2º da Lei 15.600 falam em manter o benefício de quem já recebe; o art. 3º muda a conta da renda da Lei 14.601 sem separar quem já recebe de quem vai pedir. O guia diz só o primeiro caso, e o segundo fica em "O que não conseguimos conferir".

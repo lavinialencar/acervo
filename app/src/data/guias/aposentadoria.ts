@@ -35,12 +35,12 @@ export const guiaAposentadoria: Guia = {
     },
     {
       id: 'regras-de-transicao-quem-ja-contribuia-antes-de-2019',
-      titulo: 'Regras de transição, quem já contribuía antes de 2019',
+      titulo: 'Regras de transição, quem já contribuía antes da reforma de 2019',
       tipoPrazo: 'legal',
-      descricao: 'Por pontos: 93 (mulher) ou 103 (homem) em 2026, e 94 ou 104 em 2027. Por idade mínima progressiva: 59 anos e 6 meses (mulher) ou 64 anos e 6 meses (homem) em 2026, e 60 ou 65 anos em 2027. Esses números sobem todo 1º de janeiro, até 100 e 105 pontos e até 62 e 65 anos.',
+      descricao: 'Pra quem tem 30 anos de contribuição (mulher) ou 35 (homem). Por pontos, a soma de idade e contribuição é de 94 (mulher) ou 104 (homem) em 2027; em 2026, 93 ou 103. Por idade mínima, 60 anos (mulher) ou 65 (homem) em 2027; em 2026, 59 anos e 6 meses ou 64 anos e 6 meses. Os pontos sobem todo 1º de janeiro, até 100 e 105. A idade da mulher sobe 6 meses por ano, até 62; a do homem chega ao limite, 65, em 2027. Pro professor que comprova só tempo de magistério na educação infantil, no fundamental e no médio, são 25 anos de contribuição (mulher) ou 30 (homem), com pontos e idade também menores. Há ainda as regras com pedágio de 50% e de 100%, nos arts. 17 e 20 da emenda.',
       fonte: 'EC 103/2019, arts. 15 e 16',
       url: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm',
-      consultadoEm: '2026-12-11',
+      consultadoEm: '2026-12-31',
     },
     {
       id: 'aposentadoria-por-incapacidade-permanente',

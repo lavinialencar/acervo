@@ -21,7 +21,7 @@ export const guia: GuiaSite = {
   descricao: "Carnê-leão até o último dia útil do mês seguinte e INSS até o dia 15. Cada prazo do autônomo, com a lei, e o que muda se você abrir MEI.",
   resumo: "Quem passa a receber como autônomo ganha algumas obrigações todo mês e uma por ano. Aqui estão elas, com o prazo de cada uma, e o que muda se você abrir MEI.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-12-11",
+  conferidoEm: "2026-12-31",
   desenho: "pasta",
   tema: "imposto",
   linha: {
@@ -68,18 +68,18 @@ export const guia: GuiaSite = {
       titulo: "Se você abrir MEI",
       intro: "O MEI é uma empresa, com CNPJ, no Simples Nacional. O autônomo sem CNPJ continua pessoa física. O Acervo não diz qual caminho é melhor: mostra só as regras de cada um.",
       passos: [
-        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI em 2026", texto: "Em 2026 o teto é de R$ 81.000,00 de faturamento no ano. O MEI também não pode ser titular, sócio ou administrador de outra empresa e pode ter no máximo 1 empregado. A partir de 1º de janeiro de 2027, pode ter até 2, cada um ganhando um salário mínimo ou o piso da categoria." },
+        { de: "Limite de faturamento do MEI", titulo: "Quem pode ser MEI", texto: "Em 2027, o teto é de R$ 110.000,00 de faturamento no ano, desde que o aumento entre no Orçamento federal, como mostra um passo mais abaixo. Até 31/12/2026, é de R$ 81.000,00. O MEI também não pode ser titular, sócio ou administrador de outra empresa. Ele pode ter 1 empregado até 31/12/2026 e até 2 a partir de 1º de janeiro de 2027, cada um ganhando um salário mínimo ou o piso da categoria." },
         {
           titulo: "No ano em que abre, o teto é por mês",
-          texto: "No primeiro ano, o limite é de R$ 6.750,00 por mês de atividade pra quem abriu em 2026. Pra quem abrir em 2027, a lei prevê R$ 9.166,67 por mês, com a mesma condição dos orçamentos do teto de R$ 110 mil. Mês começado conta como mês inteiro.",
+          texto: "Pra quem abre em 2027, o limite do primeiro ano é de R$ 9.166,67 por mês de atividade, com a mesma condição do Orçamento que vale pro teto de R$ 110 mil. Pra quem abriu em 2026, é de R$ 6.750,00 por mês. Mês começado conta como mês inteiro.",
           tipoPrazo: "legal",
           fonte: { ...LC238, nome: "LC 123/2006, art. 18-A, §§ 1º e 2º; LC 238/2026, arts. 2º, parágrafo único, e 3º" },
         },
         {
           titulo: "O teto sobe em 2027 e em 2028",
-          texto: "Já é lei: o teto de R$ 81.000,00 vale até 31/12/2026. Sobe pra R$ 110.000,00 em 2027 e pra R$ 140.000,00 em 2028. A própria lei condiciona a mudança a ela ser considerada nos orçamentos de 2027 a 2029.",
+          texto: "Já é lei: o teto de R$ 81.000,00 vale até 31/12/2026. Sobe pra R$ 110.000,00 em 2027 e pra R$ 140.000,00 em 2028. A própria lei condiciona a mudança a ela ser considerada nos orçamentos de 2027 a 2029. O de 2027 passou no Congresso em 17/12/2026, e não achamos a lei publicada até 31/12/2026.",
           tipoPrazo: "legal",
-          fonte: LC238,
+          fonte: { ...LC238, nome: "LC 238/2026, arts. 1º a 3º; página do Orçamento de 2027 no Congresso Nacional", consultadoEm: "2026-12-31" },
         },
         {
           titulo: "Onde abrir o MEI",

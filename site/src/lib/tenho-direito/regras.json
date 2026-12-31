@@ -1,12 +1,12 @@
 {
-  "versao": "2026-12-18",
+  "versao": "2026-12-31",
   "aviso": "Estimativa pelas regras da lei. Quem decide é o órgão do benefício, olhando o seu cadastro.",
   "salario_minimo": {
-    "centavos": 162100,
+    "centavos": 174300,
     "fonte": {
-      "nome": "Decreto 12.797/2025 (salário mínimo de 2026)",
-      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm",
-      "consultadoEm": "2026-12-18"
+      "nome": "Decreto 13.219/2026 (salário mínimo de 2027)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13219.htm",
+      "consultadoEm": "2026-12-31"
     }
   },
   "perguntas": [

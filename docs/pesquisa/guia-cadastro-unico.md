@@ -104,3 +104,9 @@ Fontes abertas:
 - Quanto tempo leva pra família entrar num programa depois do cadastro: depende de cada programa; não achei prazo do cadastro em si.
 - Os informes do Cadastro Único de 2026 (nº 86 a 103): li só os títulos na lista do MDS.
 - Endereço e horário de cada CRAS ou posto: são de cada município.
+
+## Conferência de 31/12/2026, só do passo "O que não entra na renda"
+
+- **Correção:** o guia dizia que a renda eventual ou sazonal fica fora da soma, sem a condição. O Decreto 11.016/2022, art. 5º, VI, c, diz "na forma a ser estabelecida em ato do Ministro", e a Portaria 810/2022, art. 2º, X, c, "na forma a ser estabelecida em Instrução Normativa específica".
+- A instrução normativa: não achamos. Lemos pela ementa a lista de instruções do ministério (https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/instrucoes, de março de 2023 a 17/12/2026) e abrimos a IN 1/2023 consolidada e a IN 24/2026, que tratam dos dados do CNIS.
+- **Entrou:** a indenização por rompimento de barragem também fica fora (Portaria 810, art. 2º, X, d, na redação da Portaria MDS 989/2024).

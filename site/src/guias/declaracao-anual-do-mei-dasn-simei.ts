@@ -12,10 +12,12 @@ import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-03";
 const C = "2026-12-11";
+const N = "2026-12-31"; // virada do ano: art. 38 da LC 123 com a redação que vale a partir de 01/01/2027
 const URL_CGSN = "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278";
 const CGSN = (art: string) => ({ nome: `Resolução CGSN 140/2018, ${art}`, url: URL_CGSN, consultadoEm: C, status: "lido" as const });
 const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm";
 const URL_LC123 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm";
+const MULTA_2027 = (art: string) => ({ nome: `LC 123/2006, art. 38, ${art}, na redação da LC 214/2025, art. 517`, url: URL_LC214, consultadoEm: N, status: "lido" as const });
 const LC123 = (art: string) => ({ nome: `LC 123/2006, ${art}`, url: URL_LC123, consultadoEm: D, status: "lido" as const });
 const URL_SERVICO = "https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei";
 const URL_PERGUNTAS = "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf";
@@ -35,7 +37,7 @@ export const guia: GuiaSite = {
   descricao: "Todo MEI entrega até o último dia de maio, mesmo sem faturar. Atraso: 2% ao mês, até 20%, com mínimo de R$ 50. E o que muda ao fechar ou sair do MEI.",
   resumo: "A DASN-Simei é a declaração anual do MEI, com o faturamento do ano anterior. Todo MEI entrega até o último dia de maio, mesmo que não tenha faturado nada. Entregar depois gera multa de 2% ao mês sobre os tributos declarados, até 20%, com mínimo de R$ 50. Quem fecha o MEI ou sai dele tem prazos próprios. Aqui está cada regra, com a fonte.",
   publicadoEm: D,
-  conferidoEm: C,
+  conferidoEm: N,
   desenho: "calendario",
   tema: "imposto",
   linha: {
@@ -132,13 +134,13 @@ export const guia: GuiaSite = {
           titulo: "2% por mês de atraso, até 20%, com mínimo de R$ 50",
           texto: "Entregar depois do prazo, ou não entregar, gera multa de 2% por mês ou fração de atraso, sobre os tributos informados na declaração, mesmo que todos os DAS estejam pagos. O limite é 20%, e a multa mínima do MEI é de R$ 50. A conta vai do dia seguinte ao fim do prazo até a entrega.",
           tipoPrazo: "sem_prazo",
-          fonte: LC123("art. 38, caput, I, § 1º e § 6º"),
+          fonte: { ...MULTA_2027(""), nome: "LC 123/2006, art. 38, caput, I, e §§ 1º e 6º, até 31/12/2026, e § 3º, na redação da LC 214/2025, a partir de 1º/01/2027" },
         },
         {
           titulo: "Entregar antes da fiscalização reduz a multa à metade",
-          texto: "A multa cai à metade quando a declaração atrasada é entregue antes de qualquer procedimento da fiscalização. Se a Receita intimar, cai a 75% quando a entrega é feita no prazo da intimação. A redução não vai abaixo da multa mínima.",
+          texto: "A multa cai à metade quando a declaração atrasada é entregue antes de qualquer procedimento da fiscalização. Se a Receita intimar e a entrega sair no prazo da intimação, a multa cai pra 75% do valor. Essa redução não vai abaixo da multa mínima.",
           tipoPrazo: "sem_prazo",
-          fonte: LC123("art. 38, §§ 2º, 3º e 6º"),
+          fonte: { ...MULTA_2027(""), nome: "LC 123/2006, art. 38, §§ 2º e 6º, até 31/12/2026, e §§ 2º e 3º, na redação da LC 214/2025, a partir de 1º/01/2027" },
         },
         {
           titulo: "A multa sai na hora da entrega atrasada",
@@ -147,17 +149,24 @@ export const guia: GuiaSite = {
           fonte: { ...NOTICIA, nome: "Receita Federal, notícia de 11/05/2026 sobre a DASN-Simei, e Manual da DASN-Simei, item 2.2" },
         },
         {
-          titulo: "Informação errada também tem multa",
-          texto: "Declaração com informação incorreta ou omitida dá multa de R$ 100 pra cada grupo de 10 informações.",
-          tipoPrazo: "sem_prazo",
-          fonte: LC123("art. 38, II"),
+          titulo: "Pagar a multa no prazo dá outra redução",
+          texto: "Até o vencimento da notificação, a redução é de 50% pra quem paga à vista e de 40% pra quem pede o parcelamento no mesmo prazo, segundo o manual da declaração.",
+          prazo: "até o vencimento",
+          tipoPrazo: "regulamento",
+          fonte: { nome: "Receita Federal, Manual da DASN-Simei (setembro de 2024), item 4.9", url: "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_DASN-SIMEI.pdf", consultadoEm: N, status: "lido" },
         },
         {
-          titulo: "Em 2027 o artigo muda, a multa por atraso não",
-          texto: "A reforma tributária reescreve o artigo da multa a partir de 1º de janeiro de 2027, só pro MEI. Continuam os 2% por mês, o limite de 20%, o mínimo de R$ 50 e a redução à metade ou a 75%. Sai da lei a multa de R$ 100 por grupo de 10 informações erradas, que a Resolução CGSN 140/2018 ainda traz no art. 118, II.",
+          titulo: "Informação errada: a multa de R$ 100 sai da lei em 2027",
+          texto: "Até 31/12/2026, a lei prevê multa de R$ 100 pra cada grupo de 10 informações incorretas ou omitidas na declaração. A partir de 1º de janeiro de 2027, essa multa sai da lei. A Resolução CGSN 140/2018, lida em 11/12/2026, ainda traz a multa no art. 118, II.",
+          tipoPrazo: "sem_prazo",
+          fonte: { nome: "LC 123/2006, art. 38, II, e LC 214/2025, arts. 542, XXXVI, h, e 544, III", url: URL_LC214, consultadoEm: N, status: "lido" },
+        },
+        {
+          titulo: "A multa por atraso continua a mesma em 2027",
+          texto: "A reforma tributária reescreveu o artigo da multa, que a partir de 1º de janeiro de 2027 trata só da declaração do MEI. Continuam os 2% por mês, o limite de 20%, o mínimo de R$ 50 e a redução à metade ou a 75%.",
           prazo: "1º/01/2027",
           tipoPrazo: "legal",
-          fonte: { nome: "LC 214/2025, arts. 517, 542, XXXVI, h, e 544, III (redação da LC 227/2026)", url: URL_LC214, consultadoEm: C, status: "lido" },
+          fonte: { nome: "LC 214/2025, arts. 517 e 544, III (redação da LC 227/2026)", url: URL_LC214, consultadoEm: N, status: "lido" },
         },
       ],
     },

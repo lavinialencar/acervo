@@ -4,13 +4,16 @@
 // pagamento de benefícios 2027" em PDF, as duas no gov.br/inss; Lei 8.213/1991, art. 41-A, no Planalto (citação
 // literal conferida com a cópia local); art. 33 da mesma lei, na cópia local. As datas das tabelas são as do PDF, linha por linha; o ano de cada data vem
 // da coluna do mês (o benefício de dezembro dos finais 6 a 0 cai em janeiro do ano seguinte). Nenhum valor é calculado.
+// Em 31/12/2026 entraram o Decreto 13.219/2026 (salário mínimo) e a notícia da Previdência de 09/01/2026 (portaria de 2026).
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-21";
+const N = "2026-12-31"; // salário mínimo de 2027 e nova busca pela portaria do reajuste
 const URL_NOTICIA = "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel";
 const URL_TABELA = "https://www.gov.br/inss/pt-br/calendario-de-pagamentos-do-inss-de-2027-esta-disponivel/TabeladePagamentodeBenefcios2027Corrigido.pdf";
 const URL_8213 = "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm";
 const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
+const G = (nome: string, url: string) => ({ nome, url, consultadoEm: N, status: "lido" as const });
 const NOTICIA = F("INSS, notícia \"Calendário de pagamentos do INSS de 2027 está disponível\" (08/12/2026)", URL_NOTICIA);
 const TABELA = F("INSS, Tabela de pagamento de benefícios 2027 (PDF)", URL_TABELA);
 const MEU_INSS = { nome: "Meu INSS, opção Extrato de Pagamento", url: "https://meu.inss.gov.br" };
@@ -24,7 +27,7 @@ export const guia: GuiaSite = {
   descricao: "O INSS já publicou as datas de 2027. Até um salário mínimo, o benefício de janeiro começa a cair em 25/01; acima disso, em 01/02. A tabela do seu final.",
   resumo: "O INSS publicou em 08/12/2026 as datas de pagamento de 2027. Até um salário mínimo, o benefício de janeiro cai de 25/01 a 05/02/2027; acima disso, de 01/02 a 05/02. O dia exato sai do último número do benefício antes do traço. Abaixo está a tabela de cada final, do benefício de dezembro de 2026 ao de dezembro de 2027.",
   publicadoEm: D,
-  conferidoEm: D,
+  conferidoEm: N,
   desenho: "calendario",
   tema: "inss",
   secoes: [
@@ -475,7 +478,7 @@ export const guia: GuiaSite = {
       id: "reajuste",
       curto: "Reajuste",
       nome: "Reajuste de 2027",
-      resumo: "O que a lei diz",
+      resumo: "Salário mínimo de R$ 1.743,00 e o índice",
       titulo: "O reajuste de 2027",
       passos: [
         {
@@ -485,10 +488,17 @@ export const guia: GuiaSite = {
           fonte: F("Lei 8.213/1991, arts. 33 e 41-A", URL_8213),
         },
         {
-          titulo: "Índice de 2027: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos publicados o índice de reajuste dos benefícios de 2027 nem o decreto do salário mínimo de 2027. Por isso o guia não traz percentual nem valor. Os pagamentos de cada benefício aparecem no Extrato de Pagamento do Meu INSS.",
+          titulo: "Salário mínimo de 2027: R$ 1.743,00",
+          texto: "O decreto de 23/12/2026 fixou o salário mínimo em R$ 1.743,00 por mês a partir de 1º de janeiro de 2027.",
+          prazo: "1º/01/2027",
+          tipoPrazo: "regulamento",
+          fonte: G("Decreto 13.219/2026, art. 1º", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13219.htm"),
+        },
+        {
+          titulo: "Índice de 2027: não achamos até 31/12/2026",
+          texto: "O índice de quem recebe acima do salário mínimo sai em portaria. A de 2026 foi assinada em 9 de janeiro, e os valores valeram desde o dia 1º. A de 2027 não achamos até 31/12/2026, e por isso o guia não traz o percentual.",
           tipoPrazo: "sem_prazo",
-          fonte: NOTICIA,
+          fonte: G("Ministério da Previdência Social, notícia \"Benefícios com valor acima do salário mínimo são reajustados em 3,9%\" (09/01/2026)", "https://www.gov.br/previdencia/pt-br/noticias/2026/janeiro/beneficios-com-valor-acima-do-salario-minimo-sao-reajustados-em-3-9"),
           onde: MEU_INSS,
         },
       ],
@@ -513,14 +523,14 @@ export const guia: GuiaSite = {
     { p: "Calendário do INSS janeiro 2027: quando cai?", r: "O benefício de janeiro de quem recebe até um salário mínimo cai de 25/01 a 05/02/2027, conforme o final. Acima do salário mínimo, cai de 01/02 a 05/02/2027." },
     { p: "Quando cai o pagamento do INSS 2027 do final 1?", r: "Até um salário mínimo, o final 1 é o primeiro a receber: o benefício de janeiro cai em 25/01/2027. Acima do salário mínimo, o final 1 recebe junto com o 6, e o benefício de janeiro cai em 01/02/2027." },
     { p: "O benefício de dezembro de 2026 cai quando?", r: "Até um salário mínimo, de 22/12/2026 a 08/01/2027, conforme o final. Acima do salário mínimo, de 04/01 a 08/01/2027." },
-    { p: "Quando cai o 13º do INSS em 2027?", r: "Não achamos, até 21/12/2026, ato que marque as datas do 13º do INSS de 2027. O [guia do 13º](/guias/decimo-terceiro-salario-quando-cai) traz as regras." },
-    { p: "O aposentado tem reajuste em 2027?", r: "Sim. Pela Lei 8.213/1991, os benefícios são reajustados uma vez por ano, na mesma data do reajuste do salário mínimo, pelo INPC, e o benefício que substitui o salário não pode ficar abaixo do salário mínimo. Até 21/12/2026, não achamos publicado o índice de 2027." },
+    { p: "Quando cai o 13º do INSS em 2027?", r: "Pela regra geral, o 13º do INSS sai em duas parcelas, junto com os benefícios de agosto e de novembro (Decreto 3.048/1999, art. 120). Em 2026, um decreto adiantou o pagamento pros benefícios de abril e de maio. Até 31/12/2026, não achamos decreto de antecipação pra 2027. O [guia do 13º](/guias/decimo-terceiro-salario-quando-cai) traz as regras." },
+    { p: "O aposentado tem reajuste em 2027?", r: "Sim. Pela Lei 8.213/1991, os benefícios são reajustados uma vez por ano, na mesma data do reajuste do salário mínimo, pelo INPC, e o benefício que substitui o salário não pode ficar abaixo do salário mínimo, que em 2027 é de R$ 1.743,00. O índice de quem recebe mais que isso não achamos publicado até 31/12/2026." },
   ],
   ajuda: "Se o pagamento não caiu na data da tabela, confira o Extrato de Pagamento no Meu INSS ou ligue 135. Se o INSS cortou ou suspendeu o benefício sem você entender o motivo, procure a Defensoria Pública da União ou um advogado. Este guia organiza as datas publicadas pelo INSS. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a carta de concessão e os outros documentos, e avisa o que vence.",
   naoVerificado: [
-    "O percentual do reajuste de 2027 e o valor do salário mínimo de 2027: não achamos publicados até 21/12/2026.",
-    "As datas do 13º do INSS em 2027: não achamos ato publicado até 21/12/2026.",
+    "O percentual do reajuste de 2027 de quem recebe acima do salário mínimo: não achamos a portaria publicada até 31/12/2026.",
+    "Se o 13º do INSS de 2027 vai ser antecipado: não achamos decreto até 31/12/2026. Sem ele, vale a regra geral, com os benefícios de agosto e de novembro.",
     "Se o BPC e outros benefícios pagos pelo INSS seguem exatamente esta tabela: a notícia do INSS fala em aposentados, pensionistas e beneficiários de auxílios.",
     "O que mudou entre a primeira tabela e a versão \"Corrigido\" do PDF: só lemos a versão que está no ar (a imagem da notícia traz as mesmas datas).",
   ],

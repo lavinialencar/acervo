@@ -3,13 +3,15 @@
 // docs/pesquisa/guia-reforma-tributaria-2027.md (consulta de 21/12/2026): ADCT, arts. 125 a 129, e Constituição,
 // arts. 153, 156-A e 195 (cópia do Planalto de 20/10/2026); EC 143/2026 (redação nova do art. 126 e art. 126-A do
 // ADCT, Planalto); LC 214/2025, arts. 1º, 4º, 6º, 113, 116, 118, 123, 125, 128, 133, 146 e 147 (compilado do Planalto);
-// Lei 15.588/2026, art. 40 (Planalto); notícia da Agência Senado de 09/12/2026 (PRS 76/2026);
+// Lei 15.588/2026, art. 40 (Planalto); Ato Conjunto RFB/CGIBS 29/2026 e Resolução do Senado 61/2026 (31/12/2026);
 // cartilha da Receita "CBS: o que muda no seu dia a dia a partir de janeiro" (atualizada em 16/12/2026); notícia
-// da AGU de 21/12/2026 sobre o acordo homologado no STF; notícia do Migalhas de 21/12/2026 sobre o pedido de
+// da AGU de 21/12/2026 sobre o acordo homologado no STF; Comunicado Conjunto da Receita e do Comitê Gestor do IBS de
+// 24/12/2026, com o que vale em janeiro e fevereiro (lido em 31/12/2026); notícia do Migalhas de 21/12/2026 sobre o pedido de
 // destaque (consulta de 22/12/2026). A página do STF não abriu (403). Nenhum valor é calculado pelo Acervo.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-21";
+const N = "2026-12-31"; // o ato com as alíquotas de 2027 e nova busca pelo julgamento no STF
 const URL_CF = "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm";
 const URL_EC132 = "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm";
 const URL_EC143 = "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc143.htm";
@@ -17,11 +19,14 @@ const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilad
 const URL_15588 = "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm";
 const URL_AGU = "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1";
 const URL_MIGALHAS = "https://www.migalhas.com.br/quentes/471038/apos-fachin-convocar-sessao-extraordinaria-dino-pede-destaque-em-julgamento-sobre-reforma-tributaria";
-const URL_SENADO = "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027";
+const URL_ATO29 = "https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf";
+const URL_COMUNICADO = "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs";
 const URL_CARTILHA = "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/";
 const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
 const F22 = (nome: string, url: string) => ({ nome, url, consultadoEm: "2026-12-22", status: "lido" as const });
 const CARTILHA = F("Receita Federal, cartilha \"CBS: o que muda no seu dia a dia a partir de janeiro\" (atualizada em 16/12/2026)", URL_CARTILHA);
+
+const COMUNICADO = { nome: "Receita Federal e Comitê Gestor do IBS, Comunicado Conjunto de 24/12/2026", url: URL_COMUNICADO, consultadoEm: N, status: "lido" as const };
 
 export const guia: GuiaSite = {
   slug: "reforma-tributaria-2027-o-que-muda",
@@ -30,9 +35,9 @@ export const guia: GuiaSite = {
   pergunta: "Reforma tributária em 2027: o que muda pra quem compra e trabalha",
   tituloSeo: "Reforma tributária 2027: o que muda pra quem compra",
   descricao: "Acordo no STF adiou a cobrança pra 1º de março de 2027. A CBS substitui PIS e Cofins, e o IPI vai a zero em quase tudo. Veja cesta básica, cashback e Pix.",
-  resumo: "A CBS, contribuição federal nova sobre o consumo, entra no lugar do PIS e da Cofins, e o IPI, imposto sobre produtos industrializados, vai a zero na maioria dos produtos. A Constituição marca o começo pra 2027. Em 21/12/2026, um ministro do STF homologou um acordo que leva a cobrança pra 1º de março de 2027; a decisão vale desde já, e a confirmação pelo Plenário do STF ficou pro julgamento presencial, ainda sem data. O valor do tributo vai na nota sempre que possível, a cesta básica fica sem CBS, e a família de baixa renda do Cadastro Único recebe parte de volta.",
+  resumo: "A CBS, contribuição federal nova sobre o consumo, entra no lugar do PIS e da Cofins, e o IPI, imposto sobre produtos industrializados, vai a zero na maioria dos produtos. A Constituição marca o começo pra 2027. Em 21/12/2026, um ministro do STF homologou um acordo que leva a cobrança pra 1º de março de 2027; a decisão vale desde já, e a confirmação pelo Plenário do STF ficou pro julgamento presencial, sem data que a gente tenha achado até 31/12/2026. Até 28 de fevereiro, seguem o PIS, a Cofins e o IPI. O valor do tributo vai na nota sempre que possível, a cesta básica fica sem CBS, e a família de baixa renda do Cadastro Único recebe parte de volta, das compras feitas a partir de março.",
   publicadoEm: "2026-12-22",
-  conferidoEm: D,
+  conferidoEm: N,
   desenho: "recibo",
   tema: "imposto",
   secoes: [
@@ -68,10 +73,17 @@ export const guia: GuiaSite = {
           fonte: F("AGU, notícia de 21/12/2026 sobre a homologação do acordo", URL_AGU),
         },
         {
+          titulo: "Em janeiro e fevereiro, CBS na nota é teste",
+          texto: "Até 28 de fevereiro de 2027, seguem cobrados o PIS, a Cofins, o IPI e o IOF dos seguros, pelas regras de 2026. Nesses dois meses, a CBS e o IBS vêm destacados como teste, sem cobrança, nas notas que já entraram no cronograma da Receita. Outras notas só entram em 1º de março, e a empresa do Simples que não escolheu o regime regular também. A Receita e o Comitê Gestor do IBS dizem que o começo em 1º de março é definitivo. O passo seguinte mostra o que ainda falta no STF.",
+          prazo: "1º/03/2027",
+          tipoPrazo: "regulamento",
+          fonte: { ...COMUNICADO, nome: `${COMUNICADO.nome}, e cronograma dos documentos fiscais` },
+        },
+        {
           titulo: "A confirmação do acordo foi pro Plenário presencial",
-          texto: "O referendo começou no plenário virtual do STF em 21/12/2026. No mesmo dia, o ministro Flávio Dino pediu destaque, pedido que tira o caso do plenário virtual e leva o julgamento ao Plenário presencial. Até 22/12/2026, não havia data marcada. Segundo o Migalhas, o destaque não suspende a decisão de Toffoli, que continua valendo enquanto espera o referendo.",
+          texto: "O referendo começou no plenário virtual do STF em 21/12/2026. No mesmo dia, o ministro Flávio Dino pediu destaque, pedido que tira o caso do plenário virtual e leva o julgamento ao Plenário presencial. Até 31/12/2026, não achamos data marcada. Segundo o Migalhas, o destaque não suspende a decisão de Toffoli, que continua valendo enquanto espera o referendo.",
           tipoPrazo: "sem_prazo",
-          fonte: F22("Migalhas, notícia de 21/12/2026 sobre o pedido de destaque", URL_MIGALHAS),
+          fonte: { ...F22("Migalhas, notícia de 21/12/2026 sobre o pedido de destaque", URL_MIGALHAS), consultadoEm: N },
         },
       ],
     },
@@ -85,9 +97,9 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "CBS de 10,4% em 2027",
-          texto: "O Senado aprovou em 09/12/2026 a alíquota de referência da CBS pra 2027, de 10,5% (alíquota é o percentual do tributo). Em 2027 e 2028, a CBS fica 0,1 ponto abaixo da alíquota de referência pra abrir espaço pro IBS, e por isso a alíquota padrão em 2027 é de 10,4%. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte.",
+          texto: "A alíquota de referência da CBS em 2027 é de 10,5%, fixada pelo Senado na Resolução 61/2026 (alíquota é o percentual do tributo). A que se aplica é 0,1 ponto menor, ou 10,4%, enquanto uma lei específica não fixar outra. Os combustíveis seguem regra própria. Muitos produtos e serviços pagam menos ou nada, como mostra a seção seguinte, e a cobrança só começa em 1º de março.",
           tipoPrazo: "sem_prazo",
-          fonte: F("Agência Senado, notícia de 09/12/2026 sobre a alíquota de referência da CBS", URL_SENADO),
+          fonte: { nome: "Ato Conjunto RFB/CGIBS 29/2026, arts. 2º e 3º, que cita a Resolução do Senado 61/2026; os 10,4% por extenso estão no Comunicado Conjunto de 24/12/2026", url: URL_ATO29, consultadoEm: N, status: "lido" },
         },
         {
           titulo: "Preço continua definido por quem vende",
@@ -159,9 +171,16 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Quanto volta",
-          texto: "Volta 100% da CBS no botijão de gás de até 13 kg e nas contas de luz, água, esgoto, gás canalizado e telecomunicações, e 20% da CBS nas demais compras. A devolução da CBS conta o consumo desde janeiro de 2027; a do IBS, desde janeiro de 2029. Até 21/12/2026, não achamos se o acordo no STF muda essa data da CBS.",
+          texto: "Volta 100% da CBS no botijão de gás de até 13 kg e nas contas de luz, água, esgoto, gás canalizado e telecomunicações, e 20% da CBS nas demais compras. Pela lei, a devolução da CBS conta o consumo desde janeiro de 2027, e a do IBS, desde janeiro de 2029. O passo seguinte mostra a data da CBS com o acordo no STF.",
           tipoPrazo: "sem_prazo",
           fonte: F("Lei Complementar 214/2025, arts. 118 e 123", URL_LC214),
+        },
+        {
+          titulo: "Vale pras compras a partir de março de 2027",
+          texto: "Com o acordo no STF, a devolução da CBS vale pras compras e pros serviços feitos a partir de março de 2027, segundo a Receita e o Comitê Gestor do IBS.",
+          prazo: "março de 2027",
+          tipoPrazo: "regulamento",
+          fonte: COMUNICADO,
         },
         {
           titulo: "Como chega: desconto na conta ou depósito",
@@ -246,16 +265,15 @@ export const guia: GuiaSite = {
   ],
   faq: [
     { p: "O que muda com a reforma tributária em 2027?", r: "Com o acordo homologado por um ministro do STF, que vale enquanto o Plenário não julga a confirmação, a cobrança começa em 1º de março de 2027. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero na maioria dos produtos, o IBS fica em 0,1% e o Imposto Seletivo passa a ser cobrado de produtos como carro, cigarro e bebida alcoólica. O valor do tributo vai na nota sempre que possível." },
-    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "Os 10,5% são a alíquota de referência aprovada no Senado, e a padrão da CBS em 2027 fica em 10,4%. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero, com exceções, e muitos produtos e serviços pagam menos ou nada. O preço continua definido por quem vende, e o efeito muda de produto pra produto." },
+    { p: "Tudo vai ficar 10,5% mais caro em 2027?", r: "Os 10,5% não são um aumento de preço: são a alíquota de referência da CBS, fixada pelo Senado. A que se aplica em 2027 é de 10,4%, com cobrança a partir de 1º de março, e o IBS soma mais 0,1%. A CBS entra no lugar do PIS e da Cofins, o IPI vai a zero, com exceções, e muitos produtos e serviços pagam menos ou nada. O preço continua definido por quem vende, e o efeito muda de produto pra produto." },
   ],
   ajuda: "Pra dúvida sobre a devolução, procure os canais da Receita Federal; pra inscrição, o guia do Cadastro Único mostra onde ir. Este guia organiza o que a Constituição, a Lei Complementar 214/2025 e a Receita dizem. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
   naoVerificado: [
-    "A data em que o Plenário presencial do STF julga a confirmação do acordo de 1º de março de 2027: até 22/12/2026, não estava marcada. A página do STF não abriu pra nós; a homologação está na notícia da AGU, e o pedido de destaque, na do Migalhas.",
-    "Se a devolução da CBS e o desconto na fatura continuam contando desde janeiro de 2027 com o acordo: a cartilha da Receita, de 16/12/2026, é anterior a ele.",
+    "A data em que o Plenário presencial do STF julga a confirmação do acordo de 1º de março de 2027: até 31/12/2026, não achamos data marcada. A página do STF não abriu pra nós; a homologação está na notícia da AGU, e o pedido de destaque, na do Migalhas.",
+    "O texto do acordo homologado no STF: não lemos; o que ele muda vem da notícia da AGU e do Comunicado Conjunto da Receita e do Comitê Gestor do IBS.",
     "Os artigos da Lei Complementar 214/2025 depois do art. 255 (Imposto Seletivo, regras de 2026 e 2027, vigência) não abriram inteiros na página do Planalto; nesses pontos seguimos a cartilha da Receita, que cita os artigos.",
     "A lista inteira da Cesta Básica Nacional (Anexo I) e as listas de remédios com alíquota zero: não lemos item por item.",
-    "A promulgação da resolução do Senado com os 10,5%: a notícia de 09/12/2026 diz que o texto seguia pra promulgação, e a cartilha da Receita, de 16/12/2026, já cita a Resolução do Senado 61/2026; não lemos a resolução.",
     "As alíquotas do Imposto Seletivo em 2027, nos anexos da Lei 15.588/2026: não lemos item por item.",
     "O limite de R$ 37 por conta no desconto da fatura, que a cartilha da Receita cita pelas regras provisórias (Decreto 12.955/2026, arts. 494 e 495, e comunicado da Receita de 14/12/2026): não lemos essas normas.",
     "Os prazos de pagamento da CBS pelas empresas: não lemos o ato da Receita e do Comitê Gestor do IBS.",

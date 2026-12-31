@@ -18,7 +18,7 @@ export const guia: GuiaSite = {
   descricao: "Registro grátis em até 15 dias, ou 3 meses longe do cartório, e o bebê no plano de saúde em 30. Ponha a data do nascimento e veja o dia de cada prazo.",
   resumo: "Nas primeiras semanas do bebê, poucos prazos têm data na lei: o registro no cartório e a inclusão no plano de saúde. Aqui estão eles, com o que é só recomendação e o que é benefício.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "berco",
   tema: "bebe",
   linha: {
@@ -91,7 +91,7 @@ export const guia: GuiaSite = {
       nome: "Licenças e benefícios",
       resumo: "Maternidade, paternidade, salário-família",
       titulo: "Licenças e benefícios",
-      intro: "Duas destas regras estão em mudança ou com informação desencontrada entre páginas oficiais. Por isso aparecem como orientação: confira antes de decidir.",
+      intro: "A licença-paternidade sobe a partir de 2027, e uma página do gov.br sobre o salário-maternidade está desatualizada.",
       passos: [
         {
           de: "Licença e salário-maternidade",
@@ -101,8 +101,8 @@ export const guia: GuiaSite = {
         },
         {
           de: "Licença-paternidade",
-          titulo: "Licença-paternidade: 5 dias até o fim de 2026",
-          texto: "Até 31/12/2026 são 5 dias seguidos. A partir de 01/01/2027, pela Lei 15.371/2026: 10 dias em 2027, 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias, pedidos em até 2 dias úteis depois do parto. O guia da licença-paternidade tem o resto da lei nova.",
+          titulo: "Licença-paternidade: 10 dias a partir de 2027",
+          texto: "Pra quem tem carteira, são 10 dias a partir de 1º/01/2027 (Lei 15.371/2026), 15 em 2028 e 20 em 2029 (os 20 dependem de meta fiscal). Até 31/12/2026, são 5 dias seguidos. Na empresa que aderiu ao Empresa Cidadã, somam-se 15 dias pra quem pede em até 2 dias úteis depois do parto e comprova orientação sobre paternidade responsável. A partir de 2027, doméstico, autônomo e MEI recebem o salário-paternidade direto do INSS. O guia da licença-paternidade tem o resto da lei nova.",
         },
         {
           de: "Salário-família",
@@ -131,7 +131,7 @@ export const guia: GuiaSite = {
   },
   cuidados: [
     { titulo: "O plano só aceita sem carência se tiver obstetrícia", texto: "A regra dos 30 dias vale pra plano que já tem cobertura de parto. Confira o contrato antes de contar com ela." },
-    { titulo: "Licença-paternidade muda em 2027", texto: "Até 31/12/2026 são 5 dias. A lei nova começa em 01/01/2027 e já traz os dias de cada ano. O que ainda depende de regulamento é o pagamento do salário-paternidade e o reembolso à empresa: confirme com a empresa ou o INSS perto da data." },
+    { titulo: "Licença-paternidade muda em 2027", texto: "Pra quem tem carteira, são 5 dias até 31/12/2026 e 10 a partir de 1º/01/2027. Pela regra geral, a empresa paga esses dias. O doméstico, o intermitente, o empregado de MEI, quem tem jornada parcial e ganha abaixo do limite mínimo de contribuição e os outros segurados pedem o salário-paternidade no Meu INSS ou no telefone 135." },
     { titulo: "Carência do salário-maternidade: a página do gov.br está atrasada", texto: "Desde 5/4/2024 o INSS não exige carência de nenhuma segurada, depois da decisão do STF. A página de serviço do gov.br ainda cita 10 meses pra algumas." },
     { titulo: "Registro e primeira via não se pagam", texto: "A lei garante a gratuidade do registro de nascimento e da primeira via da certidão." },
   ],

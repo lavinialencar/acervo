@@ -5,11 +5,14 @@
 // (arts. 21 e 28), todas no texto compilado do Planalto, sem o riscado; notícias da Receita Federal de 29/09, 16/11 e
 // 24/11/2026; notícia do Portal do Simples Nacional de 18/12/2026; Roteiro da Opção pelo Simples Nacional para 2027
 // e Perguntas e Respostas MEI, do Comitê Gestor; Manual do PGMEI da Receita. Onde a LC 123 compilada ainda mostra a
-// regra de 2026, a de 2027 vem da lei que altera. Nenhum valor é calculado: o DAS de 2027 não tem total, porque a
-// parte do INSS segue o salário mínimo de 2027, cujo decreto não achamos em 21/12/2026.
+// regra de 2026, a de 2027 vem da lei que altera. Nenhum valor é calculado: o total do DAS de 2027 é o da
+// Agência Sebrae (24/12/2026), dito como dela, porque a Receita ainda não publicou os valores do ano. Em 31/12/2026 entraram o Decreto 13.219/2026 (salário mínimo de
+// 2027), a página do Orçamento de 2027 no Congresso, a notícia do Portal do Simples Nacional de 02/01/2026, a Resolução
+// CGSN 200/2026 (Diário Oficial de 29/12/2026) e a notícia da Receita de 30/12/2026: CBS e IBS no DAS só em março.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-21";
+const N = "2026-12-31"; // o que saiu no fim de dezembro: salário mínimo de 2027 e andamento do Orçamento
 const URL_LC238 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm";
 const URL_LC123 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm";
 const URL_LC214 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm";
@@ -21,7 +24,11 @@ const URL_VOLTA = "https://www8.receita.fazenda.gov.br/SimplesNacional/Noticias/
 const URL_ROTEIRO = "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Roteiro%20da%20op%C3%A7%C3%A3o%20pelo%20Simles%20Nacional%20para%20o%20ano%20de%202027.pdf";
 const URL_PERGUNTAS = "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf";
 const URL_PGMEI = "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/setembro/cartao-de-credito-e-uma-nova-opcao-de-pagamento-do-das-para-o-mei/manual_pgmei_2018.pdf";
+const URL_CGSN200 = "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-200-de-28-de-dezembro-de-2026-753087811";
+const URL_MARCO = "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/simples-nacional-mudancas-na-tributacao-decorrentes-da-reforma-tributaria-ficam-para-marco-de-2027";
 const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
+const URL_SEBRAE = "https://agenciasebrae.com.br/economia-e-politica/contribuicao-previdenciaria-do-mei-sera-de-r-8715-em-2027/";
+const G = (nome: string, url: string) => ({ nome, url, consultadoEm: N, status: "lido" as const });
 const LC238 = (art: string) => F(`LC 238/2026, ${art}`, URL_LC238);
 const LC123 = (art: string) => F(`LC 123/2006, ${art}`, URL_LC123);
 const LC214 = (art: string) => F(`LC 214/2025, ${art}`, URL_LC214);
@@ -41,9 +48,9 @@ export const guia: GuiaSite = {
   pergunta: "MEI 2027: o que muda no limite, no DAS e no Simples Nacional",
   tituloSeo: "MEI 2027: limite de R$ 110 mil, DAS e o que muda",
   descricao: "O limite do MEI sobe pra R$ 110 mil em 2027 e ele pode ter até 2 empregados. O que entra no DAS, o perdão das dívidas e os prazos do Simples Nacional.",
-  resumo: "Em 2027 o limite do MEI sobe de R$ 81 mil pra R$ 110 mil por ano, e o MEI pode ter até 2 empregados. O DAS, a guia mensal do MEI, passa a ter uma parte de CBS e IBS, os tributos novos da reforma tributária. O valor total do DAS de 2027 depende do salário mínimo de 2027, que não achamos publicado até 21/12/2026. As dívidas de INSS do MEI vencidas até 13/10/2026 são perdoadas, com uma condição. No Simples Nacional, o teto continua em R$ 4,8 milhões por ano, e a CBS e o IBS também entram no DAS das empresas.",
+  resumo: "Em 2027 o limite do MEI sobe de R$ 81 mil pra R$ 110 mil por ano, aumento que a lei condiciona ao Orçamento, e o MEI pode ter até 2 empregados. No DAS, a guia mensal do MEI, a parte do INSS segue o salário mínimo, que em 2027 é de R$ 1.743,00. A CBS e o IBS, os tributos novos da reforma tributária, só entram na guia a partir de 1º de março, no MEI e no Simples Nacional. As dívidas de INSS do MEI vencidas até 13/10/2026 são perdoadas, com uma condição. O teto do Simples Nacional continua em R$ 4,8 milhões por ano.",
   publicadoEm: D,
-  conferidoEm: D,
+  conferidoEm: N,
   desenho: "calendario",
   tema: "imposto",
   linha: {
@@ -51,9 +58,10 @@ export const guia: GuiaSite = {
     resumo: "As datas de 2027",
     nota: "As datas são as da lei, do Comitê Gestor do Simples Nacional e da Receita Federal. Quando o dia 20 não tem expediente bancário, o DAS vence no dia útil seguinte.",
     marcos: [
-      { quando: "1º de janeiro", titulo: "Limite de R$ 110 mil, até 2 empregados, CBS e IBS no DAS e perdão das dívidas", tipoPrazo: "legal", ancora: "limite" },
+      { quando: "1º de janeiro", titulo: "Limite de R$ 110 mil, até 2 empregados e perdão das dívidas", tipoPrazo: "legal", ancora: "limite" },
       { quando: "Até 29 de janeiro", titulo: "Pedido pra ser MEI (Simei) e, de 4 a 29, pedido de volta de quem passou mais de 20% do teto em 2026", tipoPrazo: "regulamento", ancora: "volta" },
       { quando: "Todo dia 20", titulo: "Vence o DAS do mês anterior", tipoPrazo: "regulamento", ancora: "das" },
+      { quando: "1º de março", titulo: "Começa a cobrança da CBS e do IBS no DAS", tipoPrazo: "regulamento", ancora: "das" },
       { quando: "Até 31 de março", titulo: "Defis de 2026, a declaração anual das empresas do Simples", tipoPrazo: "regulamento", ancora: "simples" },
       { quando: "Março", titulo: "Escolha de pagar a CBS e o IBS fora do DAS (regime regular), pro segundo semestre", tipoPrazo: "legal", ancora: "simples" },
       { quando: "Até 31 de maio", titulo: "Declaração anual do MEI, a DASN-Simei de 2026", tipoPrazo: "regulamento", ancora: "volta" },
@@ -95,6 +103,12 @@ export const guia: GuiaSite = {
           texto: "A mesma lei diz que o aumento do limite depende de a perda de arrecadação constar no Orçamento federal de 2027 a 2029.",
           tipoPrazo: "legal",
           fonte: LC238("art. 3º"),
+        },
+        {
+          titulo: "O Orçamento de 2027 passou no Congresso",
+          texto: "O Congresso aprovou o projeto do Orçamento de 2027 em 17/12/2026, e ele foi pra sanção do presidente em 22/12/2026. Não achamos a lei publicada até 31/12/2026.",
+          tipoPrazo: "sem_prazo",
+          fonte: G("Congresso Nacional, página do Orçamento da União de 2027 (PLN 24/2026)", "https://www.congressonacional.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027"),
         },
         {
           titulo: "A Receita já usa os R$ 110 mil em janeiro",
@@ -174,19 +188,42 @@ export const guia: GuiaSite = {
       id: "das",
       curto: "DAS",
       nome: "DAS do MEI em 2027",
-      resumo: "Total depende do mínimo de 2027",
+      resumo: "INSS, ICMS, ISS, CBS e IBS numa guia só",
       titulo: "O DAS do MEI em 2027",
-      intro: "O DAS do MEI é a guia mensal de valor fixo. Em 2026, ele junta o INSS e, pra quem é contribuinte, o ICMS, imposto do estado, e o ISS, imposto do município. Em 2027 entram a CBS (Contribuição Social sobre Bens e Serviços) e o IBS (Imposto sobre Bens e Serviços), os tributos da reforma tributária.",
+      intro: "O DAS do MEI é a guia mensal de valor fixo. Ele junta o INSS e, pra quem é contribuinte, o ICMS, imposto do estado, e o ISS, imposto do município. A partir de março de 2027, entram a CBS (Contribuição Social sobre Bens e Serviços) e o IBS (Imposto sobre Bens e Serviços), os tributos da reforma tributária.",
       passos: [
         {
           titulo: "A parte do INSS segue o salário mínimo",
-          texto: "A contribuição do MEI ao INSS é de 5% sobre o limite mínimo do salário de contribuição, que a lei liga ao salário mínimo. Não achamos o decreto do salário mínimo de 2027 publicado até 21/12/2026, e por isso o guia não traz o valor do DAS de 2027.",
+          texto: "A contribuição do MEI ao INSS é de 5% sobre o limite mínimo do salário de contribuição, que a lei liga ao salário mínimo.",
           tipoPrazo: "legal",
           fonte: F("Lei 8.212/1991, arts. 21, § 2º, II, \"a\", e 28, § 3º", URL_8212),
         },
         {
-          titulo: "CBS e IBS entram no DAS em 1º de janeiro",
-          texto: "A partir de 2027, a lei passa a listar no DAS do MEI valores fixos de ICMS, ISS, CBS e IBS, numa tabela anexa à Lei do Simples. Os valores são os mesmos em 2027 e 2028, mudam a cada ano de 2029 a 2032 e, a partir de 2033, ficam só a CBS e o IBS. Em 2027 e 2028, são estes:",
+          titulo: "Salário mínimo de 2027: R$ 1.743,00",
+          texto: "O decreto de 23/12/2026 fixou o salário mínimo em R$ 1.743,00 por mês a partir de 1º de janeiro de 2027.",
+          prazo: "1º/01/2027",
+          tipoPrazo: "regulamento",
+          fonte: G("Decreto 13.219/2026, art. 1º", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13219.htm"),
+        },
+        {
+          titulo: "Valor do DAS de 2027: o que o Sebrae publicou",
+          texto: "Até 31/12/2026, não achamos os valores publicados pela Receita; os de 2026 saíram em 2 de janeiro. O Sebrae publicou os da guia de janeiro, que vence em fevereiro, com R$ 87,15 de INSS, ou R$ 209,16 no caso do MEI caminhoneiro. A guia que vence em 20 de janeiro é a de dezembro, ainda com o salário mínimo de 2026.",
+          tabela: {
+            colunas: ["Atividade", "Guia de janeiro de 2027"],
+            linhas: [
+              ["Comércio e indústria", "R$ 88,15"],
+              ["Serviços", "R$ 92,15"],
+              ["Comércio e serviços", "R$ 93,15"],
+              ["MEI caminhoneiro", "De R$ 209,16 a R$ 215,16"],
+            ],
+          },
+          tipoPrazo: "sem_prazo",
+          fonte: { nome: "Agência Sebrae de Notícias, 24/12/2026 (o Sebrae não é a Receita)", url: URL_SEBRAE, consultadoEm: N, status: "orientacao" as const },
+          onde: PORTAL,
+        },
+        {
+          titulo: "CBS e IBS no DAS: os valores da lei",
+          texto: "A lei da reforma põe no DAS do MEI valores fixos de ICMS, ISS, CBS e IBS, numa tabela anexa à Lei do Simples. Eles são os mesmos em 2027 e 2028, mudam a cada ano de 2029 a 2032 e, a partir de 2033, ficam só a CBS e o IBS. A lei marca o começo em 1º de janeiro de 2027, mas a cobrança da CBS e do IBS foi adiada, como mostra o passo seguinte. Em 2027 e 2028, são estes:",
           tabela: {
             colunas: ["Parte do DAS", "2027 e 2028"],
             linhas: [
@@ -196,9 +233,15 @@ export const guia: GuiaSite = {
               ["IBS", "R$ 0,006"],
             ],
           },
-          prazo: "1º/01/2027",
           tipoPrazo: "legal",
           fonte: LC214("arts. 517, 520, 542 e 544, e Anexo XXIII (Anexo VII da LC 123/2006)"),
+        },
+        {
+          titulo: "Em janeiro e fevereiro, o DAS segue sem CBS e IBS",
+          texto: "O Comitê Gestor do Simples Nacional suspendeu a CBS e o IBS no Simples, com a tabela do MEI, de 1º de janeiro a 28 de fevereiro de 2027. Nesses dois meses, não há CBS nem IBS no DAS. A resolução cumpre o acordo homologado no STF em 21/12/2026, que marca a cobrança pra 1º de março e ainda depende de confirmação do Plenário.",
+          prazo: "1º/03/2027",
+          tipoPrazo: "regulamento",
+          fonte: G("Resolução CGSN 200/2026, art. 1º, § 1º, I e III, no Diário Oficial de 29/12/2026", URL_CGSN200),
         },
         {
           titulo: "Vence todo dia 20, mesmo sem faturamento",
@@ -273,16 +316,22 @@ export const guia: GuiaSite = {
       id: "simples",
       curto: "Simples",
       nome: "Simples Nacional em 2027",
-      resumo: "Teto de R$ 4,8 milhões, CBS e IBS no DAS",
+      resumo: "Teto de R$ 4,8 milhões, CBS e IBS em março",
       titulo: "Simples Nacional em 2027",
-      intro: "As empresas do Simples Nacional continuam pagando os tributos numa guia só, o DAS. Em 2027, a CBS e o IBS entram nessa guia, e algumas datas mudam.",
+      intro: "As empresas do Simples Nacional continuam pagando os tributos numa guia só, o DAS. A CBS e o IBS entram nessa guia a partir de março de 2027, e algumas datas mudam.",
       passos: [
         {
           titulo: "CBS e IBS dentro do DAS",
-          texto: "A partir de 1º de janeiro de 2027, a CBS e o IBS fazem parte dos tributos pagos no Simples. Se a empresa não escolher o regime regular, eles são calculados e pagos dentro do DAS, como os outros tributos do Simples.",
-          prazo: "1º/01/2027",
+          texto: "Pela lei da reforma, a CBS e o IBS passam a fazer parte dos tributos pagos no Simples em 2027. Se a empresa não escolher o regime regular, eles são calculados e pagos dentro do DAS, como os outros tributos do Simples.",
           tipoPrazo: "legal",
           fonte: LC214("art. 517, que dá nova redação ao art. 13, IX, X e § 9º, da LC 123/2006 (redação da LC 227/2026), e art. 544, III"),
+        },
+        {
+          titulo: "Janeiro e fevereiro seguem as tabelas de 2026",
+          texto: "Segundo a Receita, as empresas do Simples calculam e pagam janeiro e fevereiro de 2027 pelas tabelas de 2026. Entre o que fica pra março estão a CBS, o IBS, o crédito desses tributos e a regra que amplia o que conta como receita bruta (o faturamento). Não foram adiados o fim do regime de caixa (calcular o imposto só sobre o que já foi recebido), a opção pelo Simples feita em 2026 e o limite de R$ 3,6 milhões pra pagar ICMS e ISS no Simples. Quem escolheu em 2026 pagar a CBS e o IBS fora do DAS, no regime regular, não precisa escolher de novo: vale a partir de 1º de março.",
+          prazo: "1º/03/2027",
+          tipoPrazo: "regulamento",
+          fonte: G("Receita Federal, notícia de 30/12/2026 sobre a Resolução CGSN 200/2026", URL_MARCO),
         },
         {
           titulo: "Regime regular da CBS e do IBS: escolha em março e setembro",
@@ -312,9 +361,9 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Acima de R$ 3,6 milhões, ICMS, ISS e IBS fora do Simples",
-          texto: "Acima de R$ 3.600.000,00 de faturamento no ano, o ICMS, o ISS e, a partir de 2027, o IBS deixam de ser pagos no Simples. A mudança segue as regras de quando a empresa passa do teto do Simples, e o Comitê Gestor regula como ela é feita.",
+          texto: "Acima de R$ 3.600.000,00 de faturamento no ano, o ICMS, o ISS e, a partir de março de 2027, o IBS deixam de ser pagos no Simples. A mudança segue as regras de quando a empresa passa do teto do Simples, e o Comitê Gestor regula como ela é feita.",
           tipoPrazo: "legal",
-          fonte: LC214("art. 517, que dá nova redação aos arts. 13-A e 31, § 3º, da LC 123/2006, e art. 544, III"),
+          fonte: LC214("art. 517, que dá nova redação aos arts. 13-A e 31, § 3º, da LC 123/2006, e art. 544, III, com a data de março da Resolução CGSN 200/2026, art. 1º"),
         },
         {
           titulo: "Entrar no Simples: agora é em setembro",
@@ -376,21 +425,22 @@ export const guia: GuiaSite = {
     { titulo: "ICMS e ISS antigos não foram perdoados", texto: "O perdão é só da parte do INSS. O ICMS e o ISS em aberto continuam devidos ao estado e ao município." },
   ],
   faq: [
-    { p: "O limite do MEI 2027 foi aprovado?", r: "Foi. A Lei Complementar 238/2026, publicada em 21/10/2026, põe o limite de 2027 em R$ 110 mil. A lei condiciona o aumento ao Orçamento de 2027 a 2029, e a Receita Federal já adaptou os sistemas ao limite novo pra janeiro de 2027." },
-    { p: "Qual o valor do DAS MEI 2027?", r: "Ainda não dá pra saber o total: a parte do INSS segue o salário mínimo, e não achamos o decreto do mínimo de 2027 publicado até 21/12/2026. As partes fixas de ICMS, ISS, CBS e IBS estão na tabela deste guia." },
+    { p: "O limite do MEI 2027 foi aprovado?", r: "Foi. A Lei Complementar 238/2026, publicada em 21/10/2026, põe o limite de 2027 em R$ 110 mil. A lei condiciona o aumento ao Orçamento de 2027 a 2029, e a Receita Federal já adaptou os sistemas ao limite novo pra janeiro de 2027. O Congresso aprovou o Orçamento de 2027 em 17/12/2026, e não achamos a lei publicada até 31/12/2026." },
+    { p: "Qual o valor do DAS MEI 2027?", r: "Segundo o Sebrae, a guia de janeiro, que vence em fevereiro, é de R$ 88,15 no comércio e na indústria, R$ 92,15 nos serviços e R$ 93,15 pra quem faz os dois. A do MEI caminhoneiro fica entre R$ 209,16 e R$ 215,16. Não achamos os valores publicados pela Receita até 31/12/2026. A CBS e o IBS só entram na guia de março, que vence em abril." },
     { p: "Qual o limite do MEI 2027 por mês?", r: "O limite é por ano: R$ 110 mil em 2027. A conta por mês, de R$ 9.166,67, vale só pra quem abre o MEI em 2027: multiplica pelos meses entre a abertura e dezembro, e mês começado conta inteiro." },
     { p: "Como funciona o reenquadramento do MEI em 2027?", r: "Quem comunicou em 2026 que passou do teto de R$ 81 mil pode voltar a ser MEI em janeiro, se faturou até R$ 110 mil. Até R$ 97.200,00, a volta é automática em 1º/01/2027. Entre R$ 97.200,01 e R$ 110 mil, o pedido é de 4 a 29/01/2027, no Portal do Simples Nacional." },
     { p: "Qual o limite do MEI caminhoneiro em 2027?", r: "R$ 251.600 por ano. É uma regra própria do MEI transportador autônomo de cargas, e a Lei Complementar 238/2026 não mudou esse limite." },
-    { p: "O Simples Nacional vai acabar em 2027?", r: "Não. Pela lei da [reforma tributária](/guias/reforma-tributaria-2027-o-que-muda), quem é do Simples ou MEI segue as regras desses regimes. A CBS e o IBS entram no DAS, ou são pagos fora dele, se a empresa escolher o regime regular." },
+    { p: "O Simples Nacional vai acabar em 2027?", r: "Não. Pela lei da [reforma tributária](/guias/reforma-tributaria-2027-o-que-muda), quem é do Simples ou MEI segue as regras desses regimes. A partir de março, a CBS e o IBS entram no DAS, ou são pagos fora dele, se a empresa escolher o regime regular." },
     { p: "Até quando entregar a declaração anual do MEI de 2026?", r: "Até 31/05/2027, com o faturamento de 2026. O passo a passo está no [guia da declaração anual do MEI](/guias/declaracao-anual-do-mei-dasn-simei)." },
     { p: "Qual o prazo pra optar pelo Simples Nacional em 2027?", r: "Pra empresa que já existia entrar no Simples em 2027, o pedido foi de 01/09 a 15/10/2026 e já passou. Daqui pra frente, a empresa que já existe pede em setembro, até o último dia útil, pro ano seguinte: pra 2028, em setembro de 2027. Empresa nova pede na abertura do CNPJ. A opção pelo Simei, pra ser MEI em 2027, continua em janeiro, até 29/01/2027." },
-    { p: "Qual o teto do Simples Nacional em 2027?", r: "R$ 4,8 milhões por ano, como antes. Acima de R$ 3,6 milhões, o ICMS, o ISS e, a partir de 2027, o IBS deixam de ser pagos no Simples, pelas regras de quando a empresa passa do teto." },
+    { p: "Qual o teto do Simples Nacional em 2027?", r: "R$ 4,8 milhões por ano, como antes. Acima de R$ 3,6 milhões, o ICMS, o ISS e, a partir de março de 2027, o IBS deixam de ser pagos no Simples, pelas regras de quando a empresa passa do teto." },
   ],
   ajuda: "Pra dúvida sobre a situação da sua empresa, o atendimento é da Receita Federal (e-CAC e unidades de atendimento) e, pra dívida ativa, da PGFN, pelo Portal Regularize. Um contador ajuda a entender o caso de cada empresa. Se houver ação na Justiça sobre as dívidas, um advogado ou a Defensoria Pública da União orientam sobre a desistência. Este guia organiza as regras publicadas. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, os comprovantes do DAS e as declarações do MEI, e avisa o que vence.",
   naoVerificado: [
-    "A Lei Orçamentária de 2027 com a perda de arrecadação do novo limite do MEI, condição da LC 238/2026: não lemos o texto até 21/12/2026.",
-    "O salário mínimo de 2027 e, com ele, o valor total do DAS do MEI de 2027: não achamos o decreto publicado até 21/12/2026.",
+    "A Lei Orçamentária de 2027 com a perda de arrecadação do novo limite do MEI, condição da LC 238/2026: o Congresso aprovou o projeto em 17/12/2026, e não achamos a lei publicada até 31/12/2026.",
+    "O valor oficial do DAS do MEI de 2027: não achamos publicado pela Receita até 31/12/2026. O deste guia é o do Sebrae.",
+    "A data em que o Plenário do STF confirma, ou não, o acordo que levou a CBS e o IBS pra 1º de março de 2027: não achamos até 31/12/2026.",
     "Como o Comitê Gestor aplica em 2027 cada parcela fixa de ICMS, ISS, CBS e IBS conforme a atividade do MEI: a Resolução CGSN 190/2026 não abriu.",
     "A Portaria Conjunta RFB/PGFN 740/2026 e as Resoluções CGSN 194, 196 e 198/2026: não lidas no texto; o guia usa o que a Receita e o Portal do Simples Nacional dizem delas.",
     "A Resolução CGSN 140/2018 compilada, que marca o dia 20 do DAS: não abriu em 21/12/2026; o guia usa o Manual do PGMEI.",

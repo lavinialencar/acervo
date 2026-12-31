@@ -3,13 +3,15 @@
 // docs/pesquisa/guia-ipva-2027.md (consulta de 21/12/2026). Parte nacional: Constituição, art. 155, III e § 6º, e
 // art. 158, III (cópia local do compilado do Planalto); Emenda Constitucional 137/2025 (Planalto); CTB, arts. 131,
 // § 2º, 134, 230, V, e 256 (cópia local do compilado); Súmula 585 do STJ (Arquivo Cidadão do STJ). Parte estadual:
-// o ato ou a notícia oficial de cada estado, lido na página oficial em 21/12/2026. Número que só aparece em site de
-// terceiro ficou de fora. Situação em 21/12/2026: 16 estados publicaram, 2 em parte (PA e RN, sem as datas),
-// 7 não achamos (AL, AM, MT, PE, RO, RR, TO) e em 2 a página da Fazenda não abriu (MA, RJ). Nenhum valor é calculado.
+// o ato ou a notícia oficial de cada estado, lido na página oficial em 21/12/2026 (D) ou em 31/12/2026 (N). Número que
+// só aparece em site de terceiro ficou de fora. Situação em 31/12/2026: 23 estados e o DF publicaram, 1 em parte (PA, só
+// a primeira data) e 2 não achamos (RR e TO). Nenhum valor é calculado.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-12-21";
+const N = "2026-12-31";
 const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
+const G = (nome: string, url: string) => ({ nome, url, consultadoEm: N, status: "lido" as const });
 
 // Parte nacional
 const URL_CF = "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm";
@@ -20,35 +22,39 @@ const URL_STJ = "https://arquivocidadao.stj.jus.br/index.php/sumula-585";
 // Estados (fonte lida e página do IPVA)
 const AC = "https://agencia.ac.gov.br/governo-do-acre-divulga-calendario-do-ipva-2027-com-desconto-de-10-para-pagamento-a-vista/";
 const AP = "https://diofe.portal.ap.gov.br/portal/edicoes/download/10204/77";
-const AM = "https://www.sefaz.am.gov.br/portfolio-servicos/detalhes/3563";
+const AM = "https://online.sefaz.am.gov.br/doe/toPdf.asp?idPublicacao=3274";
+const AM_NOTICIA = "https://www.sefaz.am.gov.br/noticias/33693";
 const PA = "http://www.ioepa.com.br/pages/2026/2026.12.17.DOE.pdf";
+const PA_NOTICIA = "https://agenciapara.com.br/noticia/81289/sefa-publica-tabela-e-calendario-do-ipva-2027-com-percentuais-de-desconto";
 const RO = "https://ipva.sefin.ro.gov.br/";
 const RR = "https://www.detran.rr.gov.br/";
 const TO = "https://www.to.gov.br/sefaz";
-const AL_DETRAN = "https://www.detran.al.gov.br/";
 const BA = "https://www.ba.gov.br/comunicacao/noticias/2026-12/386698/tabela-do-ipva-para-2027-mantem-super-desconto-de-15-para-quem-antecipar";
 const CE = "https://www.ce.gov.br/sefaz/2026/12/18/ipva-2027-tera-reducao-media-de-44-no-ceara-descontos-podem-chegar-a-10/";
-const AL = "https://www.sefaz.al.gov.br/ipva";
+const AL = "https://diario.imprensaoficial.al.gov.br/apinova/api/editions/downloadPdf/52106";
 const DF_NOTICIA = "https://agenciabrasilia.df.gov.br/w/sai-o-calendario-de-pagamentos-do-iptu-e-do-ipva";
 const MS_SEFAZ = "https://www.sefaz.ms.gov.br/ipva/";
 const ES_TABELA = "https://sefaz.es.gov.br/media/IPVA/tabela_ipva_2027-1.pdf";
 const GO_1652 = "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/IN_1652_2026_Desconto.pdf";
-const MA = "https://www.sefaz.ma.gov.br/";
+const MA = "https://diariooficial.ma.gov.br/download.php?arq=EX20261210";
 const PB = "https://www.sefaz.pb.gov.br/legislacao/43-portarias/400-portarias-2026/18215-portaria-n-00255-2026-sefaz";
-const PE_LEI = "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/1992/Lei10849_92.htm";
+const PE = "https://www.sefaz.pe.gov.br/Servicos/IPVA/Paginas/Calend%c3%a1rio-IPVA-2016.aspx";
 const PI = "https://www.pi.gov.br/governo-do-piaui-divulga-calendario-de-pagamento-do-ipva-2027-com-descontos-de-ate-10-confira/";
-const RN = "https://webdisk.diariooficial.rn.gov.br/Jornal/12026-11-13.pdf";
+const RN = "https://webdisk.diariooficial.rn.gov.br/Jornal/12026-12-23.pdf";
 const SE = "https://www.se.gov.br/agencia/noticias/Finan%C3%A7as/sefaz_divulga_calendario_do_ipva_para_2027";
 const DF = "https://dodf.df.gov.br/dodf/materia/visualizar?co_data=644954&p=portaria-n-832-de-19-de-novembro-de-2026";
 const GO = "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/IN_231_2026_Calendario.pdf";
-const MT = "https://www5.sefaz.mt.gov.br/servicos?c=75032612&e=75032935";
+const MT = "https://www.iomat.mt.gov.br/portal/edicoes/download/19512";
+const MT_NOTICIA = "https://www5.sefaz.mt.gov.br/w/ipva-2027-poder%C3%A1-ser-pago-com-desconto-ou-parcelado-em-at%C3%A9-oito-vezes";
 const MS = "https://aacpdappls.net.ms.gov.br/appls/legislacao/serc/legato.nsf/fd8600de8a55c7fc04256b210079ce25/db1a8fb978f3a4e404258ec10069efe0?OpenDocument";
 const ES = "https://sefaz.es.gov.br/ipva-2027-pagamento-comeca-em-abril-com-desconto-de-15-a-vista-e-parcelamento-em-ate-seis-vezes";
 const MG = "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/resolucoes/2026/rr6097_2026.html";
 const RJ = "https://ipva2027.fazenda.rj.gov.br/";
+const RJ_NOTICIA = "https://portal.fazenda.rj.gov.br/noticias/governo-do-estado-publica-calendario-de-pagamento-do-ipva-2027/";
 const SP = "https://legislacao.fazenda.sp.gov.br/Paginas/Decreto-70960-de-2026.aspx";
 const PR = "https://www.sefanet.pr.gov.br/dados/SEFADOCUMENTOS/101202601237.pdf";
-const RS = "https://estado.rs.gov.br/upload/arquivos/202612/apresentacao-ipva-2027.pdf";
+const RS_CALENDARIO = "https://atendimento.receita.rs.gov.br/ipva-seu-calendario";
+const RS_DESCONTOS = "https://atendimento.receita.rs.gov.br/ipva-economize-no-ipva";
 const SC = "https://www.sef.sc.gov.br/noticias/fazenda-divulga-calendario-do-ipva-para-2027-em-santa-catarina";
 
 export const guia: GuiaSite = {
@@ -57,10 +63,10 @@ export const guia: GuiaSite = {
   categoria: "carro-e-transito",
   pergunta: "IPVA 2027: calendário, desconto e parcelas em cada estado",
   tituloSeo: "IPVA 2027: calendário, desconto e parcelas por estado",
-  descricao: "Desconto da cota única, datas e parcelas do IPVA 2027 em cada estado e no DF, com a fonte oficial. Veja quem já publicou até 21/12/2026.",
-  resumo: "Cada estado cobra o próprio IPVA e decide desconto, parcelas e datas. Até 21/12/2026, 16 estados tinham publicado as regras de 2027, em 2 o ato saiu, mas não achamos as datas, em 7 não achamos o calendário nem o desconto de 2027 e em 2 a página oficial do calendário não abriu pra nós. Entre os que publicaram, o maior desconto pra pagar o ano inteiro de uma vez (cota única), sem somar bônus, é o do Amapá, 20%. Os prazos mais próximos são os de Mato Grosso do Sul (15% até 28/12/2026) e do Rio Grande do Sul (o desconto maior, até 30/12/2026). Pela Constituição, veículo terrestre de passageiros, caminhonete e veículo misto com 20 anos ou mais de fabricação não pagam; ônibus, micro-ônibus, reboque e semirreboque ficam de fora dessa regra.",
+  descricao: "Desconto da cota única, datas e parcelas do IPVA 2027 em cada estado e no DF, com a fonte oficial. Veja quem já publicou até 31/12/2026.",
+  resumo: "Cada estado cobra o próprio IPVA e decide desconto, parcelas e datas. Até 31/12/2026, 24 estados e o Distrito Federal tinham publicado as regras de 2027. Os primeiros descontos a vencer são os do Pará (5 de janeiro, pras placas que terminam de 01 a 31), de São Paulo (de 11 a 22 de janeiro, conforme a placa), do Paraná (de 12 a 18), de Goiás (15) e do Rio de Janeiro (a partir do dia 19). Do Pará, só achamos a primeira data de carro e moto; de Roraima e do Tocantins, nada. Pela Constituição, carro com 20 anos ou mais de fabricação não paga.",
   publicadoEm: "2026-12-22",
-  conferidoEm: D,
+  conferidoEm: N,
   desenho: "carro",
   tema: "dirigir",
   secoes: [
@@ -116,36 +122,36 @@ export const guia: GuiaSite = {
       nome: "Os 27 estados",
       resumo: "Quem já publicou o 2027",
       titulo: "IPVA 2027 nos 27 estados: quem já publicou",
-      intro: "Situação em 21/12/2026. Publicou: lemos o ato ou a notícia oficial do estado com as regras de 2027. Em parte: o ato saiu, mas não achamos as datas. Não achamos: a página oficial abriu e não tinha o calendário nem o desconto de 2027. Página não abriu: não conseguimos ler a página oficial do calendário.",
+      intro: "Situação em 31/12/2026. Publicou: lemos o ato, a página ou a notícia oficial do estado com as regras de 2027. Em parte: o ato saiu, mas não achamos todas as datas. Não achamos: a página oficial abriu e não tinha o calendário nem o desconto de 2027.",
       passos: [
         {
-          titulo: "IPVA 2027 já saiu? A situação em 21/12/2026",
+          titulo: "IPVA 2027 já saiu? A situação em 31/12/2026",
           texto: "O desconto da tabela é o da cota única, o pagamento do ano inteiro de uma vez só, como o estado publicou. Muitos estados escalonam as datas pelo final da placa, o último número dela. As datas e as parcelas de cada um estão nas seções por região, logo abaixo.",
           tabela: {
-            colunas: ["Estado", "Situação em 21/12/2026"],
+            colunas: ["Estado", "Situação em 31/12/2026"],
             linhas: [
               ["Acre", "Publicou: 10% à vista"],
-              ["Alagoas", "Não achamos"],
+              ["Alagoas", "Publicou: 5% até 29/01"],
               ["Amapá", "Publicou: 20% até 15/03"],
-              ["Amazonas", "Não achamos"],
+              ["Amazonas", "Publicou: 10% ou 5%, conforme a data"],
               ["Bahia", "Publicou: 15% até 12/02"],
               ["Ceará", "Publicou: 5% até 29/01"],
               ["Distrito Federal", "Publicou: 10% em fevereiro"],
               ["Espírito Santo", "Publicou: 15% em abril"],
               ["Goiás", "Publicou: 8% até 15/01"],
-              ["Maranhão", "Página não abriu"],
-              ["Mato Grosso", "Não achamos"],
-              ["Mato Grosso do Sul", "Publicou: 15% até 28/12/2026"],
+              ["Maranhão", "Publicou: 10% até 26/02"],
+              ["Mato Grosso", "Publicou: 5% ou 3%, conforme a data"],
+              ["Mato Grosso do Sul", "Publicou: 5 parcelas (os 15% acabaram em 28/12/2026)"],
               ["Minas Gerais", "Publicou: 3% em fevereiro"],
-              ["Pará", "Em parte: sem as datas"],
+              ["Pará", "Em parte: de 5% a 15%, e só achamos a primeira data"],
               ["Paraíba", "Publicou: 10% à vista"],
               ["Paraná", "Publicou: 6% em janeiro"],
-              ["Pernambuco", "Não achamos"],
+              ["Pernambuco", "Publicou: 7% em fevereiro"],
               ["Piauí", "Publicou: 10% até 29/01"],
-              ["Rio de Janeiro", "Página não abriu"],
-              ["Rio Grande do Norte", "Em parte: sem as datas"],
+              ["Rio de Janeiro", "Publicou: 3% de 19/01 a 03/02"],
+              ["Rio Grande do Norte", "Publicou: 5%, de março a junho"],
               ["Rio Grande do Sul", "Publicou: de 3% a 1%, conforme o mês"],
-              ["Rondônia", "Não achamos"],
+              ["Rondônia", "Publicou: 10% ou 5%, conforme a data"],
               ["Roraima", "Não achamos"],
               ["Santa Catarina", "Publicou: datas, sem desconto citado"],
               ["São Paulo", "Publicou: 3% em janeiro"],
@@ -154,7 +160,7 @@ export const guia: GuiaSite = {
             ],
           },
           tipoPrazo: "sem_prazo",
-          fonte: { nome: "Atos e notícias oficiais de cada estado, citados nos passos de cada região", consultadoEm: D, status: "lido" },
+          fonte: { nome: "Atos, páginas e notícias oficiais de cada estado, citados nos passos de cada região", consultadoEm: N, status: "lido" },
         },
       ],
     },
@@ -163,7 +169,7 @@ export const guia: GuiaSite = {
       curto: "Norte",
       resumo: "AC, AP, AM, PA, RO, RR e TO",
       titulo: "Região Norte",
-      intro: "Acre, Amapá, Amazonas, Pará, Rondônia, Roraima e Tocantins, em ordem alfabética.",
+      intro: "Acre, Amapá, Amazonas, Pará, Rondônia, Roraima e Tocantins, em ordem alfabética. Amazonas e Pará têm dois passos, um pra cada fonte.",
       passos: [
         {
           titulo: "Acre: 10% à vista",
@@ -180,39 +186,51 @@ export const guia: GuiaSite = {
           fonte: F("Sefaz do Amapá, Portaria (T) 026/2026, Diário Oficial de 16/12/2026, p. 77", AP),
         },
         {
-          titulo: "Amazonas: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 do Amazonas. A página de vencimentos do IPVA ainda mostrava 2026.",
-          onde: { nome: "Secretaria da Fazenda do Amazonas, vencimento do IPVA", url: AM },
-          tipoPrazo: "sem_prazo",
-          fonte: F("Sefaz do Amazonas, página de vencimento do IPVA (ainda com 2026)", AM),
+          titulo: "Amazonas: 10% ou 5%, conforme a data",
+          texto: "A Resolução 0038/2026 da Secretaria da Fazenda divide o IPVA do veículo usado em até 3 cotas e dá desconto a quem paga antes, na cota ou no valor inteiro: 10% até a data da primeira e 5% até a da segunda. A última data é sem desconto. Os 10% vão até 31/03/2027 nos finais 1, 2 e 3 e até 29/10/2027 no final 0, e a última data vai de 31/05 a 30/12/2027. Se a data cair num dia sem banco ou em ponto facultativo do estado, o prazo passa pro dia útil anterior.",
+          onde: { nome: "Secretaria da Fazenda do Amazonas", url: "https://www.sefaz.am.gov.br/" },
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz do Amazonas, Resolução 0038/2026-GSEFAZ, art. 3º, Diário Oficial Eletrônico da Sefaz de 29/12/2026", AM),
         },
         {
-          titulo: "Pará: desconto saiu, datas não",
-          texto: "O Decreto 5.854/2026 dá desconto a quem paga o valor inteiro até a data da primeira parcela: 15% pra quem não teve multa de trânsito nos últimos 2 anos, 10% pra quem não teve multa no ano anterior e 5% nos demais casos. Também dá pra dividir em até 3 parcelas, sem desconto. A regra vale pra veículo usado. As datas saem em ato da Secretaria da Fazenda (Sefa), que não achamos até 21/12/2026.",
+          titulo: "Amazonas: moto isenta e Bom Condutor",
+          texto: "Segundo a Secretaria da Fazenda, em 2027 não pagam IPVA a moto de até 165 cilindradas e o veículo com imposto de até R$ 420. A isenção é automática, e as taxas de licenciamento continuam. Quem não teve infração de trânsito soma o desconto do Bom Condutor: 10% por um ano, 15% por dois e 20% por três. O pedido é no site da Sefaz, a partir de 08/01/2027.",
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz do Amazonas, notícia de 30/12/2026", AM_NOTICIA),
+        },
+        {
+          titulo: "Pará: 5%, 10% ou 15%, conforme as multas",
+          texto: "O Decreto 5.854/2026 dá desconto a quem paga o valor inteiro até a data da primeira parcela: 15% pra quem não teve multa de trânsito nos últimos 2 anos, 10% pra quem não teve multa no ano anterior e 5% nos demais casos. Também dá pra dividir em até 3 parcelas, sem desconto. A regra vale pra veículo usado.",
           onde: { nome: "Secretaria da Fazenda do Pará (Sefa)", url: "https://www.sefa.pa.gov.br/" },
           tipoPrazo: "regulamento",
           fonte: F("Decreto 5.854/2026, Diário Oficial do Pará de 17/12/2026", PA),
         },
         {
-          titulo: "Rondônia: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Rondônia. A página do IPVA ainda mostrava o calendário de 2026.",
-          onde: { nome: "Sefin de Rondônia, IPVA", url: RO },
-          tipoPrazo: "sem_prazo",
-          fonte: F("Sefin de Rondônia, página do IPVA (ainda com 2026)", RO),
+          titulo: "Pará: o primeiro desconto vai até 5 de janeiro",
+          texto: "Segundo o governo do Pará, a Instrução Normativa 028/2026 da Sefa traz o calendário de 2027. Nas placas que terminam de 01 a 31, o desconto de quem paga o valor inteiro vai até 05/01/2027, e a guia sai no site da Sefa a partir de 02/01/2027. As outras datas de carro e moto não achamos: o site da Sefa não abriu pra nós em 31/12/2026. Também dá pra pagar o valor inteiro, sem desconto, na hora do licenciamento no Detran. Aeronave e embarcação vencem em 30/06/2027. Segundo a mesma notícia, veículo rodoviário com mais de 15 anos de fabricação é isento.",
+          tipoPrazo: "regulamento",
+          fonte: G("Agência Pará, do governo do estado, notícia de 23/12/2026 sobre a Instrução Normativa 028/2026", PA_NOTICIA),
         },
         {
-          titulo: "Roraima: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Roraima. A página do Detran mostrava os calendários de 2025 e 2026, nenhum de 2027.",
+          titulo: "Rondônia: 10% ou 5%, conforme a data",
+          texto: "A página do IPVA da Secretaria de Finanças (Sefin) mostra o calendário de 2027. O desconto é de 10% até 29/01/2027 nos finais 1, 2 e 3 e até 31/08/2027 no final 0. Depois, é de 5%: até 26/02 nos finais 1, 2 e 3 e até 30/09 no final 0. A data sem desconto, que é também a data limite do licenciamento, vai de 31/03 (finais 1, 2 e 3) a 29/10/2027 (final 0). A página não fala em parcelas.",
+          onde: { nome: "Sefin de Rondônia, IPVA", url: RO },
+          tipoPrazo: "regulamento",
+          fonte: G("Sefin de Rondônia, página do IPVA, calendário de 2027", RO),
+        },
+        {
+          titulo: "Roraima: não achamos até 31/12/2026",
+          texto: "Até 31/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Roraima. O botão do calendário na página do Detran ainda abria o de 2025.",
           onde: { nome: "Detran de Roraima", url: RR },
           tipoPrazo: "sem_prazo",
-          fonte: F("Detran de Roraima, página inicial (com os calendários de 2025 e 2026)", RR),
+          fonte: G("Detran de Roraima, página inicial (com o calendário de 2025)", RR),
         },
         {
-          titulo: "Tocantins: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 do Tocantins. A página da Sefaz só tratava do IPVA 2026.",
+          titulo: "Tocantins: não achamos até 31/12/2026",
+          texto: "Até 31/12/2026, não achamos o calendário nem o desconto do IPVA 2027 do Tocantins. A página da Sefaz só tratava do IPVA 2026.",
           onde: { nome: "Secretaria da Fazenda do Tocantins", url: TO },
           tipoPrazo: "sem_prazo",
-          fonte: F("Sefaz do Tocantins, página inicial (só com o IPVA 2026)", TO),
+          fonte: G("Sefaz do Tocantins, página inicial (só com o IPVA 2026)", TO),
         },
       ],
     },
@@ -224,11 +242,11 @@ export const guia: GuiaSite = {
       intro: "Alagoas, Bahia, Ceará, Maranhão, Paraíba, Pernambuco, Piauí, Rio Grande do Norte e Sergipe, em ordem alfabética.",
       passos: [
         {
-          titulo: "Alagoas: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Alagoas. A página do Detran só tinha o calendário de 2026.",
-          onde: { nome: "Secretaria da Fazenda de Alagoas, IPVA", url: AL },
-          tipoPrazo: "sem_prazo",
-          fonte: F("Detran de Alagoas, página inicial (só com o calendário de 2026)", AL_DETRAN),
+          titulo: "Alagoas: 5% até 29 de janeiro",
+          texto: "A Instrução Normativa SEF 95/2026 dá 5% de desconto a quem paga o IPVA do veículo usado em cota única até 29/01/2027. Quem se cadastrou no programa Nota Fiscal Cidadã até o último dia útil de dezembro de 2026 tem os 5% na cota única até 26/02/2027 e também nas parcelas. Dá pra dividir em até 10 parcelas de no mínimo R$ 100, de 26/02 a 30/11/2027; sem desconto, a cota única vence em 26/02. As datas são as mesmas pra todos os finais de placa.",
+          onde: { nome: "Secretaria da Fazenda de Alagoas, IPVA", url: "https://www.sefaz.al.gov.br/ipva" },
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz de Alagoas, Instrução Normativa SEF 95/2026, Diário Oficial de 22/12/2026, p. 24 e 25", AL),
         },
         {
           titulo: "Bahia: 15% até 12 de fevereiro",
@@ -245,11 +263,11 @@ export const guia: GuiaSite = {
           fonte: F("Sefaz do Ceará, notícia de 18/12/2026", CE),
         },
         {
-          titulo: "Maranhão: página da Fazenda não abriu",
-          texto: "O site da Secretaria da Fazenda do Maranhão só carrega com JavaScript, e a parte de notícias não abriu pra nós em 21/12/2026. Não achamos outra página oficial do estado com o IPVA 2027. Por isso o guia não traz o desconto nem as datas.",
-          onde: { nome: "Secretaria da Fazenda do Maranhão", url: MA },
-          tipoPrazo: "sem_prazo",
-          fonte: { nome: "Sefaz do Maranhão, página inicial (não abriu em 21/12/2026)", url: MA, consultadoEm: D, status: "orientacao" },
+          titulo: "Maranhão: 10% até 26 de fevereiro",
+          texto: "A Portaria 463/2026 da Secretaria da Fazenda dá 10% de desconto a quem paga o IPVA do veículo usado em cota única até 26/02/2027, em qualquer final de placa. Sem desconto, dá pra dividir em 3 cotas: a primeira vence de 05/03 (finais 1 e 2) a 31/03/2027 (finais 9 e 0), e a última, de 07/05 a 31/05/2027. IPVA de até R$ 100 não é parcelado.",
+          onde: { nome: "Secretaria da Fazenda do Maranhão", url: "https://www.sefaz.ma.gov.br/" },
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz do Maranhão, Portaria 463/2026-GABIN, Diário Oficial de 10/12/2026, p. 15 e 16", MA),
         },
         {
           titulo: "Paraíba: 10% na cota única",
@@ -259,11 +277,11 @@ export const guia: GuiaSite = {
           fonte: F("Sefaz da Paraíba, Portaria 00255/2026, publicada em 03/12/2026", PB),
         },
         {
-          titulo: "Pernambuco: não achamos até 21/12/2026",
-          texto: "Não achamos até 21/12/2026 o decreto do IPVA 2027 de Pernambuco. A lei estadual, que vale todo ano, permite pagar em cota única ou em até 10 cotas mensais e dá 7% de desconto no veículo usado pago em cota única até o vencimento.",
+          titulo: "Pernambuco: 7% em fevereiro",
+          texto: "Pelo calendário de 2027 da Secretaria da Fazenda, a cota única do veículo usado tem 7% de desconto até o vencimento do final da placa: 05/02/2027 (finais 1 e 2), 10/02 (3 e 4), 15/02 (5 e 6), 20/02 (7 e 8) ou 25/02 (9 e 0). Dá pra dividir em até 10 cotas de no mínimo R$ 50, no mesmo dia de cada mês, de fevereiro a novembro. Data que cai em dia sem banco passa pro próximo dia útil, se ele for do mesmo mês.",
           onde: { nome: "Secretaria da Fazenda de Pernambuco, IPVA", url: "https://www.sefaz.pe.gov.br/Servicos/IPVA" },
-          tipoPrazo: "sem_prazo",
-          fonte: F("Lei estadual 10.849/1992, art. 15-A (redação da Lei 18.305/2023), na página da Sefaz de Pernambuco", PE_LEI),
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz de Pernambuco, Calendário de Pagamento do IPVA, exercício 2027 (Decreto 55.937/2023, anexo único)", PE),
         },
         {
           titulo: "Piauí: 10% até 29 de janeiro",
@@ -273,11 +291,11 @@ export const guia: GuiaSite = {
           fonte: F("Governo do Piauí, notícia de 21/12/2026", PI),
         },
         {
-          titulo: "Rio Grande do Norte: saiu sem as datas",
-          texto: "A Portaria-SEI 136/2026 da Secretaria da Fazenda, pro veículo usado, permite pagar em cota única ou em até 7 parcelas, e só parcela quem deve pelo menos R$ 100. Quem não paga a cota única no prazo perde a redução prevista no Regulamento do IPVA. O desconto da Nota Potiguar entra sozinho e aparece na guia de pagamento. As datas ficam em dois anexos da portaria, que não achamos, e a página de calendário da Sefaz ainda mostrava 2026 em 21/12/2026.",
+          titulo: "Rio Grande do Norte: 5%, de março a junho",
+          texto: "A Portaria-SEI 1399/2026 da Secretaria da Fazenda dá 5% de desconto na cota única do veículo terrestre usado até a data do final da placa: 10/03/2027 (finais 1 e 2), 12/04 (3, 4 e 5), 10/05 (6, 7 e 8) ou 10/06 (9 e 0). Dá pra dividir em até 7 parcelas a partir dessa data, e a última vai de 10/09 a 10/12/2027. Só parcela quem deve pelo menos R$ 100. O desconto da Nota Potiguar entra sozinho e aparece na guia de pagamento. A portaria anterior, a 136/2026, foi tornada sem efeito em novembro.",
           onde: { nome: "Secretaria da Fazenda do Rio Grande do Norte, calendário do IPVA", url: "https://www.sefaz.rn.gov.br/postagem/ipva-calendario/" },
           tipoPrazo: "regulamento",
-          fonte: F("Sefaz do RN, Portaria-SEI 136/2026, Diário Oficial de 13/11/2026, p. 37", RN),
+          fonte: G("Sefaz do RN, Portaria-SEI 1399/2026, Diário Oficial de 23/12/2026, p. 39 e 68", RN),
         },
         {
           titulo: "Sergipe: 10% até 31 de março",
@@ -293,7 +311,7 @@ export const guia: GuiaSite = {
       curto: "Centro-Oeste",
       resumo: "DF, GO, MT e MS",
       titulo: "Região Centro-Oeste",
-      intro: "Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul, em ordem alfabética. Goiás e Mato Grosso do Sul têm dois passos, um pra cada fonte.",
+      intro: "Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul, em ordem alfabética. Goiás, Mato Grosso e Mato Grosso do Sul têm dois passos, um pra cada fonte.",
       passos: [
         {
           titulo: "Distrito Federal: 10% em fevereiro",
@@ -316,24 +334,30 @@ export const guia: GuiaSite = {
           fonte: F("Instrução Normativa 231/2026 da Secretaria da Economia de Goiás, calendário do IPVA 2027", GO),
         },
         {
-          titulo: "Mato Grosso: não achamos até 21/12/2026",
-          texto: "Até 21/12/2026, não achamos o calendário nem o desconto do IPVA 2027 de Mato Grosso. A página do IPVA ainda citava a tabela de 2026.",
-          onde: { nome: "Secretaria da Fazenda de Mato Grosso, IPVA", url: MT },
-          tipoPrazo: "sem_prazo",
-          fonte: F("Sefaz de Mato Grosso, página do IPVA (ainda com 2026)", MT),
+          titulo: "Mato Grosso: 5% ou 3%, conforme a data",
+          texto: "A Portaria 251/2026 da Secretaria da Fazenda dá, pro veículo usado, desconto na cota única conforme o dia do pagamento. Finais 1 a 4: 5% até 10/03/2027 e 3% até 22/03. Finais 5, 6 e 7: 5% até 12/04 e 3% até 20/04. Finais 8, 9 e 0: 5% até 10/05 e 3% até 20/05. Sem desconto, o prazo é o último dia útil do mês da placa, o mesmo da primeira cota de quem divide em até 8 cotas mensais.",
+          onde: { nome: "Secretaria da Fazenda de Mato Grosso", url: "https://www.sefaz.mt.gov.br/" },
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz de Mato Grosso, Portaria 251/2026, art. 3º e Anexo I, Diário Oficial de 29/12/2026, p. 8 e 9", MT),
         },
         {
-          titulo: "Mato Grosso do Sul: 15% até 28/12/2026",
-          texto: "O Decreto 16.815/2026 dá 15% de desconto a quem paga o IPVA 2027 do veículo usado em parcela única até 28/12/2026, em qualquer final de placa. Também dá pra pagar em até 5 parcelas sem desconto, de 29/01 a 31/05/2027, de no mínimo R$ 30 (moto) ou R$ 55 (demais veículos).",
+          titulo: "Mato Grosso: desconto da Nota MT",
+          texto: "Segundo a Secretaria da Fazenda, quem está cadastrado no Programa Nota MT pode ter um desconto a mais, de até 10%, com limite de R$ 700. Ele se acumula com os outros descontos e vale pra quem paga de uma vez ou em cotas. A guia de pagamento sai no site da Sefaz a partir de 01/01/2027.",
+          tipoPrazo: "regulamento",
+          fonte: G("Sefaz de Mato Grosso, notícia de 29/12/2026", MT_NOTICIA),
+        },
+        {
+          titulo: "Mato Grosso do Sul: até 5 parcelas",
+          texto: "O desconto de 15% da parcela única acabou em 28/12/2026. O Decreto 16.815/2026 permite pagar o IPVA 2027 do veículo usado em até 5 parcelas sem desconto, de 29/01 a 31/05/2027, de no mínimo R$ 30 (moto) ou R$ 55 (demais veículos).",
           onde: { nome: "Secretaria da Fazenda de Mato Grosso do Sul, IPVA", url: MS_SEFAZ },
           tipoPrazo: "regulamento",
           fonte: F("Decreto 16.815/2026 de Mato Grosso do Sul, Diário Oficial de 02/12/2026", MS),
         },
         {
-          titulo: "Mato Grosso do Sul: depois de 28/12, só parcela",
-          texto: "Segundo a Secretaria da Fazenda, depois de 28/12/2026 só sai guia de parcela. A página da Sefaz também lista, entre as isenções do estado, o veículo com mais de 15 anos de fabricação.",
+          titulo: "Mato Grosso do Sul: agora só sai guia de parcela",
+          texto: "Segundo a Secretaria da Fazenda, depois de 28/12/2026 só sai guia de parcela. As datas são 29/01, 26/02, 31/03, 30/04 e 31/05/2027. A página da Sefaz também lista, entre as isenções do estado, o veículo com mais de 15 anos de fabricação.",
           tipoPrazo: "regulamento",
-          fonte: F("Sefaz de Mato Grosso do Sul, página do IPVA", MS_SEFAZ),
+          fonte: G("Sefaz de Mato Grosso do Sul, página do IPVA", MS_SEFAZ),
         },
       ],
     },
@@ -360,11 +384,11 @@ export const guia: GuiaSite = {
           fonte: F("Resolução SEF 6.097/2026 de Minas Gerais", MG),
         },
         {
-          titulo: "Rio de Janeiro: página da Fazenda não abriu",
-          texto: "A página do calendário do IPVA na Secretaria da Fazenda do Rio de Janeiro não abriu pra nós em 21/12/2026 (bloqueio de acesso), e por isso o guia não traz o desconto nem as datas. O site do IPVA 2027 da Fazenda abriu e diz que a guia de pagamento (DARJ) sai ali no começo de janeiro, pra pagar por Pix ou código de barras.",
-          onde: { nome: "Secretaria da Fazenda do Rio de Janeiro, IPVA", url: "https://portal.fazenda.rj.gov.br/ipva/" },
-          tipoPrazo: "sem_prazo",
-          fonte: F("Secretaria da Fazenda do RJ, site do IPVA 2027", RJ),
+          titulo: "Rio de Janeiro: 3% de 19/01 a 03/02",
+          texto: "Segundo a Secretaria da Fazenda, quem paga à vista tem 3% de desconto, e o calendário saiu na Resolução 930. O prazo da cota única é o mesmo da primeira parcela: de 19/01/2027 (final 0) a 03/02/2027 (final 9). Dá pra dividir em 3 parcelas iguais, sem desconto, e a última vence de 22/03/2027 (final 0) a 07/04/2027 (final 9). A guia de pagamento (DARJ) sai só no site do IPVA 2027 da Fazenda, nos primeiros dias de janeiro, e se paga por Pix ou código de barras.",
+          onde: { nome: "Secretaria da Fazenda do Rio de Janeiro, site do IPVA 2027", url: RJ },
+          tipoPrazo: "regulamento",
+          fonte: G("Secretaria da Fazenda do RJ, notícia de 15/12/2026 sobre a Resolução 930", RJ_NOTICIA),
         },
         {
           titulo: "São Paulo: 3% em janeiro",
@@ -391,16 +415,16 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Rio Grande do Sul: de 3% a 1%, conforme o mês",
-          texto: "O pagamento começou em 16/12/2026, e o desconto da cota única cai com o tempo: até 30/12/2026, 3% e o imposto sem a variação da UPF (Unidade de Padrão Fiscal do estado, atualizada a cada ano; o governo estima essa variação em 5,17%); até 29/01/2027, 3%; até 26/02, 2%; até 31/03, 1%. Sem desconto, vence em 30/04/2027 pra todos os finais de placa. Dá pra dividir em 6 parcelas sem juros, de janeiro a junho, com adesão até 29/01/2027, e a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março.",
+          texto: "Os bancos recebem o IPVA 2027 desde 16/12/2026. O desconto por antecipação da cota única cai com o tempo: 3% até 29/01/2027, 2% até 26/02 e 1% até 31/03. Sem desconto, o imposto vence em 30/04/2027 pra todos os finais de placa. Dá pra dividir em 6 parcelas, de janeiro a junho, com a primeira paga até 29/01/2027, e a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março. Quem pagou a cota única até 30/12/2026 teve os 3% e também ficou livre do reajuste anual da UPF, a unidade fiscal do estado.",
           onde: { nome: "Receita Estadual do Rio Grande do Sul, IPVA", url: "https://atendimento.receita.rs.gov.br/ipvars" },
           tipoPrazo: "regulamento",
-          fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
+          fonte: G("Receita Estadual do RS, página Seu calendário, do IPVA 2027", RS_CALENDARIO),
         },
         {
           titulo: "Rio Grande do Sul: Bom Motorista e Bom Cidadão",
-          texto: "Os descontos do Bom Motorista (5%, 10% ou 15%, conforme o tempo sem multa) e do Bom Cidadão (1% de 51 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha) podem ser acumulados entre si e só valem pra pagamento antecipado ou em dia. Pela conta do governo, considerando os descontos máximos dos dois e o do passo anterior até 30/12/2026 (3% e o imposto sem a variação da UPF), o máximo de pessoa física é 26,21%.",
+          texto: "O Bom Motorista dá 5%, 10% ou 15%, conforme o tempo sem multa, ao dono do veículo que tem CNH válida e cadastrada no estado. O Bom Cidadão dá 1% de 50 a 99 notas, 3% de 100 a 149 e 5% com 150 ou mais na Nota Fiscal Gaúcha. Pra 2027, contam só as notas registradas de 01/11/2025 a 31/10/2026, de quem se cadastrou até 31/10/2026. Os dois só valem pra quem paga até o vencimento. Pela tabela da Receita Estadual, somando os descontos máximos dos dois e o da antecipação, pessoa física chega a 22,40% até 29/01/2027, 21,60% até 26/02 e 20,80% até 31/03.",
           tipoPrazo: "regulamento",
-          fonte: F("Governo do RS, apresentação do IPVA 2027 e notícia de 14/12/2026", RS),
+          fonte: G("Receita Estadual do RS, páginas Economize no IPVA e Seu calendário", RS_DESCONTOS),
         },
         {
           titulo: "Santa Catarina: sem desconto citado",
@@ -423,32 +447,30 @@ export const guia: GuiaSite = {
     ],
   },
   cuidados: [
-    { titulo: "Datas que caem em dezembro de 2026", texto: "Em Mato Grosso do Sul, o desconto de 15% vale até 28/12/2026. No Rio Grande do Sul, o desconto maior por antecipação vale até 30/12/2026." },
-    { titulo: "Isenção pela idade do veículo", texto: "A Constituição tira o IPVA do veículo terrestre de passageiros, da caminhonete e do veículo misto com 20 anos ou mais de fabricação, fora ônibus, micro-ônibus, reboque e semirreboque. Alguns estados isentam antes, por regra própria: no Espírito Santo e em Mato Grosso do Sul, com mais de 15 anos de fabricação, segundo a Secretaria da Fazenda de cada um." },
+    { titulo: "Descontos que acabaram em dezembro de 2026", texto: "Em Mato Grosso do Sul, o desconto de 15% acabou em 28/12/2026. No Rio Grande do Sul, quem pagou até 30/12/2026 teve os 3% e ficou livre do reajuste anual da UPF, a unidade fiscal do estado; em 2027 seguem os descontos de 3%, 2% e 1%, conforme o mês." },
+    { titulo: "Isenção pela idade do veículo", texto: "A Constituição tira o IPVA do veículo terrestre de passageiros, da caminhonete e do veículo misto com 20 anos ou mais de fabricação, fora ônibus, micro-ônibus, reboque e semirreboque. Alguns estados isentam antes, por regra própria: no Espírito Santo, em Mato Grosso do Sul e no Pará, com mais de 15 anos de fabricação, segundo o governo de cada um." },
     { titulo: "Link e boleto de cobrança", texto: "O Rio Grande do Sul e o Espírito Santo avisam, nas páginas oficiais citadas aqui, que não mandam boleto de IPVA ao contribuinte. O Rio Grande do Sul diz também que não manda link de cobrança." },
     { titulo: "Desconto não se soma igual em todo lugar", texto: "Em Goiás, por exemplo, quando há os benefícios listados na Instrução Normativa 1.652/2026, o desconto da cota única é calculado sobre o valor já reduzido por eles. O guia não calcula o valor do seu imposto." },
-    { titulo: "Calendário que ainda pode sair", texto: "Em Alagoas, Amazonas, Mato Grosso, Pernambuco, Rondônia, Roraima e Tocantins, não achamos o calendário do IPVA 2027 até 21/12/2026. No Pará e no Rio Grande do Norte, não achamos as datas, e as páginas do calendário do Maranhão e do Rio de Janeiro não abriram pra nós." },
+    { titulo: "Calendário que ainda pode sair", texto: "Em Roraima e no Tocantins, não achamos o calendário do IPVA 2027 até 31/12/2026. No Pará, só achamos a primeira data de carro e moto." },
   ],
   faq: [
-    { p: "IPVA 2027: quando começa a pagar?", r: "Depende do estado. No Rio Grande do Sul, o pagamento começou em 16/12/2026, e em Mato Grosso do Sul a parcela única com desconto vence em 28/12/2026. Em São Paulo, a cota única com desconto vai de 11 a 22 de janeiro de 2027, e no Paraná, de 12 a 18 de janeiro. No Espírito Santo, o pagamento só começa em abril." },
-    { p: "IPVA 2027 tem desconto?", r: "Nos estados que já publicaram, o maior desconto de cada um pra pagar de uma vez vai de 3% (São Paulo e Minas Gerais) a 20% (Amapá), dentro do prazo de cada estado. Alguns estados têm outro desconto que se acumula, como o Bom Motorista no Rio Grande do Sul e o Sua Nota Tem Valor no Ceará. Santa Catarina não citou desconto." },
-    { p: "IPVA 2027 pode ser parcelado?", r: "Nos estados que já publicaram, só Sergipe não fala em parcelas pelo estado: a notícia oficial cita só dividir no cartão de crédito, com acréscimos. Nos outros, vai de 3 parcelas (como em Minas Gerais, Paraíba, Piauí e Santa Catarina) a 10 (Goiás, pros finais 3 a 0). Em geral a parcela não tem o desconto da cota única; no Rio Grande do Sul, a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março." },
+    { p: "IPVA 2027: quando começa a pagar?", r: "Depende do estado. No Rio Grande do Sul, o pagamento começou em 16/12/2026. No Pará, ele abre em 2 de janeiro de 2027, e o desconto das placas que terminam de 01 a 31 vai só até o dia 5. Em São Paulo (de 11 a 22 de janeiro), no Paraná (de 12 a 18) e no Rio de Janeiro (de 19 de janeiro a 3 de fevereiro), o último dia da cota única com desconto muda com o final da placa. Em Goiás, ela vence em 15 de janeiro pra todos os finais. No Espírito Santo, o pagamento só começa em abril." },
+    { p: "IPVA 2027 tem desconto?", r: "Nos estados que já publicaram, o maior desconto de cada um pra pagar de uma vez vai de 3% (São Paulo, Rio de Janeiro, Minas Gerais e Rio Grande do Sul) a 20% (Amapá), dentro do prazo de cada estado. Alguns estados têm outro desconto que se acumula, como o Bom Motorista no Rio Grande do Sul, a Nota MT em Mato Grosso e o Sua Nota Tem Valor no Ceará. Santa Catarina não citou desconto, e o de Mato Grosso do Sul acabou em 28/12/2026." },
+    { p: "IPVA 2027 pode ser parcelado?", r: "Na maioria dos estados que já publicaram, sim: de 3 parcelas (como no Rio de Janeiro, em Minas Gerais, no Maranhão, na Paraíba, no Piauí e em Santa Catarina) a 10 (Alagoas e Pernambuco; em Goiás, 10 só pros finais 3 a 0). Sergipe cita só dividir no cartão de crédito, com acréscimos, e a página de Rondônia não fala em parcelas. Em geral a parcela não tem o desconto da cota única. No Amazonas, a primeira cota paga em dia tem 10% e a segunda, 5%; no Rio Grande do Sul, a parcela paga em dia mantém 3% em janeiro, 2% em fevereiro e 1% em março." },
   ],
   ajuda: "Pra valor, guia, isenção e desconto, procure a Secretaria da Fazenda ou o Detran do estado onde o veículo está registrado. Se o IPVA foi cobrado depois de uma venda comunicada, ou se a cobrança parece errada, procure a Defensoria Pública, que atende quem não pode pagar advogado, ou um advogado. Este guia organiza as regras e aponta o ato de cada estado. Ele não substitui esse atendimento.",
   appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, seus documentos e avisa o que vence.",
   naoVerificado: [
-    "Alagoas: a página do IPVA da Sefaz estava em manutenção em 21/12/2026, e o Detran só mostrava 2026. Desconto, datas e parcelas de 2027 não achamos.",
-    "Amazonas: calendário e desconto de 2027 não achamos até 21/12/2026. A Lei Complementar estadual 294/2026 muda alíquotas e isenta moto de até 165 cilindradas, com efeitos em 90 dias; não lemos se ela alcança o IPVA 2027.",
+    "Amazonas: a isenção da moto de até 165 cilindradas, a do imposto de até R$ 420 e o Bom Condutor vêm da notícia oficial da Sefaz de 30/12/2026; não lemos as leis que ela cita.",
     "Ceará: não lemos o ato normativo de 2027; desconto, datas e parcelas vêm da notícia oficial da Sefaz de 18/12/2026.",
-    "Maranhão: o site da Sefaz só carrega com JavaScript, e a parte de notícias não abriu pra nós em 21/12/2026. Desconto, datas e parcelas de 2027 não conferimos em fonte oficial.",
-    "Mato Grosso: calendário e desconto de 2027 não achamos até 21/12/2026.",
-    "Pará: as datas de pagamento, que saem em ato da Sefa, não achamos até 21/12/2026, e a página da Sefa não abriu.",
-    "Pernambuco: o decreto com o calendário de 2027 não achamos até 21/12/2026.",
-    "Rio de Janeiro: a página do calendário da Fazenda não abriu em 21/12/2026 (bloqueio de acesso). Desconto, datas e parcelas de 2027 não conferimos em fonte oficial.",
-    "Rio Grande do Norte: as datas estão nos Anexos II e III da Portaria-SEI 136/2026, que não achamos até 21/12/2026. O percentual da redução da cota única está no Regulamento do IPVA (art. 10, § 5º), que não relemos. O número 136 é o impresso no Diário Oficial de 13/11/2026 e destoa das outras portarias da mesma página.",
-    "Rondônia: calendário e desconto de 2027 não achamos até 21/12/2026.",
-    "Roraima: calendário e desconto de 2027 não achamos até 21/12/2026.",
-    "Tocantins: calendário e desconto de 2027 não achamos até 21/12/2026.",
+    "Mato Grosso: a portaria não deixa a cota ficar abaixo de 25% da UPF do estado, e o valor dessa UPF em 2027 não lemos.",
+    "Pará: a Instrução Normativa 028/2026, com o calendário completo, não lemos. O site da Sefa não abriu em 31/12/2026, e a notícia do governo só traz a primeira data de carro e moto.",
+    "Pernambuco: não achamos um decreto só pro calendário de 2027. As datas vêm da página da Sefaz, que cita o Decreto 55.937/2023.",
+    "Rio de Janeiro: não lemos a Resolução 930 nem o Decreto 50.577; desconto, datas e parcelas vêm da notícia oficial da Fazenda, de 15/12/2026.",
+    "Rio Grande do Norte: barco e aeronave usados têm datas próprias, no Anexo III da portaria, que o guia não traz.",
+    "Rondônia: não achamos o ato com o calendário de 2027 nem regra de parcelas. As datas vêm da página do IPVA da Sefin.",
+    "Roraima: calendário e desconto de 2027 não achamos até 31/12/2026.",
+    "Tocantins: calendário e desconto de 2027 não achamos até 31/12/2026. O Diário Oficial do estado não abriu pra nós.",
     "Acre: não lemos a Portaria Sefaz 700/2026; desconto e datas vêm da notícia e do calendário oficial do governo.",
     "Bahia, Piauí e Sergipe: não lemos o ato normativo; os números vêm da notícia oficial do governo de cada estado.",
     "Distrito Federal: os 10% de desconto estão só na notícia da Agência Brasília, que liga por engano pra Portaria 828/2026 (de IPTU e TLP); a do IPVA é a 832/2026.",

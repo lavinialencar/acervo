@@ -46,10 +46,10 @@ export const guiaRendaAutonomo: Guia = {
       id: 'limite-de-faturamento-do-mei',
       titulo: 'Limite de faturamento do MEI',
       tipoPrazo: 'legal',
-      descricao: 'R$ 81.000,00 por ano-calendário, sem poder ser sócio de outra empresa e com no máximo 1 empregado (2 a partir de 1º/01/2027). O app não diz se MEI é melhor que autônomo pessoa física, só descreve.',
-      fonte: 'LC 123/2006, arts. 18-A e 18-C; LC 238/2026',
+      descricao: 'R$ 110.000,00 por ano-calendário em 2027 (até 31/12/2026, R$ 81.000,00), sem poder ser titular, sócio ou administrador de outra empresa e com no máximo 2 empregados a partir de 1º/01/2027 (até 31/12/2026, 1). A lei condiciona o limite novo a ele ser considerado nos orçamentos de 2027 a 2029.',
+      fonte: 'LC 123/2006, arts. 18-A e 18-C; LC 238/2026, arts. 1º a 3º',
       url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm',
-      consultadoEm: '2026-12-11',
+      consultadoEm: '2026-12-31',
     },
     {
       id: 'contribuicao-ao-inss-dia-15',

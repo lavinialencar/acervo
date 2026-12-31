@@ -101,3 +101,14 @@ Fontes abertas:
 
 - Previdência Social, notícias de dezembro de 2026 (https://www.gov.br/previdencia/pt-br/noticias/2026/dezembro), e INSS, notícias (https://www.gov.br/inss/pt-br/noticias): nenhum decreto de antecipação do abono anual de 2027 até 14/12/2026. Em 2026, o decreto saiu em março.
 - Texto do guia: a data de "não achamos até" passou de 29/11/2026 pra 14/12/2026. Título e descrição sem mudança (teste de SEO).
+
+## Conferência de 31/12/2026
+
+- Nova busca por decreto de antecipação do 13º do INSS em 2027, em gov.br e na Agência Brasil: nada publicado. "Este ano" virou "2026" no passo do Decreto 12.884/2026.
+- **Correção:** o guia dizia que não havia norma nem página oficial sobre o dia 20 em fim de semana e sobre a parcela única. Há: Ministério do Trabalho, notícia de 02/12/2026 (https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/decimo-terceiro-salario-saiba-quem-tem-direito-como-calcular-e-quando-receber). Dia 20 em sábado, domingo ou feriado: antecipa pro dia útil anterior. Pagamento inteiro: até 30 de novembro. Viraram dois passos: o do dia 20, com o selo "regra do órgão", e o da parcela única, com o selo "recomendação".
+- **Contrato intermitente:** CLT, art. 452-A, § 6º, III, 13º proporcional no fim de cada período de trabalho. Passo novo.
+- **Abono anual do INSS:** Regulamento da Previdência Social, art. 120, na redação do Decreto 13.213/2026: o salário-maternidade já dava direito, e o salário-paternidade entra a partir de 01/01/2027.
+- **FGTS sobre o 13º:** a Lei 15.601, de 28/12/2026 (Diário Oficial de 29/12, https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm), criou o contrato de primeiro emprego, com depósito de 2% (microempresa), 4% (empresa de pequeno porte e entidades) ou 6% (as demais), no lugar dos 8% (CLT, art. 441-F). Os 8% passaram a ser ditos "em regra".
+- **Salário-maternidade:** pelo Decreto 3.048/1999, art. 120, § 2º, a parte do abono de cada ano sai com a última parcela do benefício daquele ano, e não em agosto e novembro. O regulamento não traz regra igual pro salário-paternidade.
+- **Intermitente com período de mais de um mês:** pagamento mensal, até o 5º dia útil do mês seguinte (Portaria MTP 671/2021, art. 32, compilada em 08/12/2026: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/WORDPortarian671de8denovembrode2021compilada08.12.20261.pdf).
+- **Dia 20 em dia não útil:** a página do Ministério diz que a empresa "deve antecipar", pela jurisprudência do TST e pela orientação do Ministério. Não achamos portaria nem decreto com a regra, e a página do TST diz que quem não antecipa "está sujeito a multa" (https://www.tst.jus.br/en/13-salario). O selo é "regra do órgão", o mesmo do prazo que vem de súmula no guia do nome sujo (Súmula 548 do STJ): "recomendação" faria a obrigação parecer opcional. Ela aparece na versão da notícia atualizada em 15/12/2026; a cópia de 07/12 não a trazia.

@@ -27,10 +27,10 @@ export const guiaPerdaDocumentosGolpe: Guia = {
       id: '2-via-de-rg-em-sao-paulo',
       titulo: '2ª via de RG em São Paulo',
       tipoPrazo: 'regulamento',
-      descricao: 'Em São Paulo, a 2ª via já sai como Carteira de Identidade Nacional (CIN). Taxa de R$ 66,72 em 2026 (ou R$ 57,63 só a emissão), que é de 1,5 UFESP e muda em 1º/01/2027. Pronta em até 26 dias úteis. A isenção da taxa é só por idade, desemprego, hipossuficiência, erro de emissão ou catástrofe natural; não existe isenção por B.O. de furto ou roubo no Poupatempo.',
-      fonte: 'Poupatempo, página oficial de 2ª via; Lei SP 15.266/2013, anexo',
+      descricao: 'Quem já tem documento emitido no estado de São Paulo pede a 2ª via no Poupatempo, e ela já sai como Carteira de Identidade Nacional (CIN). A taxa é de uma UFESP e meia, a unidade fiscal do estado. Em 2026, isso deu R$ 57,63. Em 2027, cada UFESP vale R$ 40,07; o valor pronto da taxa não achamos até 31/12/2026. A entrega pelos Correios é à parte. Pronta em até 26 dias úteis. A isenção da taxa é só por idade, desemprego, hipossuficiência, erro de emissão ou catástrofe natural; não existe isenção por B.O. de furto ou roubo no Poupatempo.',
+      fonte: 'Poupatempo, página oficial de 2ª via; Lei SP 15.266/2013, anexo; Comunicado DICAR 89/2026, da Fazenda de São Paulo',
       url: 'https://www.poupatempo.sp.gov.br/carta/4FC0FEE9-9E3F-4220-8A73-9C49BFDD7288',
-      consultadoEm: '2026-12-11',
+      consultadoEm: '2026-12-31',
     },
     {
       id: 'isencao-de-taxa-por-desastre-natural-rg-e-cnh',

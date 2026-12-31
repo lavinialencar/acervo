@@ -63,10 +63,10 @@ export const guiaTransferenciaVeiculo: Guia = {
       id: "multa-media-r-130-16-e-4-pontos",
       titulo: "Multa média: R$ 130,16 e 4 pontos",
       tipoPrazo: "legal",
-      descricao: "O CTB fixa a multa da infração média em R$ 130,16, valor vigente em 2026, e conta 4 pontos na habilitação. Pra recorrer, os prazos vêm na notificação.",
+      descricao: "O CTB fixa a multa da infração média em R$ 130,16 e conta 4 pontos na habilitação. Pra recorrer, os prazos vêm na notificação.",
       fonte: "CTB (Lei 9.503/1997), arts. 258, III (redação da Lei 13.281/2016), e 259, III",
       url: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
-      consultadoEm: "2026-11-29",
+      consultadoEm: "2026-12-31",
     },
     {
       id: "comprador-nao-transferiu-60-dias-pra-comunicar",

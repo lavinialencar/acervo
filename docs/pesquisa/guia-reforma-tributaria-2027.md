@@ -95,3 +95,13 @@ Volta 2, 7 erros, reabertos por mim: o ano de 2027 do art. 126 vem do caput da E
 5. **Tabela da transição:** 2026 com o ADCT, art. 125, § 1º (CBS e IBS descontados do PIS e da Cofins devidos); o passo aponta pro passo do acordo no STF pras datas de 2027.
 6. **Link interno:** `[trecho](/guias/slug)` só vira link em pergunta e cuidado; os links que estavam em passo foram pra cuidados. Depois do merge com o PR do MEI, a reforma e o guia do MEI e do Simples se linkam.
 7. **Auditor:** 6,5, 7,4, 7,9, 8,2 e 8,4 de média; clareza ficou em 7,5 (Comitê Gestor do IBS, ADI, CMED e "fantasy sport" sem explicar).
+
+## Conferência de 31/12/2026
+
+- **Alíquota de 2027:** Resolução do Senado 61/2026, assinada em 10/12/2026, art. 1º, 10,5% de referência (https://legis.senado.gov.br/sdleg-getter/documento/download/7f4d3873-8d5d-4886-9fa6-c94f650ae982?disposition=inline). Ato Conjunto RFB/CGIBS 29, de 29/12/2026 (https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf): sem lei específica, a que se aplica é a de referência menos 0,1 ponto (art. 3º, § 1º); IBS de 0,05% estadual e 0,05% municipal (art. 4º). O ato fala do ano inteiro de 2027 e não cita o acordo do STF.
+- **STF:** nova busca em 31/12/2026, sem data pro julgamento presencial do referendo do acordo.
+- **Comunicado Conjunto da Receita e do Comitê Gestor do IBS, de 24/12/2026** (https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs): o começo da cobrança da CBS, do IBS e do Imposto Seletivo em 01/03/2027 é "definitivo e improrrogável"; até 28/02/2027 seguem PIS, Cofins, IPI e IOF-Seguros; o destaque de CBS e IBS na nota "continuará como teste até 28/02/2027, sem incidência ou recolhimento"; escreve por extenso a alíquota de 10,4% da CBS e de 0,1% do IBS.
+- **Cashback:** o mesmo comunicado, item F: o direito vale "em relação às compras e serviços realizados a partir de março de 2027". Resolve o que estava no naoVerificado.
+- **Combustíveis:** o Ato Conjunto 29/2026, art. 3º, § 3º, tira da redução de 0,1 ponto os combustíveis do regime específico.
+- **Destaque na nota:** pelo mesmo comunicado, itens 3 a 3.2, segue o cronograma do Ato Conjunto RFB/CGIBS 4/2026; parte das notas só entra em 01/03/2027. O guia dizia que o destaque valia pra toda nota.
+- **Cronograma da Receita** (https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma): em 15/02/2027 começa a entrega de uma declaração, e não de nota; as notas que faltam e as empresas do Simples fora do regime regular entram em 01/03/2027.

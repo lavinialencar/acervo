@@ -97,3 +97,9 @@ Sim. A EC 135, de 20/12/2024, em vigor na publicação (art. 4º), reescreveu o 
 
 - Ministério do Trabalho e Emprego, notícia de 09/12/2026 (atualizada em 12/12/2026), https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores: calendário do abono de 2027 (ano-base 2025), limite de remuneração média de R$ 2.874,00, consulta a partir de 5 de fevereiro, saque até 30/12/2027. Datas: janeiro 15/02/2027; fevereiro 15/03; março e abril 15/04; maio e junho 17/05; julho e agosto 15/06; setembro e outubro 15/07; novembro e dezembro 16/08/2027 (dia 15 que cai em fim de semana passa pro dia útil seguinte, como manda o art. 15 da Res. Codefat/MTE 1.032/2025).
 - Saíram do naoVerificado os dois itens do limite e da página oficial do calendário de 2027. Título e descrição da página não mudaram (teste de SEO até 08/01/2027).
+
+## Conferência de 31/12/2026
+
+- O calendário de 2026 fechou em 30/12/2026: passo, FAQs e linha do tempo passaram pro passado.
+- **Quem tem direito:** Resolução Codefat 1.032/2025, art. 3º: 30 dias de trabalho no ano-base, pra empregador que contribui pro PIS ou pro Pasep. O guia falava em "carteira", e o servidor não tem carteira. A descrição da página trocou só essa palavra.
+- **Abono de ano anterior não sacado:** Secretaria de Comunicação do governo federal, notícia de 23/12/2026 (https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/mais-de-r-263-milhoes-do-abono-salarial-2026-ainda-estao-disponiveis-para-saque): 5 anos contados da primeira disponibilização, e a regularização se busca na Superintendência Regional do Trabalho ou no 158. O passo a passo não achamos.

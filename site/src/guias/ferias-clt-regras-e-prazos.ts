@@ -6,6 +6,7 @@
 // 4.749/1965 e LC 150/2015 no Planalto; perguntas frequentes do Ministério do Trabalho no gov.br; Livro de
 // Súmulas do TST. Súmula e decisão de tribunal entram como entendimento do tribunal, nunca como prazo da lei.
 // Nenhum valor de férias, terço ou abono é calculado aqui, e o guia não conta os dias de férias de ninguém.
+// Em 31/12/2026 a Lei 15.371/2026 foi relida inteira: no parto antecipado, os 30 dias de antecedência caem.
 import type { GuiaSite } from "../data/tipos";
 
 const D = "2026-11-29";
@@ -17,7 +18,7 @@ const P = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: 
 const CLT = (art: string) => P(`CLT, ${art}`, PLANALTO_CLT);
 const CLT_CAMARA = (art: string) => P(`CLT, ${art} (texto atualizado da Câmara dos Deputados)`, CAMARA);
 const L13467 = (art: string) => P(`CLT, ${art}, na redação da Lei 13.467/2017`, "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm");
-const L15371 = P("Lei 15.371/2026, art. 6º (novos §§ 4º e 5º do art. 134 da CLT) e art. 14", "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm");
+const L15371 = { ...P("Lei 15.371/2026, art. 6º (novos §§ 4º e 5º do art. 134 da CLT) e art. 14", "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm"), consultadoEm: "2026-12-31" };
 const L14457 = (art: string) => P(`Lei 14.457/2022, ${art}`, "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm");
 const LC150 = (art: string) => P(`Lei Complementar 150/2015, ${art}`, "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm");
 const RH = { nome: "Setor de pessoal ou RH da empresa" };
@@ -31,7 +32,7 @@ export const guia: GuiaSite = {
   descricao: "Férias depois de 12 meses, pagas até 2 dias antes, com 1/3 a mais, e divididas em até 3 períodos. Ponha o início do período e veja até quando a empresa dá.",
   resumo: "Pela CLT, a cada 12 meses de contrato você ganha direito a férias, que a empresa tem de dar nos 12 meses seguintes. São até 30 dias corridos, conforme as faltas, avisados 30 dias antes e pagos até 2 dias antes, com um terço a mais pela Constituição. Com a sua concordância, dá pra dividir em até 3 períodos. A gente mostra a regra e não calcula valor.",
   publicadoEm: "2026-11-29",
-  conferidoEm: "2026-11-29",
+  conferidoEm: "2026-12-31",
   desenho: "calendario",
   tema: "emprego",
   linha: {
@@ -84,9 +85,9 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "Ausência justificada não conta como falta",
-          texto: "Pra essa conta, não são faltas: as ausências da lista do art. 473 da CLT, como morte na família e casamento; a licença-maternidade e o afastamento por aborto; o afastamento por acidente do trabalho ou doença atestada pelo INSS, nos limites da lei; a falta que a empresa não descontou; e os dias em que não houve serviço. A partir de 1º de janeiro de 2027, a licença-paternidade custeada pela Previdência entra nessa lista. Os detalhes estão no guia da falta justificada.",
+          texto: "Pra essa conta, não são faltas: as ausências da lista do art. 473 da CLT, como morte na família, casamento e nascimento de filho; a licença-maternidade e o afastamento por aborto; o afastamento por acidente do trabalho ou doença atestada pelo INSS, nos limites da lei; a falta que a empresa não descontou; a suspensão pra responder a inquérito administrativo e a prisão preventiva, quando a pessoa é absolvida ou impronunciada; e os dias em que não houve serviço. A partir de 1º de janeiro de 2027, o texto cita também a licença-paternidade custeada pela Previdência. Os detalhes estão no guia da falta justificada.",
           tipoPrazo: "sem_prazo",
-          fonte: { ...CLT_CAMARA("art. 131"), nome: "CLT, art. 131 (texto atualizado da Câmara dos Deputados), e Lei 15.371/2026, art. 6º (inciso II, a partir de 1º/01/2027)" },
+          fonte: { ...CLT_CAMARA("art. 131"), nome: "CLT, art. 131 (texto atualizado da Câmara dos Deputados), e Lei 15.371/2026, art. 6º (inciso II, a partir de 1º/01/2027)", consultadoEm: "2026-12-31" },
         },
         {
           titulo: "Quando se perde o direito às férias daquele período",
@@ -151,7 +152,7 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "A partir de 2027: férias logo depois da licença-paternidade",
-          texto: "Pela Lei 15.371/2026, que entra em vigor em 1º de janeiro de 2027, o empregado tem direito de tirar as férias logo depois da licença-paternidade, se avisar com pelo menos 30 dias de antecedência da data esperada do parto ou do termo judicial de guarda. Se o parto vier antes, esse aviso é dispensado.",
+          texto: "Pela Lei 15.371/2026, que entra em vigor em 1º de janeiro de 2027, o empregado tem direito de tirar as férias logo depois da licença-paternidade, se avisar com pelo menos 30 dias de antecedência da data esperada do parto ou do termo judicial de guarda. Se o parto vier antes, a antecedência de 30 dias é dispensada.",
           prazo: "30 dias antes do parto",
           tipoPrazo: "legal",
           fonte: L15371,

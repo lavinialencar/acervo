@@ -73,7 +73,7 @@ const faq = [
   { p: "O Acervo guarda as minhas respostas?", r: TENHO_DIREITO_COFRE
       ? "Não. A conta é feita no seu celular e as respostas nunca saem dele. Se você quiser guardar o resultado, vai só o sim, o talvez ou o não de cada benefício, numa conta sua, e você apaga quando quiser."
       : "Não. A conta é feita no seu celular e as respostas nunca saem dele." },
-  { p: "De onde vêm os limites?", r: `Das ${nLeis} leis e decretos citados em cada benefício, lidos no site do Planalto, e do salário mínimo de 2026, ${reais(sm)}. Quando a lei ou o salário mínimo mudam, a página muda junto.` },
+  { p: "De onde vêm os limites?", r: `Das ${nLeis} leis e decretos citados em cada benefício, lidos no site do Planalto, e do salário mínimo de 2027, ${reais(sm)}, que vale a partir de 01/01/2027. Quando a lei ou o salário mínimo mudam, a página muda junto.` },
 ];
 
 const url = new URL("/tenho-direito", Astro.site).toString();
@@ -142,7 +142,7 @@ const leis = [
     <h2 id="passos-t">Como funciona</h2>
     <ol class="trilho-passos" role="list">
       <li><span class="marcador" aria-hidden="true">1</span><h3>Responda 6 perguntas</h3><p>A renda da casa, quantas pessoas moram nela, a sua idade e três de sim ou não. Leva uns 2 minutos.</p></li>
-      <li><span class="marcador" aria-hidden="true">2</span><h3>A conta é feita no celular</h3><p>As respostas são comparadas com o limite de cada lei <b>no seu aparelho</b>, com o salário mínimo de 2026.</p></li>
+      <li><span class="marcador" aria-hidden="true">2</span><h3>A conta é feita no celular</h3><p>As respostas são comparadas com o limite de cada lei <b>no seu aparelho</b>, com o salário mínimo de 2027.</p></li>
       <li><span class="marcador" aria-hidden="true">3</span><h3>Veja a regra e a lei</h3><p>Cada benefício diz sim, talvez ou não, com o motivo, a lei de onde o limite saiu e o guia que explica como pedir.</p></li>
     </ol>
   </section>
@@ -231,7 +231,7 @@ const leis = [
 
   <section class="miolo td-regras" aria-labelledby="regras-t" id="regras">
     <h2 id="regras-t">As regras de cada benefício</h2>
-    <p class="td-lead">Os limites de 2026, com o salário mínimo de <span class="num">{reais(sm)}</span>. Cada regra traz a lei de onde saiu e o dia em que a gente leu.</p>
+    <p class="td-lead">Os limites de 2027, com o salário mínimo de <span class="num">{reais(sm)}</span>, que vale a partir de 01/01/2027. Cada regra traz a lei de onde saiu e o dia em que a gente leu.</p>
     <ul class="grade-b" role="list">
       {beneficios.map((b) => (
         <li class="regra" id={`regra-${b.id}`}>

@@ -108,3 +108,10 @@ Fontes abertas:
 - Desconto de empréstimo consignado nas férias, e INSS e imposto de renda sobre férias e abono: não li.
 - Regras da convenção coletiva de cada categoria.
 - Férias de quem tem jornada de tempo parcial anteriores a 2017.
+
+## Conferência de 31/12/2026
+
+- Lei 15.371/2026 relida inteira no Planalto (https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15371.htm). Art. 6º, novo § 5º do art. 134 da CLT: no parto antecipado, a antecedência de 30 dias do pedido é dispensada. O guia dizia "esse aviso é dispensado": o que cai são os 30 dias de antecedência, não o aviso.
+- Art. 131: o nascimento de filho já está na lista do art. 473 (inciso I). O guia dizia que a licença-paternidade "entra nessa lista" em 2027; agora diz que o texto passa a citar a licença.
+- O resto do guia segue com a leitura de 29/11/2026.
+- Art. 131, inciso V: a suspensão pra responder a inquérito administrativo e a prisão preventiva também não contam como falta, quando a pessoa é absolvida ou impronunciada. Faltava no guia.

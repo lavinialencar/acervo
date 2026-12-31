@@ -86,9 +86,9 @@ export const guia: GuiaSite = {
         },
         {
           titulo: "O que não entra na renda",
-          texto: "Ficam fora da soma os benefícios assistenciais eventuais e temporários, as rendas eventuais ou sazonais e os valores de programas assistenciais de transferência de renda. O BPC é a exceção: ele entra na renda.",
+          texto: "Ficam fora da soma os benefícios assistenciais eventuais e temporários, a indenização por rompimento de barragem e os valores de programas assistenciais de transferência de renda. O BPC é a exceção: ele entra na renda. A renda eventual ou sazonal só sai da conta na forma que uma norma do ministério definir, e não achamos essa norma até 31/12/2026.",
           tipoPrazo: "sem_prazo",
-          fonte: DEC("art. 5º, VI"),
+          fonte: { ...PORT("art. 2º, X"), nome: "Portaria MC 810/2022, art. 2º, X, no texto consolidado pelo MDS em dezembro de 2025, e Decreto 11.016/2022, art. 5º, VI", consultadoEm: "2026-12-31" },
         },
         {
           titulo: "Renda maior: só se um programa pedir",
@@ -297,10 +297,10 @@ export const guia: GuiaSite = {
       passos: [
         {
           titulo: "Bolsa Família",
-          texto: "A lei do programa pede inscrição no Cadastro Único e renda por pessoa de até R$ 218 por mês, valor da Lei 14.601/2023 que vale em 2026. O guia do Bolsa Família tem as outras regras.",
+          texto: "A lei do programa pede inscrição no Cadastro Único e renda por pessoa de até R$ 218 por mês. O guia do Bolsa Família tem as outras regras.",
           prazo: "até R$ 218 por pessoa",
           tipoPrazo: "sem_prazo",
-          fonte: L14601,
+          fonte: { ...L14601, consultadoEm: "2026-12-31" },
         },
         {
           titulo: "BPC: cadastro em dia, com prazo pra regularizar",
@@ -346,7 +346,7 @@ export const guia: GuiaSite = {
     { p: "Cadastro Único: quem pode se inscrever?", r: "A família com renda mensal de até meio salário mínimo por pessoa. Família com renda maior só entra quando um programa social que usa o cadastro exige. Quem mora sozinho também pode se cadastrar." },
     { p: "Cadastro Único tem que ser atualizado de quanto em quanto tempo?", r: "No máximo a cada 24 meses, contados da inclusão ou da última atualização, mesmo sem mudança, e sempre que algo mudar na família. A partir de 18 meses, a família já pode ser convocada." },
     { p: "Pode fazer Cadastro Único pela internet?", r: "Não por inteiro. O cadastro é feito pessoalmente no posto da cidade. A norma do MDS permite começar com um pedido por meio eletrônico, mas os dados têm de ser completados no posto em até 90 dias. Pela internet, no app ou no site, dá pra consultar e tirar o comprovante." },
-    { p: "Cadastro Único e Bolsa Família são a mesma coisa?", r: "Não. O Cadastro Único é o registro das famílias de baixa renda, usado por vários programas. O Bolsa Família é um desses programas: pede o cadastro e renda por pessoa de até R$ 218 por mês, valor da lei de 2023 que vale em 2026." },
+    { p: "Cadastro Único e Bolsa Família são a mesma coisa?", r: "Não. O Cadastro Único é o registro das famílias de baixa renda, usado por vários programas. O Bolsa Família é um desses programas: pede o cadastro e renda por pessoa de até R$ 218 por mês." },
     { p: "Pode ter dois Cadastro Único no mesmo endereço?", r: "Pode, se forem duas famílias que moram na mesma casa e não dividem renda nem despesas, ou só dividem as contas da casa, como aluguel, água e luz. Cada pessoa só pode estar em uma família." },
     { p: "Pode fazer Cadastro Único com 17 anos?", r: "O responsável pela família tem de ter pelo menos 16 anos e morar na casa. Já o procurador, que vai no lugar do responsável, precisa ter 18 anos ou mais." },
     { p: "Cadastro Único atualiza sozinho?", r: "Às vezes. Desde dezembro de 2025, o cadastro pode contar como atualizado quando o governo muda os dados com informação de outros registros, como emprego formal, benefício do INSS ou óbito. Não vale pra quem mora sozinho nem duas vezes seguidas, e não dispensa atualizar quando algo muda." },
@@ -360,6 +360,7 @@ export const guia: GuiaSite = {
     "Prazo máximo pra pessoa ficar \"aguardando CPF\" antes da exclusão: o MDS disse que sairia em instrução normativa, que não lemos.",
     "Se o app Cadastro Único faz hoje o pedido de cadastro e a confirmação de dados que a norma prevê: a página do app fala em consulta, comprovante e localizar posto.",
     "As exceções à entrevista em casa pra quem mora sozinho: ficam em portaria e instruções do MDS que não lemos.",
+    "Quais rendas eventuais ou sazonais saem da conta da renda: a portaria deixa essa lista pra uma instrução normativa, que não achamos até 31/12/2026.",
     "Quanto tempo leva pra família entrar num programa depois do cadastro: depende de cada programa.",
     "Endereço e horário de cada posto e CRAS: são de cada cidade.",
   ],

@@ -54,3 +54,11 @@ Como li:
 ## Segundo leitor, 21/12/2026
 
 Primeira rodada: 87 afirmações, 72 confere, 7 diverge, 8 não achei. Corrigido: o passo das 9 datas virou três (Lei 662 com 7 datas, Lei 6.802 e Lei 14.759, cada uma com a sua URL); os nomes da tabela passaram a ser atribuídos à lista do MGI de 2026 no passo do MGI; Carnaval e Corpus Christi apoiados só no que o CNJ diz, com o alcance da portaria (unidades do CNJ); art. 6º da Lei 605 (sem pagamento pra quem faltou sem motivo na semana); "empregado" no lugar de "carteira assinada"; título do art. 3º limitado a estado, DF e município; "costuma" e "não cria feriado pra empresa" saíram; "9 feriados nacionais de data fixa" (o Código Eleitoral, art. 380, faz feriado o dia de eleição; 2027 não tem eleição).
+
+## Conferência de 31/12/2026
+
+- **Saiu a portaria:** Portaria MGI 10.334, de 28/12/2026, Diário Oficial de 29/12/2026, edição 244-A, Seção 1 extra A, p. 1 (https://www.in.gov.br/web/dou/-/portaria-mgi-n-10.334-de-28-de-dezembro-de-2026-753080987), em vigor em 01/01/2027. Vale pra administração federal direta, autárquica e fundacional.
+- 10 feriados nacionais na lista (as 9 datas das leis e a Paixão de Cristo, 26/03).
+- Pontos facultativos: 04/01 (só na Esplanada dos Ministérios), 05/01 (posse, só em Brasília), 08 e 09/02 (Carnaval), 10/02 até as 14h, 27/05 (Corpus Christi), 28/05, 28/10 comemorado em 01/11, 24/12 e 31/12 depois das 13h.
+- O dia da semana de cada data foi conferido por script no calendário de 2027.
+- A frase do guia agora diz de quem é a lista: órgãos, autarquias e fundações. A portaria não cita as empresas estatais.
