@@ -7,7 +7,6 @@ import { guias } from '../data/guias';
 import { ASSUNTOS, guiasDoAssunto, type Assunto } from '../logic/assuntos';
 import type { MedidasDosBlocos } from '../logic/blocos';
 import { cor, fonte } from '../theme/tokens';
-import { Grade } from './Bloco';
 import { Desenho } from './Desenhos';
 
 // O alto da aba Guias (parte 155): um quadro por assunto, com o desenho dele. Quatro por
@@ -16,38 +15,39 @@ import { Desenho } from './Desenhos';
 // guia; o do luto, em cinza.
 export function QuadrosDeAssunto({ valor, aoEscolher, medidas }: { valor: Assunto; aoEscolher: (assunto: Assunto) => void; medidas: MedidasDosBlocos }) {
   const colunas = medidas.colunas === 3 ? 8 : medidas.largura < 318 ? 3 : 4;
-  const largura = (medidas.largura - 8 * (colunas - 1)) / colunas;
+  // Arredonda pra baixo, que um décimo a mais joga o último quadro pra fileira de baixo.
+  const largura = Math.floor(((medidas.largura - 8 * (colunas - 1)) / colunas) * 10) / 10;
   // "Documentos" em 13 e meio negrito mede uns 80.
   const letra = medidas.colunas === 3 || largura >= 82 ? 13 : 12;
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="Assunto dos guias">
-      <Grade colunas={colunas} vao={8}>
-        {ASSUNTOS.map((a) => {
-          const ativo = a.id === valor;
-          const quantos = guiasDoAssunto(guias, a.id).length;
-          return (
-            <Pressable
-              key={a.id}
-              accessibilityRole="radio"
-              accessibilityLabel={`Assunto ${a.nome}, ${quantos} guias`}
-              accessibilityState={{ checked: ativo }}
-              aria-checked={ativo}
-              style={({ pressed }) => [estilos.quadro, ativo && { backgroundColor: a.luto ? cor.blocoCinza : cor.blocoClaro }, pressed && estilos.apertado]}
-              onPress={() => aoEscolher(a.id)}
-            >
-              <Desenho nome={a.desenho} tamanho={34} corpo />
-              <Text style={[estilos.nome, { fontSize: letra }, ativo && [estilos.nomeEscolhido, a.luto && { color: cor.tinta }]]} numberOfLines={1}>
-                {a.nome}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </Grade>
+    // Uma fileira que quebra sozinha, sem <Grade>: ao girar o aparelho o quadro muda de lugar sem ser montado de novo.
+    <View accessibilityRole="radiogroup" accessibilityLabel="Assunto dos guias" style={estilos.grade}>
+      {ASSUNTOS.map((a) => {
+        const ativo = a.id === valor;
+        const quantos = guiasDoAssunto(guias, a.id).length;
+        return (
+          <Pressable
+            key={a.id}
+            accessibilityRole="radio"
+            accessibilityLabel={`Assunto ${a.nome}, ${quantos} guias`}
+            accessibilityState={{ checked: ativo }}
+            aria-checked={ativo}
+            style={({ pressed }) => [estilos.quadro, { width: largura }, ativo && { backgroundColor: a.luto ? cor.blocoCinza : cor.blocoClaro }, pressed && estilos.apertado]}
+            onPress={() => aoEscolher(a.id)}
+          >
+            <Desenho nome={a.desenho} tamanho={34} corpo />
+            <Text style={[estilos.nome, { fontSize: letra }, ativo && [estilos.nomeEscolhido, a.luto && { color: cor.tinta }]]} numberOfLines={1}>
+              {a.nome}
+            </Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
+  grade: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   quadro: { minHeight: 78, borderRadius: 20, backgroundColor: cor.fosco, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 9 },
   apertado: { opacity: 0.85 },
   nome: { lineHeight: 16, fontFamily: fonte.medio, color: cor.tinta },
