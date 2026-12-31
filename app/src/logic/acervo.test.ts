@@ -2,18 +2,22 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 jest.mock('expo-sqlite', () => require('../db/testFakeExpoSqlite'));
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'x' }));
 
 import { guias } from '../data/guias';
+import { TIPOS_DOCUMENTO } from '../db/documentos';
 import { DESENHOS } from '../components/desenhosGerados';
 import type { Guia, PassoGuia } from '../types/modelo';
 import {
   buscarPrazos,
   desenhoDaPendencia,
   desenhoDoGuia,
+  desenhoDoTipo,
   documentosPorFamilia,
   ehValidadeDeDocumento,
   guiasAbertos,
   nomesDaFamilia,
+  resumoDaPasta,
   resumoDoAcervo,
   textoFeitos,
   tituloNaLinha,
@@ -161,5 +165,33 @@ describe('busca do Acervo nos prazos', () => {
     expect(buscarPrazos(pend, '6.015').map((p) => p.id)).toEqual(['guia:filho:registro']);
     expect(buscarPrazos(pend, 'cnh ana').map((p) => p.id)).toEqual(['doc:cnh:validade']);
     expect(buscarPrazos(pend, '  ')).toEqual([]);
+  });
+});
+
+describe('a pasta de documentos', () => {
+  const doc = (nome: string, validade: string | null = null, donoId: string | null = null) => ({ nome, validade, donoId });
+
+  it('o que vence em 30 dias ou já venceu vem na frente, com a data', () => {
+    expect(resumoDaPasta([doc('CNH', '2027-01-07'), doc('Documento do carro (CRLV)')], hoje)).toBe('CNH vence em 21 dias, Documento do carro');
+    expect(resumoDaPasta([doc('CNH', '2026-11-20'), doc('A'), doc('B')], hoje)).toBe('CNH venceu em 20/11 e mais 2');
+  });
+
+  it('sem nada perto de vencer, só os nomes', () => {
+    expect(resumoDaPasta([doc('RG ou CIN', '2035-01-01'), doc('Título de eleitor')], hoje)).toBe('RG ou CIN e Título de eleitor');
+  });
+
+  it('com um só, ele e a validade; sem validade, só ele', () => {
+    expect(resumoDaPasta([doc('Passaporte', '2031-03-14')], hoje)).toBe('Passaporte, até 14/03/2031');
+    expect(resumoDaPasta([doc('Certidão de nascimento')], hoje)).toBe('Certidão de nascimento');
+  });
+
+  it('documento de quem morreu não avisa que vence', () => {
+    const morreu = (d: { donoId?: string | null }) => d.donoId === 'x';
+    expect(resumoDaPasta([doc('CNH', '2027-01-07', 'x')], hoje, morreu)).toBe('CNH');
+    expect(resumoDaPasta([doc('CNH', '2027-01-07', 'x'), doc('CRLV')], hoje, morreu)).toBe('CNH e CRLV');
+  });
+
+  it('todo tipo de documento tem um desenho que existe', () => {
+    for (const tipo of [...TIPOS_DOCUMENTO, null, 'Outro']) expect(DESENHOS[desenhoDoTipo(tipo)]).toBeDefined();
   });
 });

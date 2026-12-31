@@ -97,3 +97,8 @@ export function validadeNoCartao(validade: string | null | undefined, hoje: Date
   return `Até ${dd}/${mm}/${d.getFullYear()}`;
 }
 
+// A mesma validade no meio de uma frase: "até 14/03/2031", "vence em 15 dias".
+export function validadeNaFrase(validade: string | null | undefined, hoje: Date = new Date()): string {
+  const texto = validadeNoCartao(validade, hoje);
+  return texto.charAt(0).toLowerCase() + texto.slice(1);
+}
