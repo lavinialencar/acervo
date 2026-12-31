@@ -7,6 +7,7 @@ import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { comNomeDaDose } from '../db/saude';
 import { guias } from '../data/guias';
 import { DA_CASA, donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
+import { AnoEmFaixas } from '../components/AnoEmFaixas';
 import { Avatar } from '../components/Avatar';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { ROTULO_PRAZO } from '../components/BadgeTipoPrazo';
@@ -23,6 +24,7 @@ import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../nav
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva, tituloQueCabe } from '../logic/texto';
+import { feitosDoAno } from '../logic/ano';
 import { medidasDosBlocos, metadesDaCentral } from '../logic/blocos';
 import { dataDoPrazo, dataFalada, ordemDaCentral, partesDoTempo, quantosAVista, tempoDoPrazo } from '../logic/central';
 import { corDoGuia, corDoPrazo, type CorDeBloco } from '../logic/cores';
@@ -39,6 +41,9 @@ import { ehDeSaude } from '../logic/saude';
 // "Vem aí" e "A data já passou". Cada linha tem o desenho do que se faz, de quem é, a
 // data, o tipo do prazo e quanto falta na ponta. Sem vermelho e sem "atrasado". No
 // computador o bloco fica à esquerda, em pé, e a lista à direita.
+//
+// No fim, o que já foi feito no ano, por assunto (parte 154). No computador ele fica
+// embaixo do bloco azul, onde sobrava lugar.
 //
 // A mesma tela abre a lista "Prazos da lei" da aba Acervo (filtro 'legal') e os
 // prazos de um perfil: sem o + e com tudo à vista.
@@ -104,6 +109,16 @@ export function CentralScreen() {
   const visiveis = useMemo(
     () => filtrarPorDono(daTela, escolhido, (p) => p.pessoa_id, pessoas),
     [daTela, escolhido, pessoas]
+  );
+  const ano = useMemo(
+    () =>
+      dentro
+        ? null
+        : feitosDoAno(
+            filtrarPorDono(todas, escolhido, (p) => p.pessoa_id, pessoas),
+            filtrarPorDono(passos, escolhido, (p) => p.pessoa_id, pessoas)
+          ),
+    [dentro, todas, passos, escolhido, pessoas]
   );
   const guiasEmAndamento = useMemo(() => guiasAbertos(guias, todas, passos).length, [todas, passos]);
 
@@ -229,6 +244,8 @@ export function CentralScreen() {
     <SemPrazo medidas={medidasDoGrande} aoTocar={marcar} />
   ) : null;
 
+  const doAno = ano ? <AnoEmFaixas ano={ano} largura={metades ? metades.largura : medidas.largura} doTitulo={medidas.margemDoTexto - medidas.margem} /> : null;
+
   return (
     <View style={estilos.container}>
       <ScrollView
@@ -268,7 +285,14 @@ export function CentralScreen() {
         ) : null}
 
         <View style={metades ? [estilos.metades, { paddingHorizontal: metades.margem, gap: metades.vao - RECUO_DA_LINHA }] : null}>
-          {grande ? <View style={metades ? null : { paddingHorizontal: medidas.margem }}>{grande}</View> : null}
+          {metades ? (
+            <View style={{ width: metades.largura }}>
+              {grande}
+              {doAno ? <View style={estilos.anoEmbaixo}>{doAno}</View> : null}
+            </View>
+          ) : grande ? (
+            <View style={{ paddingHorizontal: medidas.margem }}>{grande}</View>
+          ) : null}
           <View style={metades ? { width: metades.lista, marginRight: -RECUO_DA_LINHA } : [estilos.lista, { paddingHorizontal: medidas.margemDoTexto - RECUO_DA_LINHA }]}>
             {vemAi.length > 0 ? (
               <View>
@@ -290,6 +314,7 @@ export function CentralScreen() {
             ) : null}
             {doAcervo}
           </View>
+          {doAno && !metades ? <View style={[estilos.anoNoFim, { paddingHorizontal: medidas.margem }]}>{doAno}</View> : null}
         </View>
 
         {dentro && carregado && visiveis.length === 0 ? (
@@ -437,6 +462,8 @@ const estilos = StyleSheet.create({
   frase: { fontSize: 14, color: cor.fraco, marginTop: 6, fontFamily: fonte.regular, lineHeight: 20 },
   metades: { flexDirection: 'row', alignItems: 'flex-start' },
   lista: { paddingTop: 14, gap: 8 },
+  anoEmbaixo: { marginTop: 22 },
+  anoNoFim: { marginTop: 10 },
   cresce: { flexGrow: 1, minHeight: 10 },
   branco: { color: cor.papel },
 
