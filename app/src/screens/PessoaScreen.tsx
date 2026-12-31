@@ -13,6 +13,7 @@ import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
 import { atualizarAvisos } from '../avisos';
 import { Avatar } from '../components/Avatar';
+import { ROTULO_PRAZO } from '../components/BadgeTipoPrazo';
 import { Bloco, Etiqueta, Grade } from '../components/Bloco';
 import { BlocoDeNumero, contar } from '../components/BlocoDeNumero';
 import { Desenho } from '../components/Desenhos';
@@ -23,7 +24,7 @@ import { TelaErro } from '../components/TelaErro';
 import { alerta } from '../logic/alerta';
 import { exportarDados } from '../logic/exportarDados';
 import { textoPerfilExportado } from '../logic/resumoCopia';
-import { desenhoDoGuia, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } from '../logic/acervo';
+import { desenhoDoGuia, ehValidadeDeDocumento, guiasAbertos, textoFeitos, tituloNaLinha, vencePerto } from '../logic/acervo';
 import { EssencialNaTela, etiquetasDaPessoa, situacaoDosEssenciais, textoDosEssenciais } from '../logic/pessoas';
 import { ordemDaCentral, tempoDoPrazo } from '../logic/central';
 import { corDoGuia } from '../logic/cores';
@@ -462,7 +463,10 @@ function BlocoDoProximo({ prazo, total, largura, aoTocar }: { prazo: PendenciaRo
   const doTexto = largura - 40 - 84;
   const letra = Math.min(largura < 330 ? 38 : 46, Math.floor(doTexto / (tempo.length * 0.53)));
   const outros = total - 1;
-  const etiqueta = !prazo ? `${total} correndo` : outros === 0 ? 'só este' : outros === 1 ? 'e mais 1 prazo' : `e mais ${outros} prazos`;
+  const mais = outros === 0 ? null : outros === 1 ? 'e mais 1 prazo' : `e mais ${outros} prazos`;
+  // Recomendação nunca passa por obrigação: o tipo do prazo fica escrito. Validade de
+  // documento não tem tipo, e a etiqueta diz quantos há.
+  const tipo = prazo && !ehValidadeDeDocumento(prazo) ? ROTULO_PRAZO[prazo.tipo_prazo] : null;
   return (
     <Bloco fundo={deLuto ? 'blocoNoite' : 'no'} rotulo={`Prazos: ${total}`} aoTocar={aoTocar} style={estilos.proximo}>
       <View style={estilos.proximoDesenho} aria-hidden pointerEvents="none">
@@ -471,7 +475,10 @@ function BlocoDoProximo({ prazo, total, largura, aoTocar }: { prazo: PendenciaRo
       {prazo ? <Text style={[estilos.proximoTitulo, { maxWidth: doTexto }]}>{tituloQueCabe(tituloNaLinha(prazo), doTexto, 15.5).texto}</Text> : null}
       <Text style={[estilos.proximoTempo, { fontSize: letra, lineHeight: Math.round(letra * 1.1), letterSpacing: -letra * 0.03 }]}>{tempo}</Text>
       <View style={estilos.cresce} />
-      <Etiqueta texto={etiqueta} style={estilos.proximoEtiqueta} />
+      <View style={estilos.proximoPe}>
+        <Etiqueta texto={tipo ?? (prazo ? (mais ?? 'só este') : `${total} correndo`)} />
+        {tipo && mais ? <Text style={estilos.proximoMais}>{mais}</Text> : null}
+      </View>
     </Bloco>
   );
 }
@@ -551,7 +558,8 @@ const estilos = StyleSheet.create({
   proximoTitulo: { fontSize: 15.5, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.papel },
   proximoTempo: { fontFamily: fonte.titulo, color: cor.papel, marginTop: 2, fontVariant: ['tabular-nums'] },
   proximoDesenho: { position: 'absolute', right: 16, bottom: 14 },
-  proximoEtiqueta: { marginLeft: -2 },
+  proximoPe: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 4, marginLeft: -2, paddingRight: 84 },
+  proximoMais: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.papel, fontVariant: ['tabular-nums'] },
   respiro: { marginTop: 24 },
   semAviso: {
     fontSize: 14,
