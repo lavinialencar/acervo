@@ -1734,6 +1734,17 @@ Achado ao conferir, no app no ar, o que a página /app promete. O contrato dizia
 4. **Importar de novo** atualiza os dois, porque o identificador de cada um é fixo (onde o calendário respeitar).
 5. **Não testado dentro do Google Agenda:** pede entrar numa conta e importar o arquivo nela.
 
+## 31/12/2026, parte 148: na /app, "Como funciona" vira "O papel vira aviso"
+
+Escolha dela: a versão 8 da quarta rodada, em imagem. Antes, três recusas (os 3 passos com mais detalhe, outros três arranjos dos passos e um modelo que se tocava) e um painel com 20 páginas reais, do qual ela escolheu a 1: documento de verdade, grande, num bloco de uma cor só.
+
+1. **A cena:** um contrato de aluguel com o término em marca-texto, e por cima o lembrete que chega no calendário 30 dias antes. Nada pra tocar.
+2. **É o que o app faz.** O contrato, a data e o lembrete são os do teste: o app lê este texto, em 5 larguras de PDF e em 2 fotos, e o arquivo do calendário sai com "Vence em 30 dias: Contrato de aluguel", 1º de março, 9h (partes 146 e 147).
+3. **Quem põe no calendário é a pessoa.** A frase diz isso: o app no navegador não manda aviso sozinho, ele gera o arquivo do calendário.
+4. **Os 3 passos saem da /app** e continuam no /tenho-direito. A regra dos avisos, que só estava no passo 3, foi pra "E mais": prazo com 7 dias, véspera e dia; documento com 30, 7 e o dia; sempre às 9h.
+5. **Letra do contrato:** o Android não tem Times, e a que ele usa é mais larga. O cartão segue o fluxo do papel e desce junto, então a data nunca fica coberta. Medido de 320 a 1440 px com Times e com Georgia, que é mais larga.
+6. **Entrada:** o marca-texto passa pela data e o cartão sobe, uma vez. Com menos movimento, sem script e na impressão, já aparece pronto.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

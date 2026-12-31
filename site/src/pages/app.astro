@@ -15,6 +15,7 @@
 // Desde 25/12/2026 (parte 143) o topo tem três blocos do app em leque, sem celular desenhado (proposta 13), e o celular com
 // os três avisos foi pro fim da página, logo antes do último convite (pedido dela: "rola deixar no final da pagina entao?").
 // O dia de exemplo da página inteira é 31/12/2026, o mesmo da TelaCentral.
+// Desde 31/12/2026 (parte 148) o "Como funciona" em 3 passos deu lugar a uma cena: o papel vira aviso.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import TelaCentral from "../components/TelaCentral.astro";
@@ -101,13 +102,31 @@ const avisos = [
     </div>
   </section>
 
-  <section class="miolo passos" aria-labelledby="passos-t">
-    <h2 id="passos-t">Como funciona</h2>
-    <ol class="trilho-passos" role="list">
-      <li><span class="marcador" aria-hidden="true">1</span><h3>Escolha o que aconteceu</h3><p>São {nApp} guias no app, por momento da vida: filho, morte na família, multa, mudança, rescisão, golpe. Dá pra buscar pelo nome.</p></li>
-      <li><span class="marcador" aria-hidden="true">2</span><h3>Marque a data</h3><p>Nos guias com prazo que conta de um dia, você marca quando aconteceu e o app <b>calcula cada vencimento</b>. As pendências vão pra Central.</p></li>
-      <li><span class="marcador" aria-hidden="true">3</span><h3>Receba o aviso</h3><p>No celular, às 9h: 7 dias antes, na véspera e no dia. Tocar no aviso abre a pendência com o que fazer.</p></li>
-    </ol>
+  {/* O que o app faz, numa cena só (31/12/2026, parte 148): a data marcada no contrato vira o lembrete do calendário. É a
+      versão 8, escolhida por ela, no lugar dos 3 passos com linha. Testado com este mesmo texto: o app lê o papel, em foto
+      ou PDF, e o arquivo do calendário sai com este lembrete (partes 146 e 147). */}
+  <section class="miolo pa" aria-labelledby="papel-t">
+    <div class="pa-bloco">
+      <div class="pa-txt">
+        <h2 id="papel-t">O papel <sem-quebra>vira aviso</sem-quebra></h2>
+        <p>Ponha no Acervo a foto ou o PDF do contrato, da CNH ou do seguro. Ele acha a data, você confere e põe no seu calendário, com lembrete 30 dias antes.</p>
+      </div>
+      <div class="pa-cena" role="img" aria-label="Exemplo: um contrato de locação com o término marcado, 31 de março de 2027, e o lembrete no calendário em 1º de março, às 9h: vence em 30 dias, contrato de aluguel" data-nosnippet>
+        <div class="pa-folha" aria-hidden="true">
+          <p class="pa-doc">CONTRATO DE LOCAÇÃO</p>
+          <p><b>LOCADOR:</b> Paulo Reis</p>
+          <p><b>LOCATÁRIA:</b> Ana Souza</p>
+          <p><b>IMÓVEL:</b> Rua do Sol, 120, apto.&nbsp;302</p>
+          <p class="pa-cl"><b>CLÁUSULA 1ª. DO PRAZO</b></p>
+          <p>O prazo da locação é de 30 (trinta) meses, com início em 1º de outubro de 2024 e <mark class="pa-marca">término em 31 de março de 2027</mark>, data em que a LOCATÁRIA devolverá o imóvel.</p>
+        </div>
+        <div class="pa-cartao" aria-hidden="true">
+          <p class="av-cab"><svg viewBox="0 0 256 256" width="21" height="21" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" /></svg><span>Calendário</span><span class="av-h num">1 mar, 9:00</span></p>
+          <p class="av-t">Vence em 30 dias: <sem-quebra>Contrato de aluguel</sem-quebra></p>
+          <p class="av-c">31 de março de 2027</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="miolo recursos" aria-labelledby="rec-t">
@@ -211,7 +230,7 @@ const avisos = [
         <li>Aba Acervo: busca de uma vez em documentos, prazos e guias, e documentos separados por tipo</li>
         <li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li>
         <li>Pedido de guia que não existe, guardado no aparelho</li>
-        <li>Aviso de documento 30 dias antes, 7 dias antes e no dia</li>
+        <li>Aviso às 9h: de prazo, 7 dias antes, na véspera e no dia; de documento, 30 dias antes, 7 dias antes e no dia</li>
         <li>Uma observação por documento, como onde está o original</li>
         <li>Ficha no aviso fixo do Android e no widget do iPhone</li>
         <li>Perdeu o código da sincronização, ninguém recupera, nem a gente</li>
@@ -335,15 +354,26 @@ const avisos = [
 .a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
 .a3 .no-av{right:calc(100% - 5px)}
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:1.08}
-.passos{margin-top:8px}
-/* trilha: cada marcador no centro do seu texto, a linha reta do centro do 1 ao centro do 3. A linha se desenha na
-   entrada (--x no computador, --y em cada trecho no celular, de 0 a 1, pelo script); o padrão é 1, inteira */
-.trilho-passos{--vao:28px;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao);position:relative}
-.trilho-passos::before{content:"";position:absolute;top:20px;left:calc((100% - 2 * var(--vao)) / 6);right:calc((100% - 2 * var(--vao)) / 6);height:2px;background:var(--tinta);transform:scaleX(var(--x,1));transform-origin:left center}
-.trilho-passos li{display:flex;flex-direction:column;align-items:center;text-align:center}
-.trilho-passos .marcador{margin-bottom:22px}
-.trilho-passos h3{font-size:21px;margin-bottom:8px}
-.trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
+/* o papel vira aviso: um bloco azul só, com o contrato entrando por baixo e o lembrete por cima. O papel e o cartão seguem o
+   fluxo do texto: onde a letra do contrato for mais larga (Android não tem Times), a cláusula ganha uma linha e o cartão
+   desce junto, sem cobrir a data. --m é o marca-texto, de 0 a 1; --c é o cartão, de 1 (fora da moldura) a 0 (no lugar) */
+.pa{margin-top:8px}
+.pa-bloco{display:grid;grid-template-columns:minmax(0,352fr) minmax(0,598fr);column-gap:clamp(34px,5.9vw,66px);padding-left:clamp(32px,5vw,56px);border-radius:var(--raio-bloco-cor);background:var(--no);color:#fff;overflow:hidden}
+.pa-txt{align-self:center;padding:48px 0}
+.pa h2{margin:0;color:#fff;font-size:clamp(38px,4.85vw,54px);letter-spacing:-.035em!important;line-height:1.02}
+.pa-txt p{margin:22px 0 0;font-size:18px;line-height:1.55;color:#fff}
+.pa-cena{padding:34px 0 42px}
+.pa-folha{position:relative;margin-right:clamp(24px,5.2vw,58px);padding:clamp(28px,3.6vw,40px) clamp(24px,4.1vw,46px) 0;transform:rotate(-2.5deg);transform-origin:50% 0;font-family:"Times New Roman",Tinos,"Liberation Serif",serif;font-size:clamp(14.4px,1.52vw,17px);line-height:1.42;color:#1c1c1e}
+.pa-folha::before{content:"";position:absolute;z-index:-1;inset:0 0 -460px;background:#fff;box-shadow:0 2px 4px rgba(21,23,28,.16),0 30px 60px -16px rgba(12,18,52,.55)}
+.pa-folha p{margin:0 0 .62em;font:inherit;letter-spacing:0;color:inherit}
+.pa-folha .pa-doc{margin-bottom:1.3em;text-align:center;font-weight:700}
+.pa-folha .pa-cl{margin:1.1em 0 .3em}
+.pa-marca{margin:0 -.3em 0 -.08em;padding:.06em .3em .1em .18em;border-radius:.5em .15em .45em .2em;color:inherit;white-space:nowrap;background:linear-gradient(98deg,rgba(255,201,60,0) .4%,#FFC93C 1.8%,#FFD566 45%,#FFC93C 97.5%,rgba(255,201,60,0) 99.8%) no-repeat;background-size:calc(var(--m,1) * 100%) 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pa-cartao{position:relative;width:min(348px,100% - 26px);margin:16px 26px 0 auto;padding:14px 18px 16px;border-radius:20px;background:var(--papel);box-shadow:0 2px 6px rgba(21,23,28,.10),0 22px 48px -10px rgba(21,23,28,.38);transform:translateY(calc(var(--c,0) * (100% + 90px)))}
+.pa-cartao .av-cab{font-size:13px}
+.pa-cartao .av-cab svg{flex:none;color:var(--no)}
+.pa-cartao .av-t{font-size:16.5px;font-weight:650}
+.pa-cartao .av-c{font-size:14.5px}
 .recursos{margin-top:120px}
 /* funções enxutas (parte 75): cada uma num cartão, com título, uma frase e a tela embaixo, alinhada pelo pé do cartão.
    O que era tópico de cada função foi pra lista do "E mais" */
@@ -521,12 +551,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .recursos,.cofre,.faq,.no-fim{margin-top:96px}
   .no-fim + .fecho{margin-top:64px}
   .fecho{margin-top:96px}
-  .trilho-passos{grid-template-columns:1fr;gap:0}
-  .trilho-passos::before{content:none}
-  .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}
-  .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta);transform:scaleY(var(--y,1));transform-origin:center top}
-  .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
-  .trilho-passos h3{padding-top:8px}
   .grade-rec{grid-template-columns:minmax(0,1fr);gap:16px}
   .rec{padding:26px 22px 24px;border-radius:26px}
   .mais-lista{grid-template-columns:minmax(0,1fr)}
@@ -539,6 +563,17 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 @media (max-width:499px){
   .topo-acao :global(.botao),.fecho-acao :global(.botao){flex:1 1 auto;justify-content:center}
 }
+/* abaixo de 720 as duas colunas ficam estreitas: o texto em cima, o papel embaixo */
+@media (max-width:719px){
+  .pa-bloco{display:block;padding-left:0}
+  .pa-txt{padding:30px 24px 0}
+  .pa h2{font-size:38px}
+  .pa-txt p{margin-top:14px;font-size:16.5px}
+  .pa-cena{padding:28px 0 26px}
+  .pa-folha{width:min(100% - 48px,440px);margin:0 auto;padding:24px 22px 0;transform:rotate(-2deg)}
+  .pa-cartao{width:min(100% - 28px,440px);margin:14px auto 0}
+}
+@media (max-width:344px){.pa-marca{white-space:normal}}
 @media (max-width:699px){
   /* no celular o título quebra em 2 linhas: centrado, ele se afastava do cadeado; à esquerda, os dois ficam juntos */
   .cofre-caixa{text-align:left}
@@ -547,9 +582,11 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 }
 /* impressão: tudo no lugar, mesmo se a página for impressa antes de a animação tocar */
 @media print{
-  .trilho-passos::before,.trilho-passos li::after,.fio{transform:none!important}
+  .fio{transform:none!important}
+  .pa-bloco{--m:1!important;--c:0!important;background:none;border:1px solid var(--linha);break-inside:avoid}
+  .pa h2,.pa-txt p{color:var(--tinta)}
   .leque{break-inside:avoid}
-  .trilho-passos .marcador,.no-av{opacity:1!important;visibility:visible!important;transform:none!important}
+  .no-av{opacity:1!important;visibility:visible!important;transform:none!important}
   .faq details{display:block}
   .faq details > p{display:block}
 }
@@ -559,9 +596,9 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   import { gsap } from "gsap";
   import { podeAnimar, solta } from "../scripts/entrada";
   // A assinatura da marca (DESIGN.md seção 9, parte 64): a linha reta se desenha e o ponto azul pousa, com as curvas da
-  // home (power2.inOut no traço, back.out(2.6) no pouso). Só o leque do topo, o "Como funciona" e o celular do fim animam. Texto nenhum some: só
+  // home (power2.inOut no traço, back.out(2.6) no pouso). Só o leque do topo, o papel e o celular do fim animam. Texto nenhum some: só
   // as linhas, os fios e os pontos, que são enfeite (aria-hidden). A posição mora toda no CSS; o script só esconde e
-  // anima transform, opacidade e as variáveis --q, --f, --g, --x e --y, que valem 1 sem ele. (--f é o tamanho do bloco da tela, de 94% a 100%.)
+  // anima transform, opacidade e as variáveis --q, --f, --g e --m, que valem 1 sem ele, e --c, que vale 0. (--f é o tamanho do bloco da tela, de 94% a 100%.)
   // O estado de antes (linha sem desenhar, ponto escondido) já vem do styles/entrada.css, desde a primeira pintura.
   const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
 
@@ -622,81 +659,34 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   }
   solta(palco);
 
-  // Como funciona, o bloco-chave: a linha reta liga os 3 passos e cada marcador pousa quando a linha chega nele. Toca
-  // uma vez, quando a lista chega a 60% da altura da tela (um IntersectionObserver só, sem ScrollTrigger), com a máquina
-  // de estado do guia (scripts/guia.ts, movimento): aberta já abaixo da lista, entrando por cima, impressa ou com a tela
-  // mudando no meio, a lista aparece pronta.
-  const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
-  if (ol && podeAnimar() && ol.getBoundingClientRect().bottom >= 0) {
-    const itens = [...ol.querySelectorAll<HTMLLIElement>(":scope > li")];
-    const marcas = itens.map((li) => li.querySelector<HTMLElement>(".marcador")).filter((m): m is HTMLElement => !!m);
-    const largo = window.matchMedia("(min-width: 900px)");
-    const curva = gsap.parseEase("power2.inOut");
-    // em que fração da duração o traço chega a uma fração f do caminho (o inverso da curva)
-    const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
-    let estado: "espera" | "tocando" | "feito" = "espera";
+  // O papel vira aviso, o bloco-chave: o marca-texto passa pela data do contrato e o lembrete do calendário sobe por cima do
+  // papel. Toca uma vez, quando a data chega a 75% da altura da tela. Nenhum texto some: o marca-texto é enfeite, e o cartão
+  // só começa abaixo da moldura do bloco. Página aberta já abaixo dele ou impressa: aparece pronto.
+  const papel = document.querySelector<HTMLElement>(".pa-bloco");
+  const marca = papel?.querySelector<HTMLElement>(".pa-marca");
+  if (papel && marca && podeAnimar() && papel.getBoundingClientRect().bottom >= 0) {
     let tl: gsap.core.Timeline | null = null;
-    let olho: IntersectionObserver | null = null;
-    let tamanho: ResizeObserver | null = null;
-
-    const pronto = () => {
-      if (estado === "feito") return;
-      estado = "feito";
-      tl?.progress(1).kill();
-      ol.style.removeProperty("--x");
-      itens.forEach((li) => li.style.removeProperty("--y"));
-      gsap.set(marcas, { clearProps: "transform,opacity,visibility" });
-      olho?.disconnect();
-      tamanho?.disconnect();
-      window.removeEventListener("scroll", confere);
+    const fim = () => {
+      olho.disconnect();
+      papel.style.removeProperty("--m");
+      papel.style.removeProperty("--c");
       window.removeEventListener("beforeprint", pronto);
-      largo.removeEventListener("change", troca);
+      window.removeEventListener("scroll", confere);
     };
-    // a restauração da rolagem (recarregar no meio da página) pode pular a lista sem o observador avisar
-    const confere = () => { if (estado === "espera" && ol.getBoundingClientRect().bottom < 0) pronto(); };
-    const troca = () => { if (estado === "tocando") pronto(); };
-
-    const toca = () => {
-      if (estado !== "espera") return;
-      olho?.disconnect();
-      estado = "tocando";
-      tl = gsap.timeline({ onComplete: pronto });
-      if (largo.matches) {
-        // computador: uma linha só, do centro do 1 ao centro do 3, em 1,2 s
-        const dur = 1.2;
-        tl.to(ol, { "--x": 1, duration: dur, ease: "power2.inOut" }, 0);
-        marcas.forEach((m, i) => tl!.to(m, pousa, i === 0 ? 0 : dur * chega(i / (marcas.length - 1))));
-      } else {
-        // celular: um trecho por passo, de cima pra baixo; o marcador de baixo pousa quando o trecho chega nele
-        tl.to(marcas[0], pousa, 0);
-        itens.slice(0, -1).forEach((li, i) => {
-          tl!.to(li, { "--y": 1, duration: 0.8, ease: "power2.inOut" }, i * 0.8);
-          if (marcas[i + 1]) tl!.to(marcas[i + 1], pousa, (i + 1) * 0.8);
-        });
-      }
-    };
-
-    ol.style.setProperty("--x", "0");
-    itens.forEach((li) => li.style.setProperty("--y", "0"));
-    gsap.set(marcas, { y: -10, scale: 0.6, autoAlpha: 0 });
-    olho = new IntersectionObserver((vistos) => {
-      const v = vistos[vistos.length - 1];
-      if (v.isIntersecting) { if (v.boundingClientRect.top < 0) pronto(); else toca(); }
-      else if (v.boundingClientRect.bottom < 0) pronto();
-    }, { rootMargin: "0px 0px -40% 0px" });
-    olho.observe(ol);
+    const pronto = () => { tl?.kill(); fim(); };
+    // recarregar no meio da página pode pular o bloco sem o observador avisar
+    const confere = () => { if (!tl && papel.getBoundingClientRect().bottom < 0) pronto(); };
+    papel.style.setProperty("--m", "0");
+    papel.style.setProperty("--c", "1");
+    const olho = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || tl) return;
+      tl = gsap.timeline({ onComplete: fim });
+      tl.to(papel, { "--m": 1, duration: 0.7, ease: "power2.inOut" });
+      tl.to(papel, { "--c": 0, duration: 0.8, ease: "back.out(1.3)" }, "-=0.1");
+    }, { rootMargin: "0px 0px -25% 0px" });
+    olho.observe(marca);
     window.addEventListener("scroll", confere, { passive: true });
     window.addEventListener("beforeprint", pronto);
-    largo.addEventListener("change", troca);
-    // a fonte ou a largura mudando no meio da animação: termina na hora (a linha do CSS já está no lugar)
-    let medida = "";
-    tamanho = new ResizeObserver(() => {
-      const r = ol.getBoundingClientRect();
-      const agora = `${Math.round(r.width)}x${Math.round(r.height)}`;
-      if (medida && agora !== medida && estado === "tocando") pronto();
-      medida = agora;
-    });
-    tamanho.observe(ol);
   }
-  solta(ol);
+  solta(papel);
 </script>

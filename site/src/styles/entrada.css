@@ -12,6 +12,7 @@
 [data-anima] .leque:not([data-solto]){--q:0}
 [data-anima] .palco:not([data-solto]) .fio{--g:0}
 [data-anima] .palco:not([data-solto]) :is(.cel-mais,.no-av){visibility:hidden}
+[data-anima] .pa-bloco:not([data-solto]){--m:0;--c:1}
 [data-anima] .trilho-passos:not([data-solto]){--x:0}
 [data-anima] .trilho-passos:not([data-solto])>li{--y:0}
 [data-anima] .trilho-passos:not([data-solto]) .marcador{visibility:hidden}
