@@ -6,7 +6,7 @@
    com menos movimento, na impressão ou se o script não chegar em 3 s, data-anima não existe e tudo aparece pronto.
    Bloco novo com animação de entrada: a linha dele entra aqui. Só enfeite se esconde, texto nunca. */
 [data-anima] .h-desenho:not([data-solto]) .folha{visibility:hidden}
-[data-anima] .trecho:not([data-solto]) :is(.an-m,.tr-notas .marcador){visibility:hidden}
+[data-anima] .de-passo:not([data-solto]) mark{--m:0}
 [data-anima] .appb-cena:not([data-solto]) .appb-av{visibility:hidden}
 [data-anima] .palco:not([data-solto]) :is(.dia,.linha-b){--f:0}
 [data-anima] .leque:not([data-solto]){--q:0}

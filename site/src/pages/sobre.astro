@@ -4,6 +4,7 @@
 import { traco24 } from "../data/icones";
 import Base from "../layouts/Base.astro";
 import ObjetoNoBloco from "../components/ObjetoNoBloco.astro";
+import Cena from "../components/Cena.astro";
 const raiz = Astro.site?.toString() ?? "/";
 const EMAIL = "contato@acervodocs.com";
 const REPO = "https://github.com/lavinialencar/acervo";
@@ -38,28 +39,34 @@ const dados = [
     </div>
     <p class="faixa"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(`<path d="M4.6 6.3c4.9-.1 9.9.1 14.8 0 .9 0 1.4.5 1.4 1.4.1 2.9-.1 5.8 0 8.7 0 .9-.5 1.4-1.4 1.4-4.9.1-9.9-.1-14.8 0-.9 0-1.4-.5-1.4-1.4-.1-2.9.1-5.8 0-8.7 0-.9.5-1.4 1.4-1.4z"/><path d="M4.1 7.2c2.6 2 5.2 4 7.9 5.9 2.6-2 5.3-3.9 7.9-5.9"/>`)} /><span>Dúvida, correção ou pedido de guia: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Erro num guia? Mande o link e a fonte.</span></p>
     <div class="corpo">
-      <section>
+      <section class="e">
+        <div class="c-cena" aria-hidden="true"><Cena nome="leitura" /></div>
         <h2>O que o Acervo é</h2>
         <p>Guias da vida adulta no Brasil: <b>o que fazer, até quando e o que levar</b> quando alguém morre, um filho nasce, chega uma multa ou some um documento. Cada passo traz a lei ou a página oficial de onde saiu, o tipo do prazo e a data em que a gente conferiu.</p>
         <p>Os guias do site são <b>gratuitos</b> e o conteúdo é livre, sob <span class="inteiro">CC BY-SA 4.0</span>. O app Acervo guarda a papelada no celular e transforma cada guia em pendências com data; nele, <b>tudo é grátis, menos a sincronização entre aparelhos</b>.</p>
       </section>
-      <section>
+      <section class="nao-e">
+        <ObjetoNoBloco nome="martelo" class="c-des" />
         <h2>O que o Acervo não é</h2>
         <p>O Acervo <b>organiza e aponta a fonte, não aconselha</b>. Não é conselho jurídico, não é órgão do governo e não calcula benefício, multa nem imposto. Quando o seu caso pede alguém de verdade, o guia diz isso e aponta a Defensoria Pública ou o órgão oficial.</p>
       </section>
       <section id="parceria">
+        <ObjetoNoBloco nome="acordo" class="c-des" />
         <h2>Parceria sempre escrita</h2>
         <p>Se um guia indicar um serviço, ele aparece no fim, marcado como parceria. <b>O passo a passo nunca depende dele.</b></p>
       </section>
       <section>
+        <ObjetoNoBloco nome="chave" class="c-des" />
         <h2>Código aberto</h2>
         <p>O código do site e do app é aberto e fica no <a href={REPO}>repositório do Acervo no GitHub</a>. Dá pra ver como cada guia é montado e de onde vem cada prazo.</p>
       </section>
       <section id="desenhos">
+        <ObjetoNoBloco nome="flor" class="c-des" />
         <h2>De quem são os desenhos</h2>
         <p>Os ícones são da coleção <a href="https://www.streamlinehq.com/icons/freehand-sets">Freehand, da Streamline</a>, sob <a class="inteiro" href="https://creativecommons.org/licenses/by/4.0/deed.pt-BR">CC BY 4.0</a>, com as cores trocadas pelas do Acervo. As pessoas são da <a href="https://www.opendoodles.com">Open Doodles, de Pablo Stanley</a>, que é de domínio público. O que faltava, como o carro e a vela, foi desenhado aqui no mesmo traço.</p>
       </section>
       <section>
+        <ObjetoNoBloco nome="lupa" class="c-des" />
         <h2>Como os guias são conferidos</h2>
         <p>Um prazo só entra como prazo da lei depois que a lei ou a página oficial foi aberta e lida. O que não deu pra conferir fica escrito no fim de cada guia. As regras inteiras estão em <a href="/como-fazemos">Como a gente confere cada guia</a>, e tudo o que mudou fica em <a href="/novidades">O que mudou</a>.</p>
       </section>
@@ -74,10 +81,39 @@ const dados = [
 .faixa{display:flex;align-items:center;gap:12px;margin:32px 0 64px;padding:16px 22px;background:var(--fosco);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
 .faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--no);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .faixa a{font-weight:600}
-/* 80 px entre seções, a medida do DESIGN.md (item 11 da prancha da revisão geral, 05/12/2026; eram 30) */
-.corpo{display:flex;flex-direction:column;gap:80px}
-.corpo h2{font-size:22px;font-weight:700;margin:0 0 6px}
-.corpo p{margin:6px 0 0;color:var(--tinta-2);line-height:1.65}
+/* em blocos (proposta 38, parte 168): o que é e o que não é na linha inteira, um debaixo do outro (ajuste dela em 01/01/2027);
+   o resto em dois por fileira. Um azul só, no que é */
+.corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.corpo section{position:relative;background:var(--fosco);border-radius:30px;padding:28px 30px 30px;scroll-margin-top:96px}
+/* o título tem a altura do desenho ao lado, pra o texto começar abaixo dele */
+.corpo h2{display:flex;align-items:center;min-height:46px;font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0;padding-right:72px;text-wrap:balance}
+.corpo p{margin:12px 0 0;max-width:none;color:var(--tinta-2);line-height:1.55;text-wrap:pretty}
+.corpo :global(.c-des){position:absolute;right:26px;top:22px;width:52px;height:52px}
+.corpo .e,.corpo .nao-e{grid-column:1/-1}
+.corpo .e{background:var(--bloco-claro);padding:34px 320px 34px 34px;min-height:250px;overflow:hidden}
+.corpo .e h2{min-height:0;font-size:34px;padding-right:0}
+.corpo .e p{color:var(--tinta)}
+.c-cena{position:absolute;right:26px;bottom:-4px;width:270px;line-height:0}
+.c-cena :global(svg){width:100%;height:auto}
+.corpo .nao-e{padding:30px 150px 32px 34px}
+.corpo .nao-e h2{min-height:0;font-size:28px;padding-right:0}
+.corpo .nao-e :global(.c-des){right:34px;top:50%;width:84px;height:84px;transform:translateY(-50%)}
+@media (max-width:899px){
+  .corpo .e{padding-right:250px}
+  .c-cena{width:210px;right:20px}
+}
+@media (max-width:720px){
+  .corpo{grid-template-columns:minmax(0,1fr);gap:12px}
+  .corpo section{border-radius:26px;padding:22px 20px 24px}
+  .corpo .e{padding:24px 20px 0;min-height:0}
+  .corpo .e h2{font-size:29px}
+  .c-cena{position:static;width:210px;margin:18px 0 -4px auto}
+  .corpo .e{display:flex;flex-direction:column}
+  .corpo .e .c-cena{order:1}
+  .corpo .nao-e{padding:22px 20px 24px}
+  .corpo .nao-e h2{min-height:46px;font-size:24px;padding-right:72px}
+  .corpo :global(.c-des),.corpo .nao-e :global(.c-des){right:18px;top:16px;width:52px;height:52px;transform:none}
+}
 p{color:var(--tinta-2);line-height:1.65}
 /* o nome da licença não se parte no hífen */
 .inteiro{white-space:nowrap}

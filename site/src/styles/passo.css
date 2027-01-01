@@ -72,19 +72,16 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 /* a divisória antes da data mora no vão (pseudo a 11 px da data) e a linha da fonte recorta só na horizontal: quando a
    data quebra e abre a linha de baixo, a divisória fica fora do recorte e some (no #73 ela abria a linha, "│ consultada
    em", achado da revisão geral de 04/12/2026). A folga de 6 px de cada lado deixa inteiro o anel de foco do link
-   (3 px + 3 px de distância). Fora do trecho da home, que tem contorno e marcador em volta da fonte. */
+   (3 px + 3 px de distância). */
 @media (min-width:641px){
-  .passos:not(.tr-passos) .fonte{overflow-x:clip;padding-inline:6px;margin-inline:-6px}
-  .passos:not(.tr-passos) .fonte > .cola{margin-right:16px}
-  .passos:not(.tr-passos) .f-data{position:relative}
-  .passos:not(.tr-passos) .f-data::before{content:"";position:absolute;left:-11px;top:3px;bottom:3px;width:1px;background:var(--linha)}
+  .passos .fonte{overflow-x:clip;padding-inline:6px;margin-inline:-6px}
+  .passos .fonte > .cola{margin-right:16px}
+  .passos .f-data{position:relative}
+  .passos .f-data::before{content:"";position:absolute;left:-11px;top:3px;bottom:3px;width:1px;background:var(--linha)}
 }
 /* No guia o cartão é de coluna única em toda largura: o título e o prazo no topo (o prazo no canto direito), o texto
    até a borda do cartão e a linha complementar embaixo. Até 04/12/2026 o computador tinha 2 colunas, com "Onde fazer"
-   e a fonte numa coluna de até 300 px à direita (parte 52); ela pediu coluna única na revisão dos guias (parte 61).
-   O trecho do "Por que confiar" da home já era de coluna única (index.astro) e fica como ela aprovou, sem o fio
-   e a divisória da linha complementar. */
-.tr-passos .p-pe{padding-top:0;border-top:0}
+   e a fonte numa coluna de até 300 px à direita (parte 52); ela pediu coluna única na revisão dos guias (parte 61). */
 @media (max-width:640px){
   /* celular (21/12/2026): o marcador de 34 px à esquerda do título, no meio da altura dele, como todo ícone que
      acompanha título (antes ficava numa linha só dele, em cima: 54 px a mais por passo). Só o título divide a
@@ -108,7 +105,7 @@ a.onde:hover{background:var(--no-claro-forte);color:var(--no-escuro)}
 }
 /* na página do guia, cada passo é um bloco (proposta 11, "Sobe todas", 25/12/2026, parte 143). Os três azuis claros que se
    alternavam saíram em 31/12/2026: com todo passo colorido, nenhum chamava (parte 152). O fundo é um só, fosco; o prazo e o selo descem pra baixo do título em etiqueta branca, o "Leve" é um bilhete branco meio torto e
-   o desenho fica no canto. O trecho da home (.tr-passos) continua no cartão de linha, com as notas presas nele */
+   o desenho fica no canto */
 .em-blocos .passo{position:relative;padding:32px 34px 28px 28px;border:0;border-radius:28px;background:var(--fosco);--linha:rgba(21,23,28,.14)}
 .em-blocos .p-des{position:absolute;right:32px;top:28px;width:124px;height:124px;overflow:visible;pointer-events:none}
 .em-blocos .p-cab{display:block;margin-bottom:16px}
