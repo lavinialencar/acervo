@@ -243,9 +243,12 @@ const navegacaoRef = createNavigationContainerRef<TabParamList>();
 // Tocar num aviso de prazo (app/src/avisos) abre a pendência dele. Vale com o
 // app aberto e com o app fechado (resposta que abriu o app).
 function abrirPendenciaDoAviso(resposta: Notifications.NotificationResponse | null) {
-  const id = resposta?.notification.request.content.data?.pendenciaId;
-  if (typeof id !== 'string') return;
-  const ir = () => navegacaoRef.navigate('Central', { screen: 'PendenciaDetalhe', params: { id } });
+  const { pendenciaId: id, vacinasDe } = resposta?.notification.request.content.data ?? {};
+  let ir: () => void;
+  if (typeof id === 'string') ir = () => navegacaoRef.navigate('Central', { screen: 'PendenciaDetalhe', params: { id } });
+  // O aviso de campanha abre as vacinas de quem entra nela (parte 161).
+  else if (typeof vacinasDe === 'string') ir = () => navegacaoRef.navigate('Acervo', { screen: 'Vacinas', params: { id: vacinasDe }, initial: false });
+  else return;
   if (navegacaoRef.isReady()) ir();
   else setTimeout(ir, 300);
 }

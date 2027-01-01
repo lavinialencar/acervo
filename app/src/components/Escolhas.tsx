@@ -25,6 +25,7 @@ export function Escolhas<T extends string>({
   aoEscolher,
   rotulo,
   deLado,
+  sobreCinza,
   style,
 }: {
   opcoes: readonly Opcao<T>[];
@@ -33,6 +34,8 @@ export function Escolhas<T extends string>({
   // O que se escolhe, pro leitor de tela.
   rotulo: string;
   deLado?: boolean;
+  // Dentro de um grupo cinza, a pílula é branca.
+  sobreCinza?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const chips = opcoes.map((o) => {
@@ -44,7 +47,7 @@ export function Escolhas<T extends string>({
         accessibilityLabel={o.falado ?? o.rotulo}
         accessibilityState={{ checked: ativo }}
         aria-checked={ativo}
-        style={[estilos.chip, o.pessoa && estilos.chipComRosto, ativo && estilos.chipAtivo]}
+        style={[estilos.chip, o.pessoa && estilos.chipComRosto, sobreCinza && estilos.chipBranco, ativo && estilos.chipAtivo]}
         onPress={() => aoEscolher(o.valor)}
       >
         {o.pessoa ? <Avatar pessoa={o.pessoa} tamanho={30} /> : null}
@@ -73,6 +76,7 @@ export function Escolhas<T extends string>({
 const estilos = StyleSheet.create({
   trilho: { flexGrow: 0 },
   grupo: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chipBranco: { backgroundColor: cor.papel },
   grupoDeLado: { flexWrap: 'nowrap', gap: 6 },
   chip: {
     minHeight: 44,

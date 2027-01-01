@@ -51,8 +51,10 @@ describe('cópia de segurança', () => {
   it('nunca leva a ficha de emergência', async () => {
     const a = carregar();
     await a.db.salvarFichaEmergencia(true, { tipoSanguineo: 'O+' });
+    await a.db.salvarFichaDaPessoa('bia', { tipoSanguineo: 'AB-' });
     const texto = JSON.stringify(await a.copia.montarCopia());
     expect(texto).not.toContain('O+');
+    expect(texto).not.toContain('AB-');
     expect(texto).not.toContain('ficha');
   });
 

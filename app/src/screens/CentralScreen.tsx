@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navig
 import { lerConfig, listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow, salvarConfig } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
-import { comNomeDaDose } from '../db/saude';
+import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
 import { DA_CASA, donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
 import { AnoEmFaixas } from '../components/AnoEmFaixas';
@@ -31,12 +31,13 @@ import { semViuva, tituloQueCabe } from '../logic/texto';
 import { feitosDoAno } from '../logic/ano';
 import { MARGEM_DO_BLOCO, medidasDosBlocos, metadesDaCentral } from '../logic/blocos';
 import { limitesDoCalendario, mesAntes, mesDe, mesmoDia, mesmoMes, nomeDoMes, prazosDoMes, proximoMesComPrazo, type Mes } from '../logic/calendario';
+import { campanhasDaCentral, notaDaCampanha } from '../logic/campanhas';
 import { dataDoPrazo, dataFalada, ordemDaCentral, partesDoTempo, quantosAVista, tempoDoPrazo } from '../logic/central';
 import { corDoGuia, corDoPrazo, type CorDeBloco } from '../logic/cores';
 import { desenhoDoPrazo } from '../logic/desenhoDoPrazo';
 import { ehValidadeDeDocumento, guiasAbertos, tituloNaLinha } from '../logic/acervo';
 import { diasAte } from '../logic/prazo';
-import { ehDeSaude } from '../logic/saude';
+import { ehDeSaude, type RegistroSaude } from '../logic/saude';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
 // tela principal". Funciona sozinha, sem depender só de notificação.
@@ -76,6 +77,7 @@ export function CentralScreen() {
   const [deQuem, setDeQuem] = useState<FiltroDeDono>('todos');
   // Todas, com as concluídas: a conta dos guias em andamento precisa delas.
   const [todas, setTodas] = useState<PendenciaRow[]>([]);
+  const [doses, setDoses] = useState<RegistroSaude[]>([]);
   const [passos, setPassos] = useState<PassoFeitoRow[]>([]);
   const [tipoDoDocumento, setTipoDoDocumento] = useState<Map<string, string | null | undefined>>(new Map());
   const [carregando, setCarregando] = useState(false);
@@ -90,17 +92,19 @@ export function CentralScreen() {
     setCarregando(true);
     setErro(false);
     try {
-      const [lista, documentos, gente, feitos, escolhida] = await Promise.all([
+      const [lista, documentos, gente, feitos, saude, escolhida] = await Promise.all([
         listarPendencias({ incluirConcluidas: true }),
         listarDocumentos(),
         listarPessoas(),
         listarPassosFeitos(),
+        listarSaude(),
         // Junto dos prazos, pra a tela não nascer em lista e virar mês na frente da pessoa.
         lerConfig(CHAVE_DA_VISAO),
       ]);
       setVisao(escolhida === 'mes' ? 'mes' : 'lista');
       setTodas(await comNomeDaDose(lista));
       setPassos(feitos);
+      setDoses(saude.filter((r) => r.tipo === 'vacina'));
       setPessoas(gente);
       setTipoDoDocumento(new Map(documentos.map((d) => [d.id, d.tipoDocumento])));
     } catch {
@@ -310,6 +314,35 @@ export function CentralScreen() {
     </View>
   ) : null;
 
+  // As campanhas de vacinação do governo que estão perto ou valendo (parte 161). Não são
+  // prazo de ninguém: ficam à parte e não entram nas contas.
+  const campanhas = dentro || !carregado ? [] : campanhasDaCentral(pessoas, doses).filter((a) => escolhido === 'todos' || a.pessoas.some((p) => p.id === escolhido));
+  const deVacina =
+    campanhas.length > 0 ? (
+      <View>
+        <TituloDaLista titulo="Campanhas de vacina" />
+        {campanhas.map((a) => {
+          const { id, nome, inicio, previsto } = a.campanha;
+          const nota = notaDaCampanha(a);
+          const tipo = previsto ? 'previsto' : 'data oficial';
+          return (
+            <LinhaComQuadro
+              key={id + inicio}
+              desenho="estetoscopio"
+              fundo="blocoClaro"
+              tamanho={quadro}
+              largura={larguraDaLista}
+              titulo={nome}
+              nota={nota}
+              tipo={tipo}
+              rotulo={`Campanha de vacina: ${nome}, ${nota}, ${tipo}`}
+              aoTocar={() => navigation.navigate('Acervo', { screen: 'Vacinas', params: { id: a.pessoas[0].id }, initial: false })}
+            />
+          );
+        })}
+      </View>
+    ) : null;
+
   // Sem outro prazo pra mostrar, a lista leva pro resto do app.
   const doAcervo =
     dentro || !carregado || vemAi.length + jaPassou.length > 0 || (semPrazo && faltaGuardar.length > 0) ? null : (
@@ -411,7 +444,9 @@ export function CentralScreen() {
                 {calendario ?? linhas(vemAi)}
               </View>
             ) : null}
+            {/* Sem prazo, os quadros são a continuação do bloco azul: a campanha vem depois deles. */}
             {comeco}
+            {deVacina}
             {jaPassou.length > 0 && !(emMes && (dia || !esteMes)) ? (
               <View>
                 <TituloDaLista

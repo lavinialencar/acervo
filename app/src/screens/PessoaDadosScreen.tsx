@@ -7,6 +7,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { Perfil } from '../types/modelo';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { TAMANHO_MAXIMO_BYTES } from '../db/documentos';
+import { atualizarAvisos } from '../avisos';
 import { listarPessoas, PessoaGuardada, salvarPessoa, trocarFoto } from '../db/pessoas';
 import { Avatar } from '../components/Avatar';
 import { CampoData } from '../components/CampoData';
@@ -176,6 +177,8 @@ export function PessoaDadosScreen({ route, navigation }: Props) {
         nascimento: resp.nascimento,
       });
       if (resp.foto) await trocarFoto(novoId, resp.foto === 'tirar' ? null : resp.foto);
+      // A idade e a espécie decidem o aviso de campanha (parte 161).
+      await atualizarAvisos();
       if (criando) {
         navigation.replace('Pessoa', { id: novoId });
         return;

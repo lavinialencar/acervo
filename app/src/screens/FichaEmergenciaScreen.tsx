@@ -315,6 +315,8 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
             trackColor={{ false: cor.fracoMais, true: cor.no }}
             ios_backgroundColor={cor.fracoMais}
             thumbColor={cor.papel}
+            // No navegador a bolinha ligada tem cor própria, um verde que não é daqui.
+            {...(Platform.OS === 'web' ? ({ activeThumbColor: cor.papel, tabIndex: -1 } as object) : null)}
             value={ativa}
           />
         </Pressable>

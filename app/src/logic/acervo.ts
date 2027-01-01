@@ -232,6 +232,7 @@ export function tipoNoQuadro(tipo: string): string {
     .replace('Certificado Veterinário Internacional', 'CVI, pra sair do país')
     .replace('Atestado de saúde animal', 'Atestado de saúde')
     .replace('Receita ou exame do pet', 'Receita ou exame')
+    .replace('Pedigree ou termo de adoção', 'Pedigree ou adoção')
     .replace(/ (de|do|da) (?=\S+$)/, ' $1\u00a0');
 }
 

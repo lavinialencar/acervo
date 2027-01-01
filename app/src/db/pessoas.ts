@@ -15,6 +15,7 @@ import * as Crypto from 'expo-crypto';
 import type { Perfil } from '../types/modelo';
 import { getDb } from './index';
 import { apagarSaudeDe } from './saude';
+import { ehUf } from '../logic/campanhas';
 import { ordenarPessoas } from '../logic/pessoas';
 import { dataBr } from '../logic/validadeDocumento';
 
@@ -27,6 +28,9 @@ export interface DadosPessoa {
   falecimento: string | null; // AAAA-MM-DD
   // Os documentos essenciais que ela marcou "Não tem" (logic/pessoas.ts).
   naoTem: string[];
+  // Campanhas de vacinação (logic/campanhas.ts): o estado onde mora, se ela disse, e o aviso desligado.
+  uf: string | null;
+  semCampanhas: boolean;
 }
 
 export interface PessoaGuardada extends DadosPessoa {
@@ -69,6 +73,8 @@ function limpar(d: Partial<DadosPessoa>): DadosPessoa {
     nascimento: d.nascimento || null,
     falecimento: d.falecimento || null,
     naoTem: Array.isArray(d.naoTem) ? d.naoTem.filter((x) => typeof x === 'string') : [],
+    uf: ehUf(d.uf) ? d.uf : null,
+    semCampanhas: d.semCampanhas === true,
   };
 }
 

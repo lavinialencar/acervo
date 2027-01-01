@@ -13,7 +13,8 @@
 // barato e nunca deixa aviso órfão de pendência já concluída ou apagada.
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { calcularAvisos, PendenciaParaAviso } from './calcularAvisos';
+import type { notificacoesDeCampanha } from '../logic/campanhas';
+import { calcularAvisos, LIMITE_AVISOS, PendenciaParaAviso } from './calcularAvisos';
 
 export const ID_CANAL_PRAZOS = 'prazos';
 const PREFIXO = 'prazo:';
@@ -36,7 +37,8 @@ export async function pedirPermissaoAvisos(): Promise<boolean> {
 
 export async function reagendarAvisos(
   pendencias: PendenciaParaAviso[],
-  agora: Date = new Date()
+  agora: Date = new Date(),
+  campanhas: ReturnType<typeof notificacoesDeCampanha> = []
 ): Promise<{ agendados: number; semPermissao: boolean }> {
   if (!avisosDisponiveis()) return { agendados: 0, semPermissao: false };
 
@@ -57,14 +59,21 @@ export async function reagendarAvisos(
     }
   }
 
-  const avisos = calcularAvisos(pendencias, agora);
+  // A campanha de vacinação (parte 161) entra na mesma fila: se passar do limite do
+  // iOS, ficam de fora os avisos mais distantes, dos dois.
+  const avisos = [
+    ...calcularAvisos(pendencias, agora).map((a) => ({ ...a, data: { pendenciaId: a.pendenciaId } as Record<string, string> })),
+    ...campanhas.map((c) => ({ ...c, data: { vacinasDe: c.pessoaId } as Record<string, string> })),
+  ]
+    .sort((a, b) => a.quando.getTime() - b.quando.getTime())
+    .slice(0, LIMITE_AVISOS);
   for (const a of avisos) {
     await Notifications.scheduleNotificationAsync({
       identifier: a.id,
       content: {
         title: a.titulo,
         body: a.corpo,
-        data: { pendenciaId: a.pendenciaId },
+        data: a.data,
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
