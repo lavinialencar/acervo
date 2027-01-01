@@ -74,20 +74,27 @@ export async function gerarOg(g: GuiaSite): Promise<Buffer> {
 
   // mini linha do tempo, quando o guia tem uma
   let linha = "";
-  const marcos = (g.linha?.marcos ?? []).slice(0, 4);
+  // rótulo inteiro, sem reticências, e sem encostar no vizinho: quando não cabem os quatro primeiros, entram menos
+  // (até 01/01/2027, 10 das 50 imagens com linha saíam com uma data por cima da outra)
+  const X0 = X + 14, T = 26, VAO = 22;
+  const posicoes = (ms: { quando: string }[]) => {
+    const passo = (MAXT - 40) / (ms.length - 1);
+    return ms.map((m, i) => {
+      const cx = X0 + passo * i, w = largura(F700, m.quando, T, -0.02);
+      return { cx, w, tx: i === 0 ? cx - 15 : i === ms.length - 1 ? cx + 15 - w : cx - w / 2 };
+    });
+  };
+  const cabe = (ms: { quando: string }[]) => posicoes(ms).every((p, i, l) => i === 0 || p.tx >= l[i - 1].tx + l[i - 1].w + VAO);
+  let marcos = (g.linha?.marcos ?? []).filter((m, i, l) => l.findIndex((x) => x.quando === m.quando) === i).slice(0, 4);
+  while (marcos.length >= 2 && !cabe(marcos)) marcos = marcos.slice(0, -1);
   if (marcos.length >= 2) {
-    const y = 478, x0 = X + 14, passo = (MAXT - 40) / (marcos.length - 1);
-    linha += `<path d="M${x0} ${y}H${x0 + passo * (marcos.length - 1)}" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`;
+    const y = 478, ps = posicoes(marcos);
+    linha += `<path d="M${ps[0].cx} ${y}H${ps[ps.length - 1].cx}" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`;
     marcos.forEach((m, i) => {
-      const cx = x0 + passo * i;
-      linha += `<circle cx="${cx}" cy="${y}" r="13" fill="${corNo[m.tipoPrazo]}"/>`;
-      const q = m.quando.length > 14 ? m.quando.slice(0, 13) + "…" : m.quando;
-      const w = largura(F700, q, 26, -0.02);
-      const tx = i === 0 ? cx - 15 : i === marcos.length - 1 ? cx + 15 - w : cx - w / 2;
-      linha += texto(F700, q, tx, y - 30, 26, TINTA, -0.02);
+      linha += `<circle cx="${ps[i].cx}" cy="${y}" r="13" fill="${corNo[m.tipoPrazo]}"/>`;
+      linha += texto(F700, m.quando, ps[i].tx, y - 30, T, TINTA, -0.02);
     });
   }
-
   const conferido = texto(F600, `Fonte oficial em cada passo. Conferido em ${dataBR(g.conferidoEm)}.`, X, H - 48, 22, FRACO);
   const [, desenho] = desenhoSvg(g.desenho);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
