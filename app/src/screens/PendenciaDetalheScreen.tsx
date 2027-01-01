@@ -12,8 +12,11 @@ import { ROTULO_PRAZO } from '../components/BadgeTipoPrazo';
 import { Adesivo, Etiqueta } from '../components/Bloco';
 import { ArteDoAssunto } from '../components/ArteDoAssunto';
 import { Cena, Desenho } from '../components/Desenhos';
+import { MandarPrazo } from '../components/MandarPrazo';
 import { ehValidadeDeDocumento } from '../logic/acervo';
 import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { podeMandar } from '../logic/cartaoDoPrazo';
+import { FAZ_IMAGEM } from '../logic/imagemDoPrazo';
 import { corDoGuia } from '../logic/cores';
 import { nomeCurto } from '../logic/pessoas';
 import { useLarguraDaTela } from '../navigation/PilhaDividida';
@@ -36,6 +39,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
   const [pendencia, setPendencia] = useState<PendenciaRow | null>(null);
   const [dono, setDono] = useState<PessoaGuardada | null>(null);
   const [erro, setErro] = useState(false);
+  const [mandando, setMandando] = useState(false);
   // Com largura (computador, tablet, celular deitado) as três ações ficam numa linha só
   // (pedido dela em 18/12/2026: "poderia ser linha única"). No celular, o botão principal
   // na largura toda e as duas menores embaixo, em texto (parte 144).
@@ -218,6 +222,11 @@ export function PendenciaDetalheScreen({ route }: Props) {
             >
               <Text style={styles.menorTexto}>{dose ? 'Anotar a dose nova' : 'Adiar 7 dias'}</Text>
             </Pressable>
+            {FAZ_IMAGEM && podeMandar(pendencia) ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Mandar este prazo" style={({ pressed }) => [styles.menor, pressed && styles.apertado]} onPress={() => setMandando(true)}>
+                <Text style={styles.menorTexto}>Mandar</Text>
+              </Pressable>
+            ) : null}
             <Pressable accessibilityRole="button" style={({ pressed }) => [styles.menor, pressed && styles.apertado]} onPress={apagarConfirmando}>
               <Text style={[styles.menorTexto, styles.perigo]}>Apagar</Text>
             </Pressable>
@@ -225,6 +234,7 @@ export function PendenciaDetalheScreen({ route }: Props) {
         </View>
         <EspacoDaBarra />
       </ScrollView>
+      <MandarPrazo visivel={mandando} pendencia={pendencia} dono={dono ? nomeCurto(dono.nome) : null} aoFechar={() => setMandando(false)} />
     </View>
   );
 }

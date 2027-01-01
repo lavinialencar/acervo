@@ -88,13 +88,13 @@ const DE_LINHAS: PerguntaSaude[] = ['reacao', 'comoToma', 'observacao'];
 // vez no novo, e a lista das respostas no que já existe. Nada é gravado até o Salvar, e o que foi respondido
 // sobrevive a deitar o celular (logic/rascunhoAberto.ts).
 export function RegistroDeSaudeScreen({ route, navigation }: Props) {
-  const { id, pessoaId, tipo } = route.params;
+  const { id, pessoaId, tipo, nome } = route.params;
   const criando = !id;
   const computador = useComputador();
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const chave = `${route.key}/${id ?? `novo-${tipo}-${pessoaId}`}`;
   const rascunho = useRascunho<EstadoDaTela>(chave, () => ({
-    ...rascunhoDe(),
+    ...rascunhoDe(nome ? { nome } : {}),
     estado: criando ? naPrimeiraPergunta() : nasRespostas(),
     fase: 'respondendo',
     mexeu: false,

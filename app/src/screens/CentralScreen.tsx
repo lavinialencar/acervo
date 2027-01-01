@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
+import { lerConfig, listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow, salvarConfig } from '../db';
 import { listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { comNomeDaDose } from '../db/saude';
@@ -12,12 +12,16 @@ import { Avatar } from '../components/Avatar';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { ROTULO_PRAZO } from '../components/BadgeTipoPrazo';
 import { Adesivo, Bloco, Etiqueta, tituloDoBloco } from '../components/Bloco';
+import { CalendarioDoMes } from '../components/CalendarioDoMes';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { Cena, Desenho } from '../components/Desenhos';
 import type { NomeDesenho } from '../components/desenhosGerados';
 import { Escolhas } from '../components/Escolhas';
 import { LinhaComQuadro, RECUO_DA_LINHA, TituloDaLista } from '../components/LinhaComQuadro';
+import { Grupo, Linha } from '../components/Lista';
+import { ListaOuMes, type Visao } from '../components/ListaOuMes';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
+import { QuadrosDoQueAconteceu } from '../components/QuadrosDoQueAconteceu';
 import { TelaErro } from '../components/TelaErro';
 import { TelaVazia } from '../components/TelaVazia';
 import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
@@ -25,11 +29,13 @@ import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { cor, fonte, tituloDeTela } from '../theme/tokens';
 import { semViuva, tituloQueCabe } from '../logic/texto';
 import { feitosDoAno } from '../logic/ano';
-import { medidasDosBlocos, metadesDaCentral } from '../logic/blocos';
+import { MARGEM_DO_BLOCO, medidasDosBlocos, metadesDaCentral } from '../logic/blocos';
+import { limitesDoCalendario, mesAntes, mesDe, mesmoDia, mesmoMes, nomeDoMes, prazosDoMes, proximoMesComPrazo, type Mes } from '../logic/calendario';
 import { dataDoPrazo, dataFalada, ordemDaCentral, partesDoTempo, quantosAVista, tempoDoPrazo } from '../logic/central';
 import { corDoGuia, corDoPrazo, type CorDeBloco } from '../logic/cores';
 import { desenhoDoPrazo } from '../logic/desenhoDoPrazo';
 import { ehValidadeDeDocumento, guiasAbertos, tituloNaLinha } from '../logic/acervo';
+import { diasAte } from '../logic/prazo';
 import { ehDeSaude } from '../logic/saude';
 
 // Tela principal, decisão de 05/10/2026: "central de pendências e datas é a
@@ -45,12 +51,19 @@ import { ehDeSaude } from '../logic/saude';
 // No fim, o que já foi feito no ano, por assunto (parte 154). No computador ele fica
 // embaixo do bloco azul, onde sobrava lugar.
 //
+// Ao lado de "Vem aí", "Lista / Mês" (01/01/2027, parte 156, escolha dela): em Mês vem o
+// calendário e, embaixo, os prazos dele; tocar num dia mostra só os daquele dia. A escolha
+// fica guardada no aparelho. Sem prazo nenhum, a Central vira o começo: o que aconteceu, em
+// quadros, e o que dá pra guardar.
+//
 // A mesma tela abre a lista "Prazos da lei" da aba Acervo (filtro 'legal') e os
 // prazos de um perfil: sem o + e com tudo à vista.
 
 // Quantos do que já passou ficam à vista no celular; no computador cabem mais.
 const PASSADOS_A_VISTA = 3;
 const PASSADOS_A_VISTA_LARGO = 6;
+const vencido = (p: PendenciaRow) => diasAte(p.data_vencimento) < 0;
+const CHAVE_DA_VISAO = 'central_visao';
 
 export function CentralScreen() {
   const navigation = useNavigation<NavegacaoAba<'Central'>>();
@@ -69,17 +82,23 @@ export function CentralScreen() {
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
   const [passadosInteiros, setPassadosInteiros] = useState(false);
+  const [visao, setVisao] = useState<Visao>('lista');
+  const [mes, setMes] = useState<Mes>(() => mesDe(new Date()));
+  const [dia, setDia] = useState<Date | null>(null);
 
   const carregar = useCallback(async () => {
     setCarregando(true);
     setErro(false);
     try {
-      const [lista, documentos, gente, feitos] = await Promise.all([
+      const [lista, documentos, gente, feitos, escolhida] = await Promise.all([
         listarPendencias({ incluirConcluidas: true }),
         listarDocumentos(),
         listarPessoas(),
         listarPassosFeitos(),
+        // Junto dos prazos, pra a tela não nascer em lista e virar mês na frente da pessoa.
+        lerConfig(CHAVE_DA_VISAO),
       ]);
+      setVisao(escolhida === 'mes' ? 'mes' : 'lista');
       setTodas(await comNomeDaDose(lista));
       setPassos(feitos);
       setPessoas(gente);
@@ -136,6 +155,7 @@ export function CentralScreen() {
   // primeiro dos que ficaram.
   function filtrar(novo: FiltroDeDono) {
     setDeQuem(novo);
+    setDia(null);
     if (!abertoId) return;
     const ficam = filtrarPorDono(daTela, novo, (p) => p.pessoa_id, pessoas);
     if (ficam.length > 0 && !ficam.some((p) => p.id === abertoId)) navigation.navigate('PendenciaDetalhe', { id: ficam[0].id });
@@ -199,9 +219,100 @@ export function CentralScreen() {
   const tudoAVista = dentro || passadosInteiros || jaPassou.slice(cabem).some((p) => p.id === abertoId);
   const daParaEsconder = !dentro && cabem < jaPassou.length;
 
+  // O mês só aparece quando tem o que comparar: com um prazo só, o bloco azul já diz tudo.
+  const podeMes = !dentro && vemAi.length > 0;
+  const emMes = podeMes && visao === 'mes';
+  const agora = new Date();
+  const esteMes = mesmoMes(mes, mesDe(agora));
+  const limites = limitesDoCalendario(visiveis, agora);
+  function escolherVisao(nova: Visao) {
+    setVisao(nova);
+    setMes(mesDe(new Date()));
+    setDia(null);
+    salvarConfig(CHAVE_DA_VISAO, nova).catch(() => {
+      // Sem gravar, vale só até fechar o app.
+    });
+  }
+  function irPara(outro: Mes) {
+    setMes(outro);
+    setDia(null);
+  }
+  const doDia = dia ? visiveis.filter((p) => mesmoDia(new Date(p.data_vencimento), dia)) : null;
+  // No mês de hoje, o que já passou continua na parte dele, embaixo.
+  const noMes = doDia ?? prazosDoMes(mes, esteMes ? vemAi : visiveis.filter((p) => p !== destaque));
+  const depois = proximoMesComPrazo(mes, visiveis);
+  const calendario = emMes ? (
+    <View>
+      <View style={[estilos.calendario, { marginHorizontal: metades ? 0 : medidas.margem - medidas.margemDoTexto + RECUO_DA_LINHA }]}>
+        <CalendarioDoMes
+          mes={mes}
+          prazos={visiveis}
+          proximoId={visiveis.find((p) => !vencido(p))?.id}
+          limites={limites}
+          dia={dia}
+          nomeDoPrazo={(p) => [tituloNaLinha(p), donoDe(pessoas, p.pessoa_id)?.nome].filter(Boolean).join(', ')}
+          aoMudarMes={irPara}
+          aoEscolherDia={setDia}
+        />
+      </View>
+      {linhas(noMes)}
+      {noMes.length === 0 ? (
+        <View style={estilos.mesVazio}>
+          <Text style={estilos.mesVazioTexto}>
+            {semViuva(
+              prazosDoMes(mes, visiveis).some((p) => p === destaque)
+                ? `O prazo de ${nomeDoMes(mes).split(' ')[0]} é o do bloco azul.`
+                : `Nenhum prazo ${esteMes ? 'daqui até o fim do mês' : `em ${nomeDoMes(mes)}`}.`
+            )}
+          </Text>
+          {depois ? (
+            <Pressable accessibilityRole="button" style={({ pressed }) => [estilos.mesVazioToque, pressed && estilos.apertado]} onPress={() => irPara(depois)}>
+              <Text style={estilos.mesVazioAcao}>{`Ver ${nomeDoMes(depois)}`}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  ) : null;
+
+  const semPrazo = carregado && !dentro && visiveis.length === 0;
+  // Nunca marcou nada, ou já fez tudo o que tinha marcado: o bloco diz coisas diferentes.
+  const nuncaMarcou = todas.length === 0 && passos.length === 0;
+  const faltaGuardar = [
+    tipoDoDocumento.size === 0
+      ? { titulo: 'Um documento', frase: 'Foto ou PDF, com aviso de validade', desenho: 'identidade' as const, aoTocar: () => navigation.navigate('Documento', {}) }
+      : null,
+    pessoas.length === 0
+      ? { titulo: 'Alguém da família', frase: 'Filho, pai, mãe ou bicho', desenho: 'urso' as const, aoTocar: () => navigation.navigate('Acervo', { screen: 'PessoaDados', params: {}, initial: false }) }
+      : null,
+  ].filter((x) => x !== null);
+  const comeco = semPrazo ? (
+    <View style={{ marginHorizontal: metades ? RECUO_DA_LINHA : medidas.margem - medidas.margemDoTexto + RECUO_DA_LINHA }}>
+      <QuadrosDoQueAconteceu
+        aoMarcar={(guiaId) => navigation.navigate('MarcarEvento', { guiaId })}
+        aoAbrirGuia={(guiaId) => navigation.navigate('GuiaDetalhe', { guiaId })}
+        aoVerTodos={marcar}
+      />
+      {faltaGuardar.length > 0 ? (
+        <View>
+          <Text style={estilos.guardando} accessibilityRole="header">
+            Ou comece guardando
+          </Text>
+          <View style={estilos.semMargem}>
+            <Grupo>
+              {faltaGuardar.map((f, i) => (
+                <Linha key={f.titulo} primeira={i === 0} icone={<Desenho nome={f.desenho} tamanho={38} corpo />} titulo={f.titulo} frase={f.frase} indicador="nenhum" aoTocar={f.aoTocar} />
+              ))}
+            </Grupo>
+          </View>
+        </View>
+      ) : null}
+    </View>
+  ) : null;
+
   // Sem outro prazo pra mostrar, a lista leva pro resto do app.
   const doAcervo =
-    dentro || !carregado || vemAi.length + jaPassou.length > 0 ? null : (
+    dentro || !carregado || vemAi.length + jaPassou.length > 0 || (semPrazo && faltaGuardar.length > 0) ? null : (
       <View>
         <TituloDaLista titulo="No seu Acervo" />
         <LinhaComQuadro
@@ -240,8 +351,8 @@ export function CentralScreen() {
   const medidasDoGrande = metades ? { ...metades, largo: true } : { largura: medidas.largura, altura: medidas.altura, largo: false };
   const grande = destaque ? (
     <BlocoGrande {...prazo(destaque)} medidas={medidasDoGrande} />
-  ) : carregado && !dentro && visiveis.length === 0 ? (
-    <SemPrazo medidas={medidasDoGrande} aoTocar={marcar} />
+  ) : semPrazo ? (
+    <SemPrazo medidas={medidasDoGrande} nuncaMarcou={nuncaMarcou} aoTocar={marcar} />
   ) : null;
 
   const doAno = ano ? <AnoEmFaixas ano={ano} largura={metades ? metades.largura : medidas.largura} doTitulo={medidas.margemDoTexto - medidas.margem} /> : null;
@@ -296,11 +407,12 @@ export function CentralScreen() {
           <View style={metades ? { width: metades.lista, marginRight: -RECUO_DA_LINHA } : [estilos.lista, { paddingHorizontal: medidas.margemDoTexto - RECUO_DA_LINHA }]}>
             {vemAi.length > 0 ? (
               <View>
-                <TituloDaLista titulo="Vem aí" />
-                {linhas(vemAi)}
+                <TituloDaLista titulo="Vem aí" lado={podeMes ? <ListaOuMes valor={visao} aoEscolher={escolherVisao} /> : undefined} />
+                {calendario ?? linhas(vemAi)}
               </View>
             ) : null}
-            {jaPassou.length > 0 ? (
+            {comeco}
+            {jaPassou.length > 0 && !(emMes && (dia || !esteMes)) ? (
               <View>
                 <TituloDaLista
                   titulo="A data já passou"
@@ -401,34 +513,33 @@ function BlocoGrande({ titulo, tempo, data, selo, dono, deLuto, rotulo, aberto, 
   );
 }
 
-const FRASE_VAZIA = 'Marque o que aconteceu e os prazos aparecem aqui, com a data de cada um.';
-
-// Sem nada marcado, o bloco grande explica e já é o botão.
-function SemPrazo({ medidas, aoTocar }: { medidas: MedidasDoGrande; aoTocar: () => void }) {
+// Sem prazo nenhum, o bloco grande pergunta (ou diz que está tudo feito) e já é o botão. No
+// celular ele é mais baixo que o do prazo, pra os quadros do que aconteceu caberem na tela.
+const ALTURA_DO_SEM_PRAZO = 172;
+function SemPrazo({ medidas, nuncaMarcou, aoTocar }: { medidas: MedidasDoGrande; nuncaMarcou: boolean; aoTocar: () => void }) {
   const { largo } = medidas;
+  const titulo = nuncaMarcou ? 'O que aconteceu?' : 'Nada pendente.';
+  const frase = nuncaMarcou ? 'Marque um e os prazos aparecem aqui.' : 'Aconteceu algo novo? Marque, e os prazos aparecem aqui.';
   // Coluna mais estreita que a palavra partia "pendente" no meio (tablet deitado).
-  const { texto, letra } = tituloQueCabe('Nada pendente.', largo ? medidas.largura - 56 : (medidas.largura - 36) * 0.62, largo ? 46 : 28);
+  const { texto, letra } = tituloQueCabe(titulo, largo ? medidas.largura - 56 : (medidas.largura - 40) * 0.56, largo ? 46 : 27);
   // De pé, a cena fica embaixo da frase, por mais linhas que ela ocupe.
   const daFrase = Math.min(380, (medidas.largura - 50) * 0.86);
-  const doTexto = 25 + Math.ceil((texto.length * letra * 0.56) / (medidas.largura - 50)) * letra * 1.12 + 10 + Math.ceil((FRASE_VAZIA.length * 8) / daFrase) * 23;
+  const doTexto = 25 + Math.ceil((texto.length * letra * 0.56) / (medidas.largura - 50)) * letra * 1.12 + 10 + Math.ceil((frase.length * 8) / daFrase) * 23;
   return (
     <Bloco
       fundo="no"
-      rotulo="Nada pendente. Marcar o que aconteceu"
+      rotulo={nuncaMarcou ? 'O que aconteceu? Marcar' : 'Nada pendente. Marcar o que aconteceu'}
       aoTocar={aoTocar}
-      style={[largo ? { width: medidas.largura } : null, { minHeight: medidas.altura + (largo ? 0 : 60) }]}
+      style={[largo ? { width: medidas.largura } : null, { minHeight: largo ? medidas.altura : ALTURA_DO_SEM_PRAZO }]}
     >
       <PessoaNoBloco
         largo={largo}
-        largura={medidas.largura * (largo ? 0.64 : 0.52)}
-        altura={largo ? Math.min(medidas.altura * 0.6, medidas.altura - doTexto - 14) : medidas.altura * 0.82}
+        largura={medidas.largura * (largo ? 0.64 : 0.44)}
+        altura={largo ? Math.min(medidas.altura * 0.6, medidas.altura - doTexto - 14) : ALTURA_DO_SEM_PRAZO * 0.9}
       />
       <View style={[estilos.grande, largo && estilos.grandeLargo]}>
-        <Text style={[tituloDoBloco, estilos.branco, largo ? estilos.vazioTituloLargo : estilos.vazioTitulo, { fontSize: letra, lineHeight: Math.round(letra * 1.12) }]}>{texto}</Text>
-        {largo ? null : <View style={estilos.cresce} />}
-        <Text style={[estilos.vazioFrase, largo && estilos.vazioFraseLarga]}>
-          {semViuva(FRASE_VAZIA)}
-        </Text>
+        <Text style={[tituloDoBloco, estilos.branco, largo ? estilos.vazioTituloLargo : estilos.vazioTitulo, { fontSize: letra, lineHeight: Math.round(letra * 1.14) }]}>{texto}</Text>
+        <Text style={[estilos.vazioFrase, largo && estilos.vazioFraseLarga]}>{semViuva(frase)}</Text>
       </View>
     </Bloco>
   );
@@ -464,6 +575,15 @@ const estilos = StyleSheet.create({
   lista: { paddingTop: 14, gap: 8 },
   anoEmbaixo: { marginTop: 22 },
   anoNoFim: { marginTop: 10 },
+  calendario: { marginTop: 10, marginBottom: 8 },
+  mesVazio: { paddingHorizontal: RECUO_DA_LINHA, paddingTop: 6, paddingBottom: 10 },
+  mesVazioTexto: { fontSize: 15, lineHeight: 21, fontFamily: fonte.regular, color: cor.fraco },
+  mesVazioToque: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  mesVazioAcao: { fontSize: 14.5, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
+  apertado: { opacity: 0.7 },
+  guardando: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, letterSpacing: -0.3, color: cor.tinta, paddingHorizontal: 8, paddingTop: 24, paddingBottom: 10 },
+  // O Grupo já traz a margem dos blocos dele.
+  semMargem: { marginHorizontal: -MARGEM_DO_BLOCO },
   cresce: { flexGrow: 1, minHeight: 10 },
   branco: { color: cor.papel },
 
@@ -475,9 +595,9 @@ const estilos = StyleSheet.create({
   pessoa: { position: 'absolute', right: -4, bottom: -2 },
   pessoaLarga: { right: 6 },
   flor: { position: 'absolute', right: 16, bottom: 16 },
-  vazioTitulo: { width: '62%' },
+  vazioTitulo: { width: '56%', letterSpacing: -0.6 },
   vazioTituloLargo: { letterSpacing: -1 },
-  vazioFrase: { width: '46%', fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.papel },
+  vazioFrase: { width: '54%', fontSize: 15, lineHeight: 20, fontFamily: fonte.regular, color: cor.papel, marginTop: 8 },
   vazioFraseLarga: { width: '86%', maxWidth: 380, fontSize: 16, lineHeight: 23, marginTop: 10 },
   data: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.papel, fontVariant: ['tabular-nums'] },
   dataLarga: { fontSize: 15, lineHeight: 21 },

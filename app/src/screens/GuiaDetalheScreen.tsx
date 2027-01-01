@@ -7,6 +7,7 @@ import { corDoGuia, corDoPasso } from '../logic/cores';
 import { desenhosDoGuia } from '../logic/desenhoDoPrazo';
 import { IconeMais } from '../components/Icones';
 import { RECUO_DA_LINHA, TituloDaLista } from '../components/LinhaComQuadro';
+import { DocumentosDoGuia } from '../components/DocumentosDoGuia';
 import { LinhaDoPasso, ProximoPrazo } from '../components/PassosDoGuia';
 import { Progresso } from '../components/Progresso';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
@@ -14,6 +15,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
+import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { DA_CASA, donoDe, donosDoGuia, nomesDoFiltro } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
@@ -28,6 +30,7 @@ import {
   temPrazo,
 } from '../logic/passoFeito';
 import { dataDoEvento, diasDesde, passoDeAgora, passosNaOrdem } from '../logic/guiaCartoes';
+import { documentosDoGuia } from '../logic/documentosDoGuia';
 import { nomeDoEvento, textoDoDia } from '../logic/eventosGrade';
 import { atualizarAvisos } from '../avisos';
 import { botaoPrincipal, botaoPrincipalApertado, botaoPrincipalTexto, cor, fonte } from '../theme/tokens';
@@ -51,6 +54,7 @@ export function GuiaDetalheScreen({ route }: Props) {
   const [todasDoGuia, setTodasDoGuia] = useState<PendenciaRow[]>([]);
   const [todosFeitos, setTodosFeitos] = useState<PassoFeitoRow[]>([]);
   const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
+  const [documentos, setDocumentos] = useState<Documento[] | null>(null);
   // De quem é a marcação na tela (24/12/2026): a que a pessoa tocou, a que
   // veio de "Seus guias" ou, sem dizer, a primeira que existir.
   const [escolhido, setEscolhido] = useState<string | null | undefined>(route.params.donoId);
@@ -59,14 +63,16 @@ export function GuiaDetalheScreen({ route }: Props) {
 
   const carregar = useCallback(async () => {
     if (!guia) return;
-    const [todas, feitos, gente] = await Promise.all([
+    const [todas, feitos, gente, docs] = await Promise.all([
       listarPendencias({ incluirConcluidas: true }),
       listarPassosFeitos(guia.id),
       listarPessoas(),
+      listarDocumentos(),
     ]);
     setTodasDoGuia(todas.filter((p) => p.origem_guia_id === guia.id));
     setTodosFeitos(feitos);
     setPessoas(gente);
+    setDocumentos(docs);
   }, [guia]);
 
   // Outra marcação do mesmo guia aberta por fora (computador, "Seus guias").
@@ -101,6 +107,8 @@ export function GuiaDetalheScreen({ route }: Props) {
     );
   }
 
+  // Antes de ler o banco não dá pra dizer que falta: a parte inteira espera.
+  const procurados = documentos ? documentosDoGuia(guia, documentos, donoId, pessoas) : null;
   const conta = progresso(estados);
   const evento = dataDoEvento(guia, pendencias);
   const diaDoEvento = evento && guia.perguntaData == null ? diasDesde(evento) : null;
@@ -275,15 +283,26 @@ export function GuiaDetalheScreen({ route }: Props) {
         Quem dita o prazo é a lei ou o órgão. O Acervo só reúne, com o link de cada um.
       </Text>
 
-      <View style={styles.secao}>
-        <Text style={styles.secaoTitulo}>Documentos que este guia procura</Text>
-        {guia.documentosProcurados.map((d, i) => (
-          <View key={i} style={styles.itemLinha}>
-            <View style={styles.itemPonto} />
-            <Text style={styles.item}>{semViuva(d)}</Text>
-          </View>
-        ))}
-      </View>
+      {procurados && procurados.itens.length > 0 ? (
+        <DocumentosDoGuia
+          itens={procurados.itens}
+          aoAbrir={(id) => navigation.navigate('Documento', { id })}
+          aoGuardar={({ tipos }) =>
+            navigation.navigate('Documento', { ...(donoId ? { donoId } : null), ...(tipos.length === 1 ? { tipo: tipos[0] } : { tipos }) })
+          }
+        />
+      ) : null}
+      {procurados && procurados.outros.length > 0 ? (
+        <View style={styles.secao}>
+          <Text style={styles.secaoTitulo}>{procurados.itens.length > 0 ? 'O que mais este guia procura' : 'Documentos que este guia procura'}</Text>
+          {procurados.outros.map((d, i) => (
+            <View key={i} style={styles.itemLinha}>
+              <View style={styles.itemPonto} />
+              <Text style={styles.item}>{semViuva(d)}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
 
       {guia.naoVerificado.length > 0 ? (
         <View style={styles.secao}>

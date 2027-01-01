@@ -50,11 +50,11 @@ import { cor, fonte, raio } from '../theme/tokens';
 const NO_NAVEGADOR = Platform.OS === 'web';
 
 // "Como funciona" nos Ajustes (19/12/2026, parte 99, pedido dela "põe o Como
-// funciona nos Ajustes"): quem apertou Pular na primeira abertura não tinha
-// como rever os 3 passos. Eles abrem por cima do app, na tela inteira, como na
+// funciona nos Ajustes"): quem passou direto na primeira abertura não tinha
+// como rever. Ela abre por cima do app, na tela inteira, como na
 // primeira abertura (no computador, as duas colunas da capa); dentro de uma
 // coluna da navegação as duas colunas não caberiam. Por isso Modal e não uma
-// tela da pilha. Entre 800 e 1177 px os passos ficam numa coluna de 760 no
+// tela da pilha. Entre 800 e 1177 px ela fica numa coluna de 760 no
 // meio, com papel dos lados (components/ColunaDaFaixa.tsx), como na primeira
 // abertura; até 21/12/2026 a coluna tinha cinza e linha dos lados (parte 111).
 function ComoFuncionaPorCima({ visivel, aoFechar }: { visivel: boolean; aoFechar: () => void }) {
@@ -293,7 +293,7 @@ export function AjustesScreen() {
             primeira={instalar === 'nenhum'}
             icone={<Desenho nome="documento" tamanho={30} />}
             titulo="Como funciona"
-            frase="O que o Acervo faz, em 3 telas"
+            frase="O que o Acervo faz, numa tela só"
             aoTocar={() => setVendoComoFunciona(true)}
           />
           <Linha

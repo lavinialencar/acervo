@@ -355,3 +355,18 @@ export function fraseDaFicha(registros: RegistroSaude[]): string {
   const cheias = partes.filter(([n]) => n > 0).map(([n, um, varios]) => contar(n, um, varios));
   return cheias.length > 0 ? cheias.slice(0, 3).join(', ') : 'Condições, alergias, remédios e cirurgias';
 }
+
+const MES_NO_CARIMBO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+// A data no carimbo da dose: "24/12" e "2026", "dez" e "2026", ou só "2009". Sem data, diz isso.
+export function carimboDaData(r: Pick<DadosSaude, 'data'>): { linhas: string[]; falada: string; escrita: boolean } {
+  if (!r.data) return { linhas: ['sem', 'data'], falada: 'sem data', escrita: false };
+  const [ano, mes, dia] = r.data.split('-');
+  return { linhas: dia ? [`${dia}/${mes}`, ano] : mes ? [MES_NO_CARIMBO[Number(mes) - 1], ano] : [ano], falada: dataIncompletaBr(r.data), escrita: true };
+}
+
+// A próxima data escrita na carteira, pra mostrar ao lado da dose. Sai quando já existe dose
+// mais nova com o mesmo nome: aí a data do papel já foi cumprida ou trocada.
+export function proximaNaCarteira(r: RegistroSaude, doses: RegistroSaude[]): string | null {
+  return r.proxima && !temDoseDepois(r, doses) ? dataBr(r.proxima) : null;
+}

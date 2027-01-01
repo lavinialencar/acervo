@@ -115,13 +115,14 @@ export function larguraDoTexto(largura: number, tamanho: number, ponta: number):
 }
 
 // O nome de um pedaço da lista, com a ação dele à direita ("Ver os 5").
-export function TituloDaLista({ titulo, acao, falado, aberto, aoTocar, nota }: { titulo: string; acao?: string; falado?: string; aberto?: boolean; aoTocar?: () => void; nota?: string }) {
+// `lado` é uma peça no lugar da ação (o alternador "Lista / Mês").
+export function TituloDaLista({ titulo, acao, falado, aberto, aoTocar, nota, lado }: { titulo: string; acao?: string; falado?: string; aberto?: boolean; aoTocar?: () => void; nota?: string; lado?: React.ReactNode }) {
   return (
     <View style={estilos.cabeca}>
       <Text style={estilos.cabecaTitulo} accessibilityRole="header">
         {titulo}
       </Text>
-      {acao ? (
+      {lado ?? (acao ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={falado}
@@ -133,7 +134,7 @@ export function TituloDaLista({ titulo, acao, falado, aberto, aoTocar, nota }: {
         </Pressable>
       ) : nota ? (
         <Text style={estilos.cabecaNota}>{nota}</Text>
-      ) : null}
+      ) : null)}
     </View>
   );
 }

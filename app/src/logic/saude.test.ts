@@ -16,6 +16,7 @@ import {
 } from './perguntasSaude';
 import { avisoDoResumo, comecoDoPeriodo, contagemDoResumo, doPeriodo, resumoEmPdf } from './resumoDeSaude';
 import {
+  carimboDaData,
   dosesAnteriores,
   ehDeSaude,
   fraseDaFicha,
@@ -33,6 +34,7 @@ import {
   TIPOS_SAUDE,
   type RegistroSaude,
   type TipoSaude,
+  proximaNaCarteira,
 } from './saude';
 
 // Gente, bicho e registros inventados.
@@ -201,5 +203,25 @@ describe('a data da próxima, dita como está no papel', () => {
     [6, 'A data anotada é 30/12/2026, daqui a 6 dias'],
   ])('a %i dias', (dias, texto) => {
     expect(textoDaProxima(em(dias), new Date(2026, 11, 24, 15))).toBe(texto);
+  });
+});
+
+describe('os selos das doses (01/01/2027)', () => {
+const dose = (id: string, nome: string, data: string | null, proxima: string | null = null) =>
+    ({ ...rascunhoDe({ categoria: 'vacina' }).resp, id, pessoaId: 'p', tipo: 'vacina', nome, data, proxima, arquivadoEm: null, criado_em: '', atualizado_em: '' }) as unknown as RegistroSaude;
+
+  it('o carimbo aceita data inteira, mês, ano e nenhuma', () => {
+    expect(carimboDaData({ data: '2026-12-24' }).linhas).toEqual(['24/12', '2026']);
+    expect(carimboDaData({ data: '2026-12' }).linhas).toEqual(['dez', '2026']);
+    expect(carimboDaData({ data: '2009' }).linhas).toEqual(['2009']);
+    expect(carimboDaData({ data: null })).toMatchObject({ escrita: false, falada: 'sem data' });
+  });
+
+  it('a próxima do papel sai quando a dose seguinte já está anotada', () => {
+    const primeira = dose('1', 'Hepatite B', '2026-12-24', '2027-01-23');
+    expect(proximaNaCarteira(primeira, [primeira])).toBe('23/01/2027');
+    expect(proximaNaCarteira(primeira, [primeira, dose('2', 'BCG', '2027-01-25')])).toBe('23/01/2027');
+    expect(proximaNaCarteira(primeira, [primeira, dose('3', 'hepatite b ', '2027-01-25')])).toBeNull();
+    expect(proximaNaCarteira(dose('4', 'BCG', '2026-12-24'), [])).toBeNull();
   });
 });

@@ -44,6 +44,7 @@ export function Linha({
   titulo,
   frase,
   valor,
+  destaque,
   aoTocar,
   primeira,
   perigo,
@@ -55,6 +56,8 @@ export function Linha({
   titulo: string;
   frase?: string;
   valor?: string;
+  // Quanto falta, em DM Sans, na ponta (a busca do Acervo, parte 156).
+  destaque?: string;
   aoTocar?: () => void;
   primeira?: boolean;
   // Só "Apagar todos os dados": título em âmbar, nunca vermelho (seção 2).
@@ -75,6 +78,7 @@ export function Linha({
         {frase ? <Text style={estilos.linhaFrase}>{semViuva(frase)}</Text> : null}
       </View>
       {valor ? <Text style={estilos.linhaValor}>{valor}</Text> : null}
+      {destaque ? <Text style={estilos.linhaDestaque}>{destaque}</Text> : null}
       {ponta === 'tela' ? <Text style={estilos.linhaSeta}>›</Text> : null}
     </>
   );
@@ -166,5 +170,6 @@ const estilos = StyleSheet.create({
   linhaTituloPerigo: { color: cor.ambarTexto },
   linhaFrase: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco },
   linhaValor: { fontSize: 14, fontFamily: fonte.medio, color: cor.fraco, fontVariant: ['tabular-nums'] },
+  linhaDestaque: { fontSize: 17, lineHeight: 22, letterSpacing: -0.2, fontFamily: fonte.titulo, color: cor.tinta, fontVariant: ['tabular-nums'] },
   linhaSeta: { fontSize: 20, color: cor.fraco },
 });

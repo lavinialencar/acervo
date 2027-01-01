@@ -1885,6 +1885,21 @@ Segunda leva de antes e depois, com a mesma referência. Ela respondeu por núme
 
 O que ela recusou não volta sem pedido: 14 da segunda folha de 31/12.
 
+## 01/01/2027, parte 156: o mês, os documentos do guia, a foto inteira, a busca, mandar um prazo, os selos e as boas-vindas
+
+Terceira leva de antes e depois. Ela respondeu por número e as oito entram: 18 a 25. A 26 (fio branco entre os cartões da pilha) ficou sem resposta e **não foi feita**, porque os cartões de documento seguem como estão até ela dizer.
+
+1. **Lista ou Mês na Central (18).** O dia com prazo fica marcado, o do próximo tem contorno, e tocar nele mostra só os prazos daquele dia. Os meses vizinhos aparecem pelo nome, embaixo, e só quando têm prazo entre eles e hoje. A escolha fica guardada no aparelho.
+2. **Os documentos do guia conferidos com o Acervo (19).** "Você já tem 3 dos 4 no Acervo." A lista de quais itens entram é **escrita à mão** (`logic/documentosDoGuia.ts`), guia por guia, e não sai de busca no texto: "falta guardar" é uma afirmação, e o app não afirma o que não sabe. Fica de fora item que é de outra pessoa, dois documentos juntos, o que só vale pra alguns, senha, protocolo, contrato e apólice; esses seguem na lista comum. O app diz "guardado", nunca "atualizado": quando o guia pede o novo, acrescenta "confira se é o novo". Contam os documentos de quem é o guia e os da família, nunca os de outra pessoa. Guia de luto fica como era.
+3. **A foto em tela cheia (20).** Só abre no toque, porque a capa esconde a foto de propósito. Foto deitada vira em pé no celular. Diz "1 de 2", e não "frente": o app não sabe qual é qual. O número vem embaixo com "Copiar", e nos documentos com que se identifica alguém vai o aviso de que a foto não vale no lugar do papel. HEIC e PDF continuam abrindo como arquivo.
+4. **A busca chega com algo (21).** Ao tocar no campo: o que foi procurado (até cinco, com "Limpar"), o que vence primeiro e os tipos. As palavras procuradas ficam na tabela `config`, que **não entra na cópia nem na sincronização**, e somem com "Apagar todos os dados".
+5. **Mandar um prazo (22).** Vira imagem, feita no aparelho, e quem escolhe pra onde vai é a pessoa. **O nome de quem é começa desligado.** O documento vai pelo tipo ("CNH"), nunca pelo nome que a pessoa escreveu, que pode ter o nome de alguém. Dose e o que é de saúde não têm "Mandar". O arquivo se chama sempre `prazo-acervo.png`. A imagem fica pronta antes do toque, porque o navegador só deixa compartilhar logo depois dele; onde não dá pra compartilhar arquivo, o botão diz "Baixar a imagem".
+6. **As doses em selos (23).** A data no carimbo, inteira, só mês e ano, ou só o ano; sem data, diz isso. Ao lado, a próxima que está escrita na carteira, em contorno, até a dose seguinte com o mesmo nome ser anotada. Lote e marca ficam a um toque. A frase "ele não calcula reforço nem diz se está em dia" continua.
+7. **"Como funciona" numa tela só (24)**, no lugar dos três passos. O leitor de tela ouve a frase inteira, sem os desenhos.
+8. **Central sem prazo (25).** Pra quem nunca marcou nada, pergunta "O que aconteceu?" e mostra cinco momentos e "Ver todos". Pra quem já resolveu tudo, continua "Nada pendente.".
+
+**Só no navegador por enquanto:** "Mandar" e "Copiar". No app de loja pedem módulos novos no binário, e os botões não aparecem (`logic/imagemDoPrazo.ts`, `logic/copiar.ts`).
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
