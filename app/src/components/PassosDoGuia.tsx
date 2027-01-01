@@ -107,6 +107,7 @@ export function LinhaDoPasso({
           style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
             estilos.toque,
             !desenho && estilos.toqueSemQuadro,
+            !podeMarcar && estilos.toqueAteABorda,
             (pressed || hovered) && estilos.toqueApertado,
           ]}
           onPress={aoAbrir}
@@ -116,7 +117,7 @@ export function LinhaDoPasso({
             titulo={passo.titulo}
             nota={nota}
             tipo={tipo}
-            largura={larguraDoTexto(largura, desenho ? tamanho : -14, podeMarcar ? 46 : 0)}
+            largura={larguraDoTexto(largura, desenho ? tamanho : -14, podeMarcar ? 46 : 2)}
             quieto={feito}
           />
         </Pressable>
@@ -213,6 +214,8 @@ const estilos = StyleSheet.create({
   passoAberto: { backgroundColor: cor.fosco, marginVertical: 4 },
   linha: { flexDirection: 'row', alignItems: 'center', paddingRight: RECUO_DA_LINHA - 8 },
   toque: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, paddingLeft: RECUO_DA_LINHA, paddingVertical: 9, borderRadius: 24 },
+  // Sem o círculo de marcar, o nome do passo ia até a borda.
+  toqueAteABorda: { paddingRight: 16 },
   toqueApertado: { backgroundColor: cor.fosco },
   // Sem quadro (guia de luto), o respiro é o do texto.
   toqueSemQuadro: { paddingVertical: 12 },

@@ -58,7 +58,10 @@ export function BlocoDeNumero({
     : colunas === 4
       ? Math.floor((tela - 2 * MARGEM_DO_BLOCO - 3 * medidas.vao) / 4)
       : medidas.coluna);
-  const tamanho = largo ? altura * 0.5 : desenhoAoLado(coluna, larguraDoPe ?? conta ?? 0, altura * 0.5);
+  const aoLado = desenhoAoLado(coluna, larguraDoPe ?? conta ?? 0, altura * 0.5);
+  // Em tela estreita a etiqueta toma a linha inteira: o desenho sobe e o bloco cresce.
+  const sobe = !largo && aoLado < 36;
+  const tamanho = largo ? altura * 0.5 : sobe ? 46 : aoLado;
   // Em 320 "Documentos" não cabia numa linha.
   const titulo = tituloQueCabe(nome, coluna - 32, inteiro ? 28 : largo ? 22 : 18);
   return (
@@ -66,9 +69,9 @@ export function BlocoDeNumero({
       fundo={fundo}
       rotulo={(falado ?? numero) === undefined ? nome : `${nome}: ${falado ?? numero}`}
       aoTocar={aoTocar}
-      style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
+      style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: sobe ? Math.max(altura, 154) : altura }]}
     >
-      <View style={[estilos.desenho, largo && estilos.desenhoLargo]} aria-hidden pointerEvents="none">
+      <View style={[estilos.desenho, largo && estilos.desenhoLargo, sobe && estilos.desenhoEmCima]} aria-hidden pointerEvents="none">
         <Desenho nome={desenho} tamanho={Math.round(tamanho)} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
       </View>
       <Text style={[estilos.nome, { color: textoSobre(fundo), fontSize: titulo.letra }, largo && estilos.nomeLargo, inteiro && estilos.nomeInteiro]}>{titulo.texto}</Text>
@@ -92,4 +95,5 @@ const estilos = StyleSheet.create({
   nomeInteiro: { lineHeight: 33, letterSpacing: -0.5 },
   desenho: { position: 'absolute', right: 6, bottom: 6 },
   desenhoLargo: { right: 16, bottom: 14 },
+  desenhoEmCima: { right: 10, bottom: 48 },
 });

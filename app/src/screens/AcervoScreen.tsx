@@ -198,7 +198,7 @@ export function AcervoScreen() {
       key="vence"
       desenho="calendario"
       numero={resumo.venceEmBreve}
-      conta={resumo.venceEmBreve === 0 ? 'nenhum' : `${resumo.venceEmBreve} em 30 dias`}
+      conta={contar(resumo.venceEmBreve, 'vence', 'vencem')}
       nome="Vence em breve"
       altura={altura}
       aoTocar={() => navigation.navigate('Documentos', { vencendo: true })}

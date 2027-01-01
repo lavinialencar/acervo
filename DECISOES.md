@@ -2044,3 +2044,13 @@ No app:
 7. **Caderneta aberta (41):** duas páginas lado a lado, com linhas e um + enquanto falta a foto. Vale na carteira de vacinação, no documento de duas faces (RG, CNH, título, cartão do SUS, carteirinha, carteira de trabalho, RG Animal) e na importação. O bloco tem a cor do documento. Da terceira foto em diante, outra caderneta embaixo.
 8. **Qual é a frente:** a página que a pessoa tocou; senão, o que o nome do arquivo diz ("rg-verso"); senão, a ordem. A foto em tela cheia diz qual das duas está aberta. A capa do documento continua mostrando o desenho, nunca a foto (parte 154).
 9. **Ajustes em blocos (42):** a cópia continua sendo o único bloco com cor. Instalar e a cópia da saúde ocupam a linha inteira, com a frase, porque a pessoa precisa saber o que acontece antes de tocar. Apagar fica sozinho no fim.
+
+## 01/01/2027, parte 169: a mesma folga nos blocos do app
+
+A parte 167 abriu a folga entre a etiqueta branca e o desenho na página inicial do site. No app o defeito era o mesmo: medidos Acervo, perfil, Guias e Ajustes em seis larguras, 275 blocos tinham menos de 12 px, e em 320 "Vence em breve" passava por cima do calendário.
+
+1. **Conta nova:** `desenhoAoLado` deixa 22 no lugar de 12, o que dá pelo menos 12 px à vista.
+2. **Tela estreita:** quando não sobra lugar pra um desenho de 36, ele sobe pra cima da etiqueta e o bloco cresce.
+3. **Texto menor:** "1 em 30 dias" virou "1 vence". O nome do bloco já diz "Vence em breve".
+4. **Guias em 320:** o bloco fica só com o título e a etiqueta, que o desenho ao lado sairia com menos de 28.
+5. **Passo sem círculo de marcar:** o nome ia até a borda da tela; agora para antes.
