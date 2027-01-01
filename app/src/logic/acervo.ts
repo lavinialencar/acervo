@@ -199,6 +199,14 @@ const DESENHO_DO_TIPO: Record<string, NomeDesenho> = {
   'Cartão do SUS': 'estetoscopio',
   'Carteira de vacinação': 'estetoscopio',
   'Documento da escola': 'diploma',
+  'RG Animal': 'identidade',
+  'Atestado de saúde animal': 'estetoscopio',
+  'Certificado Veterinário Internacional (CVI)': 'carimbo',
+  'Passaporte de cão ou gato': 'passaporte',
+  'Comprovante do microchip': 'lupa',
+  'Comprovante de castração': 'recibo',
+  'Pedigree ou termo de adoção': 'diploma',
+  'Receita ou exame do pet': 'estetoscopio',
 };
 
 export function desenhoDoTipo(tipo: string | null | undefined): NomeDesenho {
@@ -221,6 +229,9 @@ export function tipoNoQuadro(tipo: string): string {
   return tipo
     .replace(/\s*\([^()]*\)$/, '')
     .replace('Carteirinha do plano de saúde', 'Carteirinha do plano')
+    .replace('Certificado Veterinário Internacional', 'CVI, pra sair do país')
+    .replace('Atestado de saúde animal', 'Atestado de saúde')
+    .replace('Receita ou exame do pet', 'Receita ou exame')
     .replace(/ (de|do|da) (?=\S+$)/, ' $1\u00a0');
 }
 

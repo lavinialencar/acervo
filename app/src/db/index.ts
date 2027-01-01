@@ -85,6 +85,15 @@ async function migrar(db: SQLite.SQLiteDatabase): Promise<void> {
       atualizado_em TEXT NOT NULL
     );
 
+    -- A ficha de emergência de cada pessoa da família (01/01/2027, parte 159).
+    -- A de cima continua sendo a de quem usa o aparelho, a única que pode ir
+    -- pra tela de bloqueio. Também nunca sincroniza nem entra na cópia.
+    CREATE TABLE IF NOT EXISTS fichas_emergencia (
+      pessoa_id TEXT PRIMARY KEY,
+      dados TEXT NOT NULL DEFAULT '{}',
+      atualizado_em TEXT NOT NULL
+    );
+
     -- Chave-valor pra configuração geral do app (tela de Ajustes, 25/11/2026):
     -- onboarding_visto, tema. Nunca dado pessoal, por isso não entra no sync.
     CREATE TABLE IF NOT EXISTS config (
@@ -354,7 +363,7 @@ export interface FichaEmergenciaRow {
 export async function apagarTodosOsDados(): Promise<void> {
   const db = await getDb();
   await db.execAsync(
-    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config; DELETE FROM passos_feitos; DELETE FROM saude;'
+    'DELETE FROM pendencias; DELETE FROM ficha_emergencia; DELETE FROM fichas_emergencia; DELETE FROM arquivos; DELETE FROM nos; DELETE FROM arestas; DELETE FROM config; DELETE FROM passos_feitos; DELETE FROM saude;'
   );
 }
 
@@ -372,6 +381,26 @@ export async function salvarFichaEmergencia(ativa: boolean, dados: Record<string
     `INSERT INTO ficha_emergencia (id, ativa, dados, atualizado_em) VALUES (1, ?, ?, ?)
      ON CONFLICT (id) DO UPDATE SET ativa = excluded.ativa, dados = excluded.dados, atualizado_em = excluded.atualizado_em`,
     [ativa ? 1 : 0, JSON.stringify(dados), new Date().toISOString()]
+  );
+}
+
+// A ficha de outra pessoa da família (parte 159). Não tem `ativa`: a tela de
+// bloqueio é de quem usa o aparelho.
+export async function lerFichaDaPessoa(pessoaId: string): Promise<{ dados: string; atualizado_em: string } | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ dados: string; atualizado_em: string }>(
+    'SELECT dados, atualizado_em FROM fichas_emergencia WHERE pessoa_id = ?',
+    [pessoaId]
+  );
+  return row ?? null;
+}
+
+export async function salvarFichaDaPessoa(pessoaId: string, dados: Record<string, string>): Promise<void> {
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO fichas_emergencia (pessoa_id, dados, atualizado_em) VALUES (?, ?, ?)
+     ON CONFLICT (pessoa_id) DO UPDATE SET dados = excluded.dados, atualizado_em = excluded.atualizado_em`,
+    [pessoaId, JSON.stringify(dados), new Date().toISOString()]
   );
 }
 

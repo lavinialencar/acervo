@@ -20,11 +20,14 @@ const LARGURA_MAXIMA = 520;
 
 export function Carteirinha({
   dados,
+  pessoa,
   telaDeBloqueio,
   aoResponder,
   aoMudar,
 }: {
   dados: Record<string, string>;
+  // A ficha de outra pessoa da família leva o rosto do perfil dela (parte 159).
+  pessoa?: React.ComponentProps<typeof Avatar>['pessoa'];
   // Só no app de loja: se a ficha aparece na tela de bloqueio.
   telaDeBloqueio?: { aparece: boolean; aoTocar: () => void };
   aoResponder: (chave: string) => void;
@@ -40,7 +43,7 @@ export function Carteirinha({
     : tituloQueCabe(tipo, doTipo, 30, 17);
   // No computador não tem o que ligar: o mesmo teste que decide se há câmera à mão.
   const liga = Platform.OS !== 'web' || podeTirarFoto();
-  const rosto = nome ? { nome, fotoId: null, vez: 0 } : null;
+  const rosto = nome ? (pessoa ?? { nome, fotoId: null, vez: 0 }) : null;
   return (
     <View style={estilos.tudo}>
       {nome || tipo || alergias ? (

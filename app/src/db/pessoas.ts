@@ -167,7 +167,7 @@ export async function marcarNaoTem(id: string, essencialId: string, naoTem: bool
 
 // Apagar o perfil é escolha da pessoa, nunca automático. Os documentos ficam no
 // Acervo, sem dono, com o aviso de validade; os prazos dos guias marcados pra
-// ela saem junto, porque o id deles leva a pessoa. Vacina e saúde também saem:
+// ela saem junto, porque o id deles leva a pessoa. Vacina, saúde e a ficha de emergência dela também saem:
 // "Da família" não tem ficha.
 export async function apagarPessoa(id: string): Promise<void> {
   const db = await getDb();
@@ -186,6 +186,7 @@ export async function apagarPessoa(id: string): Promise<void> {
   await db.runAsync('DELETE FROM pendencias WHERE pessoa_id = ? AND origem_guia_id IS NOT NULL', [id]);
   await db.runAsync('UPDATE pendencias SET pessoa_id = NULL, atualizado_em = ? WHERE pessoa_id = ?', [agora, id]);
   await db.runAsync('DELETE FROM passos_feitos WHERE pessoa_id = ?', [id]);
+  await db.runAsync('DELETE FROM fichas_emergencia WHERE pessoa_id = ?', [id]);
   await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [id]);
   await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'pessoa'", [id]);
 }

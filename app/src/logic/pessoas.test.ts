@@ -17,6 +17,7 @@ import {
   linhaDaPessoa,
   nomeCurto,
   nomesDoFiltro,
+  opcoesDaFicha,
   donoSugerido,
   oQueTemNoPerfil,
   opcoesDoFiltro,
@@ -128,6 +129,21 @@ describe('de quem é', () => {
   });
 });
 
+describe('de quem é a ficha de emergência', () => {
+  const p = (id: string, nome: string, perfil: string, falecimento: string | null = null) => ({ id, nome, perfil, falecimento }) as never;
+  const rotulos = (...lista: never[]) => opcoesDaFicha(lista).map((o: { valor: string; rotulo: string }) => [o.valor, o.rotulo]);
+
+  it('sem outra pessoa viva não há escolha', () => {
+    expect(rotulos()).toEqual([]);
+    expect(rotulos(p('1', 'Ana Lima', 'titular'), p('2', 'Rex', 'pet'), p('3', 'João', 'outro', '2026-01-01'))).toEqual([]);
+  });
+
+  it('a de quem usa o aparelho vem primeiro, com o nome dele quando existe', () => {
+    expect(rotulos(p('2', 'Bia Lima', 'filho'), p('1', 'Ana Lima', 'titular'))).toEqual([['aparelho', 'Ana'], ['2', 'Bia']]);
+    expect(rotulos(p('2', 'Bia Lima', 'filho'))).toEqual([['aparelho', 'Eu'], ['2', 'Bia']]);
+  });
+});
+
 describe('documentos essenciais', () => {
   it('escola só pra filho menor ou sem idade; RG Animal só pra cão e gato', () => {
     const ids = (p: PessoaNaTela) => essenciaisDe(p, HOJE).map((e) => e.id);
@@ -163,8 +179,8 @@ describe('pastas vazias do perfil sem documento', () => {
   it('adulto, criança e bicho têm as deles, só com tipo que existe', () => {
     expect(de(eu)).toEqual([['Identidade', 3], ['Registro civil', 2], ['Saúde', 3]]);
     expect(de(ana)).toEqual([['Identidade', 2], ['Registro civil', 1], ['Saúde', 3], ['Escola', 1]]);
-    expect(de(rex)).toEqual([['Identidade', 1], ['Saúde', 1]]);
-    expect(de({ ...rex, especie: 'Coelho' })).toEqual([['Saúde', 1]]);
+    expect(de(rex)).toEqual([['Identidade', 2], ['Saúde', 3], ['Viagem', 3]]);
+    expect(de({ ...rex, especie: 'Coelho' })).toEqual([['Saúde', 3]]);
     for (const p of [eu, ana, rex]) for (const x of pastasVazias(p, HOJE)) for (const t of x.tipos) expect(TIPOS_DOCUMENTO).toContain(t);
   });
   it('o que a pessoa não tem não vira pasta', () => {

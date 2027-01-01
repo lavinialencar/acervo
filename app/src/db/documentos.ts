@@ -42,6 +42,15 @@ export const TIPOS_DOCUMENTO = [
   // A declaração de matrícula, o histórico ou o boletim (24/12/2026, o lugar da
   // escola no perfil do filho, parte 119).
   'Documento da escola',
+  // Os do bicho (01/01/2027, parte 160). Só aparecem pra quem tem pet: ver
+  // logic/tiposDeDocumento.ts.
+  'Atestado de saúde animal',
+  'Certificado Veterinário Internacional (CVI)',
+  'Passaporte de cão ou gato',
+  'Comprovante do microchip',
+  'Comprovante de castração',
+  'Pedigree ou termo de adoção',
+  'Receita ou exame do pet',
   'Outro',
 ] as const;
 

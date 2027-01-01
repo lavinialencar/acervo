@@ -11,7 +11,7 @@ import { CentralScreen } from '../screens/CentralScreen';
 import { AcervoScreen } from '../screens/AcervoScreen';
 import { GuiasScreen } from '../screens/GuiasScreen';
 import { GuiaDetalheScreen } from '../screens/GuiaDetalheScreen';
-import { FichaEmergenciaScreen } from '../screens/FichaEmergenciaScreen';
+import { FichaDaPessoaScreen, FichaEmergenciaScreen } from '../screens/FichaEmergenciaScreen';
 import { AjustesScreen } from '../screens/AjustesScreen';
 import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
 import { PendenciaDetalheScreen } from '../screens/PendenciaDetalheScreen';
@@ -133,6 +133,7 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="Falecimento" component={FalecimentoScreen} />
       <PilhaAcervo.Screen name="Vacinas" component={VacinasScreen} />
       <PilhaAcervo.Screen name="FichaDeSaude" component={FichaDeSaudeScreen} />
+      <PilhaAcervo.Screen name="FichaDaPessoa" component={FichaDaPessoaScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaAcervo.Screen name="RegistroDeSaude" component={RegistroDeSaudeScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaAcervo.Screen name="LerCarteira" component={LerCarteiraScreen} />
       <PilhaAcervo.Screen name="ResumoDeSaude" component={ResumoDeSaudeScreen} />

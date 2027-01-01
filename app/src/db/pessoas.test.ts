@@ -57,6 +57,16 @@ describe('pessoas e pets', () => {
     expect((await pessoas.buscarPessoa(ana))?.vez).toBe(1);
   });
 
+  it('apagar o perfil apaga a ficha de emergência dele, e só a dele', async () => {
+    const bia = await pessoas.salvarPessoa({ nome: 'Bia', perfil: 'outro' });
+    const caio = await pessoas.salvarPessoa({ nome: 'Caio', perfil: 'outro' });
+    await db.salvarFichaDaPessoa(bia, { nome: 'Bia' });
+    await db.salvarFichaDaPessoa(caio, { nome: 'Caio' });
+    await pessoas.apagarPessoa(bia);
+    expect(await db.lerFichaDaPessoa(bia)).toBeNull();
+    expect(await db.lerFichaDaPessoa(caio)).not.toBeNull();
+  });
+
   it('não tem limite de perfis', async () => {
     for (let i = 0; i < 30; i++) await pessoas.salvarPessoa({ nome: `Gato ${i}`, perfil: 'pet', especie: 'Gato' });
     expect(await pessoas.listarPessoas()).toHaveLength(30);

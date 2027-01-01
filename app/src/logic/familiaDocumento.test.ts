@@ -18,10 +18,12 @@ describe('familiaDoDocumento (DESIGN.md seção 2, regra 6)', () => {
     expect(familiaDoDocumento('Passaporte')).toBe('viagem');
     expect(familiaDoDocumento('Certidão de nascimento')).toBe('registro');
     expect(familiaDoDocumento('Certidão de casamento')).toBe('registro');
+    expect(familiaDoDocumento('RG Animal')).toBe('identidade');
+    expect(familiaDoDocumento('Passaporte de cão ou gato')).toBe('viagem');
   });
 
   it('os outros e documento sem tipo ficam em papel', () => {
-    for (const tipo of ['Carteira de trabalho', 'Comprovante de residência', 'Apólice de seguro', 'Contrato', 'Carteirinha do plano de saúde', 'Cartão do SUS', 'Carteira de vacinação', 'RG Animal', 'Outro']) {
+    for (const tipo of ['Carteira de trabalho', 'Comprovante de residência', 'Apólice de seguro', 'Contrato', 'Carteirinha do plano de saúde', 'Cartão do SUS', 'Carteira de vacinação', 'Comprovante de castração', 'Receita ou exame do pet', 'Outro']) {
       expect(familiaDoDocumento(tipo)).toBe('outros');
     }
     expect(familiaDoDocumento(null)).toBe('outros');
