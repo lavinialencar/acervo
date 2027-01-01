@@ -58,7 +58,7 @@ export function Carteirinha({
               ) : null}
               {rosto ? (
                 <View style={tipo ? estilos.quem : estilos.soQuem}>
-                  <Avatar pessoa={rosto} tamanho={48} />
+                  <Avatar pessoa={rosto} tamanho={48} fundo={cor.papel} />
                   <Text style={tipo ? estilos.nome : estilos.nomeGrande}>{semViuva(nome)}</Text>
                 </View>
               ) : null}
