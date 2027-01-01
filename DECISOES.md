@@ -2024,4 +2024,4 @@ Palavras da autora, com a foto do bloco "Todos os prazos": "esse calendario dimi
 
 1. **O calendário** foi de 104 px pra 88 px no computador. A folga até a etiqueta "409 prazos" foi de 7 px pra 21 px.
 2. **Os outros blocos foram medidos** em 24 larguras, de 320 a 1680 px, pela imagem da página. A sacola, o carro, o capim da Casa e a sombra de Documentos também encostavam, e diminuíram.
-3. **Regra:** entre a etiqueta branca e o desenho sobram pelo menos 12 px, em toda largura.
+3. **Regra:** entre a etiqueta branca e o desenho sobram pelo menos 12 px, em toda largura. Vale também com a letra reserva, que aparece na primeira visita e é mais larga.
