@@ -225,25 +225,70 @@ const avisos = [
 
     <div class="mais-rec">
       <h3>E mais</h3>
-      <ul class="mais-lista" role="list">
-        <li>Da pendência: concluir, adiar 7 dias ou voltar pro guia de onde ela veio</li>
-        <li>Importar até 20 fotos e PDFs de uma vez: no navegador, o app lê cada um no seu aparelho, sugere o tipo e a validade, e você confere antes de guardar</li>
-        <li>Busca pelo nome do guia</li>
-        <li>Pessoas e pets: um perfil pra cada um, sem limite, com os documentos essenciais que faltam e os prazos de cada um</li>
-        <li>Documentos do pet: RG Animal, microchip, atestado de saúde, CVI e passaporte, na lista só de quem tem pet</li>
-        <li>Vacinas: a foto da carteira, o PDF do Meu SUS com o dia em que foi baixado e as doses, digitadas ou lidas do papel no próprio aparelho. O aviso vem na próxima data que está escrita, e o app nunca calcula reforço</li>
-        <li>Campanhas de vacinação do governo: gripe, multivacinação e raiva, pela idade, pela espécie e pelo estado, com a época prevista até a data oficial sair</li>
-        <li>Ficha de saúde de cada um: condições, alergias, remédios com o período e cirurgias, com um resumo em PDF pra levar na consulta</li>
-        <li>Ficha de emergência pra cada pessoa do seu Acervo, guardada só no aparelho</li>
-        <li>Exportar um perfil só: um arquivo com os documentos e os prazos daquela pessoa ou daquele pet</li>
-        <li>Aba Acervo: busca de uma vez em documentos, prazos e guias, e documentos separados por tipo</li>
-        <li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li>
-        <li>Pedido de guia que não existe, guardado no aparelho</li>
-        <li>Aviso às 9h: de prazo, 7 dias antes, na véspera e no dia; de documento, 30 dias antes, 7 dias antes e no dia</li>
-        <li>Uma observação por documento, como onde está o original</li>
-        <li>Ficha no aviso fixo do Android e no widget do iPhone</li>
-        <li>Perdeu o código da sincronização, ninguém recupera, nem a gente</li>
-      </ul>
+      <div class="mais-grade">
+        <details class="mais-b">
+          <summary>
+            <span class="mb-alto" aria-hidden="true"><span class="mb-q"><ObjetoNoBloco nome="casa" /></span><span class="cruz"></span></span>
+            <h4>Pessoas e pets</h4>
+            <span class="mb-f">Um perfil pra cada um, sem limite</span>
+          </summary>
+          <div class="mb-in"><ul role="list">
+            <li>Pessoas e pets: um perfil pra cada um, sem limite, com os documentos essenciais que faltam e os prazos de cada um</li>
+            <li>Documentos do pet: RG Animal, microchip, atestado de saúde, CVI e passaporte, na lista só de quem tem pet</li>
+            <li>Exportar um perfil só: um arquivo com os documentos e os prazos daquela pessoa ou daquele pet</li>
+          </ul></div>
+        </details>
+        <details class="mais-b" open>
+          <summary>
+            <span class="mb-alto" aria-hidden="true"><span class="mb-q"><ObjetoNoBloco nome="estetoscopio" /></span><span class="cruz"></span></span>
+            <h4>Saúde e vacinas</h4>
+            <span class="mb-f">Carteira, campanhas e ficha</span>
+          </summary>
+          <div class="mb-in"><ul role="list">
+            <li>Vacinas: foto da carteira, PDF do Meu SUS e doses digitadas ou lidas do papel, no próprio aparelho. O aviso segue a data escrita: o app nunca calcula&nbsp;reforço</li>
+            <li>Campanhas do governo de gripe, multivacinação e raiva, por idade, espécie e&nbsp;estado</li>
+            <li>Ficha de saúde com condições, alergias, remédios e cirurgias, e um resumo em PDF pra&nbsp;consulta</li>
+            <li>Ficha de emergência de cada pessoa, guardada só no&nbsp;aparelho</li>
+            <li>Ficha no aviso fixo do Android e no widget do iPhone</li>
+          </ul></div>
+        </details>
+        <details class="mais-b">
+          <summary>
+            <span class="mb-alto" aria-hidden="true"><span class="mb-q"><ObjetoNoBloco nome="arquivo" /></span><span class="cruz"></span></span>
+            <h4>Documentos</h4>
+            <span class="mb-f">Até 20 de uma vez, e a busca acha</span>
+          </summary>
+          <div class="mb-in"><ul role="list">
+            <li>Importar até 20 fotos e PDFs de uma vez: no navegador, o app lê cada um no seu aparelho, sugere o tipo e a validade, e você confere antes de guardar</li>
+            <li>Aba Acervo: busca de uma vez em documentos, prazos e guias, e documentos separados por tipo</li>
+            <li>Uma observação por documento, como onde está o original</li>
+            <li>Perdeu o código da sincronização, ninguém recupera, nem a gente</li>
+          </ul></div>
+        </details>
+        <details class="mais-b">
+          <summary>
+            <span class="mb-alto" aria-hidden="true"><span class="mb-q"><ObjetoNoBloco nome="calendario" /></span><span class="cruz"></span></span>
+            <h4>Avisos</h4>
+            <span class="mb-f">Às 9h, antes e no dia</span>
+          </summary>
+          <div class="mb-in"><ul role="list">
+            <li>Aviso às 9h: de prazo, 7 dias antes, na véspera e no dia; de documento, 30 dias antes, 7 dias antes e no dia</li>
+            <li>Da pendência: concluir, adiar 7 dias ou voltar pro guia de onde ela veio</li>
+          </ul></div>
+        </details>
+        <details class="mais-b">
+          <summary>
+            <span class="mb-alto" aria-hidden="true"><span class="mb-q"><ObjetoNoBloco nome="livro" /></span><span class="cruz"></span></span>
+            <h4>Guias</h4>
+            <span class="mb-f">Com o link da fonte oficial</span>
+          </summary>
+          <div class="mb-in"><ul role="list">
+            <li>Busca pelo nome do guia</li>
+            <li>Link pra fonte oficial em {nComLink} dos {passosApp.length} passos</li>
+            <li>Pedido de guia que não existe, guardado no aparelho</li>
+          </ul></div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -311,6 +356,28 @@ const avisos = [
       ))}
     </div>
   </section>
+  <script>
+    // Os blocos do "E mais" deslizam na altura do que têm dentro, como as gavetas de Todos os guias. Sem script abrem
+    // do mesmo jeito, só que de uma vez.
+    import { gsap } from "gsap";
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll<HTMLDetailsElement>(".mais-b").forEach((b) => {
+      const dentro = b.querySelector<HTMLElement>(".mb-in")!;
+      let anda: gsap.core.Tween | null = null;
+      b.querySelector("summary")!.addEventListener("click", (e) => {
+        if (calmo.matches) return;
+        e.preventDefault();
+        const abrir = !b.open || b.classList.contains("fecha");
+        const de = b.open ? dentro.offsetHeight : 0;
+        anda?.kill();
+        b.open = true;
+        b.classList.toggle("fecha", !abrir);
+        gsap.set(dentro, { overflow: "hidden", height: "auto" });
+        anda = gsap.fromTo(dentro, { height: de }, { height: abrir ? dentro.offsetHeight : 0, duration: 0.34, ease: "power3.inOut",
+          onComplete: () => { if (!abrir) b.open = false; gsap.set(dentro, { clearProps: "height,overflow" }); b.classList.remove("fecha"); } });
+      });
+    });
+  </script>
 </Base>
 <style>
 /* topo no roteiro do Flighty (parte 75): título, abertura e ação no centro, e o celular com os
@@ -397,9 +464,26 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .rec-ilu{flex:1;padding-top:28px;display:grid;place-items:center}
 .mais-rec{margin-top:40px;padding-top:28px;border-top:1px solid var(--linha)}
 .mais-rec h3{font-size:21px;margin:0 0 16px}
-.mais-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
-.mais-lista li{position:relative;padding-left:22px;color:var(--tinta);font-weight:500;line-height:1.45}
-.mais-lista li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--no)}
+/* o resto do que o app faz em cinco blocos que abrem (proposta 28, parte 164): as 17 frases seguidas ninguém lia */
+.mais-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mais-b{position:relative;padding:0 24px;border-radius:28px;background:var(--fosco)}
+.mais-b:nth-child(2){grid-row:span 2}
+.mais-b summary{display:block;padding:22px 0 24px;list-style:none;cursor:pointer}
+.mais-b summary::-webkit-details-marker{display:none}
+/* fechado, o bloco inteiro abre */
+.mais-b:not([open]) summary::after{content:"";position:absolute;inset:0;border-radius:28px}
+.mais-b summary:focus-visible{outline-offset:4px;border-radius:12px}
+.mb-alto{display:flex;justify-content:space-between;align-items:flex-start}
+.mb-q{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:var(--papel)}
+.mb-q :global(svg){width:40px;height:40px;overflow:visible}
+.mb-alto .cruz{margin-top:4px;color:var(--no-escuro)}
+.mais-b[open] .cruz::after{transform:rotate(0)}
+.mais-b.fecha .cruz::after{transform:rotate(90deg)!important}
+.mais-b h4{margin:16px 0 0;font-family:var(--ft);font-size:23px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.mais-b summary:hover h4{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.mb-f{display:block;margin-top:4px;font-size:15.5px;line-height:1.4;color:var(--tinta-2)}
+.mb-in ul{list-style:none;margin:0;padding:0 0 12px}
+.mb-in li{padding:11px 0;border-top:1px solid var(--contorno);font-size:15px;line-height:1.42;text-wrap:pretty}
 .mini-docs{list-style:none;margin:0;padding:6px 18px;width:100%;max-width:360px;background:var(--papel);border-radius:22px}
 .mini-docs li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 0}
 .mini-docs li + li{border-top:1px solid var(--linha)}
@@ -550,6 +634,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .lq-c :global(.lq-d2){right:14px}
 }
 @media (max-width:374px){.lq-a .lq-t{font-size:40px}.lq :global(.lq-cena){width:158px}}
+@media (max-width:640px){.mais-rec .mais-grade{grid-template-columns:minmax(0,1fr);gap:10px}.mais-b{padding:0 20px;border-radius:24px}.mais-b summary{padding:18px 0 20px}}
+@media print{.mb-alto{display:none}}
 @media (max-width:899px){
   .topo-app{padding-top:36px;padding-bottom:72px}
   .recursos,.cofre,.faq,.no-fim{margin-top:96px}
@@ -557,7 +643,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .fecho{margin-top:96px}
   .grade-rec{grid-template-columns:minmax(0,1fr);gap:16px}
   .rec{padding:26px 22px 24px;border-radius:26px}
-  .mais-lista{grid-template-columns:minmax(0,1fr)}
+  .mais-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .cofre-caixa{padding:40px 22px 30px}
   .cofre-lista{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px}
   .faq details p{padding-right:4px}

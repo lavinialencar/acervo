@@ -15,7 +15,7 @@ function diaLocal(d: Date): number {
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
-function lerDataIso(iso: string): Date | null {
+export function lerDataIso(iso: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!m) return null;
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
@@ -101,4 +101,24 @@ export function validadeNoCartao(validade: string | null | undefined, hoje: Date
 export function validadeNaFrase(validade: string | null | undefined, hoje: Date = new Date()): string {
   const texto = validadeNoCartao(validade, hoje);
   return texto.charAt(0).toLowerCase() + texto.slice(1);
+}
+
+// A validade no pé de um cartão de documento (parte 164): a data inteira sempre à vista, e o
+// rótulo diz se ela já passou. Os dias saem da data local, como no resto deste arquivo:
+// `new Date('2027-01-22')` é meia-noite em Londres, ou seja, dia 21 no Brasil.
+export function validadeNoPe(validade: string | null | undefined, hoje: Date = new Date()): { rotulo: string; data: string | null; dias: number | null } {
+  const d = validade ? lerDataIso(validade) : null;
+  if (!d) return { rotulo: 'sem validade', data: null, dias: null };
+  const dias = Math.round((diaLocal(d) - diaLocal(hoje)) / DIA_EM_MS);
+  return { rotulo: dias < 0 ? 'venceu em' : 'vale até', data: d.toLocaleDateString('pt-BR'), dias };
+}
+
+// Os cartões da Central: os que ainda valem, o que vence primeiro na frente; depois os
+// vencidos, que já estão em "A data já passou"; e no fim os sem validade.
+export function documentosDaCentral<T extends { validade?: string | null }>(docs: T[], hoje: Date = new Date()): T[] {
+  const peso = (d: T) => {
+    const { dias } = validadeNoPe(d.validade, hoje);
+    return dias === null ? 2 : dias < 0 ? 1 : 0;
+  };
+  return [...docs].sort((a, b) => peso(a) - peso(b) || (a.validade ?? '').localeCompare(b.validade ?? ''));
 }

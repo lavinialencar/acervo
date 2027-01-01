@@ -9,8 +9,12 @@ import { readFileSync } from "node:fs";
 import type { GuiaSite } from "../data/tipos";
 import type { Novidade } from "../data/novidades";
 import { rotNovidade } from "./novidade";
-import { desenhoSvg } from "../data/desenhos";
-import { dataBR } from "../data/tipos";
+import { dataBR, rotuloPrazo } from "../data/tipos";
+import { ARTE_DO_TEMA } from "../data/arteDosBlocos";
+import { CENAS } from "../data/cenas";
+import { desenhos } from "../data/desenhos";
+import { corpoBranco, tracoSvg } from "../data/icones";
+import tokens from "../../../design/tokens.json";
 import { TITULO, simboloConteudo, nomeEmCurva } from "./marca";
 
 const req = createRequire(import.meta.url);
@@ -22,7 +26,6 @@ const carregar = (peso: number) => {
 const F700 = carregar(700), F600 = carregar(600);
 
 const TINTA = "#15171C", FRACO = "#5B5F68";
-const corNo: Record<string, string> = { legal: TINTA, regulamento: "#E2A33B", pratica: "#1F9D6C", sem_prazo: "#B9BCC4" };
 
 function texto(fonte: opentype.Font, s: string, x: number, y: number, tam: number, cor: string, espaco = 0) {
   // letter-spacing negativo como no site (-0.035em no título)
@@ -61,50 +64,108 @@ function quebrar(fonte: opentype.Font, s: string, tam: number, max: number, espa
   return melhor;
 }
 
+// Nenhuma palavra sozinha na última linha: as duas últimas andam juntas quando cabem.
+function semOrfa(fonte: opentype.Font, s: string, tam: number, max: number, espaco: number) {
+  const linhas = quebrar(fonte, s, tam, max, espaco);
+  if (linhas.length < 2 || linhas[linhas.length - 1].includes(" ")) return linhas;
+  const juntas = quebrar(fonte, s.replace(/ (\S+)$/, "\u00a0$1"), tam, max, espaco).map((l) => l.replace("\u00a0", " "));
+  return juntas.length === linhas.length ? juntas : linhas;
+}
+
 // símbolo de 40 px e o nome em minúscula, no canto de cima
-const marca = `<svg x="72" y="56" width="40" height="40" viewBox="0 0 400 400">${simboloConteudo(40)}</svg><path d="${nomeEmCurva(124, 88, 30)}" fill="${TINTA}"/>`;
+const marcaEm = (cor: string) => `<svg x="72" y="56" width="40" height="40" viewBox="0 0 400 400">${simboloConteudo(40).replaceAll(TINTA, cor)}</svg><path d="${nomeEmCurva(124, 88, 30)}" fill="${cor}"/>`;
+const marca = marcaEm(TINTA);
+
+// O prazo da imagem é um só e sai da linha do tempo do guia, com o texto e o tipo de lá (proposta 32, DECISOES.md parte
+// 164). A regra: o primeiro marco que diz um tempo ("15 dias", "até 90 dias"); na falta, o primeiro com data ("até 31 de
+// maio"). Marco que é só uma etapa, ou "antes" de alguma coisa, não serve. Sem linha do tempo, a imagem sai sem prazo.
+type Marco = NonNullable<GuiaSite["linha"]>["marcos"][number];
+const TEMPO = /^(até )?\d+ (horas?|dias?|semanas?|mês|meses|anos?)( |$)(?!antes)/i;
+const DATA = /^(até |todo dia )?\d+(º)?(\/| de |$)/i;
+// Onde a regra escolheria um prazo que confunde quem só vê a imagem, o marco certo vai pelo nome. `null`: nenhum serve.
+const ESCOLHIDO: Record<string, string | null> = {
+  "abono-salarial-pis-quem-tem-direito": "Começa o pagamento, pelos nascidos em janeiro",
+  "fim-da-escala-6x1-o-que-muda": "Jornada de até 40 horas por semana",
+  "inventario-extrajudicial": "Abrir o inventário",
+  "golpe-do-pix-o-que-fazer": "Limite pra contestar a transação no MED",
+  "seguro-desemprego-quem-tem-direito": "Último dia: trabalhador com carteira",
+  "direitos-da-gestante-e-pre-natal": "Fim da licença-maternidade",
+  "casamento-civil-documentos": "Fim da validade do certificado de habilitação",
+  "salario-maternidade-quem-tem-direito": "Último prazo pra pedir no INSS, pela norma do INSS",
+  "revisao-da-aposentadoria-prazo": "Fim do prazo pra pedir a revisão do benefício concedido",
+  "ferias-clt-regras-e-prazos": "Fim do prazo pra empresa dar as férias; depois, pagamento em dobro",
+  "cadastro-unico-como-fazer": "Fim do prazo máximo pra atualizar",
+  "nova-carteira-de-identidade-cin": "Vence, se você tinha de doze a cinquenta e nove anos",
+  "alistamento-militar-prazo": "Fim do prazo do alistamento sem multa",
+  "declaracao-anual-do-mei-dasn-simei": "Entregar a DASN-Simei com os dados do ano anterior",
+  "bolsa-familia-quem-tem-direito": null,
+  "bpc-loas-quem-tem-direito": null,
+  "lista-de-material-escolar-e-matricula": null,
+};
+export function marcoDaImagem(g: GuiaSite): Marco | null {
+  const marcos = (g.linha?.marcos ?? []).filter((m) => m.tipoPrazo !== "sem_prazo");
+  if (g.slug in ESCOLHIDO) {
+    const nome = ESCOLHIDO[g.slug];
+    const m = nome === null ? null : marcos.find((x) => x.titulo === nome);
+    if (m === undefined) throw new Error(`imagem de compartilhar: ${g.slug} não tem mais o marco "${nome}"`);
+    return m;
+  }
+  return marcos.find((m) => TEMPO.test(m.quando)) ?? marcos.find((m) => DATA.test(m.quando)) ?? null;
+}
+
+// A cor do assunto de fundo, com gente ou com o objeto do guia, igual aos blocos do site. Luto: cinza, com a flor.
+const cam = (l: string[]) => l.map((d) => `<path d="${d}"/>`).join("");
+function arteDoGuia(g: GuiaSite, W: number, H: number): string {
+  const arte = ARTE_DO_TEMA[g.categoria];
+  if (arte && "cena" in arte) {
+    const { caixa: [cw, ch], papel = [], tinta, cor } = CENAS[arte.cena];
+    const e = Math.min(430 / cw, 440 / ch), w = cw * e, h = ch * e;
+    return `<svg x="${W - 40 - w}" y="${H - h + 4 * e}" width="${w}" height="${h}" viewBox="0 0 ${cw} ${ch}" fill-rule="evenodd"><g fill="#fff">${cam(papel)}</g><g fill="${arte.pintura}">${cam(cor)}</g><g fill="${TINTA}">${cam(tinta)}</g></svg>`;
+  }
+  const luto = g.categoria === "perda-e-luto";
+  const traco = luto ? "flor" : (desenhos[g.desenho] ?? desenhos.documento)[0];
+  const tam = luto ? 300 : 350;
+  return `<svg x="${W - 64 - tam}" y="${(H - tam) / 2 + 20}" width="${tam}" height="${tam}" viewBox="0 0 24 24">${corpoBranco(traco)}${tracoSvg(traco, TINTA, arte?.pintura ?? tokens.cor.no.valor)}</svg>`;
+}
 
 export async function gerarOg(g: GuiaSite): Promise<Buffer> {
-  const W = 1200, H = 630, X = 72, MAXT = 700;
-  let tam = 66, linhas = quebrar(TITULO, g.pergunta, tam, MAXT, -0.02);
-  while (linhas.length > 3 && tam > 48) { tam -= 4; linhas = quebrar(TITULO, g.pergunta, tam, MAXT, -0.02); }
-  const alt = tam * 1.06;
-  const topoT = 190;
-  const titulo = linhas.map((l, i) => texto(TITULO, l, X, topoT + i * alt, tam, TINTA, -0.02)).join("");
+  const W = 1200, H = 630, X = 72, MAXT = 640;
+  const nomeDaCor = (tokens.tema as Record<string, string>)[g.categoria] ?? "bloco-lilas-claro";
+  const fundo = (tokens.cor as unknown as Record<string, { valor: string }>)[nomeDaCor].valor;
+  const claro = ["no", "no-escuro", "bloco-noite"].includes(nomeDaCor);
+  const cor = claro ? "#FFFFFF" : TINTA;
+  let tam = 64, linhas = semOrfa(TITULO, g.pergunta, tam, MAXT, -0.025);
+  while (linhas.length > 3 && tam > 46) { tam -= 3; linhas = semOrfa(TITULO, g.pergunta, tam, MAXT, -0.025); }
+  const alt = tam * 1.05, topoT = 136 + tam;
+  const titulo = linhas.map((l, i) => texto(TITULO, l, X, topoT + i * alt, tam, cor, -0.025)).join("");
 
-  // mini linha do tempo, quando o guia tem uma
-  let linha = "";
-  // rótulo inteiro, sem reticências, e sem encostar no vizinho: quando não cabem os quatro primeiros, entram menos
-  // (até 01/01/2027, 10 das 50 imagens com linha saíam com uma data por cima da outra)
-  const X0 = X + 14, T = 26, VAO = 22;
-  const posicoes = (ms: { quando: string }[]) => {
-    const passo = (MAXT - 40) / (ms.length - 1);
-    return ms.map((m, i) => {
-      const cx = X0 + passo * i, w = largura(F700, m.quando, T, -0.02);
-      return { cx, w, tx: i === 0 ? cx - 15 : i === ms.length - 1 ? cx + 15 - w : cx - w / 2 };
-    });
-  };
-  const cabe = (ms: { quando: string }[]) => posicoes(ms).every((p, i, l) => i === 0 || p.tx >= l[i - 1].tx + l[i - 1].w + VAO);
-  let marcos = (g.linha?.marcos ?? []).filter((m, i, l) => l.findIndex((x) => x.quando === m.quando) === i).slice(0, 4);
-  while (marcos.length >= 2 && !cabe(marcos)) marcos = marcos.slice(0, -1);
-  if (marcos.length >= 2) {
-    const y = 478, ps = posicoes(marcos);
-    linha += `<path d="M${ps[0].cx} ${y}H${ps[ps.length - 1].cx}" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`;
-    marcos.forEach((m, i) => {
-      linha += `<circle cx="${ps[i].cx}" cy="${y}" r="13" fill="${corNo[m.tipoPrazo]}"/>`;
-      linha += texto(F700, m.quando, ps[i].tx, y - 30, T, TINTA, -0.02);
-    });
+  const m = marcoDaImagem(g);
+  let pe: string;
+  if (m) {
+    const quando = m.quando[0].toUpperCase() + m.quando.slice(1), tipo = rotuloPrazo[m.tipoPrazo];
+    const LARG = 660, DENTRO = LARG - 56;
+    let tq = 56;
+    while (largura(TITULO, quando, tq, -0.03) > DENTRO * 0.5 && tq > 38) tq -= 2;
+    const wq = largura(TITULO, quando, tq, -0.03), resto = DENTRO - wq - 26;
+    const lo = semOrfa(F600, m.titulo, 23, resto, 0);
+    const wo = Math.max(...lo.map((l) => largura(F600, l, 23)), largura(F700, tipo, 19) + 28);
+    const altura = 30 + lo.length * 30 + 12 + 36 + 24, y = H - 52 - altura, meio = y + altura / 2;
+    const xo = X + 28 + wq + 26;
+    pe = `<rect x="${X}" y="${y}" width="${Math.round(28 + wq + 26 + wo + 30)}" height="${altura}" rx="28" fill="#fff"/>`
+      + texto(TITULO, quando, X + 28, meio + tq * 0.35, tq, TINTA, -0.03)
+      + lo.map((l, i) => texto(F600, l, xo, y + 30 + 21 + i * 30, 23, TINTA)).join("")
+      + `<rect x="${xo}" y="${y + 30 + lo.length * 30 + 10}" width="${Math.round(largura(F700, tipo, 19) + 28)}" height="36" rx="18" fill="#F4F4F6"/>`
+      + texto(F700, tipo, xo + 14, y + 30 + lo.length * 30 + 35, 19, TINTA);
+  } else {
+    const n = g.secoes.reduce((a, s) => a + s.passos.length, 0);
+    pe = texto(F600, `${n} passos, cada um com a fonte oficial`, X, H - 60, 27, cor);
   }
-  const conferido = texto(F600, `Fonte oficial em cada passo. Conferido em ${dataBR(g.conferidoEm)}.`, X, H - 48, 22, FRACO);
-  const [, desenho] = desenhoSvg(g.desenho);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#fff"/>
-  <rect x="${W - 72 - 300}" y="72" width="300" height="300" rx="30" fill="#F4F4F6"/>
-  <svg x="${W - 72 - 300 + 30}" y="102" width="240" height="240" viewBox="0 0 400 400">${desenho}</svg>
-  ${marca}
+  <rect width="${W}" height="${H}" fill="${fundo}"/>
+  ${arteDoGuia(g, W, H)}
+  ${marcaEm(cor)}
   ${titulo}
-  ${linha}
-  ${conferido}
+  ${pe}
 </svg>`;
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 }

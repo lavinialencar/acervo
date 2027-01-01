@@ -1,17 +1,29 @@
 ---
-// Página que não existe: é uma tela vazia, então leva o desenho grande (DESIGN.md seção 8), a frase e um botão.
+// Página que não existe: o desenho grande (DESIGN.md seção 8), a busca dos guias e três atalhos (proposta 31, DECISOES.md
+// parte 164). Endereços sempre a partir da raiz: esta página aparece em qualquer pasta.
 import Base from "../layouts/Base.astro";
 import Cena from "../components/Cena.astro";
 import { comMarca } from "../data/titulo";
-import { guias } from "../guias";
+import { guias, guiaPorSlug } from "../guias";
+const atalhos = [
+  { slug: "bebe-nasceu-registro-e-documentos", rotulo: "Bebê nasceu" },
+  { slug: "como-recorrer-de-multa", rotulo: "Recebi uma multa" },
+].filter((a) => guiaPorSlug(a.slug));
 ---
 <Base titulo={comMarca("Página não encontrada")} descricao="Essa página não existe. Veja todos os guias do Acervo." caminho="/404" semIndex>
   <div class="miolo t">
     <span class="quadro t-ds" aria-hidden="true"><Cena nome="queda" cor="var(--amarelo)" /></span>
     <div class="t-txt">
       <h1>Essa página não existe</h1>
-      <p>Pode ter mudado de endereço. Os {guias.length} guias continuam todos aqui, com prazo e fonte oficial.</p>
-      <a class="botao" href="/guias">Ver todos os guias</a>
+      <p id="nao-existe">Pode ter mudado de endereço. Procure pelo que&nbsp;aconteceu:</p>
+      <form class="n-busca" action="/guias" method="get" role="search">
+        <input type="search" name="q" aria-label="Procurar um guia" aria-describedby="nao-existe" placeholder="Ex.: multa, pensão" autocomplete="off" enterkeyhint="search" />
+        <button class="botao principal" type="submit">Buscar</button>
+      </form>
+      <ul class="n-atalhos" role="list">
+        {atalhos.map((a) => <li><a href={`/guias/${a.slug}`}>{a.rotulo}</a></li>)}
+        <li><a href="/guias">Ver os {guias.length} guias</a></li>
+      </ul>
     </div>
   </div>
 </Base>
@@ -22,6 +34,17 @@ import { guias } from "../guias";
 /* título de topo a 60 px no computador, igual em toda página menos o início; abertura a 20 px tinta-2 (escolha dela em
    05/12/2026, prancha da revisão geral, item 11, as medidas do DESIGN.md); o piso do celular é o de antes */
 h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.02em;line-height:1.05}
-p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:16px 0 26px}
+p{color:var(--tinta-2);font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:16px 0 22px}
+.n-busca{display:flex;align-items:center;max-width:540px;padding:0 7px 0 24px;border:1px solid var(--contorno);border-radius:var(--raio-botao);background:var(--papel);transition:border-color .15s,box-shadow .15s}
+.n-busca:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro)}
+.n-busca input{flex:1;width:0;min-width:0;padding:18px 0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--tinta)}
+.n-busca input::placeholder{color:var(--fraco)}
+.n-busca input::-webkit-search-cancel-button{display:none}
+.n-busca .botao{flex:none;font-size:16px}
+.n-atalhos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.n-atalhos a{display:flex;align-items:center;min-height:46px;padding:0 19px;border-radius:var(--raio-botao);background:var(--fosco);color:var(--tinta);font-size:15.5px;font-weight:600;text-decoration:none}
+.n-atalhos a:hover{background:var(--bloco-lilas-claro);color:var(--no-escuro)}
+/* onde os três não cabem numa linha, viram três iguais, pra nenhum cair sozinho */
+@media (max-width:1060px){.n-atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.n-atalhos a{justify-content:center;height:100%;min-height:56px;padding:8px 10px;border-radius:22px;font-size:14.5px;line-height:1.25;text-align:center;text-wrap:balance}}
 @media (max-width:640px){.t{grid-template-columns:1fr;gap:28px;padding-block:48px 72px}.t-ds{width:100%;aspect-ratio:4/3}.t-ds :global(svg){width:auto;height:84%;margin:auto}}
 </style>

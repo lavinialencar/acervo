@@ -17,6 +17,7 @@ import {
 } from '../db/documentos';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { CapaDoDocumento } from '../components/CapaDoDocumento';
+import { CartaoEmCriacao } from '../components/CartaoEmCriacao';
 import { ehFotoQueAbre, FotoEmTelaCheia } from '../components/FotoEmTelaCheia';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { DA_CASA, donoDe } from '../logic/pessoas';
@@ -596,6 +597,23 @@ export function DocumentoScreen({ route, navigation }: Props) {
     );
   }
 
+  // O cartão do documento novo: nasce quando o tipo já está escolhido e a pessoa segue adiante.
+  function cartaoEmCriacao(p: PerguntaDocumento) {
+    if (!criando || p === 'tipo' || !resp.tipo) return null;
+    const jaPassou = (q: PerguntaDocumento) => perguntas.indexOf(q) >= 0 && perguntas.indexOf(q) < perguntas.indexOf(p);
+    const qtd = arquivos.length;
+    return (
+      <CartaoEmCriacao
+        tipo={resp.tipo}
+        nome={resp.nome}
+        dono={p === 'dono' || jaPassou('dono') ? (donoDe(pessoas, resp.dono)?.nome ?? DA_CASA) : null}
+        validade={resp.validade}
+        semValidade={jaPassou('validade') && !resp.validade}
+        detalhes={[resp.numero.trim() ? 'número anotado' : '', qtd === 0 ? '' : qtd === 1 ? '1 arquivo' : `${qtd} arquivos`].filter(Boolean)}
+      />
+    );
+  }
+
   function perguntaAberta(p: PerguntaDocumento) {
     const aviso = !estado.faltou ? null : p === 'tipo' && !resp.tipo ? AVISO_TIPO : p === 'validade' && !validadeOk ? AVISO_VALIDADE : null;
     const salvaAgora = estado.tela.qual === 'uma' || ehUltima(perguntas, estado.tela);
@@ -639,6 +657,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
       ) : (
         <CapaDoDocumento tipo={guardadas.tipo} nome={guardadas.nome} dono={donoDe(pessoas, guardadas.dono)} validade={guardadas.validade} />
       )}
+      {pergunta ? cartaoEmCriacao(pergunta) : null}
       {pergunta ? perguntaAberta(pergunta) : respostas()}
       <EspacoDaBarra />
     </ScrollView>

@@ -1986,3 +1986,17 @@ Na página do app, as perguntas vinham antes do celular e do "Sem conta e sem nu
 2. Nenhum texto mudou.
 3. Nos guias, a ordem continua a mesma por enquanto: depois das perguntas vêm "Quando procurar ajuda", o convite do app e o "Veja também".
 4. Saiu de baixo do bloco do "Tenho direito?" a frase "A conta é feita no seu celular. As respostas não saem dele.": "conta" ali se lia como cadastro. Na chamada do início do site a frase virou "As respostas ficam no seu celular". Embaixo do bloco fica só a linha do resultado guardado, pra quem já guardou, e o link das regras. Que as respostas não saem do celular continua dito nas perguntas frequentes e no cartão de guardar.
+
+## 01/01/2027, parte 164: oito melhorias, seis no site e duas no app
+
+Ela viu o antes e o depois de cada uma em imagem e aprovou as oito, com uma ressalva na primeira.
+
+1. **A chamada do app perdeu o celular desenhado** (início e fim dos guias). Agora é um bloco azul com a pessoa no pé e dois avisos do app por cima. Nos guias de luto ele é cinza, sem gente e sem aviso. **O celular do fim da página do app fica**, a pedido dela ("no final da página do app, quero este celular ainda").
+2. **"E mais", na página do app:** as 17 frases seguidas viraram cinco blocos que abrem: Pessoas e pets, Saúde e vacinas, Documentos, Avisos e Guias. Saúde e vacinas vem aberta. Nenhuma função saiu; quatro frases ficaram mais curtas pra caber.
+3. **Prazos:** quatro prazos que correm rápido no alto, só o primeiro azul, cada um com link pro passo. O número, o tipo e o link vêm do passo; se ele mudar, a montagem do site para. E todo assunto começa fechado também no computador. Sem script e na impressão, tudo aberto.
+   - O quarto mudou de texto em relação à imagem aprovada. Lá estava "corrigir o cadastro do nome sujo"; o guia diz que a correção é imediata e que os 5 dias úteis são pra avisar os outros. Ficou o do mesmo guia que é mesmo um prazo de 5 dias úteis: o credor tirar o nome depois do pagamento, com a etiqueta "regra do órgão".
+4. **O que mudou:** filtro por tipo, com a contagem. Filtrado, o dia conta só o que mostra e o dia vazio sai.
+5. **Página que não existe:** busca dos guias e três atalhos, no lugar do botão sozinho.
+6. **Imagem de compartilhar:** a cor do assunto de fundo, gente ou objeto grande e um prazo só em caixa branca, com o tipo. O prazo sai da linha do tempo: o primeiro que diz um tempo, ou o primeiro com data. Em 17 guias a regra escolheria um que confunde quem só vê a imagem, e o marco vai pelo nome (`ESCOLHIDO`, em `site/src/lib/og.ts`). Guia sem linha do tempo não ganha prazo inventado: diz quantos passos tem. Luto em cinza, com a flor.
+7. **Novo documento, no app:** o cartão aparece depois do tipo e vai se preenchendo: nome, validade, quantos dias faltam, quantos arquivos. Validade que já passou diz "venceu em". O número do documento nunca aparece nele. Em tela de menos de 740 px de altura ele encolhe, e com menos de 600 não aparece, pra o "Continuar" não ir pra baixo da barra.
+8. **Central no computador (onde o conteúdo tem 700 px ou mais, sem contar o menu do lado):** a lista e o mês juntos, sem o "Lista / Mês", que continua no celular. Embaixo do bloco azul, os documentos que vencem primeiro, na cor de cada um: três, ou dois onde a data não cabe. O vencido vai pro fim da fila, porque já está em "A data já passou".

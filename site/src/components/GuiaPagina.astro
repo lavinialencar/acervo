@@ -273,7 +273,7 @@ const dados = [
 
       {/* o bloco do app aprovado na home (escolha dela em 05/12/2026, prancha da revisão geral, item 6): o mesmo componente
           do início, no lugar da tela de celular desenhada com os prazos do guia, que ficava quase vazia */}
-      <BlocoApp noGuia />
+      <BlocoApp noGuia calmo={g.categoria === "perda-e-luto"} />
 
       <footer class="pe-guia">
         {g.naoVerificado && g.naoVerificado.length > 0 && (

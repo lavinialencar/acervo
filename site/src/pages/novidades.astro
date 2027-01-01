@@ -21,6 +21,10 @@ for (const n of novidades) {
 // o tipo "novo" com título "Guia novo: ..." diz "Guia novo" no rótulo e não repete no título
 const rotulo = (n: Novidade) => (n.titulo.startsWith("Guia novo: ") ? "Guia novo" : rotNovidade[n.tipo]);
 const titulo = (n: Novidade) => { const t = n.titulo.replace(/^Guia novo: /, ""); return junta(t[0].toUpperCase() + t.slice(1)); };
+// o filtro (proposta 30, DECISOES.md parte 164): a contagem sai da mesma lista da página
+const filtros = [["Prazo que mudou", "Prazo que mudou"], ["Correção", "Correção"], ["Guia novo", "Guia novo"], ["Novo", "Novo no site"]]
+  .map(([tipo, nome]) => ({ tipo, nome, n: novidades.filter((x) => rotulo(x) === tipo).length })).filter((f) => f.n);
+if (filtros.reduce((a, f) => a + f.n, 0) !== novidades.length) throw new Error("novidades: tem mudança sem filtro");
 const DO_TIPO: Record<Novidade["tipo"], NomeTraco> = { novo: "documento", prazo: "calendario", correcao: "conferido" };
 // o desenho sai do título; sem palavra certa, é o do assunto do guia
 const desenhoDe = (n: Novidade): NomeTraco => { const g = guias.find((x) => x.slug === n.guias?.[0]); return desenhoPeloTitulo(n.titulo) ?? (g ? icones[g.tema].traco : DO_TIPO[n.tipo]); };
@@ -31,6 +35,11 @@ const simbolos = [...new Set(novidades.map(desenhoDe))].map((d) => `<symbol id="
     <h1>O que mudou, <em>com data</em></h1>
     <p class="lead">Lei muda, resolução muda, a gente erra. Toda semana as fontes oficiais dos guias são abertas de novo, e tudo o que mudou fica aqui. <a href="/novidades.xml">Assinar por RSS</a>.</p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" set:html={simbolos} />
+    <div class="filtros" role="group" aria-label="Mostrar só">
+      <button type="button" aria-pressed="true" data-tipo="">Tudo <span>{novidades.length}</span></button>
+      {filtros.map((f) => <button type="button" aria-pressed="false" data-tipo={f.tipo}>{f.nome} <span>{f.n}</span></button>)}
+    </div>
+    <p class="vis" role="status" id="quantas"></p>
     <ol class="dias" role="list">
       {dias.map((d, i) => (
         <li class="dia">
@@ -43,7 +52,7 @@ const simbolos = [...new Set(novidades.map(desenhoDe))].map((d) => `<symbol id="
           </div>
           <ol class="itens" role="list">
             {d.itens.map((n) => (
-              <li>
+              <li data-tipo={rotulo(n)}>
                 <a class="item" href={`/novidades/${n.slug}`}>
                   <span class="i-txt">
                     <span class="i-tipo">{rotulo(n)}</span>
@@ -59,11 +68,41 @@ const simbolos = [...new Set(novidades.map(desenhoDe))].map((d) => `<symbol id="
       ))}
     </ol>
   </div>
+  <script>
+    // Um tipo de cada vez. Com filtro, o rótulo de cada cartão some (seria o mesmo em todos), o dia conta só o que
+    // mostra e o dia vazio sai. Sem script, os botões não aparecem e a lista vem inteira.
+    const botoes = [...document.querySelectorAll<HTMLButtonElement>(".filtros button")];
+    const dias = [...document.querySelectorAll<HTMLElement>(".dia")];
+    const quantas = document.getElementById("quantas")!;
+    const mostrar = (tipo: string) => {
+      botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tipo === tipo)));
+      document.querySelector(".pagina-nov")!.toggleAttribute("data-so", tipo !== "");
+      let total = 0;
+      dias.forEach((d) => {
+        let n = 0;
+        d.querySelectorAll<HTMLElement>(".itens > li").forEach((li) => { li.hidden = tipo !== "" && li.dataset.tipo !== tipo; if (!li.hidden) n++; });
+        d.hidden = n === 0;
+        d.querySelector(".etq")!.textContent = `${n} ${n === 1 ? "mudança" : "mudanças"}`;
+        total += n;
+      });
+      quantas.textContent = `${total} ${total === 1 ? "mudança" : "mudanças"}`;
+    };
+    botoes.forEach((b) => b.addEventListener("click", () => mostrar(b.dataset.tipo!)));
+  </script>
 </Base>
 <style>
 .pagina-nov{padding-top:56px}
 h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1.04}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--tinta-2);margin:16px 0 40px;line-height:1.55}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--tinta-2);margin:16px 0 26px;line-height:1.55}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filtros button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 19px;border:0;border-radius:var(--raio-botao);background:var(--fosco);color:var(--tinta);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.filtros button:hover{background:var(--bloco-lilas-claro)}
+.filtros button[aria-pressed="true"]{background:var(--bloco-claro);color:var(--no-escuro)}
+.filtros span{font-size:15px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.filtros [aria-pressed="true"] span{color:inherit}
+@media (scripting:none){.filtros{display:none}}
+.dia[hidden],.itens li[hidden]{display:none}
+.pagina-nov[data-so] .i-tipo{display:none}
 .dias,.itens{list-style:none;margin:0;padding:0}
 .dias{display:grid;gap:14px}
 .dia{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
@@ -89,10 +128,12 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 .i-res{display:block;margin-top:5px;font-size:16px;line-height:1.5;color:var(--fraco)}
 .i-d{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--papel)}
 .i-d svg{width:46px;height:46px;overflow:visible}
-@media (max-width:899px){.dia{grid-template-columns:180px minmax(0,1fr)}.dt h2{font-size:40px}.dt{padding:20px}}
+@media (max-width:899px){.filtros button{padding:0 14px;font-size:15px}.dia{grid-template-columns:180px minmax(0,1fr)}.dt h2{font-size:40px}.dt{padding:20px}}
 @media (max-width:640px){
   .pagina-nov{padding-top:26px}
-  .lead{margin:12px 0 24px}
+  .lead{margin:12px 0 20px}
+  .filtros{margin-bottom:22px;gap:7px}
+  .filtros button{min-height:44px;padding:0 15px;font-size:15px;gap:7px}
   .dias{gap:22px}
   .dia{grid-template-columns:minmax(0,1fr);gap:10px}
   .dt{position:static;min-height:0;padding:14px 16px 14px 20px;border-radius:22px}
@@ -109,5 +150,5 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 }
 /* a 320 px a data, o adesivo e a contagem não cabem na mesma linha: o ano desce pra baixo do dia */
 @media (max-width:374px){.item{overflow-wrap:anywhere;gap:8px;padding:15px 14px}.item :global(sem-quebra){white-space:normal}.i-d{width:46px;height:46px}.i-d svg{width:32px;height:32px}.dt h2 span{display:block;margin:2px 0 0}.dt{padding:12px 14px 12px 16px}.dt h2{font-size:30px}.dt-in{gap:8px}}
-@media print{.dt{position:static}.dt,.item{padding:0 0 8pt;min-height:0;background:none!important;color:var(--tinta)!important}.dt .etq{margin:6pt 0 0;padding:0}.item{break-inside:avoid}.i-d,.dt .adesivo{display:none}}
+@media print{.filtros{display:none}.dt{position:static}.dt,.item{padding:0 0 8pt;min-height:0;background:none!important;color:var(--tinta)!important}.dt .etq{margin:6pt 0 0;padding:0}.item{break-inside:avoid}.i-d,.dt .adesivo{display:none}}
 </style>
