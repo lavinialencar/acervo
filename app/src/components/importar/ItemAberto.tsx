@@ -5,7 +5,11 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BotaoPequeno } from '../BotaoPequeno';
 import { CampoData } from '../CampoData';
-import { Escolhas } from '../Escolhas';
+import { MARGEM_DO_BLOCO, MARGEM_DO_TEXTO } from '../../logic/blocos';
+import { paginasDaCarteira, temDuasFaces } from '../../logic/carteira';
+import { corDoDocumento } from '../../logic/cores';
+import { Caderneta } from '../Caderneta';
+import { QuadrosDePessoa } from '../QuadrosDePessoa';
 import { Grupo, Linha } from '../Lista';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../PerguntaPorVez';
 import { QuadrosDeTipo } from '../QuadrosDeTipo';
@@ -85,6 +89,9 @@ export function ItemAberto({
   const temPessoas = pessoas.length > 0;
   const juntos = juntosDe(itens, item.id);
   const outros = principais(itens).filter((i) => i.id !== item.id && !i.fora);
+  // Documento de duas faces em foto: a caderneta aberta, com a outra face à espera (parte 168). Os nomes e os botões ficam embaixo.
+  const fotos = [item, ...juntos].filter((i) => i.miniatura && ehFoto(i));
+  const naCaderneta = !item.fora && fotos.length > 0 && (juntos.length > 0 || temDuasFaces(item.tipo));
   const podeJuntar = outros.length > 0 && [item, ...juntos].some(ehFoto);
 
   // Juntou ou separou: as respostas do documento podem ter mudado.
@@ -134,7 +141,7 @@ export function ItemAberto({
   function folha(i: ItemDoLote) {
     return (
       <View key={i.id} style={estilos.folha}>
-        <Miniatura uri={i.miniatura} largura={72} />
+        {naCaderneta && fotos.includes(i) ? null : <Miniatura uri={i.miniatura} largura={72} />}
         <View style={estilos.folhaTexto}>
           <Text style={estilos.arquivo} numberOfLines={2}>
             {i.arquivo.nome}
@@ -157,12 +164,7 @@ export function ItemAberto({
     }
     if (p === 'dono') {
       return (
-        <Escolhas
-          rotulo="De quem é"
-          opcoes={[...pessoas.map((x) => ({ valor: x.id, rotulo: x.nome })), { valor: 'casa', rotulo: DA_CASA }]}
-          valor={donoDe(pessoas, rascunho.donoId)?.id ?? 'casa'}
-          aoEscolher={(v) => mudar({ donoId: v === 'casa' ? null : v })}
-        />
+        <QuadrosDePessoa pessoas={pessoas} valor={donoDe(pessoas, rascunho.donoId)?.id ?? null} aoEscolher={(donoId) => mudar({ donoId })} />
       );
     }
     if (p === 'nome') {
@@ -283,6 +285,19 @@ export function ItemAberto({
   return (
     <View style={estilos.conteudo}>
       <Text style={estilos.titulo}>{semViuva(nomeNaTela(itens, item))}</Text>
+      {naCaderneta ? (
+        <Caderneta
+          fundo={corDoDocumento(item.tipo)}
+          style={[estilos.caderneta, computador && campoNoComputador]}
+          paginas={paginasDaCarteira(fotos.map((i) => ({ nome: i.arquivo.nome, mime: i.arquivo.mime, item: i }))).map(({ nome, arquivo }) => ({
+            chave: arquivo?.item.id ?? nome,
+            nome,
+            foto: arquivo ? { uri: arquivo.item.miniatura! } : null,
+            rotulo: arquivo ? `Abrir a foto: ${nome.toLowerCase()}` : `Juntar com outro arquivo: ${nome.toLowerCase()}`,
+            aoTocar: arquivo ? () => abrirPapel(arquivo.item) : podeJuntar ? () => setEstado(abrir('juntar')) : undefined,
+          }))}
+        />
+      ) : null}
       <View style={estilos.folhas}>{[item, ...juntos].map(folha)}</View>
       {pergunta ? perguntaAberta(pergunta) : respostas()}
       {pergunta && estado.tela.qual === 'pergunta' && estado.tela.indice === 0 ? (
@@ -304,6 +319,7 @@ const doItem = (i: ItemDoLote) => ({ tipo: i.tipo, nome: i.nome, donoId: i.donoI
 const estilos = StyleSheet.create({
   conteudo: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 },
   titulo: tituloDeTela,
+  caderneta: { marginTop: 16, marginHorizontal: MARGEM_DO_BLOCO - MARGEM_DO_TEXTO },
   folhas: { marginTop: 16, gap: 12 },
   folha: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   folhaTexto: { flex: 1, gap: 2 },

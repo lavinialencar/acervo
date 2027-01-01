@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { camposDeData, lerTresCampos, textoNaPrevia } from './dataTresCampos';
+import { ultimosDias, camposDeData, lerTresCampos, textoNaPrevia } from './dataTresCampos';
 import { prazosDoEvento } from './marcarEvento';
 import { getGuia } from '../data/guias';
 
@@ -58,5 +58,14 @@ describe('prévia dos prazos', () => {
     expect(textoNaPrevia(new Date(2026, 11, 1, 9).toISOString(), hoje)).toBe('hoje');
     expect(textoNaPrevia(new Date(2026, 10, 30, 9).toISOString(), hoje)).toBe('passou ontem');
     expect(textoNaPrevia(new Date(2027, 1, 3, 9).toISOString(), hoje)).toBe('até 03/02/2027');
+  });
+});
+
+describe('a fila dos últimos sete dias', () => {
+  it('vai do mais antigo até hoje, e atravessa o ano', () => {
+    const dias = ultimosDias(new Date(2027, 0, 1, 23, 50));
+    expect(dias.map((d) => d.iso)).toEqual(['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01']);
+    expect(dias.map((d) => d.curto)).toEqual(['sáb', 'dom', 'seg', 'ter', 'qua', 'qui', 'hoje']);
+    expect([dias[6].extenso, dias[5].extenso, dias[3].extenso]).toEqual(['Hoje, sexta-feira', 'Ontem, quinta-feira', 'Terça-feira']);
   });
 });

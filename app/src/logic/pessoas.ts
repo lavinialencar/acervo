@@ -379,13 +379,3 @@ export function guiaPodeTerDono(guiaId: string): boolean {
 export function donosDoGuia<T extends PessoaNaTela>(guiaId: string, pessoas: T[]): T[] {
   return guiaPodeTerDono(guiaId) ? pessoas.filter((p) => p.perfil !== 'pet' && !p.falecimento) : [];
 }
-
-// Quem já vem escolhido ao marcar a data: "Da família", se ela ainda não tem essa
-// marcação; senão, a única pessoa que falta. Com mais de uma, ninguém: quem diz
-// é a pessoa (indefinido).
-export function donoSugerido(donos: { id: string }[], comData: (string | null)[]): string | null | undefined {
-  if (donos.length === 0 || !comData.includes(null)) return null;
-  const faltam = donos.filter((p) => !comData.includes(p.id));
-  if (faltam.length === 0) return null;
-  return faltam.length === 1 ? faltam[0].id : undefined;
-}

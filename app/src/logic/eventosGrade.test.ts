@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import { getGuia } from '../data/guias';
-import { acaoDoEvento, EVENTOS_DA_GRADE, nomeDoEvento, perguntaDaData } from './eventosGrade';
+import { aconteceHaPouco, acaoDoEvento, EVENTOS_DA_GRADE, nomeDoEvento, perguntaDaData } from './eventosGrade';
 
 jest.mock('../db', () => ({ criarPendencia: jest.fn() }));
 
@@ -33,5 +33,10 @@ describe('grade do + (DESIGN.md seção 7, X1)', () => {
     expect(acaoDoEvento(getGuia('filho')!)).toBe('Marcar');
     expect(acaoDoEvento(getGuia('multa')!)).toBe('Ver o guia');
     expect(acaoDoEvento(getGuia('perda-documentos-golpe')!)).toBe('Ver o guia');
+  });
+
+  it('a fila dos sete dias só entra no que acabou de acontecer', () => {
+    expect(['rescisao', 'filho', 'mudanca-endereco'].map((id) => aconteceHaPouco(getGuia(id)!))).toEqual([true, true, true]);
+    expect(['cnh-vencida', 'ferias', 'cadastro-unico'].map((id) => aconteceHaPouco(getGuia(id)!))).toEqual([false, false, false]);
   });
 });

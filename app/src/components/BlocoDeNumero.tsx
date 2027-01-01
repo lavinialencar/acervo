@@ -26,13 +26,15 @@ export function BlocoDeNumero({
   larguraDoPe,
   colunas,
   inteiro,
+  largura,
   aoTocar,
 }: {
   desenho: NomeDesenho;
   fundo?: FundoDeBloco;
-  numero: number;
+  // Sem número, o bloco é só uma porta (Ajustes, parte 168), e `falado` diz o resto.
+  numero?: number;
   // O número por extenso: "3 correndo", "1 guia".
-  conta: string;
+  conta?: string;
   nome: string;
   // O que o leitor de tela diz, quando o número sozinho enganaria.
   falado?: string;
@@ -44,23 +46,25 @@ export function BlocoDeNumero({
   colunas?: number;
   // Sozinho na fileira.
   inteiro?: boolean;
+  // A do bloco, quando a tela limita o conteúdo e a conta pela janela daria mais (Ajustes no computador).
+  largura?: number;
   aoTocar: () => void;
 }) {
   const largo = altura > 160;
   const tela = useLarguraDaTela();
   const medidas = medidasDosBlocos(tela);
-  const coluna = inteiro
+  const coluna = largura ?? (inteiro
     ? tela - 2 * MARGEM_DO_BLOCO
     : colunas === 4
       ? Math.floor((tela - 2 * MARGEM_DO_BLOCO - 3 * medidas.vao) / 4)
-      : medidas.coluna;
-  const tamanho = largo ? altura * 0.5 : desenhoAoLado(coluna, larguraDoPe ?? conta, altura * 0.5);
+      : medidas.coluna);
+  const tamanho = largo ? altura * 0.5 : desenhoAoLado(coluna, larguraDoPe ?? conta ?? 0, altura * 0.5);
   // Em 320 "Documentos" não cabia numa linha.
   const titulo = tituloQueCabe(nome, coluna - 32, inteiro ? 28 : largo ? 22 : 18);
   return (
     <Bloco
       fundo={fundo}
-      rotulo={`${nome}: ${falado ?? numero}`}
+      rotulo={(falado ?? numero) === undefined ? nome : `${nome}: ${falado ?? numero}`}
       aoTocar={aoTocar}
       style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: altura }]}
     >
@@ -69,7 +73,7 @@ export function BlocoDeNumero({
       </View>
       <Text style={[estilos.nome, { color: textoSobre(fundo), fontSize: titulo.letra }, largo && estilos.nomeLargo, inteiro && estilos.nomeInteiro]}>{titulo.texto}</Text>
       <View style={estilos.cresce} />
-      {pe ?? <Etiqueta texto={conta} pequena={coluna < 150} />}
+      {pe ?? (conta ? <Etiqueta texto={conta} pequena={coluna < 150} /> : null)}
     </Bloco>
   );
 }

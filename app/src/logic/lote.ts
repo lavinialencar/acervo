@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
+import { temDuasFaces } from './carteira';
 import type { ArquivoDoLote, Leitura } from './leitura/tipos';
 import { nomeDoDocumento } from './formularios';
 import type { Certeza, Reconhecido } from './reconhecer';
@@ -193,14 +194,12 @@ export function textoDosAvisos(documentos: Pick<DocumentoDoLote, 'validade'>[]):
 
 // ---- Frente e verso ----
 
-const DE_DUAS_FACES = new Set(['RG ou CIN', 'CNH', 'Título de eleitor', 'Carteirinha do plano de saúde', 'Cartão do SUS', 'Carteira de trabalho', 'Carteira de vacinação', 'RG Animal']);
-
 // Duas fotos do mesmo documento da mesma pessoa parecem frente e verso. O Acervo só sugere: quem junta é a pessoa.
 // Uma face costuma vir sem nome (a frente do RG antigo), então dono que não foi achado não atrapalha. Com mais de um
 // candidato (o RG da casa toda), vale o vizinho: frente e verso são fotografados um depois do outro.
 export function parDe(itens: ItemDoLote[], item: ItemDoLote): ItemDoLote | null {
   const serve = (i: ItemDoLote) => !i.juntoDe && !i.fora && ehFoto(i) && juntosDe(itens, i.id).length === 0;
-  if (!serve(item) || !DE_DUAS_FACES.has(item.tipo)) return null;
+  if (!serve(item) || !temDuasFaces(item.tipo)) return null;
   const pares = itens.filter(
     (i) => i.id !== item.id && serve(i) && i.tipo === item.tipo && (i.donoId === item.donoId || !i.donoId || !item.donoId)
   );

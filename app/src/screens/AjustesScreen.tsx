@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Linking, Platform, ScrollView, Modal } from 'react-native';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
-import { MARGEM_DO_BLOCO } from '../logic/blocos';
+import { MARGEM_DO_BLOCO, MARGEM_DO_TEXTO, medidasDosBlocos } from '../logic/blocos';
+import { Bloco, Grade } from '../components/Bloco';
+import { BlocoDeNumero } from '../components/BlocoDeNumero';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { alerta } from '../logic/alerta';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -10,8 +12,8 @@ import { listarDocumentos } from '../db/documentos';
 import { listarPessoas } from '../db/pessoas';
 import { contarSaude } from '../db/saude';
 import { Desenho } from '../components/Desenhos';
-import { Grupo, Linha, PassosNumerados, TituloDeGrupo } from '../components/Lista';
-import { Simbolo } from '../components/Simbolo';
+import type { NomeDesenho } from '../components/desenhosGerados';
+import { PassosNumerados } from '../components/Lista';
 import { textoApagarTudo, textoCopiaDaSaude, textoPrazosNoCalendario, textoUltimaCopia } from '../logic/ajustes';
 import { semViuva } from '../logic/texto';
 import { cancelarTodosOsAvisos, exportarCalendario } from '../avisos';
@@ -25,6 +27,8 @@ import { atualizarAvisos } from '../avisos';
 import { ComoFunciona } from './OnboardingScreen';
 import { ColunaDaFaixa } from '../components/ColunaDaFaixa';
 import { NavegacaoAba } from '../navigation/types';
+import { useLarguraDaTela } from '../navigation/PilhaDividida';
+import { LARGURA_MAXIMA_CONTEUDO } from '../logic/computador';
 import { SYNC_NO_AR } from '../sync/clienteSync';
 import { BotaoPequeno } from '../components/BotaoPequeno';
 import { cor, fonte, raio } from '../theme/tokens';
@@ -33,20 +37,11 @@ import { cor, fonte, raio } from '../theme/tokens';
 // o app, exportar dado". Essa tela vira o hub de config; Sincronização
 // passa a ser um item dentro dela, não a aba inteira.
 //
-// Ajustes em grupos (17/12/2026, R54 Fantastical e R56 Craft, proposta do
-// painel de direções da Central, que ela abriu depois da direção 2): linhas
-// agrupadas na mesma lista da aba Acervo, uma frase no topo de cada grupo
-// dizendo o que ele faz e o valor de agora à direita. Os avisos do app de loja
-// não têm interruptor (o horário é fixo), então o horário vai na frase do
-// grupo, não numa linha que não faz nada.
-//
-// Revisão do impeccable (17/12/2026, parte 87, "Aplicar os três"): a seta
-// "›" sai das linhas que fazem a ação ali mesmo (só Sincronizar abre outra
-// tela), o Sobre ganha a seta pra fora porque abre o GitHub, o título "Sobre"
-// em cima de "Sobre o Acervo" sai, e o valor do calendário diz "por vir".
-// Desde 21/12/2026 (parte 111, "nenhum botão leva seta") a seta pra fora do
-// Sobre também saiu: fica só "Versão 0.1" à direita, e a linha continua sendo
-// um link pro leitor de tela (indicador "fora" em components/Lista.tsx).
+// Ajustes em blocos (01/01/2027, parte 168, proposta 42): a cópia continua sendo o único com
+// cor; embaixo, quatro blocos com o desenho e a etiqueta no lugar das linhas com título e
+// explicação. O que só aparece às vezes (instalar, a cópia da saúde) é um bloco na linha
+// inteira, com a frase, porque ali a pessoa precisa saber o que acontece antes de tocar.
+// Apagar fica fora dos blocos, sozinho no fim.
 const NO_NAVEGADOR = Platform.OS === 'web';
 
 // "Como funciona" nos Ajustes (19/12/2026, parte 99, pedido dela "põe o Como
@@ -69,8 +64,29 @@ function ComoFuncionaPorCima({ visivel, aoFechar }: { visivel: boolean; aoFechar
   );
 }
 
+// Altura dos quatro blocos: o nome em duas linhas e a etiqueta, com folga pro desenho.
+const ALTURA = 148;
+
+function BlocoInteiro({ desenho, titulo, frase, expandida, aoTocar }: { desenho: NomeDesenho; titulo: string; frase: string; expandida?: boolean; aoTocar: () => void }) {
+  return (
+    <Bloco fundo="fosco" rotulo={`${titulo}. ${frase}`} expandido={expandida} style={styles.blocoInteiro} aoTocar={aoTocar}>
+      <View style={styles.blocoTextos}>
+        <Text style={styles.blocoTitulo}>{semViuva(titulo)}</Text>
+        <Text style={styles.blocoFrase}>{semViuva(frase)}</Text>
+      </View>
+      <View aria-hidden>
+        <Desenho nome={desenho} tamanho={56} corpo />
+      </View>
+    </Bloco>
+  );
+}
+
 export function AjustesScreen() {
   const navigation = useNavigation<NavegacaoAba<'Ajustes'>>();
+  const conteudo = Math.min(useLarguraDaTela(), LARGURA_MAXIMA_CONTEUDO);
+  const medidas = medidasDosBlocos(conteudo);
+  const colunas = medidas.colunas === 3 ? 4 : 2;
+  const largura = Math.floor((conteudo - 2 * MARGEM_DO_BLOCO - (colunas - 1) * medidas.vao) / colunas);
   const [exportando, setExportando] = useState(false);
   const [importando, setImportando] = useState(false);
   const [ultimaCopia, setUltimaCopia] = useState<string | null>(null);
@@ -219,112 +235,86 @@ export function AjustesScreen() {
         </View>
       </View>
 
-      <TituloDeGrupo
-        titulo="Avisos"
-        frase={
-          NO_NAVEGADOR
-            ? 'No navegador, o Acervo avisa pelo seu calendário.'
-            : 'Às 9h, 7 dias antes, na véspera e no dia. A validade de documento avisa 30 dias antes.'
-        }
-      />
-      <Grupo>
-        <Linha
-          primeira
-          icone={<Desenho nome="calendario" tamanho={30} />}
-          titulo="Pôr no calendário"
-          frase={NO_NAVEGADOR ? 'Baixa um arquivo com os avisos' : 'Gera um arquivo com os mesmos avisos'}
-          valor={textoPrazosNoCalendario(contagem.noCalendario)}
-          aoTocar={porNoCalendario}
-          indicador="nenhum"
-        />
-      </Grupo>
-
-      <TituloDeGrupo titulo="Seus dados" frase="A cópia abre em qualquer navegador, mesmo sem o Acervo." />
-      <Grupo>
-        <Linha
-          primeira
-          icone={<Desenho nome="pasta" tamanho={30} />}
-          titulo={importando ? 'Importando…' : 'Importar uma cópia'}
-          frase="Traz de volta pessoas, prazos e documentos"
-          aoTocar={importar}
-          indicador="nenhum"
-        />
-        {contagem.saude > 0 ? (
-          <Linha
-            icone={<Desenho nome="estetoscopio" tamanho={30} />}
-            titulo="Fazer a cópia da saúde"
-            frase={textoCopiaDaSaude(ultimaDaSaude)}
-            aoTocar={exportarDaSaude}
-            indicador="nenhum"
+      {/* Só no navegador, e só enquanto o Acervo não está na tela de início
+          (logic/telaDeInicio.ts, 23/12/2026). */}
+      {instalar !== 'nenhum' ? (
+        <View style={styles.inteiro}>
+          <BlocoInteiro
+            desenho={rotuloDeInstalar(instalar) === NO_COMPUTADOR ? 'caixaAberta' : 'casa'}
+            titulo={rotuloDeInstalar(instalar)}
+            frase="Abre como app, com ou sem internet"
+            expandida={instalar === 'pedido' ? undefined : verPassos}
+            aoTocar={() => (instalar === 'pedido' ? pedirInstalacao() : setVerPassos((v) => !v))}
           />
-        ) : null}
-        {SYNC_NO_AR ? (
-          <Linha
-            icone={<Desenho nome="celular" tamanho={30} />}
+          {verPassos && passos.length > 0 ? (
+            <View style={styles.passos}>
+              <PassosNumerados passos={passos} />
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+      {contagem.saude > 0 ? (
+        <View style={styles.inteiro}>
+          <BlocoInteiro desenho="estetoscopio" titulo="Fazer a cópia da saúde" frase={textoCopiaDaSaude(ultimaDaSaude)} aoTocar={exportarDaSaude} />
+        </View>
+      ) : null}
+      {SYNC_NO_AR ? (
+        <View style={styles.inteiro}>
+          <BlocoInteiro
+            desenho="aparelho"
             titulo="Sincronizar entre aparelhos"
             frase="Pago, cifrado de ponta a ponta. Ninguém lê, nem o Acervo."
             aoTocar={() => navigation.navigate('Sincronizacao')}
           />
-        ) : null}
-      </Grupo>
+        </View>
+      ) : null}
 
-      {/* Sobre sem título de grupo: "Sobre" em cima de "Sobre o Acervo"
-          repetia a palavra só pra todo grupo ter título. "Como funciona"
-          entra em cima dele (parte 99), com o desenho do documento, o mesmo do
-          passo "Prazo com fonte", e o "›" porque abre outra tela. */}
-      <View style={styles.respiro}>
-        <Grupo>
-          {/* Só no navegador, e só enquanto o Acervo não está na tela de
-              início (logic/telaDeInicio.ts, 23/12/2026). */}
-          {instalar !== 'nenhum' ? (
-            <Linha
-              primeira
-              icone={<Desenho nome={rotuloDeInstalar(instalar) === NO_COMPUTADOR ? 'caixaAberta' : 'aparelho'} tamanho={30} />}
-              titulo={rotuloDeInstalar(instalar)}
-              frase="Abre como app, com ou sem internet"
-              valor={instalar === 'pedido' ? undefined : verPassos ? 'Fechar' : 'Ver como'}
-              aoTocar={() => (instalar === 'pedido' ? pedirInstalacao() : setVerPassos((v) => !v))}
-              indicador="nenhum"
-              expandida={instalar === 'pedido' ? undefined : verPassos}
-            />
-          ) : null}
-          {verPassos && passos.length > 0 ? <PassosNumerados passos={passos} /> : null}
-          <Linha
-            primeira={instalar === 'nenhum'}
-            icone={<Desenho nome="documento" tamanho={30} />}
-            titulo="Como funciona"
-            frase="O que o Acervo faz, numa tela só"
+      <View style={styles.inteiro}>
+        <Grade colunas={colunas} vao={medidas.vao}>
+          <BlocoDeNumero
+            desenho="calendario"
+            nome="Avisos no calendário"
+            conta={textoPrazosNoCalendario(contagem.noCalendario).toLowerCase()}
+            falado={`${textoPrazosNoCalendario(contagem.noCalendario).toLowerCase()}. ${NO_NAVEGADOR ? 'Baixa' : 'Gera'} um arquivo`}
+            altura={ALTURA}
+            largura={largura}
+            aoTocar={porNoCalendario}
+          />
+          <BlocoDeNumero
+            desenho="arquivo"
+            nome={importando ? 'Importando…' : 'Importar uma cópia'}
+            falado="traz de volta pessoas, prazos e documentos"
+            altura={ALTURA}
+            largura={largura}
+            aoTocar={importar}
+          />
+          <BlocoDeNumero
+            desenho="livro"
+            nome="Como funciona"
+            conta="uma tela"
+            falado="o que o Acervo faz, numa tela"
+            altura={ALTURA}
+            largura={largura}
             aoTocar={() => setVendoComoFunciona(true)}
           />
-          <Linha
-            icone={<Simbolo tamanho={30} />}
-            titulo="Sobre o Acervo"
-            // Hífen que não quebra (U+2011): com o valor à direita, a 360 px
-            // o "3.0" descia sozinho pra linha de baixo; com "licença", a
-            // quebra cai depois da vírgula e as duas linhas ficam inteiras.
-            frase={'Código aberto, licença GPL‑3.0'}
-            valor="Versão 0.1"
+          <BlocoDeNumero
+            desenho="documento"
+            nome="Sobre o Acervo"
+            conta="versão 0.1"
+            falado="versão 0.1, código aberto. Abre o GitHub"
+            altura={ALTURA}
+            largura={largura}
             aoTocar={() => Linking.openURL('https://github.com/lavinialencar/acervo')}
-            indicador="fora"
           />
-        </Grupo>
+        </Grade>
       </View>
+      {/* O horário dos avisos do app de loja é fixo: fica escrito, sem interruptor. */}
+      {NO_NAVEGADOR ? null : <Text style={styles.horario}>{semViuva('Os avisos saem às 9h: 7 dias antes, na véspera e no dia. A validade de documento avisa 30 dias antes.')}</Text>}
 
-      {/* Apagar fica sozinho no fim, longe de Importar, como nos Ajustes do
-          iPhone, com a lixeira no traço dos outros desenhos (23/12/2026). */}
-      <View style={styles.respiro}>
-        <Grupo>
-          <Linha
-            primeira
-            perigo
-            icone={<Desenho nome="lixeira" tamanho={30} />}
-            titulo="Apagar todos os dados"
-            frase={textoApagarTudo(contagem.prazos, contagem.documentos, contagem.pessoas, contagem.saude)}
-            aoTocar={apagarConfirmando}
-            indicador="nenhum"
-          />
-        </Grupo>
-      </View>
+      <Pressable accessibilityRole="button" style={({ pressed }) => [styles.apagar, pressed && styles.apertado]} onPress={apagarConfirmando}>
+        <Text style={styles.apagarTitulo}>Apagar todos os dados</Text>
+        <Text style={styles.apagarFrase}>{semViuva(textoApagarTudo(contagem.prazos, contagem.documentos, contagem.pessoas, contagem.saude))}</Text>
+      </Pressable>
       <ComoFuncionaPorCima visivel={vendoComoFunciona} aoFechar={() => setVendoComoFunciona(false)} />
       <EspacoDaBarra />
     </ScrollView>
@@ -351,6 +341,17 @@ const styles = StyleSheet.create({
   // frase, como antes, e o cartão não cresce.
   miniBotao: { marginTop: 4, marginBottom: -4 },
   miniBotaoTexto: { fontSize: 14 },
-  respiro: { marginTop: 28 },
+  inteiro: { marginHorizontal: MARGEM_DO_BLOCO, marginTop: 10 },
+  blocoInteiro: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingLeft: 15, paddingRight: 13, paddingVertical: 14 },
+  blocoTextos: { flex: 1, gap: 2 },
+  blocoTitulo: { fontSize: 18, lineHeight: 23, fontFamily: fonte.titulo, letterSpacing: -0.2, color: cor.tinta },
+  blocoFrase: { fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.tinta2 },
+  passos: { paddingTop: 16 },
+  horario: { marginHorizontal: MARGEM_DO_TEXTO, marginTop: 14, fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.tinta2 },
+  // Fora dos blocos e longe do Importar, como nos Ajustes do iPhone.
+  apagar: { alignSelf: 'flex-start', marginHorizontal: MARGEM_DO_TEXTO, marginTop: 24, paddingVertical: 8, maxWidth: 520 },
+  apagarTitulo: { fontSize: 15.5, lineHeight: 21, fontFamily: fonte.semiNegrito, color: cor.ambarTexto },
+  apagarFrase: { fontSize: 14, lineHeight: 20, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 2 },
+  apertado: { opacity: 0.7 },
   porCima: { flex: 1, backgroundColor: cor.papel },
 });
