@@ -12,6 +12,8 @@ import { contarPrazos } from './marcarEvento';
 export interface EventoDaGrade {
   guiaId: string;
   nome: string;
+  // O nome no quadro de três por fileira, quando o inteiro não cabe.
+  curto?: string;
   frase: string;
   desenho: NomeDesenho;
   pergunta?: string;
@@ -24,11 +26,17 @@ export interface EventoDaGrade {
 export const EVENTOS_DA_GRADE: EventoDaGrade[] = [
   { guiaId: 'filho', nome: 'Bebê nasceu', frase: 'Registro e licença', desenho: 'sapatinho', pergunta: 'Quando o bebê nasceu?', rotuloDoDia: 'do bebê' },
   { guiaId: 'pensao-morte-inventario', nome: 'Alguém morreu', frase: 'Óbito e pensão', desenho: 'flor', pergunta: 'Em que dia foi a morte?' },
-  { guiaId: 'multa', nome: 'Recebi uma multa', frase: 'Defesa e recurso', desenho: 'carro' },
+  { guiaId: 'multa', nome: 'Recebi uma multa', curto: 'Recebi multa', frase: 'Defesa e recurso', desenho: 'carro' },
   { guiaId: 'perda-documentos-golpe', nome: 'Caí num golpe', frase: 'Banco e Pix', desenho: 'alerta' },
   { guiaId: 'mudanca-endereco', nome: 'Mudei de casa', frase: 'Endereço nos órgãos', desenho: 'casa', pergunta: 'Quando foi a mudança?', desde: 'a mudança' },
   { guiaId: 'rescisao', nome: 'Saí do emprego', frase: 'Rescisão e FGTS', desenho: 'maleta', desde: 'a saída' },
 ];
+
+// Os cinco que a Central sem prazo mostra (01/01/2027, parte 156). Morte fica fora: quem
+// abre o app pela primeira vez não dá de cara com ela, e "Ver todos" leva até lá.
+export const EVENTOS_DO_COMECO: EventoDaGrade[] = ['mudanca-endereco', 'filho', 'multa', 'rescisao', 'perda-documentos-golpe'].map(
+  (id) => EVENTOS_DA_GRADE.find((e) => e.guiaId === id)!
+);
 
 const DA_GRADE = new Map(EVENTOS_DA_GRADE.map((e) => [e.guiaId, e]));
 

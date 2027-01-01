@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Lavínia Alencar
+// Conteúdo do guia (passos, prazos, fontes) sob CC BY-SA 4.0, ver README.md "Licenças".
+
+import { Guia } from '../../types/modelo';
+
+// Nasceu no site de guias (site/src/guias/lista-de-material-escolar-e-matricula.ts) e veio pro app em
+// 01/01/2027, com o ok dela. O site agora puxa estes passos com `de:`: o texto, o tipo de
+// prazo e a fonte moram só aqui.
+export const guiaMaterialEscolarMatricula: Guia = {
+  id: "material-escolar-matricula",
+  evento: "material-escolar-matricula",
+  titulo: "Lista de material escolar abusiva: o que a escola particular pode pedir",
+  resumo: "A escola não pode obrigar a família a pagar a mais nem a levar material escolar de uso coletivo: esse custo tem de entrar no valor do ano, diz a Lei 9.870/1999. O Procon de São Paulo dá como exemplos papel higiênico e produtos de limpeza. A mesma lei dá prazo pra escola divulgar a proposta de contrato e o valor antes do fim da matrícula, limita o reajuste a um por ano e proíbe suspender prova, segurar documento escolar ou aplicar outra punição pedagógica por mensalidade atrasada.",
+  passos: [
+    {
+      id: "material-de-uso-coletivo-nem-na-lista-nem-cobrado-a-parte",
+      titulo: "Material de uso coletivo: nem na lista, nem cobrado à parte",
+      tipoPrazo: "sem_prazo",
+      descricao: "É nula (não vale) a cláusula do contrato que obriga a pagar a mais ou a levar material escolar de uso coletivo, dos alunos ou da escola, necessário ao serviço educacional contratado. Esse custo tem de estar dentro do valor da anuidade ou da semestralidade (o valor do ano ou do semestre).",
+      fonte: "Lei 9.870/1999, art. 1º, § 7º (incluído pela Lei 12.886/2013)",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "exemplos-que-o-procon-sp-da",
+      titulo: "Exemplos que o Procon-SP dá",
+      tipoPrazo: "pratica",
+      descricao: "Segundo o Procon de São Paulo, a escola não pode exigir itens de uso coletivo como papel higiênico, copos descartáveis, produtos de limpeza e material de escritório. Também não pode cobrar taxa pra pagar despesas como água, luz e telefone.",
+      fonte: "Procon-SP, folheto \"Material escolar\" (fevereiro de 2026, versão corrigida em julho de 2026), orientação do órgão de São Paulo",
+      url: "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "loja-e-marca-a-escola-nao-escolhe-diz-o-procon-sp",
+      titulo: "Loja e marca: a escola não escolhe, diz o Procon-SP",
+      tipoPrazo: "pratica",
+      descricao: "Segundo o Procon de São Paulo, a escola não pode determinar a loja ou o site da compra nem especificar marca. A exceção são as apostilas do sistema de ensino que a escola adota.",
+      fonte: "Procon-SP, folheto \"Material escolar\" (fevereiro de 2026, versão corrigida em julho de 2026), orientação do órgão de São Paulo",
+      url: "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "uniforme-o-modelo-vale-por-pelo-menos-5-anos",
+      titulo: "Uniforme: o modelo vale por pelo menos 5 anos",
+      tipoPrazo: "legal",
+      descricao: "A escola pública ou particular que obriga o uniforme não pode mudar o modelo antes de 5 anos da adoção.",
+      fonte: "Lei 8.907/1994, art. 1º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l8907.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "contrato-e-valor-divulgados-no-minimo-45-dias-antes-do-fim-da-matricula",
+      titulo: "Contrato e valor divulgados no mínimo 45 dias antes do fim da matrícula",
+      tipoPrazo: "legal",
+      descricao: "A escola tem de divulgar, em lugar de fácil acesso, o texto da proposta de contrato, o valor apurado e o número de vagas por sala. O mínimo é 45 dias antes da data final da matrícula do calendário da escola.",
+      fonte: "Lei 9.870/1999, art. 2º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "o-valor-do-ano-em-12-ou-6-parcelas-iguais",
+      titulo: "O valor do ano em 12 ou 6 parcelas iguais",
+      tipoPrazo: "sem_prazo",
+      descricao: "O valor total vale por um ano e é dividido em 12 ou 6 parcelas mensais iguais. A escola pode oferecer outros planos de pagamento, desde que não passem do valor total.",
+      fonte: "Lei 9.870/1999, art. 1º, § 5º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "reajuste-uma-vez-por-ano-no-maximo",
+      titulo: "Reajuste: uma vez por ano, no máximo",
+      tipoPrazo: "legal",
+      descricao: "É nula a cláusula de revisão ou reajuste do valor das parcelas em menos de um ano, contado da data em que o valor foi fixado, salvo previsão expressa em lei.",
+      fonte: "Lei 9.870/1999, art. 1º, § 6º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "de-onde-sai-o-valor-do-ano-novo",
+      titulo: "De onde sai o valor do ano novo",
+      tipoPrazo: "sem_prazo",
+      descricao: "A base é a última parcela do ano anterior multiplicada pelo número de parcelas. A escola pode somar a variação do custo com pessoal e com as despesas de funcionamento da escola (custeio), desde que comprove com uma planilha de custos.",
+      fonte: "Lei 9.870/1999, art. 1º, §§ 1º e 3º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "renovacao-garantida-salvo-atraso",
+      titulo: "Renovação garantida, salvo atraso",
+      tipoPrazo: "sem_prazo",
+      descricao: "O aluno já matriculado tem direito de renovar a matrícula, seguindo o calendário e as regras da escola. A exceção, pela lei, é o aluno inadimplente.",
+      fonte: "Lei 9.870/1999, art. 5º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "nada-de-suspender-prova-ou-segurar-documento",
+      titulo: "Nada de suspender prova ou segurar documento",
+      tipoPrazo: "sem_prazo",
+      descricao: "São proibidas a suspensão de provas, a retenção de documentos escolares e qualquer outra punição pedagógica por causa de mensalidade atrasada.",
+      fonte: "Lei 9.870/1999, art. 6º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "desligamento-so-no-fim-do-ano-letivo",
+      titulo: "Desligamento só no fim do ano letivo",
+      tipoPrazo: "legal",
+      descricao: "O aluno só pode ser desligado por atraso no fim do ano letivo. Na faculdade com regime semestral, no fim do semestre.",
+      fonte: "Lei 9.870/1999, art. 6º, § 1º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+    {
+      id: "documento-de-transferencia-a-qualquer-momento",
+      titulo: "Documento de transferência a qualquer momento",
+      tipoPrazo: "sem_prazo",
+      descricao: "A escola de ensino fundamental, médio ou superior tem de entregar os documentos de transferência a qualquer tempo, esteja o pagamento em dia ou não, mesmo durante uma cobrança na Justiça.",
+      fonte: "Lei 9.870/1999, art. 6º, § 2º",
+      url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm",
+      consultadoEm: "2026-12-21",
+    },
+  ],
+  documentosProcurados: ["O contrato de matrícula assinado, com o valor do ano","A lista de material entregue pela escola, com a data","As notas fiscais do material comprado","Os boletos e comprovantes de pagamento das mensalidades","Qualquer comunicado da escola sobre reajuste ou taxa nova"],
+  naoVerificado: ["As listas de itens permitidos e proibidos dos Procons de cada estado: só lemos o folheto do Procon-SP de fevereiro de 2026.","Se a escola pode pedir material individual em quantidade maior que o uso do aluno: não achamos regra federal.","O ato do Poder Executivo que define a planilha de custos da Lei 9.870/1999 (art. 1º, § 4º): não lemos.","Regras de material e uniforme de cada rede pública (estadual e municipal) e o dever do Estado de manter programas suplementares de material didático-escolar na educação básica (Constituição, art. 208, VII): não lemos."],
+};

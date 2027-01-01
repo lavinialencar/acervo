@@ -96,7 +96,8 @@ const cabecalhoEm = (backgroundColor: string) => ({ headerStyle: { backgroundCol
 // guia, na pendência e em Documentos, e a pessoa sabe em que aba está
 // (auditoria de 30/11/2026, P34). Tocar na aba de novo volta pro começo dela.
 // Desde 17/12/2026 Documentos mora na aba Acervo; o Documento (um só) fica
-// também na Central, porque a pendência de validade e a grade do + abrem ele.
+// também na Central, porque a pendência de validade e a grade do + abrem ele, e em Guias,
+// pelos documentos que o guia procura (parte 156).
 function AbaCentral() {
   const Navegador = NO_NAVEGADOR ? DivididaCentral.Navigator : PilhaCentral.Navigator;
   return (
@@ -146,6 +147,7 @@ function AbaGuias() {
       <PilhaGuias.Screen name="GuiasInicio" component={GuiasScreen} options={semCabecalho} />
       <PilhaGuias.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaGuias.Screen name="MarcarEvento" component={MarcarEventoScreen} />
+      <PilhaGuias.Screen name="Documento" component={DocumentoScreen} />
     </Navegador>
   );
 }

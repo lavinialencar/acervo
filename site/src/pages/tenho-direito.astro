@@ -17,7 +17,6 @@ import { dataBR } from "../data/tipos";
 import { guias, guiaPorSlug } from "../guias";
 import { TENHO_DIREITO_COFRE } from "../data/config";
 import regras from "../lib/tenho-direito/regras.json";
-import { avaliar, type Regras } from "../lib/tenho-direito/motor";
 
 const reais = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 const sm = regras.salario_minimo.centavos;
@@ -85,19 +84,7 @@ const dados = [
 ];
 const icAviso = `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7"/>`;
 
-// O celular do topo mostra a conta de verdade, feita no build pelo mesmo motor da página, com respostas de exemplo.
-const exemplo = { renda_casa_centavos: 80000, pessoas: 4, idade: 34, deficiencia: false, cadunico: "sim" as const, bpc_na_casa: false };
 const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia: "moedas", bpc: "estetoscopio", tarifa_social: "lampada", isencao_cde: "recibo" };
-const SELO: Record<string, [string, string]> = { sim: ["pelas regras, sim", "pratica"], talvez: ["talvez", "regulamento"], nao: ["pelas regras, não", "sem_prazo"] };
-const telaExemplo = avaliar(regras as unknown as Regras, exemplo).map((a) => ({ id: a.id, nome: a.nome, selo: SELO[a.resultado] }));
-const nSim = telaExemplo.filter((a) => a.selo[1] === "pratica").length;
-// as leis em volta do celular, ligadas a ele por fio: o limite em poucas palavras e a fonte lida
-const bDe = (id: string) => beneficios.find((b) => b.id === id)!;
-const leis = [
-  { c: "a1", b: bDe("cadunico"), t: `Renda por pessoa de até ${meio}.` },
-  { c: "a2", b: bDe("tarifa_social"), t: "Conta de luz com 100% de desconto até 80 kWh por mês." },
-  { c: "a3", b: bDe("bpc"), t: `Renda por pessoa de até ${quarto}, com 65 anos ou mais ou deficiência.` },
-];
 ---
 <Base titulo="Tenho direito? Bolsa Família, BPC e Tarifa Social" descricao="Responda 6 perguntas e veja se a sua casa pode ter Bolsa Família, BPC e Tarifa Social de energia, com a lei de cada limite. A conta é feita no celular." caminho="/tenho-direito" dados={dados}>
   <section class="miolo td-topo">
@@ -110,32 +97,6 @@ const leis = [
       </div>
       {TENHO_DIREITO_COFRE && <p class="td-volta" id="td-volta" hidden>Já guardou um resultado? <a href="#cofre" id="td-ver-guardado">Ver o resultado guardado</a></p>}
     </div>
-
-    <figure class="palco" aria-label="Ilustração de um resultado com respostas de exemplo e de três leis lidas na fonte">
-      {leis.map((l) => (
-        <div class={`aviso ${l.c}`}>
-          <p class="av-cab"><span class="av-ok" aria-hidden="true"></span><span>Lemos a fonte</span><span class="av-h num">{dataBR(l.b.fonte.consultadoEm)}</span></p>
-          <p class="av-t">{l.b.nome}</p>
-          <p class="av-c">{l.t}</p>
-          <p class="av-f">{l.b.fonte.nome}</p>
-          <i class="fio" aria-hidden="true"></i><i class="no-av" aria-hidden="true"></i>
-        </div>
-      ))}
-      <div class="cel">
-        <div class="cel-tela">
-          <p class="cel-k">Resultado</p>
-          <p class="cel-t">Pelas regras, {nSim} sim</p>
-          <p class="cel-s">4 pessoas, R$ 800 por mês, no Cadastro Único</p>
-          {telaExemplo.map((a, i) => (
-            <div class={`linha-b${i === telaExemplo.length - 1 ? " ultimo" : ""}`}>
-              <span class="nd"><Desenho nome={desenhoDe[a.id] ?? "moedas"} /></span>
-              <span class="dc"><b class="cola">{a.nome}</b><span class={`selo ${a.selo[1]}`}>{a.selo[0]}</span></span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <figcaption>Ilustração com respostas de exemplo. A conta é a mesma da página.</figcaption>
-    </figure>
   </section>
 
   <section class="miolo passos" aria-labelledby="passos-t">
@@ -287,39 +248,10 @@ const leis = [
   import regras from "../lib/tenho-direito/regras.json";
 
   // A assinatura da marca (DESIGN.md seção 9), com as curvas do /app: a linha reta se desenha (power2.inOut) e o ponto
-  // azul pousa (back.out(2.6)). Animam o topo, o "Como funciona" e o trilho das perguntas. Texto nenhum some: só
-  // linhas, fios e pontos (aria-hidden). Sem script, impresso ou com menos movimento, tudo aparece pronto.
+  // azul pousa (back.out(2.6)). Animam o "Como funciona" e o trilho das perguntas. Texto nenhum some: só
+  // linhas e pontos (aria-hidden). Sem script, impresso ou com menos movimento, tudo aparece pronto.
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
-
-  // Topo: as linhas entre os benefícios do celular se desenham e, de 1000 px pra cima, um fio sai do celular até cada lei
-  const cel = document.querySelector<HTMLElement>(".cel-tela");
-  if (cel && podeAnimar()) {
-    const palco = cel.closest(".palco");
-    const linhas = [...cel.querySelectorAll<HTMLElement>(".linha-b")];
-    const fios = [...document.querySelectorAll<HTMLElement>(".palco .fio")].filter((f) => f.offsetWidth > 0);
-    const nos = [...document.querySelectorAll<HTMLElement>(".palco .no-av")].filter((n) => n.offsetWidth > 0);
-    const fim = () => {
-      linhas.forEach((l) => l.style.removeProperty("--f"));
-      fios.forEach((f) => f.style.removeProperty("--g"));
-      gsap.set(nos, { clearProps: "transform,opacity,visibility" });
-      window.removeEventListener("beforeprint", pronto);
-    };
-    // os valores de partida entram na hora, antes do solta(): o fromTo da linha do tempo só escreve no quadro seguinte
-    gsap.set(linhas, { "--f": 0 });
-    if (nos.length) gsap.set(nos, { y: -10, scale: 0.6, autoAlpha: 0 });
-    if (fios.length) gsap.set(fios, { "--g": 0 });
-    const tl = gsap.timeline({ delay: 0.2, defaults: { ease: "power2.inOut" }, onComplete: fim });
-    tl.to(linhas, { "--f": 1, duration: 0.6, stagger: 0.14 });
-    if (fios.length) {
-      tl.addLabel("fios", "-=0.2");
-      tl.to(fios, { "--g": 1, duration: 0.6, stagger: 0.24 }, "fios");
-      nos.forEach((n, i) => tl.to(n, { ...pousa }, `fios+=${0.45 + i * 0.24}`));
-    }
-    const pronto = () => { tl.progress(1).kill(); fim(); };
-    window.addEventListener("beforeprint", pronto);
-    solta(palco);
-  }
 
   // Como funciona: a linha liga os 3 passos e cada marcador pousa quando ela chega nele. Toca uma vez, a 60% da tela.
   const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
@@ -329,6 +261,8 @@ const leis = [
     const largo = window.matchMedia("(min-width: 900px)").matches;
     const curva = gsap.parseEase("power2.inOut");
     const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
+    // Sem o celular do topo (01/01/2027), a seção já aparece ao abrir: toca na hora, sem deixar o lugar dos números vazio.
+    const jaNaTela = ol.getBoundingClientRect().top < window.innerHeight;
     let feito = false;
     const pronto = () => {
       if (feito) return; feito = true;
@@ -352,7 +286,7 @@ const leis = [
         tl.to(marcas[0], pousa, 0);
         itens.slice(0, -1).forEach((li, i) => { tl.to(li, { "--y": 1, duration: 0.8, ease: "power2.inOut" }, i * 0.8); if (marcas[i + 1]) tl.to(marcas[i + 1], pousa, (i + 1) * 0.8); });
       }
-    }, { rootMargin: "0px 0px -40% 0px" });
+    }, { rootMargin: jaNaTela ? "0px" : "0px 0px -40% 0px" });
     io.observe(ol);
     window.addEventListener("beforeprint", pronto);
   }
@@ -649,8 +583,8 @@ const leis = [
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:1.08}
 .td-lead{font-size:18px;color:var(--tinta-2);margin:14px 0 0}
 
-/* topo no roteiro do /app (parte 75): título, abertura e ação no centro; embaixo, o resultado de exemplo num celular
-   e três leis em volta, cada uma ligada a ele por um fio reto com o nó no fim */
+/* topo: título, abertura e ação no centro. O celular desenhado, com três leis em volta, saiu em 01/01/2027 (parte 158,
+   "esse celular tem que sair") */
 .td-topo{padding-top:64px;padding-bottom:104px}
 .topo-txt{text-align:center}
 .topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.02em!important;line-height:1.02}
@@ -659,39 +593,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 /* a volta de quem já guardou (21/12/2026): uma linha discreta, pra não competir com os dois botões */
 .topo-txt > .td-volta{margin:20px 0 0;text-align:center;font-size:16px;color:var(--tinta-2)}
 .td-volta a{color:var(--no);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-.palco{--vao:56px;margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-rows:40px auto auto 1fr auto;column-gap:var(--vao)}
-.cel{grid-column:2;grid-row:1/5;position:relative;z-index:1}
-.palco figcaption{grid-column:1/-1;grid-row:5;font-size:13px;color:var(--fraco);margin-top:24px;text-align:center}
-.aviso{position:relative;width:100%;max-width:330px;background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:12px 16px 14px}
-.aviso.a1{grid-column:1;grid-row:2;justify-self:end}
-.aviso.a2{--recuo:44px;grid-column:1;grid-row:3;justify-self:end;width:calc(100% - var(--recuo));margin:18px var(--recuo) 0 0}
-.aviso.a3{grid-column:3;grid-row:3/5;justify-self:start;align-self:start}
-.av-cab{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--fraco)}
-.av-ok{width:16px;height:16px;border-radius:50%;flex:none;background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
-.av-h{margin-left:auto;font-weight:500}
-.av-t{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:var(--tinta)}
-.av-c{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--tinta-2)}
-.av-f{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--fraco)}
-.fio{position:absolute;top:50%;height:1px;background:var(--no);width:calc(var(--vao) + var(--recuo,0px));transform:scaleX(var(--g,1))}
-.a1 .fio,.a2 .fio{left:100%;transform-origin:right center}
-.a3 .fio{right:100%;transform-origin:left center}
-.no-av{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--no)}
-.a1 .no-av,.a2 .no-av{left:calc(100% - 5px)}
-.a3 .no-av{right:calc(100% - 5px)}
-.cel-tela{position:relative;background:var(--papel);border-radius:36px;padding:28px 20px 26px;box-shadow:0 0 0 9px var(--tinta)}
-.cel-k{margin:0;font-size:12px;font-weight:600;color:var(--fraco)}
-.cel-t{font-family:var(--ft);font-weight:700;font-size:26px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
-.cel-s{font-size:13px;color:var(--tinta-2);margin:4px 0 18px}
-/* cada benefício na linha do tempo do app: o nó redondo com o desenho, o fio reto até o próximo, o nome e o selo */
-.linha-b{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:0 0 14px}
-.linha-b::after{content:"";position:absolute;left:18px;top:36px;bottom:0;width:1px;background:var(--no);transform:scaleY(var(--f,1));transform-origin:center top}
-.linha-b.ultimo{padding-bottom:0}
-.linha-b.ultimo::after{display:none}
-.nd{position:relative;z-index:1;width:36px;height:36px;border:1px solid var(--linha);border-radius:50%;background:var(--papel);display:grid;place-items:center}
-.nd :global(svg),.r-ico :global(svg){width:26px;height:26px}
-.dc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;padding-top:1px}
-.dc b{font-size:14.5px;line-height:1.3}
-.cel .selo{font-size:11px}
+.r-ico :global(svg){width:26px;height:26px}
 
 /* Como funciona: a trilha do /app, a linha reta do centro do 1 ao centro do 3 */
 .passos{margin-top:8px}
@@ -852,11 +754,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .td-perg{grid-template-columns:minmax(0,1fr)}
   .pg-lado{position:static}
   .pg-intro{display:none}
-  .palco{margin-top:48px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
-  .aviso.a1,.aviso.a2{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:360px;margin:0}
-  .aviso.a3,.fio,.no-av{display:none}
-  .cel{grid-column:1;grid-row:auto;justify-self:center;width:100%;max-width:340px;margin-top:26px}
-  .palco figcaption{grid-row:auto;margin-top:22px}
 }
 @media (max-width:899px){
   .td-topo{padding-top:36px;padding-bottom:72px}
@@ -894,8 +791,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .topo-acao .botao,.fecho-acao .botao{flex:1 1 auto;justify-content:center}
 }
 @media print{
-  .td-perg,.td-res,.td-fecho,.palco{display:none}
-  .trilho-passos::before,.trilho-passos li::after,.linha-b::after{transform:none!important}
+  .td-perg,.td-res,.td-fecho{display:none}
+  .trilho-passos::before,.trilho-passos li::after{transform:none!important}
   .trilho-passos .marcador{opacity:1!important;visibility:visible!important;transform:none!important}
 }
 @media (prefers-reduced-motion:reduce){.mais,.op,.op-bola,.op-bola::after,.ct{transition:none}}

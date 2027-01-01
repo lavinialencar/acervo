@@ -306,7 +306,9 @@ const estilos = StyleSheet.create({
   },
   // Empilhado como carteira: cada cartão cobre o anterior e deixa à vista
   // só a faixa de cima dele.
-  cartaoEmpilhado: { marginTop: FAIXA_A_VISTA - ALTURA_CARTAO },
+  // O fio branco separa dois da mesma cor (26, parte 156, escolha dela). É sombra, e não
+  // borda, pra não mudar a altura nem o respiro do cartão.
+  cartaoEmpilhado: { marginTop: FAIXA_A_VISTA - ALTURA_CARTAO, boxShadow: `0px -3px 0px ${cor.papel}` },
   cartaoApertado: { opacity: 0.92 },
   // O documento aberto à direita (computador): contorno azul, como a
   // sugestão de guia na busca.

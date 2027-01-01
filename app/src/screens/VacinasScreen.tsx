@@ -2,13 +2,14 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React, { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
 import { CarteiraDePapel } from '../components/saude/CarteiraDePapel';
 import { estilosDaSaude as estilos } from '../components/saude/estilosDaSaude';
+import { SelosDasDoses } from '../components/SelosDasDoses';
 import { LinhaDeSaude } from '../components/saude/LinhaDeSaude';
 import { TopoDoPerfil } from '../components/saude/TopoDoPerfil';
 import { TelaErro } from '../components/TelaErro';
@@ -21,9 +22,8 @@ import { arquivosDaCarteira, type NaCarteira } from '../logic/carteira';
 import { LE_NO_APARELHO } from '../logic/leitura/lerNoAparelho';
 import { ordenarPorData, type RegistroSaude } from '../logic/saude';
 import { semViuva } from '../logic/texto';
-import { useComputador, useRecarregarAoMudar } from '../navigation/PilhaDividida';
+import { useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
-import { botaoApertado, botaoNoComputador, botaoPadrao, botaoPadraoTexto } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Vacinas'>;
 type Dados = { pessoa: PessoaGuardada; arquivos: NaCarteira[]; registros: RegistroSaude[] };
@@ -33,7 +33,6 @@ type Dados = { pessoa: PessoaGuardada; arquivos: NaCarteira[]; registros: Regist
 export function VacinasScreen({ route }: Props) {
   const { id } = route.params;
   const navigation = useNavigation<NavegacaoAba>();
-  const computador = useComputador();
   const [dados, setDados] = useState<Dados | null>(null);
   const [erro, setErro] = useState(false);
   const [baixando, setBaixando] = useState(false);
@@ -88,6 +87,17 @@ export function VacinasScreen({ route }: Props) {
     }
   }
 
+  const anotar = (nome?: string) => navigation.navigate('RegistroDeSaude', { pessoaId: id, tipo: 'vacina', ...(nome ? { nome } : null) });
+  const selos = (itens: RegistroSaude[], comNova: boolean) => (
+    <SelosDasDoses
+      doses={itens}
+      deQuemMorreu={Boolean(pessoa.falecimento)}
+      aoAbrir={(registroId) => navigation.navigate('RegistroDeSaude', { id: registroId, pessoaId: id, tipo: 'vacina' })}
+      aoAnotar={anotar}
+      comNova={comNova}
+    />
+  );
+
   const lista = (itens: RegistroSaude[]) => (
     <Grupo>
       {itens.map((d, i) => (
@@ -120,21 +130,13 @@ export function VacinasScreen({ route }: Props) {
         titulo="Doses"
         frase="O Acervo mostra o que está anotado. Ele não calcula reforço nem diz se está em dia."
       />
-      {vacinas.length > 0 ? lista(vacinas) : <Text style={estilos.texto}>Nenhuma dose anotada ainda.</Text>}
+      {selos(vacinas, true)}
       {outros.length > 0 ? (
         <>
           <TituloDeGrupo titulo="Vermífugo e antipulgas" />
-          {lista(outros)}
+          {selos(outros, false)}
         </>
       ) : null}
-      <Pressable
-        accessibilityRole="button"
-        style={({ pressed }) => [botaoPadrao, estilos.acao, computador && botaoNoComputador, pressed && botaoApertado]}
-        onPress={() => navigation.navigate('RegistroDeSaude', { pessoaId: id, tipo: 'vacina' })}
-      >
-        <Text style={botaoPadraoTexto}>Anotar uma dose</Text>
-      </Pressable>
-
       {arquivos.length + registros.length > 0 ? (
         <View style={estilos.respiro}>
           <Grupo>

@@ -5,7 +5,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useLarguraDaTela, usePainelDaLista, useRecarregarAoMudar } from '../navigation/PilhaDividida';
-import { listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow } from '../db';
+import { lerConfig, listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow, salvarConfig } from '../db';
 import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { comNomeDaDose } from '../db/saude';
@@ -18,6 +18,7 @@ import { BlocoDeNumero, contar } from '../components/BlocoDeNumero';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { MaisNoTitulo } from '../components/MaisNoTitulo';
 import { Avatar } from '../components/Avatar';
+import { PainelDaBusca } from '../components/PainelDaBusca';
 import { PastaPequena } from '../components/PastaPequena';
 import { TelaErro } from '../components/TelaErro';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
@@ -25,10 +26,11 @@ import { NavegacaoAba } from '../navigation/types';
 import { campoDeBusca, cor, fonte } from '../theme/tokens';
 import { MARGEM_DO_BLOCO, medidasDosBlocos, type MedidasDosBlocos } from '../logic/blocos';
 import { semViuva } from '../logic/texto';
+import { CHAVE_DAS_BUSCAS, comBusca, lerBuscas } from '../logic/buscasRecentes';
 import { buscarGuias, prepararBusca } from '../logic/buscaGuias';
 import { COR_DA_FAMILIA } from '../logic/cores';
 import { buscarDocumentos, FamiliaDocumento, familiaDoDocumento } from '../logic/familiaDocumento';
-import { validadeNoCartao } from '../logic/validadeDocumento';
+import { ordenarPorVencimento, paraDataIso, validadeNoCartao } from '../logic/validadeDocumento';
 import {
   buscarPrazos,
   DESENHO_DA_FAMILIA,
@@ -46,7 +48,10 @@ import {
 // 139) em blocos de cor, como a Central: a busca, os rostos da família, Documentos
 // no bloco azul grande e quatro blocos menores, os mesmos nomes da barra lateral.
 // Embaixo, os guias em andamento, em lista, e os documentos por família, em pastinhas.
+//
+// Tocar na busca abre um painel no lugar dos blocos (parte 156); "Fechar" volta.
 const MAX_GUIAS_NA_BUSCA = 5;
+const VENCEM_NA_BUSCA = 3;
 const VAO_DAS_PASTINHAS = 10;
 
 export function AcervoScreen() {
@@ -60,17 +65,24 @@ export function AcervoScreen() {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState(false);
   const [busca, setBusca] = useState('');
+  const campo = useRef<React.ComponentRef<typeof TextInput>>(null);
+  // Aberta até "Fechar", e não enquanto o campo tem o foco: no navegador o campo perde o
+  // foco antes de o toque chegar na pílula, e ela sumia debaixo do dedo.
+  const [buscaAberta, setBuscaAberta] = useState(false);
+  const [buscas, setBuscas] = useState<string[]>([]);
 
   const carregar = useCallback(async () => {
     setCarregando(true);
     setErro(false);
     try {
-      const [docs, todas, feitos, gente] = await Promise.all([
+      const [docs, todas, feitos, gente, procuradas] = await Promise.all([
         listarDocumentos(),
         listarPendencias({ incluirConcluidas: true }),
         listarPassosFeitos(),
         listarPessoas(),
+        lerConfig(CHAVE_DAS_BUSCAS),
       ]);
+      setBuscas(lerBuscas(procuradas));
       setDocumentos(docs);
       setPendencias(await comNomeDaDose(todas));
       setPassos(feitos);
@@ -95,6 +107,14 @@ export function AcervoScreen() {
     () => resumoDoAcervo(documentos, abertas, seusGuias.length, new Date(), ehDeFalecido(pessoas)),
     [documentos, abertas, seusGuias, pessoas]
   );
+  // O que vence de hoje em diante; de quem morreu, nada (logic/pessoas.ts, ehDeFalecido).
+  const vencem = useMemo(() => {
+    const hoje = paraDataIso(new Date());
+    const deFalecido = ehDeFalecido(pessoas);
+    return ordenarPorVencimento(documentos)
+      .filter((d): d is Documento & { validade: string } => Boolean(d.validade && d.validade >= hoje && !deFalecido(d)))
+      .slice(0, VENCEM_NA_BUSCA);
+  }, [documentos, pessoas]);
   const familias = useMemo(() => documentosPorFamilia(documentos), [documentos]);
   const tipoDoDocumento = useMemo(() => new Map(documentos.map((d) => [d.id, d.tipoDocumento])), [documentos]);
   const indexados = useMemo(() => prepararBusca(guias), []);
@@ -124,6 +144,29 @@ export function AcervoScreen() {
 
   const abrirDocumento = (d: Documento) => navigation.navigate('Documento', { id: d.id });
   const abrirPrazo = (p: PendenciaRow) => navigation.navigate('PendenciaDetalhe', { id: p.id });
+
+  function guardarBuscas(novas: string[]) {
+    setBuscas(novas);
+    salvarConfig(CHAVE_DAS_BUSCAS, JSON.stringify(novas)).catch(() => {
+      // Sem gravar, a lista vale só até fechar o app.
+    });
+  }
+  // Entra na lista quando a pessoa abre um resultado ou aperta "buscar", nunca a cada letra.
+  const lembrar = () => guardarBuscas(comBusca(buscas, busca));
+  const abrindo =
+    <T,>(abrir: (x: T) => void) =>
+    (x: T) => {
+      lembrar();
+      abrir(x);
+    };
+  function fecharBusca() {
+    setBusca('');
+    setBuscaAberta(false);
+    campo.current?.blur();
+  }
+  // Quem sai da tela com o campo vazio volta pros blocos, e não pra uma busca esquecida aberta.
+  useFocusEffect(useCallback(() => () => setBuscaAberta(false), []));
+  const painelDaBusca = buscaAberta && !buscando && (buscas.length > 0 || documentos.length > 0);
 
   const altura = largo ? medidas.pequeno : 132;
   // Quantos rostos cabem no bloco "Pessoas e pets" sem tomar o lugar da casa.
@@ -209,8 +252,11 @@ export function AcervoScreen() {
           cima, à esquerda. */}
       <View style={[estilos.busca, { marginHorizontal: medidas.margem }]}>
         <TextInput
+          ref={campo}
           accessibilityLabel="Buscar no Acervo"
-          style={estilos.buscaCampo}
+          style={[estilos.buscaCampo, (buscaAberta || buscando) && estilos.buscaCampoAberto]}
+          onFocus={() => setBuscaAberta(true)}
+          onSubmitEditing={lembrar}
           value={busca}
           onChangeText={setBusca}
           placeholder="Buscar no Acervo"
@@ -221,6 +267,16 @@ export function AcervoScreen() {
         <View style={estilos.buscaLupa} pointerEvents="none">
           <Desenho nome="lupa" tamanho={22} />
         </View>
+        {buscaAberta || buscando ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Fechar a busca"
+            style={({ pressed }) => [estilos.buscaFechar, pressed && estilos.rostoApertado]}
+            onPress={fecharBusca}
+          >
+            <Text style={estilos.buscaFecharTexto}>Fechar</Text>
+          </Pressable>
+        ) : null}
       </View>
 
       {achados ? (
@@ -228,15 +284,31 @@ export function AcervoScreen() {
           achados={achados}
           tipoDoDocumento={(id) => tipoDoDocumento.get(id)}
           nomeDoDono={(id) => donoDe(pessoas, id)?.nome}
-          aoAbrirPessoa={(id) => navigation.navigate('Pessoa', { id })}
-          aoAbrirDocumento={abrirDocumento}
-          aoAbrirGuia={(id) => navigation.navigate('GuiaDetalhe', { guiaId: id })}
-          aoAbrirPrazo={abrirPrazo}
+          aoAbrirPessoa={abrindo((id: string) => navigation.navigate('Pessoa', { id }))}
+          aoAbrirDocumento={abrindo(abrirDocumento)}
+          aoAbrirGuia={abrindo((id: string) => navigation.navigate('GuiaDetalhe', { guiaId: id }))}
+          aoAbrirPrazo={abrindo(abrirPrazo)}
         />
       ) : (
         <>
           {pessoas.length > 0 ? <Rostos pessoas={pessoas} margem={medidas.margem} aoAbrir={(id) => navigation.navigate('Pessoa', { id })} /> : null}
-
+          {painelDaBusca ? (
+            <PainelDaBusca
+              buscas={buscas}
+              vencem={vencem}
+              familias={familias}
+              medidas={medidas}
+              linhaDoDocumento={(d, data) => comDonoNaFrente(donoDe(pessoas, d.donoId)?.nome, data)}
+              aoBuscar={(texto) => {
+                setBusca(texto);
+                guardarBuscas(comBusca(buscas, texto));
+              }}
+              aoLimpar={() => guardarBuscas([])}
+              aoAbrirDocumento={abrirDocumento}
+              aoAbrirFamilia={(familia) => navigation.navigate('Documentos', { familia })}
+            />
+          ) : (
+          <>
           <View style={[estilos.blocos, { paddingHorizontal: medidas.margem, gap: medidas.vao }]}>
             <View style={[largo && estilos.fileira, { gap: medidas.vao }]}>
               <BlocoDosDocumentos total={resumo.documentos} medidas={medidas} aoTocar={() => navigation.navigate('Documentos')} />
@@ -308,6 +380,8 @@ export function AcervoScreen() {
           )}
           </View>
           </View>
+          </>
+          )}
         </>
       )}
       <EspacoDaBarra />
@@ -507,6 +581,10 @@ const estilos = StyleSheet.create({
     ...campoDeBusca,
     paddingLeft: 50,
   },
+  buscaCampoAberto: { paddingRight: 84 },
+  // Dentro do campo, pra ele não mudar de tamanho quando abre.
+  buscaFechar: { position: 'absolute', right: 6, height: 44, justifyContent: 'center', paddingHorizontal: 12 },
+  buscaFecharTexto: { fontSize: 14.5, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
   buscaLupa: { position: 'absolute', left: 18 },
   rostos: { marginTop: 16, flexGrow: 0 },
   rosto: { width: 72, alignItems: 'center', gap: 5 },

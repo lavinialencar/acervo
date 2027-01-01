@@ -14,7 +14,7 @@
 // enxutos, "tudo fica no seu celular" em frase grande e perguntas frequentes no fim.
 // Desde 25/12/2026 (parte 143) o topo tem três blocos do app em leque, sem celular desenhado (proposta 13), e o celular com
 // os três avisos foi pro fim da página, logo antes do último convite (pedido dela: "rola deixar no final da pagina entao?").
-// O dia de exemplo da página inteira é 31/12/2026, o mesmo da TelaCentral.
+// O dia de exemplo da página inteira é 11/03/2027 (era 31/12/2026 até 01/01/2027), o mesmo da TelaCentral.
 // Desde 31/12/2026 (parte 148) o "Como funciona" em 3 passos deu lugar a uma cena: o papel vira aviso.
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
@@ -55,19 +55,19 @@ const dados = [
 ];
 // Documentos de exemplo, na ordem do app: o que vence primeiro em cima (DESIGN.md, cartão de documento).
 const carteira = [
-  { fam: "viagem", tipo: "Viagem", nome: "Passaporte", val: "Venceu em 20/12" },
+  { fam: "viagem", tipo: "Viagem", nome: "Passaporte", val: "Venceu em 28/02" },
   { fam: "transito", tipo: "Trânsito", nome: "CNH", val: "Vence em 15 dias" },
   { fam: "ident", tipo: "Identidade", nome: "Carteira de identidade", val: "Até 02/03/2031" },
   { fam: "certidao", tipo: "Registro civil", nome: "Certidão de nascimento", val: "Sem validade" },
 ];
 // Os avisos em volta do celular, com o texto que o app escreve (app/src/avisos/calcularAvisos.ts: o título da pendência,
 // "Vence em N dias, dd/mm/aaaa. Toque pra ver o que fazer."; validade de documento vira "Vence: <nome>",
-// app/src/db/documentos.ts). As datas fecham com a Central de 31/12 e com a carteira: o registro, 7 dias antes
-// de 04/01; o passaporte, no dia em que venceu; a CNH, 30 dias antes de 15/01 (em 31/12, faltam 15).
+// app/src/db/documentos.ts). As datas fecham com a Central de 11/03 e com a carteira: o registro, 7 dias antes
+// de 15/03; o passaporte, no dia em que venceu; a CNH, 30 dias antes de 26/03 (em 11/03, faltam 15).
 const avisos = [
-  { c: "a1", h: "28 dez, 9:00", t: "Registrar o bebê no cartório", b: "Vence em 7 dias, 04/01/2027. Toque pra ver o que fazer." },
-  { c: "a2", h: "16 dez, 9:00", t: "Vence: CNH", b: "Vence em 30 dias, 15/01/2027. Toque pra ver o que fazer." },
-  { c: "a3", h: "20 dez, 9:00", t: "Vence: Passaporte", b: "Vence hoje, 20/12/2026. Toque pra ver o que fazer." },
+  { c: "a1", h: "8 mar, 9:00", t: "Registrar o bebê no cartório", b: "Vence em 7 dias, 15/03/2027. Toque pra ver o que fazer." },
+  { c: "a2", h: "24 fev, 9:00", t: "Vence: CNH", b: "Vence em 30 dias, 26/03/2027. Toque pra ver o que fazer." },
+  { c: "a3", h: "28 fev, 9:00", t: "Vence: Passaporte", b: "Vence hoje, 28/02/2027. Toque pra ver o que fazer." },
 ];
 ---
 <Base titulo="O app Acervo: sua papelada em dia, sem conta e sem nuvem" descricao="O Acervo guarda seus documentos no celular, avisa o que vence e transforma cada guia em pendências com a data certa. Grátis, sem conta e de código aberto." caminho="/app" dados={dados} imagem="/og-app.png">
@@ -84,14 +84,14 @@ const avisos = [
       <div class="lq lq-a" aria-hidden="true">
         <span class="lq-n">Registrar o bebê no&nbsp;cartório</span>
         <b class="lq-t num">4 dias</b>
-        <span class="lq-d num">até 04/01/2027</span>
+        <span class="lq-d num">até 15/03/2027</span>
         <span class="adesivo">prazo da lei</span>
         <Cena nome="bicho" cor="var(--amarelo)" class="lq-cena" />
       </div>
       <div class="lq lq-b" aria-hidden="true">
         <span class="lq-n">CNH</span>
         <b class="lq-t num">15 dias</b>
-        <span class="lq-d num">vence em 15/01/2027</span>
+        <span class="lq-d num">vence em 26/03/2027</span>
         <ObjetoNoBloco nome="identidade" class="lq-d2" />
       </div>
       <div class="lq lq-c" aria-hidden="true">
@@ -140,7 +140,7 @@ const avisos = [
             <div class="mini-bloco">
               <p class="mini-t">Registrar o bebê no cartório</p>
               <p class="mini-q num">4 dias</p>
-              <p class="mini-d num">até 04/01/2027 <span class="mini-s">prazo da lei</span></p>
+              <p class="mini-d num">até 15/03/2027 <span class="mini-s">prazo da lei</span></p>
             </div>
             <p class="mini-f">Lei 6.015/1973, art. 50</p>
             <div class="mini-b"><span>Marcar concluída</span><span>Adiar 7 dias</span></div>
@@ -158,12 +158,12 @@ const avisos = [
             <div class="mg-prog"><span><b class="num">1 de 8</b> feitos</span><span>Dia 11 do bebê</span></div>
             <div class="mg-prox">
               <b class="mg-q num">4 dias</b><span class="mg-s">prazo da lei</span>
-              <span class="mg-d num">até 04/01/2027</span>
+              <span class="mg-d num">até 15/03/2027</span>
               <b class="mg-n">Registro de nascimento</b>
               <span class="mg-lei">Lei 6.015/1973, arts. 30 e 50</span>
             </div>
             <div class="mg-l"><span class="mg-o"><ObjetoNoBloco nome="sapatinho" /></span><span class="mg-x"><b>Licença-paternidade</b><span>feito</span></span><i class="mg-c feito"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></i></div>
-            <div class="mg-l"><span class="mg-o"><ObjetoNoBloco nome="estetoscopio" /></span><span class="mg-x"><b>Incluir no plano de&nbsp;saúde</b><span class="num">até 19/01/2027, prazo&nbsp;da&nbsp;lei</span></span><i class="mg-c"></i></div>
+            <div class="mg-l"><span class="mg-o"><ObjetoNoBloco nome="estetoscopio" /></span><span class="mg-x"><b>Incluir no plano de&nbsp;saúde</b><span class="num">até 30/03/2027, prazo&nbsp;da&nbsp;lei</span></span><i class="mg-c"></i></div>
           </div>
         </div>
       </article>
@@ -203,8 +203,8 @@ const avisos = [
         <p>Cada prazo vai pro calendário que você já usa. A cópia é um arquivo com as fotos e os PDFs dentro, que <b>abre em qualquer navegador, mesmo sem o Acervo</b>, e volta pra ele em outro aparelho sem apagar nada. As doses e a ficha de saúde vão num arquivo separado.</p>
         <div class="rec-ilu" aria-hidden="true">
           <ul class="mini-docs mini-cal" role="list">
-            <li><span class="dia num">04<small>jan</small></span><b class="cola">Registrar o bebê no cartório</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
-            <li><span class="dia num">19<small>jan</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">15<small>mar</small></span><b class="cola">Registrar o bebê no cartório</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
+            <li><span class="dia num">30<small>mar</small></span><b class="cola">Incluir o bebê no plano de saúde</b><span class="cola">dia inteiro, aviso 7 dias antes</span></li>
           </ul>
         </div>
       </article>

@@ -16,8 +16,8 @@ describe('getGuia', () => {
 });
 
 describe('integridade dos guias cadastrados', () => {
-  it('tem pelo menos os 49 guias (3 da v0.1, 9 de 18/11/2026, 21 + 8 + 8 vindos do site em 29/11/2026)', () => {
-    expect(guias.length).toBeGreaterThanOrEqual(49);
+  it('tem pelo menos os 67 guias (3 da v0.1, 9 de 18/11/2026, 21 + 8 + 8 vindos do site em 29/11/2026, 18 em 01/01/2027)', () => {
+    expect(guias.length).toBeGreaterThanOrEqual(67);
   });
 
   it('não repete id entre guias', () => {
@@ -121,9 +121,14 @@ describe('prazo automático dos guias vindos do site', () => {
     'financiamento-consorcio-imovel': { 'Intimação: 15 dias pra pagar no cartório': { dias: 15 } },
     'titulo-eleitor': { '60 dias pra justificar': { dias: 60 } },
     'abono-salarial': { 'Recurso em até 120 dias depois do fim do calendário': { dias: 120 } },
+    // 18 de 01/01/2027: só os que têm um prazo contado da data que o guia pergunta.
+    'antecedentes-criminais': { 'Vale por 90 dias': { dias: 90 } },
+    'cadastro-unico': { 'No máximo a cada 24 meses': { meses: 24 } },
+    ferias: { 'A empresa tem 12 meses pra dar as férias': { meses: 24 } },
+    'justa-causa': { '10 dias pra pagar e entregar os documentos': { dias: 10 } },
   };
 
-  it('cada um dos 8 guias tem exatamente os passos escolhidos com prazo automático', () => {
+  it('cada um dos 12 guias tem exatamente os passos escolhidos com prazo automático', () => {
     for (const [id, passos] of Object.entries(esperado)) {
       const guia = getGuia(id)!;
       const comPrazo = guia.passos.filter(

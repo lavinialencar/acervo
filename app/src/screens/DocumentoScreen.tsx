@@ -18,6 +18,7 @@ import {
 } from '../db/documentos';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { CapaDoDocumento } from '../components/CapaDoDocumento';
+import { ehFotoQueAbre, FotoEmTelaCheia } from '../components/FotoEmTelaCheia';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { DA_CASA, donoDe } from '../logic/pessoas';
 import { Escolhas } from '../components/Escolhas';
@@ -33,6 +34,7 @@ import { ArquivoEscolhido, escolherArquivosDeDocumento, nomeDaFoto, podeTirarFot
 import { abrirArquivo } from '../logic/salvarArquivo';
 import { formatarTamanho, rotuloArquivo, validadeNoCartao } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
+import { familiaDoDocumento } from '../logic/familiaDocumento';
 import { ehLista } from '../logic/computador';
 import {
   abrir,
@@ -60,10 +62,13 @@ import {
 } from '../logic/formularios';
 import { useComputador, useNoPainel } from '../navigation/PilhaDividida';
 import {
+  botaoApertado,
   botaoNeutro,
   botaoNeutroApertado,
   botaoNeutroTexto,
   botaoNoComputador,
+  botaoPadrao,
+  botaoPadraoTexto,
   campoNoComputador,
   cor,
   fonte,
@@ -135,6 +140,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const [estado, setEstado] = useState<Estado<PerguntaDocumento>>(() => (criando ? naPrimeiraPergunta() : nasRespostas()));
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
+  const [telaCheia, setTelaCheia] = useState(false);
 
   const carregar = useCallback(async () => {
     setErro(false);
@@ -405,8 +411,28 @@ export function DocumentoScreen({ route, navigation }: Props) {
   }
 
   function respostas() {
+    const fotos = arquivosGuardados.filter(ehFotoQueAbre);
     return (
       <>
+        {fotos.length > 0 ? (
+          <>
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [botaoPadrao, estilos.telaCheia, computador && botaoNoComputador, pressed && botaoApertado]}
+              onPress={() => setTelaCheia(true)}
+            >
+              <Text style={botaoPadraoTexto}>{fotos.length > 1 ? `Ver as ${fotos.length} fotos` : 'Ver a foto'}</Text>
+            </Pressable>
+            <FotoEmTelaCheia
+              visivel={telaCheia}
+              nome={guardadas.nome}
+              fotos={fotos}
+              numero={guardadas.numero.trim()}
+              identifica={['identidade', 'transito', 'viagem'].includes(familiaDoDocumento(guardadas.tipo)) && !guardadas.tipo.includes('CRLV')}
+              aoFechar={() => setTelaCheia(false)}
+            />
+          </>
+        ) : null}
         <Text style={[estilos.subtitulo, estilos.depoisDaCapa]}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
         {salvo ? (
           <Text style={estilos.salvo} accessibilityLiveRegion="polite">
@@ -637,6 +663,7 @@ const estilos = StyleSheet.create({
     marginTop: 12,
   },
   // O grupo da lista já tem a borda de 24 dele.
+  telaCheia: { marginTop: 14 },
   lista: { marginHorizontal: -24, marginTop: 16 },
   ajuda: { fontSize: 13, color: cor.fraco, marginTop: 8, lineHeight: 18 },
   input: campoDeTexto,

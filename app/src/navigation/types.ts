@@ -47,7 +47,8 @@ export type RootStackParamList = {
   // registro, o dele, e sem id é um novo.
   Vacinas: { id: string };
   FichaDeSaude: { id: string };
-  RegistroDeSaude: { id?: string; pessoaId: string; tipo: TipoSaude };
+  // `nome` já vem respondido quando a dose nova é a próxima de uma que está anotada.
+  RegistroDeSaude: { id?: string; pessoaId: string; tipo: TipoSaude; nome?: string };
   LerCarteira: { id: string };
   ResumoDeSaude: { id: string };
   // Folha do + e a data em três campos (DESIGN.md seção 7, X1 e X2).
