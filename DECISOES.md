@@ -1985,4 +1985,4 @@ Na página do app, as perguntas vinham antes do celular e do "Sem conta e sem nu
 1. Nas duas páginas, as perguntas são agora a última seção, logo acima do rodapé. O convite (com os botões) vem antes.
 2. Nenhum texto mudou.
 3. Nos guias, a ordem continua a mesma por enquanto: depois das perguntas vêm "Quando procurar ajuda", o convite do app e o "Veja também".
-4. Saiu de baixo do bloco do "Tenho direito?" a frase "A conta é feita no seu celular. As respostas não saem dele.": "conta" ali se lia como cadastro. Fica só a linha do resultado guardado, pra quem já guardou, e o link das regras. Que as respostas não saem do celular continua dito nas perguntas frequentes e no cartão de guardar.
+4. Saiu de baixo do bloco do "Tenho direito?" a frase "A conta é feita no seu celular. As respostas não saem dele.": "conta" ali se lia como cadastro. Na chamada do início do site a frase virou "As respostas ficam no seu celular". Embaixo do bloco fica só a linha do resultado guardado, pra quem já guardou, e o link das regras. Que as respostas não saem do celular continua dito nas perguntas frequentes e no cartão de guardar.
