@@ -72,8 +72,8 @@ const faq = [
   { p: "O que entra na renda da casa?", r: "Salário, bico, pensão, aposentadoria e BPC entram. Bolsa Família e auxílio que acaba logo não entram. A página soma o que a casa ganha no mês e divide pelo número de pessoas: é essa renda por pessoa que as leis usam." },
   { p: "O Acervo calcula o valor do benefício?", r: "Não. Mostra a regra, o limite e a lei de onde ele saiu. O valor depende do órgão e do cadastro da família." },
   { p: "O Acervo guarda as minhas respostas?", r: TENHO_DIREITO_COFRE
-      ? "Não. A conta é feita no seu celular e as respostas nunca saem dele. Se você quiser guardar o resultado, vai só o sim, o talvez ou o não de cada benefício, numa conta sua, e você apaga quando quiser."
-      : "Não. A conta é feita no seu celular e as respostas nunca saem dele." },
+      ? "Não. As respostas ficam no seu celular e nunca saem dele. Se você quiser guardar o resultado, vai só o sim, o talvez ou o não de cada benefício, numa conta sua, e você apaga quando quiser."
+      : "Não. As respostas ficam no seu celular e nunca saem dele." },
   { p: "De onde vêm os limites?", r: `Das ${nLeis} leis e decretos citados em cada benefício, lidos no site do Planalto, e do salário mínimo de 2027, ${reais(sm)}, que vale a partir de 01/01/2027. Quando a lei ou o salário mínimo mudam, a página muda junto.` },
 ];
 
@@ -94,7 +94,7 @@ for (const p of perguntas) if (!cenaDe[p.id] || !icoDe[p.id]) throw new Error(`t
 
 const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia: "moedas", bpc: "estetoscopio", tarifa_social: "lampada", isencao_cde: "recibo" };
 ---
-<Base titulo="Tenho direito? Bolsa Família, BPC e Tarifa Social" descricao="Responda 6 perguntas e veja se a sua casa pode ter Bolsa Família, BPC e Tarifa Social de energia, com a lei de cada limite. A conta é feita no celular." caminho="/tenho-direito" dados={dados}>
+<Base titulo="Tenho direito? Bolsa Família, BPC e Tarifa Social" descricao="Responda 6 perguntas e veja se a sua casa pode ter Bolsa Família, BPC e Tarifa Social de energia, com a lei de cada limite. As respostas ficam no celular." caminho="/tenho-direito" dados={dados}>
   {/* O topo já é a primeira pergunta (01/01/2027, DECISOES.md parte 162; três desenhos de 25/12 que ela aprovou juntos):
       um bloco azul com o título e a pessoa de um lado e a caixa branca com a pergunta do outro. Com script, uma pergunta
       por vez (padrão do GOV.UK, parte 103), com a fila de desenhos e "Pergunta 2 de 6" em cima. Depois do resultado, a
@@ -188,9 +188,8 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     </div>
     </div>
     <div class="tb-pe">
-      <p>A conta é feita no seu celular. As respostas não saem dele.</p>
-      <a href="#regras">Ver as regras de cada&nbsp;benefício</a>
       {TENHO_DIREITO_COFRE && <p class="td-volta" id="td-volta" hidden>Já guardou um resultado? <a href="#cofre" id="td-ver-guardado">Ver o resultado guardado</a></p>}
+      <a href="#regras">Ver as regras de cada&nbsp;benefício</a>
     </div>
   </section>
 
@@ -229,6 +228,17 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
       ))}
     </ul>
   </section>
+  <section class="miolo td-fecho" aria-labelledby="fecho-t">
+    <h2 id="fecho-t">O Acervo tem muito mais.</h2>
+    <p>São {guias.length}&nbsp;guias da vida adulta, cada prazo com a lei de onde saiu e a data em que a gente conferiu. E o app, que transforma cada guia em pendências com data.</p>
+    <div class="fecho-cats"><Momentos compacto /></div>
+    <div class="fecho-acao">
+      <a class="botao principal grande" href="/guias">Ver os {guias.length} guias</a>
+      <a class="botao grande" href="/app">Conhecer o app</a>
+    </div>
+  </section>
+
+  {/* as perguntas são a última seção da página (01/01/2027, parte 163) */}
   <section class="miolo td-faq" aria-labelledby="faq-t">
     <h2 id="faq-t">Perguntas frequentes</h2>
     <div class="faq-lista">
@@ -238,16 +248,6 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
           <p>{f.r}</p>
         </details>
       ))}
-    </div>
-  </section>
-
-  <section class="miolo td-fecho" aria-labelledby="fecho-t">
-    <h2 id="fecho-t">O Acervo tem muito mais.</h2>
-    <p>São {guias.length}&nbsp;guias da vida adulta, cada prazo com a lei de onde saiu e a data em que a gente conferiu. E o app, que transforma cada guia em pendências com data.</p>
-    <div class="fecho-cats"><Momentos compacto /></div>
-    <div class="fecho-acao">
-      <a class="botao principal grande" href="/guias">Ver os {guias.length} guias</a>
-      <a class="botao grande" href="/app">Conhecer o app</a>
     </div>
   </section>
 
