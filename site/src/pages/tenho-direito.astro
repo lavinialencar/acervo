@@ -544,8 +544,8 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     const partes = ([["sim", "sim"], ["talvez", "talvez"], ["nao", "não"]] as const).filter(([k]) => n(k) > 0).map(([k, palavra]) => `${n(k)}${NB}${palavra}`);
     resumo.textContent = `Pelas regras, ${partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e${NB}${partes[partes.length - 1]}` : partes[0] ?? ""}`;
     document.getElementById("res-casa")!.textContent = cola(`${r.pessoas} ${r.pessoas === 1 ? "pessoa" : "pessoas"}, ${redondo(r.renda_casa_centavos)} por mês`);
-    // sem nenhum sim nem talvez, a cena é a da pessoa sentada, não a do abraço no cachorro
-    (document.getElementById("res-cena") as HTMLImageElement).src = `/cenas/${n("sim") + n("talvez") ? "bicho" : "sentada"}.svg`;
+    // sem nenhum sim, a cena é a da pessoa sentada, não a do abraço no cachorro
+    (document.getElementById("res-cena") as HTMLImageElement).src = `/cenas/${n("sim") ? "bicho" : "sentada"}.svg`;
     preencheResumo(r);
     doResumo = false;
     modoResumo(true);
