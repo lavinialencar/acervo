@@ -5,6 +5,7 @@
 // outros, em "Vem aí" e "A data já passou". O desenho de cada linha é o que o app escolhe. O dia de exemplo é 11/03/2027 (era 31/12/2026 até 01/01/2027), o mesmo da página do app. Quem usa dá a largura e, se quiser, corta a altura. Cada item com a classe `dia`
 // cresce de 94% pra 100% quando --f vai de 0 a 1; o script de cada página anima, e sem ele --f vale 1.
 // Os ícones da barra são os do app (Phosphor Icons, licença MIT em LICENSES/phosphor-MIT.txt).
+import Adesivo from "./Adesivo.astro";
 import Cena from "./Cena.astro";
 import ObjetoNoBloco from "./ObjetoNoBloco.astro";
 const barra = [
@@ -28,7 +29,7 @@ const grupos = [{ t: "Vem aí", l: vem }, { t: "A data já passou", l: passou }]
     <span class="cb-n">Registrar o bebê no&nbsp;cartório</span>
     <b class="cb-t num">4 dias</b>
     <span class="cb-d num">até 15/03/2027</span>
-    <span class="cb-s">prazo da lei</span>
+    <Adesivo texto="prazo da lei" reto class="cb-s" />
     <Cena nome="bicho" cor="var(--amarelo)" class="cb-cena" />
   </div>
   {grupos.map((g) => (
@@ -73,8 +74,7 @@ const grupos = [{ t: "Vem aí", l: vem }, { t: "A data já passou", l: passou }]
 .cb-t{font-family:var(--ft);font-weight:700;letter-spacing:-.02em}
 .cb-d,.cb-s{font-size:11.5px;line-height:1.4}
 /* no próximo prazo, o adesivo amarelo e reto, igual ao app (partes 142 e 154); nas linhas o tipo vai em texto */
-.cb-s{font-weight:600;color:var(--tinta);border-radius:var(--raio-selo);white-space:nowrap}
-.cb-grande .cb-s{margin-top:9px;padding:4px 11px;background:var(--amarelo);font-size:12px}
+.cb-grande :global(.cb-s){margin:12px 0 3px 4px;font-size:11.5px}
 .cel-barra{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px;border-radius:999px;background:var(--papel);box-shadow:0 5px 18px rgba(21,23,28,.14),0 1px 3px rgba(21,23,28,.08)}
 .cb-i{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;height:40px;font-size:12.5px;font-weight:600;color:var(--tinta)}
 .cb-i svg{width:20px;height:20px;flex:none}

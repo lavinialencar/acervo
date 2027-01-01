@@ -16,6 +16,7 @@
 // os três avisos foi pro fim da página, logo antes do último convite (pedido dela: "rola deixar no final da pagina entao?").
 // O dia de exemplo da página inteira é 11/03/2027 (era 31/12/2026 até 01/01/2027), o mesmo da TelaCentral.
 // Desde 31/12/2026 (parte 148) o "Como funciona" em 3 passos deu lugar a uma cena: o papel vira aviso.
+import Adesivo from "../components/Adesivo.astro";
 import Base from "../layouts/Base.astro";
 import BotaoApp from "../components/BotaoApp.astro";
 import TelaCentral from "../components/TelaCentral.astro";
@@ -85,7 +86,7 @@ const avisos = [
         <span class="lq-n">Registrar o bebê no&nbsp;cartório</span>
         <b class="lq-t num">4 dias</b>
         <span class="lq-d num">até 15/03/2027</span>
-        <span class="adesivo">prazo da lei</span>
+        <Adesivo texto="prazo da lei" reto />
         <Cena nome="bicho" cor="var(--amarelo)" class="lq-cena" />
       </div>
       <div class="lq lq-b" aria-hidden="true">
@@ -399,7 +400,7 @@ const avisos = [
 .lq-a .lq-n{max-width:9em}
 .lq-a .lq-t{font-size:62px}
 /* o tipo do prazo vai reto, como no app (parte 154) */
-.lq-a .adesivo{margin-top:16px;transform:none}
+.lq-a :global(.adesivo){margin:20px 0 4px 5px;font-size:15px}
 .lq :global(.lq-cena){position:absolute;right:8px;bottom:0;width:228px;height:auto}
 .lq-b,.lq-c{top:62px;width:312px;height:336px}
 .lq-b{right:calc(50% + 138px);background:var(--bloco-claro);transform:translateX(calc((1 - var(--q,1)) * 210px)) rotate(calc(var(--q,1) * -7deg))}
@@ -625,7 +626,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .lq-t{font-size:31px;margin-top:4px}
   .lq-d{font-size:15.5px}
   .lq-b .lq-d{display:none}
-  .lq-a .adesivo{margin-top:12px}
+  .lq-a :global(.adesivo){margin-top:15px;font-size:12.5px}
   .lq :global(.lq-cena){width:196px}
   .lq-c{align-items:flex-start}
   .lq-c .etq{margin:8px 0 0 -3px}

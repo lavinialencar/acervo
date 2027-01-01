@@ -3,6 +3,7 @@
 // a data grande e quantas mudanças teve, e cada mudança é um cartão com o tipo, o título, uma frase e o desenho do assunto
 // do guia. O cartão inteiro abre a página da mudança (/novidades/<slug>). O adesivo "novo" fica só no dia mais recente. No
 // computador a data acompanha a rolagem enquanto o dia dela está na tela (o 29/11 tem 36 itens); no celular ela vai pra cima.
+import Adesivo from "../components/Adesivo.astro";
 import Base from "../layouts/Base.astro";
 import { novidades, type Novidade } from "../data/novidades";
 import { guias } from "../guias";
@@ -46,7 +47,7 @@ const simbolos = [...new Set(novidades.map(desenhoDe))].map((d) => `<symbol id="
           <div class:list={["dt", !i && "dt-novo"]}>
             <div class="dt-in">
               <h2><time datetime={d.data}>{dataBR(d.data).slice(0, 5)}<i class="vis">/</i><span>{dataBR(d.data).slice(6)}</span></time></h2>
-              {i === 0 && <span class="adesivo">novo</span>}
+              {i === 0 && <Adesivo texto="novo" />}
               <span class="etq">{d.itens.length} {d.itens.length === 1 ? "mudança" : "mudanças"}</span>
             </div>
           </div>
@@ -114,7 +115,7 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 .dt h2{font-size:47px;line-height:1;letter-spacing:-.035em!important;font-variant-numeric:tabular-nums}
 .dt h2 span{display:block;margin-top:5px;font-family:var(--ff);font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3}
 .dt h2 time{white-space:nowrap}
-.dt .adesivo{margin:14px 0 22px}
+.dt :global(.adesivo){margin:16px 0 24px 5px}
 .dt .etq{margin:auto 0 0 -4px}
 .itens{display:grid;gap:10px;align-content:start}
 .itens li{display:flex}
@@ -140,7 +141,7 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
   .dt-in{flex-direction:row;align-items:center;gap:12px}
   .dt h2{font-size:34px}
   .dt h2 span{display:inline;margin:0 0 0 7px;font-size:14px}
-  .dt .adesivo{margin:0;padding:6px 12px;font-size:13.5px}
+  .dt :global(.adesivo){margin:0 0 0 4px;font-size:12.5px}
   .dt .etq{margin:0 0 0 auto}
   .item{gap:12px;min-height:0;padding:16px 18px;border-radius:22px}
   .item h3{font-size:19px}
@@ -150,5 +151,5 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 }
 /* a 320 px a data, o adesivo e a contagem não cabem na mesma linha: o ano desce pra baixo do dia */
 @media (max-width:374px){.item{overflow-wrap:anywhere;gap:8px;padding:15px 14px}.item :global(sem-quebra){white-space:normal}.i-d{width:46px;height:46px}.i-d svg{width:32px;height:32px}.dt h2 span{display:block;margin:2px 0 0}.dt{padding:12px 14px 12px 16px}.dt h2{font-size:30px}.dt-in{gap:8px}}
-@media print{.filtros{display:none}.dt{position:static}.dt,.item{padding:0 0 8pt;min-height:0;background:none!important;color:var(--tinta)!important}.dt .etq{margin:6pt 0 0;padding:0}.item{break-inside:avoid}.i-d,.dt .adesivo{display:none}}
+@media print{.filtros{display:none}.dt{position:static}.dt,.item{padding:0 0 8pt;min-height:0;background:none!important;color:var(--tinta)!important}.dt .etq{margin:6pt 0 0;padding:0}.item{break-inside:avoid}.i-d,.dt :global(.adesivo){display:none}}
 </style>

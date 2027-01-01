@@ -3,6 +3,8 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { ALTURA_EM, LADO_EM, SOBRA_EM, recorteDoAdesivo } from '../logic/adesivo';
 import type { FundoDeBloco } from '../logic/cores';
 import { cor, fonte, raio } from '../theme/tokens';
 import { marcaAberta } from '../navigation/PilhaDividida';
@@ -57,11 +59,20 @@ export function Etiqueta({ texto, pequena, style }: { texto: string; pequena?: b
   );
 }
 
-// O adesivo: amarelo, no bloco do próximo prazo (parte 142). Reto desde a parte 154,
-// escolha dela. Um por tela, senão deixa de chamar.
+// O adesivo: recado amarelo recortado à mão, com papel branco e traço de pincel (parte 166). O de tipo de
+// prazo vai reto desde a parte 154, escolha dela. Um por tela, senão deixa de chamar.
 export function Adesivo({ texto, style }: { texto: string; style?: StyleProp<ViewStyle> }) {
+  const r = recorteDoAdesivo(texto);
   return (
-    <View style={[estilos.etiqueta, estilos.adesivo, style]}>
+    <View style={[estilos.adesivo, style]}>
+      <View style={estilos.recorte} aria-hidden pointerEvents="none">
+        <Svg width="100%" height="100%" viewBox={r.caixa} preserveAspectRatio="none">
+          <Path d={r.papel} fill={cor.tinta} opacity={0.16} transform="translate(0.3 1.1)" />
+          <Path d={r.papel} fill={cor.papel} />
+          <Path d={r.tinta} fill={cor.tinta} />
+          <Path d={r.cor} fill={cor.amarelo} />
+        </Svg>
+      </View>
       <Text style={estilos.adesivoTexto} numberOfLines={1}>
         {texto}
       </Text>
@@ -92,6 +103,9 @@ export function Grade({ colunas, vao, children }: { colunas: number; vao: number
 
 export const tituloDoBloco: TextStyle = { fontFamily: fonte.titulo, letterSpacing: -0.2 };
 
+const LETRA_DO_ADESIVO = 13.5;
+const PASSA = LETRA_DO_ADESIVO * SOBRA_EM;
+
 const estilos = StyleSheet.create({
   bloco: { borderRadius: raio.blocoCor, borderWidth: 3, overflow: 'hidden' },
   apertado: { opacity: 0.88 },
@@ -100,8 +114,9 @@ const estilos = StyleSheet.create({
   // Puxada 2 pra fora, pra o texto dela não ficar mais recuado que o de cima.
   etiquetaPequena: { paddingHorizontal: 9, paddingVertical: 3, marginLeft: -2, marginTop: 5 },
   etiquetaPequenaTexto: { fontSize: 12.5, lineHeight: 16 },
-  adesivo: { backgroundColor: cor.amarelo, marginTop: 10, marginBottom: 2 },
-  adesivoTexto: { fontSize: 14, lineHeight: 18, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  adesivo: { alignSelf: 'flex-start', maxWidth: '100%', marginTop: 14, marginBottom: 4, marginLeft: 4, paddingHorizontal: LETRA_DO_ADESIVO * LADO_EM },
+  recorte: { position: 'absolute', left: -PASSA, right: -PASSA, top: -PASSA, bottom: -PASSA },
+  adesivoTexto: { fontSize: LETRA_DO_ADESIVO, lineHeight: Math.round(LETRA_DO_ADESIVO * ALTURA_EM), fontFamily: fonte.semiNegrito, color: cor.tinta },
   fileira: { flexDirection: 'row' },
   vaga: { flex: 1 },
 });

@@ -2006,3 +2006,14 @@ Ela viu o antes e o depois de cada uma em imagem e aprovou as oito, com uma ress
 "tira essa porra de resultado guardado, usuário não vai precisar olhar isto". Saiu da página o link "Ver o resultado guardado" e também o bloco de guardar com e-mail e código: sem ter onde olhar depois, guardar não serve pra nada. A pergunta frequente responde só "Não. As respostas ficam no seu celular e nunca saem dele."
 
 O cofre da Terminal 3 continua **só** em `/tenho-direito?exemplo`, o endereço de demonstração que já está no README do projeto do grant, com a avaliação em aberto. Nenhuma página que a pessoa usa leva até ele; a de privacidade explica o que ele manda e pra onde. Quando a avaliação acabar, dá pra apagar de vez com `TENHO_DIREITO_COFRE` em false e os arquivos listados em `site/src/data/config.ts`.
+
+## 01/01/2027, parte 166: o adesivo é recortado à mão
+
+Palavras da autora, com a foto do "IPVA 2027" na página inicial: "tem que deixar ele como se fosse tipo um adesivo [...] levemente menor se comparado ao título do lado [...] um estilo meio de adesivo, um pouco desenhado à mão". E depois: "onde tiver esse complemento [...] tipo um segundo elemento, pode colocar nesse mesmo estilo todos".
+
+1. **O desenho:** papel branco em volta, contorno de pincel que engrossa e afina, amarelo por dentro e uma sombra curta. A borda é torta de propósito, e sempre a mesma: não muda a cada abertura.
+2. **Uma conta só** pro site e pro app (`app/src/logic/adesivo.ts`); no site a peça é `Adesivo.astro`, no app é `Adesivo`, em `Bloco.tsx`.
+3. **Onde:** "IPVA 2027" na página inicial, "novo" em O que mudou, "prazo da lei" na página do app, na Central de exemplo, na Central e no prazo aberto do app.
+4. **Menor que o título do lado**, em toda largura.
+5. **O tipo do prazo continua reto** (parte 154). Os outros seguem tortos.
+6. **Não viram adesivo** as contagens brancas ("5 guias", "7 mudanças"): são a informação do bloco, e aparecem em todos. O adesivo é um por tela, e luto segue sem nenhum.
