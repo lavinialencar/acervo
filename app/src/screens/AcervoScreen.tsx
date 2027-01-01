@@ -164,6 +164,8 @@ export function AcervoScreen() {
     setBuscaAberta(false);
     campo.current?.blur();
   }
+  // Quem sai da tela com o campo vazio volta pros blocos, e não pra uma busca esquecida aberta.
+  useFocusEffect(useCallback(() => () => setBuscaAberta(false), []));
   const painelDaBusca = buscaAberta && !buscando && (buscas.length > 0 || documentos.length > 0);
 
   const altura = largo ? medidas.pequeno : 132;

@@ -23,7 +23,7 @@ export interface CartaoDoPrazo {
   deLuto: boolean;
 }
 
-// Dose e o que é de saúde não se manda. Prazo sem guia nem documento também não.
+// Dose de vacina não se manda. Prazo sem guia nem documento também não.
 export function podeMandar(p: Pick<PendenciaRow, 'id' | 'origem_guia_id'>): boolean {
   return !doseDaProxima(p.id) && (Boolean(p.origem_guia_id) || ehValidadeDeDocumento(p));
 }
