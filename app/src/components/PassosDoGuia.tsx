@@ -15,7 +15,7 @@ import { dataBr } from '../logic/validadeDocumento';
 import { cor, fonte, raio } from '../theme/tokens';
 import type { PassoGuia } from '../types/modelo';
 import { ROTULO_PRAZO } from './BadgeTipoPrazo';
-import { Etiqueta, tituloDoBloco } from './Bloco';
+import { Adesivo, Etiqueta, tituloDoBloco } from './Bloco';
 import { BotaoPequeno } from './BotaoPequeno';
 import type { NomeDesenho } from './desenhosGerados';
 import { IconeCerto } from './Icones';
@@ -40,7 +40,7 @@ function tituloDoProximo(titulo: string): string {
   return junto.endsWith(')') ? junto : semViuva(junto);
 }
 
-// Em guia de luto o azul é o escuro.
+// Em guia de luto o azul é o escuro, e sem adesivo.
 export function ProximoPrazo({ passo, pendencia, aberto, aoAbrir, aoMarcar, largo, luto }: Props & { pendencia: PendenciaRow; largo: boolean; luto: boolean }) {
   const tempo = tempoDoPrazo(pendencia.data_vencimento);
   const letra = largo ? 60 : tempo.length > 8 ? 36 : 46;
@@ -48,7 +48,7 @@ export function ProximoPrazo({ passo, pendencia, aberto, aoAbrir, aoMarcar, larg
     <View style={[estilos.grande, largo && estilos.grandeLargo, luto && estilos.grandeDeLuto]}>
       <View style={estilos.grandeTopo}>
         <Text style={[tituloDoBloco, estilos.branco, { fontSize: letra, lineHeight: Math.round(letra * 1.08), letterSpacing: -letra * 0.025 }]}>{tempo}</Text>
-        <Etiqueta texto={ROTULO_PRAZO[passo.tipoPrazo]} style={estilos.selo} />
+        {luto ? <Etiqueta texto={ROTULO_PRAZO[passo.tipoPrazo]} style={estilos.selo} /> : <Adesivo texto={ROTULO_PRAZO[passo.tipoPrazo]} style={estilos.adesivo} />}
       </View>
       <Text style={[estilos.data, estilos.branco]}>{dataDoPrazo(pendencia.data_vencimento, 'prazo')}</Text>
       <Text style={[tituloDoBloco, estilos.grandeTitulo]}>{tituloDoProximo(passo.titulo)}</Text>
@@ -202,6 +202,7 @@ const estilos = StyleSheet.create({
   // Sem espaço ao lado do tempo ("há 11 meses" a 320), a etiqueta desce.
   grandeTopo: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', columnGap: 10 },
   selo: { marginTop: 8 },
+  adesivo: { marginTop: 12, marginRight: 4 },
   data: { fontSize: 15.5, lineHeight: 21, fontFamily: fonte.regular, fontVariant: ['tabular-nums'], marginTop: 4 },
   grandeTitulo: { fontSize: 21, lineHeight: 26, color: cor.papel, marginTop: 10 },
   pilula: { minHeight: 42, paddingHorizontal: 20, borderRadius: raio.botao },

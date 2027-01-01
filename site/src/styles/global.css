@@ -96,10 +96,14 @@ html{scrollbar-color:#C9CBD2 transparent}
 .tema{--texto:var(--tinta);--texto-2:var(--tinta-2);--pilula:#fff;background:var(--fundo);color:var(--texto)}
 .tema-escuro{--texto:#fff;--texto-2:#fff;--traco:#fff;--pintura:var(--amarelo)}
 
-/* a etiqueta branca e o adesivo amarelo inclinado, as mesmas peças do app (parte 142), num lugar só desde a parte 143. O
-   adesivo é um por tela, com o que mais importa ali */
+/* a etiqueta branca e o adesivo amarelo, as mesmas peças do app (parte 142), num lugar só desde a parte 143. O
+   adesivo é um por tela, recortado à mão (Adesivo.astro, parte 166) */
 .etq{display:inline-flex;align-items:center;padding:7px 13px;border-radius:var(--raio-selo);background:#fff;color:var(--tinta);font-family:var(--ff);font-size:14.5px;font-weight:650;line-height:1.3;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.adesivo{display:inline-flex;align-items:center;padding:8px 15px;border-radius:var(--raio-selo);background:var(--amarelo);color:var(--tinta);font-family:var(--ff);font-size:15px;font-weight:650;line-height:1.3;letter-spacing:0;white-space:nowrap;transform:rotate(-4deg)}
+.adesivo{position:relative;z-index:0;display:inline-block;padding:0 .8em;color:var(--tinta);font-family:var(--ff);font-size:14px;font-weight:650;line-height:1.74;letter-spacing:0;white-space:nowrap;transform:rotate(-4deg)}
+.adesivo-reto{transform:none}
+/* o recorte passa .415em da caixa do texto pra cada lado: papel, traço e sombra (app/src/logic/adesivo.ts) */
+.adesivo svg{position:absolute;z-index:-1;left:-.415em;top:-.415em;width:calc(100% + .83em);height:calc(100% + .83em);max-width:none;overflow:visible}
+.ad-sombra{fill:#15171c;opacity:.16;transform:translate(.3px,1.1px)}
 /* a segunda parte do título de topo, em azul (parte 143) */
 h1 em{font-style:normal;color:var(--no)}
 /* a abertura das páginas de texto (parte 143): o título da página em letra miúda e a frase grande com um objeto num círculo

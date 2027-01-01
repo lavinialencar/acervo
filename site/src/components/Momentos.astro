@@ -3,6 +3,7 @@
 // escolha dela na prancha de direções: "escolha o momento [...] maravilhoso mesmo", DECISOES.md parte 138). No menu
 // Guias do cabeçalho (`compacto`), a mesma cor de cada tema num quadrado pequeno ao lado do nome.
 // A cor de cada tema vem de design/tokens.json (--tema-<slug>), a mesma no app; quem mora no bloco, de data/arteDosBlocos.
+import Adesivo from "./Adesivo.astro";
 import ArteDoTema from "./ArteDoTema.astro";
 import Desenho from "./Desenho.astro";
 import { categorias } from "../data/categorias";
@@ -35,7 +36,7 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
       <a class:list={["bl", `bl-${t.slug}`, temaDe(t.slug).classe, adesivoDe(t.slug) && "com-ad"]} href={t.href} style={temaDe(t.slug).estilo}>
         <span class="bl-n">{t.nome}</span>
         <span class="bl-q num">{t.n}<span class="bl-u"> {t.unidade}</span></span>
-        {adesivoDe(t.slug) && <span class="bl-ad">{adesivoDe(t.slug)}</span>}
+        {adesivoDe(t.slug) && <Adesivo texto={adesivoDe(t.slug)!} class="bl-ad" />}
         <ArteDoTema slug={t.slug} class="bl-a" />
       </a>
     ))}
@@ -74,11 +75,11 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
 /* com adesivo, o nome do tema quebra antes de chegar nele */
 .com-ad .bl-n{max-width:4.6em}
 /* o adesivo: colado torto em cima do bloco, no canto livre do lado do título */
-.bl-ad{position:absolute;z-index:2;right:18px;top:20px;padding:7px 14px;border-radius:var(--raio-selo);background:var(--amarelo);color:var(--tinta);font-size:14.5px;font-weight:650;line-height:1.3;white-space:nowrap;transform:rotate(5deg)}
-@media (max-width:1099px){.bl-ad{right:12px;top:14px;padding:6px 11px;font-size:13px}}
+.bl :global(.bl-ad){position:absolute;z-index:2;right:20px;top:24px;font-size:12.5px;transform:rotate(5deg)}
+@media (max-width:1099px){.bl :global(.bl-ad){right:15px;top:18px;font-size:12px}}
 /* celular: do lado do nome não cabe; ele desce pro vão entre o nome e o desenho, inclinado pro outro lado */
 /* no celular ele desce pro vão entre o nome, em duas linhas, e o carro */
-@media (max-width:640px){.bl-ad{right:9px;top:calc(18px + clamp(47px,13.4vw,72px));padding:4px 10px;font-size:12.5px;transform:rotate(-5deg)}}
+@media (max-width:640px){.bl :global(.bl-ad){right:13px;top:calc(20px + clamp(47px,13.4vw,72px));font-size:11.5px;transform:rotate(-5deg)}}
 .bl :global(.bl-a){position:absolute}
 .bl :global(.objeto){right:16px;bottom:14px;width:104px}
 .bl-perda-e-luto :global(.objeto){width:124px;right:0}

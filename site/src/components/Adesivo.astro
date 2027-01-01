@@ -1,0 +1,9 @@
+---
+// O adesivo do Acervo (parte 166): recado amarelo complementar, recortado à mão, com papel branco e traço de pincel.
+// Um por tela. Sempre um pouco menor que o título do lado. O de tipo de prazo vai reto (`reto`), os outros tortos.
+import { recorteDoAdesivo } from "../../../app/src/logic/adesivo";
+interface Props { texto: string; reto?: boolean; class?: string }
+const { texto, reto, class: classe } = Astro.props;
+const r = recorteDoAdesivo(texto);
+---
+<span class:list={["adesivo", reto && "adesivo-reto", classe]}><svg viewBox={r.caixa} preserveAspectRatio="none" aria-hidden="true"><path class="ad-sombra" d={r.papel} /><path fill="#fff" d={r.papel} /><path fill="var(--tinta)" d={r.tinta} /><path fill="var(--amarelo)" d={r.cor} /></svg>{texto}</span>
