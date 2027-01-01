@@ -162,7 +162,7 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
   function apagarConfirmando() {
     alerta(
       `Apagar o perfil de ${pessoa.nome}?`,
-      'Os documentos continuam no seu Acervo, como "Da família". Os prazos, as doses anotadas e a ficha de saúde desse perfil saem. Não dá pra desfazer.',
+      'Os documentos continuam no seu Acervo, como "Da família". Os prazos, as doses anotadas, a ficha de saúde e a ficha de emergência desse perfil saem. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -356,6 +356,21 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
         </>
       )}
 
+      {/* Não mostra o que tem dentro: a ficha só aparece ao abrir (parte 159). */}
+      {morreu || pet ? null : (
+        <View style={estilos.emergencia}>
+          <Grupo>
+            <Linha
+              primeira
+              icone={<Desenho nome="coracao" tamanho={30} />}
+              titulo="Ficha de emergência"
+              frase="Pra quem for socorrer"
+              aoTocar={() => navigation.navigate('FichaDaPessoa', { id })}
+            />
+          </Grupo>
+        </View>
+      )}
+
       {morreu ? null : (
         <>
           <TituloDeGrupo titulo="Documentos essenciais" frase={textoDosEssenciais(essenciais.guardados, essenciais.total)} />
@@ -507,6 +522,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 24,
     paddingBottom: 14,
   },
+  emergencia: { marginTop: 14 },
   progresso: { marginHorizontal: 24, marginBottom: 12 },
   album: { marginHorizontal: MARGEM_DO_BLOCO },
 });

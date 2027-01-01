@@ -7,6 +7,7 @@ import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Grupo, Linha, TituloDeGrupo } from '../components/Lista';
+import { Campanhas } from '../components/saude/Campanhas';
 import { CarteiraDePapel } from '../components/saude/CarteiraDePapel';
 import { estilosDaSaude as estilos } from '../components/saude/estilosDaSaude';
 import { SelosDasDoses } from '../components/SelosDasDoses';
@@ -14,8 +15,9 @@ import { LinhaDeSaude } from '../components/saude/LinhaDeSaude';
 import { TopoDoPerfil } from '../components/saude/TopoDoPerfil';
 import { TelaErro } from '../components/TelaErro';
 import { carteirasDe, listarDocumentos } from '../db/documentos';
-import { buscarPessoa, PessoaGuardada } from '../db/pessoas';
+import { listarPessoas, PessoaGuardada, salvarPessoa } from '../db/pessoas';
 import { listarSaude } from '../db/saude';
+import { atualizarAvisos } from '../avisos';
 import { alerta } from '../logic/alerta';
 import { baixarCarteira } from '../logic/baixarCarteira';
 import { arquivosDaCarteira, type NaCarteira } from '../logic/carteira';
@@ -26,7 +28,7 @@ import { useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Vacinas'>;
-type Dados = { pessoa: PessoaGuardada; arquivos: NaCarteira[]; registros: RegistroSaude[] };
+type Dados = { pessoa: PessoaGuardada; todas: PessoaGuardada[]; arquivos: NaCarteira[]; registros: RegistroSaude[] };
 
 // As vacinas de um perfil (24/12/2026, DECISOES parte 135; telas 8 e 9 do painel): a carteira de papel, as doses que a
 // pessoa anotou e, no pet, vermífugo e antipulgas à parte. Mostra o que está escrito e não calcula nada.
@@ -41,14 +43,16 @@ export function VacinasScreen({ route }: Props) {
   const carregar = useCallback(async () => {
     setErro(false);
     try {
-      const [pessoa, documentos, registros] = await Promise.all([
-        buscarPessoa(id),
+      const [todas, documentos, registros] = await Promise.all([
+        listarPessoas(),
         listarDocumentos(),
         listarSaude(id, { comArquivados: true }),
       ]);
+      const pessoa = todas.find((p) => p.id === id);
       if (!pessoa) return navigation.goBack();
       setDados({
         pessoa,
+        todas,
         arquivos: arquivosDaCarteira(carteirasDe(documentos, id)),
         registros: ordenarPorData(registros.filter((r) => r.tipo === 'vacina')),
       });
@@ -65,7 +69,7 @@ export function VacinasScreen({ route }: Props) {
 
   if (erro) return <TelaErro onTentarDeNovo={carregar} />;
   if (!dados || dados.pessoa.id !== id) return <View style={estilos.container} />;
-  const { pessoa, arquivos, registros } = dados;
+  const { pessoa, todas, arquivos, registros } = dados;
   const pet = pessoa.perfil === 'pet';
   const doses = registros.filter((r) => !r.arquivadoEm);
   const arquivadas = registros.filter((r) => r.arquivadoEm);
@@ -84,6 +88,16 @@ export function VacinasScreen({ route }: Props) {
       alerta('Não deu pra fazer o PDF', e instanceof Error ? e.message : undefined);
     } finally {
       setBaixando(false);
+    }
+  }
+
+  async function mudarCampanhas(campos: { uf?: string; semCampanhas?: boolean }) {
+    try {
+      await salvarPessoa({ id, ...campos });
+      await carregar();
+      await atualizarAvisos();
+    } catch (e) {
+      alerta('Não deu pra salvar', e instanceof Error ? e.message : undefined);
     }
   }
 
@@ -137,6 +151,12 @@ export function VacinasScreen({ route }: Props) {
           {selos(outros, false)}
         </>
       ) : null}
+      <Campanhas
+        pessoa={pessoa}
+        todas={todas}
+        aoMudar={mudarCampanhas}
+        aoPorNascimento={() => navigation.navigate('PessoaDados', { id })}
+      />
       {arquivos.length + registros.length > 0 ? (
         <View style={estilos.respiro}>
           <Grupo>

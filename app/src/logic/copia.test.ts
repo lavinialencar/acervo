@@ -51,8 +51,10 @@ describe('cópia de segurança', () => {
   it('nunca leva a ficha de emergência', async () => {
     const a = carregar();
     await a.db.salvarFichaEmergencia(true, { tipoSanguineo: 'O+' });
+    await a.db.salvarFichaDaPessoa('bia', { tipoSanguineo: 'AB-' });
     const texto = JSON.stringify(await a.copia.montarCopia());
     expect(texto).not.toContain('O+');
+    expect(texto).not.toContain('AB-');
     expect(texto).not.toContain('ficha');
   });
 
@@ -117,7 +119,7 @@ describe('cópia de segurança', () => {
   it('versão 4: pessoas, pets, foto, falecimento e de quem é cada coisa vão e voltam (24/12/2026)', async () => {
     const a = carregar();
     const pa = require('../db/pessoas') as typeof import('../db/pessoas');
-    const ana = await pa.salvarPessoa({ nome: 'Ana', perfil: 'filho', parentesco: 'sobrinha', nascimento: '2020-05-02' });
+    const ana = await pa.salvarPessoa({ nome: 'Ana', perfil: 'filho', parentesco: 'sobrinha', nascimento: '2020-05-02', uf: 'PA', semCampanhas: true });
     const rex = await pa.salvarPessoa({ nome: 'Rex', perfil: 'pet', especie: 'Cachorro' });
     await pa.trocarFoto(rex, { nome: 'rex.jpg', mime: 'image/jpeg', bytes: new Uint8Array([7, 0, 255]) });
     await pa.registrarFalecimento(rex, '2026-12-01');
@@ -133,7 +135,7 @@ describe('cópia de segurança', () => {
     const b = carregar();
     const pb = require('../db/pessoas') as typeof import('../db/pessoas');
     expect(await b.copia.aplicarCopia(texto)).toEqual({ pessoas: 2, pendencias: 1, documentos: 1, passosFeitos: 1, saude: 0, daSaude: false });
-    expect(await pb.buscarPessoa(ana)).toMatchObject({ nome: 'Ana', parentesco: 'sobrinha', nascimento: '2020-05-02' });
+    expect(await pb.buscarPessoa(ana)).toMatchObject({ nome: 'Ana', parentesco: 'sobrinha', nascimento: '2020-05-02', uf: 'PA', semCampanhas: true });
     const rexLa = await pb.buscarPessoa(rex);
     expect(rexLa).toMatchObject({ especie: 'Cachorro', falecimento: '2026-12-01' });
     expect(Array.from((await b.docs.lerArquivo(rexLa!.fotoId!))!.bytes)).toEqual([7, 0, 255]);

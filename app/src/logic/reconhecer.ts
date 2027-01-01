@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import { semAcento } from './buscaGuias';
+import { ehDocumentoDePet } from './familiaDocumento';
 import type { Palavra } from './leitura/tipos';
 import type { PessoaNaTela } from './pessoas';
 import { paraDataIso } from './validadeDocumento';
@@ -131,6 +132,13 @@ interface Regra {
 // carteirinha do plano também traz o número do Cartão Nacional de Saúde.
 const REGRAS: Regra[] = [
   { tipo: 'RG Animal', firme: true, frases: [['rg animal'], ['sinpatinhas']] },
+  // Os do bicho (parte 160): o nome como o Ministério da Agricultura escreve vem antes do passaporte de gente.
+  { tipo: 'Passaporte de cão ou gato', firme: true, frases: [['passaporte para transito de caes e gatos']] },
+  { tipo: 'Certificado Veterinário Internacional (CVI)', firme: true, frases: [['certificado veterinario internacional']] },
+  { tipo: 'Atestado de saúde animal', frases: [['atestado de saude', 'crmv'], ['atestado sanitario', 'crmv']] },
+  { tipo: 'Comprovante de castração', frases: [['atestado de castracao'], ['certificado de castracao'], ['comprovante de castracao']] },
+  { tipo: 'Comprovante do microchip', frases: [['certificado de microchipagem'], ['comprovante de microchipagem'], ['atestado de microchipagem']] },
+  { tipo: 'Pedigree ou termo de adoção', nome: 'Pedigree', frases: [['pedigree'], ['registro genealogico']] },
   { tipo: 'Outro', nome: 'Certidão de óbito', firme: true, frases: [['certidao de obito']] },
   { tipo: 'Certidão de nascimento', firme: true, frases: [['certidao de nascimento']] },
   { tipo: 'Certidão de casamento', firme: true, frases: [['certidao de casamento']] },
@@ -333,7 +341,7 @@ function acharDono(
   pessoas: PessoaNaTela[],
   nascimento: string | null
 ): { donoId: string | null; certo: boolean } {
-  const candidatos = pessoas.filter((p) => (tipo === 'RG Animal') === (p.perfil === 'pet') || tipo === 'Carteira de vacinação');
+  const candidatos = pessoas.filter((p) => ehDocumentoDePet(tipo) === (p.perfil === 'pet') || tipo === 'Carteira de vacinação');
   const escritos = linhas.map((l) => ({ l, nomes: l.flatMap((p) => nomesDe(p.t).map((t) => ({ t, x0: p.x0, y0: p.y0, x1: p.x1, y1: p.y1 }))) }));
 
   const doRotulo = new Set<string>();

@@ -7,8 +7,10 @@
 // Central, que é a fonte da verdade (schema.sql, decisão de 05/10/2026).
 import { listarPendencias, PendenciaRow } from '../db';
 import { listarPessoas } from '../db/pessoas';
+import { listarSaude } from '../db/saude';
+import { notificacoesDeCampanha } from '../logic/campanhas';
 import { donoDe, tituloComDono } from '../logic/pessoas';
-import { reagendarAvisos } from './agendarAvisos';
+import { avisosDisponiveis, reagendarAvisos } from './agendarAvisos';
 import { contarNoCalendario, gerarIcs } from './calendario';
 import { salvarArquivo } from '../logic/salvarArquivo';
 
@@ -23,8 +25,10 @@ async function pendenciasComNome(): Promise<PendenciaRow[]> {
 
 export async function atualizarAvisos(): Promise<void> {
   try {
-    const pendencias = await pendenciasComNome();
-    await reagendarAvisos(pendencias);
+    if (!avisosDisponiveis()) return;
+    const [pendencias, pessoas, saude] = await Promise.all([pendenciasComNome(), listarPessoas(), listarSaude()]);
+    const agora = new Date();
+    await reagendarAvisos(pendencias, agora, notificacoesDeCampanha(pessoas, saude, agora));
   } catch (e) {
     console.warn('[avisos] não consegui reagendar', e);
   }

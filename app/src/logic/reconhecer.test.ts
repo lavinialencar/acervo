@@ -118,6 +118,14 @@ describe('reconhecer', () => {
     expect(ler(folha('RG Animal, SinPatinhas', 'NOME', 'MEL', 'TUTOR', 'ANA EXEMPLO DA SILVA'))).toMatchObject({ certeza: 'certo', tipo: 'RG Animal', donoId: 'mel' });
   });
 
+  it('papel de viagem do bicho não vira passaporte de gente', () => {
+    expect(ler(folha('PASSAPORTE PARA TRÂNSITO DE CÃES E GATOS', 'REPÚBLICA FEDERATIVA DO BRASIL', 'NOME', 'MEL'))).toMatchObject({ tipo: 'Passaporte de cão ou gato', donoId: 'mel' });
+    expect(ler(folha('CERTIFICADO VETERINÁRIO INTERNACIONAL', 'NOME', 'MEL', 'PROPRIETÁRIO', 'ANA EXEMPLO DA SILVA'))).toMatchObject({ tipo: 'Certificado Veterinário Internacional (CVI)', donoId: 'mel' });
+    expect(ler(folha('ATESTADO DE SAÚDE', 'CRMV', 'NOME', 'MEL')).tipo).toBe('Atestado de saúde animal');
+    // Sem o registro do veterinário, atestado de saúde é de gente, e não há tipo pra ele.
+    expect(ler(folha('ATESTADO DE SAÚDE', 'NOME', 'ANA')).tipo).not.toBe('Atestado de saúde animal');
+  });
+
   it('dois nomes da família sem rótulo que diga de quem é: confira, sem escolher nenhum', () => {
     const r = ler(folha('CERTIDÃO DE CASAMENTO', 'ANA EXEMPLO DA SILVA', 'JOÃO EXEMPLO DE MENTIRA'));
     expect(r).toMatchObject({ certeza: 'confira', donoId: null, olhar: ['dono'] });

@@ -15,6 +15,7 @@ import * as Crypto from 'expo-crypto';
 import type { Perfil } from '../types/modelo';
 import { getDb } from './index';
 import { apagarSaudeDe } from './saude';
+import { ehUf } from '../logic/campanhas';
 import { ordenarPessoas } from '../logic/pessoas';
 import { dataBr } from '../logic/validadeDocumento';
 
@@ -27,6 +28,9 @@ export interface DadosPessoa {
   falecimento: string | null; // AAAA-MM-DD
   // Os documentos essenciais que ela marcou "Não tem" (logic/pessoas.ts).
   naoTem: string[];
+  // Campanhas de vacinação (logic/campanhas.ts): o estado onde mora, se ela disse, e o aviso desligado.
+  uf: string | null;
+  semCampanhas: boolean;
 }
 
 export interface PessoaGuardada extends DadosPessoa {
@@ -69,6 +73,8 @@ function limpar(d: Partial<DadosPessoa>): DadosPessoa {
     nascimento: d.nascimento || null,
     falecimento: d.falecimento || null,
     naoTem: Array.isArray(d.naoTem) ? d.naoTem.filter((x) => typeof x === 'string') : [],
+    uf: ehUf(d.uf) ? d.uf : null,
+    semCampanhas: d.semCampanhas === true,
   };
 }
 
@@ -167,7 +173,7 @@ export async function marcarNaoTem(id: string, essencialId: string, naoTem: bool
 
 // Apagar o perfil é escolha da pessoa, nunca automático. Os documentos ficam no
 // Acervo, sem dono, com o aviso de validade; os prazos dos guias marcados pra
-// ela saem junto, porque o id deles leva a pessoa. Vacina e saúde também saem:
+// ela saem junto, porque o id deles leva a pessoa. Vacina, saúde e a ficha de emergência dela também saem:
 // "Da família" não tem ficha.
 export async function apagarPessoa(id: string): Promise<void> {
   const db = await getDb();
@@ -186,6 +192,7 @@ export async function apagarPessoa(id: string): Promise<void> {
   await db.runAsync('DELETE FROM pendencias WHERE pessoa_id = ? AND origem_guia_id IS NOT NULL', [id]);
   await db.runAsync('UPDATE pendencias SET pessoa_id = NULL, atualizado_em = ? WHERE pessoa_id = ?', [agora, id]);
   await db.runAsync('DELETE FROM passos_feitos WHERE pessoa_id = ?', [id]);
+  await db.runAsync('DELETE FROM fichas_emergencia WHERE pessoa_id = ?', [id]);
   await db.runAsync('DELETE FROM arquivos WHERE no_id = ?', [id]);
   await db.runAsync("DELETE FROM nos WHERE id = ? AND tipo = 'pessoa'", [id]);
 }

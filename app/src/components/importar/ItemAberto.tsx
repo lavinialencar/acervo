@@ -10,7 +10,6 @@ import { Grupo, Linha } from '../Lista';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../PerguntaPorVez';
 import { QuadrosDeTipo } from '../QuadrosDeTipo';
 import { Miniatura } from './Miniatura';
-import { TIPOS_DOCUMENTO } from '../../db/documentos';
 import type { PessoaGuardada } from '../../db/pessoas';
 import { alerta } from '../../logic/alerta';
 import { TEXTO_DA_PERGUNTA_DOCUMENTO } from '../../logic/formularios';
@@ -18,6 +17,7 @@ import { ehFoto, juntosDe, nomeNaTela, oQueOlhar, porQueFora, porQueNao, princip
 import { DA_CASA, donoDe } from '../../logic/pessoas';
 import { abrirArquivo } from '../../logic/salvarArquivo';
 import { semViuva } from '../../logic/texto';
+import { tiposPraEscolher } from '../../logic/tiposDeDocumento';
 import {
   abrir,
   continuar,
@@ -153,7 +153,7 @@ export function ItemAberto({
 
   function campo(p: Pergunta) {
     if (p === 'tipo') {
-      return <QuadrosDeTipo tipos={TIPOS_DOCUMENTO} valor={rascunho.tipo} aoEscolher={(tipo) => mudar({ tipo })} />;
+      return <QuadrosDeTipo tipos={tiposPraEscolher(pessoas, null, rascunho.tipo).tipos} valor={rascunho.tipo} aoEscolher={(tipo) => mudar({ tipo })} />;
     }
     if (p === 'dono') {
       return (

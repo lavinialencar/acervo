@@ -217,6 +217,25 @@ describe('ficha de emergência', () => {
   });
 });
 
+describe('ficha de emergência de cada pessoa', () => {
+  it('cada pessoa tem a sua, e a do aparelho não muda', async () => {
+    await db.salvarFichaEmergencia(true, { nome: 'Ana' });
+    await db.salvarFichaDaPessoa('p1', { nome: 'Bia' });
+    await db.salvarFichaDaPessoa('p2', { nome: 'Caio' });
+    await db.salvarFichaDaPessoa('p1', { nome: 'Bia Lima' });
+    expect(JSON.parse((await db.lerFichaDaPessoa('p1'))!.dados)).toEqual({ nome: 'Bia Lima' });
+    expect(JSON.parse((await db.lerFichaDaPessoa('p2'))!.dados)).toEqual({ nome: 'Caio' });
+    expect(JSON.parse((await db.lerFichaEmergencia())!.dados)).toEqual({ nome: 'Ana' });
+    expect(await db.lerFichaDaPessoa('p3')).toBeNull();
+  });
+
+  it('apagar todos os dados leva as fichas junto', async () => {
+    await db.salvarFichaDaPessoa('p1', { nome: 'Bia' });
+    await db.apagarTodosOsDados();
+    expect(await db.lerFichaDaPessoa('p1')).toBeNull();
+  });
+});
+
 describe('apagarTodosOsDados', () => {
   it('zera pendências e ficha de emergência', async () => {
     await db.criarPendencia(pendenciaDeTeste());

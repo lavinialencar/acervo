@@ -124,6 +124,22 @@ export function nomesDoFiltro(pessoas: { id: string; nome: string }[]): Map<stri
   return new Map(pessoas.map((p) => [p.id, vezes.get(curto(p.nome).toLowerCase())! > 1 ? p.nome : curto(p.nome)]));
 }
 
+export const primeiroNome = (nome: string): string => nomesDoFiltro([{ id: '', nome }]).get('')!;
+
+// De quem é a ficha de emergência (01/01/2027, parte 159): a de quem usa o aparelho vem primeiro,
+// com o nome do "Eu" quando ele existe, e depois cada pessoa viva. Bicho não tem, e com uma
+// pessoa só não há o que escolher.
+export const FICHA_DO_APARELHO = 'aparelho';
+export function opcoesDaFicha<P extends PessoaNaTela>(pessoas: P[]): { valor: string; rotulo: string; falado?: string; pessoa?: P }[] {
+  const gente = pessoas.filter((p) => p.perfil !== 'pet' && !p.falecimento);
+  const outros = gente.filter((p) => p.perfil !== 'titular');
+  if (outros.length === 0) return [];
+  const eu = gente.find((p) => p.perfil === 'titular');
+  const nomes = nomesDoFiltro(gente);
+  const opcao = (valor: string, p: P) => ({ valor, rotulo: nomes.get(p.id)!, falado: p.nome, pessoa: p });
+  return [eu ? opcao(FICHA_DO_APARELHO, eu) : { valor: FICHA_DO_APARELHO, rotulo: 'Eu' }, ...outros.map((p) => opcao(p.id, p))];
+}
+
 export function inicialDoNome(nome: string): string {
   return (Array.from(nome.trim())[0] ?? '').toUpperCase();
 }
@@ -253,7 +269,7 @@ export function pastasVazias(p: PessoaNaTela, hoje: Date = new Date()): PastaVaz
   const saude = [tem.get('saude'), tem.get('vacina')].flatMap((e) => e?.tipos ?? []);
   const daSaude = tem.has('saude') ? (tem.has('vacina') ? 'Plano, cartão do SUS, vacinas' : 'Plano ou cartão do SUS') : 'Carteira de vacinação';
   const pastas: (PastaVazia | null)[] = [
-    tem.has('rg-animal') ? { nome: 'Identidade', frase: 'RG Animal', tipos: ['RG Animal'] } : null,
+    tem.has('rg-animal') ? { nome: 'Identidade', frase: 'RG Animal e microchip', tipos: ['RG Animal', 'Comprovante do microchip'] } : null,
     tem.has('identidade')
       ? {
           nome: 'Identidade',
@@ -262,7 +278,15 @@ export function pastasVazias(p: PessoaNaTela, hoje: Date = new Date()): PastaVaz
         }
       : null,
     tem.has('certidao') ? { nome: 'Registro civil', frase: tem.get('certidao')!.nome, tipos: tem.get('certidao')!.tipos } : null,
-    saude.length > 0 ? { nome: 'Saúde', frase: daSaude, tipos: saude } : null,
+    saude.length > 0
+      ? p.perfil === 'pet'
+        ? { nome: 'Saúde', frase: 'Vacinas, receitas e exames', tipos: [...saude, 'Receita ou exame do pet', 'Comprovante de castração'] }
+        : { nome: 'Saúde', frase: daSaude, tipos: saude }
+      : null,
+    // Só cão e gato têm certificado e passaporte de viagem (parte 160).
+    tem.has('rg-animal')
+      ? { nome: 'Viagem', frase: 'Atestado, CVI e passaporte', tipos: ['Atestado de saúde animal', 'Certificado Veterinário Internacional (CVI)', 'Passaporte de cão ou gato'] }
+      : null,
     tem.has('escola') ? { nome: 'Escola', frase: 'Matrícula, boletim, declaração', tipos: ['Documento da escola'] } : null,
   ];
   return pastas.filter((x): x is PastaVazia => x !== null);

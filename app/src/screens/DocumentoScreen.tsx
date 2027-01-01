@@ -14,7 +14,6 @@ import {
   removerArquivo,
   salvarDocumento,
   TAMANHO_MAXIMO_BYTES,
-  TIPOS_DOCUMENTO,
 } from '../db/documentos';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { CapaDoDocumento } from '../components/CapaDoDocumento';
@@ -34,6 +33,7 @@ import { ArquivoEscolhido, escolherArquivosDeDocumento, nomeDaFoto, podeTirarFot
 import { abrirArquivo } from '../logic/salvarArquivo';
 import { formatarTamanho, rotuloArquivo, validadeNoCartao } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
+import { donoDoTipo, tiposPraEscolher } from '../logic/tiposDeDocumento';
 import { familiaDoDocumento } from '../logic/familiaDocumento';
 import { ehLista } from '../logic/computador';
 import {
@@ -233,6 +233,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
         ...r,
         tipo: novo,
         nome: nomeSegue ? (novo !== 'Outro' ? novo : '') : r.nome,
+        dono: criando ? donoDoTipo(pessoas, novo, r.dono) : r.dono,
       };
     });
     setEstado(respondeu);
@@ -467,12 +468,13 @@ export function DocumentoScreen({ route, navigation }: Props) {
 
   function resposta(p: PerguntaDocumento) {
     if (p === 'tipo') {
+      const escolhiveis = tiposPraEscolher(pessoas, donoInicial ?? (criando ? null : resp.dono), resp.tipo, todosOsTipos);
       return (
         <QuadrosDeTipo
-          tipos={daPasta && !todosOsTipos ? daPasta : TIPOS_DOCUMENTO}
+          tipos={daPasta && !todosOsTipos ? daPasta : escolhiveis.tipos}
           valor={resp.tipo}
           aoEscolher={escolherTipo}
-          aoVerTodos={daPasta && !todosOsTipos ? () => setTodosOsTipos(true) : undefined}
+          aoVerTodos={(daPasta && !todosOsTipos) || escolhiveis.temMais ? () => setTodosOsTipos(true) : undefined}
         />
       );
     }

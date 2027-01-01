@@ -1920,6 +1920,34 @@ Ela: "esse celular tem que sair da aqui", "já nem combina com o estilo novo do 
 3. **Continua aberto:** qual dos três desenhos de 25/12 entra no topo e nas perguntas.
 4. **Regra:** o que ela recusou sai do ar no mesmo dia, mesmo sem o substituto pronto.
 
+## 01/01/2027, parte 159: uma ficha de emergência pra cada pessoa
+
+Ela pediu a lista inteira ("sim, faz todos").
+
+1. **Cada pessoa viva do Acervo pode ter a sua ficha.** A de quem usa o celular continua a mesma, na aba Ficha; quando há mais alguém cadastrado, pílulas em cima trocam de pessoa. O perfil também ganhou a linha "Ficha de emergência".
+2. **Pet não entra:** a ficha de saúde dele já cobre, e a carteirinha é feita pra socorro de gente.
+3. **Tela de bloqueio só pra dona do celular.** A ficha de outra pessoa nunca aparece ali.
+4. **Nenhuma ficha sai do aparelho,** a nova inclusive: nem na cópia, nem na sincronização paga. Apagar o perfil apaga a ficha dele. Consequência: quem troca de celular preenche de novo.
+
+## 01/01/2027, parte 160: os documentos do pet
+
+1. **Sete tipos novos:** atestado de saúde animal, Certificado Veterinário Internacional (CVI), passaporte de cão ou gato, comprovante do microchip, comprovante de castração, pedigree ou termo de adoção, e receita ou exame.
+2. **Quem não tem pet não vê nada disso:** a lista continua com os 18 de antes. No perfil do pet vêm só os dele, com "Ver todos os tipos". RG Animal, CVI e passaporte aparecem só pra cão e gato.
+3. **De onde vieram:** perguntas frequentes do Ministério da Agricultura sobre viagem com cães e gatos, lidas em 01/01/2027. O atestado é pedido na viagem dentro do país, o CVI a cada viagem pra fora, e o passaporte exige microchip e 90 dias de vida.
+4. **O app não calcula validade** de atestado nem de CVI: a pessoa põe a que está no papel.
+5. **Na leitura da foto,** o passaporte de cão e gato e o CVI são reconhecidos pelo nome oficial e só podem ser de um pet.
+
+## 01/01/2027, parte 161: as campanhas de vacinação
+
+Decididas em 21 e 22/12 (partes 114 e 120): vem ligado, a pessoa desliga no perfil, e antes da data oficial sai como previsto.
+
+1. **Três campanhas:** gripe, multivacinação e raiva. Entra quem está na idade em algum dia da campanha; a da raiva é de cão e gato. Quem morreu fica fora, e adulto fora das idades não vê a seção. Gestante e os outros grupos da gripe ficam sem aviso, porque o app não pergunta isso.
+2. **Onde aparece:** sempre na tela Vacinas do perfil; na Central, de 15 dias antes até o fim. No app de loja, um aviso às 9h do primeiro dia. Não é prazo: não entra na contagem nem no calendário.
+3. **Previsto diz a época, nunca o dia:** "Prevista pro fim de março. A de 2026 foi de 28/03 a 30/05." Quando a data do ano sair, entra uma linha em `JANELAS` (`app/src/logic/campanhas.ts`) e o app é publicado.
+4. **O estado é perguntado ali mesmo,** porque a data muda. Quem ainda não disse usa o de "Eu". A idade, a espécie e o estado não são mandados pra buscar campanha nenhuma: a conta é no aparelho.
+5. **Só data lida em fonte oficial, ou na Agência Brasil quando é ela que traz.** Da raiva, cinco: BA, AL, DF, RJ e MS. A data do RJ e a da multivacinação vêm da Agência Brasil; em Alagoas, não conferi se a campanha foi prorrogada. Pra 18 estados não achei data estadual de 2026, e a tela diz que a prefeitura informa. PR, RS, SC e SP não fazem, segundo o Ministério da Saúde. Gripe no Norte fica sem data: as fontes oficiais não batem (o Ministério fala em janeiro, o Acre em novembro).
+6. **Dose anotada desde o começo da campanha tira o aviso daquela pessoa.** O app não diz que ela está em dia.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.

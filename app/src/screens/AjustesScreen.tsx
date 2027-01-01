@@ -180,7 +180,7 @@ export function AjustesScreen() {
   function apagarConfirmando() {
     alerta(
       'Apagar todos os dados?',
-      'As pessoas e os pets, as pendências, os documentos, as vacinas, a ficha de saúde e a ficha de emergência somem deste aparelho. Não dá pra desfazer.',
+      'As pessoas e os pets, as pendências, os documentos, as vacinas, a ficha de saúde e as fichas de emergência somem deste aparelho. Não dá pra desfazer.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {

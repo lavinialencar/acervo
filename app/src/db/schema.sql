@@ -53,6 +53,15 @@ CREATE TABLE IF NOT EXISTS ficha_emergencia (
   atualizado_em TEXT NOT NULL
 );
 
+-- A ficha de emergencia de cada pessoa da familia (01/01/2027, parte 159). A de
+-- cima e a de quem usa o aparelho, a unica da tela de bloqueio. Nunca sincroniza
+-- nem entra na copia.
+CREATE TABLE IF NOT EXISTS fichas_emergencia (
+  pessoa_id TEXT PRIMARY KEY,
+  dados TEXT NOT NULL DEFAULT '{}',
+  atualizado_em TEXT NOT NULL
+);
+
 -- Config geral do app (tela de Ajustes, 25/11/2026): onboarding_visto, tema.
 -- Nunca dado pessoal, por isso fora do sync.
 CREATE TABLE IF NOT EXISTS config (

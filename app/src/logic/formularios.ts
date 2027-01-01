@@ -12,7 +12,7 @@ export type PerguntaDocumento = (typeof PERGUNTAS_DOCUMENTO)[number];
 
 // O número só é perguntado de cara no que se lê no balcão; nos outros, a pessoa
 // anota pela lista das respostas, se quiser.
-const TIPOS_COM_NUMERO = ['Carteirinha do plano de saúde', 'Cartão do SUS', 'RG Animal'];
+const TIPOS_COM_NUMERO = ['Carteirinha do plano de saúde', 'Cartão do SUS', 'RG Animal', 'Comprovante do microchip'];
 
 // "De quem é" só existe quando há alguém cadastrado: sem ninguém, seria uma
 // pergunta de uma resposta só.
@@ -113,6 +113,20 @@ export const CAMPOS_FICHA: CampoFicha[] = [
     pergunta: 'Qual é o telefone dessa pessoa?',
   },
 ];
+
+// A mesma pergunta sobre outra pessoa da família (parte 159), com o primeiro nome dela. As do
+// contato não mudam: quem responde sabe de quem é a ficha.
+const SOBRE_OUTRA_PESSOA: Record<string, (nome: string) => string> = {
+  nome: (n) => `Qual é o nome completo de ${n}?`,
+  tipoSanguineo: (n) => `Qual é o tipo sanguíneo de ${n}?`,
+  alergias: (n) => `${n} tem alguma alergia?`,
+  condicoes: (n) => `${n} tem alguma condição de saúde importante?`,
+  medicamentos: (n) => `${n} toma algum remédio?`,
+};
+
+export function perguntaDaFicha(campo: CampoFicha, deQuem: string | null): string {
+  return (deQuem && SOBRE_OUTRA_PESSOA[campo.chave]?.(deQuem)) || campo.pergunta;
+}
 
 export const PERGUNTA_TELA_DE_BLOQUEIO = 'ativa';
 

@@ -22,6 +22,8 @@ import {
   fichaNaPrimeiraVez,
   nomeDoDocumento,
   perguntasDaFicha,
+  perguntaDaFicha,
+  CAMPOS_FICHA,
   perguntasDoDocumento,
   type PerguntaDocumento,
 } from './formularios';
@@ -177,6 +179,13 @@ describe('respostas do documento e da ficha', () => {
     expect(perguntasDaFicha(false)).toHaveLength(7);
     expect(perguntasDaFicha(true)).toHaveLength(8);
     expect(perguntasDaFicha(true)[7]).toBe('ativa');
+  });
+
+  it('a ficha de outra pessoa pergunta com o nome dela', () => {
+    const campo = (chave: string) => CAMPOS_FICHA.find((c) => c.chave === chave)!;
+    expect(perguntaDaFicha(campo('alergias'), 'Bia')).toBe('Bia tem alguma alergia?');
+    expect(perguntaDaFicha(campo('alergias'), null)).toBe(campo('alergias').pergunta);
+    expect(perguntaDaFicha(campo('contatoNome'), 'Bia')).toBe(campo('contatoNome').pergunta);
   });
 
   it('a ficha só abre nas perguntas quando nunca foi salva', () => {
