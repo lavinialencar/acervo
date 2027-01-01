@@ -10,10 +10,12 @@
 // cada lei e diz "pelas regras, sim", nunca "tem direito": quem decide é o órgão.
 import Base from "../layouts/Base.astro";
 import Desenho from "../components/Desenho.astro";
+import Cena from "../components/Cena.astro";
+import ObjetoNoBloco from "../components/ObjetoNoBloco.astro";
 import Momentos from "../components/Momentos.astro";
 import CofreDireito from "../components/CofreDireito.astro";
-import { traco24 } from "../data/icones";
 import { dataBR } from "../data/tipos";
+import type { NomeTraco } from "../data/tracos";
 import { guias, guiaPorSlug } from "../guias";
 import { TENHO_DIREITO_COFRE } from "../data/config";
 import regras from "../lib/tenho-direito/regras.json";
@@ -82,52 +84,48 @@ const dados = [
     description: "Seis perguntas que comparam a renda e a situação da casa com as regras do Cadastro Único, do Bolsa Família, do BPC, da Tarifa Social de Energia e da isenção da CDE, com a lei de cada limite." },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
 ];
-const icAviso = `<path d="M12.1 3.2c4.9-.1 8.8 3.8 8.7 8.8-.1 4.9-4 8.7-8.9 8.7-4.8 0-8.7-3.9-8.6-8.8.1-4.8 4-8.6 8.8-8.7z"/><path d="M7.9 12.6c1 .9 2 2 2.8 3 1.8-2.6 3.6-4.9 5.5-7"/>`;
+
+// Cada pergunta tem uma cena no bloco azul e um desenho na fila de cima (01/01/2027, parte 162). A primeira cena vem no
+// HTML; as outras são arquivos (/cenas/nome.svg) que o script busca uma pergunta antes: juntas pesam uns 140 KB.
+const cenaDe: Record<string, string> = { renda_casa_centavos: "sentada", pessoas: "bicho", idade: "planta", deficiencia: "leitura", cadunico: "papelada", bpc_na_casa: "guardar" };
+const icoDe: Record<string, NomeTraco> = { renda_casa_centavos: "moedas", pessoas: "casa", idade: "calendario", deficiencia: "estetoscopio", cadunico: "documento", bpc_na_casa: "identidade" };
+const icoOpcao = (id: string, v: string): NomeTraco => (v === "nao_sei" ? "lupa" : v === "nao" || v === "false" ? "casa" : icoDe[id]);
+for (const p of perguntas) if (!cenaDe[p.id] || !icoDe[p.id]) throw new Error(`tenho-direito: falta a cena ou o desenho de ${p.id}`);
 
 const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia: "moedas", bpc: "estetoscopio", tarifa_social: "lampada", isencao_cde: "recibo" };
 ---
 <Base titulo="Tenho direito? Bolsa Família, BPC e Tarifa Social" descricao="Responda 6 perguntas e veja se a sua casa pode ter Bolsa Família, BPC e Tarifa Social de energia, com a lei de cada limite. A conta é feita no celular." caminho="/tenho-direito" dados={dados}>
-  <section class="miolo td-topo">
-    <div class="topo-txt">
-      <h1>Tenho direito?</h1>
-      <p>Responda 6 perguntas e veja, pelas regras da lei, se a sua casa pode ter <b>Bolsa Família, BPC, Tarifa Social de energia</b> e o Cadastro Único. Cada limite vem com a lei de onde saiu. A conta é feita no seu celular.</p>
-      <div class="topo-acao">
-        <a class="botao principal grande" href="#perguntas">Responder as 6 perguntas</a>
-        <a class="botao grande" href="#regras">Ver as regras</a>
+  {/* O topo já é a primeira pergunta (01/01/2027, DECISOES.md parte 162; três desenhos de 25/12 que ela aprovou juntos):
+      um bloco azul com o título e a pessoa de um lado e a caixa branca com a pergunta do outro. Com script, uma pergunta
+      por vez (padrão do GOV.UK, parte 103), com a fila de desenhos e "Pergunta 2 de 6" em cima. Depois do resultado, a
+      caixa vira o resumo das respostas e o bloco fica claro: o azul passa pro resultado. Sem script, as 6 em lista.
+      O script miúdo liga o modo de uma por vez antes da primeira pintura; se o script da página não chegar em 6 s, a
+      lista inteira volta. */}
+  <section class="miolo td-topo" id="perguntas" aria-labelledby="td-t">
+    <script is:inline>(function(h){h.classList.add("td-js");setTimeout(function(){window.tenhoDireito||h.classList.remove("td-js")},6000)})(document.documentElement)</script>
+    <div class="td-bloco" id="td-bloco">
+      <div class="tb-txt">
+        <h1 id="td-t">Tenho direito?</h1>
+        <p>Responda 6 perguntas e veja, pelas regras da lei, se a sua casa pode ter <b>Bolsa Família, BPC, Tarifa Social de energia</b> e o Cadastro Único.</p>
       </div>
-      {TENHO_DIREITO_COFRE && <p class="td-volta" id="td-volta" hidden>Já guardou um resultado? <a href="#cofre" id="td-ver-guardado">Ver o resultado guardado</a></p>}
-    </div>
-  </section>
-
-  <section class="miolo passos" aria-labelledby="passos-t">
-    <h2 id="passos-t">Como funciona</h2>
-    <ol class="trilho-passos" role="list">
-      <li><span class="marcador" aria-hidden="true">1</span><h3>Responda 6 perguntas</h3><p>A renda da casa, quantas pessoas moram nela, a sua idade e três de sim ou não. Leva uns 2 minutos.</p></li>
-      <li><span class="marcador" aria-hidden="true">2</span><h3>A conta é feita no celular</h3><p>As respostas são comparadas com o limite de cada lei <b>no seu aparelho</b>, com o salário mínimo de 2027.</p></li>
-      <li><span class="marcador" aria-hidden="true">3</span><h3>Veja a regra e a lei</h3><p>Cada benefício diz sim, talvez ou não, com o motivo, a lei de onde o limite saiu e o guia que explica como pedir.</p></li>
-    </ol>
-  </section>
-
-  {/* As perguntas (21/12/2026, DECISOES.md parte 103, pelo padrão de pergunta por página do GOV.UK): uma caixa só, numa
-      coluna estreita no centro, sem cartão dentro de cartão. Com script, uma pergunta por vez: "Voltar" no alto, a conta
-      "Pergunta 2 de 6" em texto e a linha reta que anda até a pergunta da vez, com o ponto azul na ponta. A resposta vem
-      em linhas largas, uma embaixo da outra, e "Continuar" fica logo embaixo dela. Depois do resultado, a caixa vira o
-      resumo das respostas, cada uma com "Mudar". Sem script, as 6 aparecem em lista. */}
-  <section class="miolo td-perg" aria-labelledby="perg-t" id="perguntas">
-    <div class="pg-lado">
-      <h2 id="perg-t">As 6 perguntas</h2>
-      <p class="pg-intro">Na dúvida, responda o mais perto do que é. Depois do resultado, dá pra mudar qualquer resposta.</p>
-    </div>
+      <div class="tb-cena" aria-hidden="true">
+        {perguntas.map((p, i) => (i === 0
+          ? <span class="cn na-vez"><Cena nome={cenaDe[p.id] as never} cor="var(--amarelo)" /></span>
+          : <span class="cn"><img data-src={`/cenas/${cenaDe[p.id]}.svg`} alt="" decoding="async" /></span>))}
+      </div>
     <div class="pg-caixa">
-      <div class="pg-topo" hidden>
-        <button class="lk pg-volta" type="button" id="pg-volta">Voltar</button>
-        <p class="pg-conta num" id="pg-conta" aria-live="polite"></p>
+      <h2 class="vis">As 6 perguntas</h2>
+      <div class="pg-topo">
+        <div class="pg-fila" aria-hidden="true">
+          {perguntas.map((p, i) => <span class:list={["pf", i === 0 && "vez"]}><ObjetoNoBloco nome={icoDe[p.id]} /></span>)}
+        </div>
+        <button class="lk pg-volta" type="button" id="pg-volta" hidden>Voltar</button>
+        <p class="pg-conta num" id="pg-conta" aria-live="polite">Pergunta 1 de {perguntas.length}</p>
       </div>
-      <div class="pg-linha" aria-hidden="true" hidden><i class="pg-feito"></i><i class="pg-no"></i></div>
       <form id="td-form" novalidate>
         <ol class="pg-lista" role="list">
           {perguntas.map((p, i) => (
-            <li class="pg" role="group" aria-labelledby={`pg-${p.id}`} data-tipo={p.tipo} data-min={p.min} data-max={p.max}>
+            <li class:list={["pg", i === 0 && "atual"]} role="group" aria-labelledby={`pg-${p.id}`} data-tipo={p.tipo} data-min={p.min} data-max={p.max}>
               <span class="marcador" aria-hidden="true">{i + 1}</span>
               <div class="pg-corpo">
                 <h3 id={`pg-${p.id}`}>{p.tipo === "dinheiro" || p.tipo === "inteiro" ? <label for={`c-${p.id}`}>{p.texto}</label> : p.texto}</h3>
@@ -135,19 +133,30 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
                 {p.tipo === "dinheiro" && (
                   <div class="campo dinheiro"><span aria-hidden="true">R$</span><input id={`c-${p.id}`} name={p.id} inputmode="decimal" autocomplete="off" placeholder="0,00" required /></div>
                 )}
+                {p.id === "pessoas" && (
+                  <div class="qts">
+                    {[1, 2, 3, 4, 5, 6].map((n) => (
+                      <button class="qt" type="button" data-n={n} aria-pressed="false">
+                        <span class="qt-b" aria-hidden="true">{Array.from({ length: n }, () => <i />)}</span>
+                        {n < 6 ? <span class="qt-n num">{n}<span class="vis">{n === 1 ? " pessoa" : " pessoas"}</span></span> : <span class="qt-n num"><span aria-hidden="true">6+</span><span class="vis">6 pessoas ou mais</span></span>}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {p.tipo === "inteiro" && p.id === "pessoas" && (
-                  <div class="contador">
+                  <div class="contador" id="pg-contador">
                     <button class="ct menos" type="button" data-passo="-1" aria-controls={`c-${p.id}`} aria-label="Uma pessoa a menos"></button>
                     <div class="campo curto"><input id={`c-${p.id}`} name={p.id} type="number" inputmode="numeric" min={p.min} max={p.max} required /><span aria-hidden="true">{sufixo[p.id]}</span></div>
                     <button class="ct mais-um" type="button" data-passo="1" aria-controls={`c-${p.id}`} aria-label="Uma pessoa a mais"></button>
                   </div>
                 )}
+                {p.id === "pessoas" && <p class="pg-pp num" id="pg-pp" aria-live="polite">A renda da casa é dividida por esse número.</p>}
                 {p.tipo === "inteiro" && p.id !== "pessoas" && (
                   <div class="campo curto"><input id={`c-${p.id}`} name={p.id} type="number" inputmode="numeric" min={p.min} max={p.max} required /><span aria-hidden="true">{sufixo[p.id] ?? ""}</span></div>
                 )}
                 {(p.tipo === "sim_nao" || p.tipo === "opcao") && (
                   <div class="opcoes">
-                    {opcoes(p).map((v) => <label class="op"><input type="radio" name={p.id} value={v} required /><span class="op-bola" aria-hidden="true"></span><span class="op-t">{rotuloOpcao[v] ?? v}</span></label>)}
+                    {opcoes(p).map((v) => <label class:list={["op", v === "nao_sei" && "duvida"]}><input type="radio" name={p.id} value={v} required /><span class="op-t">{rotuloOpcao[v] ?? v}</span><ObjetoNoBloco nome={icoOpcao(p.id, v)} class="op-d" /></label>)}
                   </div>
                 )}
               </div>
@@ -156,7 +165,7 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
         </ol>
         <p class="td-erro" id="td-erro" role="alert" hidden></p>
         <div class="td-enviar">
-          <button class="botao principal grande pg-segue" type="button" id="pg-segue" hidden>Continuar</button>
+          <button class="botao principal grande pg-segue" type="button" id="pg-segue">Continuar</button>
           <button class="botao principal grande pg-ver" type="submit" id="pg-ver">Ver o resultado</button>
         </div>
       </form>
@@ -177,15 +186,29 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
         <p class="rs-nota">É a renda por pessoa que as leis comparam com o limite de cada benefício.</p>
       </div>
     </div>
+    </div>
+    <div class="tb-pe">
+      <p>A conta é feita no seu celular. As respostas não saem dele.</p>
+      <a href="#regras">Ver as regras de cada&nbsp;benefício</a>
+      {TENHO_DIREITO_COFRE && <p class="td-volta" id="td-volta" hidden>Já guardou um resultado? <a href="#cofre" id="td-ver-guardado">Ver o resultado guardado</a></p>}
+    </div>
   </section>
 
   <section class="miolo td-res" id="resultado" aria-labelledby="res-t" hidden>
     <h2 id="res-t" tabindex="-1">O que as regras dizem pra sua casa</h2>
-    <p class="res-resumo" id="res-resumo"></p>
     <p class="res-exemplo" id="res-exemplo" hidden>Respostas de exemplo: uma família de 4 pessoas com R$ 800 por mês. Pra usar as da sua casa, toque em "Mudar".</p>
-    <p class="faixa"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={traco24(icAviso)} /><span><b>Estimativa pelas regras da lei.</b> Quem decide é o órgão do benefício, olhando o cadastro da família.</span></p>
-    <ul class="grade-b" id="res-lista" role="list"></ul>
-    <a class="botao" href="#pg-resumo" id="res-mudar">Mudar as respostas</a>
+    <div class="rb-lider">
+      <div class="rb-txt">
+        <p class="rb-casa num" id="res-casa"></p>
+        <p class="rb-conta" id="res-resumo"></p>
+        <p class="rb-aviso"><b>Estimativa pelas regras da lei.</b> Quem decide é o órgão do benefício, olhando o cadastro da família.</p>
+      </div>
+      <img class="rb-cena" id="res-cena" alt="" aria-hidden="true" />
+    </div>
+    <div class="rb-grade">
+      <ul id="res-lista" role="list"></ul>
+      <a class="rb-mudar" href="#pg-resumo" id="res-mudar"><b>Mudar as respostas</b><span>Troque uma e veja o resultado de&nbsp;novo.</span><ObjetoNoBloco nome="lista" class="rb-d" /></a>
+    </div>
   </section>
 
   {TENHO_DIREITO_COFRE && <CofreDireito />}
@@ -231,7 +254,7 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
   {/* modelo do cartão de resultado: o script copia, preenche e põe na lista. O mesmo desenho do cartão das regras. */}
   <template id="modelo-cartao">
     <li class="cartao">
-      <div class="c-cab"><span class="r-ico" aria-hidden="true"></span><h3></h3><span class="selo"></span></div>
+      <div class="c-cab"><h3></h3><span class="selo"></span><span class="r-ico" aria-hidden="true"></span></div>
       <ul class="c-motivos" role="list"></ul>
       <div class="c-pe">
         <a class="onde"><span class="onde-t"></span></a>
@@ -243,54 +266,10 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
 
 <script>
   import { gsap } from "gsap";
-  import { podeAnimar, solta } from "../scripts/entrada";
   import { avaliar, validar, type Respostas, type Avaliacao } from "../lib/tenho-direito/motor";
   import regras from "../lib/tenho-direito/regras.json";
 
-  // A assinatura da marca (DESIGN.md seção 9), com as curvas do /app: a linha reta se desenha (power2.inOut) e o ponto
-  // azul pousa (back.out(2.6)). Animam o "Como funciona" e o trilho das perguntas. Texto nenhum some: só
-  // linhas e pontos (aria-hidden). Sem script, impresso ou com menos movimento, tudo aparece pronto.
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pousa = { y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2.6)" };
-
-  // Como funciona: a linha liga os 3 passos e cada marcador pousa quando ela chega nele. Toca uma vez, a 60% da tela.
-  const ol = document.querySelector<HTMLOListElement>(".trilho-passos");
-  if (ol && podeAnimar() && ol.getBoundingClientRect().bottom >= 0) {
-    const itens = [...ol.querySelectorAll<HTMLLIElement>(":scope > li")];
-    const marcas = itens.map((li) => li.querySelector<HTMLElement>(".marcador")!).filter(Boolean);
-    const largo = window.matchMedia("(min-width: 900px)").matches;
-    const curva = gsap.parseEase("power2.inOut");
-    const chega = (f: number) => { let a = 0, b = 1; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if (curva(m) < f) a = m; else b = m; } return (a + b) / 2; };
-    // Sem o celular do topo (01/01/2027), a seção já aparece ao abrir: toca na hora, sem deixar o lugar dos números vazio.
-    const jaNaTela = ol.getBoundingClientRect().top < window.innerHeight;
-    let feito = false;
-    const pronto = () => {
-      if (feito) return; feito = true;
-      ol.style.removeProperty("--x"); itens.forEach((li) => li.style.removeProperty("--y"));
-      gsap.set(marcas, { clearProps: "transform,opacity,visibility" });
-      io.disconnect(); window.removeEventListener("beforeprint", pronto);
-    };
-    ol.style.setProperty("--x", "0");
-    itens.forEach((li) => li.style.setProperty("--y", "0"));
-    gsap.set(marcas, { y: -10, scale: 0.6, autoAlpha: 0 });
-    const io = new IntersectionObserver((vistos) => {
-      const v = vistos[vistos.length - 1];
-      if (!v.isIntersecting) { if (v.boundingClientRect.bottom < 0) pronto(); return; }
-      if (v.boundingClientRect.top < 0) { pronto(); return; }
-      io.disconnect();
-      const tl = gsap.timeline({ onComplete: pronto });
-      if (largo) {
-        tl.to(ol, { "--x": 1, duration: 1.2, ease: "power2.inOut" }, 0);
-        marcas.forEach((m, i) => tl.to(m, pousa, i === 0 ? 0 : 1.2 * chega(i / (marcas.length - 1))));
-      } else {
-        tl.to(marcas[0], pousa, 0);
-        itens.slice(0, -1).forEach((li, i) => { tl.to(li, { "--y": 1, duration: 0.8, ease: "power2.inOut" }, i * 0.8); if (marcas[i + 1]) tl.to(marcas[i + 1], pousa, (i + 1) * 0.8); });
-      }
-    }, { rootMargin: jaNaTela ? "0px" : "0px 0px -40% 0px" });
-    io.observe(ol);
-    window.addEventListener("beforeprint", pronto);
-  }
-  solta(ol);
 
   // ---------- A conta, no aparelho ----------
   const form = document.getElementById("td-form") as HTMLFormElement;
@@ -348,6 +327,9 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     const n = limpo ? Number(limpo) : NaN;
     return Number.isFinite(n) ? Math.round(n * 100) : NaN;
   };
+  const real = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  // nas frases, sem os centavos quando são zero: "R$ 800"
+  const redondo = (c: number) => real(c).replace(/,00$/, "");
   const ler = (): Respostas => {
     const f = new FormData(form);
     return {
@@ -361,20 +343,17 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
   };
 
   // ---------- Uma pergunta por vez ----------
-  // Sem script, as 6 aparecem em lista e o botão "Ver o resultado" manda tudo de uma vez. Com script (21/12/2026,
-  // DECISOES.md parte 103), uma por vez, no padrão de pergunta por página do GOV.UK: "Voltar" no alto, a conta em texto
-  // e a linha reta que anda até a pergunta da vez, com o ponto azul pousando na ponta (a assinatura da marca, DESIGN.md
-  // seção 9). O texto não se mexe: a pergunta troca no lugar. Depois do resultado, a caixa vira o resumo das respostas;
-  // "Mudar" abre aquela pergunta e "Ver o resultado" volta direto pro resumo, sem passar pelas outras.
+  // Sem script, as 6 aparecem em lista. Com script (21/12/2026, DECISOES.md parte 103; bloco azul desde a parte 162), uma
+  // por vez: a fila de desenhos mostra onde a pessoa está, a cena do bloco muda junto e o texto não se mexe. Depois do
+  // resultado, a caixa vira o resumo das respostas; "Mudar" abre aquela pergunta e "Ver o resultado" volta direto pro resumo.
   const passos = [...form.querySelectorAll<HTMLLIElement>(".pg")];
   const conta = document.getElementById("pg-conta")!;
   const topo = document.querySelector<HTMLElement>(".pg-topo")!;
-  const linha = document.querySelector<HTMLElement>(".pg-linha")!;
-  const feito = linha.querySelector<HTMLElement>(".pg-feito")!;
-  const ponto = linha.querySelector<HTMLElement>(".pg-no")!;
+  const fila = [...document.querySelectorAll<HTMLElement>(".pf")];
+  const cenas = [...document.querySelectorAll<HTMLElement>(".cn")];
+  const bloco = document.getElementById("td-bloco")!;
   const volta = document.getElementById("pg-volta") as HTMLButtonElement;
   const segue = document.getElementById("pg-segue") as HTMLButtonElement;
-  const ver = document.getElementById("pg-ver") as HTMLButtonElement;
   const caixa = document.querySelector<HTMLElement>(".pg-caixa")!;
   const quadroResumo = document.getElementById("pg-resumo")!;
   let atual = 0;
@@ -385,8 +364,9 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     const li = passos[i];
     const tipo = li.dataset.tipo;
     if (tipo === "sim_nao" || tipo === "opcao") return li.querySelector("input:checked") ? null : "Escolha uma das respostas.";
-    const v = li.querySelector<HTMLInputElement>("input")!.value.trim();
-    if (!v) return tipo === "dinheiro" ? "Escreva a renda da casa em reais. Sem renda, escreva 0." : "Escreva um número.";
+    const campo = li.querySelector<HTMLInputElement>("input")!;
+    const v = campo.value.trim();
+    if (!v) return tipo === "dinheiro" ? "Escreva a renda da casa em reais. Sem renda, escreva 0." : campo.name === "pessoas" ? "Escolha quantas pessoas moram na casa." : "Escreva um número.";
     if (tipo === "dinheiro") return Number.isFinite(centavos(v)) ? null : "Escreva só números, como 1.200,00.";
     const n = Number(v), min = Number(li.dataset.min), max = Number(li.dataset.max);
     return Number.isInteger(n) && n >= min && n <= max ? null : `Escreva um número de ${min} a ${max}.`;
@@ -394,6 +374,9 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
   // O aviso fica ligado à pergunta que falta (21/12/2026): o campo ganha a borda âmbar, aria-invalid e aria-describedby,
   // e o foco volta pra ele. Nas de escolher, o grupo é descrito pelo aviso e o foco vai pra primeira resposta.
   // O aviso geral ("Confira os números") vem sem pergunta e não marca nenhum campo.
+  const naTela = (e: HTMLElement | null) => !!e && e.getClientRects().length > 0;
+  // onde a pergunta recebe o foco: a resposta marcada, a primeira resposta, o botão do número de pessoas ou o campo
+  const alvoDe = (li: HTMLElement) => li.querySelector<HTMLElement>("input:checked, .qt[aria-pressed=true]") ?? li.querySelector<HTMLElement>(".qt, input");
   const avisa = (msg: string | null, i?: number) => {
     erro.textContent = msg ?? "";
     erro.hidden = !msg;
@@ -402,24 +385,33 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     if (!msg || i == null) return;
     const li = passos[i];
     const campo = li.querySelector<HTMLInputElement>("input:not([type=radio])");
-    if (campo) {
+    if (campo && naTela(campo)) {
       campo.setAttribute("aria-invalid", "true");
       campo.setAttribute("aria-describedby", "td-erro");
       campo.closest(".campo")?.classList.add("com-erro");
       campo.focus({ preventScroll: true });
     } else {
       li.setAttribute("aria-describedby", "td-erro");
-      li.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+      alvoDe(li)?.focus({ preventScroll: true });
     }
   };
 
-  // a linha anda até a pergunta da vez (1 de 6 já mostra um pedaço) e o ponto pousa na ponta
-  function andaLinha(anima: boolean) {
-    const p = (atual + 1) / passos.length;
-    if (!anima || reduz) { gsap.set(feito, { scaleX: p }); gsap.set(ponto, { left: `${p * 100}%`, scale: 1 }); return; }
-    const tl = gsap.timeline({ defaults: { duration: 0.5, ease: "power2.inOut" } });
-    tl.to(feito, { scaleX: p }, 0).to(ponto, { left: `${p * 100}%` }, 0);
-    tl.fromTo(ponto, { scale: 0.6 }, { scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 0.4);
+  // A cena da pergunta: cada arquivo é buscado uma pergunta antes. A nova sobe 14 px e assenta; a de antes só some.
+  const busca = (k: number) => { const img = cenas[k]?.querySelector<HTMLImageElement>("img[data-src]"); if (img && !img.getAttribute("src")) img.src = img.dataset.src!; return img; };
+  let cenaVez = 0;
+  async function mudaCena(k: number) {
+    if (k === cenaVez) return;
+    cenaVez = k;
+    await busca(k)?.decode().catch(() => {});
+    if (k !== cenaVez) return;
+    gsap.killTweensOf(cenas);
+    cenas.forEach((c, j) => { c.classList.toggle("na-vez", j === k); gsap.set(c, { clearProps: "transform,opacity" }); });
+    if (!reduz) gsap.fromTo(cenas[k], { y: 14, autoAlpha: 0.2 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(1.8)", clearProps: "all" });
+  }
+  // a fila de desenhos: as respondidas em azul-claro, a da vez cheia, e ela pousa quando chega a vez
+  function andaFila(anima: boolean) {
+    fila.forEach((f, k) => { f.classList.toggle("feita", k < atual); f.classList.toggle("vez", k === atual); });
+    if (anima && !reduz) gsap.fromTo(fila[atual], { scale: 0.7 }, { scale: 1, duration: 0.45, ease: "back.out(2.6)", overwrite: true, clearProps: "transform" });
   }
 
   function ir(i: number, foco = true) {
@@ -428,16 +420,18 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     conta.textContent = `Pergunta ${atual + 1} de ${passos.length}`;
     volta.hidden = atual === 0 || doResumo;
     const fim = atual === passos.length - 1 || doResumo;
-    segue.hidden = fim;
-    ver.hidden = !fim;
+    form.classList.toggle("fim", fim);
+    bloco.classList.toggle("andando", atual > 0 || doResumo);
     avisa(null);
-    andaLinha(foco);
+    dividePessoas();
+    andaFila(foco);
+    void mudaCena(atual);
+    if (foco) busca(atual + 1);
     if (foco) {
-      const li = passos[atual];
-      const alvo = li.querySelector<HTMLInputElement>("input:checked") ?? li.querySelector<HTMLInputElement>("input");
-      alvo?.focus({ preventScroll: true });
+      alvoDe(passos[atual])?.focus({ preventScroll: true });
       // a caixa inteira na tela: no celular, a resposta e o "Continuar" não ficam escondidos embaixo
-      const r = caixa.getBoundingClientRect();
+      // e, quando o bloco inteiro cabe, ele vem com a pessoa e o título
+      const r = (bloco.offsetHeight + 24 <= innerHeight ? bloco : caixa).getBoundingClientRect();
       if (r.top < 0 || r.bottom > innerHeight) window.scrollTo({ top: scrollY + r.top - 16, behavior: reduz ? "auto" : "smooth" });
     }
   }
@@ -451,14 +445,11 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
   function modoResumo(sim: boolean) {
     form.hidden = sim;
     topo.hidden = sim;
-    linha.hidden = sim;
+    bloco.classList.toggle("respondido", sim);
     quadroResumo.hidden = !sim;
     caixa.classList.toggle("com-resumo", sim);
   }
 
-  form.classList.add("um-a-um");
-  topo.hidden = false;
-  linha.hidden = false;
   segue.addEventListener("click", avanca);
   volta.addEventListener("click", () => ir(atual - 1));
   // Tocar numa resposta de sim ou não já passa pra próxima, mas só com dedo ou mouse: quem anda pelas respostas com as
@@ -481,12 +472,37 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     const c = centavos(renda.value);
     if (renda.value.trim() && Number.isFinite(c)) renda.value = (c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   });
+  // Quantas pessoas: os seis cartões escrevem no campo de número, que continua valendo. No "6+", o menos e o mais
+  // aparecem pra pessoa dizer quantas são: a renda por pessoa usa o número exato, nunca 6 pra uma casa de 9.
+  const campoPessoas = document.getElementById("c-pessoas") as HTMLInputElement;
+  const contador = document.getElementById("pg-contador")!;
+  const cartoes = [...form.querySelectorAll<HTMLButtonElement>(".qt")];
+  function dividePessoas() {
+    const n = Number(campoPessoas.value), c = centavos(renda?.value ?? "");
+    const tem = campoPessoas.value.trim() !== "" && Number.isInteger(n) && n > 0;
+    cartoes.forEach((b) => b.setAttribute("aria-pressed", String(tem && Number(b.dataset.n) === Math.min(n, 6))));
+    if (tem && n > 5) contador.classList.add("aberto");
+    const pp = document.getElementById("pg-pp")!;
+    const frase = !tem || !Number.isFinite(c) ? "A renda da casa é dividida por esse número."
+      : n === 1 ? `${redondo(c)} por pessoa. É esse valor que as leis comparam.`
+      : `${redondo(c)} dividido por ${n}: ${redondo(Math.floor(c / n))} por pessoa. É esse valor que as leis comparam.`;
+    if (pp.textContent !== cola(frase)) pp.textContent = cola(frase);
+  }
+  cartoes.forEach((b) => b.addEventListener("click", () => {
+    const n = Number(b.dataset.n);
+    campoPessoas.value = String(n < 6 ? n : Math.max(6, Number(campoPessoas.value) || 6));
+    contador.classList.toggle("aberto", n === 6);
+    avisa(null);
+    dividePessoas();
+  }));
+  campoPessoas.addEventListener("input", dividePessoas);
   // o menos e o mais do número de pessoas: vazio vira o mínimo
   form.querySelectorAll<HTMLButtonElement>(".ct").forEach((b) => b.addEventListener("click", () => {
     const campo = document.getElementById(b.getAttribute("aria-controls")!) as HTMLInputElement;
     const min = Number(campo.min), max = Number(campo.max), v = Number(campo.value);
     campo.value = String(campo.value.trim() === "" || !Number.isFinite(v) ? min : Math.max(min, Math.min(max, Math.round(v) + Number(b.dataset.passo))));
     avisa(null);
+    dividePessoas();
   }));
   // tocar em qualquer ponto da caixa do campo (no "R$", no "pessoas", no vão) abre o teclado do campo
   form.querySelectorAll<HTMLElement>(".campo").forEach((c) => c.addEventListener("click", (ev) => {
@@ -494,7 +510,6 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
   }));
   ir(0, false);
 
-  const real = (c: number) => `R$ ${(c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   function preencheResumo(r: Respostas) {
     const simNao = (b: boolean) => (b ? "Sim" : "Não");
     const v: Record<string, string> = {
@@ -524,18 +539,16 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     avisa(null);
     const avaliacoes = avaliar(regras as never, r);
     mostrar(avaliacoes, lista);
-    // só o que não deu zero ("3 dizem sim e 2 dizem não", nunca "0 dizem talvez"); "benefício" vai na primeira parte
+    // só o que não deu zero: "Pelas regras, 3 sim e 2 não", nunca "0 talvez"
     const n = (x: string) => avaliacoes.filter((a) => a.resultado === x).length;
-    const partes = ([["sim", "sim"], ["talvez", "talvez"], ["nao", "não"]] as const)
-      .map(([k, palavra]) => [n(k), palavra] as const)
-      .filter(([q]) => q > 0)
-      .map(([q, palavra], i) => `${q}${NB}${i === 0 ? (q === 1 ? "benefício " : "benefícios ") : ""}${q === 1 ? "diz" : "dizem"} ${palavra}`);
-    const junta = partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e ${partes[partes.length - 1]}` : partes[0] ?? "";
-    resumo.textContent = cola(`Pelas regras, ${junta}.`);
+    const partes = ([["sim", "sim"], ["talvez", "talvez"], ["nao", "não"]] as const).filter(([k]) => n(k) > 0).map(([k, palavra]) => `${n(k)}${NB}${palavra}`);
+    resumo.textContent = `Pelas regras, ${partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e${NB}${partes[partes.length - 1]}` : partes[0] ?? ""}`;
+    document.getElementById("res-casa")!.textContent = cola(`${r.pessoas} ${r.pessoas === 1 ? "pessoa" : "pessoas"}, ${redondo(r.renda_casa_centavos)} por mês`);
+    // sem nenhum sim, a cena é a da pessoa sentada, não a do abraço no cachorro
+    (document.getElementById("res-cena") as HTMLImageElement).src = `/cenas/${n("sim") ? "bicho" : "sentada"}.svg`;
     preencheResumo(r);
     doResumo = false;
     modoResumo(true);
-    andaLinha(false);
     secao.hidden = false;
     if (!contou && !exemplo) {
       contou = true;
@@ -583,46 +596,40 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
 h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:1.08}
 .td-lead{font-size:18px;color:var(--tinta-2);margin:14px 0 0}
 
-/* topo: título, abertura e ação no centro. O celular desenhado, com três leis em volta, saiu em 01/01/2027 (parte 158,
-   "esse celular tem que sair") */
-.td-topo{padding-top:64px;padding-bottom:104px}
-.topo-txt{text-align:center}
-.topo-txt h1{font-size:clamp(44px,5.4vw,72px);letter-spacing:-.02em!important;line-height:1.02}
-.topo-txt > p{font-size:clamp(18px,1.6vw,20px);color:var(--tinta-2);margin:20px 0 0;line-height:1.5;text-wrap:balance}
-.topo-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:30px}
-/* a volta de quem já guardou (21/12/2026): uma linha discreta, pra não competir com os dois botões */
-.topo-txt > .td-volta{margin:20px 0 0;text-align:center;font-size:16px;color:var(--tinta-2)}
-.td-volta a{color:var(--no);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-.r-ico :global(svg){width:26px;height:26px}
-
-/* Como funciona: a trilha do /app, a linha reta do centro do 1 ao centro do 3 */
-.passos{margin-top:8px}
-.trilho-passos{--vao:28px;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao);position:relative}
-.trilho-passos::before{content:"";position:absolute;top:20px;left:calc((100% - 2 * var(--vao)) / 6);right:calc((100% - 2 * var(--vao)) / 6);height:2px;background:var(--tinta);transform:scaleX(var(--x,1));transform-origin:left center}
-.trilho-passos li{display:flex;flex-direction:column;align-items:center;text-align:center}
-.trilho-passos .marcador{margin-bottom:22px}
-.trilho-passos h3{font-size:21px;margin-bottom:8px}
-.trilho-passos p{margin:0;color:var(--tinta-2);line-height:1.55}
-
-/* As perguntas (21/12/2026, DECISOES.md parte 103). No computador, o título fica à esquerda e a caixa das perguntas
-   à direita, em dois terços, como a coluna do GOV.UK: a pergunta, a resposta e o "Continuar" ficam juntos, sem o vazio
-   de uma caixa de 1.000 px. Uma superfície só (a caixa fosca), sem cartão dentro dela. */
-.td-perg{margin-top:120px;scroll-margin-top:80px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 64px;align-items:start}
-.pg-lado{position:sticky;top:120px}
-.pg-lado h2{margin:0}
-.pg-intro{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--tinta-2)}
-.pg-caixa{background:var(--fosco);border-radius:var(--raio-bloco-cor);padding:36px 44px 40px;scroll-margin-top:96px}
+/* O topo (01/01/2027, parte 162): um bloco azul com o título e a pessoa à esquerda e a caixa branca da pergunta à direita.
+   É o único azul da tela; depois do resultado ele clareia e o azul passa pro bloco que abre o resultado. */
+.td-topo{padding-top:36px;scroll-margin-top:64px}
+.td-bloco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto minmax(0,1fr);column-gap:56px;min-height:600px;padding:52px 48px 0 52px;border-radius:var(--raio-bloco-cor);background:var(--no);color:#fff}
+.tb-txt h1{font-size:clamp(44px,5.2vw,68px);letter-spacing:-.03em!important;line-height:1.02;color:inherit}
+.tb-txt p{margin:18px 0 0;font-size:18.5px;line-height:1.5;text-wrap:pretty}
+.tb-cena{position:relative;grid-column:1;align-self:end;height:300px;margin-top:20px}
+.cn{position:absolute;inset:0;visibility:hidden}
+.cn.na-vez{visibility:visible}
+.cn :global(svg),.cn img{display:block;width:100%;height:100%;object-fit:contain;object-position:left bottom}
+.cn :global(svg){overflow:visible}
+.pg-caixa{grid-column:2;grid-row:1/3;align-self:center;margin-bottom:52px;background:var(--papel);color:var(--tinta);border-radius:24px;padding:28px 32px 32px;scroll-margin-top:84px}
 .pg-caixa [hidden]{display:none!important}
+.td-bloco.respondido{background:var(--bloco-claro);color:var(--tinta)}
+.tb-pe{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-top:18px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.tb-pe p{margin:0}
+.tb-pe a{display:inline-block;color:var(--no-escuro);font-weight:600;text-underline-offset:3px}
+.tb-pe > a{display:inline-block;padding:10px 0;margin:-10px 0;text-decoration:none}
+.tb-pe > a:hover{text-decoration:underline}
+.td-volta{flex-basis:100%}
 /* botão com cara de link: Voltar e Mudar */
 .lk{background:none;border:0;padding:12px 0;margin:-12px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
 .lk:hover{color:var(--tinta);text-decoration-thickness:2.5px}
 .lk:focus-visible{outline:3px solid var(--no);outline-offset:3px;border-radius:4px}
-/* o alto: Voltar à esquerda, a conta à direita, e a linha reta que anda com o ponto azul na ponta */
-.pg-topo{display:flex;align-items:center;gap:16px;min-height:24px}
-.pg-conta{margin:0 0 0 auto;font-size:15px;font-weight:600;color:var(--tinta-2)}
-.pg-linha{position:relative;height:2px;margin:16px 0 0;background:var(--bloco-ceu);border-radius:2px}
-.pg-feito{position:absolute;inset:0;background:var(--no);border-radius:2px;transform-origin:left center;transform:scaleX(0)}
-.pg-no{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--no)}
+/* o alto: a fila de desenhos, e embaixo Voltar à esquerda e a conta à direita */
+.pg-topo{display:none}
+:global(.td-js) .pg-topo{display:flex;flex-wrap:wrap;align-items:center;gap:18px 16px}
+.pg-fila{flex:0 0 100%;display:flex;gap:10px}
+.pf{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fosco)}
+.pf :global(svg){width:24px;height:24px}
+.pf.feita{background:var(--bloco-ceu)}
+.pf.vez{background:var(--no)}
+.pg-conta{margin:0;font-size:15px;font-weight:600;color:var(--tinta-2)}
+.pg-volta:not([hidden]) + .pg-conta{margin-left:auto}
 /* sem script: as 6 em lista, separadas por uma linha, com o número de cada uma */
 .pg-lista{list-style:none;margin:0;padding:0}
 .pg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid var(--linha)}
@@ -631,15 +638,15 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .pg h3{font-size:clamp(20px,1.9vw,23px);letter-spacing:-.015em!important;line-height:1.28;text-wrap:balance}
 .pg h3 label{cursor:pointer}
 .pg-ajuda{margin:8px 0 0;color:var(--tinta-2);font-size:16px;line-height:1.5}
-/* com script: só a pergunta da vez; a caixa abraça a resposta e o "Continuar" vem logo embaixo dela (com altura fixa,
-   as perguntas curtas ficavam com um vazio de 140 px antes do botão) */
-.um-a-um .pg-lista{margin-top:28px}
-.um-a-um .pg:not(.atual){display:none}
-.um-a-um .pg{display:block;padding:0;border:0}
-.um-a-um .pg .marcador{display:none}
-.um-a-um .pg h3{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.02em!important;line-height:1.22}
+:global(.td-js) .pg-lista{margin-top:14px}
+:global(.td-js) .pg:not(.atual){display:none}
+:global(.td-js) .pg{display:block;padding:0;border:0}
+:global(.td-js) .pg .marcador{display:none}
+:global(.td-js) .pg h3{font-size:clamp(22px,2.1vw,27px);letter-spacing:-.02em!important;line-height:1.2}
+.pg-segue{display:none}
+:global(.td-js) .pg-segue{display:inline-flex}
+:global(.td-js) form:not(.fim) .pg-ver,:global(.td-js) form.fim .pg-segue{display:none}
 .campo{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 24px;border:1px solid var(--contorno);border-radius:var(--raio-botao);background:var(--papel);cursor:text;transition:border-color .15s,box-shadow .15s}
-/* o halo do foco em no-claro-2: o no-claro quase sumia sobre a caixa fosca */
 .campo:focus-within{border-color:var(--no);box-shadow:0 0 0 4px var(--no-claro-2)}
 .campo.com-erro{border-color:var(--ambar-texto)}
 .campo.com-erro:focus-within{box-shadow:0 0 0 4px var(--ambar-claro)}
@@ -648,33 +655,43 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .campo input::placeholder{color:var(--fraco)}
 .campo input::-webkit-outer-spin-button,.campo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .campo input[type=number]{-moz-appearance:textfield}
-.dinheiro{max-width:340px}
 .curto{max-width:220px}
-/* pessoas: o menos e o mais dos dois lados do campo, desenhados com dois traços retos */
-.contador{display:flex;align-items:center;gap:10px;margin-top:22px}
+/* pessoas: seis cartões, cada um com as suas bolinhas; no "6+", o menos e o mais dos dois lados do campo */
+.qts{display:none}
+:global(.td-js) .qts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.qt{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:92px;padding:16px 8px 12px;border:2px solid transparent;border-radius:20px;background:var(--bloco-lilas-claro);font:inherit;color:var(--tinta);cursor:pointer;transition:background .15s,border-color .15s}
+.qt-b{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:44px}
+.qt-b i{width:12px;height:12px;border-radius:50%;background:var(--bloco-medio);transition:background .15s}
+.qt-n{font-weight:700;font-size:18px;line-height:1.2}
+.qt.qt[aria-pressed=true]{background:var(--bloco-ceu);border-color:var(--no)}
+.qt[aria-pressed=true] .qt-b i{background:var(--no)}
+.qt:focus-visible{outline:3px solid var(--no);outline-offset:3px}
+.pg-pp{margin:16px 0 0;min-height:3em;font-size:15.5px;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
+.pg-pp{display:none}
+:global(.td-js) .pg-pp{display:block}
+.contador{display:flex;align-items:center;gap:10px;margin-top:16px}
+:global(.td-js) .contador:not(.aberto){display:none}
 .contador .campo{margin-top:0;flex:0 1 200px}
 .contador .ct{display:none}
-.um-a-um .contador .ct{display:block}
+:global(.td-js) .contador .ct{display:block}
 .ct{position:relative;flex:none;width:58px;height:58px;border:1px solid var(--contorno);border-radius:50%;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
 .ct:hover{border-color:var(--no);background:var(--no-claro)}
 .ct:focus-visible{outline:3px solid var(--no);outline-offset:3px}
 .ct::before,.ct.mais-um::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.4px;margin:-1.2px 0 0 -9px;background:var(--tinta);border-radius:2px}
 .ct.mais-um::after{transform:rotate(90deg)}
-/* as respostas de escolher: linhas largas, uma embaixo da outra, com a bolinha à esquerda (toque de 60 px) */
-.opcoes{display:flex;flex-direction:column;gap:10px;margin-top:22px;max-width:480px}
-.op{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 22px;border:1px solid var(--contorno);border-radius:30px;background:var(--papel);cursor:pointer;transition:border-color .15s,background .15s}
+/* as respostas de escolher: cartões largos, com a palavra à esquerda e um desenho à direita (toque de 76 px) */
+.opcoes{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.op{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding:10px 20px;border:2px solid transparent;border-radius:20px;background:var(--bloco-claro);cursor:pointer;transition:border-color .15s,background .15s}
+.op.duvida{background:var(--bloco-cinza)}
 .op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.op-bola{flex:none;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--tinta-2);border-radius:50%;background:var(--papel);transition:border-color .15s}
-.op-bola::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--no);transform:scale(0);transition:transform .15s}
-.op-t{font-weight:600;font-size:17px;line-height:1.3;color:var(--tinta)}
-.op:hover{border-color:var(--no)}
-.op:has(input:checked){border-color:var(--no);background:var(--no-claro)}
-.op input:checked ~ .op-bola{border-color:var(--no)}
-.op input:checked ~ .op-bola::after{transform:scale(1)}
-.op input:checked ~ .op-t{color:var(--no-escuro)}
+.op-t{font-family:var(--ft);font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1.3;color:var(--tinta)}
+.op :global(.op-d){flex:none;width:46px;height:46px}
+@media (hover:hover){.op:hover,.qt:hover{border-color:var(--bloco-medio)}}
+.op.op:has(input:checked){border-color:var(--no);background:var(--bloco-ceu)}
 .op:has(input:focus-visible){outline:3px solid var(--no);outline-offset:3px}
 .td-erro{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--ambar-claro);color:var(--ambar-texto);font-weight:600}
-.td-enviar{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+.td-enviar{margin-top:22px}
+.td-enviar .botao{width:100%;justify-content:center}
 /* depois do resultado, a caixa vira o resumo: cada resposta com "Mudar", e a renda por pessoa que as leis comparam */
 .rs-t{margin:0;font-size:clamp(22px,2.1vw,26px);letter-spacing:-.02em!important}
 .rs-lista{margin:20px 0 0;border-top:1px solid var(--linha)}
@@ -686,33 +703,43 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .rs-pp .rs-v{color:var(--no-escuro)}
 .rs-nota{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--tinta-2)}
 
-/* resultado e regras em grade de 2, como "Tudo o que o app faz"; o quinto cartão fica do tamanho dos outros, à esquerda
-   (21/12/2026: esticado na linha toda ele media 952 px contra 466 dos outros; regra do último item da grade) */
-.td-res{margin-top:96px;scroll-margin-top:96px}
+/* O resultado em blocos (01/01/2027, parte 162): o azul abre com a casa e a conta; embaixo, um bloco por benefício. A cor
+   diz o grupo (sim em bloco-ceu, talvez em bloco-claro, não em bloco-cinza) e a etiqueta branca diz por escrito. O sexto
+   bloco é "Mudar as respostas": fecha a grade e não deixa botão solto. */
+.td-res{margin-top:88px;scroll-margin-top:88px}
 .td-res h2:focus{outline:none}
-.res-resumo{margin:14px 0 0;font-size:19px;color:var(--tinta-2)}
-.res-exemplo{margin:10px 0 0;font-size:16px;color:var(--tinta-2);text-wrap:pretty}
-.faixa{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding:16px 22px;background:var(--fosco);border-radius:16px;font-size:16px;line-height:1.5;color:var(--tinta-2)}
-.faixa svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.res-exemplo{margin:12px 0 0;font-size:16px;color:var(--tinta-2);text-wrap:pretty}
+.rb-lider{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:28px;padding:0 48px 0 40px;border-radius:var(--raio-bloco-cor);background:var(--no);color:#fff}
+.rb-txt{align-self:center;padding:36px 0;max-width:600px}
+.rb-casa{margin:0;font-size:17px;font-weight:600}
+.rb-conta{margin:8px 0 0;font-family:var(--ft);font-weight:700;font-size:clamp(34px,4vw,52px);letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+.rb-aviso{margin:18px 0 0;font-size:16px;line-height:1.5;text-wrap:pretty}
+.rb-cena{flex:none;display:block;width:auto;height:260px;margin-top:28px}
+.rb-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.rb-grade > ul{display:contents;list-style:none}
+.rb-mudar{position:relative;display:flex;flex-direction:column;gap:8px;min-height:180px;padding:24px 24px 96px;border-radius:var(--raio-bloco-cor);background:var(--bloco-lilas-claro);color:var(--tinta);text-decoration:none;transition:background .15s}
+.rb-mudar:hover{background:var(--no-claro-2)}
+.rb-mudar b{font-family:var(--ft);font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.rb-mudar span{font-size:16px;line-height:1.5;color:var(--tinta-2)}
+.rb-mudar :global(.rb-d){position:absolute;right:20px;bottom:20px;width:60px;height:60px}
 .grade-b{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.td-res > .botao{margin-top:28px}
-:global(.cartao),.regra{display:flex;flex-direction:column;padding:28px 30px 24px;border:1px solid var(--linha);border-radius:22px;background:var(--papel);scroll-margin-top:96px}
-.regra{background:var(--fosco);border-color:transparent}
+:global(.cartao){display:flex;flex-direction:column;padding:24px;border-radius:var(--raio-bloco-cor);background:var(--bloco-claro);scroll-margin-top:96px}
+.regra{display:flex;flex-direction:column;padding:28px 30px 24px;border:1px solid transparent;border-radius:22px;background:var(--fosco);scroll-margin-top:96px}
 .regra:target{border-color:var(--no)}
-:global(.cartao.r-sim){border-color:#BfE3D2}
+:global(.cartao.r-sim){background:var(--bloco-ceu)}
+:global(.cartao.r-nao){background:var(--bloco-cinza)}
 :global(.cartao h3),.regra h3{font-size:clamp(20px,1.8vw,23px);letter-spacing:-.02em!important;line-height:1.2;margin:0}
 .regra > p{margin:10px 0 0;font-size:16.5px;line-height:1.6;color:var(--tinta-2)}
-/* cartão das regras (fosco): o desenho direto no cinza, à esquerda do nome, sem quadrado branco (regra das faixas fosco,
-   DESIGN.md seção 7). Cartão do resultado (papel): o desenho num quadro fosco, como em "Escolha o momento" */
+/* cartão das regras (fosco): o desenho direto no cinza, à esquerda do nome, sem quadrado branco (DESIGN.md seção 7) */
 .r-cab{display:flex;align-items:center;gap:14px}
 .regra .r-ico{flex:none;display:grid;place-items:center}
 .regra .r-ico :global(svg){width:32px;height:32px}
-:global(.cartao .r-ico){width:48px;height:48px;border-radius:14px;background:var(--fosco);border:1px solid var(--linha);display:grid;place-items:center}
-:global(.cartao .r-ico svg){width:28px;height:28px}
-:global(.c-cab){display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:6px;align-items:center}
-:global(.c-cab .r-ico){grid-row:1/3}
-:global(.c-cab .selo){justify-self:start}
-:global(.c-motivos){margin:16px 0 0;padding:0 0 0 20px;font-size:16.5px;line-height:1.6;color:var(--tinta-2);list-style:disc}
+:global(.cartao .r-ico svg){display:block;width:56px;height:56px}
+:global(.c-cab){display:grid;grid-template-columns:minmax(0,1fr) 56px;grid-template-rows:auto 1fr;column-gap:12px;row-gap:12px;align-items:start}
+:global(.c-cab .r-ico){grid-column:2;grid-row:1/3}
+:global(.c-cab .selo){justify-self:start;align-self:start;padding:5px 13px;border:0;background:#fff;color:var(--tinta);font-size:14px;font-weight:650;letter-spacing:0}
+:global(.c-motivos){margin:16px 0 0;padding:0 0 0 18px;font-size:16px;line-height:1.55;color:var(--tinta-2);list-style:disc}
+:global(.c-motivos:has(li:only-child)){padding:0;list-style:none}
 :global(.c-motivos li::marker){color:var(--no)}
 :global(.c-motivos li + li){margin-top:6px}
 /* o pé numa coluna: o guia em cima e "A regra e a lei" (ou a fonte) embaixo, igual em todo cartão, seja qual for o
@@ -721,6 +748,8 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 :global(.c-pe)::before{content:"";align-self:stretch;height:1px;background:var(--linha);margin-bottom:8px}
 :global(.c-pe .onde){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.4;color:var(--no-escuro);background:var(--no-claro);padding:9px 18px;border-radius:22px;text-decoration:none;transition:background .15s}
 .regra :global(.c-pe .onde){background:var(--no-claro-2)}
+:global(.cartao .c-pe .onde){background:#fff}
+:global(.cartao .c-pe)::before{background:rgba(21,23,28,.14)}
 :global(.c-pe .onde:hover){background:var(--no-claro-forte)}
 :global(.c-pe .fonte){margin:0;font-size:13.5px;line-height:1.5;color:var(--fraco)}
 :global(.c-pe .fonte a){color:var(--fraco);font-weight:600}
@@ -729,7 +758,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 /* área de toque de 45 px sem mudar o desenho do link */
 :global(.c-regra){display:inline-block;padding:11px 0;margin:-11px 0;font-size:14.5px;font-weight:600;color:var(--no-escuro)}
 
-.td-regras{margin-top:120px;scroll-margin-top:80px}
+.td-regras{margin-top:104px;scroll-margin-top:80px}
 .td-faq{margin-top:120px}
 .faq-lista{margin-top:28px;border-top:1px solid var(--linha)}
 .td-faq details{border-bottom:1px solid var(--linha)}
@@ -751,36 +780,58 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .fecho-acao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin-top:36px}
 
 @media (max-width:999px){
-  .td-perg{grid-template-columns:minmax(0,1fr)}
-  .pg-lado{position:static}
-  .pg-intro{display:none}
+  .td-bloco{column-gap:32px;padding:40px 32px 0 36px}
+  .pg-caixa{margin-bottom:40px;padding:24px 24px 26px}
+  .rb-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:819px){
+  /* uma coluna: a pessoa sentada na borda da caixa. Da segunda pergunta em diante o bloco encolhe, pra resposta e o
+     "Continuar" ficarem à vista */
+  .td-topo{padding-top:12px}
+  .td-bloco{display:block;min-height:0;padding:22px 12px 12px}
+  .tb-txt{padding:0 12px}
+  .tb-txt h1{font-size:clamp(36px,10.4vw,52px)}
+  .tb-txt p{margin-top:8px;font-size:17px;line-height:1.42}
+  .tb-cena{height:112px;margin-top:10px}
+  :global(.td-js) .pg-topo{gap:12px 16px}
+  :global(.td-js) .pg-lista{margin-top:10px}
+  .cn :global(svg),.cn img{object-position:center bottom}
+  .pg-caixa{margin:0;padding:16px 18px 18px;border-radius:20px}
+  .campo{margin-top:16px}
+  .td-enviar{margin-top:16px}
+  .andando .tb-txt p,.respondido .tb-txt p{display:none}
+  .andando .tb-txt h1,.respondido .tb-txt h1{font-size:28px}
+  .andando .tb-cena,.respondido .tb-cena{height:104px;margin-top:4px}
+}
+@media (max-width:819px) and (max-height:700px){
+  .td-bloco{padding-top:20px}
+  .tb-cena{height:84px;margin-top:8px}
+  .andando .tb-cena{height:72px}
 }
 @media (max-width:899px){
-  .td-topo{padding-top:36px;padding-bottom:72px}
-  .td-perg,.td-regras,.td-faq{margin-top:96px}
+  .td-regras,.td-faq{margin-top:96px}
   .td-fecho{margin-top:96px}
-  .trilho-passos{grid-template-columns:1fr;gap:0}
-  .trilho-passos::before{content:none}
-  .trilho-passos li{position:relative;display:block;text-align:left;padding:0 0 30px 66px}
-  .trilho-passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:21px;width:2px;height:100%;background:var(--tinta);transform:scaleY(var(--y,1));transform-origin:center top}
-  .trilho-passos .marcador{position:absolute;left:0;top:0;margin:0}
-  .trilho-passos h3{padding-top:8px}
   .grade-b{grid-template-columns:minmax(0,1fr);gap:14px}
-  .pg-caixa{padding:28px 22px 30px;border-radius:22px}
 }
 @media (max-width:640px){
   .pg{grid-template-columns:1fr;gap:12px}
   .pg .marcador{margin:0}
-  .pg-caixa{padding:24px 18px 26px}
-  /* quem chega pelo "Responder as 6 perguntas" vê a pergunta e o "Continuar" sem rolar, mesmo num celular de 640 px */
-  .td-perg{scroll-margin-top:0}
-  .dinheiro,.curto{max-width:none}
-  .opcoes{max-width:none}
-  .contador .campo{flex:1 1 auto}
-  .td-enviar .botao{flex:1 1 auto;justify-content:center}
+  .pg-topo .pg-fila{gap:6px}
+  .pf{width:38px;height:38px}
+  .pf :global(svg){width:21px;height:21px}
+  .curto{max-width:none}
+  .contador .campo{flex:1 1 0;min-width:0;padding:0 18px}
+  .op{min-height:68px;padding:8px 16px}
+  .qt{height:82px;padding:13px 6px 9px}
   .rs-l{grid-template-columns:minmax(0,1fr)}
-  :global(.cartao),.regra{padding:22px 20px 20px}
-  .faixa{align-items:flex-start;padding:14px 16px}
+  .tb-pe{display:block}
+  .tb-pe > a{margin:0}
+  .rb-lider{display:block;padding:0 20px}
+  .rb-txt{padding:26px 0 0}
+  .rb-cena{height:170px;margin:10px 0 0 auto}
+  .rb-grade{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+  :global(.cartao){padding:20px}
+  .regra{padding:22px 20px 20px}
   .td-faq details p{padding-right:4px}
   .fecho-cats :global(.grade-cats){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .fecho-cats :global(.cat){grid-template-columns:1fr;gap:8px;padding:12px;align-items:start;align-content:start}
@@ -788,12 +839,19 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
   .fecho-cats :global(.c-n){font-size:16px}
 }
 @media (max-width:499px){
-  .topo-acao .botao,.fecho-acao .botao{flex:1 1 auto;justify-content:center}
+  .fecho-acao .botao{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:359px){
+  .pg-topo .pg-fila{gap:5px}
+  .pf{width:33px;height:33px}
+  .contador{gap:6px}
+  .contador .ct{width:48px;height:48px}
+  .contador .campo{padding:0 14px;gap:6px}
+  .contador .campo span{font-size:16px}
 }
 @media print{
-  .td-perg,.td-res,.td-fecho{display:none}
-  .trilho-passos::before,.trilho-passos li::after{transform:none!important}
-  .trilho-passos .marcador{opacity:1!important;visibility:visible!important;transform:none!important}
+  .tb-cena,.pg-caixa,.td-res,.td-fecho{display:none}
+  .td-bloco{display:block;min-height:0;padding:0;background:none;color:var(--tinta)}
 }
-@media (prefers-reduced-motion:reduce){.mais,.op,.op-bola,.op-bola::after,.ct{transition:none}}
+@media (prefers-reduced-motion:reduce){.mais,.op,.qt,.qt-b i,.ct,.rb-mudar{transition:none}}
 </style>

@@ -1963,3 +1963,17 @@ Decididas em 21 e 22/12 (partes 114 e 120): vem ligado, a pessoa desliga no perf
 - **"Notas" no radar distante:** removido, não é mais dúvida (10/11/2026).
 - **Repositório GitHub:** já se chama `acervo`, renomeação feita.
 - **Sync cifrado de ponta a ponta:** sim, implementado e testado (12/11 decisão, 22-23/11 pagamento único + arquitetura, 24/11 código e teste de ponta a ponta).
+
+## 01/01/2027, parte 162: "Tenho direito?" com os três desenhos juntos
+
+Ela recebeu os três desenhos de 25/12 em imagem e aprovou os três ("faz", "sim", "sim"). Onde dois pediam coisas diferentes pro mesmo lugar, ficou o primeiro.
+
+1. **Topo (desenho 1):** um bloco azul com o título e uma pessoa de um lado e a primeira pergunta já na caixa branca do outro. Quem chega responde sem rolar. A cena muda a cada pergunta: seis cenas da coleção, uma por pergunta.
+2. **Respostas (desenho 3):** cartões grandes. Pessoas da casa em seis cartões com bolinhas; o "6+" abre o menos e o mais, porque a renda por pessoa usa o número exato. Sim, Não e Não sei em cartões largos com desenho. A fila de seis desenhos no alto mostra onde a pessoa está, no lugar da linha com o ponto.
+3. **Resultado (desenho 2):** abre com um bloco azul que diz "Pelas regras, 3 sim e 2 não" e, embaixo, um bloco por benefício com o motivo, o guia e a lei. Sim em `bloco-ceu`, talvez em `bloco-claro`, não em `bloco-cinza`, e a etiqueta branca sempre diz por escrito. O sexto bloco é "Mudar as respostas": o botão solto saiu.
+4. **Um azul por vez:** com o resultado na tela, o bloco do topo clareia e vira "Suas respostas".
+5. **A conta aparece na pergunta 2:** "R$ 800 dividido por 4: R$ 200 por pessoa. É esse valor que as leis comparam."
+6. **Saiu o "Como funciona" em 1, 2 e 3.** O topo já é o passo 1, e ela recusou esse formato na página do app (parte 148). O que ele dizia de único ("a conta é feita no seu celular, as respostas não saem dele") ficou embaixo do bloco.
+7. **Ficou de fora:** o resultado de exemplo no topo (desenho 2) e o topo com botão e adesivo (desenho 3), porque a pergunta ocupa o lugar. O exemplo continua em `/tenho-direito?exemplo`.
+8. **Não mudou:** as perguntas, as regras, a conta, o cofre e o que sai do aparelho. Sem script, as seis perguntas aparecem em lista.
+9. **Peso:** só a primeira cena vem na página. As outras são arquivos (`/cenas/nome.svg`) e cada uma é buscada uma pergunta antes.
