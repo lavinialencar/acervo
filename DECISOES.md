@@ -2013,7 +2013,7 @@ Palavras da autora, com a foto do "IPVA 2027" na página inicial: "tem que deixa
 
 1. **O desenho:** papel branco em volta, contorno de pincel que engrossa e afina, amarelo por dentro e uma sombra curta. A borda é torta de propósito, e sempre a mesma: não muda a cada abertura.
 2. **Uma conta só** pro site e pro app (`app/src/logic/adesivo.ts`); no site a peça é `Adesivo.astro`, no app é `Adesivo`, em `Bloco.tsx`.
-3. **Onde:** "IPVA 2027" na página inicial, "novo" em O que mudou, "prazo da lei" na página do app, na Central de exemplo, na Central e no prazo aberto do app.
+3. **Onde:** "IPVA 2027" na página inicial, "novo" em O que mudou, "prazo da lei" na página do app, na Central de exemplo, na Central, no prazo aberto e no próximo passo do guia, no app.
 4. **Menor que o título do lado**, em toda largura.
 5. **O tipo do prazo continua reto** (parte 154). Os outros seguem tortos.
 6. **Não viram adesivo** as contagens brancas ("5 guias", "7 mudanças"): são a informação do bloco, e aparecem em todos. O adesivo é um por tela, e luto segue sem nenhum.
