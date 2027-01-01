@@ -18,6 +18,7 @@ export function Bloco({
   rotulo,
   aoTocar,
   aberto,
+  expandido,
   style,
   children,
 }: {
@@ -26,6 +27,8 @@ export function Bloco({
   aoTocar: () => void;
   // No computador, o item que está aberto à direita. Fora dele, indefinido.
   aberto?: boolean;
+  // Abre alguma coisa logo embaixo dele (os passos de instalar).
+  expandido?: boolean;
   style?: StyleProp<ViewStyle>;
   children: React.ReactNode;
 }) {
@@ -34,6 +37,7 @@ export function Bloco({
       accessibilityRole="button"
       accessibilityLabel={rotulo}
       {...marcaAberta(aberto)}
+      aria-expanded={expandido}
       style={({ pressed }) => [
         estilos.bloco,
         { backgroundColor: cor[fundo], borderColor: aberto ? cor.tinta : cor[fundo] },

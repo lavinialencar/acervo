@@ -2025,3 +2025,22 @@ Palavras da autora, com a foto do bloco "Todos os prazos": "esse calendario dimi
 1. **O calendário** foi de 104 px pra 88 px no computador. A folga até a etiqueta "409 prazos" foi de 7 px pra 21 px.
 2. **Os outros blocos foram medidos** em 24 larguras, de 320 a 1680 px, pela imagem da página. A sacola, o carro, o capim da Casa e a sombra de Documentos também encostavam, e diminuíram.
 3. **Regra:** entre a etiqueta branca e o desenho sobram pelo menos 12 px, em toda largura. Vale também com a letra reserva, que aparece na primeira visita e é mais larga.
+
+## 01/01/2027, parte 168: busca com desenho, cadernetas e perguntas que se respondem com um toque
+
+Leva 35 a 42 de antes e depois. Palavras da autora: "Todos entram", "o que o Acervo é podia ser uma linha única, e o que o Acervo não é também, um debaixo do outro", "onde precisar colocar frente e verso, coloca assim nesse estilinho".
+
+No site:
+
+1. **Busca (35):** antes de digitar, seis momentos em quadros com desenho; no resultado, o desenho do assunto ao lado do título. As setas andam na grade, e Enter com o campo vazio não sai da página. Os desenhos vêm num arquivo só, baixado quando a busca abre.
+2. **Os três motivos (36)** viram três blocos neutros, cada um com o botão dele no pé, em branco.
+3. **Um passo por dentro (37):** o passo aparece como está no guia, com marca-texto no que importa, e quatro notas numeradas embaixo. Saíram os fios.
+4. **Sobre o Acervo (38):** "O que o Acervo é" e "O que o Acervo não é" na linha inteira, um debaixo do outro; os outros quatro em duas colunas. Só o primeiro tem cor.
+
+No app:
+
+5. **De quem é? (39):** um quadro por pessoa, com o rosto e a idade, e a casa pra "Da família". Ao marcar um evento, tocar já leva pra data, e quem já tem data marcada aparece dito no quadro, antes do toque. "Outra pessoa" cadastra sem sair dali. No documento e na importação são os mesmos quadros, com "Continuar", porque ali um já vem escolhido.
+6. **Quando foi? (40):** os últimos sete dias numa fila. "Outra data" abre os três campos embaixo, e tocar num dia fecha. Onde a data é de meses atrás ou do futuro (validade da CNH, período de férias, última atualização do cadastro), a tela abre direto nos campos.
+7. **Caderneta aberta (41):** duas páginas lado a lado, com linhas e um + enquanto falta a foto. Vale na carteira de vacinação, no documento de duas faces (RG, CNH, título, cartão do SUS, carteirinha, carteira de trabalho, RG Animal) e na importação. O bloco tem a cor do documento. Da terceira foto em diante, outra caderneta embaixo.
+8. **Qual é a frente:** a página que a pessoa tocou; senão, o que o nome do arquivo diz ("rg-verso"); senão, a ordem. A foto em tela cheia diz qual das duas está aberta. A capa do documento continua mostrando o desenho, nunca a foto (parte 154).
+9. **Ajustes em blocos (42):** a cópia continua sendo o único bloco com cor. Instalar e a cópia da saúde ocupam a linha inteira, com a frase, porque a pessoa precisa saber o que acontece antes de tocar. Apagar fica sozinho no fim.

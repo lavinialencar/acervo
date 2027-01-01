@@ -24,6 +24,24 @@ export function camposDeData(d: Date): { dia: string; mes: string; ano: string }
   return { dia: doisDigitos(d.getDate()), mes: doisDigitos(d.getMonth() + 1), ano: String(d.getFullYear()) };
 }
 
+// A fila dos últimos dias (parte 168), do mais antigo até hoje.
+const NO_QUADRO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const POR_EXTENSO = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+export type DiaDaFila = { iso: string; dia: number; curto: string; extenso: string };
+export function ultimosDias(hoje: Date, quantos = 7): DiaDaFila[] {
+  return Array.from({ length: quantos }, (_, i) => {
+    const atras = quantos - 1 - i;
+    const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - atras);
+    const semana = POR_EXTENSO[d.getDay()];
+    return {
+      iso: isoDeData(d),
+      dia: d.getDate(),
+      curto: atras === 0 ? 'hoje' : NO_QUADRO[d.getDay()],
+      extenso: atras === 0 ? `Hoje, ${semana}` : atras === 1 ? `Ontem, ${semana}` : `${semana[0].toUpperCase()}${semana.slice(1)}`,
+    };
+  });
+}
+
 // Lê os três campos. Erro em frase curta, que diz o que arrumar.
 export function lerTresCampos(
   dia: string,

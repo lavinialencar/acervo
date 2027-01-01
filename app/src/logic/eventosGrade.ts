@@ -44,6 +44,12 @@ export function perguntaDaData(guia: Guia): string {
   return guia.perguntaData ?? DA_GRADE.get(guia.id)?.pergunta ?? 'Quando aconteceu?';
 }
 
+// A fila dos últimos sete dias só ajuda quando o evento acabou de acontecer. Validade, calendário que fechou e período
+// aquisitivo são datas de meses atrás ou do futuro: ali a tela já abre nos três campos.
+export function aconteceHaPouco(guia: Guia): boolean {
+  return !/validade|última atualização|calendário|período aquisitivo/.test(perguntaDaData(guia));
+}
+
 // "Dia 11 do bebê"; nos outros guias, "11 dias desde o evento".
 export function textoDoDia(guia: Guia, dias: number): string {
   const { rotuloDoDia, desde = 'o evento' } = DA_GRADE.get(guia.id) ?? {};

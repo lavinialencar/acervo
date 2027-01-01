@@ -41,7 +41,8 @@ export type RootStackParamList = {
   // é (sem id, perfil novo) e o registro do falecimento.
   Pessoas: undefined;
   Pessoa: { id: string };
-  PessoaDados: { id?: string };
+  // `voltar`: cadastro no meio de outra coisa (Marcar evento); salvar volta pra ela, e não abre o perfil (parte 168).
+  PessoaDados: { id?: string; voltar?: boolean };
   Falecimento: { id: string };
   // Vacina e saúde de um perfil (DECISOES parte 135). `id` é o do perfil; no
   // registro, o dele, e sem id é um novo.

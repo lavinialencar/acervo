@@ -1,48 +1,49 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { DataEmTresCampos } from '../components/DataEmTresCampos';
-import { Escolhas } from '../components/Escolhas';
+import { DiasDaSemana } from '../components/DiasDaSemana';
+import { QuadrosDePessoa } from '../components/QuadrosDePessoa';
 import { ArteDoAssunto } from '../components/ArteDoAssunto';
 import { FormularioEmCartao } from '../components/FormularioEmCartao';
-import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
+import { CabecalhoDaPergunta } from '../components/PerguntaPorVez';
 import { corDoTopo } from '../logic/cores';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { listarPendencias } from '../db';
-import { DA_CASA, donoDe, donosDoGuia, donoSugerido } from '../logic/pessoas';
+import { donoDe, donosDoGuia } from '../logic/pessoas';
 import { donosMarcados } from '../logic/passoFeito';
 import { useComputador } from '../navigation/PilhaDividida';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getGuia } from '../data/guias';
 import { NavegacaoAba, RootStackParamList } from '../navigation/types';
 import { contarPrazos, marcarEvento, prazosDoEvento, rotuloCriarPrazos } from '../logic/marcarEvento';
-import { camposDeData, lerTresCampos, textoNaPrevia } from '../logic/dataTresCampos';
-import { nomeDoEvento, perguntaDaData } from '../logic/eventosGrade';
+import { lerTresCampos, textoNaPrevia, ultimosDias } from '../logic/dataTresCampos';
+import { aconteceHaPouco, nomeDoEvento, perguntaDaData } from '../logic/eventosGrade';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { semViuva } from '../logic/texto';
-import { botaoNoComputador, botaoPrincipal, botaoPrincipalApertado, botaoPrincipalTexto, cor, corNoPrazo, fonte, raio } from '../theme/tokens';
+import { dataBr } from '../logic/validadeDocumento';
+import { botaoNeutro, botaoNeutroApertado, botaoNeutroTexto, botaoNoComputador, botaoPrincipal, botaoPrincipalApertado, botaoPrincipalTexto, cor, corNoPrazo, fonte, raio } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MarcarEvento'>;
-type Atalho = 'hoje' | 'ontem' | 'outro';
 
-// Marcar o que aconteceu (DESIGN.md seção 7, X2, tela final aprovada em
-// 01/12/2026): a pergunta da data, atalhos Hoje e Ontem, a data em três
-// campos com teclado de número, a prévia dos prazos que vão entrar e o botão
-// que diz o resultado ("Criar os 3 prazos"). O erro aparece junto do campo,
-// nunca numa janela do navegador (auditoria, P21 e P23).
+// Marcar o que aconteceu (DESIGN.md seção 7, X2). Desde 01/01/2027 (parte 168, propostas 39 e 40): de quem é, em quadros, e
+// tocar num deles já segue; depois a fila dos últimos sete dias, com "Outra data" abrindo os três campos, a prévia dos
+// prazos que vão entrar e o botão que diz o resultado ("Criar os 3 prazos"). O erro aparece junto do campo.
 export function MarcarEventoScreen({ route }: Props) {
   const guia = getGuia(route.params.guiaId);
   const navigation = useNavigation<NavegacaoAba>();
   const hoje = useMemo(() => new Date(), []);
-  const inicial = camposDeData(hoje);
-  const [dia, setDia] = useState(inicial.dia);
-  const [mes, setMes] = useState(inicial.mes);
-  const [ano, setAno] = useState(inicial.ano);
-  const [atalho, setAtalho] = useState<Atalho>('hoje');
+  const dias = useMemo(() => ultimosDias(hoje), [hoje]);
+  const [escolhido, setEscolhido] = useState(dias[dias.length - 1].iso);
+  const [dia, setDia] = useState('');
+  const [mes, setMes] = useState('');
+  const [ano, setAno] = useState(String(hoje.getFullYear()));
+  const temFila = guia ? aconteceHaPouco(guia) : false;
+  const [outraData, setOutraData] = useState(!temFila);
   const [salvando, setSalvando] = useState(false);
   const campoDia = useRef<React.ComponentRef<typeof TextInput>>(null);
   const computador = useComputador();
@@ -55,16 +56,15 @@ export function MarcarEventoScreen({ route }: Props) {
   // tela avisa.
   const [comData, setComData] = useState<(string | null)[]>([]);
   // Indefinido: falta escolher.
-  const [donoId, setDonoId] = useState<string | null | undefined>(donoFixo ?? null);
+  const [donoId, setDonoId] = useState<string | null | undefined>(donoFixo);
   const guiaId = route.params.guiaId;
   // Uma pergunta por vez: de quem é e, depois, a data. Sem ninguém cadastrado,
   // só a data, como antes.
   const [etapa, setEtapa] = useState<'lendo' | 'dono' | 'data'>(donoFixo === undefined ? 'lendo' : 'data');
-  const [faltouDono, setFaltouDono] = useState(false);
   useEffect(() => {
     let vivo = true;
-    setDonoId(donoFixo ?? null);
-    setFaltouDono(false);
+    setDonoId(donoFixo);
+    setOutraData(!temFila);
     Promise.all([listarPessoas(), listarPendencias({ incluirConcluidas: true })])
       .then(([gente, prazosDaqui]) => {
         if (!vivo) return;
@@ -72,7 +72,6 @@ export function MarcarEventoScreen({ route }: Props) {
         setPessoas(gente);
         setComData(marcados);
         const podem = donoFixo === undefined ? donosDoGuia(guiaId, gente) : [];
-        if (podem.length > 0) setDonoId(donoSugerido(podem, marcados));
         setEtapa(podem.length > 0 ? 'dono' : 'data');
       })
       .catch(() => {
@@ -82,7 +81,13 @@ export function MarcarEventoScreen({ route }: Props) {
     return () => {
       vivo = false;
     };
-  }, [guiaId, donoFixo]);
+  }, [guiaId, donoFixo, temFila]);
+  // Voltou de "Outra pessoa": quem acabou de ser cadastrado já aparece nos quadros.
+  useFocusEffect(
+    useCallback(() => {
+      listarPessoas().then(setPessoas, () => {});
+    }, [])
+  );
 
   useLayoutEffect(() => {
     if (guia) navigation.setOptions({ headerStyle: { backgroundColor: cor[corDoTopo(guia.id)] } });
@@ -99,35 +104,24 @@ export function MarcarEventoScreen({ route }: Props) {
   // Quando a data que conta não é o dia do evento (validade da CNH), ela pode
   // estar no futuro; nos outros guias, o evento já aconteceu.
   const podeSerFutura = guia.perguntaData != null;
-  const lida = lerTresCampos(dia, mes, ano, { podeSerFutura, hoje });
+  const lida = outraData ? lerTresCampos(dia, mes, ano, { podeSerFutura, hoje }) : { iso: escolhido };
   const prazos = lida.iso ? prazosDoEvento(guia, lida.iso, donoId ?? null) : [];
   const donos = donoFixo === undefined ? donosDoGuia(guia.id, pessoas) : [];
   const parado = !lida.iso || salvando;
   const nomeDoDono = donoDe(pessoas, donoId)?.nome;
+  const jaTem = donos.length > 0 && donoId !== undefined && comData.includes(donoId);
 
-  function usarAtalho(qual: Atalho) {
-    setAtalho(qual);
-    if (qual === 'outro') {
-      setDia('');
-      setMes('');
-      setAno(String(hoje.getFullYear()));
-      campoDia.current?.focus();
-      return;
-    }
-    const d = new Date(hoje);
-    if (qual === 'ontem') d.setDate(d.getDate() - 1);
-    const c = camposDeData(d);
-    setDia(c.dia);
-    setMes(c.mes);
-    setAno(c.ano);
+  function abrirCampos() {
+    setOutraData(true);
+    // O campo só existe depois que a tela troca a data por ele.
+    setTimeout(() => campoDia.current?.focus(), 50);
   }
 
   async function criar() {
     if (!lida.iso || salvando) return;
-    if (donoId === undefined) return;
     setSalvando(true);
     try {
-      await marcarEvento(guia!, lida.iso, donoId);
+      await marcarEvento(guia!, lida.iso, donoId ?? null);
       // Permissão de aviso só agora, quando acabou de nascer prazo com data.
       await pedirPermissaoAvisos();
       await atualizarAvisos();
@@ -141,7 +135,6 @@ export function MarcarEventoScreen({ route }: Props) {
   }
 
   const mudouCampo = (campo: 'dia' | 'mes' | 'ano', v: string) => {
-    setAtalho('outro');
     (campo === 'dia' ? setDia : campo === 'mes' ? setMes : setAno)(v);
   };
   const camposCheios = dia.length > 0 && mes.length > 0 && ano.length === 4;
@@ -161,23 +154,15 @@ export function MarcarEventoScreen({ route }: Props) {
         <FormularioEmCartao {...doTopo}>
           <CabecalhoDaPergunta pergunta="De quem é?" progresso={{ numero: 1, total: 2 }} />
           <Text style={estilos.subtitulo}>{semViuva('Os prazos entram no perfil de quem você escolher.')}</Text>
-          <Escolhas
-            rotulo="De quem é"
-            opcoes={[...donos.map((p) => ({ valor: p.id, rotulo: p.nome })), { valor: 'casa', rotulo: DA_CASA }]}
-            valor={donoId === undefined ? '' : (donoId ?? 'casa')}
-            aoEscolher={(v) => {
-              setDonoId(v === 'casa' ? null : v);
-              setFaltouDono(false);
+          <QuadrosDePessoa
+            pessoas={donos}
+            valor={donoId}
+            aoEscolher={(id) => {
+              setDonoId(id);
+              setEtapa('data');
             }}
-            />
-          {donoId !== undefined && comData.includes(donoId) ? (
-            <Text style={estilos.jaTemData}>{semViuva('Já tem data marcada. A nova entra no lugar dela.')}</Text>
-          ) : null}
-          <RodapeDaPergunta
-            rotulo="Continuar"
-            aviso={faltouDono ? 'Escolha uma das opções.' : null}
-            aoContinuar={() => (donoId === undefined ? setFaltouDono(true) : setEtapa('data'))}
-            computador={computador}
+            apoio={(id) => (comData.includes(id) ? 'já tem data' : undefined)}
+            aoCadastrar={() => navigation.navigate('PessoaDados', { voltar: true })}
           />
           <EspacoDaBarra />
         </FormularioEmCartao>
@@ -193,27 +178,41 @@ export function MarcarEventoScreen({ route }: Props) {
           {semViuva(nomeDoDono ? `É daqui que sai cada prazo de ${nomeDoDono}.` : 'É daqui que sai cada prazo.')}
         </Text>
 
-        <Escolhas
-          rotulo="O dia"
-          opcoes={[
-            { valor: 'hoje', rotulo: 'Hoje' },
-            { valor: 'ontem', rotulo: 'Ontem' },
-            { valor: 'outro', rotulo: 'Outro dia' },
-          ]}
-          valor={atalho}
-          aoEscolher={usarAtalho}
-        />
-
-        <DataEmTresCampos
-          style={estilos.data}
-          refDia={campoDia}
-          valores={{ dia, mes, ano }}
-          aoMudar={mudouCampo}
-          erro={camposCheios && lida.erro ? lida.erro : undefined}
-          campoErrado={lida.campo}
-          dica="Exemplo: 19 11 2026"
-          idDoErro="erro-data-evento"
-        />
+        {jaTem ? <Text style={estilos.jaTemData}>{semViuva('Já tem data marcada. A nova entra no lugar dela.')}</Text> : null}
+        {temFila ? (
+          <DiasDaSemana
+            dias={dias}
+            valor={outraData ? undefined : escolhido}
+            aoEscolher={(iso) => {
+              setEscolhido(iso);
+              setOutraData(false);
+            }}
+          />
+        ) : null}
+        {outraData ? (
+          // Com a fila em cima, tocar num dia dela volta atrás: não precisa de outro botão.
+          <View style={temFila && estilos.campos}>
+            <DataEmTresCampos
+              refDia={campoDia}
+              valores={{ dia, mes, ano }}
+              aoMudar={mudouCampo}
+              erro={camposCheios && lida.erro ? lida.erro : undefined}
+              campoErrado={lida.campo}
+              dica={`Exemplo: 19 11 ${hoje.getFullYear() - 1}`}
+              idDoErro="erro-data-evento"
+            />
+          </View>
+        ) : (
+          <View style={estilos.escolhida}>
+            <View style={estilos.escolhidaTextos} aria-live="polite">
+              <Text style={estilos.escolhidaSemana}>{dias.find((d) => d.iso === escolhido)?.extenso}</Text>
+              <Text style={estilos.escolhidaData}>{dataBr(escolhido)}</Text>
+            </View>
+            <Pressable accessibilityRole="button" style={({ pressed }) => [botaoNeutro, estilos.outraData, pressed && botaoNeutroApertado]} onPress={abrirCampos}>
+              <Text style={botaoNeutroTexto}>Outra data</Text>
+            </Pressable>
+          </View>
+        )}
 
         {prazos.length > 0 ? (
           <View style={estilos.previa}>
@@ -262,11 +261,16 @@ const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { flexGrow: 1 },
   subtitulo: { fontSize: 15, lineHeight: 21, color: cor.tinta2, fontFamily: fonte.regular, marginTop: -10, marginBottom: 16 },
-  data: { marginTop: 18 },
+  campos: { marginTop: 16 },
+  escolhida: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, maxWidth: 480, marginTop: 16 },
+  escolhidaTextos: { flexShrink: 1 },
+  escolhidaSemana: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.fraco },
+  escolhidaData: { fontSize: 24, lineHeight: 30, fontFamily: fonte.titulo, letterSpacing: -0.5, color: cor.tinta, fontVariant: ['tabular-nums'] },
+  outraData: { paddingHorizontal: 18 },
   erro: { fontSize: 13, color: cor.tinta, fontFamily: fonte.semiNegrito },
   volta: { minHeight: 48, justifyContent: 'center', alignSelf: 'center', paddingHorizontal: 12, marginTop: 4 },
   voltaTexto: { fontSize: 15, fontFamily: fonte.semiNegrito, color: cor.noEscuro },
-  jaTemData: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2, marginTop: 12 },
+  jaTemData: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.tinta2, marginTop: -6, marginBottom: 14 },
   previa: {
     borderRadius: raio.bloco,
     padding: 14,

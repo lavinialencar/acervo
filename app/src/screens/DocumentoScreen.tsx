@@ -20,8 +20,12 @@ import { CapaDoDocumento } from '../components/CapaDoDocumento';
 import { CartaoEmCriacao } from '../components/CartaoEmCriacao';
 import { ehFotoQueAbre, FotoEmTelaCheia } from '../components/FotoEmTelaCheia';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
+import { ehPdf, nomesNaCarteira, paginasDaCarteira, temDuasFaces, type Face } from '../logic/carteira';
+import { corDoDocumento } from '../logic/cores';
+import { MARGEM_DO_BLOCO, MARGEM_DO_TEXTO } from '../logic/blocos';
 import { DA_CASA, donoDe } from '../logic/pessoas';
-import { Escolhas } from '../components/Escolhas';
+import { Caderneta } from '../components/Caderneta';
+import { QuadrosDePessoa } from '../components/QuadrosDePessoa';
 import { QuadrosDeTipo } from '../components/QuadrosDeTipo';
 import { CampoData } from '../components/CampoData';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
@@ -250,15 +254,17 @@ export function DocumentoScreen({ route, navigation }: Props) {
     return !resp.observacao.trim();
   }
 
-  async function anexar(camera: boolean) {
+  async function anexar(camera: boolean, face?: Face) {
     try {
-      const { aceitos, aviso } = separarAceitos(await escolherArquivosDeDocumento({ camera }), MIMES_ACEITOS, TAMANHO_MAXIMO_BYTES);
+      const { aceitos, aviso } = separarAceitos(await escolherArquivosDeDocumento({ camera, soUmaFoto: Boolean(face) }), MIMES_ACEITOS, TAMANHO_MAXIMO_BYTES);
       if (aceitos.length > 0) {
         const agora = Date.now();
         setArquivos((lista) => {
           const nova = [...lista];
+          // Documento de duas faces: cada foto entra com o nome da página que ocupa.
+          const nomes = temDuasFaces(resp.tipo) ? nomesNaCarteira(lista, aceitos, face) : null;
           aceitos.forEach((a, i) => {
-            const nome = camera ? nomeDaFoto(nova.map((x) => x.nome), a.nome) : a.nome;
+            const nome = nomes ? nomes[i] : camera ? nomeDaFoto(nova.map((x) => x.nome), a.nome) : a.nome;
             nova.push({ ...a, nome, id: `novo-${agora}-${i}`, tamanho: a.bytes.length, novo: true });
           });
           return nova;
@@ -413,7 +419,9 @@ export function DocumentoScreen({ route, navigation }: Props) {
   }
 
   function respostas() {
-    const fotos = arquivosGuardados.filter(ehFotoQueAbre);
+    // Com frente e verso, a foto cheia segue a ordem da caderneta e diz qual é.
+    const duasFaces = temDuasFaces(guardadas.tipo) && arquivosGuardados.filter((a) => !ehPdf(a)).length > 1;
+    const fotos = (duasFaces ? paginasDaCarteira(arquivosGuardados).flatMap(({ nome, arquivo }) => (arquivo ? [{ ...arquivo, face: nome }] : [])) : arquivosGuardados).filter(ehFotoQueAbre);
     return (
       <>
         {fotos.length > 0 ? (
@@ -481,12 +489,11 @@ export function DocumentoScreen({ route, navigation }: Props) {
     }
     if (p === 'dono') {
       return (
-        <Escolhas
-          rotulo="De quem é"
-          opcoes={[...pessoas.map((x) => ({ valor: x.id, rotulo: x.nome })), { valor: 'casa', rotulo: DA_CASA }]}
-          valor={donoDe(pessoas, resp.dono)?.id ?? 'casa'}
-          aoEscolher={(v) => {
-            setResp((r) => ({ ...r, dono: v === 'casa' ? null : v }));
+        <QuadrosDePessoa
+          pessoas={pessoas}
+          valor={donoDe(pessoas, resp.dono)?.id ?? null}
+          aoEscolher={(dono) => {
+            setResp((r) => ({ ...r, dono }));
             setEstado(respondeu);
           }}
         />
@@ -538,6 +545,19 @@ export function DocumentoScreen({ route, navigation }: Props) {
     if (p === 'arquivo') {
       return (
         <>
+          {temDuasFaces(resp.tipo) && (arquivos.length === 0 || arquivos.some((a) => !ehPdf(a))) ? (
+            <Caderneta
+              fundo={corDoDocumento(resp.tipo)}
+              style={[estilos.caderneta, computador && campoNoComputador]}
+              paginas={paginasDaCarteira(arquivos).map(({ nome, face, arquivo }) => ({
+                chave: arquivo?.id ?? nome,
+                nome,
+                foto: !arquivo ? null : arquivo.novo ? { bytes: arquivo.bytes, mime: arquivo.mime } : arquivo.id,
+                rotulo: `${arquivo ? 'Abrir' : 'Escolher'} a foto: ${nome.toLowerCase()} do documento`,
+                aoTocar: () => (arquivo ? abrirAnexo(arquivo) : anexar(false, face)),
+              }))}
+            />
+          ) : null}
           {arquivos.map((a) => (
             <View key={a.id} style={estilos.arquivo}>
               <View style={estilos.arquivoTexto}>
@@ -561,7 +581,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
             {botaoDeAnexar(comCamera ? 'Escolher arquivo' : 'Anexar foto ou PDF', false)}
           </View>
           <Text style={estilos.ajuda}>
-            {semViuva('Pode ser mais de um, como a frente e o verso. Fica só neste aparelho: a sincronização não leva documentos.')}
+            {semViuva(`${temDuasFaces(resp.tipo) ? '' : 'Pode ser mais de um. '}Fica só neste aparelho: a sincronização não leva documentos.`)}
           </Text>
         </>
       );
@@ -692,6 +712,7 @@ const estilos = StyleSheet.create({
   // Lado a lado no celular; em tela muito estreita, um embaixo do outro.
   anexar: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   botaoAnexar: { flexGrow: 1, flexBasis: 140, paddingHorizontal: 12 },
+  caderneta: { marginHorizontal: MARGEM_DO_BLOCO - MARGEM_DO_TEXTO, marginBottom: 14 },
   arquivo: {
     flexDirection: 'row',
     alignItems: 'center',

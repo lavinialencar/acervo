@@ -180,7 +180,8 @@ export function PessoaDadosScreen({ route, navigation }: Props) {
       // A idade e a espécie decidem o aviso de campanha (parte 161).
       await atualizarAvisos();
       if (criando) {
-        navigation.replace('Pessoa', { id: novoId });
+        if (route.params?.voltar) navigation.goBack();
+        else navigation.replace('Pessoa', { id: novoId });
         return;
       }
       await carregar();

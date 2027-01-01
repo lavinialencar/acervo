@@ -19,7 +19,7 @@ const TEMPO_DO_COPIADO = 2500;
 
 // A foto do documento na tela inteira (01/01/2027, parte 156, escolha dela), pra ler e copiar
 // no balcão. Só abre com toque: a capa continua com o desenho. Foto deitada vira em pé pra
-// ocupar a tela do celular. Não diz "frente" nem "verso", que o Acervo não sabe qual é qual.
+// ocupar a tela do celular. Com frente e verso (parte 168), o alto diz qual das duas está na tela.
 export function FotoEmTelaCheia({
   visivel,
   nome,
@@ -30,7 +30,7 @@ export function FotoEmTelaCheia({
 }: {
   visivel: boolean;
   nome: string;
-  fotos: { id: string }[];
+  fotos: { id: string; face?: string }[];
   numero: string;
   // Documento com que se identifica alguém: a foto não substitui o papel.
   identifica: boolean;
@@ -43,7 +43,7 @@ export function FotoEmTelaCheia({
   );
 }
 
-function Dentro({ nome, fotos, numero, identifica, aoFechar }: { nome: string; fotos: { id: string }[]; numero: string; identifica: boolean; aoFechar: () => void }) {
+function Dentro({ nome, fotos, numero, identifica, aoFechar }: { nome: string; fotos: { id: string; face?: string }[]; numero: string; identifica: boolean; aoFechar: () => void }) {
   const margens = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const trilho = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -92,7 +92,7 @@ function Dentro({ nome, fotos, numero, identifica, aoFechar }: { nome: string; f
     <View style={[estilos.tela, { paddingTop: margens.top + 14, paddingBottom: margens.bottom + 18 }]}>
       <View style={estilos.alto}>
         <Text style={estilos.altoTexto} numberOfLines={2} accessibilityRole="header">
-          {fotos.length > 1 ? `${nome}, ${vez + 1} de ${fotos.length}` : nome}
+          {fotos.length > 1 ? `${nome}, ${fotos[vez].face?.toLowerCase() ?? `${vez + 1} de ${fotos.length}`}` : nome}
         </Text>
         <Pressable accessibilityRole="button" style={({ pressed }) => [estilos.botao, pressed && estilos.botaoApertado]} onPress={aoFechar}>
           <Text style={estilos.botaoTexto}>Fechar</Text>

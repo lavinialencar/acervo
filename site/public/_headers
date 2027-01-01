@@ -15,3 +15,6 @@
   X-Robots-Tag: noindex
 /busca.json
   X-Robots-Tag: noindex
+/busca-desenhos.svg
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

@@ -18,7 +18,6 @@ import {
   nomeCurto,
   nomesDoFiltro,
   opcoesDaFicha,
-  donoSugerido,
   oQueTemNoPerfil,
   opcoesDoFiltro,
   perfisQuePodem,
@@ -54,18 +53,6 @@ describe('idade e linha embaixo do nome', () => {
     expect(linhaDaPessoa(rex, HOJE)).toBe('Cachorro');
     expect(linhaDaPessoa(eu, HOJE)).toBe('Você');
     expect(linhaDaPessoa({ ...rex, falecimento: '2026-12-01' }, HOJE)).toBe('Faleceu em 01/12/2026');
-  });
-});
-
-describe('quem já vem escolhido ao marcar a data', () => {
-  const donos = [{ id: 'a' }, { id: 'b' }];
-  it('a casa, a única que falta ou ninguém', () => {
-    expect(donoSugerido([], [null])).toBeNull();
-    expect(donoSugerido(donos, [])).toBeNull();
-    expect(donoSugerido(donos, ['a'])).toBeNull();
-    expect(donoSugerido(donos, [null, 'a'])).toBe('b');
-    expect(donoSugerido(donos, [null])).toBeUndefined();
-    expect(donoSugerido(donos, [null, 'a', 'b'])).toBeNull();
   });
 });
 

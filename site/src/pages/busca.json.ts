@@ -4,8 +4,9 @@
 import type { APIRoute } from "astro";
 import { guias } from "../guias";
 import { camposDeBusca } from "../lib/textoBusca";
+import { icones } from "../data/icones";
 
 export const GET: APIRoute = () => {
-  const itens = guias.map((g) => ({ s: g.slug, ...camposDeBusca(g) }));
+  const itens = guias.map((g) => ({ s: g.slug, d: icones[g.tema].traco, ...camposDeBusca(g) }));
   return new Response(JSON.stringify(itens), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };

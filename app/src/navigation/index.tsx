@@ -108,6 +108,7 @@ function AbaCentral() {
       <PilhaCentral.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaCentral.Screen name="OQueAconteceu" component={OQueAconteceuScreen} />
       <PilhaCentral.Screen name="MarcarEvento" component={MarcarEventoScreen} />
+      <PilhaCentral.Screen name="PessoaDados" component={PessoaDadosScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
     </Navegador>
   );
 }
@@ -148,6 +149,7 @@ function AbaGuias() {
       <PilhaGuias.Screen name="GuiasInicio" component={GuiasScreen} options={semCabecalho} />
       <PilhaGuias.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaGuias.Screen name="MarcarEvento" component={MarcarEventoScreen} />
+      <PilhaGuias.Screen name="PessoaDados" component={PessoaDadosScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaGuias.Screen name="Documento" component={DocumentoScreen} />
     </Navegador>
   );

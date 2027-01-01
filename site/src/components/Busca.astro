@@ -2,9 +2,19 @@
 // Busca do site inteiro (pedido dela, 29/11/2026: "essa busca deveria estar em todo o site").
 // Botão no cabeçalho, atalho Ctrl/Cmd+K ou "/", e um painel com os resultados enquanto digita.
 // Sem JavaScript, o botão é um link pra lista de guias, que tem a mesma busca.
-import { guias } from "../guias";
+// Vazia, mostra seis momentos em quadros; com texto, cada guia vem com o desenho do assunto dele (proposta 35, escolha dela
+// em 01/01/2027, parte 168). Os desenhos moram em /busca-desenhos.svg e só entram quando o painel abre.
+import { guiaPorSlug } from "../guias";
 import Desenho from "./Desenho.astro";
-const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
+const momentos = [
+  { s: "bebe-nasceu-registro-e-documentos", t: "Bebê\u00a0nasceu", d: "sapatinho" },
+  { s: "o-que-fazer-quando-alguem-morre", t: "Alguém\u00a0morreu", d: "flor", luto: true },
+  { s: "golpe-do-pix-o-que-fazer", t: "Caí num\u00a0golpe", d: "alerta" },
+  { s: "como-recorrer-de-multa", t: "Recebi uma\u00a0multa", d: "carro" },
+  { s: "rescisao-o-que-receber-e-prazo", t: "Saí do\u00a0emprego", d: "maleta" },
+  { s: "perdi-meus-documentos", t: "Perdi os\u00a0documentos", d: "identidade" },
+];
+for (const m of momentos) if (!guiaPorSlug(m.s)) throw new Error(`Busca: o guia "${m.s}" não existe mais`);
 ---
 <a class="busca-abre" href="/guias" data-busca-abre aria-haspopup="dialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.1c3.6-.1 6.5 2.8 6.4 6.4 0 3.5-2.9 6.4-6.5 6.3-3.5 0-6.3-2.9-6.3-6.4.1-3.5 2.9-6.3 6.4-6.3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.4 15.5c1.5 1.4 2.9 2.9 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -21,9 +31,9 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
     {/* no celular não tem tecla Esc: lá o botão diz Fechar (21/12/2026) */}
     <button type="submit" class="busca-fecha" value="fechar" aria-label="Fechar a busca"><span class="so-tecla">Esc</span><span class="so-toque">Fechar</span></button>
   </form>
-  <p class="busca-titulo" data-busca-titulo>Os mais procurados</p>
-  <ul id="busca-lista" class="busca-lista" role="listbox" data-busca-lista>
-    {sugestoes.map((g, i) => <li role="option" id={`busca-op-${i}`}><a href={`/guias/${g.s}`}>{g.t}</a></li>)}
+  <p class="busca-titulo" data-busca-titulo>O que aconteceu?</p>
+  <ul id="busca-lista" class="busca-lista em-quadros" role="listbox" aria-label="Guias" data-busca-lista>
+    {momentos.map((m, i) => <li role="option" id={`busca-op-${i}`}><a class:list={["bq", m.luto && "bq-luto"]} href={`/guias/${m.s}`}><strong>{m.t}</strong><svg aria-hidden="true" focusable="false"><use data-d={m.d} /></svg></a></li>)}
   </ul>
   <div class="busca-vazio" data-busca-vazio hidden>
     <span class="bv-ds" aria-hidden="true"><Desenho nome="lupa" /></span>
@@ -33,7 +43,8 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 </dialog>
 <script>
   import { preparar, buscarComTotal, linkDaLista } from "../lib/busca.js";
-  type Item = { s: string; t: string; c: string; r: string; k: string };
+  type Item = { s: string; d: string; t: string; c: string; r: string; k: string };
+  const DESENHOS = "/busca-desenhos.svg#";
   const abre = document.querySelector<HTMLAnchorElement>("[data-busca-abre]");
   const painel = document.querySelector<HTMLDialogElement>("[data-busca-painel]");
   if (abre && painel && typeof painel.showModal === "function") {
@@ -41,7 +52,13 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
     const lista = painel.querySelector<HTMLUListElement>("[data-busca-lista]")!;
     const titulo = painel.querySelector<HTMLElement>("[data-busca-titulo]")!;
     const vazio = painel.querySelector<HTMLElement>("[data-busca-vazio]")!;
-    const inicial = lista.innerHTML;
+    // os desenhos entram na primeira vez que o painel abre; daí em diante a lista guardada já vem com eles
+    let inicial = lista.innerHTML;
+    const desenhar = () => {
+      const faltam = lista.querySelectorAll("use[data-d]");
+      faltam.forEach((u) => { u.setAttribute("href", DESENHOS + u.getAttribute("data-d")); u.removeAttribute("data-d"); });
+      if (faltam.length) inicial = lista.innerHTML;
+    };
     let itens: ReturnType<typeof preparar> | null = null;
     let ativo = -1;
 
@@ -62,8 +79,15 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
       apontar(opcoes[ativo]?.id);
       opcoes[ativo]?.scrollIntoView({ block: "nearest" });
     };
+    const andar = (lado: 1 | -1) => {
+      const opcoes = [...lista.querySelectorAll<HTMLElement>("li")];
+      if (!lista.classList.contains("em-quadros") || ativo < 0) return marcar(ativo < 0 && lado < 0 ? -1 : ativo + lado);
+      const colunas = opcoes.filter((o) => o.offsetTop === opcoes[0].offsetTop).length;
+      marcar(ativo + lado * colunas);
+    };
     const mostrar = () => {
       const q = campo.value.trim();
+      lista.classList.toggle("em-quadros", !q);
       if (!q) { lista.innerHTML = inicial; titulo.hidden = false; vazio.hidden = true; ativo = -1; apontar(); campo.setAttribute("aria-expanded", "true"); return; }
       const { achados, total } = buscarComTotal(itens ?? [], q);
       titulo.hidden = true;
@@ -78,7 +102,10 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
         // título montado aqui não passa pela cola do build: a última palavra vai colada na anterior
         const t = document.createElement("strong"); t.textContent = it.t.replace(/ (\S+)$/, "\u00a0$1");
         const c = document.createElement("span"); c.textContent = it.c;
-        a.append(t, c); li.append(a); lista.append(li);
+        // a cor do quadro sai do desenho, então o mesmo guia não troca de cor enquanto a pessoa digita
+        const quadro = document.createElement("i"); quadro.className = `bd ${it.d === "vela" ? "bd-luto" : `bd-${it.d.length % 3}`}`; quadro.setAttribute("aria-hidden", "true");
+        quadro.innerHTML = `<svg focusable="false"><use href="${DESENHOS}${it.d}"/></svg>`;
+        a.append(quadro, t, c); li.append(a); lista.append(li);
       });
       // mais guias do que os mostrados (21/12/2026, item 16 da revisão de design): a última opção leva a Todos os guias
       // já filtrado. É uma opção como as outras, então entra nas setas, no Enter e no aria-activedescendant
@@ -92,12 +119,14 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
         a.textContent = `Ver os ${total}\u00a0guias com "${q}"`.replace(/ (\S+)$/, "\u00a0$1");
         li.append(a); lista.append(li);
       }
+      lista.classList.toggle("com-todos", total > achados.length);
       campo.setAttribute("aria-expanded", String(lista.children.length > 0));
       marcar(0);
     };
     const abrir = (e?: Event, texto = "") => {
       e?.preventDefault();
       if (painel.open) return;
+      desenhar();
       painel.showModal();
       campo.value = texto;
       mostrar();
@@ -110,9 +139,13 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
     campo.addEventListener("input", () => { carregar().then(mostrar); });
     campo.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { e.preventDefault(); painel.close(); }
-      else if (e.key === "ArrowDown") { e.preventDefault(); marcar(ativo + 1); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); marcar(ativo - 1); }
+      // nos quadros, pra baixo e pra cima andam uma fileira e os lados andam um; na lista, um por um
+      else if (e.key === "ArrowDown") { e.preventDefault(); andar(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); andar(-1); }
+      else if (!campo.value && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); marcar(ativo < 0 ? 0 : ativo + (e.key === "ArrowRight" ? 1 : -1)); }
       else if (e.key === "Enter") {
+        // campo vazio e nada marcado: o Enter não escolhe um momento pela pessoa
+        if (!campo.value.trim() && ativo < 0) return e.preventDefault();
         const alvo = lista.querySelectorAll<HTMLAnchorElement>("li a")[Math.max(0, ativo)];
         if (alvo) { e.preventDefault(); location.href = alvo.href; }
         else if (campo.value.trim()) { e.preventDefault(); location.href = `/guias?q=${encodeURIComponent(campo.value.trim())}`; }
@@ -147,10 +180,31 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 .busca-fecha{border:1px solid var(--linha);background:var(--card);border-radius:var(--raio-botao);font:inherit;font-size:12.5px;font-weight:600;color:var(--fraco);padding:4px 11px;cursor:pointer}
 .so-toque{display:none}
 @media (pointer:coarse){.so-tecla{display:none}.so-toque{display:inline}.busca-fecha{min-height:44px;padding:0 16px;font-size:14px}}
-.busca-titulo{margin:14px 18px 4px;font-size:13.5px;font-weight:700;color:var(--fraco)}
+.busca-titulo{margin:16px 20px 4px;font-size:14px;font-weight:600;color:var(--fraco)}
 .busca-lista{list-style:none;margin:0;padding:6px 8px 10px}
 .busca-lista :global(li a){display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:12px;color:var(--tinta);text-decoration:none;font-weight:500;line-height:1.35}
+.busca-lista :global(li a:has(.bd)){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:1px;align-items:center;padding:8px 10px}
+.busca-lista :global(.bd){grid-row:1/span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--bloco-ceu)}
+.busca-lista :global(.bd-1){background:var(--bloco-claro)}
+.busca-lista :global(.bd-2){background:var(--bloco-lilas-claro)}
+.busca-lista :global(.bd-luto){background:var(--bloco-cinza)}
+.busca-lista :global(.bd svg){width:32px;height:32px}
+.busca-lista :global(a:has(.bd) strong){align-self:end}
+.busca-lista :global(a:has(.bd) > span){align-self:start}
 .busca-lista :global(li a strong){font-weight:600}
+/* campo vazio: seis momentos em quadros, três por fileira (dois no celular) */
+.busca-lista.em-quadros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 16px 18px}
+.busca-lista.em-quadros li{display:flex}
+.busca-lista .bq{flex:1;min-width:0;justify-content:space-between;gap:8px;min-height:132px;padding:15px 14px 12px 16px;border-radius:22px;background:var(--fosco)}
+.busca-lista .bq-luto{background:var(--bloco-cinza)}
+.busca-lista .bq strong{font-family:var(--ft);font-size:18px;font-weight:700;line-height:1.16;letter-spacing:-.015em}
+.busca-lista .bq svg{align-self:flex-end;width:50px;height:50px;overflow:visible}
+@media (max-width:560px){
+  .busca-lista.em-quadros{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 12px 14px}
+  .busca-lista .bq{min-height:108px;padding:13px 12px 10px 14px}
+  .busca-lista .bq strong{font-size:17px}
+  .busca-lista .bq svg{width:44px;height:44px}
+}
 .busca-lista :global(li a span){font-size:13.5px;color:var(--fraco)}
 .busca-lista :global(li[aria-selected=true] a),.busca-lista :global(li a:hover){background:var(--no-claro);color:var(--no-escuro)}
 /* "Ver os N guias com ..." (21/12/2026, item 16): texto azul escuro numa linha, sem seta, sem fundo até ser marcada,
@@ -159,7 +213,8 @@ const sugestoes = guias.slice(0, 6).map((g) => ({ s: g.slug, t: g.pergunta }));
 /* a linha fica presa no pé do painel, como o campo fica no topo: com 8 guias o painel rola e, a 1440 por 900,
    ela ficava 84 px abaixo da borda, sem ninguém ver o total (21/12/2026). O scroll-padding impede que as setas
    deixem a opção marcada escondida embaixo do campo ou desta linha */
-.busca-lista :global(li.busca-todos){position:sticky;bottom:0;margin:4px -8px -10px;padding:6px 8px 10px;background:var(--papel);border-top:1px solid var(--linha)}
+.busca-lista.com-todos{padding-bottom:0}
+.busca-lista :global(li.busca-todos){position:sticky;bottom:0;margin:4px -8px 0;padding:6px 8px 10px;background:var(--papel);border-top:1px solid var(--linha)}
 .busca-painel{scroll-padding-top:80px;scroll-padding-bottom:72px}
 /* busca sem resultado (DESIGN.md, Busca): o desenho da lupa, a frase e um botão, nunca a tela em branco */
 .busca-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 20px 24px}
