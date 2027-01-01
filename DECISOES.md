@@ -2023,5 +2023,5 @@ Palavras da autora, com a foto do "IPVA 2027" na página inicial: "tem que deixa
 Palavras da autora, com a foto do bloco "Todos os prazos": "esse calendario diminui um pouco seu tamanho pra ter uma folga de espaço do botao".
 
 1. **O calendário** foi de 104 px pra 88 px no computador. A folga até a etiqueta "409 prazos" foi de 7 px pra 21 px.
-2. **Os outros blocos foram medidos** em 24 larguras, de 320 a 1680 px. No celular, a sacola, o carro e o capim da Casa também encostavam, e diminuíram.
-3. **Regra:** entre a etiqueta branca e o desenho sobram pelo menos 13 px, em toda largura.
+2. **Os outros blocos foram medidos** em 24 larguras, de 320 a 1680 px, pela imagem da página. A sacola, o carro, o capim da Casa e a sombra de Documentos também encostavam, e diminuíram.
+3. **Regra:** entre a etiqueta branca e o desenho sobram pelo menos 12 px, em toda largura.

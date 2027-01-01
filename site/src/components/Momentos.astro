@@ -113,12 +113,15 @@ const itens = [...temas, { slug: "prazos", href: "/prazos", nome: "Todos os praz
 /* celular estreito: o desenho cede antes de encostar na etiqueta */
 @media (max-width:375px){.bl-q{padding:5px 10px;font-size:13.5px}.bl-documentos-e-golpe :global(.bl-a){width:100px}}
 @media (max-width:350px){.bl :global(.objeto){width:48px;right:8px}.bl-perda-e-luto :global(.objeto){width:62px;right:-8px}.bl-casa :global(.bl-a){width:92px}.bl-documentos-e-golpe :global(.bl-a){width:84px}}
-/* folga entre a etiqueta branca e o desenho: pelo menos 13 px em toda largura (01/01/2027, DECISOES.md parte 167) */
-@media (min-width:1100px){.bl-prazos :global(.objeto){width:88px;right:18px;bottom:16px}}
+/* folga entre a etiqueta branca e o desenho: pelo menos 12 px em toda largura (01/01/2027, DECISOES.md parte 167) */
+@media (min-width:1100px){.bl-prazos :global(.objeto){width:88px;right:18px;bottom:16px}.bl-casa :global(.bl-a){width:176px;right:-44px}.bl-documentos-e-golpe :global(.bl-a){width:164px;right:-30px}}
 @media (min-width:981px) and (max-width:1099px){.bl-prazos :global(.objeto){width:76px}}
-@media (min-width:351px) and (max-width:480px){.bl-consumo :global(.objeto){width:clamp(44px,15.5vw,76px)}.bl-casa :global(.bl-a){width:29vw}}
+@media (min-width:861px) and (max-width:980px){.bl-casa :global(.bl-a){width:150px;right:-42px}.bl-documentos-e-golpe :global(.bl-a){width:130px;right:-30px}.bl-familia :global(.bl-a){width:72%}}
+@media (min-width:861px) and (max-width:920px){.bl-casa :global(.bl-a){width:122px}.bl-documentos-e-golpe :global(.bl-a){width:116px}}
+@media (min-width:351px) and (max-width:480px){.bl-consumo :global(.objeto){width:clamp(44px,15.5vw,76px)}.bl-casa :global(.bl-a){width:27vw;right:-34px}.bl-documentos-e-golpe :global(.bl-a){width:25vw;right:-24px}}
 @media (min-width:351px) and (max-width:375px){.bl-carro-e-transito :global(.objeto){width:54px}.bl-consumo :global(.objeto){width:46px}}
-@media (max-width:350px){.bl-consumo :global(.objeto),.bl-carro-e-transito :global(.objeto){width:38px}}
+@media (min-width:481px) and (max-width:560px){.bl-casa :global(.bl-a){width:30vw}}
+@media (max-width:350px){.bl-consumo :global(.objeto),.bl-carro-e-transito :global(.objeto){width:38px}.bl-casa :global(.bl-a){width:80px;right:-34px}.bl-documentos-e-golpe :global(.bl-a){width:76px;right:-26px}}
 
 /* menu do cabeçalho: a cor do tema no quadrado, sem contorno no cartão */
 .grade-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
