@@ -6,14 +6,9 @@
 // orientação do órgão de São Paulo e entra dito assim. Lista de item proibido é de cada Procon: o guia não faz lista.
 // Nenhum valor é calculado.
 import type { GuiaSite } from "../data/tipos";
+import { guiaMaterialEscolarMatricula as app } from "../../../app/src/data/guias/materialEscolarMatricula";
 
 const D = "2026-12-21";
-const URL_9870 = "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm";
-const URL_8907 = "https://www.planalto.gov.br/ccivil_03/leis/l8907.htm";
-const URL_PROCON = "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf";
-const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
-const L9870 = (art: string) => F(`Lei 9.870/1999, ${art}`, URL_9870);
-const PROCON = F("Procon-SP, folheto \"Material escolar\" (fevereiro de 2026, versão corrigida em julho de 2026), orientação do órgão de São Paulo", URL_PROCON);
 const ESCOLA = { nome: "Secretaria da escola" };
 const PROCON_ONDE = { nome: "Procon do seu estado ou da sua cidade" };
 
@@ -21,6 +16,7 @@ export const guia: GuiaSite = {
   slug: "lista-de-material-escolar-e-matricula",
   ordem: 66,
   categoria: "consumo",
+  app,
   pergunta: "Lista de material escolar abusiva: o que a escola particular pode pedir",
   tituloSeo: "Lista de material escolar abusiva: o que a lei diz",
   descricao: "A lei proíbe cobrar à parte material de uso coletivo: o custo tem de entrar na anuidade. Também trata do prazo da matrícula, do reajuste e do atraso.",
@@ -49,32 +45,10 @@ export const guia: GuiaSite = {
       titulo: "O que a lista de material não pode ter",
       intro: "A regra federal fala do material de uso coletivo. Os exemplos de item vêm da orientação do Procon de São Paulo, a única que lemos.",
       passos: [
-        {
-          titulo: "Material de uso coletivo: nem na lista, nem cobrado à parte",
-          texto: "É nula (não vale) a cláusula do contrato que obriga a pagar a mais ou a levar material escolar de uso coletivo, dos alunos ou da escola, necessário ao serviço educacional contratado. Esse custo tem de estar dentro do valor da anuidade ou da semestralidade (o valor do ano ou do semestre).",
-          tipoPrazo: "sem_prazo",
-          fonte: L9870("art. 1º, § 7º (incluído pela Lei 12.886/2013)"),
-          onde: PROCON_ONDE,
-        },
-        {
-          titulo: "Exemplos que o Procon-SP dá",
-          texto: "Segundo o Procon de São Paulo, a escola não pode exigir itens de uso coletivo como papel higiênico, copos descartáveis, produtos de limpeza e material de escritório. Também não pode cobrar taxa pra pagar despesas como água, luz e telefone.",
-          tipoPrazo: "pratica",
-          fonte: PROCON,
-        },
-        {
-          titulo: "Loja e marca: a escola não escolhe, diz o Procon-SP",
-          texto: "Segundo o Procon de São Paulo, a escola não pode determinar a loja ou o site da compra nem especificar marca. A exceção são as apostilas do sistema de ensino que a escola adota.",
-          tipoPrazo: "pratica",
-          fonte: PROCON,
-        },
-        {
-          titulo: "Uniforme: o modelo vale por pelo menos 5 anos",
-          texto: "A escola pública ou particular que obriga o uniforme não pode mudar o modelo antes de 5 anos da adoção.",
-          prazo: "5 anos",
-          tipoPrazo: "legal",
-          fonte: F("Lei 8.907/1994, art. 1º", URL_8907),
-        },
+        { de: "Material de uso coletivo: nem na lista, nem cobrado à parte", onde: PROCON_ONDE },
+        { de: "Exemplos que o Procon-SP dá" },
+        { de: "Loja e marca: a escola não escolhe, diz o Procon-SP" },
+        { de: "Uniforme: o modelo vale por pelo menos 5 anos", prazo: "5 anos" },
       ],
     },
     {
@@ -85,40 +59,11 @@ export const guia: GuiaSite = {
       titulo: "Matrícula, mensalidade e reajuste",
       intro: "A Lei 9.870/1999 vale pras anuidades e semestralidades da pré-escola à faculdade. Ela trata do valor contratado na matrícula ou na renovação.",
       passos: [
-        {
-          titulo: "Contrato e valor divulgados no mínimo 45 dias antes do fim da matrícula",
-          texto: "A escola tem de divulgar, em lugar de fácil acesso, o texto da proposta de contrato, o valor apurado e o número de vagas por sala. O mínimo é 45 dias antes da data final da matrícula do calendário da escola.",
-          prazo: "45 dias antes",
-          tipoPrazo: "legal",
-          fonte: L9870("art. 2º"),
-          onde: ESCOLA,
-        },
-        {
-          titulo: "O valor do ano em 12 ou 6 parcelas iguais",
-          texto: "O valor total vale por um ano e é dividido em 12 ou 6 parcelas mensais iguais. A escola pode oferecer outros planos de pagamento, desde que não passem do valor total.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9870("art. 1º, § 5º"),
-        },
-        {
-          titulo: "Reajuste: uma vez por ano, no máximo",
-          texto: "É nula a cláusula de revisão ou reajuste do valor das parcelas em menos de um ano, contado da data em que o valor foi fixado, salvo previsão expressa em lei.",
-          prazo: "1 ano",
-          tipoPrazo: "legal",
-          fonte: L9870("art. 1º, § 6º"),
-        },
-        {
-          titulo: "De onde sai o valor do ano novo",
-          texto: "A base é a última parcela do ano anterior multiplicada pelo número de parcelas. A escola pode somar a variação do custo com pessoal e com as despesas de funcionamento da escola (custeio), desde que comprove com uma planilha de custos.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9870("art. 1º, §§ 1º e 3º"),
-          onde: ESCOLA,
-        },
-        {
-          titulo: "Renovação garantida, salvo atraso",
-          texto: "O aluno já matriculado tem direito de renovar a matrícula, seguindo o calendário e as regras da escola. A exceção, pela lei, é o aluno inadimplente.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9870("art. 5º"),
-        },
+        { de: "Contrato e valor divulgados no mínimo 45 dias antes do fim da matrícula", onde: ESCOLA, prazo: "45 dias antes" },
+        { de: "O valor do ano em 12 ou 6 parcelas iguais" },
+        { de: "Reajuste: uma vez por ano, no máximo", prazo: "1 ano" },
+        { de: "De onde sai o valor do ano novo", onde: ESCOLA },
+        { de: "Renovação garantida, salvo atraso" },
       ],
     },
     {
@@ -129,26 +74,9 @@ export const guia: GuiaSite = {
       titulo: "Mensalidade atrasada: o que a escola não pode fazer",
       intro: "A lei proíbe penalidade pedagógica contra o aluno por mensalidade atrasada. Quem assinou o contrato fica sujeito às sanções legais se o atraso passar de 90 dias.",
       passos: [
-        {
-          titulo: "Nada de suspender prova ou segurar documento",
-          texto: "São proibidas a suspensão de provas, a retenção de documentos escolares e qualquer outra punição pedagógica por causa de mensalidade atrasada.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9870("art. 6º"),
-        },
-        {
-          titulo: "Desligamento só no fim do ano letivo",
-          texto: "O aluno só pode ser desligado por atraso no fim do ano letivo. Na faculdade com regime semestral, no fim do semestre.",
-          prazo: "Fim do ano letivo",
-          tipoPrazo: "legal",
-          fonte: L9870("art. 6º, § 1º"),
-        },
-        {
-          titulo: "Documento de transferência a qualquer momento",
-          texto: "A escola de ensino fundamental, médio ou superior tem de entregar os documentos de transferência a qualquer tempo, esteja o pagamento em dia ou não, mesmo durante uma cobrança na Justiça.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9870("art. 6º, § 2º"),
-          onde: ESCOLA,
-        },
+        { de: "Nada de suspender prova ou segurar documento" },
+        { de: "Desligamento só no fim do ano letivo", prazo: "Fim do ano letivo" },
+        { de: "Documento de transferência a qualquer momento", onde: ESCOLA },
       ],
     },
   ],
@@ -176,7 +104,7 @@ export const guia: GuiaSite = {
     { p: "A escola pode aumentar a mensalidade no meio do ano?", r: "A Lei 9.870/1999 diz que é nula a cláusula que reajusta as parcelas em prazo menor que um ano, contado da data em que o valor foi fixado, salvo previsão expressa em lei." },
   ],
   ajuda: "Se a escola não tirar da lista um item de uso coletivo, cobrar taxa pra material de uso coletivo ou reter documento por atraso, procure o Procon do seu estado ou da sua cidade. Se o problema continuar, a Defensoria Pública ou um advogado podem orientar, inclusive sobre levar o caso ao Juizado Especial Cível. Este guia organiza as regras e aponta a lei. Ele não substitui esse atendimento.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o contrato da escola, as notas fiscais e os outros documentos, e avisa o que vence.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o contrato da escola, as notas fiscais e os outros documentos. O app avisa o que vence.",
   naoVerificado: [
     "As listas de itens permitidos e proibidos dos Procons de cada estado: só lemos o folheto do Procon-SP de fevereiro de 2026.",
     "Se a escola pode pedir material individual em quantidade maior que o uso do aluno: não achamos regra federal.",

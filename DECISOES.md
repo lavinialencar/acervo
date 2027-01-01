@@ -1887,18 +1887,29 @@ O que ela recusou não volta sem pedido: 14 da segunda folha de 31/12.
 
 ## 01/01/2027, parte 156: o mês, os documentos do guia, a foto inteira, a busca, mandar um prazo, os selos e as boas-vindas
 
-Terceira leva de antes e depois. Ela respondeu por número e as oito entram: 18 a 25. A 26 (fio branco entre os cartões da pilha) ficou sem resposta e **não foi feita**, porque os cartões de documento seguem como estão até ela dizer.
+Terceira leva de antes e depois. Ela respondeu por número e as nove entram: 18 a 26. A 26 veio em branco nessa resposta e ela disse "sim" depois, no mesmo dia.
 
 1. **Lista ou Mês na Central (18).** O dia com prazo fica marcado, o do próximo tem contorno, e tocar nele mostra só os prazos daquele dia. Os meses vizinhos aparecem pelo nome, embaixo, e só quando têm prazo entre eles e hoje. A escolha fica guardada no aparelho.
 2. **Os documentos do guia conferidos com o Acervo (19).** "Você já tem 3 dos 4 no Acervo." A lista de quais itens entram é **escrita à mão** (`logic/documentosDoGuia.ts`), guia por guia, e não sai de busca no texto: "falta guardar" é uma afirmação, e o app não afirma o que não sabe. Fica de fora item que é de outra pessoa, dois documentos juntos, o que só vale pra alguns, senha, protocolo, contrato e apólice; esses seguem na lista comum. O app diz "guardado", nunca "atualizado": quando o guia pede o novo, acrescenta "confira se é o novo". Contam os documentos de quem é o guia e os da família, nunca os de outra pessoa. Guia de luto fica como era.
 3. **A foto em tela cheia (20).** Só abre no toque, porque a capa esconde a foto de propósito. Foto deitada vira em pé no celular. Diz "1 de 2", e não "frente": o app não sabe qual é qual. O número vem embaixo com "Copiar", e nos documentos com que se identifica alguém vai o aviso de que a foto não vale no lugar do papel. HEIC e PDF continuam abrindo como arquivo.
 4. **A busca chega com algo (21).** Ao tocar no campo: o que foi procurado (até cinco, com "Limpar"), o que vence primeiro e os tipos. As palavras procuradas ficam na tabela `config`, que **não entra na cópia nem na sincronização**, e somem com "Apagar todos os dados".
-5. **Mandar um prazo (22).** Vira imagem, feita no aparelho, e quem escolhe pra onde vai é a pessoa. **O nome de quem é começa desligado.** O documento vai pelo tipo ("CNH"), nunca pelo nome que a pessoa escreveu, que pode ter o nome de alguém. Dose e o que é de saúde não têm "Mandar". O arquivo se chama sempre `prazo-acervo.png`. A imagem fica pronta antes do toque, porque o navegador só deixa compartilhar logo depois dele; onde não dá pra compartilhar arquivo, o botão diz "Baixar a imagem".
+5. **Mandar um prazo (22).** Vira imagem, feita no aparelho, e quem escolhe pra onde vai é a pessoa. **O nome de quem é começa desligado.** O documento vai pelo tipo ("CNH"), nunca pelo nome que a pessoa escreveu, que pode ter o nome de alguém. Dose de vacina não tem "Mandar": o que a pessoa anota em Saúde não sai por aqui. O arquivo se chama sempre `prazo-acervo.png`. A imagem fica pronta antes do toque, porque o navegador só deixa compartilhar logo depois dele; onde não dá pra compartilhar arquivo, o botão diz "Baixar a imagem".
 6. **As doses em selos (23).** A data no carimbo, inteira, só mês e ano, ou só o ano; sem data, diz isso. Ao lado, a próxima que está escrita na carteira, em contorno, até a dose seguinte com o mesmo nome ser anotada. Lote e marca ficam a um toque. A frase "ele não calcula reforço nem diz se está em dia" continua.
 7. **"Como funciona" numa tela só (24)**, no lugar dos três passos. O leitor de tela ouve a frase inteira, sem os desenhos.
 8. **Central sem prazo (25).** Pra quem nunca marcou nada, pergunta "O que aconteceu?" e mostra cinco momentos e "Ver todos". Pra quem já resolveu tudo, continua "Nada pendente.".
+9. **Um fio branco entre os cartões da pilha (26).** Dois documentos da mesma família têm a mesma cor e pareciam um só. As cores, a altura e a parte à vista não mudam.
 
 **Só no navegador por enquanto:** "Mandar" e "Copiar". No app de loja pedem módulos novos no binário, e os botões não aparecem (`logic/imagemDoPrazo.ts`, `logic/copiar.ts`).
+
+## 01/01/2027, parte 157: os 18 guias que faltavam no app, e o dia de exemplo em 2027
+
+Ela pediu os dois ("sim, faz todos").
+
+1. **O app tem os mesmos guias do site.** Entraram os 18 que só existiam lá, com 494 passos: adoção, alistamento militar, antecedentes criminais, Cadastro Único, calendário do INSS, contrato de experiência, declaração anual do MEI, feriados, férias, fim da escala 6x1, IPVA, Juizado Especial, justa causa, material escolar e matrícula, MEI e Simples em 2027, reforma tributária, revisão da aposentadoria e salário mínimo. O app vai de 49 pra **67 guias**; o site tem 70 páginas porque 3 delas usam um guia que já era de outra. Ela tinha ouvido "20 guias": a conta certa é 18.
+2. **Um lugar só.** Os passos mudaram de casa, do site pra `app/src/data/guias/`, e o site puxa cada um com `de:`. Nenhum texto foi reescrito, e nenhuma data de conferência mudou. Conferido: das 141 páginas do site, só a do app mudou, na conta de guias e de passos. **Quem atualizar um desses guias mexe no arquivo do app**, e o app precisa ser publicado junto com o site.
+3. **Prazo automático em 4 deles**, só onde ele conta da data que o guia pergunta: 90 dias da certidão de antecedentes, 24 meses do Cadastro Único, 24 meses das férias (contados do começo do período aquisitivo) e 10 dias da rescisão por justa causa. Os outros 14 são de consulta.
+4. **Busca e documentos.** Cada guia novo ganhou as palavras de quem procura ("quartel", "nada consta", "CRAS", "6x1"). Cadastro Único e revisão da aposentadoria conferem com o Acervo os documentos que o guia pede.
+5. **Página do app:** o dia de exemplo era 31/12/2026 e agora é **11/03/2027**. As contas continuam fechando (bebê de 28/02, registro em 15/03, plano de saúde em 30/03, CNH em 26/03). Vale também pra chamada do app no fim dos guias.
 
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.

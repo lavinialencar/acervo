@@ -43,6 +43,10 @@ export const PROCURADOS: Record<string, Record<string, Procurado>> = {
     'Documento de identificação com foto': { tipos: COM_FOTO },
     'Comprovante de endereço': { tipos: RESIDENCIA },
   },
+  'cadastro-unico': {
+    'Documento com foto do responsável pela família, como a carteira de identidade ou a carteira de trabalho': { tipos: ['RG ou CIN', 'Carteira de trabalho'] },
+    'Comprovante de residência, de preferência a conta de luz, ou declaração de onde mora assinada pelo responsável': { tipos: RESIDENCIA },
+  },
   'carteira-identidade-cin': {
     'Certidão de nascimento ou de casamento, em papel ou digital': { tipos: CERTIDOES },
   },
@@ -70,6 +74,10 @@ export const PROCURADOS: Record<string, Record<string, Procurado>> = {
   },
   'pre-natal': { 'Cartão Nacional de Saúde (Cartão SUS)': { tipos: ['Cartão do SUS'] } },
   'prova-de-vida': { 'Documento oficial com foto, pra fazer no banco': { tipos: COM_FOTO } },
+  'revisao-aposentadoria': {
+    'Documento de identificação: RG, CIN, CNH ou carteira de trabalho': { tipos: COM_FOTO_OU_CTPS },
+    CPF: { tipos: ['CPF'] },
+  },
   'salario-maternidade': {
     'Documento com foto: RG, CIN, CNH ou carteira de trabalho': { tipos: COM_FOTO_OU_CTPS },
     CPF: { tipos: ['CPF'] },

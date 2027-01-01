@@ -51,6 +51,24 @@ import { guiaGuardaCompartilhada } from './guardaCompartilhada';
 import { guiaPensaoPorMorte } from './pensaoPorMorte';
 import { guiaSalarioMaternidade } from './salarioMaternidade';
 import { guiaUsucapiao } from './usucapiao';
+import { guiaAdocao } from './adocao';
+import { guiaAlistamentoMilitar } from './alistamentoMilitar';
+import { guiaAntecedentesCriminais } from './antecedentesCriminais';
+import { guiaCadastroUnico } from './cadastroUnico';
+import { guiaCalendarioInss } from './calendarioInss';
+import { guiaContratoExperiencia } from './contratoExperiencia';
+import { guiaDeclaracaoAnualMei } from './declaracaoAnualMei';
+import { guiaFeriados } from './feriados';
+import { guiaFerias } from './ferias';
+import { guiaFimEscala6x1 } from './fimEscala6x1';
+import { guiaIpva } from './ipva';
+import { guiaJuizadoEspecial } from './juizadoEspecial';
+import { guiaJustaCausa } from './justaCausa';
+import { guiaMaterialEscolarMatricula } from './materialEscolarMatricula';
+import { guiaMeiSimples } from './meiSimples';
+import { guiaReformaTributaria } from './reformaTributaria';
+import { guiaRevisaoAposentadoria } from './revisaoAposentadoria';
+import { guiaSalarioMinimo } from './salarioMinimo';
 
 // Ordem: os 3 da v0.1 primeiro (filho, sinistro, multa), depois os 9
 // aprovados em 18/11/2026 (DECISOES.md), na mesma ordem em que foram
@@ -111,6 +129,26 @@ export const guias: Guia[] = [
   guiaPensaoPorMorte,
   guiaSalarioMaternidade,
   guiaUsucapiao,
+  // 18 guias que só existiam no site, vindos pro app em 01/01/2027, com o ok dela.
+  // Ordem alfabética do id.
+  guiaAdocao,
+  guiaAlistamentoMilitar,
+  guiaAntecedentesCriminais,
+  guiaCadastroUnico,
+  guiaCalendarioInss,
+  guiaContratoExperiencia,
+  guiaDeclaracaoAnualMei,
+  guiaFeriados,
+  guiaFerias,
+  guiaFimEscala6x1,
+  guiaIpva,
+  guiaJuizadoEspecial,
+  guiaJustaCausa,
+  guiaMaterialEscolarMatricula,
+  guiaMeiSimples,
+  guiaReformaTributaria,
+  guiaRevisaoAposentadoria,
+  guiaSalarioMinimo,
 ];
 
 export function getGuia(id: string): Guia | undefined {

@@ -6,15 +6,10 @@
 // página do CNJ sobre os juizados especiais. A lei fala em salários mínimos: nada é convertido em reais nem calculado.
 // Endereço, horário e pedido pela internet são de cada tribunal: o guia diz isso e não dá regra estadual.
 import type { GuiaSite } from "../data/tipos";
+import { guiaJuizadoEspecial as app } from "../../../app/src/data/guias/juizadoEspecial";
 
 const D = "2026-11-29";
 const P = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
-const URL9099 = "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm";
-const L9099 = (art: string) => P(`Lei 9.099/1995, ${art}`, URL9099);
-const CNJ = "CNJ, página CNJ Serviço: para que servem os juizados especiais";
-const L10259 = P("Lei 10.259/2001, arts. 3º, 6º e 10, e CNJ, página CNJ Serviço: para que servem os juizados especiais", "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm");
-const L12153 = P("Lei 12.153/2009, arts. 2º e 5º", "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12153.htm");
-const LISTA = P("Lei 9.099/1995, art. 3º, II a IV; CPC de 1973, art. 275, II; CPC, art. 1.063, na redação da Lei 14.976/2024", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L14976.htm");
 const JEC = { nome: "Juizado Especial Cível da sua cidade" };
 const TJ = { nome: "Site do Tribunal de Justiça do seu estado" };
 
@@ -22,6 +17,7 @@ export const guia: GuiaSite = {
   slug: "juizado-especial-pequenas-causas",
   ordem: 58,
   categoria: "consumo",
+  app,
   pergunta: "Juizado de pequenas causas: como funciona, até que valor e como entrar",
   tituloSeo: "Juizado de pequenas causas: valor, advogado e como entrar",
   descricao: "Causas de até 40 salários mínimos; até 20, sem advogado. O pedido pode ser falado, e o começo não tem custas. Como entrar e os prazos do processo.",
@@ -52,37 +48,11 @@ export const guia: GuiaSite = {
       titulo: "O que o Juizado de pequenas causas julga",
       intro: "O nome certo é Juizado Especial Cível, da Lei 9.099/1995. Ele cuida das causas cíveis de menor complexidade, com processo simples e foco em acordo.",
       passos: [
-        {
-          titulo: "Pequenas causas é o nome popular do Juizado Especial Cível",
-          texto: "A Lei 9.099/1995 criou os Juizados Especiais Cíveis e revogou a lei de 1984 do antigo Juizado de Pequenas Causas. O CNJ diz que o Juizado Especial Cível é conhecido popularmente como juizado de pequenas causas. O processo segue a oralidade, a simplicidade e a rapidez, e busca o acordo sempre que possível.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L9099("arts. 1º, 2º e 97"), nome: `Lei 9.099/1995, arts. 1º, 2º e 97, e ${CNJ}` },
-        },
-        {
-          titulo: "Causas de até 40 salários mínimos",
-          texto: "O Juizado julga as causas cujo valor não passa de 40 vezes o salário mínimo. A lei fala em salários mínimos, e a gente não converte em reais.",
-          prazo: "até 40 salários mínimos",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 3º, I"),
-        },
-        {
-          titulo: "Algumas causas entram pelo tipo",
-          texto: "A lei também manda pro Juizado o despejo pra uso próprio, a ação de posse de imóvel de até 40 salários mínimos e as causas de uma lista do antigo Código de Processo Civil, como ressarcimento por acidente de veículo, cobrança de seguro por acidente de veículo, cobrança de condomínio, dano em prédio e cobrança de honorários de profissional liberal. Uma lei de 2024 confirmou que essa lista continua no Juizado.",
-          tipoPrazo: "sem_prazo",
-          fonte: LISTA,
-        },
-        {
-          titulo: "O que fica de fora",
-          texto: "Não vão pro Juizado Especial Cível as causas de pensão alimentícia, de falência, as fiscais, as de interesse do poder público (Fazenda Pública), as de acidente de trabalho, as de resíduos e as sobre estado e capacidade das pessoas, mesmo quando envolvem dinheiro. O CNJ cita também as ações trabalhistas, as de família com crianças ou adolescentes e as de herança e inventário.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L9099("art. 3º, § 2º"), nome: `Lei 9.099/1995, art. 3º, § 2º, e ${CNJ}` },
-        },
-        {
-          titulo: "Escolher o Juizado é abrir mão do que passar do limite",
-          texto: "Quem escolhe o Juizado renuncia ao valor que passar do limite, a não ser num acordo. A sentença que condena acima do limite não vale na parte que passa dele. Pedidos somados só entram se forem ligados e a soma couber no limite.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 3º, § 3º, e arts. 15 e 39"),
-        },
+        { de: "Pequenas causas é o nome popular do Juizado Especial Cível" },
+        { de: "Causas de até 40 salários mínimos", prazo: "até 40 salários mínimos" },
+        { de: "Algumas causas entram pelo tipo" },
+        { de: "O que fica de fora" },
+        { de: "Escolher o Juizado é abrir mão do que passar do limite" },
       ],
     },
     {
@@ -92,32 +62,10 @@ export const guia: GuiaSite = {
       resumo: "E contra quem: empresa, INSS ou prefeitura",
       titulo: "Quem pode entrar com o pedido, e contra quem",
       passos: [
-        {
-          titulo: "Quem pode abrir o pedido",
-          texto: "Podem entrar com o pedido a pessoa física capaz, o microempreendedor individual (MEI), a microempresa, a empresa de pequeno porte, a OSCIP e a sociedade de crédito ao microempreendedor. Quem é maior de 18 anos pode entrar sozinho, sem assistência. Quem recebeu de uma empresa o direito que vai cobrar (cessionário) não pode.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 8º, §§ 1º e 2º"),
-        },
-        {
-          titulo: "Quem não pode ser parte",
-          texto: "Não podem ser parte no Juizado Especial Cível o incapaz, o preso, o poder público (pessoas jurídicas de direito público), as empresas públicas da União, a massa falida e o insolvente civil. As outras empresas podem ser processadas lá, mas não podem abrir o pedido, diz o CNJ.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L9099("art. 8º, caput"), nome: `Lei 9.099/1995, art. 8º, caput, e ${CNJ}` },
-        },
-        {
-          titulo: "Contra o INSS ou a União: Juizado Especial Federal",
-          texto: "Causa da Justiça Federal de até 60 salários mínimos vai pro Juizado Especial Federal Cível. Lá, são rés a União, as autarquias, as fundações e as empresas públicas federais. As partes podem indicar representante, advogado ou não. O CNJ diz que pedido de benefício negado pela Previdência está entre as causas mais comuns.",
-          prazo: "até 60 salários mínimos",
-          tipoPrazo: "sem_prazo",
-          fonte: L10259,
-        },
-        {
-          titulo: "Contra o estado ou a prefeitura: Juizado da Fazenda Pública",
-          texto: "Causas de até 60 salários mínimos contra o estado, o Distrito Federal, o município e as autarquias, fundações e empresas públicas ligadas a eles vão pro Juizado Especial da Fazenda Pública. Pessoa física, microempresa e empresa de pequeno porte podem entrar com o pedido.",
-          prazo: "até 60 salários mínimos",
-          tipoPrazo: "sem_prazo",
-          fonte: L12153,
-        },
+        { de: "Quem pode abrir o pedido" },
+        { de: "Quem não pode ser parte" },
+        { de: "Contra o INSS ou a União: Juizado Especial Federal", prazo: "até 60 salários mínimos" },
+        { de: "Contra o estado ou a prefeitura: Juizado da Fazenda Pública", prazo: "até 60 salários mínimos" },
       ],
     },
     {
@@ -127,26 +75,9 @@ export const guia: GuiaSite = {
       resumo: "Até 20 salários mínimos, não",
       titulo: "Precisa de advogado?",
       passos: [
-        {
-          titulo: "Até 20 salários mínimos, dá pra ir sem advogado",
-          texto: "Nas causas de até 20 salários mínimos, as partes vão pessoalmente e podem ter advogado, se quiserem. Acima disso, o advogado é obrigatório. No recurso, ele é sempre obrigatório.",
-          prazo: "até 20 salários mínimos",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 9º, caput, e art. 41, § 2º"),
-        },
-        {
-          titulo: "O outro lado veio com advogado",
-          texto: "Se a outra parte vem com advogado, ou se quem você processa é uma empresa, você pode pedir a assistência judiciária do órgão que funciona junto ao Juizado, na forma da lei do seu estado. O juiz também avisa as partes quando a causa pede um advogado.",
-          tipoPrazo: "sem_prazo",
-          onde: JEC,
-          fonte: L9099("art. 9º, §§ 1º e 2º"),
-        },
-        {
-          titulo: "A empresa pode mandar um preposto",
-          texto: "A empresa processada pode ser representada por um preposto, com carta de preposição e poder pra fazer acordo, mesmo que ele não seja empregado dela.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 9º, § 4º"),
-        },
+        { de: "Até 20 salários mínimos, dá pra ir sem advogado", prazo: "até 20 salários mínimos" },
+        { de: "O outro lado veio com advogado", onde: JEC },
+        { de: "A empresa pode mandar um preposto" },
       ],
     },
     {
@@ -156,38 +87,11 @@ export const guia: GuiaSite = {
       titulo: "Como entrar com o pedido",
       intro: "A lei diz o básico do pedido. Endereço, horário e se dá pra mandar pela internet são de cada tribunal.",
       passos: [
-        {
-          titulo: "Pedido escrito ou falado, na Secretaria do Juizado",
-          texto: "O processo começa com o pedido, escrito ou oral, entregue na Secretaria do Juizado. Se você fala o pedido, a Secretaria põe por escrito e pode usar fichas ou formulários.",
-          tipoPrazo: "sem_prazo",
-          onde: JEC,
-          fonte: L9099("art. 14, caput e § 3º"),
-        },
-        {
-          titulo: "O que o pedido precisa dizer",
-          texto: "De forma simples e em linguagem comum: o nome, a qualificação e o endereço de quem pede e de quem é processado; os fatos e os fundamentos, em resumo; e o que você pede, com o valor. Se ainda não dá pra saber a extensão do que é devido, a lei aceita pedido genérico.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 14, §§ 1º e 2º"),
-        },
-        {
-          titulo: "Em qual cidade",
-          texto: "Pode ser no Juizado da cidade de quem é processado, ou de onde ele trabalha ou tem loja, filial ou escritório, ou do lugar onde a obrigação devia ser cumprida. No pedido de reparação de dano, também na sua cidade ou no lugar do fato.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 4º"),
-        },
-        {
-          titulo: "Balcão ou internet: cada tribunal diz como",
-          texto: "Quem organiza os Juizados de cada estado é a lei estadual. Por isso o endereço, o horário e se o tribunal recebe o pedido pela internet mudam de um estado pra outro, e estão no site do Tribunal de Justiça do seu estado.",
-          tipoPrazo: "sem_prazo",
-          onde: TJ,
-          fonte: L9099("art. 93"),
-        },
-        {
-          titulo: "Mudou de endereço: avisar o Juizado",
-          texto: "Durante o processo, a mudança de endereço tem de ser comunicada ao Juizado. Sem esse aviso, valem as intimações mandadas pro endereço antigo.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 19, § 2º"),
-        },
+        { de: "Pedido escrito ou falado, na Secretaria do Juizado", onde: JEC },
+        { de: "O que o pedido precisa dizer" },
+        { de: "Em qual cidade" },
+        { de: "Balcão ou internet: cada tribunal diz como", onde: TJ },
+        { de: "Mudou de endereço: avisar o Juizado" },
       ],
     },
     {
@@ -197,45 +101,12 @@ export const guia: GuiaSite = {
       resumo: "O acordo, as provas e quem falta",
       titulo: "A conciliação e a audiência",
       passos: [
-        {
-          titulo: "Conciliação marcada pra até 15 dias",
-          texto: "Registrado o pedido, a Secretaria marca a sessão de conciliação pra acontecer em até 15 dias. Quem é processado recebe cópia do pedido, o dia e a hora, e o aviso de que, se faltar, o que você disse pode ser tido como verdade.",
-          prazo: "até 15 dias",
-          tipoPrazo: "legal",
-          onde: JEC,
-          fonte: L9099("art. 16 e art. 18, § 1º"),
-        },
-        {
-          titulo: "A conciliação pode ser por vídeo",
-          texto: "Desde 2020, a lei permite a conciliação não presencial, feita pelo Juizado com som e imagem em tempo real. O resultado é posto por escrito.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 22, § 2º (Lei 13.994/2020)"),
-        },
-        {
-          titulo: "Fez acordo: ele vale como sentença",
-          texto: "Se as partes fazem acordo, ele é escrito e homologado pelo juiz por sentença, que pode ser cobrada como título executivo. Contra essa sentença não cabe recurso.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 22, § 1º, e art. 41, caput"),
-        },
-        {
-          titulo: "Se quem foi processado faltar",
-          texto: "Se a outra parte não vai à conciliação ou à audiência, os fatos do pedido são tidos como verdadeiros, salvo se o juiz se convencer do contrário. Se ela não comparece ou se recusa a participar da conciliação por vídeo, o juiz dá a sentença.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("arts. 20 e 23"),
-        },
-        {
-          titulo: "Se quem pediu faltar, o processo acaba",
-          texto: "Se você, que abriu o pedido, falta a qualquer audiência, o processo é extinto. Se provar que a falta foi por força maior, o juiz pode dispensar você das custas.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 51, I e § 2º"),
-        },
-        {
-          titulo: "Sem acordo: audiência com provas e até 3 testemunhas",
-          texto: "Sem acordo, vem a audiência de instrução e julgamento, na hora ou num dos 15 dias seguintes. Nela as partes são ouvidas, as provas são apresentadas e o juiz dá a sentença. Cada parte leva até 3 testemunhas; se precisar que o Juizado as chame, o pedido vai à Secretaria pelo menos 5 dias antes da audiência.",
-          prazo: "até 15 dias",
-          tipoPrazo: "legal",
-          fonte: L9099("arts. 27, 28, 33 e 34"),
-        },
+        { de: "Conciliação marcada pra até 15 dias", onde: JEC, prazo: "até 15 dias" },
+        { de: "A conciliação pode ser por vídeo" },
+        { de: "Fez acordo: ele vale como sentença" },
+        { de: "Se quem foi processado faltar" },
+        { de: "Se quem pediu faltar, o processo acaba" },
+        { de: "Sem acordo: audiência com provas e até 3 testemunhas", prazo: "até 15 dias" },
       ],
     },
     {
@@ -245,40 +116,11 @@ export const guia: GuiaSite = {
       resumo: "10 dias úteis, com advogado",
       titulo: "Sentença, recurso e cobrança",
       passos: [
-        {
-          titulo: "Recurso em 10 dias úteis",
-          texto: "Da sentença cabe recurso pro próprio Juizado, em 10 dias contados da ciência da sentença, ou seja, de quando você fica sabendo dela. Quem estava na audiência já sai sabendo do que foi decidido nela. A lei dos Juizados conta os prazos só em dias úteis, inclusive o do recurso.",
-          prazo: "10 dias úteis",
-          tipoPrazo: "legal",
-          fonte: L9099("arts. 12-A, 19, § 1º, 41 e 42, caput"),
-        },
-        {
-          titulo: "No recurso, advogado é obrigatório",
-          texto: "No recurso, as duas partes têm de ter advogado. Quem julga é uma turma de 3 juízes.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 41, §§ 1º e 2º"),
-        },
-        {
-          titulo: "Preparo do recurso em 48 horas",
-          texto: "O preparo, que é o pagamento das despesas do processo, inclusive as que não foram cobradas no começo, é feito nas 48 horas seguintes à entrega do recurso, sem aviso do Juizado. Sem ele, o recurso é perdido (deserção). Quem tem assistência judiciária gratuita não paga.",
-          prazo: "48 horas",
-          tipoPrazo: "legal",
-          fonte: L9099("art. 42, § 1º, e art. 54, parágrafo único"),
-        },
-        {
-          titulo: "Embargos de declaração em 5 dias úteis",
-          texto: "Cabem embargos de declaração contra a sentença, nos casos do Código de Processo Civil, por escrito ou falados, em 5 dias da ciência da decisão. Eles interrompem o prazo do recurso. Erro material pode ser corrigido pelo juiz por conta própria.",
-          prazo: "5 dias úteis",
-          tipoPrazo: "legal",
-          fonte: L9099("arts. 12-A, 48, 49 e 50"),
-        },
-        {
-          titulo: "Ganhou e o outro não pagou",
-          texto: "Se a sentença não é cumprida depois que ela fica definitiva, você pode pedir a execução no próprio Juizado, até falando, sem nova citação. Na obrigação de entregar ou de fazer algo, o juiz pode fixar multa por dia.",
-          tipoPrazo: "sem_prazo",
-          onde: JEC,
-          fonte: L9099("art. 52, IV e V"),
-        },
+        { de: "Recurso em 10 dias úteis", prazo: "10 dias úteis" },
+        { de: "No recurso, advogado é obrigatório" },
+        { de: "Preparo do recurso em 48 horas", prazo: "48 horas" },
+        { de: "Embargos de declaração em 5 dias úteis", prazo: "5 dias úteis" },
+        { de: "Ganhou e o outro não pagou", onde: JEC },
       ],
     },
     {
@@ -288,24 +130,9 @@ export const guia: GuiaSite = {
       resumo: "Não na primeira fase",
       titulo: "Quanto custa",
       passos: [
-        {
-          titulo: "Primeira fase sem custas",
-          texto: "No primeiro grau, entrar no Juizado não depende de pagar custas, taxas ou despesas.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 54, caput"),
-        },
-        {
-          titulo: "Na sentença, sem custas e sem honorários",
-          texto: "A sentença do primeiro grau não condena quem perde a pagar custas nem honorários de advogado, salvo em caso de má-fé.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 55, caput"),
-        },
-        {
-          titulo: "No recurso, quem recorre e perde paga",
-          texto: "No recurso, quem recorreu e perdeu paga as custas e os honorários do advogado da outra parte, fixados entre 10% e 20% do valor da condenação ou, sem condenação, do valor corrigido da causa. A gente não faz essa conta.",
-          tipoPrazo: "sem_prazo",
-          fonte: L9099("art. 55, caput"),
-        },
+        { de: "Primeira fase sem custas" },
+        { de: "Na sentença, sem custas e sem honorários" },
+        { de: "No recurso, quem recorre e perde paga" },
       ],
     },
   ],
@@ -337,7 +164,7 @@ export const guia: GuiaSite = {
     { p: "Existe juizado de pequenas causas federal?", r: "Existe o Juizado Especial Federal Cível, pra causas da Justiça Federal de até 60 salários mínimos contra a União, autarquias, fundações e empresas públicas federais. Contra estado e município, há o Juizado Especial da Fazenda Pública, também até 60 salários mínimos." },
   ],
   ajuda: "Até 20 salários mínimos, dá pra ir ao Juizado sem advogado, e quem enfrenta empresa ou parte com advogado pode pedir a assistência judiciária do Juizado. Pra causa acima de 20 salários mínimos ou pra recorrer, procure a Defensoria Pública, se não tem como pagar advogado, ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui o atendimento do Juizado.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o pedido, os comprovantes e as provas do caso, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o pedido, os comprovantes e as provas do caso. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "O teto do Juizado em reais: muda com o salário mínimo e não convertemos.",
     "Como cada tribunal recebe o pedido (balcão, internet), o endereço e o horário: não lemos o site dos tribunais estaduais pra este guia.",

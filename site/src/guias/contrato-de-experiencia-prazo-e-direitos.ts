@@ -6,18 +6,13 @@
 // no texto compilado do Planalto; Súmulas 244 e 378 do TST no livro de súmulas do próprio TST (edição de 2016).
 // Súmula entra como entendimento do tribunal, nunca como prazo da lei. Nenhum valor nem data é calculado.
 import type { GuiaSite } from "../data/tipos";
+import { guiaContratoExperiencia as app } from "../../../app/src/data/guias/contratoExperiencia";
 
 const D = "2026-12-13";
 const URL_CLT = "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm";
-const URL_LC150 = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm";
-const URL_FGTS = "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm";
-const URL_DEC_FGTS = "https://www.planalto.gov.br/ccivil_03/decreto/d99684.htm";
-const URL_13 = "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm";
-const URL_SEGURO = "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm";
 const URL_TST = "https://www.tst.jus.br/documents/10157/63003/Livro-Internet.pdf";
 const F = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
 const CLT = (art: string) => F(`CLT, ${art}`, URL_CLT);
-const LC150 = (art: string) => F(`LC 150/2015, ${art}`, URL_LC150);
 const TST = (sum: string) => F(`TST, ${sum}, no livro de súmulas do tribunal (edição de 2016)`, URL_TST);
 const RH = { nome: "Setor de pessoal ou RH da empresa" };
 
@@ -25,6 +20,7 @@ export const guia: GuiaSite = {
   slug: "contrato-de-experiencia-prazo-e-direitos",
   ordem: 63,
   categoria: "trabalho-e-renda",
+  app,
   pergunta: "Contrato de experiência: quantos dias dura, prorrogação e o que recebe no fim",
   tituloSeo: "Contrato de experiência: 90 dias, prorrogação e direitos",
   descricao: "Dura no máximo 90 dias e pode ser prorrogado uma vez. Quem sai antes, o que recebe no fim, FGTS, seguro-desemprego e gravidez, com a lei de cada regra.",
@@ -53,33 +49,10 @@ export const guia: GuiaSite = {
       titulo: "Quantos dias dura e quantas vezes prorroga",
       intro: "O contrato de experiência é um dos casos em que a CLT aceita contrato de trabalho com data pra acabar.",
       passos: [
-        {
-          titulo: "No máximo 90 dias",
-          texto: "A CLT diz que o contrato de experiência não pode passar de 90 dias. Vale pra qualquer divisão: 30 dias, 45, 60 ou 90 direto.",
-          prazo: "até 90 dias",
-          tipoPrazo: "legal",
-          fonte: CLT("art. 445, parágrafo único"),
-        },
-        {
-          titulo: "Uma prorrogação só, dentro dos 90 dias",
-          texto: "O contrato de experiência prorrogado mais de uma vez, por escrito ou na prática, passa a valer como contrato sem data pra acabar. Como o limite de 90 dias continua, a soma do primeiro período com a prorrogação também fica em 90.",
-          tipoPrazo: "legal",
-          fonte: CLT("arts. 445 e 451"),
-        },
-        {
-          titulo: "Passou dos 90 dias: o contrato perde a data",
-          texto: "Na lei do trabalho doméstico isso está escrito: se o serviço continua e o contrato não foi prorrogado no fim do prazo, ou se passou de 90 dias, ele vira contrato sem prazo. Na CLT, o limite é o mesmo e a prorrogação a mais tira o prazo do contrato.",
-          prazo: "90 dias",
-          tipoPrazo: "legal",
-          fonte: LC150("art. 5º"),
-        },
-        {
-          titulo: "O contrato de primeiro emprego tem outra regra",
-          texto: "Ele é outro tipo de contrato com data, criado pela Lei 15.601, de 28/12/2026. Dura de 6 a 24 meses e pode ser renovado até 3 vezes dentro desse limite. Se acaba antes da data, valem as regras do contrato sem data marcada, e não a indenização da metade.",
-          prazo: "de 6 a 24 meses",
-          tipoPrazo: "legal",
-          fonte: { nome: "Lei 15.601/2026, art. 2º (CLT, arts. 441-D e 441-H), e CLT, art. 481", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm", consultadoEm: "2026-12-31", status: "lido" },
-        },
+        { de: "No máximo 90 dias", prazo: "até 90 dias" },
+        { de: "Uma prorrogação só, dentro dos 90 dias" },
+        { de: "Passou dos 90 dias: o contrato perde a data", prazo: "90 dias" },
+        { de: "O contrato de primeiro emprego tem outra regra", prazo: "de 6 a 24 meses" },
       ],
     },
     {
@@ -90,37 +63,11 @@ export const guia: GuiaSite = {
       titulo: "Quando um dos lados encerra antes da data",
       intro: "Como o contrato tem data pra acabar, a saída antes dela tem regra própria. Ela muda se o contrato tem a cláusula que deixa os dois lados encerrarem antes.",
       passos: [
-        {
-          titulo: "A empresa dispensa antes, sem justa causa",
-          texto: "A empresa paga, como indenização, metade da remuneração que você receberia até a data marcada pro fim.",
-          tipoPrazo: "sem_prazo",
-          fonte: CLT("art. 479"),
-          onde: RH,
-        },
-        {
-          titulo: "Você sai antes, sem justa causa",
-          texto: "Você pode ter de indenizar os prejuízos que a saída causar à empresa. Essa indenização não pode passar do que você receberia se fosse a empresa a encerrar antes.",
-          tipoPrazo: "sem_prazo",
-          fonte: CLT("art. 480"),
-        },
-        {
-          titulo: "Contrato com cláusula de saída antecipada",
-          texto: "Se o contrato traz uma cláusula que dá aos dois lados o direito de encerrar antes, e ela é usada, valem as regras do contrato sem data pra acabar, com aviso prévio.",
-          tipoPrazo: "sem_prazo",
-          fonte: CLT("art. 481"),
-        },
-        {
-          titulo: "Justa causa vale também na experiência",
-          texto: "Os casos de justa causa da CLT, como abandono de emprego ou ato de indisciplina, valem pra qualquer contrato, com ou sem data pra acabar.",
-          tipoPrazo: "sem_prazo",
-          fonte: CLT("art. 482"),
-        },
-        {
-          titulo: "Empregado doméstico: as mesmas regras",
-          texto: "A lei do trabalho doméstico repete a metade da remuneração quando o patrão encerra antes, a indenização com limite quando o empregado sai antes, e diz que não se exige aviso prévio durante o contrato de experiência.",
-          tipoPrazo: "sem_prazo",
-          fonte: LC150("arts. 6º, 7º e 8º"),
-        },
+        { de: "A empresa dispensa antes, sem justa causa", onde: RH },
+        { de: "Você sai antes, sem justa causa" },
+        { de: "Contrato com cláusula de saída antecipada" },
+        { de: "Justa causa vale também na experiência" },
+        { de: "Empregado doméstico: as mesmas regras" },
       ],
     },
     {
@@ -131,32 +78,10 @@ export const guia: GuiaSite = {
       titulo: "O que recebe quando o contrato chega ao fim",
       intro: "Quando o contrato termina na data marcada, não há aviso prévio nem dispensa. Os direitos abaixo valem mesmo assim.",
       passos: [
-        {
-          titulo: "Férias proporcionais",
-          texto: "Quem tem o contrato encerrado no prazo marcado, antes de completar 12 meses, recebe as férias do período incompleto.",
-          tipoPrazo: "sem_prazo",
-          fonte: CLT("art. 147"),
-        },
-        {
-          titulo: "13º proporcional",
-          texto: "A lei do 13º manda pagar a parte proporcional na extinção dos contratos com prazo, mesmo que o contrato acabe antes de dezembro. Cada mês com 15 dias ou mais de trabalho conta como mês inteiro.",
-          tipoPrazo: "sem_prazo",
-          fonte: F("Lei 4.090/1962, art. 1º, §§ 2º e 3º", URL_13),
-        },
-        {
-          titulo: "FGTS liberado pra saque",
-          texto: "O fim normal do contrato com prazo está entre os casos em que o FGTS pode ser sacado. A multa de 40% é da dispensa sem justa causa; no contrato com prazo, entra quando a empresa encerra antes da data.",
-          tipoPrazo: "sem_prazo",
-          fonte: F("Lei 8.036/1990, arts. 18 e 20, IX, e Decreto 99.684/1990, art. 14", URL_FGTS),
-        },
-        {
-          titulo: "Pagamento e documentos em até 10 dias",
-          texto: "A empresa paga as verbas e entrega os documentos que comprovam o fim do contrato em até 10 dias, contados do término. Atrasou: multa a seu favor, no valor de um salário.",
-          prazo: "até 10 dias",
-          tipoPrazo: "legal",
-          fonte: CLT("art. 477, §§ 6º e 8º"),
-          onde: RH,
-        },
+        { de: "Férias proporcionais" },
+        { de: "13º proporcional" },
+        { de: "FGTS liberado pra saque" },
+        { de: "Pagamento e documentos em até 10 dias", onde: RH, prazo: "até 10 dias" },
       ],
     },
     {
@@ -166,13 +91,7 @@ export const guia: GuiaSite = {
       resumo: "Em até 6 meses, vale como sem prazo",
       titulo: "Contrato novo com a mesma empresa",
       passos: [
-        {
-          titulo: "Novo contrato com prazo em até 6 meses vale como sem prazo",
-          texto: "Todo contrato que vier, dentro de 6 meses, depois de outro contrato com prazo é considerado sem data pra acabar. A exceção é quando o primeiro terminou pela conclusão de um serviço especializado ou de um acontecimento certo.",
-          prazo: "6 meses",
-          tipoPrazo: "legal",
-          fonte: CLT("art. 452"),
-        },
+        { de: "Novo contrato com prazo em até 6 meses vale como sem prazo", prazo: "6 meses" },
       ],
     },
     {
@@ -183,24 +102,9 @@ export const guia: GuiaSite = {
       titulo: "Gravidez e acidente durante a experiência",
       intro: "A lei garante estabilidade à gestante desde a confirmação da gravidez. Pro contrato com prazo, quem fala é o TST, nas súmulas abaixo. Súmula é o entendimento do tribunal, não um prazo da lei.",
       passos: [
-        {
-          titulo: "Gravidez confirmada durante o contrato",
-          texto: "A CLT garante a estabilidade da gestante quando a gravidez é confirmada no curso do contrato, mesmo durante o aviso prévio.",
-          tipoPrazo: "sem_prazo",
-          fonte: CLT("art. 391-A"),
-        },
-        {
-          titulo: "O TST estende a estabilidade ao contrato com prazo",
-          texto: "Pela Súmula 244 do TST, a gestante tem a estabilidade mesmo quando foi admitida em contrato por tempo determinado, como o de experiência. Até 2012, a mesma súmula dizia o contrário pra experiência.",
-          tipoPrazo: "sem_prazo",
-          fonte: TST("Súmula 244, III"),
-        },
-        {
-          titulo: "Acidente do trabalho também garante o emprego",
-          texto: "Pela Súmula 378 do TST, quem tem contrato por tempo determinado também tem a garantia de emprego de quem sofreu acidente do trabalho.",
-          tipoPrazo: "sem_prazo",
-          fonte: TST("Súmula 378, III"),
-        },
+        { de: "Gravidez confirmada durante o contrato" },
+        { de: "O TST estende a estabilidade ao contrato com prazo" },
+        { de: "Acidente do trabalho também garante o emprego" },
       ],
     },
   ],
@@ -234,7 +138,7 @@ export const guia: GuiaSite = {
     { p: "Posso fazer outro contrato de experiência na mesma empresa?", r: "Se o novo contrato com prazo vier até 6 meses depois do anterior, a CLT o considera sem data pra acabar, salvo exceções de serviço especializado ou acontecimento certo." },
   ],
   ajuda: "Pra conferir datas, cláusulas e valores, procure o setor de pessoal da empresa. Se o pagamento não veio em 10 dias, se você foi dispensada grávida ou se a empresa cobra uma indenização que você não reconhece, procure o sindicato da categoria, a Defensoria Pública ou um advogado. Este guia organiza as regras e aponta a lei. Ele não substitui esse atendimento.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, a cópia do contrato e os outros documentos, e avisa o que vence.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, a cópia do contrato e os outros documentos. O app avisa o que vence.",
   naoVerificado: [
     "Se as Súmulas 244 e 378 do TST mudaram depois da edição de 2016 do livro de súmulas: a página de súmulas de hoje no site do TST não abriu.",
     "Decisões do STF sobre gestante em contrato com prazo.",

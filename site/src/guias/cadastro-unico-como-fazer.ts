@@ -6,23 +6,11 @@
 // informes do MDS e serviços do gov.br. O endereço do posto é de cada município e não entra aqui. Nenhuma renda
 // por pessoa é calculada, de propósito.
 import type { GuiaSite } from "../data/tipos";
+import { guiaCadastroUnico as app } from "../../../app/src/data/guias/cadastroUnico";
 
 const D = "2026-11-29";
 const P = (nome: string, url: string) => ({ nome, url, consultadoEm: D, status: "lido" as const });
-const URL_DEC = "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11016.htm";
-const URL_PORT = "https://www.gov.br/mds/pt-br/acesso-a-informacao/legislacao/portaria/Portaria_N_810_texto_consolidado_dezembro_2025.pdf";
-const DEC = (art: string) => P(`Decreto 11.016/2022, ${art}`, URL_DEC);
-const PORT = (art: string) => P(`Portaria MC 810/2022, ${art}, no texto consolidado pelo MDS em dezembro de 2025`, URL_PORT);
-const L15077 = (art: string) => P(`Lei 15.077/2024, ${art}`, "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L15077.htm");
-const LOAS = (art: string) => P(`Lei 8.742/1993 (LOAS), ${art}`, "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm");
-const L14601 = P("Lei 14.601/2023 (Bolsa Família), art. 5º", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm");
-const L12212 = P("Lei 12.212/2010 (Tarifa Social), art. 2º, I e II, e art. 4º, parágrafo único", "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12212.htm");
 const MDS = P("MDS, página Cadastro Único", "https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico");
-const APP_MDS = P("MDS, página Aplicativo Cadastro Único", "https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico/paginas/app-cadunico");
-const SERVICO = P("gov.br, serviço Inscrever-se no Cadastro Único", "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal");
-const COMPROVANTE = P("gov.br, serviço Emitir comprovante do Cadastro Único", "https://www.gov.br/pt-br/servicos/emitir-comprovante-do-cadastro-unico");
-const INFORME79 = P("MDS, Informe Cadastro Único nº 79, de 09/12/2025", "https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico/informes/2025/informe_cadastro_unico_n_79.pdf");
-const INFORME80 = P("MDS, Informe Cadastro Único nº 80, de 18/12/2025", "https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico/informes/2025/informe_cadastro_unico_n_80.pdf");
 const POSTO = { nome: "Posto do Cadastro Único ou CRAS da sua cidade" };
 const APP = { nome: "App Cadastro Único ou site cadunico.dataprev.gov.br", url: "https://cadunico.dataprev.gov.br/" };
 
@@ -30,6 +18,7 @@ export const guia: GuiaSite = {
   slug: "cadastro-unico-como-fazer",
   ordem: 57,
   categoria: "familia",
+  app,
   pergunta: "Cadastro Único: como fazer, quem pode e como atualizar",
   tituloSeo: "Cadastro Único: como fazer, documentos e atualização",
   descricao: "Família com renda de até meio salário mínimo por pessoa se inscreve de graça na prefeitura ou no CRAS. O que levar e a atualização a cada 24 meses.",
@@ -57,18 +46,8 @@ export const guia: GuiaSite = {
       resumo: "O registro das famílias de baixa renda",
       titulo: "O que é o Cadastro Único",
       passos: [
-        {
-          titulo: "O registro das famílias de baixa renda",
-          texto: "É o registro que o governo usa pra identificar as famílias de baixa renda e saber como elas vivem. Ele foi criado pelo governo federal, e quem faz e atualiza o cadastro é a prefeitura, de graça.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DEC("art. 2º"), nome: "Decreto 11.016/2022, art. 2º, e gov.br, serviço Inscrever-se no Cadastro Único" },
-        },
-        {
-          titulo: "Estar no cadastro é o primeiro passo, não o benefício",
-          texto: "O gov.br diz que, com o cadastro feito ou atualizado, a família pode tentar participar de vários programas sociais, e que cada programa tem uma exigência diferente.",
-          tipoPrazo: "sem_prazo",
-          fonte: SERVICO,
-        },
+        { de: "O registro das famílias de baixa renda" },
+        { de: "Estar no cadastro é o primeiro passo, não o benefício" },
       ],
     },
     {
@@ -77,37 +56,11 @@ export const guia: GuiaSite = {
       resumo: "Até meio salário mínimo por pessoa",
       titulo: "Quem pode se inscrever",
       passos: [
-        {
-          titulo: "Renda de até meio salário mínimo por pessoa",
-          texto: "Pode se inscrever a família de baixa renda: a que tem renda mensal por pessoa de até meio salário mínimo. A renda por pessoa é a renda da família no mês dividida pelo número de pessoas da família. A gente não faz essa conta.",
-          prazo: "até meio salário mínimo",
-          tipoPrazo: "sem_prazo",
-          fonte: DEC("art. 5º, II e VII"),
-        },
-        {
-          titulo: "O que não entra na renda",
-          texto: "Ficam fora da soma os benefícios assistenciais eventuais e temporários, a indenização por rompimento de barragem e os valores de programas assistenciais de transferência de renda. O BPC é a exceção: ele entra na renda. A renda eventual ou sazonal só sai da conta na forma que uma norma do ministério definir, e não achamos essa norma até 31/12/2026.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...PORT("art. 2º, X"), nome: "Portaria MC 810/2022, art. 2º, X, no texto consolidado pelo MDS em dezembro de 2025, e Decreto 11.016/2022, art. 5º, VI", consultadoEm: "2026-12-31" },
-        },
-        {
-          titulo: "Renda maior: só se um programa pedir",
-          texto: "Família com renda acima de meio salário mínimo por pessoa também pode ser cadastrada quando o Cadastro Único é exigido pra entrar num programa ou serviço social que usa o cadastro.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DEC("art. 5º, parágrafo único"), nome: "Decreto 11.016/2022, art. 5º, parágrafo único, e página Cadastro Único do MDS" },
-        },
-        {
-          titulo: "Família é quem mora junto e divide renda ou despesas",
-          texto: "Cada pessoa entra em uma família só. Duas famílias que moram na mesma casa, mas não dividem renda nem despesas, ou dividem só as contas da casa, como aluguel, água e luz, são cadastradas separadas.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DEC("arts. 5º, I, e 7º, II"), nome: "Decreto 11.016/2022, arts. 5º, I, e 7º, II, e Portaria MC 810/2022, art. 12" },
-        },
-        {
-          titulo: "Quem mora sozinho pode se cadastrar",
-          texto: "Quem mora sozinho entra como família de uma pessoa. Pra receber ou manter benefício federal de transferência de renda, como o Bolsa Família e o BPC, a lei manda fazer a inscrição ou a atualização na casa da pessoa, com as exceções que o governo define.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L15077("art. 2º, § 3º"), nome: "Lei 15.077/2024, art. 2º, § 3º, e página Cadastro Único do MDS" },
-        },
+        { de: "Renda de até meio salário mínimo por pessoa", prazo: "até meio salário mínimo" },
+        { de: "O que não entra na renda" },
+        { de: "Renda maior: só se um programa pedir" },
+        { de: "Família é quem mora junto e divide renda ou despesas" },
+        { de: "Quem mora sozinho pode se cadastrar" },
       ],
     },
     {
@@ -117,41 +70,11 @@ export const guia: GuiaSite = {
       titulo: "Onde e como fazer o cadastro",
       intro: "O cadastro é feito pela prefeitura, por isso o endereço e o horário são de cada cidade.",
       passos: [
-        {
-          titulo: "No posto do Cadastro Único ou no CRAS",
-          texto: "O cadastro é feito pessoalmente, num posto de atendimento da cidade onde a família mora. O lugar muda de cidade pra cidade: quem não sabe onde é pode procurar o CRAS (Centro de Referência de Assistência Social) ou o setor do Bolsa Família da prefeitura. É de graça.",
-          tipoPrazo: "sem_prazo",
-          onde: POSTO,
-          fonte: SERVICO,
-        },
-        {
-          titulo: "Vai uma pessoa só: o responsável pela família",
-          texto: "Não precisa ir a família toda. Vai o responsável familiar, que mora na casa, tem pelo menos 16 anos e, de preferência, é mulher, e dá as informações de todos. A entrevista leva cerca de 1 hora.",
-          prazo: "cerca de 1 hora",
-          tipoPrazo: "sem_prazo",
-          onde: POSTO,
-          fonte: { ...DEC("art. 5º, IV, a"), nome: "Decreto 11.016/2022, art. 5º, IV, a, e gov.br, serviço Inscrever-se no Cadastro Único" },
-        },
-        {
-          titulo: "Sem responsável na casa: representante legal ou procurador",
-          texto: "Se ninguém da casa pode ser o responsável, o cadastro pode ser feito por um representante legal, com tutela, curatela ou guarda, que não mora com a família. O responsável também pode mandar um procurador maior de 18 anos, com procuração e CPF.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...DEC("art. 5º, IV, b"), nome: "Decreto 11.016/2022, art. 5º, IV, b, e Portaria MC 810/2022, art. 9º" },
-        },
-        {
-          titulo: "Pela internet dá pra começar, não terminar",
-          texto: "A norma do MDS deixa o responsável pedir o cadastro por meio eletrônico, mas os dados têm de ser completados no posto da cidade em até 90 dias. Sem isso, o pedido é excluído.",
-          prazo: "até 90 dias",
-          tipoPrazo: "regulamento",
-          fonte: PORT("art. 13, I e §§ 1º e 2º"),
-        },
-        {
-          titulo: "Dificuldade de ir ao posto: cadastro em casa",
-          texto: "A prefeitura faz o cadastro em casa, com prioridade, pra família com dificuldade de acesso à informação ou de chegar ao posto. Ela também tem de manter postos fixos funcionando.",
-          tipoPrazo: "sem_prazo",
-          onde: POSTO,
-          fonte: PORT("art. 15, I e § 1º"),
-        },
+        { de: "No posto do Cadastro Único ou no CRAS", onde: POSTO },
+        { de: "Vai uma pessoa só: o responsável pela família", onde: POSTO, prazo: "cerca de 1 hora" },
+        { de: "Sem responsável na casa: representante legal ou procurador" },
+        { de: "Pela internet dá pra começar, não terminar", prazo: "até 90 dias" },
+        { de: "Dificuldade de ir ao posto: cadastro em casa", onde: POSTO },
       ],
     },
     {
@@ -161,33 +84,10 @@ export const guia: GuiaSite = {
       titulo: "Documentos: o CPF de todos da família",
       intro: "A regra mudou em dezembro de 2025, com a Portaria MDS 1.133: o título de eleitor não substitui mais o CPF.",
       passos: [
-        {
-          titulo: "CPF de cada pessoa da família",
-          texto: "Pra se cadastrar ou atualizar, é obrigatório levar documento com o número do CPF de todas as pessoas da família. O CPF passou a ser a chave de identificação de cada pessoa no Cadastro Único.",
-          tipoPrazo: "regulamento",
-          onde: POSTO,
-          documentos: ["Documento com o CPF de cada pessoa da família"],
-          fonte: PORT("art. 8º, I"),
-        },
-        {
-          titulo: "Do responsável: documento com foto e comprovante de endereço",
-          texto: "Além do CPF, o responsável leva um documento de identificação com foto e um comprovante de residência. Sem comprovante, vale uma declaração de onde mora, assinada por ele. Pessoa em situação de rua não precisa do comprovante.",
-          tipoPrazo: "regulamento",
-          documentos: ["Documento com foto do responsável", "Comprovante de residência ou declaração de onde mora"],
-          fonte: PORT("art. 8º, II"),
-        },
-        {
-          titulo: "Sem CPF, o cadastro fica aguardando",
-          texto: "Quem não tem CPF pode ser incluído, mas fica como \"aguardando CPF\" e só passa a valer pros programas depois que o CPF entra no sistema. A prefeitura tem de encaminhar quem não tem documento pra tirar. Passado um prazo que o MDS ainda vai definir, o registro sem CPF pode ser excluído.",
-          tipoPrazo: "regulamento",
-          fonte: { ...INFORME79, nome: "MDS, Informe Cadastro Único nº 79, de 09/12/2025, e Portaria MC 810/2022, art. 8º, §§ 1º e 10" },
-        },
-        {
-          titulo: "Faltou documento que não é obrigatório: não podem recusar",
-          texto: "A prefeitura não pode recusar o cadastro nem a atualização por falta de documento que não é obrigatório, nem exigir cópia dos documentos. Ajudam, sem ser obrigatórios, o comprovante de matrícula escolar das crianças e jovens até 17 anos, ou o nome da escola, e a carteira de trabalho.",
-          tipoPrazo: "regulamento",
-          fonte: { ...PORT("art. 8º, § 8º"), nome: "Portaria MC 810/2022, art. 8º, § 8º, e gov.br, serviço Inscrever-se no Cadastro Único" },
-        },
+        { de: "CPF de cada pessoa da família", onde: POSTO },
+        { de: "Do responsável: documento com foto e comprovante de endereço" },
+        { de: "Sem CPF, o cadastro fica aguardando" },
+        { de: "Faltou documento que não é obrigatório: não podem recusar" },
       ],
     },
     {
@@ -196,61 +96,14 @@ export const guia: GuiaSite = {
       resumo: "A cada 24 meses ou se algo mudar",
       titulo: "Atualizar o cadastro: a cada 24 meses ou quando algo mudar",
       passos: [
-        {
-          titulo: "No máximo a cada 24 meses",
-          texto: "As informações têm de ser atualizadas no prazo máximo de 24 meses, contados da inclusão ou da última atualização, mesmo que nada tenha mudado. Pros programas federais de transferência de renda, a lei fixa o mesmo prazo máximo.",
-          prazo: "24 meses",
-          tipoPrazo: "legal",
-          onde: POSTO,
-          fonte: { ...L15077("art. 2º, caput"), nome: "Lei 15.077/2024, art. 2º, caput; Decreto 11.016/2022, art. 12; Portaria MC 810/2022, art. 19" },
-        },
-        {
-          titulo: "Mudou algo na família: atualizar",
-          texto: "O gov.br diz pra atualizar também sempre que houver mudança: alguém nasceu ou morreu, a família mudou de endereço ou de cidade, alguém foi morar em outro lugar, as crianças entraram ou mudaram de escola, alguém passou a ganhar mais ou menos.",
-          tipoPrazo: "sem_prazo",
-          onde: POSTO,
-          fonte: SERVICO,
-        },
-        {
-          titulo: "Nada mudou: confirmar os dados vale como atualização",
-          texto: "Quando nada mudou nos dados, a norma do MDS prevê que o responsável confirme o cadastro por meio eletrônico, e diz que essa confirmação tem o mesmo efeito da atualização.",
-          tipoPrazo: "regulamento",
-          fonte: PORT("arts. 13, II, e 21"),
-        },
-        {
-          titulo: "Às vezes o cadastro atualiza sozinho",
-          texto: "Desde dezembro de 2025, o cadastro pode contar como atualizado quando o governo muda os dados com informação de outros registros, como renda de emprego formal, benefício do INSS ou a morte de alguém da família. Não vale pra quem mora sozinho, nem duas vezes seguidas: a atualização seguinte é feita pelo responsável, no posto ou em casa. O aviso chega pelo app Cadastro Único.",
-          tipoPrazo: "regulamento",
-          fonte: { ...INFORME80, nome: "MDS, Informe Cadastro Único nº 80, de 18/12/2025, e Portaria MC 810/2022, art. 19, § 1º" },
-        },
-        {
-          titulo: "A partir de 18 meses, pode vir a convocação",
-          texto: "A família pode ser convocada pra atualizar a partir de 18 meses da última atualização. O governo federal define um calendário pros cadastros nessa situação.",
-          prazo: "18 meses",
-          tipoPrazo: "regulamento",
-          fonte: { ...MDS, nome: "Página Cadastro Único do MDS e Portaria MC 810/2022, art. 19, § 2º" },
-        },
-        {
-          titulo: "Aviso de 90 dias antes de suspender o benefício",
-          texto: "Nos programas federais de transferência de renda, a lei manda avisar a família com pelo menos 90 dias, prorrogáveis uma vez, antes de suspender o benefício por cadastro fora do prazo. A suspensão depende de ficar provado que a família recebeu o aviso. O BPC tem regra própria, na seção dos programas.",
-          prazo: "90 dias",
-          tipoPrazo: "legal",
-          fonte: L15077("art. 2º, §§ 1º e 5º"),
-        },
-        {
-          titulo: "Mudou de cidade: procurar a prefeitura nova",
-          texto: "Quando a família muda de cidade, a norma do MDS manda procurar o Cadastro Único da cidade nova, com os documentos obrigatórios, pra fazer a transferência e a atualização.",
-          tipoPrazo: "sem_prazo",
-          onde: POSTO,
-          fonte: PORT("art. 23"),
-        },
-        {
-          titulo: "Com 48 meses sem atualizar, o cadastro pode ser excluído",
-          texto: "A prefeitura e o governo federal podem excluir o cadastro cuja inclusão ou última atualização foi há 48 meses ou mais. O MDS diz que, com o cadastro desatualizado, benefícios podem ser bloqueados, suspensos ou cancelados.",
-          prazo: "48 meses",
-          tipoPrazo: "regulamento",
-          fonte: { ...PORT("arts. 25, VI, e 27, I"), nome: "Portaria MC 810/2022, arts. 25, VI, e 27, I, e página Cadastro Único do MDS" },
-        },
+        { de: "No máximo a cada 24 meses", onde: POSTO, prazo: "24 meses" },
+        { de: "Mudou algo na família: atualizar", onde: POSTO },
+        { de: "Nada mudou: confirmar os dados vale como atualização" },
+        { de: "Às vezes o cadastro atualiza sozinho" },
+        { de: "A partir de 18 meses, pode vir a convocação", prazo: "18 meses" },
+        { de: "Aviso de 90 dias antes de suspender o benefício", prazo: "90 dias" },
+        { de: "Mudou de cidade: procurar a prefeitura nova", onde: POSTO },
+        { de: "Com 48 meses sem atualizar, o cadastro pode ser excluído", prazo: "48 meses" },
       ],
     },
     {
@@ -260,32 +113,10 @@ export const guia: GuiaSite = {
       resumo: "No app ou no site, e como tirar o comprovante",
       titulo: "Como consultar e tirar o comprovante",
       passos: [
-        {
-          titulo: "No app Cadastro Único ou no site",
-          texto: "O app Cadastro Único, no celular ou na versão web, mostra quem está na família e o NIS de cada um, diz se o cadastro está atualizado e emite o comprovante. Pra quem ainda não tem cadastro, ele mostra um posto perto.",
-          tipoPrazo: "sem_prazo",
-          onde: APP,
-          fonte: APP_MDS,
-        },
-        {
-          titulo: "Os dados pra consultar",
-          texto: "Pra consultar, o gov.br pede nome completo, nome da mãe, data de nascimento e o estado e a cidade onde o cadastro foi feito. Também dá pra entrar com a conta gov.br.",
-          tipoPrazo: "sem_prazo",
-          onde: APP,
-          fonte: COMPROVANTE,
-        },
-        {
-          titulo: "O que vem no comprovante",
-          texto: "O comprovante traz o código familiar, a data do cadastro, a da última atualização e a data limite pra atualizar de novo, a faixa de renda, e o nome, a data de nascimento e o NIS de cada pessoa. Também sai no posto, no CRAS ou na prefeitura, de graça.",
-          tipoPrazo: "sem_prazo",
-          fonte: COMPROVANTE,
-        },
-        {
-          titulo: "Como saber se precisa atualizar",
-          texto: "O MDS diz que dá pra ver pelo site ou pelo app do Cadastro Único, por mensagem no app Bolsa Família ou no CAIXA Tem, ou no CRAS. Pra dúvidas, o telefone do MDS é o 121, de graça.",
-          tipoPrazo: "sem_prazo",
-          fonte: MDS,
-        },
+        { de: "No app Cadastro Único ou no site", onde: APP },
+        { de: "Os dados pra consultar", onde: APP },
+        { de: "O que vem no comprovante" },
+        { de: "Como saber se precisa atualizar" },
       ],
     },
     {
@@ -295,32 +126,10 @@ export const guia: GuiaSite = {
       titulo: "Programas que usam o Cadastro Único",
       intro: "O MDS diz que o cadastro é a porta de entrada de mais de 40 programas. Cada um tem regra própria, nos guias abaixo.",
       passos: [
-        {
-          titulo: "Bolsa Família",
-          texto: "A lei do programa pede inscrição no Cadastro Único e renda por pessoa de até R$ 218 por mês. O guia do Bolsa Família tem as outras regras.",
-          prazo: "até R$ 218 por pessoa",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...L14601, consultadoEm: "2026-12-31" },
-        },
-        {
-          titulo: "BPC: cadastro em dia, com prazo pra regularizar",
-          texto: "A lei exige inscrição no CPF e no Cadastro Único pra conceder, manter e revisar o BPC. Quem recebe e está fora do cadastro, ou com ele desatualizado há mais de 24 meses, tem 45 dias, em cidade pequena, ou 90 dias, em cidade com mais de 50 mil habitantes, contados do aviso, pra regularizar.",
-          prazo: "45 ou 90 dias",
-          tipoPrazo: "legal",
-          fonte: LOAS("art. 20, § 12, e art. 21-B"),
-        },
-        {
-          titulo: "Tarifa Social de energia",
-          texto: "Tem direito a casa de família do Cadastro Único com renda de até meio salário mínimo por pessoa, ou onde mora alguém que recebe o BPC. A lei manda o governo e as distribuidoras incluírem automaticamente quem se encaixa.",
-          tipoPrazo: "sem_prazo",
-          fonte: L12212,
-        },
-        {
-          titulo: "Outros programas",
-          texto: "O MDS cita também a Carteira da Pessoa Idosa, o Seguro-Defeso, o Pé-de-Meia, o Auxílio Gás e o Minha Casa, Minha Vida, que tem seleção própria. O gov.br cita a isenção de taxa em concurso público e o ID Jovem. Estados e cidades podem ter programas próprios que usam o cadastro.",
-          tipoPrazo: "sem_prazo",
-          fonte: { ...MDS, nome: "Página Cadastro Único do MDS e gov.br, serviço Inscrever-se no Cadastro Único" },
-        },
+        { de: "Bolsa Família", prazo: "até R$ 218 por pessoa" },
+        { de: "BPC: cadastro em dia, com prazo pra regularizar", prazo: "45 ou 90 dias" },
+        { de: "Tarifa Social de energia" },
+        { de: "Outros programas" },
       ],
     },
   ],
@@ -354,7 +163,7 @@ export const guia: GuiaSite = {
     { p: "Cadastro Único tem desconto na conta de luz?", r: "A Tarifa Social de energia é pra casa de família do Cadastro Único com renda de até meio salário mínimo por pessoa, ou com alguém que recebe o BPC. A lei manda incluir automaticamente quem se encaixa." },
   ],
   ajuda: "Pra dúvida sobre o cadastro, procure o posto do Cadastro Único ou o CRAS da sua cidade, ou ligue 121, do MDS, de graça. Se o cadastro foi recusado ou excluído, ou o benefício foi bloqueado, e a prefeitura não resolveu, procure a Defensoria Pública. Este guia organiza as regras e aponta a norma. Ele não substitui o atendimento do seu município.",
-  appTexto: "O app Acervo ainda não tem este guia. Ele guarda no celular, sem conta, o CPF e os documentos da família que o Cadastro Único pede, e o comprovante do cadastro, e avisa o que vence, como a validade de um documento.",
+  appTexto: "No Acervo, este guia fica pra consulta, e você guarda no celular, sem conta, o CPF e os documentos da família que o Cadastro Único pede, e o comprovante do cadastro. O app avisa o que vence, como a validade de um documento.",
   naoVerificado: [
     "Texto da Portaria MDS 1.133/2025 no Diário Oficial: lemos a Portaria 810 consolidada pelo MDS e o informe que descreve a mudança.",
     "Prazo máximo pra pessoa ficar \"aguardando CPF\" antes da exclusão: o MDS disse que sairia em instrução normativa, que não lemos.",
