@@ -1977,3 +1977,12 @@ Ela recebeu os três desenhos de 25/12 em imagem e aprovou os três ("faz", "sim
 7. **Ficou de fora:** o resultado de exemplo no topo (desenho 2) e o topo com botão e adesivo (desenho 3), porque a pergunta ocupa o lugar. O exemplo continua em `/tenho-direito?exemplo`.
 8. **Não mudou:** as perguntas, as regras, a conta, o cofre e o que sai do aparelho. Sem script, as seis perguntas aparecem em lista.
 9. **Peso:** só a primeira cena vem na página. As outras são arquivos (`/cenas/nome.svg`) e cada uma é buscada uma pergunta antes.
+
+## 01/01/2027, parte 163: perguntas frequentes são a última seção da página
+
+Na página do app, as perguntas vinham antes do celular e do "Sem conta e sem nuvem", e ela achou estranho: pergunta frequente é fim de página. No "Tenho direito?" era igual, com "O Acervo tem muito mais" depois delas.
+
+1. Nas duas páginas, as perguntas são agora a última seção, logo acima do rodapé. O convite (com os botões) vem antes.
+2. Nenhum texto mudou.
+3. Nos guias, a ordem continua a mesma por enquanto: depois das perguntas vêm "Quando procurar ajuda", o convite do app e o "Veja também".
+4. Saiu de baixo do bloco do "Tenho direito?" a frase "A conta é feita no seu celular. As respostas não saem dele.": "conta" ali se lia como cadastro. Fica só a linha do resultado guardado, pra quem já guardou, e o link das regras. Que as respostas não saem do celular continua dito nas perguntas frequentes e no cartão de guardar.

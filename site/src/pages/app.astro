@@ -262,24 +262,6 @@ const avisos = [
     </div>
   </section>
 
-  <section class="miolo faq" aria-labelledby="faq-t">
-    <h2 id="faq-t">Perguntas frequentes</h2>
-    <div class="faq-lista">
-      {faq.map((f) => (
-        <details>
-          <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
-          <p>{f.r}</p>
-          {f.tabela && (
-            <table class="faq-tab" aria-label="Preço da sincronização por tamanho">
-              <thead><tr><td></td>{f.tabela.cab.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-              <tbody>{f.tabela.linhas.map(([rot, ...vals]) => <tr><th scope="row">{rot}</th>{vals.map((v) => <td class="num">{v}</td>)}</tr>)}</tbody>
-            </table>
-          )}
-        </details>
-      ))}
-    </div>
-  </section>
-
   {/* o celular com os três avisos: estava no topo até 25/12/2026 (parte 143) */}
   <section class="miolo no-fim">
     <figure class="palco" aria-label="Ilustração da Central do app e de três avisos do app, com datas de exemplo">
@@ -308,6 +290,25 @@ const avisos = [
     <div class="fecho-acao">
       <BotaoApp principal grande />
       <a class="botao grande" href="/guias">Ver os guias</a>
+    </div>
+  </section>
+
+  {/* as perguntas são a última seção da página (01/01/2027, parte 163) */}
+  <section class="miolo faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">Perguntas frequentes</h2>
+    <div class="faq-lista">
+      {faq.map((f) => (
+        <details>
+          <summary><span>{f.p}</span><span class="mais" aria-hidden="true"></span></summary>
+          <p>{f.r}</p>
+          {f.tabela && (
+            <table class="faq-tab" aria-label="Preço da sincronização por tamanho">
+              <thead><tr><td></td>{f.tabela.cab.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>{f.tabela.linhas.map(([rot, ...vals]) => <tr><th scope="row">{rot}</th>{vals.map((v) => <td class="num">{v}</td>)}</tr>)}</tbody>
+            </table>
+          )}
+        </details>
+      ))}
     </div>
   </section>
 </Base>
