@@ -2017,3 +2017,11 @@ Palavras da autora, com a foto do "IPVA 2027" na página inicial: "tem que deixa
 4. **Menor que o título do lado**, em toda largura.
 5. **O tipo do prazo continua reto** (parte 154). Os outros seguem tortos.
 6. **Não viram adesivo** as contagens brancas ("5 guias", "7 mudanças"): são a informação do bloco, e aparecem em todos. O adesivo é um por tela, e luto segue sem nenhum.
+
+## 01/01/2027, parte 167: folga entre a etiqueta e o desenho
+
+Palavras da autora, com a foto do bloco "Todos os prazos": "esse calendario diminui um pouco seu tamanho pra ter uma folga de espaço do botao".
+
+1. **O calendário** foi de 104 px pra 88 px no computador. A folga até a etiqueta "409 prazos" foi de 7 px pra 21 px.
+2. **Os outros blocos foram medidos** em 24 larguras, de 320 a 1680 px. No celular, a sacola, o carro e o capim da Casa também encostavam, e diminuíram.
+3. **Regra:** entre a etiqueta branca e o desenho sobram pelo menos 13 px, em toda largura.
