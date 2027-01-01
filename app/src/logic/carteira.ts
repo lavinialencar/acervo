@@ -37,16 +37,22 @@ export function facesDaCarteira<T extends Papel>(arquivos: T[]): { frente: T | n
   return { frente, verso, outras, pdfs: arquivos.filter(ehPdf) };
 }
 
-// Com que nome cada arquivo novo entra: a face pedida, depois a que estiver livre, depois "Foto 3". PDF fica com o dele.
+// Com que nome cada arquivo novo entra: a face pedida, a que o nome do arquivo diz, a que estiver livre e, depois, "Foto 3". PDF fica com o dele.
 export function nomesNaCarteira(arquivos: Papel[], novos: Papel[], face?: Face): string[] {
   const { frente, verso, outras } = facesDaCarteira(arquivos);
   const livres: Face[] = [...(frente ? [] : (['Frente'] as const)), ...(verso ? [] : (['Verso'] as const))];
   if (face && livres.includes(face)) livres.sort((a, b) => Number(b === face) - Number(a === face));
+  // Escolhidos juntos, o verso pode vir antes da frente: quem diz qual é reserva o lugar antes dos outros.
+  const reservada = new Map<Papel, Face>();
+  for (const a of face ? [] : novos.filter((n) => !ehPdf(n))) {
+    const dita = livres.find((f) => DIZ_A_FACE[f].test(a.nome));
+    if (dita) reservada.set(a, livres.splice(livres.indexOf(dita), 1)[0]);
+  }
   let numero = 2 + outras.length;
   return novos.map((a) => {
     if (ehPdf(a)) return a.nome;
     const ext = a.nome.includes('.') ? a.nome.split('.').pop()!.toLowerCase() : 'jpg';
-    const livre = livres.shift();
+    const livre = reservada.get(a) ?? livres.shift();
     return `${livre ?? `Foto ${++numero}`}.${ext}`;
   });
 }

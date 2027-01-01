@@ -273,7 +273,8 @@ export function AjustesScreen() {
         <Grade colunas={colunas} vao={medidas.vao}>
           <BlocoDeNumero
             desenho="calendario"
-            nome="Avisos no calendário"
+            // Em 320 e 360, "no calendário" não cabe numa linha e a última palavra ficava sozinha.
+            nome={largura < 165 ? 'Calendário de avisos' : 'Avisos no calendário'}
             conta={textoPrazosNoCalendario(contagem.noCalendario).toLowerCase()}
             falado={`${textoPrazosNoCalendario(contagem.noCalendario).toLowerCase()}. ${NO_NAVEGADOR ? 'Baixa' : 'Gera'} um arquivo`}
             altura={ALTURA}

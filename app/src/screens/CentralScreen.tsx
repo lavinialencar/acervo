@@ -6,7 +6,7 @@ import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
-import { DA_CASA, donoDe, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
+import { DA_CASA, donoDe, ehDeFalecido, filtrarPorDono, opcoesDoFiltro, type FiltroDeDono } from '../logic/pessoas';
 import { AnoEmFaixas } from '../components/AnoEmFaixas';
 import { Avatar } from '../components/Avatar';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
@@ -407,7 +407,8 @@ export function CentralScreen() {
   const dosDocumentos =
     metades && !dentro ? (
       <DocumentosDaCentral
-        documentos={filtrarPorDono(documentos, escolhido, (d) => d.donoId ?? null, pessoas)}
+        // Documento de quem morreu não avisa (ehDeFalecido), e aqui a validade vem na frente.
+        documentos={filtrarPorDono(documentos.filter((d) => !ehDeFalecido(pessoas)(d)), escolhido, (d) => d.donoId ?? null, pessoas)}
         largura={metades.largura}
         aoAbrir={(id) => navigation.navigate('Documento', { id })}
         aoVerTodos={() => navigation.navigate('Acervo', { screen: 'Documentos', initial: false })}

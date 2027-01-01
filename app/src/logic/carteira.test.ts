@@ -26,6 +26,14 @@ describe('a carteira de papel', () => {
     expect(facesDaCarteira([arquivo('costas.jpg')])).toMatchObject({ frente: null, verso: { nome: 'costas.jpg' } });
   });
 
+  it('escolhidos juntos, cada um entra na face que o nome diz, e a página tocada manda mais', () => {
+    const v = { nome: 'cnh-verso.png', mime: 'image/png' };
+    const f = { nome: 'cnh-frente.png', mime: 'image/png' };
+    expect(nomesNaCarteira([], [v, f])).toEqual(['Verso.png', 'Frente.png']);
+    expect(nomesNaCarteira([], [foto, f])).toEqual(['Verso.jpg', 'Frente.png']);
+    expect(nomesNaCarteira([], [v], 'Frente')).toEqual(['Frente.png']);
+  });
+
   it('a caderneta tem sempre frente e verso, e a terceira foto vem depois', () => {
     expect(paginasDaCarteira([]).map((p) => [p.nome, p.arquivo])).toEqual([['Frente', null], ['Verso', null]]);
     expect(paginasDaCarteira([arquivo('a.jpg'), arquivo('b.jpg'), arquivo('c.jpg')]).map((p) => p.nome)).toEqual(['Frente', 'Verso', 'Foto 3']);
