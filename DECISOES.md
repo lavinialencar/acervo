@@ -1945,7 +1945,7 @@ Decididas em 21 e 22/12 (partes 114 e 120): vem ligado, a pessoa desliga no perf
 2. **Onde aparece:** sempre na tela Vacinas do perfil; na Central, de 15 dias antes até o fim. No app de loja, um aviso às 9h do primeiro dia. Não é prazo: não entra na contagem nem no calendário.
 3. **Previsto diz a época, nunca o dia:** "Prevista pro fim de março. A de 2026 foi de 28/03 a 30/05." Quando a data do ano sair, entra uma linha em `JANELAS` (`app/src/logic/campanhas.ts`) e o app é publicado.
 4. **O estado é perguntado ali mesmo,** porque a data muda. Quem ainda não disse usa o de "Eu". A idade, a espécie e o estado não são mandados pra buscar campanha nenhuma: a conta é no aparelho.
-5. **Só data lida em fonte oficial, ou na Agência Brasil quando é ela que traz.** Da raiva, cinco: BA, AL, DF, RJ e MS. Pra 18 estados não achei data estadual de 2026, e a tela diz que a prefeitura informa. PR, RS, SC e SP não fazem, segundo o Ministério da Saúde. Gripe no Norte fica sem data: as fontes oficiais não batem (o Ministério fala em janeiro, o Acre em novembro).
+5. **Só data lida em fonte oficial, ou na Agência Brasil quando é ela que traz.** Da raiva, cinco: BA, AL, DF, RJ e MS. A data do RJ e a da multivacinação vêm da Agência Brasil; em Alagoas, não conferi se a campanha foi prorrogada. Pra 18 estados não achei data estadual de 2026, e a tela diz que a prefeitura informa. PR, RS, SC e SP não fazem, segundo o Ministério da Saúde. Gripe no Norte fica sem data: as fontes oficiais não batem (o Ministério fala em janeiro, o Acre em novembro).
 6. **Dose anotada desde o começo da campanha tira o aviso daquela pessoa.** O app não diz que ela está em dia.
 
 ## Decisões abertas

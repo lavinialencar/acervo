@@ -364,7 +364,7 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
               primeira
               icone={<Desenho nome="coracao" tamanho={30} />}
               titulo="Ficha de emergência"
-              frase="Alergias, remédios e quem avisar"
+              frase="Pra quem for socorrer"
               aoTocar={() => navigation.navigate('FichaDaPessoa', { id })}
             />
           </Grupo>

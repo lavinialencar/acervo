@@ -44,8 +44,8 @@ interface Janela {
 export const JANELAS: Janela[] = [
   // Ministério da Saúde, informe técnico da vacinação contra a influenza de 2026 (Nordeste, Centro-Oeste, Sul e Sudeste).
   { campanha: 'gripe', ufs: UFS.filter((u) => !NORTE.includes(u)), inicio: '2026-03-28', fim: '2026-05-30', fonte: 'Ministério da Saúde' },
-  // Agência Brasil, 08/2026, e Secretaria da Saúde de Goiás (goias.gov.br, mesma campanha nacional).
-  { campanha: 'multivacinacao', ufs: null, inicio: '2026-08-03', fim: '2026-09-01', fonte: 'Ministério da Saúde' },
+  // Agência Brasil e Secretaria da Saúde de Goiás, as duas de 03/08/2026. A página do Ministério não abriu na leitura.
+  { campanha: 'multivacinacao', ufs: null, inicio: '2026-08-03', fim: '2026-09-01', fonte: 'Agência Brasil' },
   // saude.ms.gov.br, nota da campanha de 2026.
   { campanha: 'raiva', ufs: ['MS'], inicio: '2026-08-01', fim: '2026-11-30', fonte: 'Secretaria de Saúde de MS' },
   // ba.gov.br/saude, boletim da raiva de setembro de 2026.
