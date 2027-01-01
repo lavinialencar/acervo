@@ -136,13 +136,17 @@ export async function gerarOg(g: GuiaSite): Promise<Buffer> {
   const cor = claro ? "#FFFFFF" : TINTA;
   let tam = 64, linhas = semOrfa(TITULO, g.pergunta, tam, MAXT, -0.025);
   while (linhas.length > 3 && tam > 46) { tam -= 3; linhas = semOrfa(TITULO, g.pergunta, tam, MAXT, -0.025); }
+  // "Como / fazer testamento": encolhe até caber numa linha, em vez de deixar uma palavra sozinha.
+  if (linhas.length === 2 && !linhas[0].includes(" ")) for (let t = tam; t >= 54; t -= 2) if (quebrar(TITULO, g.pergunta, t, MAXT, -0.025).length === 1) { tam = t; linhas = [g.pergunta]; break; }
   const alt = tam * 1.05, topoT = 136 + tam;
   const titulo = linhas.map((l, i) => texto(TITULO, l, X, topoT + i * alt, tam, cor, -0.025)).join("");
 
   const m = marcoDaImagem(g);
   let pe: string;
   if (m) {
-    const quando = m.quando[0].toUpperCase() + m.quando.slice(1), tipo = rotuloPrazo[m.tipoPrazo];
+    // "120 dias da licença, Fim da licença-maternidade" diz a mesma coisa duas vezes: fica "120 dias".
+    const curto = m.quando.replace(/^(.*?\d+ (?:dias?|meses|anos?)(?: úteis)?) d[ao]s? (\S+)$/i, (tudo, tempo, palavra) => (m.titulo.toLowerCase().includes(palavra.toLowerCase()) ? tempo : tudo));
+    const quando = curto[0].toUpperCase() + curto.slice(1), tipo = rotuloPrazo[m.tipoPrazo];
     const LARG = 660, DENTRO = LARG - 56;
     let tq = 56;
     while (largura(TITULO, quando, tq, -0.03) > DENTRO * 0.5 && tq > 38) tq -= 2;
