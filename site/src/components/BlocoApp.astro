@@ -1,15 +1,22 @@
 ---
-// Chamada pro app, no início do site e no fim de todo guia. Arranjo A, "com a tela do app", escolha dela em 23/12/2026
-// ("o A ganha disparado", DECISOES parte 126): o texto e o botão azul à esquerda, a tela Central à direita, cortada pelo
-// pé do bloco. Antes, o botão claro quase sumia no fundo (contraste de 1,17:1) e não alinhava com nada.
-// Onde a tela não cabe ou não combina, a chamada é a ChamadaApp.astro (o arranjo D, centrado).
+// Chamada pro app, no início do site e no fim de todo guia. Desde 01/01/2027 (DECISOES parte 164, proposta 27, escolha
+// dela) é um bloco azul com a pessoa no pé e dois avisos do app por cima, no lugar do celular desenhado, que não combinava
+// mais com o resto. O celular continua só no fim da página do app (app.astro, `.no-fim`), a pedido dela.
+// Onde o bloco grande não combina, a chamada é a ChamadaApp.astro (centrada).
 // `noGuia`: o bloco mora dentro do miolo do guia (largura e espaço de cima vêm do guia) e não imprime.
+// `calmo`: guia de luto, em cinza, sem gente e sem aviso.
 import BotaoApp from "./BotaoApp.astro";
-import TelaCentral from "./TelaCentral.astro";
-interface Props { noGuia?: boolean }
-const { noGuia = false } = Astro.props;
+import { CENAS } from "../data/cenas";
+interface Props { noGuia?: boolean; calmo?: boolean }
+const { noGuia = false, calmo = false } = Astro.props;
+const [larg, alt] = CENAS.guardar.caixa;
+// dados de exemplo, os mesmos das telas da página do app
+const avisos = [
+  { titulo: "Vence: CNH", quando: "Vence em 30\u00a0dias, 26/03/2027." },
+  { titulo: "Registrar o bebê no\u00a0cartório", quando: "Vence em 7\u00a0dias, 15/03/2027." },
+];
 ---
-<section class:list={["appb", "em-fosco", noGuia ? "appb-guia nao-imprime" : "miolo appb-inicio"]} aria-labelledby="appb-t">
+<section class:list={["appb", calmo ? "appb-calmo" : "appb-azul", noGuia ? "appb-guia nao-imprime" : "miolo appb-inicio"]} aria-labelledby="appb-t">
   <div class="appb-txt">
     <h2 id="appb-t">E depois do guia, o Acervo</h2>
     <p>O app guarda seus documentos no celular, <b>sem conta e sem nuvem</b>, e transforma cada guia em pendências com a data certa.</p>
@@ -18,66 +25,96 @@ const { noGuia = false } = Astro.props;
       <li>Cada prazo com a data&nbsp;certa</li>
       <li>Seus&nbsp;documentos no&nbsp;celular</li>
     </ul>
-    <BotaoApp principal grande />
+    {!calmo && <BotaoApp grande />}
   </div>
-  {/* ilustração com dados de exemplo: o leitor de tela já tem tudo no texto */}
-  <div class="appb-cel" aria-hidden="true"><TelaCentral /></div>
+  {calmo ? <div class="appb-bt"><BotaoApp principal grande /></div> : (
+    /* ilustração com dados de exemplo: o leitor de tela já tem tudo no texto */
+    <div class="appb-cena" aria-hidden="true">
+      <img src="/arte/guardar.svg" alt="" width={larg} height={alt} loading="lazy" decoding="async" />
+      {avisos.map((a) => (
+        <div class="appb-av">
+          <span class="av-cab"><b>Acervo</b><span>9:00</span></span>
+          <span class="av-t">{a.titulo}</span>
+          <span class="av-q">{a.quando}</span>
+        </div>
+      ))}
+    </div>
+  )}
 </section>
 <style>
-/* o botão fecha a coluna do texto e a tela ocupa a direita: nada fica sozinho numa linha (item 35 do checklist). A tela
-   sai pelo pé do bloco e mostra só prazos inteiros: em vez de cortar numa altura fixa (que partia um texto a 320 e
-   899 px), o que passa do segundo prazo e a barra saem da tela */
-.appb{background:var(--fosco);border-radius:32px;padding:56px 56px 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 64px;align-items:center}
-.appb-txt{padding-bottom:56px}
+/* o botão fecha a coluna do texto e a cena ocupa a direita: nada fica sozinho numa linha (item 35 do checklist) */
+.appb{border-radius:32px;overflow:hidden;display:grid;align-items:center}
+.appb-azul{grid-template-columns:minmax(0,1fr) 480px;gap:0 32px;padding:0 32px 0 56px;background:var(--no);color:#fff}
+.appb-txt{padding:56px 0}
 .appb h2{margin:0;font-size:clamp(32px,3.7vw,50px);letter-spacing:-.02em!important;line-height:1.02}
-.appb-txt > p{margin:16px 0 0;font-size:18px;color:var(--tinta-2)}
+.appb-txt > p{margin:16px 0 0;font-size:18px;line-height:1.5}
 .appb-lista{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:10px}
 .appb-lista li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:12px;font-size:17px;font-weight:600;line-height:1.35}
-.appb-lista li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--no);margin-top:7px}
-.appb-cel{align-self:end}
-.appb-cel :global(:is(.cb-l:nth-of-type(n+3),.cb-grupo + .cb-grupo,.cel-barra)){display:none}
-/* a moldura do celular em tinta, como o traço dos desenhos */
-.appb-cel :global(.cel-tela){padding-bottom:12px;border:0;border-radius:36px 36px 0 0;box-shadow:0 0 0 9px var(--tinta)}
+.appb-lista li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amarelo);margin-top:7px}
+/* no azul o botão é branco: o azul dele sumiria no fundo */
+.appb-azul :global(.botao){background:#fff;color:var(--no-escuro)}
+.appb-azul :global(.botao:hover),.appb-azul :global(.botao:active){background:var(--no-claro)}
+.appb-azul :global(.botao:focus-visible){outline-color:#fff}
+.appb-cena{position:relative;align-self:end;height:424px}
+.appb-cena img{position:absolute;right:6px;bottom:0;display:block;width:330px;height:auto}
+.appb-av{position:absolute;display:flex;flex-direction:column;width:272px;padding:14px 17px 15px;border-radius:20px;background:#fff;color:var(--tinta);box-shadow:0 10px 30px rgba(20,25,60,.18)}
+.appb-av:nth-of-type(1){left:0;top:0}
+.appb-av:nth-of-type(2){right:0;top:82px}
+.av-cab{display:flex;justify-content:space-between;font-size:12.5px;line-height:1.3;color:var(--fraco)}
+.av-cab b{color:var(--tinta)}
+.av-t{margin-top:5px;font-family:var(--ft);font-size:17px;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+.av-q{margin-top:3px;font-size:14px;line-height:1.35;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.appb-calmo{grid-template-columns:minmax(0,1fr) auto;gap:0 48px;padding:0 48px;background:var(--bloco-cinza)}
+.appb-calmo .appb-txt{padding:44px 0}
+.appb-calmo h2{font-size:clamp(28px,3vw,38px)}
+.appb-calmo .appb-lista{margin-bottom:0}
+.appb-calmo .appb-lista li::before{background:var(--tinta-2)}
 .appb-inicio{width:calc(100% - 32px);max-width:1072px;margin-top:120px;margin-bottom:24px}
-@media (max-width:899px){
-  .appb{grid-template-columns:minmax(0,1fr) 270px;gap:0 32px;padding:36px 32px 0}
-  .appb-txt{padding-bottom:36px}
-  .appb-inicio{margin-top:96px}
+@media (max-width:1060px){
+  .appb-azul{grid-template-columns:minmax(0,1fr) 340px;gap:0 24px;padding:0 24px 0 32px}
+  .appb-txt{padding:36px 0}
+  .appb-cena{height:404px}
+  .appb-cena img{right:0;width:262px}
+  .appb-av{width:252px}
+  .appb-av:nth-of-type(2){top:90px}
 }
-/* no celular a tela desce pra baixo do botão, que ocupa a largura toda (mesmo ponto de troca do "Tenho direito?") */
+@media (max-width:899px){.appb-inicio{margin-top:96px}}
+/* no celular a cena desce pra baixo do botão, que ocupa a largura toda (mesmo ponto de troca do "Tenho direito?") */
 @media (max-width:720px){
-  .appb{grid-template-columns:minmax(0,1fr);gap:0;padding:32px 22px 0;border-radius:26px}
-  .appb-txt :global(.botao){width:100%;justify-content:center}
-  .appb-cel{width:min(320px,100% - 16px);justify-self:center}
+  .appb-azul,.appb-calmo{grid-template-columns:minmax(0,1fr);padding:0 22px;border-radius:26px}
+  .appb-txt{padding:32px 0 26px}
+  .appb-calmo .appb-txt{padding-bottom:0}
+  .appb-bt{padding:26px 0 30px}
+  .appb :global(.botao){width:100%;justify-content:center}
+  .appb-cena{justify-self:center;width:min(340px,100%);height:382px}
+  .appb-cena img{right:50%;width:250px;transform:translateX(50%)}
+  .appb-av{width:min(252px,88%)}
 }
+@media (max-width:374px){.appb-av{width:92%;padding-inline:14px}.av-q{font-size:13px}}
 </style>
 <script>
-  // Os blocos da tela crescem um depois do outro, uma vez, quando a chamada entra na tela, como no topo da página do app.
-  // O ponto de partida (32 px abaixo, blocos a 94%) vem do styles/entrada.css, desde a primeira pintura. Página aberta já
-  // abaixo do bloco, impressão ou menos movimento: a tela aparece pronta (--f vale 1 sem o script).
+  // Os dois avisos chegam um depois do outro, uma vez, quando o bloco entra na tela. O ponto de partida vem do
+  // styles/entrada.css, desde a primeira pintura. Página aberta já abaixo do bloco, impressão ou menos movimento: prontos.
   import { gsap } from "gsap";
   import { podeAnimar, solta } from "../scripts/entrada";
-  const cel = document.querySelector<HTMLElement>(".appb-cel");
-  if (cel && podeAnimar() && cel.getBoundingClientRect().bottom >= 0) {
-    const blocos = [...cel.querySelectorAll<HTMLElement>(".dia")];
-    gsap.set(cel, { y: 32 });
-    blocos.forEach((l) => l.style.setProperty("--f", "0"));
+  const cena = document.querySelector<HTMLElement>(".appb-cena");
+  if (cena && podeAnimar() && cena.getBoundingClientRect().bottom >= 0) {
+    const avisos = [...cena.querySelectorAll<HTMLElement>(".appb-av")];
+    gsap.set(avisos, { y: -18, autoAlpha: 0 });
     let tl: gsap.core.Timeline | null = null;
     const fim = () => {
       olho.disconnect();
       window.removeEventListener("beforeprint", pronto);
-      blocos.forEach((l) => l.style.removeProperty("--f"));
-      gsap.set(cel, { clearProps: "transform" });
+      gsap.set(avisos, { clearProps: "transform,opacity,visibility" });
     };
     const pronto = () => { tl?.kill(); fim(); };
     const olho = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || tl) return;
       tl = gsap.timeline({ onComplete: fim });
-      tl.fromTo(cel, { y: 32 }, { y: 0, duration: 0.7, ease: "power3.out" });
-      tl.fromTo(blocos, { "--f": 0 }, { "--f": 1, duration: 0.55, stagger: 0.1, ease: "back.out(1.8)" }, 0.2);
-    }, { threshold: 0.2 });
-    olho.observe(cel);
+      tl.to(avisos, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.28, ease: "power3.out" }, 0.1);
+    }, { threshold: 0.35 });
+    olho.observe(cena);
     window.addEventListener("beforeprint", pronto);
   }
-  solta(cel);
+  solta(cena);
 </script>

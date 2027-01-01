@@ -7,7 +7,7 @@ import Base from "../layouts/Base.astro";
 import FaixaFiltro from "../components/FaixaFiltro.astro";
 import { guias } from "../guias";
 import { categoriaPorSlug, categorias } from "../data/categorias";
-import { linhasDePrazo as linhas } from "../data/prazosNaTabela";
+import { linhasDePrazo as linhas, prazosCurtos } from "../data/prazosNaTabela";
 import { rotuloPrazo, dataBR } from "../data/tipos";
 import { ZENODO } from "../data/config";
 import { comMarca } from "../data/titulo";
@@ -40,9 +40,23 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     <FaixaFiltro rotulo="Filtrar prazos" placeholder="Filtrar: pensão, 30 dias..." itens={porCat.map(({ c, itens }) => ({ slug: c.slug, nome: c.nome, n: itens.length }))} />
     <p class="aviso">Prazo é ponto de partida, não conselho: cada guia explica de quando ele conta e o&nbsp;que acontece se passar.</p>
   </div>
-  {/* no celular o assunto já nasce fechado; o script lá embaixo troca o título por botão e tira a marca. Se ele não
-      chegar em 3 s, a marca sai sozinha e tudo fica aberto. O cabeçalho de cor tem o mesmo tamanho aberto e fechado */}
-  <script is:inline>if(matchMedia("(max-width: 760px)").matches){document.documentElement.setAttribute("data-fecha","");setTimeout(function(){document.documentElement.removeAttribute("data-fecha")},3000)}</script>
+  <section class="miolo rapidos" aria-labelledby="p-rapidos">
+    <h2 id="p-rapidos">Prazos que correm rápido</h2>
+    <ul role="list">
+      {prazosCurtos.map(({ tempo, oque, l: { g, s, r } }) => (
+        <li><a href={`/guias/${g.slug}#${s.id}`}>
+          <span class="rp-a">{categoriaPorSlug(g.categoria)?.nome}</span>
+          <b class="rp-t">{tempo.replace(" ", "\u00a0")}</b>
+          <span class="rp-o">{oque}</span>
+          <span class="etq">{rotuloPrazo[r.tipoPrazo]}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  {/* o assunto já nasce fechado, no celular desde 05/12/2026 e no computador desde 01/01/2027 (parte 164); o script lá
+      embaixo troca o título por botão e tira a marca. Se ele não chegar em 3 s, a marca sai sozinha e tudo fica aberto.
+      O cabeçalho tem o mesmo tamanho aberto e fechado */}
+  <script is:inline>document.documentElement.setAttribute("data-fecha","");setTimeout(function(){document.documentElement.removeAttribute("data-fecha")},3000)</script>
   {porCat.map(({ c, itens }) => (
     <section class="miolo bloco" id={c.slug} aria-labelledby={`p-${c.slug}`} data-grupo>
       <div class="b-cab tema" style="--fundo:var(--fosco)">
@@ -88,11 +102,9 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     campo.addEventListener("input", () => { filtrar(); pintar(); });
     if (q) filtrar();
 
-    // No celular todo assunto abre fechado e abre pelo atalho do topo ou tocando no título (escolha dela em 05/12/2026,
-    // prancha da revisão geral, item 12: a página aberta tinha uns 76 mil px a 390). Até 21/12/2026 o primeiro abria
-    // sozinho: "Família", com 69 prazos, empurrava os outros títulos uns 9 mil px pra baixo. Quem fecha é este script:
-    // sem ele, tudo fica aberto. Filtrando, todo assunto com resultado aparece aberto. No computador nada fecha.
-    const estreito = window.matchMedia("(max-width: 760px)");
+    // Todo assunto abre fechado e abre pelo atalho do topo, pelo link direto ou tocando no título (no celular, escolha
+    // dela em 05/12/2026: a página aberta tinha uns 76 mil px a 390; no computador, em 01/01/2027, parte 164). Quem fecha
+    // é este script: sem ele, tudo fica aberto. Filtrando, todo assunto com resultado aparece aberto.
     grupos.forEach((g) => { g.dataset.fechado = ""; });
     const abrir = (id: string) => {
       const g = grupos.find((x) => x.id === id);
@@ -101,14 +113,13 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
       pintar();
       return true;
     };
-    // o título vira botão só no celular, onde abrir e fechar existe; no computador volta a ser só título
     const pintar = () => {
       const filtrando = campo.value.trim() !== "";
       document.documentElement.toggleAttribute("data-filtrando", filtrando);
       grupos.forEach((g) => {
         const h = g.querySelector("h2")!;
         let bt = h.querySelector<HTMLButtonElement>(".abre-bloco");
-        if (estreito.matches && !bt) {
+        if (!bt) {
           bt = document.createElement("button");
           bt.type = "button";
           bt.className = "abre-bloco";
@@ -117,15 +128,10 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
           bt.append(...h.childNodes);
           h.append(bt);
           bt.addEventListener("click", () => { if ("fechado" in g.dataset) delete g.dataset.fechado; else g.dataset.fechado = ""; pintar(); });
-        } else if (!estreito.matches && bt) {
-          h.append(...bt.childNodes);
-          bt.remove();
-          bt = null;
         }
-        bt?.setAttribute("aria-expanded", String(filtrando || !("fechado" in g.dataset)));
+        bt.setAttribute("aria-expanded", String(filtrando || !("fechado" in g.dataset)));
       });
     };
-    estreito.addEventListener("change", pintar);
     pintar();
     document.documentElement.removeAttribute("data-fecha");
     // o atalho do topo e o link direto (/prazos#casa) abrem o assunto; os outros ficam como estão
@@ -135,7 +141,7 @@ const dados = [{ "@context": "https://schema.org", "@type": "Dataset", name: "Pr
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
       abrir(id);
-      if (estreito.matches) document.getElementById(id)?.scrollIntoView();
+      document.getElementById(id)?.scrollIntoView();
     }
   </script>
   <section class="miolo citar" aria-labelledby="p-citar">
@@ -158,13 +164,41 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 .topo-p p{color:var(--tinta-2);font-size:clamp(17px,1.6vw,19px);line-height:1.55;margin:16px 0 0}
 .citar{margin-top:80px}
 .citar h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:16px}
-/* cada assunto abre com o bloco na cor dele, com a mesma pessoa ou objeto da home (proposta 12, parte 143) */
-.b-cab{position:relative;overflow:hidden;height:186px;padding:26px 30px;border-radius:28px}
-.b-cab h2{font-size:44px;line-height:1;letter-spacing:-.03em!important}
-.b-cab .etq{position:absolute;left:26px;bottom:24px}
-.b-cab :global(.b-arte){position:absolute;right:34px;bottom:0;width:196px}
-.b-cab :global(.b-arte.objeto){right:44px;bottom:26px;width:132px}
-.b-cab .cruz{display:none}
+/* os quatro que correm rápido: blocos do tamanho do que dizem, só o primeiro azul (proposta 29, parte 164) */
+.rapidos{margin-top:36px}
+.rapidos h2{margin:0 0 16px;font-size:28px;letter-spacing:-.022em!important}
+.rapidos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rapidos li{display:flex}
+.rapidos a{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px 20px 18px;border-radius:26px;background:var(--fosco);color:var(--tinta);text-decoration:none}
+.rapidos li:first-child a{background:var(--no);color:#fff}
+.rp-a{font-size:14px;font-weight:600;line-height:1.35;color:var(--tinta-2)}
+.rapidos li:first-child .rp-a{color:inherit}
+.rp-t{margin-top:6px;font-family:var(--ft);font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.rp-o{margin:8px 0 16px;font-size:16px;line-height:1.4;text-wrap:balance}
+.rapidos a:hover .rp-o{text-decoration:underline;text-underline-offset:.16em}
+.rapidos .etq{margin-top:auto}
+:global(html[data-filtrando]) .rapidos{display:none}
+/* cada assunto é uma barra que abre, como as gavetas de Todos os guias; no celular ela leva o desenho do assunto */
+.b-cab{position:relative;display:flex;align-items:center;gap:16px;min-height:88px;padding:14px 70px 14px 28px;border-radius:28px}
+.b-cab h2{font-size:30px;line-height:1.05;letter-spacing:-.024em!important}
+.b-cab .etq{margin-left:auto}
+.b-cab :global(.b-arte){display:none}
+.b-cab .cruz{position:absolute;right:28px;top:50%;margin-top:-11px}
+.b-cab .cruz::after{transform:rotate(0)}
+/* assunto fechado: só a barra. Antes de o script chegar, ele já nasce fechado: sem isto a tabela aparecia inteira e sumia
+   (parte 136). Na impressão, tudo aberto */
+@media not print{
+  :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco,:global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:12px}
+  :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela,:global(html[data-fecha]) .bloco[data-grupo] .tabela{display:none}
+}
+:global(html:not([data-filtrando])) .bloco[data-fechado] .cruz::after,:global(html[data-fecha]) .cruz::after{transform:rotate(90deg)}
+:global(html[data-filtrando]) .cruz{display:none}
+/* o botão nasce no script, fora do escopo do componente; a área de toque dele é a barra inteira */
+:global(.abre-bloco){margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+:global(.abre-bloco)::after{content:"";position:absolute;inset:0;border-radius:26px;z-index:1}
+:global(.abre-bloco:hover){text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:.14em}
+:global(.abre-bloco:focus-visible){outline:none}
+:global(.abre-bloco:focus-visible)::after{outline:3px solid currentColor;outline-offset:-8px}
 /* o prazo na frente, em letra de título; o que é, o guia e a fonte do lado; o selo na ponta (proposta 12, parte 143) */
 .tabela{display:block;width:100%;border-spacing:0}
 .tabela tbody{display:contents}
@@ -196,39 +230,31 @@ h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.032em!important;line-height:1
 @media (max-width:640px){.citar .botao{display:flex;width:100%;justify-content:center}}
 .citar .ref{margin-top:16px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--card);font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
 .citar .ref a{font-weight:500}
-@media (max-width:1000px){.lin{grid-template-columns:190px minmax(0,1fr) auto;padding:20px 20px}.lin > th{font-size:23px}}
+@media (max-width:1000px){.rapidos ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lin{grid-template-columns:190px minmax(0,1fr) auto;padding:20px 20px}.lin > th{font-size:23px}}
 @media (max-width:760px){
   .topo-p{padding-top:26px}
   .topo-p p{margin-top:12px}
   .topo-p .aviso{margin-top:14px}
   .bloco{margin-top:40px}
-  .topo-p + .bloco,.bloco:first-of-type{margin-top:22px}
-  .b-cab{height:132px;padding:18px 20px;border-radius:26px}
+  .rapidos + .bloco{margin-top:22px}
+  .rapidos{margin-top:26px}
+  .rapidos h2{font-size:24px;margin-bottom:12px}
+  .b-cab{display:block;height:132px;padding:18px 20px;border-radius:26px}
   .b-cab h2{max-width:calc(100% - 172px);font-size:27px;line-height:1.04;letter-spacing:-.024em!important}
-  .b-cab .etq{left:17px;bottom:16px}
-  .b-cab :global(.b-arte){right:48px;width:128px}
+  .b-cab .etq{position:absolute;left:17px;bottom:16px;margin:0}
+  .b-cab :global(.b-arte){display:block;position:absolute;right:48px;bottom:0;width:128px}
   .b-cab :global(.b-arte.objeto){right:60px;bottom:22px;width:86px}
-  .b-cab .cruz{display:block;position:absolute;right:20px;top:22px}
-  .b-cab .cruz::after{transform:rotate(0)}
-  /* assunto fechado no celular: só o bloco de cor (o script fecha; sem ele, tudo aberto). Fechados, ficam empilhados com
-     10 px entre um e outro, como os blocos da home (24/12/2026, parte 138). Antes de o script chegar, o assunto já nasce
-     fechado: sem isto a tabela aparecia inteira e sumia (parte 136) */
+  .b-cab .cruz{right:20px;top:22px;margin-top:0}
   :global(html:not([data-filtrando])) .bloco[data-fechado] + .bloco,:global(html[data-fecha]) .bloco[data-grupo] + .bloco{margin-top:10px}
-  :global(html:not([data-filtrando])) .bloco[data-fechado] .tabela,:global(html[data-fecha]) .bloco[data-grupo] .tabela{display:none}
-  :global(html:not([data-filtrando])) .bloco[data-fechado] .cruz::after,:global(html[data-fecha]) .cruz::after{transform:rotate(90deg)}
-  :global(html[data-filtrando]) .cruz{display:none}
-  /* o botão nasce no script, fora do escopo do componente */
-  :global(.abre-bloco){margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
-  :global(.abre-bloco)::after{content:"";position:absolute;inset:0;border-radius:26px;z-index:1}
-  :global(.abre-bloco:focus-visible){outline:none}
-  :global(.abre-bloco:focus-visible)::after{outline:3px solid currentColor;outline-offset:-8px}
   .lin{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:18px 6px}
   .lin > th{grid-column:1;grid-row:1;font-size:25px}
   .lin > td:nth-child(3){grid-column:2;grid-row:1;align-self:center;padding-top:0}
   .lin > td:nth-child(2),.lin > .f{grid-column:1/-1;padding-top:0}
 }
 @media (scripting:none){.b-cab .cruz{display:none}}
+@media (max-width:640px){.rapidos ul{gap:10px}.rapidos a{padding:16px 15px 15px;border-radius:22px}.rp-t{font-size:25px}.rp-o{font-size:14.5px;margin:6px 0 14px}.rp-a{font-size:13px}}
+@media (max-width:349px){.rapidos ul{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:379px){.b-cab h2{font-size:24px}}
 @media (max-width:349px){.b-cab h2{font-size:22px;max-width:calc(100% - 132px)}.b-cab :global(.b-arte){right:36px;width:108px}.b-cab :global(.b-arte.objeto){right:44px;width:72px}}
-@media print{.b-cab{height:auto;padding:0;margin-bottom:8pt}.b-cab .etq,.b-cab .cruz{position:static;display:none}.b-cab :global(.b-arte){display:none}.lin{break-inside:avoid}}
+@media print{.rapidos{display:none}.b-cab{height:auto;min-height:0;padding:0;margin-bottom:8pt}.b-cab .etq,.b-cab .cruz{position:static;display:none}.b-cab :global(.b-arte){display:none}.lin{break-inside:avoid}}
 </style>

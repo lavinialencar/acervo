@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { lerConfig, listarPassosFeitos, listarPendencias, PassoFeitoRow, PendenciaRow, salvarConfig } from '../db';
-import { listarDocumentos } from '../db/documentos';
+import { Documento, listarDocumentos } from '../db/documentos';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
 import { comNomeDaDose, listarSaude } from '../db/saude';
 import { guias } from '../data/guias';
@@ -16,6 +16,7 @@ import { CalendarioDoMes } from '../components/CalendarioDoMes';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { Cena, Desenho } from '../components/Desenhos';
 import type { NomeDesenho } from '../components/desenhosGerados';
+import { DocumentosDaCentral } from '../components/DocumentosDaCentral';
 import { Escolhas } from '../components/Escolhas';
 import { LinhaComQuadro, RECUO_DA_LINHA, TituloDaLista } from '../components/LinhaComQuadro';
 import { Grupo, Linha } from '../components/Lista';
@@ -57,12 +58,17 @@ import { ehDeSaude, type RegistroSaude } from '../logic/saude';
 // fica guardada no aparelho. Sem prazo nenhum, a Central vira o começo: o que aconteceu, em
 // quadros, e o que dá pra guardar.
 //
+// No computador não tem o que alternar (01/01/2027, parte 164, escolha dela): a lista e o mês
+// ficam juntos, e embaixo do bloco azul vêm os documentos que vencem primeiro.
+//
 // A mesma tela abre a lista "Prazos da lei" da aba Acervo (filtro 'legal') e os
 // prazos de um perfil: sem o + e com tudo à vista.
 
 // Quantos do que já passou ficam à vista no celular; no computador cabem mais.
 const PASSADOS_A_VISTA = 3;
 const PASSADOS_A_VISTA_LARGO = 6;
+// No computador, com o mês embaixo, a lista mostra os primeiros e abre o resto.
+const VEM_AI_COM_O_MES = 5;
 const vencido = (p: PendenciaRow) => diasAte(p.data_vencimento) < 0;
 const CHAVE_DA_VISAO = 'central_visao';
 
@@ -79,11 +85,12 @@ export function CentralScreen() {
   const [todas, setTodas] = useState<PendenciaRow[]>([]);
   const [doses, setDoses] = useState<RegistroSaude[]>([]);
   const [passos, setPassos] = useState<PassoFeitoRow[]>([]);
-  const [tipoDoDocumento, setTipoDoDocumento] = useState<Map<string, string | null | undefined>>(new Map());
+  const [documentos, setDocumentos] = useState<Documento[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [carregado, setCarregado] = useState(false);
   const [erro, setErro] = useState(false);
   const [passadosInteiros, setPassadosInteiros] = useState(false);
+  const [vemAiInteiro, setVemAiInteiro] = useState(false);
   const [visao, setVisao] = useState<Visao>('lista');
   const [mes, setMes] = useState<Mes>(() => mesDe(new Date()));
   const [dia, setDia] = useState<Date | null>(null);
@@ -92,7 +99,7 @@ export function CentralScreen() {
     setCarregando(true);
     setErro(false);
     try {
-      const [lista, documentos, gente, feitos, saude, escolhida] = await Promise.all([
+      const [lista, guardados, gente, feitos, saude, escolhida] = await Promise.all([
         listarPendencias({ incluirConcluidas: true }),
         listarDocumentos(),
         listarPessoas(),
@@ -106,7 +113,7 @@ export function CentralScreen() {
       setPassos(feitos);
       setDoses(saude.filter((r) => r.tipo === 'vacina'));
       setPessoas(gente);
-      setTipoDoDocumento(new Map(documentos.map((d) => [d.id, d.tipoDocumento])));
+      setDocumentos(guardados);
     } catch {
       setErro(true);
     } finally {
@@ -122,6 +129,7 @@ export function CentralScreen() {
   );
   useRecarregarAoMudar(carregar);
 
+  const tipoDoDocumento = useMemo(() => new Map<string, string | null | undefined>(documentos.map((d) => [d.id, d.tipoDocumento])), [documentos]);
   const daTela = useMemo(
     () => todas.filter((p) => !p.concluida_em && (!soDaLei || p.tipo_prazo === 'legal') && (!soDe || p.pessoa_id === soDe)),
     [todas, soDaLei, soDe]
@@ -225,7 +233,13 @@ export function CentralScreen() {
 
   // O mês só aparece quando tem o que comparar: com um prazo só, o bloco azul já diz tudo.
   const podeMes = !dentro && vemAi.length > 0;
-  const emMes = podeMes && visao === 'mes';
+  // Com as duas metades, os dois de uma vez, sem alternador.
+  const juntos = podeMes && metades !== null;
+  const emMes = podeMes && !juntos && visao === 'mes';
+  const daParaEncurtar = juntos && vemAi.length > VEM_AI_COM_O_MES + 1;
+  // O que está aberto à direita nunca fica escondido, como na outra parte.
+  const vemAiAVista = vemAiInteiro || vemAi.slice(VEM_AI_COM_O_MES).some((p) => p.id === abertoId);
+  const vemAiNaTela = daParaEncurtar && !vemAiAVista ? vemAi.slice(0, VEM_AI_COM_O_MES) : vemAi;
   const agora = new Date();
   const esteMes = mesmoMes(mes, mesDe(agora));
   const limites = limitesDoCalendario(visiveis, agora);
@@ -245,7 +259,9 @@ export function CentralScreen() {
   // No mês de hoje, o que já passou continua na parte dele, embaixo.
   const noMes = doDia ?? prazosDoMes(mes, esteMes ? vemAi : visiveis.filter((p) => p !== destaque));
   const depois = proximoMesComPrazo(mes, visiveis);
-  const calendario = emMes ? (
+  // Junto da lista, embaixo do mês de hoje só entra o dia tocado: o resto já está em cima.
+  const soOCalendario = juntos && esteMes && !dia;
+  const calendario = emMes || juntos ? (
     <View>
       <View style={[estilos.calendario, { marginHorizontal: metades ? 0 : medidas.margem - medidas.margemDoTexto + RECUO_DA_LINHA }]}>
         <CalendarioDoMes
@@ -259,8 +275,8 @@ export function CentralScreen() {
           aoEscolherDia={setDia}
         />
       </View>
-      {linhas(noMes)}
-      {noMes.length === 0 ? (
+      {soOCalendario ? null : linhas(noMes)}
+      {noMes.length === 0 && !soOCalendario ? (
         <View style={estilos.mesVazio}>
           <Text style={estilos.mesVazioTexto}>
             {semViuva(
@@ -388,6 +404,16 @@ export function CentralScreen() {
     <SemPrazo medidas={medidasDoGrande} nuncaMarcou={nuncaMarcou} aoTocar={marcar} />
   ) : null;
 
+  const dosDocumentos =
+    metades && !dentro ? (
+      <DocumentosDaCentral
+        documentos={filtrarPorDono(documentos, escolhido, (d) => d.donoId ?? null, pessoas)}
+        largura={metades.largura}
+        aoAbrir={(id) => navigation.navigate('Documento', { id })}
+        aoVerTodos={() => navigation.navigate('Acervo', { screen: 'Documentos', initial: false })}
+      />
+    ) : null;
+
   const doAno = ano ? <AnoEmFaixas ano={ano} largura={metades ? metades.largura : medidas.largura} doTitulo={medidas.margemDoTexto - medidas.margem} /> : null;
 
   return (
@@ -432,6 +458,7 @@ export function CentralScreen() {
           {metades ? (
             <View style={{ width: metades.largura }}>
               {grande}
+              {dosDocumentos}
               {doAno ? <View style={estilos.anoEmbaixo}>{doAno}</View> : null}
             </View>
           ) : grande ? (
@@ -440,7 +467,15 @@ export function CentralScreen() {
           <View style={metades ? { width: metades.lista, marginRight: -RECUO_DA_LINHA } : [estilos.lista, { paddingHorizontal: medidas.margemDoTexto - RECUO_DA_LINHA }]}>
             {vemAi.length > 0 ? (
               <View>
-                <TituloDaLista titulo="Vem aí" lado={podeMes ? <ListaOuMes valor={visao} aoEscolher={escolherVisao} /> : undefined} />
+                <TituloDaLista
+                  titulo="Vem aí"
+                  lado={podeMes && !juntos ? <ListaOuMes valor={visao} aoEscolher={escolherVisao} /> : undefined}
+                  acao={daParaEncurtar ? (vemAiAVista ? 'Ver menos' : `Ver os ${vemAi.length}`) : undefined}
+                  falado={daParaEncurtar ? (vemAiAVista ? 'Ver menos dos que vêm aí' : `Ver os ${vemAi.length} que vêm aí`) : undefined}
+                  aberto={vemAiAVista}
+                  aoTocar={() => setVemAiInteiro((v) => !v)}
+                />
+                {juntos ? linhas(vemAiNaTela) : null}
                 {calendario ?? linhas(vemAi)}
               </View>
             ) : null}

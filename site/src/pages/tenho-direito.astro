@@ -4,7 +4,7 @@
 // 1. Permanente: perguntas, regras e fontes saem de lib/tenho-direito/regras.json no build (o Google e as IAs leem a
 //    página inteira, sem JS); o motor (lib/tenho-direito/motor.ts) roda no aparelho e as respostas não saem do celular.
 //    Desde 21/12 (DECISOES parte 105) a página só avisa o servidor que o resultado apareceu, sem corpo, pra contar.
-// 2. Opcional: o cofre (components/CofreDireito.astro), ligado por TENHO_DIREITO_COFRE em data/config.ts. Desligado,
+// 2. Só na demonstração pra quem avalia o projeto, /tenho-direito?exemplo (01/01/2027, DECISOES parte 165): o cofre (components/CofreDireito.astro), ligado por TENHO_DIREITO_COFRE em data/config.ts. Desligado,
 //    some da página sem deixar buraco; o adaptador e as funções do cofre moram no repositório lavinialencar/tenho-direito.
 // Voz: o Acervo não calcula valor de benefício (como-fazemos, #nao-faz). A página compara as respostas com o limite de
 // cada lei e diz "pelas regras, sim", nunca "tem direito": quem decide é o órgão.
@@ -71,9 +71,7 @@ const faq = [
   { p: "O resultado garante o benefício?", r: "Não. A página compara as suas respostas com o limite de cada lei. Quem decide é o órgão do benefício, olhando o cadastro da família: a prefeitura no Cadastro Único, o governo federal no Bolsa Família, o INSS no BPC e a distribuidora na conta de luz." },
   { p: "O que entra na renda da casa?", r: "Salário, bico, pensão, aposentadoria e BPC entram. Bolsa Família e auxílio que acaba logo não entram. A página soma o que a casa ganha no mês e divide pelo número de pessoas: é essa renda por pessoa que as leis usam." },
   { p: "O Acervo calcula o valor do benefício?", r: "Não. Mostra a regra, o limite e a lei de onde ele saiu. O valor depende do órgão e do cadastro da família." },
-  { p: "O Acervo guarda as minhas respostas?", r: TENHO_DIREITO_COFRE
-      ? "Não. As respostas ficam no seu celular e nunca saem dele. Se você quiser guardar o resultado, vai só o sim, o talvez ou o não de cada benefício, numa conta sua, e você apaga quando quiser."
-      : "Não. As respostas ficam no seu celular e nunca saem dele." },
+  { p: "O Acervo guarda as minhas respostas?", r: "Não. As respostas ficam no seu celular e nunca saem dele." },
   { p: "De onde vêm os limites?", r: `Das ${nLeis} leis e decretos citados em cada benefício, lidos no site do Planalto, e do salário mínimo de 2027, ${reais(sm)}, que vale a partir de 01/01/2027. Quando a lei ou o salário mínimo mudam, a página muda junto.` },
 ];
 
@@ -188,7 +186,6 @@ const desenhoDe: Record<string, string> = { cadunico: "documento", bolsa_familia
     </div>
     </div>
     <div class="tb-pe">
-      {TENHO_DIREITO_COFRE && <p class="td-volta" id="td-volta" hidden>Já guardou um resultado? <a href="#cofre" id="td-ver-guardado">Ver o resultado guardado</a></p>}
       <a href="#regras">Ver as regras de cada&nbsp;benefício</a>
     </div>
   </section>
@@ -615,7 +612,6 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em!important;line-height:
 .tb-pe a{display:inline-block;color:var(--no-escuro);font-weight:600;text-underline-offset:3px}
 .tb-pe > a{display:inline-block;padding:10px 0;margin:-10px 0;text-decoration:none}
 .tb-pe > a:hover{text-decoration:underline}
-.td-volta{flex-basis:100%}
 /* botão com cara de link: Voltar e Mudar */
 .lk{background:none;border:0;padding:12px 0;margin:-12px 0;font:inherit;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--no-escuro);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;cursor:pointer}
 .lk:hover{color:var(--tinta);text-decoration-thickness:2.5px}

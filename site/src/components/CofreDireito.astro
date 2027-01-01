@@ -97,34 +97,13 @@ const etapas = [
     const status = $("cf-status");
     const aviso = (t: string, erro = false) => { status.textContent = t; status.classList.toggle("erro", erro); };
     let resultado: unknown = null;
-    // Dois jeitos de chegar aqui: pelo resultado (guardar) ou pelo link do alto da página (ver o que já guardou).
-    let modo: "guardar" | "ver" = "guardar";
-    const titulo = $("cofre-t");
-    const sub = secao.querySelector<HTMLElement>(".cofre-sub")!;
-    const passos = secao.querySelector<HTMLElement>(".cofre-passos")!;
-    const textos = { guardar: [titulo.textContent!, sub.innerHTML], ver: ["Ver o resultado guardado", "Entre com o mesmo <sem-quebra>e-mail</sem-quebra> que você usou pra guardar. <b>O código vem da Terminal 3, em inglês, e vale 1 minuto.</b>"] };
-    const aplicarModo = (m: typeof modo) => {
-      modo = m;
-      [titulo.textContent, sub.innerHTML] = textos[m];
-      passos.hidden = m === "ver";
-    };
+    // Só na demonstração, /tenho-direito?exemplo. Pra quem usa a página, o resultado não se guarda nem se consulta depois:
+    // pedido da autora em 01/01/2027 (DECISOES.md parte 165).
+    const demonstracao = new URLSearchParams(location.search).has("exemplo");
     window.addEventListener("tenho-direito:resultado", (ev) => {
       resultado = (ev as CustomEvent).detail;
-      if (modo === "ver" && !$("cf-email").hidden) aplicarModo("guardar");
-      secao.hidden = false;
+      if (demonstracao) secao.hidden = false;
     });
-    const volta = document.getElementById("td-volta");
-    if (volta) {
-      volta.hidden = false;
-      document.getElementById("td-ver-guardado")!.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        if (!resultado && !$("cf-email").hidden) aplicarModo("ver");
-        secao.hidden = false;
-        secao.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
-        if (!$("cf-email").hidden) $("cf-email-c").focus({ preventScroll: true });
-      });
-    }
-
     // ---------- O código: relógio de 1 minuto, Abrir ou Enter manda, pede outro sem o e-mail ----------
     const formCod = $<HTMLFormElement>("cf-codigo");
     const campoCod = $<HTMLInputElement>("cf-codigo-c");
