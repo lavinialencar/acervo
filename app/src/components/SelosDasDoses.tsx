@@ -4,7 +4,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { carimboDaData, proximaNaCarteira, type RegistroSaude } from '../logic/saude';
-import { hifenQueNaoQuebra } from '../logic/texto';
+import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
 import { useLarguraDaTela } from '../navigation/PilhaDividida';
 import { cor, fonte } from '../theme/tokens';
 import { IconeMais } from './Icones';
@@ -86,7 +86,7 @@ export function SelosDasDoses({
             <View style={estilos.mais}>
               <IconeMais corTraco={cor.noEscuro} tamanho={22} />
             </View>
-            <Text style={[estilos.nome, estilos.azul]}>Anotar uma dose</Text>
+            <Text style={[estilos.nome, estilos.azul]}>Anotar uma{'\u00a0'}dose</Text>
           </Pressable>
         </View>
       ) : null}
@@ -97,7 +97,7 @@ export function SelosDasDoses({
 function Nome({ nome, frase, azul }: { nome: string; frase: string | null; azul?: boolean }) {
   return (
     <View style={estilos.textos}>
-      <Text style={estilos.nome}>{hifenQueNaoQuebra(nome)}</Text>
+      <Text style={estilos.nome}>{semViuva(hifenQueNaoQuebra(nome))}</Text>
       {frase ? <Text style={[estilos.dose, azul && estilos.azul]}>{frase}</Text> : null}
     </View>
   );

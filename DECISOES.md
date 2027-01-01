@@ -1911,6 +1911,15 @@ Ela pediu os dois ("sim, faz todos").
 4. **Busca e documentos.** Cada guia novo ganhou as palavras de quem procura ("quartel", "nada consta", "CRAS", "6x1"). Cadastro Único e revisão da aposentadoria conferem com o Acervo os documentos que o guia pede.
 5. **Página do app:** o dia de exemplo era 31/12/2026 e agora é **11/03/2027**. As contas continuam fechando (bebê de 28/02, registro em 15/03, plano de saúde em 30/03, CNH em 26/03). Vale também pra chamada do app no fim dos guias.
 
+## 01/01/2027, parte 158: o celular desenhado saiu do "Tenho direito?"
+
+Ela: "esse celular tem que sair da aqui", "já nem combina com o estilo novo do Acervo". Ela já tinha recusado a mesma simulação em 25/12, e a página ficou esperando a escolha de um desenho novo.
+
+1. **Saiu agora, sem esperar o desenho novo:** o celular com o resultado de exemplo, as três leis em volta e os fios. Ficam o título, a frase e os dois botões. As leis e as datas de leitura continuam em "As regras de cada benefício", na mesma página.
+2. **"Como funciona" toca ao abrir.** A seção subiu pra primeira tela, e a linha só começava depois de rolar: o lugar dos números ficava vazio.
+3. **Continua aberto:** qual dos três desenhos de 25/12 entra no topo e nas perguntas.
+4. **Regra:** o que ela recusou sai do ar no mesmo dia, mesmo sem o substituto pronto.
+
 ## Decisões abertas
 1. Pontas que ficaram sem fonte mesmo na reconferência de 18/11 (listadas em cada arquivo, seção "Não verificado"): texto literal de algumas IN/resoluções bloqueadas por CAPTCHA ou login, data exata de 2026 do calendário eleitoral (TSE bloqueou leitura automatizada), prazo médio real de análise de marca no INPI.
 2. **Crescimento orgânico (plano de 29/11, seção 7):** quem aparece como responsável pelo site, leva de perguntas nos 28 guias, próximos guias pela procura, DOI no Zenodo.
