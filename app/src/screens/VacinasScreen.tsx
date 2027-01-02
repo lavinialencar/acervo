@@ -101,7 +101,7 @@ export function VacinasScreen({ route }: Props) {
     }
   }
 
-  const anotar = (nome?: string) => navigation.navigate('RegistroDeSaude', { pessoaId: id, tipo: 'vacina', ...(nome ? { nome } : null) });
+  const anotar = (dose?: Pick<RegistroSaude, 'nome' | 'categoria'>) => navigation.navigate('RegistroDeSaude', { pessoaId: id, tipo: 'vacina', ...dose });
   const selos = (itens: RegistroSaude[], comNova: boolean) => (
     <SelosDasDoses
       doses={itens}

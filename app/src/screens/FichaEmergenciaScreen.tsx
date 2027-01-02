@@ -11,6 +11,8 @@ import { semViuva } from '../logic/texto';
 import { lerFichaDaPessoa, lerFichaEmergencia, salvarFichaDaPessoa, salvarFichaEmergencia } from '../db';
 import { buscarPessoa, listarPessoas, type PessoaGuardada } from '../db/pessoas';
 import { Escolhas } from '../components/Escolhas';
+import { TipoSanguineo } from '../components/TipoSanguineo';
+import { tipoPraSocorro } from '../logic/carteirinha';
 import { FICHA_DO_APARELHO, opcoesDaFicha, primeiroNome } from '../logic/pessoas';
 import type { RootStackParamList } from '../navigation/types';
 import { TelaErro } from '../components/TelaErro';
@@ -158,7 +160,7 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
     if (ficha.ativa) {
       await mostrarNotificacaoFichaEmergencia({
         nome: ficha.dados.nome,
-        tipoSanguineo: ficha.dados.tipoSanguineo,
+        tipoSanguineo: tipoPraSocorro(ficha.dados.tipoSanguineo),
         alergias: ficha.dados.alergias,
         contatoNome: ficha.dados.contatoNome,
         contatoTelefone: ficha.dados.contatoTelefone,
@@ -169,7 +171,7 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
     atualizarWidgetFichaEmergencia({
       ativa: ficha.ativa,
       nome: ficha.dados.nome,
-      tipoSanguineo: ficha.dados.tipoSanguineo,
+      tipoSanguineo: tipoPraSocorro(ficha.dados.tipoSanguineo),
       contatoNome: ficha.dados.contatoNome,
       contatoTelefone: ficha.dados.contatoTelefone,
     });
@@ -183,7 +185,8 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
   const pergunta = perguntaNaTela(ORDEM, estado.tela);
   const texto = (chave: string) => (dados[chave] ?? '').trim();
 
-  async function aoContinuar() {
+  // `agora` é a resposta que segue no próprio toque (o tipo sanguíneo), antes de o estado da tela mudar.
+  async function aoContinuar(agora: Record<string, string> = dados) {
     if (salvando || !pergunta) return;
     // Na ficha tudo é opcional: Continuar sempre segue.
     const passo = continuar(ORDEM, estado, true);
@@ -198,9 +201,9 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
           ? { ativa, dados: guardada.dados }
           : {
               ativa: guardada.ativa,
-              dados: comUmaResposta(guardada.dados, dados, pergunta),
+              dados: comUmaResposta(guardada.dados, agora, pergunta),
             }
-        : { ativa, dados };
+        : { ativa, dados: agora };
     setSalvando(true);
     try {
       await gravar(ficha);
@@ -324,7 +327,7 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
           <View style={styles.previa}>
             <Text style={styles.previaTitulo}>Assim aparece na tela de bloqueio</Text>
             <Text style={styles.previaTexto}>{dados.nome || 'Nome'}</Text>
-            {dados.tipoSanguineo ? <Text style={styles.previaTexto}>Tipo: {dados.tipoSanguineo}</Text> : null}
+            {tipoPraSocorro(dados.tipoSanguineo) ? <Text style={styles.previaTexto}>Tipo: {dados.tipoSanguineo}</Text> : null}
             {dados.alergias ? <Text style={styles.previaTexto}>Alergias: {dados.alergias}</Text> : null}
             {dados.contatoNome ? (
               <Text style={styles.previaTexto}>
@@ -341,6 +344,7 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
   function perguntaAberta(chave: string) {
     const campo = CAMPOS_FICHA.find((c) => c.chave === chave);
     const textoDaPergunta = campo && perguntaDaFicha(campo, pessoa && primeiroNome(pessoa.nome));
+    const numToque = chave === 'tipoSanguineo';
     const salvaAgora = estado.tela.qual === 'uma' || ehUltima(ORDEM, estado.tela);
     return (
       <>
@@ -351,7 +355,17 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
             podePular(ORDEM, estado.tela, true, campo ? !texto(campo.chave) : false) ? () => setEstado(pular(ORDEM, estado)) : undefined
           }
         />
-        {campo ? (
+        {numToque ? (
+          <TipoSanguineo
+            valor={dados[chave] ?? ''}
+            rotulo={textoDaPergunta!}
+            aoEscolher={(tipo) => {
+              const agora = { ...dados, [chave]: tipo };
+              setDados(agora);
+              aoContinuar(agora);
+            }}
+          />
+        ) : campo ? (
           <TextInput
             accessibilityLabel={textoDaPergunta}
             style={[styles.input, campo.multilinha && styles.inputMultilinha, computador && campoNoComputador]}
@@ -367,7 +381,9 @@ function Ficha({ pessoa, semCabecalho, escolha }: { pessoa: PessoaGuardada | nul
         )}
         <RodapeDaPergunta
           rotulo={salvaAgora ? 'Salvar' : 'Continuar'}
-          aoContinuar={aoContinuar}
+          aoContinuar={() => aoContinuar()}
+          // Já respondido (voltou pra conferir), o botão aparece pra seguir sem trocar.
+          semBotao={numToque && (estado.tela.qual === 'uma' || !texto(chave))}
           ocupado={salvando}
           volta={
             podeVoltar(estado.tela)

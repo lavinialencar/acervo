@@ -2054,3 +2054,15 @@ A parte 167 abriu a folga entre a etiqueta branca e o desenho na página inicial
 3. **Texto menor:** "1 em 30 dias" virou "1 vence". O nome do bloco já diz "Vence em breve".
 4. **Guias em 320:** o bloco fica só com o título e a etiqueta, que o desenho ao lado sairia com menos de 28.
 5. **Passo sem círculo de marcar:** o nome ia até a borda da tela; agora para antes.
+
+## 01/01/2027, parte 170: lista de guias só com texto, respostas num toque e documento que diz o que falta
+
+Leva 43 a 50 de antes e depois. Sobre os Guias no computador, a autora disse "achei um pouco poluído" e "tá ícone demais mesmo". Entraram a 43 e da 46 à 50. A 44 (tirar os desenhos só do guia aberto) e a 45 (guias em blocos por assunto) foram recusadas.
+
+1. **Guias (43):** os desenhos ficam só nos oito quadros de assunto do topo. Embaixo é lista: o nome do guia e quantos passos ele tem. Saiu o bloco azul grande, "porque ele não é útil". Dentro do guia nada mudou: os passos continuam com desenho.
+2. **Tipo sanguíneo (46):** oito quadros e "Não sei". Tocar responde e já vai pra próxima pergunta. "Não sei" não aparece na tela de bloqueio nem no widget. Quem tinha escrito de outro jeito vê o que escreveu e escolhe.
+3. **Doses por vacina (47):** um bloco por vacina, com a conta e os carimbos em fila, da mais antiga pra mais nova. O + anota outra dose da mesma vacina, com o nome já respondido; quando a carteira traz a próxima data, ela aparece embaixo do +. O Acervo continua sem calcular reforço.
+4. **Quando foi a dose? (48):** os sete dias da parte 168, com "Outra data" e "Não sei a data". Nenhum dia vem marcado, porque a dose que se anota costuma ser antiga, e a data de hoje entraria sem querer.
+5. **O que falta no documento (49):** "Falta guardar" vem antes das respostas: a caderneta com frente e verso, e um bloco tracejado pra validade ou número. Ao lado, "Ou PDF", porque a CNH digital vem assim e as páginas só aceitam foto. Só pede o que aquele tipo de documento tem. Depois que entra, o bloco some. CPF e carteira de trabalho não pedem número.
+6. **Já renovei (50):** no aviso de documento, "Marcar concluída" deixava a data velha no documento. Agora são duas perguntas, a validade nova e a foto nova. A validade troca o aviso na hora. A foto antiga fica guardada, com o nome "Antes da renovação", ou sai, e quem decide é a pessoa. Pular a primeira pergunta conclui o aviso, como antes.
+7. **Documento aberto em duas abas:** a tela lê o banco de novo quando a pessoa volta pra ela. Sem isso, salvar outra resposta devolvia a validade de antes da renovação. Com uma pergunta aberta, o que está sendo respondido não muda.

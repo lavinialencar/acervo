@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet, LayoutChangeEvent, useWindowDimensions } from 'react-native';
 import { alerta } from '../logic/alerta';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { buscarPendencia, concluirPendencia, adiarPendencia, apagarPendencia, PendenciaRow } from '../db';
 import { atualizarAvisos } from '../avisos';
@@ -90,6 +90,10 @@ export function PendenciaDetalheScreen({ route }: Props) {
       params: { id, pessoaId: pendencia.pessoa_id!, tipo: 'vacina' },
       initial: false,
     });
+
+  // Documento renovado não só conclui: pergunta a validade nova e troca o aviso (parte 170). No lugar desta tela, que o aviso
+  // dela deixa de existir.
+  const renovar = () => navigation.dispatch(StackActions.replace('RenovarDocumento', { id: pendencia!.origem_no_id! }));
 
   async function marcarConcluida() {
     await concluirPendencia(pendencia!.id);
@@ -210,9 +214,9 @@ export function PendenciaDetalheScreen({ route }: Props) {
           <Pressable
             accessibilityRole="button"
             style={({ pressed }) => [botaoPrincipal, emLinha && styles.concluirNaLinha, pressed && botaoPrincipalApertado]}
-            onPress={marcarConcluida}
+            onPress={deDocumento && pendencia.origem_no_id ? renovar : marcarConcluida}
           >
-            <Text style={botaoPrincipalTexto}>Marcar concluída</Text>
+            <Text style={botaoPrincipalTexto}>{deDocumento ? 'Já renovei' : 'Marcar concluída'}</Text>
           </Pressable>
           <View style={styles.menores}>
             <Pressable

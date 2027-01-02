@@ -17,6 +17,7 @@ import { SincronizacaoScreen } from '../screens/SincronizacaoScreen';
 import { PendenciaDetalheScreen } from '../screens/PendenciaDetalheScreen';
 import { DocumentosScreen } from '../screens/DocumentosScreen';
 import { DocumentoScreen } from '../screens/DocumentoScreen';
+import { RenovarDocumentoScreen } from '../screens/RenovarDocumentoScreen';
 import { ImportarVariosScreen } from '../screens/ImportarVariosScreen';
 import { OQueAconteceuScreen } from '../screens/OQueAconteceuScreen';
 import { MarcarEventoScreen } from '../screens/MarcarEventoScreen';
@@ -105,6 +106,7 @@ function AbaCentral() {
       <PilhaCentral.Screen name="CentralInicio" component={CentralScreen} options={semCabecalho} />
       <PilhaCentral.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />
       <PilhaCentral.Screen name="Documento" component={DocumentoScreen} />
+      <PilhaCentral.Screen name="RenovarDocumento" component={RenovarDocumentoScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaCentral.Screen name="GuiaDetalhe" component={GuiaDetalheScreen} />
       <PilhaCentral.Screen name="OQueAconteceu" component={OQueAconteceuScreen} />
       <PilhaCentral.Screen name="MarcarEvento" component={MarcarEventoScreen} />
@@ -123,6 +125,7 @@ function AbaAcervo() {
       <PilhaAcervo.Screen name="AcervoInicio" component={AcervoScreen} options={semCabecalho} />
       <PilhaAcervo.Screen name="Documentos" component={DocumentosScreen} />
       <PilhaAcervo.Screen name="Documento" component={DocumentoScreen} />
+      <PilhaAcervo.Screen name="RenovarDocumento" component={RenovarDocumentoScreen} options={cabecalhoEm(cor[COR_DO_FORMULARIO])} />
       <PilhaAcervo.Screen name="ImportarVarios" component={ImportarVariosScreen} />
       <PilhaAcervo.Screen name="Prazos" component={CentralScreen} />
       <PilhaAcervo.Screen name="PendenciaDetalhe" component={PendenciaDetalheScreen} />

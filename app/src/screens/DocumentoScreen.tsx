@@ -3,24 +3,21 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   anexarArquivo,
   apagarDocumento,
-  ArquivoInfo,
   buscarDocumento,
-  lerArquivo,
-  MIMES_ACEITOS,
   removerArquivo,
   salvarDocumento,
-  TAMANHO_MAXIMO_BYTES,
 } from '../db/documentos';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { CapaDoDocumento } from '../components/CapaDoDocumento';
 import { CartaoEmCriacao } from '../components/CartaoEmCriacao';
 import { ehFotoQueAbre, FotoEmTelaCheia } from '../components/FotoEmTelaCheia';
 import { listarPessoas, PessoaGuardada } from '../db/pessoas';
-import { ehPdf, nomesNaCarteira, paginasDaCarteira, temDuasFaces, type Face } from '../logic/carteira';
+import { ehPdf, paginasDaCarteira, temDuasFaces, type Face } from '../logic/carteira';
 import { corDoDocumento } from '../logic/cores';
 import { MARGEM_DO_BLOCO, MARGEM_DO_TEXTO } from '../logic/blocos';
 import { DA_CASA, donoDe } from '../logic/pessoas';
@@ -29,14 +26,16 @@ import { QuadrosDePessoa } from '../components/QuadrosDePessoa';
 import { QuadrosDeTipo } from '../components/QuadrosDeTipo';
 import { CampoData } from '../components/CampoData';
 import { CabecalhoDaPergunta, RodapeDaPergunta } from '../components/PerguntaPorVez';
-import { Grupo, Linha } from '../components/Lista';
+import { Grupo, LinhaDeResposta } from '../components/Lista';
+import { ArquivosDoDocumento, escolherArquivos, rotuloDaPagina, type ArquivoNaTela } from '../components/ArquivosDoDocumento';
+import { Grade } from '../components/Bloco';
+import { IconeMais } from '../components/Icones';
+import { oQueFaltaNoDocumento, type Falta } from '../logic/documentoAberto';
 import { TelaErro } from '../components/TelaErro';
 import { RootStackParamList } from '../navigation/types';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { alerta } from '../logic/alerta';
-import { ArquivoEscolhido, escolherArquivosDeDocumento, nomeDaFoto, podeTirarFoto, separarAceitos } from '../logic/escolherArquivo';
-import { abrirArquivo } from '../logic/salvarArquivo';
-import { formatarTamanho, rotuloArquivo, validadeNoCartao } from '../logic/validadeDocumento';
+import { validadeNoCartao } from '../logic/validadeDocumento';
 import { semViuva } from '../logic/texto';
 import { donoDoTipo, tiposPraEscolher } from '../logic/tiposDeDocumento';
 import { familiaDoDocumento } from '../logic/familiaDocumento';
@@ -65,12 +64,9 @@ import {
   TEXTO_DA_PERGUNTA_DOCUMENTO,
   type PerguntaDocumento,
 } from '../logic/formularios';
-import { useComputador, useNoPainel } from '../navigation/PilhaDividida';
+import { useComputador, useNoPainel, useRecarregarAoMudar } from '../navigation/PilhaDividida';
 import {
   botaoApertado,
-  botaoNeutro,
-  botaoNeutroApertado,
-  botaoNeutroTexto,
   botaoNoComputador,
   botaoPadrao,
   botaoPadraoTexto,
@@ -83,10 +79,6 @@ import {
 } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Documento'>;
-
-// Um arquivo na tela: o que já está guardado (id) ou o que acabou de ser
-// escolhido e só entra no banco ao salvar (bytes).
-type ArquivoNaTela = (ArquivoInfo & { novo?: false }) | (ArquivoEscolhido & { id: string; tamanho: number; novo: true });
 
 type Respostas = {
   tipo: string;
@@ -130,7 +122,6 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const noPainel = useNoPainel();
   const computador = useComputador();
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const [comCamera] = useState(podeTirarFoto);
   const [carregado, setCarregado] = useState(false);
   const [pessoas, setPessoas] = useState<PessoaGuardada[]>([]);
   const [erro, setErro] = useState(false);
@@ -146,6 +137,10 @@ export function DocumentoScreen({ route, navigation }: Props) {
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const [telaCheia, setTelaCheia] = useState(false);
+
+  // Com uma pergunta aberta, reler o banco não mexe no que está sendo respondido.
+  const respondendo = useRef(false);
+  respondendo.current = estado.tela.qual === 'uma';
 
   const carregar = useCallback(async () => {
     setErro(false);
@@ -169,19 +164,26 @@ export function DocumentoScreen({ route, navigation }: Props) {
         observacao: doc.observacao ?? '',
       };
       setGuardadas(r);
-      setResp(r);
       setArquivosGuardados(doc.arquivos);
-      setArquivos(doc.arquivos);
-      setRemovidos([]);
+      if (!respondendo.current) {
+        setResp(r);
+        setArquivos(doc.arquivos);
+        setRemovidos([]);
+      }
       setCarregado(true);
     } catch {
       setErro(true);
     }
   }, [idInicial, navigation]);
 
-  useEffect(() => {
-    carregar();
-  }, [carregar]);
+  // Lê de novo ao voltar pra cá: a renovação (parte 170) troca a validade em outra aba, e salvar outra resposta com a data
+  // velha na memória poria ela de volta.
+  useFocusEffect(
+    useCallback(() => {
+      carregar();
+    }, [carregar])
+  );
+  useRecarregarAoMudar(carregar);
 
   // Outro documento aberto na mesma tela (no computador): começa da lista das
   // respostas dele, ou das perguntas em branco no documento novo.
@@ -252,41 +254,6 @@ export function DocumentoScreen({ route, navigation }: Props) {
     if (p === 'arquivo') return arquivos.length === 0;
     if (p === 'nome') return !resp.nome.trim();
     return !resp.observacao.trim();
-  }
-
-  async function anexar(camera: boolean, face?: Face) {
-    try {
-      const { aceitos, aviso } = separarAceitos(await escolherArquivosDeDocumento({ camera, soUmaFoto: Boolean(face) }), MIMES_ACEITOS, TAMANHO_MAXIMO_BYTES);
-      if (aceitos.length > 0) {
-        const agora = Date.now();
-        setArquivos((lista) => {
-          const nova = [...lista];
-          // Documento de duas faces: cada foto entra com o nome da página que ocupa.
-          const nomes = temDuasFaces(resp.tipo) ? nomesNaCarteira(lista, aceitos, face) : null;
-          aceitos.forEach((a, i) => {
-            const nome = nomes ? nomes[i] : camera ? nomeDaFoto(nova.map((x) => x.nome), a.nome) : a.nome;
-            nova.push({ ...a, nome, id: `novo-${agora}-${i}`, tamanho: a.bytes.length, novo: true });
-          });
-          return nova;
-        });
-      }
-      if (aviso) alerta(aviso.titulo, aviso.frase);
-    } catch {
-      alerta('Não deu pra abrir o arquivo', 'Tente de novo ou escolha outro.');
-    }
-  }
-
-  async function abrirAnexo(a: ArquivoNaTela) {
-    try {
-      if (a.novo) {
-        await abrirArquivo(a.nome, a.mime, a.bytes);
-        return;
-      }
-      const guardado = await lerArquivo(a.id);
-      if (guardado) await abrirArquivo(guardado.nome, guardado.mime, guardado.bytes);
-    } catch {
-      alerta('Não deu pra abrir o arquivo');
-    }
   }
 
   function tirar(a: ArquivoNaTela) {
@@ -418,7 +385,31 @@ export function DocumentoScreen({ route, navigation }: Props) {
     return guardadas.observacao.trim() || 'Sem observação';
   }
 
+  // Do + da página vazia direto pra escolha da foto; a pergunta do arquivo fica embaixo, com ela na página e o Salvar.
+  async function guardarFace(face?: Face) {
+    abrirResposta('arquivo');
+    setArquivos(await escolherArquivos(guardadas.tipo, arquivosGuardados, { camera: false, face }));
+  }
+
+  const blocoQueFalta = (chave: string, nome: string, rotulo: string, aoTocar: () => void) => (
+    <Pressable
+      key={chave}
+      accessibilityRole="button"
+      accessibilityLabel={rotulo}
+      style={({ pressed }) => [estilos.blocoQueFalta, pressed && estilos.apertado]}
+      onPress={aoTocar}
+    >
+      <Text style={estilos.nomeQueFalta}>{nome}</Text>
+      <View style={estilos.mais}>
+        <IconeMais corTraco={cor.noEscuro} tamanho={20} />
+      </View>
+    </Pressable>
+  );
+
   function respostas() {
+    const falta = oQueFaltaNoDocumento(guardadas, arquivosGuardados.length);
+    const aberta = falta.includes('arquivo') && temDuasFaces(guardadas.tipo);
+    const emBlocos = falta.filter((f) => !(aberta && f === 'arquivo'));
     // Com frente e verso, a foto cheia segue a ordem da caderneta e diz qual é.
     const duasFaces = temDuasFaces(guardadas.tipo) && arquivosGuardados.filter((a) => !ehPdf(a)).length > 1;
     const fotos = (duasFaces ? paginasDaCarteira(arquivosGuardados).flatMap(({ nome, arquivo }) => (arquivo ? [{ ...arquivo, face: nome }] : [])) : arquivosGuardados).filter(ehFotoQueAbre);
@@ -443,35 +434,51 @@ export function DocumentoScreen({ route, navigation }: Props) {
             />
           </>
         ) : null}
-        <Text style={[estilos.subtitulo, estilos.depoisDaCapa]}>{semViuva('Toque numa resposta pra mudar só ela.')}</Text>
         {salvo ? (
           <Text style={estilos.salvo} accessibilityLiveRegion="polite">
             Salvo.
           </Text>
         ) : null}
+        {falta.length > 0 ? (
+          <View style={estilos.falta}>
+            <Text style={estilos.faltaTitulo} accessibilityRole="header">
+              Falta guardar
+            </Text>
+            {aberta ? (
+              <Caderneta
+                baixa
+                fundo={corDoDocumento(guardadas.tipo)}
+                paginas={paginasDaCarteira<ArquivoNaTela>([]).map(({ nome, face }) => ({
+                  chave: nome,
+                  nome,
+                  foto: null,
+                  rotulo: rotuloDaPagina(nome),
+                  aoTocar: () => guardarFace(face),
+                }))}
+              />
+            ) : null}
+            {aberta || emBlocos.length > 0 ? (
+              <Grade colunas={2} vao={10}>
+                {/* A CNH digital vem em PDF, e as páginas de cima só aceitam foto. */}
+                {aberta ? blocoQueFalta('pdf', 'Ou PDF', 'Escolher o PDF do documento', () => guardarFace()) : null}
+                {emBlocos.map((f) => blocoQueFalta(f, ROTULO_DOCUMENTO[f], `${ROTULO_DOCUMENTO[f]}, falta guardar`, () => abrirResposta(f)))}
+              </Grade>
+            ) : null}
+          </View>
+        ) : null}
         <View style={estilos.lista}>
           <Grupo>
-            {perguntas.map((p, i) => (
-              <Linha key={p} primeira={i === 0} titulo={ROTULO_DOCUMENTO[p]} frase={respostaNaLista(p)} aoTocar={() => abrirResposta(p)} />
-            ))}
+            {perguntas
+              .filter((p) => !falta.includes(p as Falta))
+              .map((p, i) => (
+                <LinhaDeResposta key={p} primeira={i === 0} rotulo={ROTULO_DOCUMENTO[p]} valor={respostaNaLista(p)} aoTocar={() => abrirResposta(p)} />
+              ))}
           </Grupo>
         </View>
         <Pressable accessibilityRole="button" style={estilos.botaoApagar} onPress={apagarConfirmando}>
           <Text style={estilos.botaoApagarTexto}>Apagar documento</Text>
         </Pressable>
       </>
-    );
-  }
-
-  function botaoDeAnexar(rotulo: string, camera: boolean) {
-    return (
-      <Pressable
-        accessibilityRole="button"
-        style={({ pressed }) => [botaoNeutro, computador ? botaoNoComputador : estilos.botaoAnexar, pressed && botaoNeutroApertado]}
-        onPress={() => anexar(camera)}
-      >
-        <Text style={botaoNeutroTexto}>{rotulo}</Text>
-      </Pressable>
     );
   }
 
@@ -544,46 +551,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
     }
     if (p === 'arquivo') {
       return (
-        <>
-          {temDuasFaces(resp.tipo) && (arquivos.length === 0 || arquivos.some((a) => !ehPdf(a))) ? (
-            <Caderneta
-              fundo={corDoDocumento(resp.tipo)}
-              style={[estilos.caderneta, computador && campoNoComputador]}
-              paginas={paginasDaCarteira(arquivos).map(({ nome, face, arquivo }) => ({
-                chave: arquivo?.id ?? nome,
-                nome,
-                foto: !arquivo ? null : arquivo.novo ? { bytes: arquivo.bytes, mime: arquivo.mime } : arquivo.id,
-                rotulo: `${arquivo ? 'Abrir' : 'Escolher'} a foto: ${nome.toLowerCase()} do documento`,
-                aoTocar: () => (arquivo ? abrirAnexo(arquivo) : anexar(false, face)),
-              }))}
-            />
-          ) : null}
-          {arquivos.map((a) => (
-            <View key={a.id} style={estilos.arquivo}>
-              <View style={estilos.arquivoTexto}>
-                <Text style={estilos.arquivoNome} numberOfLines={1}>
-                  {a.nome}
-                </Text>
-                <Text style={estilos.arquivoInfo}>
-                  {rotuloArquivo(a.mime)}, {formatarTamanho(a.tamanho)}
-                </Text>
-              </View>
-              <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => abrirAnexo(a)}>
-                <Text style={estilos.acaoTexto}>Abrir</Text>
-              </Pressable>
-              <Pressable accessibilityRole="button" style={estilos.acao} onPress={() => tirar(a)}>
-                <Text style={estilos.acaoTextoFraco}>Remover</Text>
-              </Pressable>
-            </View>
-          ))}
-          <View style={estilos.anexar}>
-            {comCamera ? botaoDeAnexar('Tirar foto', true) : null}
-            {botaoDeAnexar(comCamera ? 'Escolher arquivo' : 'Anexar foto ou PDF', false)}
-          </View>
-          <Text style={estilos.ajuda}>
-            {semViuva(`${temDuasFaces(resp.tipo) ? '' : 'Pode ser mais de um. '}Fica só neste aparelho: a sincronização não leva documentos.`)}
-          </Text>
-        </>
+        <ArquivosDoDocumento tipo={resp.tipo} arquivos={arquivos} aoMudar={setArquivos} aoTirar={tirar} />
       );
     }
     if (p === 'nome') {
@@ -688,14 +656,6 @@ const estilos = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
   conteudo: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 },
   titulo: tituloDeTela,
-  subtitulo: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: cor.fraco,
-    fontFamily: fonte.regular,
-    marginTop: 6,
-  },
-  depoisDaCapa: { marginTop: 16 },
   salvo: {
     fontSize: 13,
     lineHeight: 18,
@@ -709,34 +669,25 @@ const estilos = StyleSheet.create({
   ajuda: { fontSize: 13, color: cor.fraco, marginTop: 8, lineHeight: 18 },
   input: campoDeTexto,
   inputMultilinha: { minHeight: 72, textAlignVertical: 'top' },
-  // Lado a lado no celular; em tela muito estreita, um embaixo do outro.
-  anexar: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  botaoAnexar: { flexGrow: 1, flexBasis: 140, paddingHorizontal: 12 },
-  caderneta: { marginHorizontal: MARGEM_DO_BLOCO - MARGEM_DO_TEXTO, marginBottom: 14 },
-  arquivo: {
+  falta: { marginHorizontal: MARGEM_DO_BLOCO - MARGEM_DO_TEXTO, marginTop: 20, gap: 10 },
+  faltaTitulo: { fontSize: 20, lineHeight: 25, fontFamily: fonte.titulo, letterSpacing: -0.35, color: cor.tinta, marginLeft: MARGEM_DO_TEXTO - MARGEM_DO_BLOCO },
+  blocoQueFalta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: cor.fosco,
-    borderRadius: raio.card,
-    paddingLeft: 14,
-    paddingVertical: 4,
-    marginBottom: 8,
+    justifyContent: 'space-between',
+    gap: 8,
+    minHeight: 66,
+    borderRadius: raio.blocoCor,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: cor.fracoMais,
+    paddingLeft: 16,
+    paddingRight: 11,
+    paddingVertical: 10,
   },
-  arquivoTexto: { flex: 1, paddingVertical: 6 },
-  arquivoNome: {
-    fontSize: 14,
-    fontFamily: fonte.semiNegrito,
-    color: cor.tinta,
-  },
-  arquivoInfo: { fontSize: 12, color: cor.fraco, marginTop: 2 },
-  acao: { paddingHorizontal: 12, minHeight: 44, justifyContent: 'center' },
-  acaoTexto: { fontSize: 14, fontFamily: fonte.semiNegrito, color: cor.no },
-  acaoTextoFraco: {
-    fontSize: 14,
-    fontFamily: fonte.semiNegrito,
-    color: cor.fraco,
-  },
+  nomeQueFalta: { flexShrink: 1, fontSize: 16, lineHeight: 21, fontFamily: fonte.titulo, letterSpacing: -0.2, color: cor.tinta },
+  mais: { width: 38, height: 38, borderRadius: 19, backgroundColor: cor.noClaro, alignItems: 'center', justifyContent: 'center' },
+  apertado: { opacity: 0.85 },
   botaoApagar: { paddingVertical: 14, alignItems: 'center', marginTop: 16 },
   botaoApagarTexto: {
     color: cor.ambarTexto,

@@ -15,6 +15,7 @@
 // - Validade anotada vira pendência na Central (id `doc:<id>:validade`), com
 //   aviso 30 dias antes, 7 dias antes e no dia (app/src/avisos). Tirar a
 //   validade apaga a pendência; trocar o nome atualiza o título.
+import { ehAntigo, nomeDeAntigo } from '../logic/carteira';
 import * as Crypto from 'expo-crypto';
 import { getDb } from './index';
 import { ordenarPorVencimento } from '../logic/validadeDocumento';
@@ -162,10 +163,12 @@ export async function salvarDocumento(d: DadosDocumento & { id?: string }): Prom
 
 async function arquivosDe(documentoId: string): Promise<ArquivoInfo[]> {
   const db = await getDb();
-  return db.getAllAsync<ArquivoInfo>(
+  const todos = await db.getAllAsync<ArquivoInfo>(
     'SELECT id, nome, mime, tamanho, baixado_em AS baixadoEm FROM arquivos WHERE no_id = ? ORDER BY criado_em ASC',
     [documentoId]
   );
+  // O de antes da renovação vem depois do novo.
+  return [...todos.filter((a) => !ehAntigo(a)), ...todos.filter(ehAntigo)];
 }
 
 interface NoRow {
@@ -229,6 +232,16 @@ export async function lerArquivo(arquivoId: string): Promise<{ nome: string; mim
 export async function removerArquivo(arquivoId: string): Promise<void> {
   const db = await getDb();
   await db.runAsync('DELETE FROM arquivos WHERE id = ?', [arquivoId]);
+}
+
+// Documento renovado com foto nova: a de antes sai, ou fica com outro nome, no fim da lista (parte 170). Chamar depois de
+// anexar a nova: se o anexo falhar, a de antes continua como estava.
+export async function aposentarArquivos(arquivos: ArquivoInfo[], oQueFazer: 'guardar' | 'tirar'): Promise<void> {
+  const db = await getDb();
+  for (const [i, a] of arquivos.entries()) {
+    if (oQueFazer === 'tirar') await removerArquivo(a.id);
+    else await db.runAsync('UPDATE arquivos SET nome = ? WHERE id = ?', [nomeDeAntigo(a.nome, i + 1), a.id]);
+  }
 }
 
 export async function apagarDocumento(id: string): Promise<void> {

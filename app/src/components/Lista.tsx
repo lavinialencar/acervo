@@ -98,6 +98,28 @@ export function Linha({
   );
 }
 
+// Uma resposta já dada, com o nome dela à esquerda e o que foi respondido à direita (proposta 49, parte 170). Comprida, a
+// resposta desce pra linha de baixo.
+export function LinhaDeResposta({ rotulo, valor, aoTocar, primeira }: { rotulo: string; valor: string; aoTocar: () => void; primeira?: boolean }) {
+  const comprida = valor.length > 24;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${rotulo}: ${valor}`}
+      style={({ pressed }) => [estilos.linha, !primeira && estilos.linhaComFio, pressed && estilos.linhaApertada]}
+      onPress={aoTocar}
+    >
+      <View style={[estilos.resposta, comprida && estilos.respostaEmDuas]}>
+        <Text style={estilos.respostaRotulo}>{rotulo}</Text>
+        <Text style={[estilos.respostaValor, comprida && estilos.respostaComprida]}>{semViuva(valor)}</Text>
+      </View>
+      <Text style={estilos.linhaSeta} aria-hidden>
+        ›
+      </Text>
+    </Pressable>
+  );
+}
+
 // Passos dentro do grupo, logo depois da linha que os abre (23/12/2026): número
 // na bolinha azul e o que tocar em negrito (trecho entre **).
 export function PassosNumerados({ passos }: { passos: string[] }) {
@@ -170,6 +192,11 @@ const estilos = StyleSheet.create({
   linhaTituloPerigo: { color: cor.ambarTexto },
   linhaFrase: { fontSize: 13, lineHeight: 18, fontFamily: fonte.regular, color: cor.fraco },
   linhaValor: { fontSize: 14, fontFamily: fonte.medio, color: cor.fraco, fontVariant: ['tabular-nums'] },
+  resposta: { flex: 1, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 14 },
+  respostaEmDuas: { flexDirection: 'column', gap: 1, alignItems: 'flex-start' },
+  respostaRotulo: { fontSize: 15, lineHeight: 20, fontFamily: fonte.regular, color: cor.tinta2 },
+  respostaValor: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontFamily: fonte.semiNegrito, color: cor.tinta, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  respostaComprida: { textAlign: 'left' },
   linhaDestaque: { fontSize: 17, lineHeight: 22, letterSpacing: -0.2, fontFamily: fonte.titulo, color: cor.tinta, fontVariant: ['tabular-nums'] },
   linhaSeta: { fontSize: 20, color: cor.fraco },
 });

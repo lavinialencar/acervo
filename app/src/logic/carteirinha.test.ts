@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { dadosDaCarteirinha, numeroPraDiscar, tipoSanguineoNaTela } from './carteirinha';
+import { dadosDaCarteirinha, numeroPraDiscar, tipoSanguineoNaTela, tipoNoQuadro, tipoPraSocorro, TIPOS_SANGUINEOS } from './carteirinha';
 
 describe('ficha de emergência em carteirinha', () => {
   it('cada coisa no lugar dela, e o que falta na lista de baixo', () => {
@@ -47,4 +47,14 @@ describe('ficha de emergência em carteirinha', () => {
     ['', null],
     ['91 90000-0000 ou 91 90000-0001', null],
   ])('telefone %s: %s', (escrito, numero) => expect(numeroPraDiscar(escrito)).toBe(numero));
+});
+
+describe('tipo sanguíneo num toque (parte 170)', () => {
+  it('acende o quadro do que já estava escrito, mesmo por extenso', () => {
+    expect(['O+', 'o +', 'AB -', 'a\u2212', 'B negativo', 'não sei', 'raro', ''].map(tipoNoQuadro)).toEqual(['O+', 'O+', 'AB-', 'A-', 'B-', 'Não sei', null, null]);
+    expect(TIPOS_SANGUINEOS.every((t) => tipoNoQuadro(t) === t)).toBe(true);
+  });
+  it('"Não sei" não vai pra tela de bloqueio', () => {
+    expect([tipoPraSocorro('O-'), tipoPraSocorro('Não sei'), tipoPraSocorro(undefined)]).toEqual(['O-', undefined, undefined]);
+  });
 });

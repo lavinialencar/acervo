@@ -50,3 +50,18 @@ export function numeroPraDiscar(telefone: string): string | null {
   if (numeros.length < 8 || numeros.length > 14) return null;
   return telefone.trim().startsWith('+') ? `+${numeros}` : numeros;
 }
+
+// O tipo num toque (proposta 46, 01/01/2027, parte 170): de cima pra baixo, o mesmo grupo com o + e o -.
+export const TIPOS_SANGUINEOS = ['A+', 'B+', 'AB+', 'O+', 'A-', 'B-', 'AB-', 'O-'] as const;
+export const NAO_SEI_O_TIPO = 'Não sei';
+
+// Como foi escrito antes ("o +", "O positivo") também acende o quadro certo.
+export function tipoNoQuadro(texto: string): string | null {
+  const t = texto.trim();
+  if (/^n[ãa]o sei$/i.test(t)) return NAO_SEI_O_TIPO;
+  const m = /^(AB|A|B|O)\s*(\+|-|\u2212|positivo|negativo)$/i.exec(t);
+  return m ? m[1].toUpperCase() + (/^(\+|positivo)$/i.test(m[2]) ? '+' : '-') : null;
+}
+
+// Fora do app (tela de bloqueio) só vai o que ajuda quem socorre: "Não sei" fica de fora.
+export const tipoPraSocorro = (texto: string | undefined): string | undefined => (texto && tipoNoQuadro(texto) !== NAO_SEI_O_TIPO ? texto : undefined);
