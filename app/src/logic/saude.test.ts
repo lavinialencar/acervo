@@ -16,6 +16,7 @@ import {
 } from './perguntasSaude';
 import { avisoDoResumo, comecoDoPeriodo, contagemDoResumo, doPeriodo, resumoEmPdf } from './resumoDeSaude';
 import {
+  dosesPorVacina,
   carimboDaData,
   dosesAnteriores,
   ehDeSaude,
@@ -223,5 +224,17 @@ const dose = (id: string, nome: string, data: string | null, proxima: string | n
     expect(proximaNaCarteira(primeira, [primeira, dose('2', 'BCG', '2027-01-25')])).toBe('23/01/2027');
     expect(proximaNaCarteira(primeira, [primeira, dose('3', 'hepatite b ', '2027-01-25')])).toBeNull();
     expect(proximaNaCarteira(dose('4', 'BCG', '2026-12-24'), [])).toBeNull();
+  });
+});
+
+describe('as doses por vacina (parte 170)', () => {
+  it('uma vacina por bloco, mesmo escrita de outro jeito; dentro, da mais antiga pra mais nova', () => {
+    const d = (id: string, nome: string, data: string | null, categoria: 'vacina' | 'vermifugo' = 'vacina') => ({ ...reg('vacina', { nome, data, categoria }), id });
+    const grupos = dosesPorVacina([d('a', 'gripe', '2025-06-20'), d('b', 'HPV', '2026-12-02'), d('c', 'Gripe', '2026-06-15'), d('e', 'Gripe', null), d('f', 'Gripe', '2026-07', 'vermifugo')]);
+    expect(grupos.map((g) => [g.nome, g.doses.map((x) => x.id).join('')])).toEqual([
+      ['HPV', 'b'],
+      ['Gripe', 'f'],
+      ['Gripe', 'ace'],
+    ]);
   });
 });

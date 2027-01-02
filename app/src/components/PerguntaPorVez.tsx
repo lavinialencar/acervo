@@ -56,6 +56,7 @@ export function RodapeDaPergunta({
   ocupado,
   aviso,
   volta,
+  semBotao,
   computador,
 }: {
   rotulo: string;
@@ -64,6 +65,8 @@ export function RodapeDaPergunta({
   // O que falta, escrito em cima do botão, onde a pessoa está olhando.
   aviso?: string | null;
   volta?: { rotulo: string; aoTocar: () => void };
+  // A pergunta que segue sozinha no toque da resposta: fica só a volta.
+  semBotao?: boolean;
   computador: boolean;
 }) {
   return (
@@ -76,15 +79,17 @@ export function RodapeDaPergunta({
       {/* No computador, o aviso não alarga o botão: só o botão e a linha de
           baixo ficam na largura do botão. */}
       <View style={computador && botaoNoComputador}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ disabled: Boolean(ocupado) }}
-          disabled={ocupado}
-          style={({ pressed }) => [botaoPrincipal, pressed && botaoPrincipalApertado, ocupado && estilos.ocupado]}
-          onPress={aoContinuar}
-        >
-          <Text style={botaoPrincipalTexto}>{ocupado ? 'Salvando...' : rotulo}</Text>
-        </Pressable>
+        {semBotao ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ disabled: Boolean(ocupado) }}
+            disabled={ocupado}
+            style={({ pressed }) => [botaoPrincipal, pressed && botaoPrincipalApertado, ocupado && estilos.ocupado]}
+            onPress={aoContinuar}
+          >
+            <Text style={botaoPrincipalTexto}>{ocupado ? 'Salvando...' : rotulo}</Text>
+          </Pressable>
+        )}
         {volta ? (
           <Pressable accessibilityRole="button" style={estilos.volta} onPress={volta.aoTocar}>
             <Text style={estilos.voltaTexto}>{volta.rotulo}</Text>

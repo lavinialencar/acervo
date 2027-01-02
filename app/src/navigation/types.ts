@@ -6,7 +6,7 @@ import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { FamiliaDocumento } from '../logic/familiaDocumento';
 import type { FiltroDeDono } from '../logic/pessoas';
-import type { TipoSaude } from '../logic/saude';
+import type { DadosSaude, TipoSaude } from '../logic/saude';
 
 // Desde 01/12/2026 cada aba tem a própria pilha de telas, pra barra de abas
 // ficar visível no guia, na pendência e em Documentos (DESIGN.md seção 7).
@@ -50,8 +50,10 @@ export type RootStackParamList = {
   FichaDeSaude: { id: string };
   // A ficha de emergência aberta pelo perfil (parte 159); a aba Ficha escolhe de quem é.
   FichaDaPessoa: { id: string };
-  // `nome` já vem respondido quando a dose nova é a próxima de uma que está anotada.
-  RegistroDeSaude: { id?: string; pessoaId: string; tipo: TipoSaude; nome?: string };
+  // `nome` e `categoria` já vêm respondidos quando a dose nova é de uma vacina que está anotada.
+  RegistroDeSaude: { id?: string; pessoaId: string; tipo: TipoSaude; nome?: string; categoria?: DadosSaude['categoria'] };
+  // O documento que vencia foi renovado: a validade nova e a foto nova (parte 170).
+  RenovarDocumento: { id: string };
   LerCarteira: { id: string };
   ResumoDeSaude: { id: string };
   // Folha do + e a data em três campos (DESIGN.md seção 7, X1 e X2).

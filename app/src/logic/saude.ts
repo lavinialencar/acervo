@@ -229,6 +229,21 @@ export function temDoseDepois(dose: RegistroSaude, doses: RegistroSaude[]): bool
   return doses.some((d) => d.id !== dose.id && !d.arquivadoEm && dosesAnteriores(d, [dose]).length > 0);
 }
 
+// Uma vacina por bloco (proposta 47, 01/01/2027, parte 170): a de dose mais nova em cima e, dentro dela, as doses da mais
+// antiga pra mais nova, com as sem data no fim.
+export function dosesPorVacina(doses: RegistroSaude[]): { nome: string; doses: RegistroSaude[] }[] {
+  const grupos: RegistroSaude[][] = [];
+  for (const d of ordenarPorData(doses)) {
+    const dela = grupos.find((g) => mesmaVacina(g[0], d));
+    if (dela) dela.push(d);
+    else grupos.push([d]);
+  }
+  return grupos.map((g) => ({
+    nome: g[0].nome,
+    doses: [...g.filter((d) => d.data).reverse(), ...g.filter((d) => !d.data).reverse()],
+  }));
+}
+
 // ---- Texto ----
 
 export const SITUACOES = [

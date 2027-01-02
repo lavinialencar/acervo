@@ -18,6 +18,10 @@ const semExtensao = (nome: string) => nome.replace(/\.[^.]+$/, '');
 const daFace = (nome: string, face: Face) => semExtensao(nome).toLowerCase() === face.toLowerCase();
 // "rg-verso.jpg" já diz qual é. "Anverso" é a frente, e "universo" não é nada.
 const DIZ_A_FACE: Record<Face, RegExp> = { Frente: /frente|anverso/i, Verso: /(?<!an|uni|di)verso|costas/i };
+// O arquivo de antes da renovação (parte 170) fica guardado com este nome, no fim, e não ocupa frente nem verso.
+const ANTIGO = 'Antes da renovação';
+export const ehAntigo = (a: { nome: string }) => a.nome.startsWith(ANTIGO);
+export const nomeDeAntigo = (nome: string, numero: number): string => `${ANTIGO} ${numero}${/\.[^.]+$/.exec(nome)?.[0] ?? ''}`;
 export const ehPdf = (a: { mime: string }) => a.mime === 'application/pdf';
 
 export function arquivosDaCarteira(documentos: { id: string; arquivos: ArquivoInfo[] }[]): NaCarteira[] {
@@ -26,7 +30,7 @@ export function arquivosDaCarteira(documentos: { id: string; arquivos: ArquivoIn
 
 // A foto que já estava guardada, com outro nome, ocupa a face que o nome diz ou a primeira livre, na ordem em que entrou.
 export function facesDaCarteira<T extends Papel>(arquivos: T[]): { frente: T | null; verso: T | null; outras: T[]; pdfs: T[] } {
-  const fotos = arquivos.filter((a) => !ehPdf(a));
+  const fotos = arquivos.filter((a) => !ehPdf(a) && !ehAntigo(a));
   const da = (face: Face) => fotos.find((f) => daFace(f.nome, face)) ?? fotos.find((f) => DIZ_A_FACE[face].test(f.nome)) ?? null;
   let frente = da('Frente');
   let verso = da('Verso');
@@ -34,7 +38,7 @@ export function facesDaCarteira<T extends Papel>(arquivos: T[]): { frente: T | n
   const outras = fotos.filter((f) => f !== frente && f !== verso);
   if (!frente) frente = outras.shift() ?? null;
   if (!verso) verso = outras.shift() ?? null;
-  return { frente, verso, outras, pdfs: arquivos.filter(ehPdf) };
+  return { frente, verso, outras: [...outras, ...arquivos.filter((a) => !ehPdf(a) && ehAntigo(a))], pdfs: arquivos.filter(ehPdf) };
 }
 
 // Com que nome cada arquivo novo entra: a face pedida, a que o nome do arquivo diz, a que estiver livre e, depois, "Foto 3". PDF fica com o dele.
@@ -63,6 +67,6 @@ export function paginasDaCarteira<T extends Papel>(arquivos: T[]): { nome: strin
   return [
     { nome: 'Frente', face: 'Frente', arquivo: frente },
     { nome: 'Verso', face: 'Verso', arquivo: verso },
-    ...outras.map((arquivo, i) => ({ nome: `Foto ${i + 3}`, arquivo })),
+    ...outras.map((arquivo, i) => ({ nome: ehAntigo(arquivo) ? 'Antiga' : `Foto ${i + 3}`, arquivo })),
   ];
 }

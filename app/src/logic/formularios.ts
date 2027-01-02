@@ -44,7 +44,7 @@ export const TEXTO_DA_PERGUNTA_DOCUMENTO: Record<PerguntaDocumento, string> = {
 
 // O nome da resposta na lista de quem edita (os rótulos de antes).
 export const ROTULO_DOCUMENTO: Record<PerguntaDocumento, string> = {
-  tipo: 'Qual documento',
+  tipo: 'Documento',
   dono: 'De quem é',
   numero: 'Número',
   validade: 'Validade',

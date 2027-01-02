@@ -1,20 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView, useWindowDimensions, type TextStyle } from 'react-native';
+import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView } from 'react-native';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
-import { ArteDoAssunto } from '../components/ArteDoAssunto';
-import { Bloco, Etiqueta, tituloDoBloco } from '../components/Bloco';
-import { desenhoDoGuia } from '../logic/acervo';
-import { desenhoAoLado, MARGEM_DO_BLOCO, medidasDosBlocos, type MedidasDosBlocos } from '../logic/blocos';
-import { corDoGuia, ehEscura, textoSobre, type FundoDeBloco } from '../logic/cores';
+import { MARGEM_DO_BLOCO, medidasDosBlocos } from '../logic/blocos';
+import { corDoGuia } from '../logic/cores';
 import type { Guia } from '../types/modelo';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { useLarguraDaTela, usePainelDaLista } from '../navigation/PilhaDividida';
+import { marcaAberta, useLarguraDaTela, usePainelDaLista } from '../navigation/PilhaDividida';
 import { guias } from '../data/guias';
 import { salvarPedidoGuia } from '../db';
 import { NavegacaoAba } from '../navigation/types';
 import { botaoApertado, botaoPadrao, botaoPadraoTexto, campoDeBusca, cor, fonte, raio } from '../theme/tokens';
-import { hifenQueNaoQuebra, semViuva, tituloQueCabe } from '../logic/texto';
+import { hifenQueNaoQuebra, semViuva } from '../logic/texto';
 import { buscarGuias, guiaMaisPerto, prepararBusca } from '../logic/buscaGuias';
 import { Desenho } from '../components/Desenhos';
 import { QuadrosDeAssunto } from '../components/QuadrosDeAssunto';
@@ -29,6 +26,7 @@ export function GuiasScreen() {
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
   const [assunto, setAssunto] = useState<Assunto>('todos');
   const medidas = medidasDosBlocos(useLarguraDaTela());
+  const emDupla = medidas.colunas === 3;
 
   const indexados = useMemo(() => prepararBusca(guias), []);
   // Buscando, o assunto sai da conta: a busca é em todos os guias, e o pedido de guia novo só
@@ -128,136 +126,78 @@ export function GuiasScreen() {
         </ScrollView>
       ) : (
         <FlatList
-          data={fileirasDeGuias(filtrados, medidas.colunas)}
+          data={paresDeGuias(filtrados)}
           keyExtractor={(f) => f.map((g) => g.id).join(' ')}
-          contentContainerStyle={{ paddingHorizontal: medidas.margem, paddingTop: 8, gap: medidas.vao }}
-          ListHeaderComponent={buscando ? undefined : <QuadrosDeAssunto valor={assunto} aoEscolher={escolherAssunto} medidas={medidas} />}
+          contentContainerStyle={{ paddingHorizontal: medidas.margem, paddingTop: 8 }}
+          ListHeaderComponent={
+            buscando ? undefined : (
+              <View style={styles.quadros}>
+                <QuadrosDeAssunto valor={assunto} aoEscolher={escolherAssunto} medidas={medidas} />
+              </View>
+            )
+          }
           ListFooterComponent={<EspacoDaBarra />}
           keyboardShouldPersistTaps="handled"
-          initialNumToRender={6}
-          renderItem={({ item: fileira, index }) => {
-            const bloco = (g: Guia) => (
-              <BlocoDoGuia
-                key={g.id}
-                guia={g}
-                medidas={medidas}
-                aberto={painel ? g.id === abertoId : undefined}
-                aoTocar={() => navigation.navigate('GuiaDetalhe', { guiaId: g.id })}
-              />
-            );
-            if (index > 0) {
-              return (
-                <View style={[styles.fileira, { gap: medidas.vao }]}>
-                  {fileira.map(bloco)}
-                  {/* O último não estica: o lugar que sobra fica vazio. */}
-                  {Array.from({ length: medidas.colunas - fileira.length }, (_, i) => (
-                    <View key={`vaga${i}`} style={styles.vaga} />
-                  ))}
-                </View>
-              );
-            }
-            const [primeiro, ...aoLado] = fileira;
-            return (
-              <View style={[styles.fileira, { gap: medidas.vao }]}>
-                <GuiaGrande
-                  guia={primeiro}
-                  medidas={medidas}
-                  aberto={painel ? primeiro.id === abertoId : undefined}
-                  aoTocar={() => navigation.navigate('GuiaDetalhe', { guiaId: primeiro.id })}
+          initialNumToRender={8}
+          renderItem={({ item: par }) => (
+            <View style={emDupla && [styles.fileira, { gap: medidas.vao }]}>
+              {par.map((g) => (
+                <LinhaDoGuia
+                  key={g.id}
+                  guia={g}
+                  emDupla={emDupla}
+                  aberto={painel ? g.id === abertoId : undefined}
+                  aoTocar={() => navigation.navigate('GuiaDetalhe', { guiaId: g.id })}
                 />
-                {aoLado.length > 0 ? <View style={[styles.vaga, { gap: medidas.vao }]}>{aoLado.map(bloco)}</View> : null}
-              </View>
-            );
-          }}
+              ))}
+              {/* O último não estica: o lugar que sobra fica vazio. */}
+              {emDupla && par.length === 1 ? <View style={styles.vaga} /> : null}
+            </View>
+          )}
         />
       )}
     </View>
   );
 }
 
-// A primeira fileira é o bloco grande; com três colunas, mais dois ao lado dele.
-export function fileirasDeGuias(lista: Guia[], colunas: number): Guia[][] {
-  const daPrimeira = colunas === 3 ? 3 : 1;
-  const fileiras = [lista.slice(0, daPrimeira)];
-  for (let i = daPrimeira; i < lista.length; i += colunas) fileiras.push(lista.slice(i, i + colunas));
-  return fileiras;
+// Sempre de dois em dois: no celular e ao lado de um guia aberto o par fica um embaixo do outro; com espaço, lado a lado, pra
+// contagem não ficar longe do nome. O par não muda com a largura, e é por isso que girar a tela não perde o ponto da lista.
+function paresDeGuias(lista: Guia[]): Guia[][] {
+  return Array.from({ length: Math.ceil(lista.length / 2) }, (_, i) => lista.slice(i * 2, i * 2 + 2));
 }
 
-type PropsDoBloco = { guia: Guia; medidas: MedidasDosBlocos; aberto?: boolean; aoTocar: () => void };
 const passosEscritos = (g: Guia) => `${g.passos.length} ${g.passos.length === 1 ? 'passo' : 'passos'}`;
 
-// O primeiro da lista, que na busca é o que mais bate: azul, com quem mora no assunto.
-// Luto fica no cinza, com a flor, sem gente. No computador, com um guia aberto ao lado, o
-// azul é o do prazo dele, e aqui o primeiro fica neutro.
-function GuiaGrande({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
-  const largo = medidas.colunas === 3;
-  const fundo: FundoDeBloco = corDoGuia(guia.id) === 'blocoCinza' ? 'blocoCinza' : aberto === undefined ? 'no' : 'fosco';
-  const altura = largo ? medidas.altura : Math.round(medidas.altura * 0.82);
-  const { texto, letra } = tituloQueCabe(hifenQueNaoQuebra(guia.titulo), (medidas.largura - 40) * 0.54, largo ? 36 : guia.titulo.length > 34 ? 20 : 25);
-  return (
-    <Bloco
-      fundo={fundo}
-      rotulo={`${guia.titulo}, ${passosEscritos(guia)}`}
-      aberto={aberto}
-      aoTocar={aoTocar}
-      style={[styles.grande, largo && styles.grandeLargo, largo && { width: medidas.largura }, { minHeight: altura }]}
-    >
-      <View style={styles.arte} aria-hidden pointerEvents="none">
-        <ArteDoAssunto guiaId={guia.id} altura={altura * 0.86} largura={medidas.largura * 0.44} noAzul={ehEscura(fundo)} />
-      </View>
-      <Text style={[tituloDoBloco, styles.grandeTitulo, { color: textoSobre(fundo), fontSize: letra, lineHeight: Math.round(letra * 1.12) }]}>{texto}</Text>
-      <View style={styles.cresce} />
-      <Etiqueta texto={passosEscritos(guia)} />
-    </Bloco>
-  );
-}
-
-function BlocoDoGuia({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
-  const { width: janela } = useWindowDimensions();
-  const largo = medidas.colunas === 3;
+// O guia na lista é só texto (01/01/2027, parte 170, pedido dela: "tá ícone demais"). O desenho mora nos quadros de
+// assunto, em cima, e dentro do guia. No computador, o que está aberto ao lado fica em azul claro; o de luto, em cinza.
+function LinhaDoGuia({ guia, emDupla, aberto, aoTocar }: { guia: Guia; emDupla: boolean; aberto?: boolean; aoTocar: () => void }) {
   const passos = passosEscritos(guia);
-  const { texto, letra } = tituloQueCabe(hifenQueNaoQuebra(guia.titulo), medidas.coluna - (largo ? 40 : 32), guia.titulo.length > 40 ? 16 : 18);
+  const deLuto = corDoGuia(guia.id) === 'blocoCinza';
   return (
-    <Bloco
-      fundo={corDoGuia(guia.id) === 'blocoCinza' ? 'blocoCinza' : 'fosco'}
-      rotulo={`${guia.titulo}, ${passos}`}
-      aberto={aberto}
-      aoTocar={aoTocar}
-      style={[styles.bloco, largo && styles.blocoLargo, { minHeight: medidas.pequeno }]}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${guia.titulo}, ${passos}`}
+      {...marcaAberta(aberto)}
+      style={({ pressed }) => [styles.guia, emDupla && styles.vaga, aberto && { backgroundColor: deLuto ? cor.blocoCinza : cor.blocoClaro }, pressed && styles.guiaApertado]}
+      onPress={aoTocar}
     >
-      <Text style={[tituloDoBloco, styles.blocoTitulo, { fontSize: letra, lineHeight: Math.round(letra * 1.2) }]}>{texto}</Text>
-      <View style={styles.cresce} />
-      {/* A etiqueta e o desenho na mesma linha: título comprido empurra os dois, nunca passa por baixo.
-          Aqui o desenho para no respiro do bloco, não na borda: a conta desconta a diferença. */}
-      <View style={styles.pe}>
-        <Etiqueta texto={passos} pequena={medidas.coluna < 165} />
-        {/* Em 320 não cabem os dois com folga: fica a etiqueta. */}
-        {medidas.coluna >= 150 && (
-          <View aria-hidden pointerEvents="none">
-            <Desenho nome={desenhoDoGuia(guia.id)} tamanho={Math.max(28, desenhoAoLado(medidas.coluna - (largo ? 20 : 10), passos, largo ? 76 : 62, janela))} corpo />
-          </View>
-        )}
-      </View>
-    </Bloco>
+      <Text style={styles.guiaTitulo}>{semViuva(hifenQueNaoQuebra(guia.titulo))}</Text>
+      <Text style={styles.guiaPassos}>{passos}</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: cor.papel },
-  // Busca branca em pílula (parte 142) e a lista em blocos, só o primeiro de cor (parte 153).
+  // Busca branca em pílula (parte 142); embaixo, os quadros de assunto e a lista em texto (parte 170).
   busca: { marginBottom: 8, ...campoDeBusca },
+  quadros: { marginBottom: 10 },
   fileira: { flexDirection: 'row' },
   vaga: { flex: 1 },
-  cresce: { flexGrow: 1, minHeight: 10 },
-  grande: { flexGrow: 1, flexShrink: 1, paddingHorizontal: 17, paddingVertical: 16 },
-  grandeLargo: { flexGrow: 0, paddingHorizontal: 25, paddingVertical: 23 },
-  // No navegador as linhas se equilibram, sem palavra curta sozinha no meio ("ao").
-  grandeTitulo: { width: '56%', letterSpacing: -0.5, textWrap: 'balance' } as TextStyle,
-  arte: { position: 'absolute', right: 2, bottom: -2 },
-  bloco: { flex: 1, paddingHorizontal: 13, paddingTop: 12, paddingBottom: 10 },
-  blocoLargo: { paddingHorizontal: 17, paddingTop: 15, paddingBottom: 13 },
-  blocoTitulo: { color: cor.tinta },
-  pe: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 6 },
+  guia: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 48, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 10 },
+  guiaApertado: { backgroundColor: cor.fosco },
+  guiaTitulo: { flex: 1, fontSize: 16, lineHeight: 21, fontFamily: fonte.semiNegrito, color: cor.tinta },
+  guiaPassos: { fontSize: 14, lineHeight: 19, fontFamily: fonte.regular, color: cor.fraco, fontVariant: ['tabular-nums'] },
   vazio: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 40, gap: 10 },
   vazioTopo: { alignItems: 'flex-start', gap: 4 },
   vazioTitulo: { fontSize: 19, lineHeight: 24, fontFamily: fonte.titulo, color: cor.tinta },

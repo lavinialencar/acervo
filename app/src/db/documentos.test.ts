@@ -185,3 +185,20 @@ describe('importar vários de uma vez', () => {
     expect(await docs.documentoComArquivoIgual(new Uint8Array([9]))).toBeNull();
   });
 });
+
+describe('renovar com foto nova (parte 170)', () => {
+  const anexar = (id: string, nome: string) => docs.anexarArquivo(id, { ...FOTO, nome });
+  const nomes = async (id: string) => (await docs.buscarDocumento(id))!.arquivos.map((a) => a.nome);
+
+  it('a foto de antes fica guardada no fim, ou sai', async () => {
+    const id = await docs.salvarDocumento(CNH);
+    await anexar(id, 'Frente.jpg');
+    const antes = (await docs.buscarDocumento(id))!.arquivos;
+    await anexar(id, 'Frente.jpg');
+    await docs.aposentarArquivos(antes, 'guardar');
+    expect(await nomes(id)).toEqual(['Frente.jpg', 'Antes da renovação 1.jpg']);
+
+    await docs.aposentarArquivos((await docs.buscarDocumento(id))!.arquivos.slice(1), 'tirar');
+    expect(await nomes(id)).toEqual(['Frente.jpg']);
+  });
+});

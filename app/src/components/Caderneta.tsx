@@ -22,14 +22,15 @@ export type Pagina = {
 // Frente e verso como caderneta aberta (proposta 41, 01/01/2027, parte 168): duas páginas brancas coladas na dobra, dentro
 // de um bloco de cor. Vazia, a página tem as linhas e o +; com foto, a foto ocupa a página. Da terceira em diante, outra
 // caderneta aberta embaixo, no mesmo bloco, e a página que sobra não estica.
-export function Caderneta({ paginas, fundo = 'blocoCeu', style }: { paginas: Pagina[]; fundo?: CorDeBloco | CorDeDocumento; style?: StyleProp<ViewStyle> }) {
+// `baixa`: só o convite pra pôr a foto, sem as linhas, na tela em que ela divide espaço com o resto.
+export function Caderneta({ paginas, fundo = 'blocoCeu', baixa, style }: { paginas: Pagina[]; fundo?: CorDeBloco | CorDeDocumento; baixa?: boolean; style?: StyleProp<ViewStyle> }) {
   const abertas: Pagina[][] = [];
   for (let i = 0; i < paginas.length; i += 2) abertas.push(paginas.slice(i, i + 2));
   return (
     <View style={[estilos.capa, { backgroundColor: cor[fundo] }, style]}>
       {abertas.map((par) => (
         <View key={par[0].chave} style={estilos.aberta}>
-          {par.map((p, i) => (p.foto ? <ComFoto key={p.chave} pagina={p} lado={i} /> : <Vazia key={p.chave} pagina={p} lado={i} />))}
+          {par.map((p, i) => (p.foto ? <ComFoto key={p.chave} pagina={p} lado={i} /> : <Vazia key={p.chave} pagina={p} lado={i} baixa={baixa} />))}
           {par.length === 1 ? <View style={estilos.sobra} /> : null}
         </View>
       ))}
@@ -37,12 +38,12 @@ export function Caderneta({ paginas, fundo = 'blocoCeu', style }: { paginas: Pag
   );
 }
 
-function Vazia({ pagina, lado }: { pagina: Pagina; lado: number }) {
+function Vazia({ pagina, lado, baixa }: { pagina: Pagina; lado: number; baixa?: boolean }) {
   const dentro = (
     <>
       <View>
         <Text style={estilos.nome}>{pagina.nome}</Text>
-        {LINHAS.map((width) => (
+        {(baixa ? [] : LINHAS).map((width) => (
           <View key={width} style={[estilos.linha, { width }]} />
         ))}
       </View>
@@ -53,7 +54,7 @@ function Vazia({ pagina, lado }: { pagina: Pagina; lado: number }) {
       ) : null}
     </>
   );
-  const forma = [estilos.pagina, estilos.vazia, lado ? estilos.direita : estilos.esquerda];
+  const forma = [estilos.pagina, estilos.vazia, baixa && estilos.baixa, lado ? estilos.direita : estilos.esquerda];
   if (!pagina.aoTocar) return <View style={forma}>{dentro}</View>;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={pagina.rotulo} style={({ pressed }) => [...forma, pressed && estilos.apertada]} onPress={pagina.aoTocar}>
@@ -95,6 +96,7 @@ const estilos = StyleSheet.create({
   direita: { borderTopLeftRadius: DOBRA, borderBottomLeftRadius: DOBRA, borderTopRightRadius: FORA, borderBottomRightRadius: FORA },
   sobra: { flex: 1 },
   vazia: { justifyContent: 'space-between', padding: 14 },
+  baixa: { height: 104, paddingTop: 11, paddingBottom: 10, paddingRight: 10 },
   apertada: { opacity: 0.85 },
   nome: { fontSize: 17, lineHeight: 22, fontFamily: fonte.titulo, letterSpacing: -0.25, color: cor.tinta },
   nomeDaFoto: { paddingHorizontal: 14, paddingVertical: 10 },

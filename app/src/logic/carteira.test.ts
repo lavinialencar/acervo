@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import { facesDaCarteira, nomesNaCarteira, paginasDaCarteira, temDuasFaces, type NaCarteira } from './carteira';
+import { facesDaCarteira, nomesNaCarteira, paginasDaCarteira, temDuasFaces, type NaCarteira, nomeDeAntigo } from './carteira';
 
 const arquivo = (nome: string, mime = 'image/jpeg'): NaCarteira => ({ id: nome, nome, mime, tamanho: 1, baixadoEm: null, documentoId: 'd' }) as NaCarteira;
 const foto = { nome: 'IMG_0001.JPG', mime: 'image/jpeg' };
@@ -39,4 +39,15 @@ describe('a carteira de papel', () => {
     expect(paginasDaCarteira([arquivo('a.jpg'), arquivo('b.jpg'), arquivo('c.jpg')]).map((p) => p.nome)).toEqual(['Frente', 'Verso', 'Foto 3']);
     expect([temDuasFaces('RG ou CIN'), temDuasFaces('Passaporte'), temDuasFaces('')]).toEqual([true, false, false]);
   });
+});
+
+it('a foto de antes da renovação vai pro fim e não ocupa frente nem verso (parte 170)', () => {
+  const papel = (nome: string) => ({ nome, mime: 'image/jpeg' });
+  const antiga = papel(nomeDeAntigo('Frente.jpg', 1));
+  expect(antiga.nome).toBe('Antes da renovação 1.jpg');
+  expect(paginasDaCarteira([antiga, papel('Frente.jpg')]).map((p) => [p.nome, p.arquivo?.nome])).toEqual([
+    ['Frente', 'Frente.jpg'],
+    ['Verso', undefined],
+    ['Antiga', 'Antes da renovação 1.jpg'],
+  ]);
 });

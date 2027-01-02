@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Lavínia Alencar
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { usePreventRemove } from '@react-navigation/native';
@@ -9,6 +9,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { atualizarAvisos, pedirPermissaoAvisos } from '../avisos';
 import { Caixinha } from '../components/Caixinha';
 import { DataEmTresCampos } from '../components/DataEmTresCampos';
+import { DiasDaSemana } from '../components/DiasDaSemana';
 import { Escolhas } from '../components/Escolhas';
 import { Grupo, Linha } from '../components/Lista';
 import { Desenho } from '../components/Desenhos';
@@ -18,6 +19,8 @@ import { TelaErro } from '../components/TelaErro';
 import { buscarPessoa, PessoaGuardada } from '../db/pessoas';
 import { apagarRegistro, arquivarRegistro, buscarRegistro, salvarRegistro } from '../db/saude';
 import { alerta } from '../logic/alerta';
+import { camposDaDataIncompleta } from '../logic/dataIncompleta';
+import { ultimosDias } from '../logic/dataTresCampos';
 import {
   ajudaDaPerguntaSaude,
   EXEMPLO_DO_CAMPO,
@@ -67,7 +70,7 @@ import {
 } from '../logic/umaPorVez';
 import { useComputador } from '../navigation/PilhaDividida';
 import { RootStackParamList } from '../navigation/types';
-import { campoNoComputador, cor, fonte, campoDeTexto } from '../theme/tokens';
+import { botaoNeutro, botaoNeutroApertado, botaoNeutroTexto, campoNoComputador, cor, fonte, campoDeTexto } from '../theme/tokens';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RegistroDeSaude'>;
 
@@ -76,6 +79,8 @@ interface EstadoDaTela extends Rascunho {
   fase: 'respondendo' | 'salvando' | 'pronto';
   mexeu: boolean;
   salvo: boolean;
+  // Na dose, os três campos no lugar da fila dos sete dias.
+  outraData: boolean;
 }
 
 const SEM_DATA = { dia: '', mes: '', ano: '' };
@@ -88,19 +93,23 @@ const DE_LINHAS: PerguntaSaude[] = ['reacao', 'comoToma', 'observacao'];
 // vez no novo, e a lista das respostas no que já existe. Nada é gravado até o Salvar, e o que foi respondido
 // sobrevive a deitar o celular (logic/rascunhoAberto.ts).
 export function RegistroDeSaudeScreen({ route, navigation }: Props) {
-  const { id, pessoaId, tipo, nome } = route.params;
+  const { id, pessoaId, tipo, nome, categoria } = route.params;
   const criando = !id;
   const computador = useComputador();
   const rolagem = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const chave = `${route.key}/${id ?? `novo-${tipo}-${pessoaId}`}`;
+  const dias = useMemo(() => ultimosDias(new Date()), []);
+  // Data guardada que não está na fila (mais antiga, ou só o ano) abre nos campos.
+  const doGuardado = (r: Partial<DadosSaude>) => ({ ...rascunhoDe(r), outraData: Boolean(r.data) && !dias.some((d) => d.iso === r.data) });
   const rascunho = useRascunho<EstadoDaTela>(chave, () => ({
-    ...rascunhoDe(nome ? { nome } : {}),
+    ...rascunhoDe({ ...(nome ? { nome } : null), ...(categoria ? { categoria } : null) }),
+    outraData: false,
     estado: criando ? naPrimeiraPergunta() : nasRespostas(),
     fase: 'respondendo',
     mexeu: false,
     salvo: false,
   }));
-  const { resp, datas, outraDose, estado, fase, mexeu, salvo } = rascunho.estado;
+  const { resp, datas, outraDose, outraData, estado, fase, mexeu, salvo } = rascunho.estado;
   const [pessoa, setPessoa] = useState<PessoaGuardada | null>(null);
   const [guardado, setGuardado] = useState<RegistroSaude | null>(null);
   const [erro, setErro] = useState(false);
@@ -112,7 +121,7 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
       if (!dono || (id && !registro)) return navigation.goBack();
       setPessoa(dono);
       setGuardado(registro);
-      if (registro && !rascunho.estado.mexeu) rascunho.mudar(rascunhoDe(registro));
+      if (registro && !rascunho.estado.mexeu) rascunho.mudar(doGuardado(registro));
     } catch {
       setErro(true);
     }
@@ -219,7 +228,7 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
 
   // Cancelar numa pergunta aberta da lista: o rascunho volta ao que está guardado.
   function aoVoltar() {
-    if (estado.tela.qual === 'uma' && guardado) rascunho.mudar({ ...rascunhoDe(guardado), mexeu: false });
+    if (estado.tela.qual === 'uma' && guardado) rascunho.mudar({ ...doGuardado(guardado), mexeu: false });
     irPara(voltar(estado));
   }
 
@@ -283,6 +292,45 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
     );
   }
 
+  // Quando foi a dose (proposta 48, parte 170): a fila dos sete dias, e as duas saídas pra quem copia um papel antigo. Nenhum dia
+  // vem marcado, pra ninguém guardar a data de hoje sem querer.
+  function diaDaDose(rotulo: string) {
+    const escolhido = outraData ? undefined : (lerData('data', datas.data).iso ?? undefined);
+    const saida = (texto: string, ativa: boolean, aoTocar: () => void) => (
+      <Pressable
+        accessibilityRole="button"
+        aria-pressed={ativa}
+        style={({ pressed }) => [botaoNeutro, estilos.saida, ativa && estilos.saidaAtiva, pressed && botaoNeutroApertado]}
+        onPress={aoTocar}
+      >
+        <Text style={[botaoNeutroTexto, ativa && estilos.saidaAtivaTexto]}>{texto}</Text>
+      </Pressable>
+    );
+    return (
+      <>
+        <DiasDaSemana
+          dias={dias}
+          valor={escolhido}
+          aoEscolher={(iso) => {
+            mudarData('data', iso === escolhido ? SEM_DATA : camposDaDataIncompleta(iso));
+            rascunho.mudar({ outraData: false });
+          }}
+        />
+        <View style={estilos.saidas}>
+          {saida('Outra data', outraData, () => {
+            mudarData('data', SEM_DATA);
+            rascunho.mudar({ outraData: !outraData });
+          })}
+          {saida('Não sei a data', resp.naoSeiData, () => {
+            marcarSemData('data', !resp.naoSeiData);
+            rascunho.mudar({ outraData: false });
+          })}
+        </View>
+        {outraData ? <View style={estilos.camposDaData}>{campoDeData('data', rotulo)}</View> : null}
+      </>
+    );
+  }
+
   function escolha<T extends string>(
     rotulo: string,
     opcoes: readonly { valor: T; rotulo: string }[],
@@ -300,6 +348,7 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
     }
     switch (p) {
       case 'data':
+        if (tipo === 'vacina') return diaDaDose(texto);
         return (
           <>
             {campoDeData('data', texto)}
@@ -374,7 +423,8 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
 
   function perguntaAberta(p: PerguntaSaude) {
     const uma = estado.tela.qual === 'uma';
-    const ajuda = ajudaDaPerguntaSaude(p, tipo);
+    // Com a fila na tela, "só o ano já serve" só vale nos campos.
+    const ajuda = p === 'data' && tipo === 'vacina' && !outraData ? null : ajudaDaPerguntaSaude(p, tipo);
     return (
       <>
         <CabecalhoDaPergunta
@@ -428,7 +478,7 @@ export function RegistroDeSaudeScreen({ route, navigation }: Props) {
                     primeira={i === 0}
                     titulo={rotuloDaPerguntaSaude(p, tipo)}
                     frase={respostaDaSaude(p, guardado)}
-                    aoTocar={() => rascunho.mudar({ ...rascunhoDe(guardado), salvo: false, estado: abrir(p) })}
+                    aoTocar={() => rascunho.mudar({ ...doGuardado(guardado), salvo: false, estado: abrir(p) })}
                   />
                 ))}
               </Grupo>
@@ -466,6 +516,11 @@ const estilos = StyleSheet.create({
   // O grupo da lista já tem a borda de 24 dele.
   lista: { marginHorizontal: -24, marginTop: 16 },
   caixinha: { marginTop: 10 },
+  saidas: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 14 },
+  saida: { paddingHorizontal: 20 },
+  saidaAtiva: { backgroundColor: cor.blocoClaro },
+  saidaAtivaTexto: { color: cor.noEscuro },
+  camposDaData: { marginTop: 16 },
   limpar: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   limparTexto: { fontSize: 13, fontFamily: fonte.semiNegrito, color: cor.no },
   complemento: { marginTop: 20, gap: 8 },
