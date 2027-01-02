@@ -301,7 +301,7 @@ export function AjustesScreen() {
           <BlocoDeNumero
             desenho="documento"
             nome="Sobre o Acervo"
-            conta="versão 0.1"
+            conta="v0.1"
             falado="versão 0.1, código aberto. Abre o GitHub"
             altura={ALTURA}
             largura={largura}

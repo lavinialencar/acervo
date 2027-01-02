@@ -43,6 +43,8 @@ describe('desenhoAoLado', () => {
   it('fica cheio quando cabe e cede pra etiqueta branca quando não cabe', () => {
     expect(desenhoAoLado(174, 'nenhum', 66)).toBe(62);
     expect(desenhoAoLado(174, '6 correndo', 66)).toBe(44);
+    // No computador a folga é maior.
+    expect(desenhoAoLado(174, '6 correndo', 66, 1280)).toBe(32);
     // Aqui não cabe ao lado: o bloco sobe o desenho pra cima da etiqueta.
     expect(desenhoAoLado(139, '6 correndo', 66)).toBeLessThan(36);
     // Três rostos sobrepostos têm 80 de largura.

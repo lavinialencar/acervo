@@ -2049,8 +2049,8 @@ No app:
 
 A parte 167 abriu a folga entre a etiqueta branca e o desenho na página inicial do site. No app o defeito era o mesmo: medidos Acervo, perfil, Guias e Ajustes em seis larguras, 275 blocos tinham menos de 12 px, e em 320 "Vence em breve" passava por cima do calendário.
 
-1. **Conta nova:** `desenhoAoLado` deixa 22 no lugar de 12, o que dá pelo menos 12 px à vista.
-2. **Tela estreita:** quando não sobra lugar pra um desenho de 36, ele sobe pra cima da etiqueta e o bloco cresce.
+1. **Conta nova:** `desenhoAoLado` deixa 22 no lugar de 12, o que dá pelo menos 12 px à vista no celular. De 768 em diante deixa 34, que dá pelo menos 20.
+2. **Tela estreita:** quando não sobra lugar pra um desenho de 32, ele sobe pra cima da etiqueta e o bloco cresce, com folga também embaixo do título.
 3. **Texto menor:** "1 em 30 dias" virou "1 vence". O nome do bloco já diz "Vence em breve".
 4. **Guias em 320:** o bloco fica só com o título e a etiqueta, que o desenho ao lado sairia com menos de 28.
 5. **Passo sem círculo de marcar:** o nome ia até a borda da tela; agora para antes.

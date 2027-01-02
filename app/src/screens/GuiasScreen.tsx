@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView, type TextStyle } from 'react-native';
+import { View, Text, FlatList, Pressable, TextInput, StyleSheet, ScrollView, useWindowDimensions, type TextStyle } from 'react-native';
 import { EspacoDaBarra } from '../components/BarraFlutuante';
 import { CabecalhoDeAba } from '../components/CabecalhoDeAba';
 import { ArteDoAssunto } from '../components/ArteDoAssunto';
@@ -213,6 +213,7 @@ function GuiaGrande({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
 }
 
 function BlocoDoGuia({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
+  const { width: janela } = useWindowDimensions();
   const largo = medidas.colunas === 3;
   const passos = passosEscritos(guia);
   const { texto, letra } = tituloQueCabe(hifenQueNaoQuebra(guia.titulo), medidas.coluna - (largo ? 40 : 32), guia.titulo.length > 40 ? 16 : 18);
@@ -233,7 +234,7 @@ function BlocoDoGuia({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
         {/* Em 320 não cabem os dois com folga: fica a etiqueta. */}
         {medidas.coluna >= 150 && (
           <View aria-hidden pointerEvents="none">
-            <Desenho nome={desenhoDoGuia(guia.id)} tamanho={Math.max(28, desenhoAoLado(medidas.coluna - (largo ? 20 : 10), passos, largo ? 76 : 62))} corpo />
+            <Desenho nome={desenhoDoGuia(guia.id)} tamanho={Math.max(28, desenhoAoLado(medidas.coluna - (largo ? 20 : 10), passos, largo ? 76 : 62, janela))} corpo />
           </View>
         )}
       </View>
