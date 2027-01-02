@@ -56,10 +56,12 @@ export function metadesDaCentral(tela: number): { margem: number; vao: number; l
 
 // O tamanho do desenho no canto do bloco de duas colunas: o cheio, ou o que sobra ao
 // lado da etiqueta, que é branca e cobriria a ponta dele. As larguras são as da Inter
-// 600 em 13; os 40 são o respiro da etiqueta e o do bloco.
+// 600 em 13; os 40 são o respiro da etiqueta e o do bloco. A folga de 22 deixa uns 14 entre
+// a etiqueta e o traço (parte 169, pedido dela): com 12 sobravam 6, e em tela estreita encostava.
+const FOLGA = 22;
 const larguraDoTexto = (texto: string) =>
   [...texto].reduce((soma, letra) => soma + (letra === 'm' ? 12 : /[iltr ,]/.test(letra) ? 4.7 : 7.7), 0);
 export function desenhoAoLado(coluna: number, etiqueta: string | number, cheio: number): number {
   const ocupa = typeof etiqueta === 'number' ? etiqueta + 14 : larguraDoTexto(etiqueta) + 40;
-  return Math.round(Math.max(36, Math.min(cheio, coluna - ocupa - 12)));
+  return Math.max(0, Math.round(Math.min(cheio, coluna - ocupa - FOLGA)));
 }

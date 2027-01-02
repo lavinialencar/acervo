@@ -288,7 +288,7 @@ export function PessoaScreen({ route, navigation: daPilha }: Props) {
                   altura={ALTURA_DO_BLOCO}
                   colunas={colunas}
                   numero={vencem}
-                  conta={vencem === 0 ? 'nenhum' : `${vencem} em 30 dias`}
+                  conta={contar(vencem, 'vence', 'vencem')}
                   nome="Vence em breve"
                   aoTocar={() => navigation.navigate('Documentos', { donoId: id, vencendo: true })}
                 />

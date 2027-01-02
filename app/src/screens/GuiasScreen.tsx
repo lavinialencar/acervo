@@ -226,12 +226,16 @@ function BlocoDoGuia({ guia, medidas, aberto, aoTocar }: PropsDoBloco) {
     >
       <Text style={[tituloDoBloco, styles.blocoTitulo, { fontSize: letra, lineHeight: Math.round(letra * 1.2) }]}>{texto}</Text>
       <View style={styles.cresce} />
-      {/* A etiqueta e o desenho na mesma linha: título comprido empurra os dois, nunca passa por baixo. */}
+      {/* A etiqueta e o desenho na mesma linha: título comprido empurra os dois, nunca passa por baixo.
+          Aqui o desenho para no respiro do bloco, não na borda: a conta desconta a diferença. */}
       <View style={styles.pe}>
-        <Etiqueta texto={passos} pequena={medidas.coluna < 150} />
-        <View aria-hidden pointerEvents="none">
-          <Desenho nome={desenhoDoGuia(guia.id)} tamanho={desenhoAoLado(medidas.coluna, passos, largo ? 76 : 62)} corpo />
-        </View>
+        <Etiqueta texto={passos} pequena={medidas.coluna < 165} />
+        {/* Em 320 não cabem os dois com folga: fica a etiqueta. */}
+        {medidas.coluna >= 150 && (
+          <View aria-hidden pointerEvents="none">
+            <Desenho nome={desenhoDoGuia(guia.id)} tamanho={Math.max(28, desenhoAoLado(medidas.coluna - (largo ? 20 : 10), passos, largo ? 76 : 62))} corpo />
+          </View>
+        )}
       </View>
     </Bloco>
   );
