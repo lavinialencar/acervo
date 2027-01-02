@@ -460,7 +460,7 @@ export function DocumentoScreen({ route, navigation }: Props) {
             {aberta || emBlocos.length > 0 ? (
               <Grade colunas={2} vao={10}>
                 {/* A CNH digital vem em PDF, e as páginas de cima só aceitam foto. */}
-                {aberta ? blocoQueFalta('pdf', 'Ou o PDF', 'Escolher o PDF do documento', () => guardarFace()) : null}
+                {aberta ? blocoQueFalta('pdf', 'Ou PDF', 'Escolher o PDF do documento', () => guardarFace()) : null}
                 {emBlocos.map((f) => blocoQueFalta(f, ROTULO_DOCUMENTO[f], `${ROTULO_DOCUMENTO[f]}, falta guardar`, () => abrirResposta(f)))}
               </Grade>
             ) : null}
