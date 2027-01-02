@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Lavínia Alencar
 
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Bloco, Etiqueta } from './Bloco';
 import { Desenho } from './Desenhos';
 import type { NomeDesenho } from './desenhosGerados';
@@ -58,10 +58,11 @@ export function BlocoDeNumero({
     : colunas === 4
       ? Math.floor((tela - 2 * MARGEM_DO_BLOCO - 3 * medidas.vao) / 4)
       : medidas.coluna);
-  const aoLado = desenhoAoLado(coluna, larguraDoPe ?? conta ?? 0, altura * 0.5);
+  // Sem etiqueta o desenho cresceria até encostar no título de duas linhas.
+  const aoLado = desenhoAoLado(largo ? coluna - 20 : coluna, larguraDoPe ?? conta ?? 0, altura * (pe || conta ? 0.5 : 0.4), useWindowDimensions().width);
   // Em tela estreita a etiqueta toma a linha inteira: o desenho sobe e o bloco cresce.
-  const sobe = !largo && aoLado < 36;
-  const tamanho = largo ? altura * 0.5 : sobe ? 46 : aoLado;
+  const sobe = !largo && aoLado < 32;
+  const tamanho = sobe ? 46 : aoLado;
   // Em 320 "Documentos" não cabia numa linha.
   const titulo = tituloQueCabe(nome, coluna - 32, inteiro ? 28 : largo ? 22 : 18);
   return (
@@ -69,7 +70,7 @@ export function BlocoDeNumero({
       fundo={fundo}
       rotulo={(falado ?? numero) === undefined ? nome : `${nome}: ${falado ?? numero}`}
       aoTocar={aoTocar}
-      style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: sobe ? Math.max(altura, 154) : altura }]}
+      style={[estilos.bloco, largo && estilos.blocoLargo, { minHeight: sobe ? Math.max(altura, 172) : altura }]}
     >
       <View style={[estilos.desenho, largo && estilos.desenhoLargo, sobe && estilos.desenhoEmCima]} aria-hidden pointerEvents="none">
         <Desenho nome={desenho} tamanho={Math.round(tamanho)} corNo={ehEscura(fundo) ? cor.amarelo : undefined} corpo />
@@ -95,5 +96,5 @@ const estilos = StyleSheet.create({
   nomeInteiro: { lineHeight: 33, letterSpacing: -0.5 },
   desenho: { position: 'absolute', right: 6, bottom: 6 },
   desenhoLargo: { right: 16, bottom: 14 },
-  desenhoEmCima: { right: 10, bottom: 48 },
+  desenhoEmCima: { right: 10, bottom: 52 },
 });

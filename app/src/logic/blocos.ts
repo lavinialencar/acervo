@@ -58,10 +58,12 @@ export function metadesDaCentral(tela: number): { margem: number; vao: number; l
 // lado da etiqueta, que é branca e cobriria a ponta dele. As larguras são as da Inter
 // 600 em 13; os 40 são o respiro da etiqueta e o do bloco. A folga de 22 deixa uns 14 entre
 // a etiqueta e o traço (parte 169, pedido dela): com 12 sobravam 6, e em tela estreita encostava.
-const FOLGA = 22;
+// No computador a regra dela é de uns 20, e a conta sobe pra 34.
+const FOLGA = { celular: 22, computador: 34 };
+export const LARGURA_DO_COMPUTADOR = 768;
 const larguraDoTexto = (texto: string) =>
   [...texto].reduce((soma, letra) => soma + (letra === 'm' ? 12 : /[iltr ,]/.test(letra) ? 4.7 : 7.7), 0);
-export function desenhoAoLado(coluna: number, etiqueta: string | number, cheio: number): number {
+export function desenhoAoLado(coluna: number, etiqueta: string | number, cheio: number, janela = 0): number {
   const ocupa = typeof etiqueta === 'number' ? etiqueta + 14 : larguraDoTexto(etiqueta) + 40;
-  return Math.max(0, Math.round(Math.min(cheio, coluna - ocupa - FOLGA)));
+  return Math.max(0, Math.round(Math.min(cheio, coluna - ocupa - (janela >= LARGURA_DO_COMPUTADOR ? FOLGA.computador : FOLGA.celular))));
 }
